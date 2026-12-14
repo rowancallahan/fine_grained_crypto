@@ -309,3 +309,16 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   `strictSeparation_all` (same statement as before) is now PROVED from it plus the proved cells w = 1, w = 2, n = 2.
 - Why: w = 2 is now proved for all n (CheckerTwo), so the one `sorry` covered cells that are no longer open. The overall claim is
   unchanged; only the open part is stated precisely. `strictSeparation_all` moved after CheckerTwo for imports.
+
+## Two keys: base case and 5-kill status (lead/two-key, 2026-12-14, later)
+
+- PROVED: `widthStep_two_four` (WidthStep 2 4), `sortFamBound_two` (4w−1), TwoKeyFive: `step5_of_K4`, `step5_of_unmasked`;
+  CONDITIONAL on open `TwoKeyThinMaskedOpen`: `widthStep_two_five_of_open`, `sortFamBound_two_5w` (5w−3).
+  `TwoKeyThinMaskedOpen` ⇔ "every sort(2,w+2) family loses ≥ 5 classes under Z(0,false)" (paper).
+- sort(2,2) base: `Sort22b` conditional on a finite search; native_decide-checked for 8 (not a kernel proof); C++ mirror for 9.
+  Kernel route for 8 (structural, 4 rigidity searches of ~10.8k nodes) estimated 500+ lines, minutes of kernel time: not done.
+  Kernel ~1e4 loop iterations/s, ~10 KB per iteration (OOM at ~13 GB): exhaustive 4-variable searches beyond ~1e5 steps are out.
+- H1 (thin top: step 1 alone kills ≥ 4) REFUTED by SAT at 2-bit keys (doubly-masked families, s = 10–12); totals there 6–7.
+- SORT(2,3) exact: SAT 2-min calls unknown for s = 11..17; cube-and-conquer at s = 13: 244k cubes × 50–100+ s ≈ 100+ CPU-days (stopped;
+  tender/twokey-sat23). k8 lead: no class family ≤ 10 for two 3-bit keys (search), 13 extrapolates to ~2 CPU-years.
+- Two-key checker in the XOR-free basis U2: ≥ 3w − 1 proved (`checker_size_ge_u2`); XOR reader is the B2 obstruction.
