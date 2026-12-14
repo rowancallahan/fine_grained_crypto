@@ -1,0 +1,11 @@
+  it=0 cost=309.2 best=308.8 missing=0 maxk=10 N0=29 t=0s
+  it=6000 cost=247.6 best=247.1 missing=0 maxk=8 N0=26 t=2s
+  it=12000 cost=308.6 best=247.1 missing=0 maxk=8 N0=26 t=3s
+  it=18000 cost=277.9 best=247.1 missing=0 maxk=8 N0=26 t=5s
+  it=24000 cost=278.0 best=247.1 missing=0 maxk=8 N0=26 t=6s
+  it=30000 cost=247.6 best=247.1 missing=0 maxk=8 N0=26 t=8s
+  it=36000 cost=247.5 best=247.1 missing=0 maxk=8 N0=26 t=10s
+  it=42000 cost=247.4 best=247.1 missing=0 maxk=8 N0=26 t=11s
+  it=48000 cost=247.5 best=247.1 missing=0 maxk=8 N0=26 t=13s
+  it=54000 cost=247.4 best=247.1 missing=0 maxk=8 N0=26 t=14s
+RESULT {"w": 4, "s": 34, "seed": 8, "start": "prefix", "missing": 0, "maxk": 8, "N0": 26, "ks": [7, 7, 8, 8, 8, 8, 5, 6], "ops": [10, 6, 6, 6, 2, 9, 2, 1, 7, 2, 2, 1, 7, 2, 2, 14, 11, 1, 4, 4, 1, 9, 9, 6, 6, 9, 6, 6, 6, 5, 9, 7, 11, 12], "A": [3, 1, 2, 3, 0, 0, 1, 13, 12, 13, 10, 17, 16, 17, 21, 21, 20, 0, 16, 24, 24, 0, 1, 2, 3, 4, 5, 6, 7, 28, 0, 20, 29, 38], "B": [4, 5, 6, 7, 4, 4, 5, 14, 15, 9, 6, 18, 19, 10, 7, 22, 23, 8, 9, 10, 11, 25, 26, 27, 28, 25, 26, 27, 28, 23, 12, 12, 12, 15]}

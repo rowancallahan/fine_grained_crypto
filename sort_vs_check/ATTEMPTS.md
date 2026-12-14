@@ -259,6 +259,21 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
 - Average case: FALSE at ε < 1/2. `fwd_not_oneWay_half`: an (n−1)-gate attacker (guess x_{n−1} := y_{n−1}, then chain) inverts `fwd n`
   on exactly half the inputs. Only the worst-case statement ε = 1 − 2^{−n} holds (`spider_isOneWay_worstCase`).
 
+## Two keys, slope above 4 (lead/two-key, 2026-12-14)
+
+- PROVED `two_key_lower_bound_4w1` (TwoKeyLift.lean): 4w − 1 for w ≥ 2, from `sort22_N` (7 classes) via `two_key_lower_bound_of_base`
+  (any class-count base `TwoKeyN w₀ B` ⇒ B + 4(w − w₀)). A base sort(2,2) ≥ 9 (class count) would give 4w + 1.
+- Data (data/twokey/README.md, README_w3.md; numeric, not proofs):
+  - Menu of sorter-preserving restrictions (brute-force verified): Z(j,c) layer := (c,c); identifications a_j=b_j:=u; duplication
+    a_j:=a_k, b_j:=b_k valid ONLY for k < j or k = j+1 (j < k, k > j+1 fails: a middle bit decides first); negated duplication for j > k.
+  - Minimal sort(2,2) (165 circuits): one top-bit fixing kills 5 and leaves 4 classes on 163–164 of 165. Base-case target:
+    "top-bit fixing kills ≥ 5 or residual ≥ 5".
+  - Adaptive menu ("some item kills ≥ 5"): no refutation. w=2 exact SAT: every family with ≤ 11 gates has an item killing ≥ 6.
+    w=3,4 annealing (N ≈ 17–40): smallest max-kill 7; D/Dn items alone can be held to 4, Z and EQ items cannot. SAT at w=3 timed out (s=11,12,13: unknown).
+  - Functional substitutions a_j=b_j:=h⊕c (h a wire): on available masked families (n=3,4) worse than best constant; on natural circuits ≤ +1.
+  - Repo masked builders (blockzero, kadv) cannot build n=2 sorters. No n=2 family resisting the adaptive menu is known.
+- Theory note: for a middle layer j, Z(j,0) applied as a_j := 0 then b_j := 0 gives only 1 + 2 robust kills: L_j|a_j=0 = b_j ∧ [b' < a'] can itself be
+  the first gate reading b_j. The top layer is better because AND/OR die at the first fixing (step4: 4 kills).
 ## Column w = 2 closed for all n (CheckerTwo.lean, lead/k2-column, 2026-12-14). PROVED
 
 - Reduction: key i = (h_i, l_i), t_i = l_i && !l_{i+1}. Then k_i ≤ k_{i+1} iff the 1-bit sequence
@@ -302,3 +317,50 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
 - Face argument (paper only, NOT in Lean): if C sorts every input of an m-face, the restricted gate family is SL with all m
   thresholds, so size ≥ 3m−3. Faces with a fixed coordinate set partition the cube, so < 2^{n−m} failing inputs ⇒ size ≥ 3m−3.
   ε reached is only 2^{−m}: exponentially small. Class counting itself does not survive partial correctness.
+## Two keys, slope above 4 (lead/two-key, 2026-12-14)
+
+- PROVED `two_key_lower_bound_4w1` (TwoKeyLift.lean): 4w − 1 for w ≥ 2, from `sort22_N` (7 classes) via `two_key_lower_bound_of_base`
+  (any class-count base `TwoKeyN w₀ B` ⇒ B + 4(w − w₀)). A base sort(2,2) ≥ 9 (class count) would give 4w + 1.
+- Data (data/twokey/README.md, README_w3.md; numeric, not proofs):
+  - Menu of sorter-preserving restrictions (brute-force verified): Z(j,c) layer := (c,c); identifications a_j=b_j:=u; duplication
+    a_j:=a_k, b_j:=b_k valid ONLY for k < j or k = j+1 (j < k, k > j+1 fails: a middle bit decides first); negated duplication for j > k.
+  - Minimal sort(2,2) (165 circuits): one top-bit fixing kills 5 and leaves 4 classes on 163–164 of 165. Base-case target:
+    "top-bit fixing kills ≥ 5 or residual ≥ 5".
+  - Adaptive menu ("some item kills ≥ 5"): no refutation. w=2 exact SAT: every family with ≤ 11 gates has an item killing ≥ 6.
+    w=3,4 annealing (N ≈ 17–40): smallest max-kill 7; D/Dn items alone can be held to 4, Z and EQ items cannot. SAT at w=3 timed out (s=11,12,13: unknown).
+  - Functional substitutions a_j=b_j:=h⊕c (h a wire): on available masked families (n=3,4) worse than best constant; on natural circuits ≤ +1.
+  - Repo masked builders (blockzero, kadv) cannot build n=2 sorters. No n=2 family resisting the adaptive menu is known.
+- Theory note: for a middle layer j, Z(j,0) applied as a_j := 0 then b_j := 0 gives only 1 + 2 robust kills: L_j|a_j=0 = b_j ∧ [b' < a'] can itself be
+  the first gate reading b_j. The top layer is better because AND/OR die at the first fixing (step4: 4 kills).
+## k8-column lead (2026-12-14): key zeroing, masking cap, adaptive restrictions
+
+- PROVED (KeyZero.lean, standard axioms): `sl_key_zero` — zeroing the last key of an SL family containing a sorter of
+  n+1 ≥ 3 keys yields a family containing a sorter of n keys with ≥ 2w fewer classes (per bit c_j, MSB first: bit j of the
+  smallest output dies, and the first member depending on c_j outside that class collapses onto its other wire).
+  `SortFamBound`, `sortFamBound_succ` (B → B+2w), `sortFamBound_of_two`, `size_of_sortFamBound`.
+- CONDITIONAL (KeyZeroSep.lean; hypotheses are OPEN): SortFamBound 2 8 44 ⇒ StrictSeparation 3 8;
+  SortFamBound 2 8 58 ⇒ StrictSeparation 4 8; SortFamBound 3 8 74 ⇒ StrictSeparation 4 8. Alone the key step gives only
+  2nw−2 (< sorter_bound); it transports a family-level two-key bound (e.g. TwoKeyN from lead/two-key) to n = 3, 4.
+- VERIFIED (data/keyfix/VERIFY.md, independent checker verify_sl.py): keyfix-notes masked families adv_3_2_0, adv_3_3_0,
+  adv_4_2_0 (N = 327/695/759) contain a sorter and lose EXACTLY 2w when the designated key is fixed to 0^w. So a fixed,
+  pre-chosen key-fixing scheme is capped at 2w per key (same as layer zeroing).
+- NOT CAPPED adaptively (data/keyfix/ALLFIX.md): no family found that loses ≤ 2w + small under ALL 2n extreme fixings
+  (key k := 0^w or 1^w). Best (max over fixings / min over fixings): (2,2) exact optimum 7/7 (exhaustive: ≤ 6 impossible),
+  (2,3) 18/14, (3,2) 22/18, (3,3) 36/28, (4,2) 22/18 — all plain networks; every masked attempt is far worse.
+  kadv_all.py's failure is a genuine obstruction: a masked wire a⊕m with a constant under the fixing restricts to m, so in masked
+  ANDs pairs of products coincide; comparison/borrow bits of key k vs others are constant under k := 0^w.
+  Rigorous piece ("touch lemma"): every gate reading a key-k variable directly restricts to 0, 1, ±(other wire), so
+  loss(k := c) ≥ number of classes of direct readers of key k. Open lead: prove max over the 2n extreme fixings of loss
+  ≥ (2 + δ)w for n ≥ 3; nothing proved yet for n ≥ 3.
+- FUNCTIONAL substitution x := h ⊕ c (data/keyfix/FUNCSUB.md): beats 2/var on the masked and plain families (designated key,
+  greedy: 17.5, 7, 8 per variable on masked (3,2),(3,3),(4,2); 10.5–13 on plain). Caveat: the masked families were built only
+  against constant fixing; the restricted function is not a sorter and outputs barely change (non-trivial distinct outputs
+  (3,2) 6→6, (3,3) 9→8), so any invariant must charge internal classes. No substitution-closed target class found.
+- Analysis (not proved): "first-gate" potential Φ = 2·(relevant vars) + (distinct output classes) (Threshold52 generalised:
+  g = a 2-variable member, g* = first non-factoring member, both die) loses on deficits when g or g* is a dying output,
+  when no g* exists, or when variables become irrelevant (keys separated). The top column of a 3-sorter forces 2-variable
+  outputs (AND/OR of two top bits) once one top bit is fixed, so deficits look ≥ ~1 per layer: estimated ≈ 3nw − O(w),
+  enough for (3,8) only if deficits ≤ 12 total, for (4,8) ≤ 6. Not attempted in Lean.
+- sort(2,w) UPPER bounds (data/experiments/sort2_upper.md, verified on all inputs): ≤ min(8w−7, 7w−3): 2, 9, 17, 25, 32, 39, 46, 53
+  for w = 1..8 (LSB-first carry block, 7 gates per middle bit; 4–6 gates UNSAT for that block). sort(2,3) ∈ [11,17].
+  So the key-zeroing route to (3,8) (needs a two-key family bound 44) is NOT refuted by the known upper bound 53.
