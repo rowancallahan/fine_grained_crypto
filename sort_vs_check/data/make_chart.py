@@ -57,7 +57,7 @@ Dot = exact minimum. Bar = known range (lower bound to best circuit). Each panel
 {''.join(panel(k) for k in KS)}
 <h3>1-bit keys, n = 2 to 16</h3>{panel(1, range(2, 17), 1000)}
 <h3>8-bit keys, n = 2 to 20</h3>{panel(8, range(2, 21), 1000)}
-<p>Exact values and the tightened ends at (n,k) = (5,1), (2,3), (3,2) come from SAT search. Other lower ends: sort 2n·k+n−3 for n ≥ 3, 4k−1 for n = 2, k ≥ 2 (Lean-proved),
+<p>Exact values and the tightened ends at (n,k) = (5,1), (2,3), (3,2) come from SAT search. Other lower ends: sort 2n·k+n−3 for n ≥ 3, 4k for n = 2, k ≥ 2 (Lean-proved),
 check n·k−1 (Lean-proved). Other upper ends: check (n−1)(4k−3)+(n−2), and 5n−5 at k = 2 (Lean-proved);
 sort = optimal comparator network × two-key sorter (7k−3 gates, 9 for k=2, 2 for k=1), by formula, not machine-checked; Lean-proved for all n, k: n(n−1)/2·(8k−3); Lean-checked circuits at (5,1)=16, (2,3)=18, (3,2)=27.</p>
 <h3>Margin of safety: sort lower end minus check upper end (gates)</h3><p>Bold = proved in Lean: every sorter has at least that many more gates than a known checker. In brackets = larger gap measured by the solver at that size. “none” = the proved ranges overlap, so nothing is guaranteed there.</p><table>{margin}</table>
