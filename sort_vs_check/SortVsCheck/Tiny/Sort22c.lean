@@ -805,5 +805,150 @@ theorem gsearch_succ_of (adm : ℕ → Bool) (bud : List ℕ → Bool) (tg : Lis
     · simp only [Bool.not_eq_true] at hg
       simp [hg]
 
+/-! ### Data: rigidity lists and finite checks -/
+
+def U00 : List ℕ := [12, 204, 780, 3084, 13248, 13260, 52416, 65292, 65520]
+def U01 : List ℕ := [972, 12288, 12336, 12480, 13056, 13260, 52992, 61440, 64716]
+def U20 : List ℕ := [4352, 4420, 8908, 13056, 13260, 21760, 56780, 60928, 61166]
+def U21 : List ℕ := [136, 170, 204, 8840, 13124, 13260, 34952, 52292, 65416]
+
+set_option maxRecDepth 100000 in
+theorem rig00 : gsearch (indepAdm 0 false) (fun _ => true) [rs 0 false 52800, rs 0 false 64908]
+    (finR U00) 4 [] = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem pw00 : [rs 0 false 52800, rs 0 false 64908].Pairwise
+    (fun a b => hit a b = false) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem nt00 : ∀ t ∈ [rs 0 false 52800, rs 0 false 64908],
+    ¬Triv (tbl t) := by
+  intro t ht
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
+  rcases ht with rfl | rfl <;>
+    exact not_triv_tbl _ (by decide +kernel) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+theorem rig01 : gsearch (indepAdm 0 true) (fun _ => true) [rs 0 true 52800, rs 0 true 64908]
+    (finR U01) 4 [] = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem pw01 : [rs 0 true 52800, rs 0 true 64908].Pairwise
+    (fun a b => hit a b = false) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem nt01 : ∀ t ∈ [rs 0 true 52800, rs 0 true 64908],
+    ¬Triv (tbl t) := by
+  intro t ht
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
+  rcases ht with rfl | rfl <;>
+    exact not_triv_tbl _ (by decide +kernel) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+theorem main0 : gsearch (admM 0 U00 U01) (bud 0) tgM (fun _ => false) 5
+    [41120, 64250] = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem rig20 : gsearch (indepAdm 2 false) (fun _ => true) [rs 2 false 52800, rs 2 false 64908]
+    (finR U20) 4 [] = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem pw20 : [rs 2 false 52800, rs 2 false 64908].Pairwise
+    (fun a b => hit a b = false) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem nt20 : ∀ t ∈ [rs 2 false 52800, rs 2 false 64908],
+    ¬Triv (tbl t) := by
+  intro t ht
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
+  rcases ht with rfl | rfl <;>
+    exact not_triv_tbl _ (by decide +kernel) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+theorem rig21 : gsearch (indepAdm 2 true) (fun _ => true) [rs 2 true 52800, rs 2 true 64908]
+    (finR U21) 4 [] = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem pw21 : [rs 2 true 52800, rs 2 true 64908].Pairwise
+    (fun a b => hit a b = false) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem nt21 : ∀ t ∈ [rs 2 true 52800, rs 2 true 64908],
+    ¬Triv (tbl t) := by
+  intro t ht
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
+  rcases ht with rfl | rfl <;>
+    exact not_triv_tbl _ (by decide +kernel) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+theorem main2 : gsearch (admM 2 U20 U21) (bud 2) tgM (fun _ => false) 5
+    [41120, 64250] = true := by
+  decide +kernel
+
+
 end Sort22c
+
+open Sort22c in
+/-- **Two 2-bit keys: at least eight classes** (kernel-checked). -/
+theorem sort22_N8 : TwoKeyN 2 8 := by
+  intro S hS hW
+  by_contra hlt
+  have hN : N S ≤ 7 := by omega
+  have hmem : ∀ (p : Fin (2 * 2)) (n : ℕ), (fun z => sort2 2 z p) = Sort22b.tbl n →
+      ¬Triv (Sort22b.tbl n) → Sort22b.tbl n ∈ S := by
+    intro p n he hn
+    have := hW p
+    rw [he] at this
+    exact this.resolve_left fun h => hn (atom_triv h)
+  have h1 := hmem _ _ (funext Sort22b.out00) Sort22b.nt_41120
+  have h2 := hmem _ _ (funext Sort22b.out01) Sort22b.nt_52800
+  have h3 := hmem _ _ (funext Sort22b.out10) Sort22b.nt_64250
+  have h4 := hmem _ _ (funext Sort22b.out11) Sort22b.nt_64908
+  have hxy : (pos 0 0 : Fin (2 * 2)) ≠ pos 1 0 := by decide +kernel
+  have hm : (fun z : Fin (2 * 2) → Bool => z (pos 0 0) && z (pos 1 0)) ∈ S := by
+    have := hW (pos 0 0)
+    rw [funext top_min] at this
+    exact this.resolve_left fun h => and_not_triv' hxy (atom_triv h)
+  have hM : (fun z : Fin (2 * 2) → Bool => z (pos 0 0) || z (pos 1 0)) ∈ S := by
+    have := hW (pos 1 0)
+    rw [funext top_max] at this
+    exact this.resolve_left fun h => or_not_triv' hxy (atom_triv h)
+  have hoT : ¬Triv (fun z : Fin (2 * 2) → Bool => sort2 2 z (pos 0 1)) := by
+    rw [funext Sort22b.out01]; exact Sort22b.nt_52800
+  have hoS : (fun z : Fin (2 * 2) → Bool => sort2 2 z (pos 0 1)) ∈ S := by
+    rw [funext Sort22b.out01]; exact h2
+  obtain ⟨g, hg, hgT, hgP, t, ht, hgc⟩ :=
+    first_bad hS (Sym2 (pos 0 0) (pos 1 0)) (fun _ _ => rfl) sym2_op ⟨_, hoS, hoT, min1_not_sym⟩
+  have ht' : t = pos 0 0 ∨ t = pos 1 0 := by
+    by_contra h
+    simp only [not_or] at h
+    exact ht fun z => by
+      change z (Equiv.swap (pos 0 0) (pos 1 0) t) = z t
+      rw [Equiv.swap_apply_of_ne_of_ne h.1 h.2]
+  have hA : ∀ c : Bool, N (S.image (precomp (upd t c))) ≤ 4 := by
+    intro c
+    have := stepAc hxy ht' c hm hM hg hgT hgP (hgc c)
+    omega
+  have hp0 : (0 : ℕ) = 0 ∨ (0 : ℕ) = 2 := Or.inl rfl
+  have hp2 : (2 : ℕ) = 0 ∨ (2 : ℕ) = 2 := Or.inr rfl
+  rcases ht' with rfl | rfl
+  · have e : tv 0 hp0 = (pos 0 0 : Fin (2 * 2)) := Fin.ext rfl
+    exact seven_for_p hp0 U00 U01 rig00 rig01 pw00 pw01 nt00 nt01 main0 hS h1 h2 h3 h4 hN
+      (by rw [e]; exact hA false) (by rw [e]; exact hA true)
+  · have e : tv 2 hp2 = (pos 1 0 : Fin (2 * 2)) := Fin.ext rfl
+    exact seven_for_p hp2 U20 U21 rig20 rig21 pw20 pw21 nt20 nt21 main2 hS h1 h2 h3 h4 hN
+      (by rw [e]; exact hA false) (by rw [e]; exact hA true)
+
+/-- **Sorting two `w`-bit keys needs `4 * w` gates** in `B₂`, for `w ≥ 2`. -/
+theorem two_key_lower_bound_4w {w : ℕ} (hw : 2 ≤ w)
+    (C : Circuit (fullSignature 2 Bool) (2 * w) (2 * w)) (hC : Sorts B2 C) :
+    4 * w ≤ C.size := by
+  have := two_key_lower_bound_of_base (w₀ := 2) (B := 8) (by omega) sort22_N8 hw C hC
+  omega
+
 end SortVsCheck
