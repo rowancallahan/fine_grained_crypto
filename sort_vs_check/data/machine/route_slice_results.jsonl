@@ -1,0 +1,2 @@
+{"n": 2, "code": "binary", "k": 1, "up": [[1, "UNSAT"], [2, "UNSAT"], [3, "UNSAT"], [4, "SAT"]], "min": 4}
+{"n": 3, "code": "binary", "k": 3, "up": [[1, "UNSAT"], [2, "UNSAT"], [3, "UNSAT"], [4, "UNSAT"], [5, "UNSAT"], [6, "UNSAT"], [7, "UNSAT"], [8, "UNSAT"], [9, "TIMEOUT"]]}
