@@ -219,15 +219,16 @@ def uncT (tg L : List ℕ) : List ℕ := tg.filter fun t => !(L.any (hit t))
 
 /-- `gsearch k L = true`: no extension of `L` by at most `k` admissible gates covers all the
 targets `tg` unless `fin` holds of the covering list. -/
-def gsearch (adm : ℕ → Bool) (tg : List ℕ) (fin : List ℕ → Bool) : ℕ → List ℕ → Bool
+def gsearch (adm : ℕ → Bool) (bud : List ℕ → Bool) (tg : List ℕ) (fin : List ℕ → Bool) :
+    ℕ → List ℕ → Bool
   | 0, L => if (uncT tg L).length == 0 then fin L else true
   | k + 1, L =>
     let u := uncT tg L
     if u.length == 0 then fin L else
       decide (k + 1 < u.length) ||
         (pairsFrom (ws L)).all fun x =>
-          !((u.length != k + 1 || u.any (fun t => hit t x)) && adm x && newc L x) ||
-            gsearch adm tg fin k (x :: L)
+          !((u.length != k + 1 || u.any (fun t => hit t x)) && adm x && newc L x &&
+              bud (x :: L)) || gsearch adm bud tg fin k (x :: L)
 
 theorem countP_le_one' {α : Type} (l : List α) (h : α → Bool)
     (hp : l.Pairwise (fun a b => h a = true → h b = true → False)) : l.countP h ≤ 1 := by
@@ -277,23 +278,24 @@ theorem uncT_keep (tg : List ℕ) (L : List ℕ) (c : ℕ) (hk : ∀ t ∈ uncT 
   simp only [List.any_cons, this] at hp ⊢
   simpa using hp
 
-theorem gsearch_sound (adm : ℕ → Bool) (tg : List ℕ) (fin : List ℕ → Bool)
+theorem gsearch_sound (adm : ℕ → Bool) (bud : List ℕ → Bool) (tg : List ℕ) (fin : List ℕ → Bool)
     (htg : tg.Pairwise (fun a b => hit a b = false)) (B : List ℕ) (K : ℕ)
+    (hbud : ∀ (L : List ℕ) (c : ℕ), B.length ≤ L.length → bud (c :: L) = true → bud L = true)
     (hfin : ∀ L, fin L = true → K ≤ L.length)
-    (hK : B.length ≤ K) (hs : gsearch adm tg fin (K - B.length) B = true) :
-    ∀ {L : List ℕ}, GenA B adm L → L.length ≤ K →
-      (K - L.length < (uncT tg L).length ∨ gsearch adm tg fin (K - L.length) L = true) := by
+    (hK : B.length ≤ K) (hs : gsearch adm bud tg fin (K - B.length) B = true) :
+    ∀ {L : List ℕ}, GenA B adm L → bud L = true → L.length ≤ K →
+      (K - L.length < (uncT tg L).length ∨ gsearch adm bud tg fin (K - L.length) L = true) := by
   intro L hG
   induction hG with
-  | base => intro _; right; exact hs
+  | base => intro _ _; right; exact hs
   | @step L c hG hc hadmc hnc ih =>
-    intro hlen
+    intro hbc hlen
     simp only [List.length_cons] at hlen ⊢
     have hL := genA_len hG
     obtain ⟨k, hk1, hk2⟩ : ∃ k, K - L.length = k + 1 ∧ K - (L.length + 1) = k :=
       ⟨K - (L.length + 1), by omega, rfl⟩
     rw [hk2]
-    have ih' := ih (by omega)
+    have ih' := ih (hbud L c (genA_len hG) hbc) (by omega)
     rw [hk1] at ih'
     have hu := uncT_len tg htg L c
     rcases ih' with h | h
@@ -310,7 +312,7 @@ theorem gsearch_sound (adm : ℕ → Bool) (tg : List ℕ) (fin : List ℕ → B
         rcases h with h | h
         · left; omega
         · have := h c hc
-          rw [hadmc, hnc, Bool.and_true, Bool.and_true] at this
+          simp only [hadmc, hnc, hbc, Bool.and_true] at this
           by_cases hcond : (((uncT tg L).length != k + 1) ||
               (uncT tg L).any (fun t => hit t c)) = true
           · right
@@ -325,13 +327,15 @@ theorem gsearch_sound (adm : ℕ → Bool) (tg : List ℕ) (fin : List ℕ → B
             have := uncT_keep tg L c h2
             omega
 
-theorem gsearch_cover (adm : ℕ → Bool) (tg : List ℕ) (fin : List ℕ → Bool)
+theorem gsearch_cover (adm : ℕ → Bool) (bud : List ℕ → Bool) (tg : List ℕ)
+    (fin : List ℕ → Bool)
     (htg : tg.Pairwise (fun a b => hit a b = false)) (B : List ℕ) (K : ℕ)
+    (hbud : ∀ (L : List ℕ) (c : ℕ), B.length ≤ L.length → bud (c :: L) = true → bud L = true)
     (hfin : ∀ L, fin L = true → K ≤ L.length)
-    (hK : B.length ≤ K) (hs : gsearch adm tg fin (K - B.length) B = true)
-    {L : List ℕ} (hG : GenA B adm L) (hlen : L.length ≤ K) (hu : uncT tg L = []) :
+    (hK : B.length ≤ K) (hs : gsearch adm bud tg fin (K - B.length) B = true)
+    {L : List ℕ} (hG : GenA B adm L) (hbL : bud L = true) (hlen : L.length ≤ K) (hu : uncT tg L = []) :
     fin L = true := by
-  rcases gsearch_sound adm tg fin htg B K hfin hK hs hG hlen with h | h
+  rcases gsearch_sound adm bud tg fin htg B K hbud hfin hK hs hG hbL hlen with h | h
   · rw [hu] at h; simp at h
   · cases hm : K - L.length with
     | zero => rw [hm] at h; simpa [gsearch, hu] using h
@@ -440,10 +444,10 @@ theorem indep_precomp {t : Fin 4} (c c' : Bool) (f : BF 4) :
 
 theorem rigid {p : ℕ} (hp : p = 0 ∨ p = 2) (c : Bool) (tg U : List ℕ)
     (htg : tg.Pairwise (fun a b => hit a b = false))
-    (hs : gsearch (indepAdm p c) tg (finR U) 4 [] = true)
+    (hs : gsearch (indepAdm p c) (fun _ => true) tg (finR U) 4 [] = true)
     {S' : Finset (BF 4)} (hS' : SL S') (hind : ∀ f ∈ S', IndepOf (tv p hp) f)
     (htgS : ∀ t ∈ tg, tbl t ∈ S') (htgN : ∀ t ∈ tg, ¬Triv (tbl t)) (hN : N S' ≤ 4) :
-    ∀ f ∈ S', ¬Triv f → ∃ u ∈ U, ∃ r : Bool, f = fun x => xor r (tbl u x) := by
+    4 ≤ N S' ∧ ∀ f ∈ S', ¬Triv f → ∃ u ∈ U, ∃ r : Bool, f = fun x => xor r (tbl u x) := by
   have hadm : ∀ f ∈ S', ¬Triv f → ∀ n r, f = (fun x => xor r (tbl n x)) →
       indepAdm p c n = true := by
     intro f hf _ n r hfn
@@ -468,11 +472,13 @@ theorem rigid {p : ℕ} (hp : p = 0 ∨ p = 2) (c : Bool) (tg U : List ℕ)
     obtain ⟨n, hn, r, hr⟩ := hC _ (htgS t ht) (htgN t ht)
     have : L.any (hit t) = true := List.any_eq_true.2 ⟨n, hn, hit_of_eq hr⟩
     simp [this]
-  have hfin := gsearch_cover (indepAdm p c) tg (finR U) htg [] 4
-    (by intro L h; unfold finR at h; simp at h; omega) (by simp) (by simpa using hs) hG
+  have hfin := gsearch_cover (indepAdm p c) (fun _ => true) tg (finR U) htg [] 4 (fun _ _ _ h => h)
+    (by intro L h; unfold finR at h; simp at h; omega) (by simp) (by simpa using hs) hG rfl
     (by omega) hu
   unfold finR at hfin
   simp only [Bool.and_eq_true, List.all_eq_true] at hfin
+  have h4 : L.length = 4 := by simpa using hfin.1
+  refine ⟨by omega, ?_⟩
   intro f hf hfT
   obtain ⟨n, hn, r, hr⟩ := hC f hf hfT
   have hnU := hfin.2 n hn
@@ -528,23 +534,170 @@ theorem code_ok {p : ℕ} (hp : p = 0 ∨ p = 2) (c : Bool) (U : List ℕ) {S : 
 theorem fA_nt : ¬Triv fA := by rw [fA_eq]; exact nt_41120
 theorem fO_nt : ¬Triv fO := by rw [fO_eq]; exact nt_64250
 
+/-! ### The budget: at most one dead gate per restriction -/
+
+theorem triv_of_rtriv {m : ℕ} (h : rtriv m = true) : Triv (tbl m) := by
+  unfold rtriv at h
+  rw [Bool.or_eq_true] at h
+  rcases h with h | h
+  · obtain ⟨r, hr⟩ := hit_imp h
+    rw [hr, tbl_zero0]
+    exact Or.inl ⟨r, by funext x; simp⟩
+  · obtain ⟨a, ha, h⟩ := List.any_eq_true.1 h
+    obtain ⟨r, hr⟩ := hit_imp h
+    simp only [atoms, List.mem_cons, List.not_mem_nil, or_false] at ha
+    rcases ha with rfl | rfl | rfl | rfl
+    · exact Or.inr ⟨0, r, by rw [hr]; funext x; rw [tbl_atom0 x]⟩
+    · exact Or.inr ⟨1, r, by rw [hr]; funext x; rw [tbl_atom1 x]⟩
+    · exact Or.inr ⟨2, r, by rw [hr]; funext x; rw [tbl_atom2 x]⟩
+    · exact Or.inr ⟨3, r, by rw [hr]; funext x; rw [tbl_atom3 x]⟩
+
+/-- Number of dead gates (trivial or repeating an earlier class) after restriction. -/
+def badc (p : ℕ) (c : Bool) : List ℕ → ℕ
+  | [] => 0
+  | n :: l => badc p c l +
+      (if (rtriv (rs p c n) || l.any (fun m => hit (rs p c n) (rs p c m))) = true then 1 else 0)
+
+/-- Budget: at most one dead gate for each constant (the base `[AND, OR]` is excluded). -/
+def bud (p : ℕ) (L : List ℕ) : Bool :=
+  decide (badc p false (L.take (L.length - 2)) ≤ 1) &&
+    decide (badc p true (L.take (L.length - 2)) ≤ 1)
+
+theorem bud_hered (p : ℕ) (L : List ℕ) (c : ℕ) (h2 : 2 ≤ L.length)
+    (h : bud p (c :: L) = true) : bud p L = true := by
+  unfold bud at h ⊢
+  have e : (c :: L).take ((c :: L).length - 2) = c :: L.take (L.length - 2) := by
+    have : (c :: L).length - 2 = (L.length - 2) + 1 := by simp; omega
+    rw [this, List.take_succ_cons]
+  rw [e] at h
+  have key : ∀ b : Bool, badc p b (L.take (L.length - 2)) ≤
+      badc p b (c :: L.take (L.length - 2)) := fun b => by simp [badc]
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h ⊢
+  exact ⟨(key false).trans h.1, (key true).trans h.2⟩
+
+noncomputable def cset (p : ℕ) (c : Bool) : List ℕ → Finset (BF 4)
+  | [] => ∅
+  | n :: l => if Triv (tbl (rs p c n)) then cset p c l
+      else insert (norm (tbl (rs p c n))) (cset p c l)
+
+theorem cset_mem (p : ℕ) (c : Bool) {n : ℕ} {l : List ℕ} (hn : n ∈ l)
+    (hT : ¬Triv (tbl (rs p c n))) : norm (tbl (rs p c n)) ∈ cset p c l := by
+  induction l with
+  | nil => simp at hn
+  | cons m l ih =>
+    simp only [cset]
+    rcases List.mem_cons.1 hn with rfl | hn
+    · simp [hT]
+    · by_cases hm : Triv (tbl (rs p c m))
+      · simp [hm, ih hn]
+      · simp [hm, ih hn]
+
+theorem card_cset (p : ℕ) (c : Bool) (l : List ℕ) :
+    (cset p c l).card + badc p c l ≤ l.length := by
+  induction l with
+  | nil => simp [cset, badc]
+  | cons n l ih =>
+    simp only [cset, badc, List.length_cons]
+    by_cases hb : (rtriv (rs p c n) || l.any (fun m => hit (rs p c n) (rs p c m))) = true
+    · rw [if_pos hb]
+      by_cases hT : Triv (tbl (rs p c n))
+      · rw [if_pos hT]; omega
+      · have hmem : norm (tbl (rs p c n)) ∈ cset p c l := by
+          rw [Bool.or_eq_true] at hb
+          rcases hb with hb | hb
+          · exact absurd (triv_of_rtriv hb) hT
+          · obtain ⟨m, hm, hmh⟩ := List.any_eq_true.1 hb
+            obtain ⟨r, hr⟩ := hit_imp hmh
+            have hmT : ¬Triv (tbl (rs p c m)) := by
+              intro h
+              apply hT
+              rw [hr]
+              exact (triv_xor_iff r).2 h
+            have := cset_mem p c hm hmT
+            have e : norm (tbl (rs p c n)) = norm (tbl (rs p c m)) :=
+              norm_eq_of_lit (h := tbl (rs p c m)) (r3 := r) (r4 := false) hr (by funext x; simp)
+            rw [e]; exact this
+        rw [if_neg hT, Finset.insert_eq_of_mem hmem]
+        omega
+    · rw [if_neg hb]
+      by_cases hT : Triv (tbl (rs p c n))
+      · rw [if_pos hT]; omega
+      · rw [if_neg hT]
+        have := Finset.card_insert_le (norm (tbl (rs p c n))) (cset p c l)
+        omega
+
+theorem genA_decomp {B : List ℕ} {adm : ℕ → Bool} {L : List ℕ} (h : GenA B adm L) :
+    ∃ o, L = o ++ B := by
+  induction h with
+  | base => exact ⟨[], rfl⟩
+  | step _ _ _ _ ih => obtain ⟨o, rfl⟩ := ih; exact ⟨_ :: o, rfl⟩
+
+theorem rtriv_41120 (p : ℕ) (c : Bool) (hp : p = 0 ∨ p = 2) : rtriv (rs p c 41120) = true := by
+  rcases hp with rfl | rfl <;> cases c <;> decide +kernel
+theorem rtriv_64250 (p : ℕ) (c : Bool) (hp : p = 0 ∨ p = 2) : rtriv (rs p c 64250) = true := by
+  rcases hp with rfl | rfl <;> cases c <;> decide +kernel
+
+/-- Budget lemma: with `N(S|c) ≥ 4` and a cover list of at most 7 codes, at most one of the five
+non-base gates dies. -/
+theorem badc_le {p : ℕ} (hp : p = 0 ∨ p = 2) (c : Bool) {S : Finset (BF 4)} {o : List ℕ}
+    (hC : Cover S (o ++ [41120, 64250])) (hlen : o.length + 2 ≤ 7)
+    (hN : 4 ≤ N (S.image (precomp (upd (tv p hp) c)))) : badc p c o ≤ 1 := by
+  have hsub : ((S.image (precomp (upd (tv p hp) c))).image norm).filter (fun f => ¬Triv f) ⊆
+      cset p c o := by
+    intro x hx
+    simp only [Finset.mem_filter, Finset.mem_image] at hx
+    obtain ⟨⟨f', ⟨f, hf, rfl⟩, rfl⟩, hxT⟩ := hx
+    have hfT : ¬Triv f := fun h => hxT (by
+      rw [triv_norm]; exact triv_cmp _ (upd_atom _ c) h)
+    obtain ⟨n, hn, r, hr⟩ := hC f hf hfT
+    have e : precomp (upd (tv p hp) c) f = fun z => xor r (tbl (rs p c n) z) := by
+      rw [← tbl_rs hp c n]
+      funext z
+      exact congrFun hr (upd (tv p hp) c z)
+    rcases List.mem_append.1 hn with hno | hnB
+    · have hT : ¬Triv (tbl (rs p c n)) := by
+        intro h
+        apply hxT
+        rw [triv_norm, e]
+        exact (triv_xor_iff r).2 h
+      have := cset_mem p c hno hT
+      have e2 : norm (precomp (upd (tv p hp) c) f) = norm (tbl (rs p c n)) :=
+        norm_eq_of_lit (h := tbl (rs p c n)) (r3 := r) (r4 := false) e (by funext x; simp)
+      rw [e2]; exact this
+    · exfalso
+      apply hxT
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hnB
+      have htr : Triv (tbl (rs p c n)) := by
+        rcases hnB with rfl | rfl
+        · exact triv_of_rtriv (rtriv_41120 p c hp)
+        · exact triv_of_rtriv (rtriv_64250 p c hp)
+      rw [triv_norm, e]
+      exact (triv_xor_iff r).2 htr
+  have h1 : N (S.image (precomp (upd (tv p hp) c))) ≤ (cset p c o).card :=
+    Finset.card_le_card hsub
+  have h2 := card_cset p c o
+  omega
+
 theorem seven_for_p {p : ℕ} (hp : p = 0 ∨ p = 2) (U0 U1 : List ℕ)
-    (hr0 : gsearch (indepAdm p false) [rs p false 52800, rs p false 64908] (finR U0) 4 [] = true)
-    (hr1 : gsearch (indepAdm p true) [rs p true 52800, rs p true 64908] (finR U1) 4 [] = true)
+    (hr0 : gsearch (indepAdm p false) (fun _ => true) [rs p false 52800, rs p false 64908]
+      (finR U0) 4 [] = true)
+    (hr1 : gsearch (indepAdm p true) (fun _ => true) [rs p true 52800, rs p true 64908]
+      (finR U1) 4 [] = true)
     (hpw0 : [rs p false 52800, rs p false 64908].Pairwise (fun a b => hit a b = false))
     (hpw1 : [rs p true 52800, rs p true 64908].Pairwise (fun a b => hit a b = false))
     (hnt0 : ∀ t ∈ [rs p false 52800, rs p false 64908], ¬Triv (tbl t))
     (hnt1 : ∀ t ∈ [rs p true 52800, rs p true 64908], ¬Triv (tbl t))
-    (hM : gsearch (admM p U0 U1) tgM (fun _ => false) 5 [41120, 64250] = true)
+    (hM : gsearch (admM p U0 U1) (bud p) tgM (fun _ => false) 5 [41120, 64250] = true)
     {S : Finset (BF 4)} (hS : SL S) (h1 : tbl 41120 ∈ S) (h2 : tbl 52800 ∈ S)
     (h3 : tbl 64250 ∈ S) (h4 : tbl 64908 ∈ S) (hN : N S ≤ 7)
     (hN0 : N (S.image (precomp (upd (tv p hp) false))) ≤ 4)
     (hN1 : N (S.image (precomp (upd (tv p hp) true))) ≤ 4) : False := by
   have hrig : ∀ (c : Bool) (U : List ℕ),
-      gsearch (indepAdm p c) [rs p c 52800, rs p c 64908] (finR U) 4 [] = true →
+      gsearch (indepAdm p c) (fun _ => true) [rs p c 52800, rs p c 64908] (finR U) 4 [] = true →
       [rs p c 52800, rs p c 64908].Pairwise (fun a b => hit a b = false) →
       (∀ t ∈ [rs p c 52800, rs p c 64908], ¬Triv (tbl t)) →
       N (S.image (precomp (upd (tv p hp) c))) ≤ 4 →
+      4 ≤ N (S.image (precomp (upd (tv p hp) c))) ∧
       ∀ f ∈ S.image (precomp (upd (tv p hp) c)), ¬Triv f →
         ∃ u ∈ U, ∃ r : Bool, f = fun x => xor r (tbl u x) := by
     intro c U hs hpw hnt hNc
@@ -557,8 +710,8 @@ theorem seven_for_p {p : ℕ} (hp : p = 0 ∨ p = 2) (U0 U1 : List ℕ)
       rcases ht with rfl | rfl
       · rw [← tbl_rs hp c]; exact Finset.mem_image_of_mem _ h2
       · rw [← tbl_rs hp c]; exact Finset.mem_image_of_mem _ h4
-  have hR0 := hrig false U0 hr0 hpw0 hnt0 hN0
-  have hR1 := hrig true U1 hr1 hpw1 hnt1 hN1
+  obtain ⟨hl0, hR0⟩ := hrig false U0 hr0 hpw0 hnt0 hN0
+  obtain ⟨hl1, hR1⟩ := hrig true U1 hr1 hpw1 hnt1 hN1
   have hadm : ∀ f ∈ S, ¬Triv f → ∀ n r, f = (fun x => xor r (tbl n x)) →
       admM p U0 U1 n = true := by
     intro f hf hfT n r hfn
@@ -605,21 +758,38 @@ theorem seven_for_p {p : ℕ} (hp : p = 0 ∨ p = 2) (U0 U1 : List ℕ)
       · exact hcov _ h4 nt_64908
     simp [this]
   have hpw : tgM.Pairwise (fun a b => hit a b = false) := by unfold tgM; decide +kernel
-  have := gsearch_cover (admM p U0 U1) tgM (fun _ => false) hpw [41120, 64250] 7
-    (by intro L h; simp at h) (by simp) (by simpa using hM) hG (by omega) hu
+  obtain ⟨o, rfl⟩ := genA_decomp hG
+  have hol : o.length + 2 ≤ 7 := by
+    have : (o ++ [41120, 64250]).length = o.length + 2 := by simp
+    omega
+  have hbL : bud p (o ++ [41120, 64250]) = true := by
+    have hb0 := badc_le hp false hC hol hl0
+    have hb1 := badc_le hp true hC hol hl1
+    unfold bud
+    have : (o ++ [41120, 64250]).take ((o ++ [41120, 64250]).length - 2) = o := by
+      have e : (o ++ [41120, 64250]).length - 2 = o.length := by simp
+      rw [e]; exact List.take_left' rfl
+    rw [this]
+    simp [hb0, hb1]
+  have := gsearch_cover (admM p U0 U1) (bud p) tgM (fun _ => false) hpw [41120, 64250] 7
+    (fun L c h h' => bud_hered p L c (by simpa using h) h')
+    (by intro L h; simp at h) (by simp) (by simpa using hM) hG hbL (by omega) hu
   simp at this
 
 /-! ### Splitting the root of a search into chunks -/
 
 /-- The children of `L` that the search actually explores. -/
-def passing (adm : ℕ → Bool) (tg : List ℕ) (k : ℕ) (L : List ℕ) : List ℕ :=
+def passing (adm : ℕ → Bool) (bud : List ℕ → Bool) (tg : List ℕ) (k : ℕ) (L : List ℕ) :
+    List ℕ :=
   (pairsFrom (ws L)).filter fun x =>
-    ((uncT tg L).length != k + 1 || (uncT tg L).any (fun t => hit t x)) && adm x && newc L x
+    ((uncT tg L).length != k + 1 || (uncT tg L).any (fun t => hit t x)) && adm x && newc L x &&
+      bud (x :: L)
 
-theorem gsearch_succ_of (adm : ℕ → Bool) (tg : List ℕ) (fin : List ℕ → Bool) (k : ℕ)
+theorem gsearch_succ_of (adm : ℕ → Bool) (bud : List ℕ → Bool) (tg : List ℕ)
+    (fin : List ℕ → Bool) (k : ℕ)
     (L : List ℕ) (hfin : (uncT tg L).length = 0 → fin L = true)
-    (h : ∀ x ∈ passing adm tg k L, gsearch adm tg fin k (x :: L) = true) :
-    gsearch adm tg fin (k + 1) L = true := by
+    (h : ∀ x ∈ passing adm bud tg k L, gsearch adm bud tg fin k (x :: L) = true) :
+    gsearch adm bud tg fin (k + 1) L = true := by
   unfold gsearch
   by_cases h0 : (uncT tg L).length = 0
   · simp [h0, hfin h0]
@@ -629,8 +799,8 @@ theorem gsearch_succ_of (adm : ℕ → Bool) (tg : List ℕ) (fin : List ℕ →
     right
     intro x hx
     by_cases hg : (((uncT tg L).length != k + 1 ||
-        (uncT tg L).any (fun t => hit t x)) && adm x && newc L x) = true
-    · have : x ∈ passing adm tg k L := List.mem_filter.2 ⟨hx, hg⟩
+        (uncT tg L).any (fun t => hit t x)) && adm x && newc L x && bud (x :: L)) = true
+    · have : x ∈ passing adm bud tg k L := List.mem_filter.2 ⟨hx, hg⟩
       simp [h x this]
     · simp only [Bool.not_eq_true] at hg
       simp [hg]
