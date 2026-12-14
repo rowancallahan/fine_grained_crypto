@@ -1245,3 +1245,8 @@ chunk 21288 RESULT n=3 w=2 B=12 nodes=104063 found=0 best=-1 splitcount=38630 ti
 chunk 21281 RESULT n=3 w=2 B=12 nodes=351613 found=0 best=-1 splitcount=38630 time=3.24s
 chunk 21283 RESULT n=3 w=2 B=12 nodes=330340 found=0 best=-1 splitcount=38630 time=3.01s
 chunk 21290 RESULT n=3 w=2 B=12 nodes=85480 found=0 best=-1 splitcount=38630 time=0.50s
+chunk 21294 RESULT n=3 w=2 B=12 nodes=669531 found=0 best=-1 splitcount=38630 time=5.68s
+chunk 21293 RESULT n=3 w=2 B=12 nodes=681588 found=0 best=-1 splitcount=38630 time=5.93s
+chunk 21291 RESULT n=3 w=2 B=12 nodes=706792 found=0 best=-1 splitcount=38630 time=6.84s
+chunk 21295 RESULT n=3 w=2 B=12 nodes=683443 found=0 best=-1 splitcount=38630 time=4.58s
+chunk 21292 RESULT n=3 w=2 B=12 nodes=688834 found=0 best=-1 splitcount=38630 time=11.20s
