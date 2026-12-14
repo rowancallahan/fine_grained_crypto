@@ -22,3 +22,6 @@ public import SortVsCheck.Induction
 public import SortVsCheck.CheckToSort
 public import SortVsCheck.CheckerExact
 public import SortVsCheck.Layered
+public import SortVsCheck.Tiny.SorterUpper
+public import SortVsCheck.Tiny.UpperCircuits
+public import SortVsCheck.Tiny.AverageId

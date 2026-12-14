@@ -153,4 +153,106 @@ theorem realize {m : ℕ} {S : Finset (BF m)} (hS : SL S) (f0 : BF m) :
         · rw [hψ hfe]; exact ho
         · exact hk (htgt f hf hfT hfe)
 
+/-- **Circuit form of realization**: a non-trivial member `f0` of a straight-line family `S` has
+a `B₂` circuit with at most `N S` gates. -/
+theorem circuit_of_sl {m : ℕ} {S : Finset (BF m)} (hS : SL S) {f0 : BF m} (h0 : f0 ∈ S)
+    (hT : ¬Triv f0) :
+    ∃ K : Circuit (fullSignature 2 Bool) m 1, K.size ≤ N S ∧ ∀ x, K.eval B2 x 0 = f0 x := by
+  obtain ⟨g, p, hg, -, htgt⟩ := realize hS f0
+  obtain ⟨wire, hwire⟩ := mem_available.mp (htgt f0 h0 hT rfl)
+  exact ⟨⟨p, fun _ => wire⟩, hg, fun x => hwire x⟩
+
+/-! ## Fixing several variables, one class each -/
+
+/-- Fix the variables in `T` to the values given by `c`. -/
+def res {m : ℕ} (T : Finset (Fin m)) (c : Fin m → Bool) (z : Fin m → Bool) : Fin m → Bool :=
+  fun p => if p ∈ T then c p else z p
+
+theorem res_atom {m : ℕ} (T : Finset (Fin m)) (c : Fin m → Bool) (p : Fin m) :
+    Atom (fun z => res T c z p) := by
+  by_cases h : p ∈ T
+  · exact Or.inl ⟨c p, by funext z; simp [res, h]⟩
+  · exact Or.inr ⟨p, by funext z; simp [res, h]⟩
+
+theorem res_insert {m : ℕ} {T : Finset (Fin m)} {t : Fin m} (ht : t ∉ T) (c : Fin m → Bool)
+    (z : Fin m → Bool) : res (insert t T) c z = res T c (upd t (c t) z) := by
+  funext p
+  by_cases hp : p = t
+  · subst hp; simp [res, ht]
+  · by_cases hpT : p ∈ T <;> simp [res, hp, hpT, upd_ne hp]
+
+/-- **Fixing a set of variables kills one class per variable**, provided that at every stage
+some non-trivial member still depends on the next variable. -/
+theorem drop_many {m : ℕ} {S : Finset (BF m)} (hS : SL S) (c : Fin m → Bool) :
+    ∀ T : Finset (Fin m),
+      (∀ T' : Finset (Fin m), T' ⊆ T → ∀ t ∈ T, t ∉ T' →
+        ∃ f ∈ S, ¬Triv (precomp (res T' c) f) ∧ ¬IndepOf t (precomp (res T' c) f)) →
+      N (S.image (precomp (res T c))) + T.card ≤ N S := by
+  intro T
+  induction T using Finset.induction_on with
+  | empty =>
+    intro _
+    have : S.image (precomp (res ∅ c)) = S := by
+      have e : precomp (res (∅ : Finset (Fin m)) c) = id := by
+        funext f z
+        have : res (∅ : Finset (Fin m)) c z = z := by funext p; simp [res]
+        simp [precomp, this]
+      rw [e, Finset.image_id]
+    simp [this]
+  | @insert t T ht ih =>
+    intro hyp
+    have h1 := ih fun T' hT' s hs hs' =>
+      hyp T' (hT'.trans (Finset.subset_insert _ _)) s (Finset.mem_insert_of_mem hs) hs'
+    obtain ⟨f, hf, hfT, hfI⟩ := hyp T (Finset.subset_insert _ _) t (Finset.mem_insert_self _ _) ht
+    have h2 := Mask.drop_one (sl_cmp _ (res_atom T c) hS) t (c t)
+      ⟨precomp (res T c) f, Finset.mem_image_of_mem _ hf, hfT, hfI⟩
+    have e : S.image (precomp (res (insert t T) c)) =
+        (S.image (precomp (res T c))).image (precomp (upd t (c t))) := by
+      rw [Finset.image_image]
+      congr 1
+      funext f z
+      change f (res (insert t T) c z) = f (res T c (upd t (c t) z))
+      rw [res_insert ht]
+    rw [e, Finset.card_insert_of_notMem ht]
+    omega
+
+/-! ## ANDing literals -/
+
+/-- The AND of a list of functions. -/
+def allFn {m : ℕ} (l : List (BF m)) : BF m := fun x => l.all fun f => f x
+
+theorem lit_allFn {m : ℕ} : ∀ (l : List (BF m)) {g : ℕ} (p : Program (fullSignature 2 Bool) m g),
+    (∀ f ∈ l, Lit p f) →
+    ∃ (g₂ : ℕ) (p₂ : Program (fullSignature 2 Bool) m g₂), (l ≠ [] → g₂ + 1 ≤ g + l.length) ∧
+      available B2 p ⊆ available B2 p₂ ∧ Lit p₂ (allFn l)
+  | [], g, p, _ => ⟨g, p, by simp, subset_rfl, Or.inl ⟨true, by funext x; simp [allFn]⟩⟩
+  | [f], g, p, h => ⟨g, p, by simp, subset_rfl, by
+      have e : allFn [f] = f := by funext x; simp [allFn]
+      rw [e]; exact h f (by simp)⟩
+  | f :: f' :: l, g, p, h => by
+    obtain ⟨g₂, p₂, hg, hk, hl⟩ := lit_allFn (f' :: l) p fun x hx => h x (by simp [hx])
+    have hg' := hg (by simp)
+    obtain ⟨g₃, p₃, hg₃, hk₃, ho⟩ := Lit.gate ((h f (by simp)).mono hk) hl and
+    refine ⟨g₃, p₃, ?_, hk.trans hk₃, ?_⟩
+    · intro _; simp only [List.length_cons] at hg' ⊢; omega
+    · have e : allFn (f :: f' :: l) = fun x => f x && allFn (f' :: l) x := by
+        funext x; simp [allFn]
+      rw [e]; exact Lit.of_mem ho
+
+/-- The AND of `k ≥ 2` literals is available exactly after `k - 1` more gates. -/
+theorem exact_allFn {m : ℕ} (l : List (BF m)) (hl : 2 ≤ l.length) {g : ℕ}
+    (p : Program (fullSignature 2 Bool) m g) (h : ∀ f ∈ l, Lit p f) :
+    ∃ (g₂ : ℕ) (p₂ : Program (fullSignature 2 Bool) m g₂), g₂ + 1 ≤ g + l.length ∧
+      allFn l ∈ available B2 p₂ := by
+  match l, hl, h with
+  | f :: f' :: l, _, h =>
+    obtain ⟨g₂, p₂, hg, hk, hl⟩ := lit_allFn (f' :: l) p fun x hx => h x (by simp [hx])
+    have hg' := hg (by simp)
+    obtain ⟨g₃, p₃, hg₃, hk₃, ho⟩ := Lit.gate ((h f (by simp)).mono hk) hl and
+    refine ⟨g₃, p₃, ?_, ?_⟩
+    · simp only [List.length_cons] at hg' ⊢; omega
+    · have e : allFn (f :: f' :: l) = fun x => f x && allFn (f' :: l) x := by
+        funext x; simp [allFn]
+      rw [e]; exact ho
+
 end SortVsCheck
