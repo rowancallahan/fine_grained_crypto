@@ -178,3 +178,29 @@ Paper caveats: (a) I assumed readers other than A,O are XOR masks with tops-inde
 **Toward WidthStep 2 6 (a 6th kill).**  Static count is 4 (A,O,X,Y) + forced 5th (above) + at best one more forced death from the second output gate; PROOF.md section 11 lists the
 same obstruction (7 -> 8).  Data: minimal 2-bit circuits have Z(0,c) kills 6 (all 165), the best 3-bit family found by annealing has Z(0,0)=6 (N=17), so 6 is tight for Z(0,c) alone;
 a 6th kill would have to come from an adaptive restriction (choice between Z(0,0), Z(0,1), identification a0=b0:=a1, ...) rather than from one fixed Z.  No paper route found.
+
+## 11. Amortised peel: data and candidate lemmas  (scripts: peel.py, test_amort.py, ls_peel.py, ls_peel_helpers.py)
+Peel = Z(0,0), Z(1,0), ... on the successive restrictions F_j (layers < j set to 0); k_j = N(F_j) - N(F_{j+1}) (j = 0..w-2), sum_j k_j = N(F) - N(F_{w-1}).
+Target to prove: SUM_{j<w-1} k_j >= 5(w-1) - c  (for all w >= w0).  Data base: 383 families (ripple/prefix/mux w=2..5, 3-bit annealed, 2-bit SAT circuits, 165 minimal,
+"masked rewrite at EVERY layer" X_j=x_j^h, Y_j=y_j^h' substituted for x_j,y_j, annealed peel objectives tot/cnt/min at w=3).
+**(1) Can the thin top occur at every layer?**  Reader-thin (|R u {A,O}| = 4 at layer j) occurs at EVERY peeled layer in 58 families (prefix, mux, their masked rewrites) - so the
+reader count alone never forces a 5th kill - but NO family is kill-thin: per-layer kills are >= 7 in all of those, >= 6 in everything at w=3 (annealed minimum total 14 = 6+8 and 7+7),
+>= 7 at w=4,5; total vs 5(w-1): w=3: 14 vs 10, w=4: 22 vs 15, w=5: 29 vs 20.  Only w=2 (2-bit keys) has layers with exactly 5 (the 8 SAT circuits with N=10, tight with the counting bound N-5).
+Slack k_j - |R u {A,O}| >= 1 on all 1000+ layers; >= 2 on every layer of every w>=3 family; =1 only for the N=10 two-bit circuits.  So: a 4-kill layer was never built, a thin masked layer
+(k_j = 4) is not even approached; the open core is NOT contradicted at any layer of any peel.  No family in 383 has two consecutive layers with k_j + k_{j+1} < 12.
+**(2) Charging the missing 5th kill to the masks does not work as stated.**  Step "the masks h1,h2 are non-trivial members independent of the layer tops": FALSE in general: in the thin
+2-bit families of 7.1 h1 = a1, h2 = b1 are LITERALS (X = x ^ a1: the usual Gray-code-like mask), so there is no member to charge.  Step "a mask member survives and cannot die unnoticed":
+a surviving mask only inflates N(F_{w-1}), i.e. HELPS the bound N(F) = sum k_j + N(F_{w-1}); it never lowers a k_j.  Step "the forced extra death is a member constant on Q_c outside R u {A,O}"
+(the n=3 Lemma O): FALSE for n=2 as a universal statement: in the 300 peeled layers I classified (peel.py `extra`), extra deaths outside R u {A,O} exist in all 300 layers, but a non-reader member
+CONSTANT on the top subcube occurs in only 90; 180 have an extra death with literal image, 138 an extra merge, 45 layers have ONLY merges as extra deaths.  So the extra death can be a pure
+merge, and the Lemma-O / unmasking route cannot be the whole story.
+**Candidate lemmas (precise).**
+ (AM-0, strongest, = the open core) for every layer j<w-1 of every peel: k_j >= |R_j u {A_j,O_j}| + 1.  Empirically true with slack 1 (w=2) and 2 (w>=3).
+ (AM-1, pair form, enough for the amortised theorem) there is c such that for every family, sum_{j<w-1} k_j >= 5(w-1) - c.  Sufficient: "at most c layers of a peel have k_j = 4".
+ (AM-2, local obstruction that would give AM-1) if k_j = 4 (the thin masked layer: D_j = {A,O,X,Y}, i.e. every other class of F_j survives injectively and non-trivially into F_{j+1}),
+   then the layer-(j+1) readers satisfy |R_{j+1} u {A,O}| >= 5, or k_{j+1} >= 6.  Not testable: no k_j = 4 layer exists in the data; only searchable by a targeted construction of a thin layer.
+ Mask-chain scenario to rule out for AM-2: h1_j = X_{j+1} (the mask of layer j is the reader of layer j+1) so one member is both mask and reader; this was not built.
+Numerical verdict: no counterexample to AM-0/AM-1/AM-2; all three are vacuous-looking on the data because every real peel layer has >= 6-7 kills.  The charging idea needs a different carrier
+than the masks; candidates: the non-reader extra death itself (present in all 300 layers, with the three kinds above) -> try to prove "extra death exists" by case analysis on its kind
+(const-on-Q, literal image, merge), where the literal-image kind (180 layers) corresponds to a member f with f(x_j=y_j=0) = a lower literal, e.g. f = x ^ y ^ lit or lit & (x|y) patterns.
+Annealing with peel objectives (ls_peel.py, cap 85 s, w=3): best total 14 (7+7); w=4 runs did not finish within the cap.
