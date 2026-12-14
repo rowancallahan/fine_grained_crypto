@@ -88,10 +88,10 @@ for nk <= 16, else random + structured tests (3000 random, 3000 sorted/reversed/
 | 2 | 2 | 9 | 9 | exact | machine | batcher network (1 comparators), SAT-optimal SORT(2,2) box |
 | 3 | 2 | 12 | 27 | open | machine | batcher network (3 comparators), SAT-optimal SORT(2,2) box |
 | 4 | 2 | 17 | 45 | open | machine | batcher network (5 comparators), SAT-optimal SORT(2,2) box |
-| 5 | 2 | 22 | 81 | open | machine | batcher network (9 comparators), SAT-optimal SORT(2,2) box |
-| 6 | 2 | 27 | 108 | open | machine | batcher network (12 comparators), SAT-optimal SORT(2,2) box |
-| 7 | 2 | 32 | 144 | open | machine | batcher network (16 comparators), SAT-optimal SORT(2,2) box |
-| 8 | 2 | 37 | 171 | open | machine | batcher network (19 comparators), SAT-optimal SORT(2,2) box |
+| 5 | 2 | 22 | 68 | open | machine | bucket: per-value indicators [key >= v], one 1-bit sort each, XOR decode (tricks.py) |
+| 6 | 2 | 27 | 90 | open | machine | bucket: per-value indicators [key >= v], one 1-bit sort each, XOR decode (tricks.py) |
+| 7 | 2 | 32 | 109 | open | machine | bucket: per-value indicators [key >= v], one 1-bit sort each, XOR decode (tricks.py) |
+| 8 | 2 | 37 | 134 | open | machine | bucket: per-value indicators [key >= v], one 1-bit sort each, XOR decode (tricks.py) |
 | 2 | 3 | 11 | 18 | open | machine | batcher network (1 comparators), shared-xor 7w-3 |
 | 3 | 3 | 18 | 54 | open | machine | batcher network (3 comparators), shared-xor 7w-3 |
 | 4 | 3 | 25 | 90 | open | machine | batcher network (5 comparators), shared-xor 7w-3 |
