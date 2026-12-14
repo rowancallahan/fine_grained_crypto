@@ -75,3 +75,30 @@ a family that also claims VP ≠ VNP. The brief also forbids importing it.
 - Fourier `n √log n` bound: linear circuits only (time-expansion uses linearity).
 - ETH paper: superlinear bound for a diagonal E^NP language, not an explicit function.
 - Depth-three bound: bounded depth only.
+
+## Prior work check (literature agent, Dec 14 2026)
+
+Only github.com was reachable; arXiv, ECCC and publisher sites were blocked, so no paper was
+read in full. Items marked (snippet) rest on search-result abstracts, (memory) on recall.
+
+- Statements 3 and 4: folklore.
+- `2n - 2` for sorting bits: Schnorr's 1974 `2n - 3` theorem applied to the single output
+  `T_2` already gives `2n - 3`; the generic theorem is in complexitylib
+  (`two_mul_sub_three_le_size_of_threeDistinctPair`). New only as a formal instance.
+- `3n - 4` for all thresholds of `n` bits: no reference found. Stockmeyer 1977 proves
+  `2.5n - O(1)` for congruence-type symmetric functions and does NOT cover thresholds
+  (`T_2` has circuits of size `2n + o(n)`) (snippet). Not checked: Lamagna–Savage 1973/74,
+  Red'kin, Wegener's 1987 book ch. 5. Status: unclear, possibly new, modest.
+- Sorting `n` bits has linear-size circuits (count, then decode; Muller–Preparata 1975)
+  (memory), so for `w = 1` only constants can differ.
+- "Sorting harder than checking" is classical in restricted models: bounded depth (sortedness
+  is in AC0, sorting bits gives majority, not in AC0), comparison model (`n - 1` vs `log n!`),
+  monotone circuits (`Ω(n log n)` for sorting bits; the checker is not monotone). No paper found
+  posing the constant-factor question for unrestricted circuits.
+- Statement 5: the known open problem (Farhadi–Hajiaghayi–Larsen–Shi 2019; Asharov–Lin–Shi).
+  Two Oct 2026 preprints claim the underlying conjecture is false (snippet, not read).
+- Fine-grained definitions: Hiltgen 1992 (feebly one-way, same model), Hirsch–Nikolenko 2009
+  (feebly secure trapdoor, 25/22), Degwekar–Vaikuntanathan–Vasudevan 2016. Ours is Hiltgen's
+  size gap plus an average-case error; nothing conceptually new.
+- Repositories: `anthropics/formal-math` exists (six Lean projects, nothing on sorting);
+  `google-deepmind/alphadev` is assembly instruction counts, not circuits.
