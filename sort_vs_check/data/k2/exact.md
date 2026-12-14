@@ -6,7 +6,7 @@ Labels: Lean = proved in this repo; SAT/C++ = solver or search result (not prove
 |---|---|---|---|
 | CHECK(2,2) | 5 | Lean (Tiny/Check22) | Lean (SmallCases.check22) |
 | CHECK(3,2) | 9 | SAT: sizes 5,6,7 UNSAT; 8 UNSAT via 15 first-gate cubes (tender/k2-check data/check2) | Lean (CheckerTwo, 5n−6 at odd n) |
-| CHECK(4,2) | [?, 15] | SAT at 14 timed out (incomplete) | Lean (CheckerTwo, 5n−5) |
+| CHECK(4,2) | [?, 15] | SAT at 14: 7 runs (plain + presets) all timed out at 30 min (incomplete) | Lean (CheckerTwo, 5n−5) |
 | CHECK(n,2) | ≤ 5n − 5 − n%2 | — | Lean |
 | SORT(2,2) | 9 | SAT | Lean (SmallCases.sort22) |
 | SORT(3,2) | [12, 27] | Lean (sorter_bound) | constr |
