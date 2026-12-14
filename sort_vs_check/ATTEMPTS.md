@@ -291,3 +291,7 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
 - sort(2,w) UPPER bounds (data/experiments/sort2_upper.md, verified on all inputs): ≤ min(8w−7, 7w−3): 2, 9, 17, 25, 32, 39, 46, 53
   for w = 1..8 (LSB-first carry block, 7 gates per middle bit; 4–6 gates UNSAT for that block). sort(2,3) ∈ [11,17].
   So the key-zeroing route to (3,8) (needs a two-key family bound 44) is NOT refuted by the known upper bound 53.
+- GF(2) degree of sorter outputs (data/degree/deg.py, numeric): max output degree = (n−1)w + 1 for all (n,w) with n ≤ 4,
+  nw ≤ 12 tested (min/max rows: n, 2n−1, 3n−2, …; for n=3 the median row is 2,3,4,…). Gives only A ≥ (n−1)w AND-type gates
+  (Schnorr). With an (unproved) typed elimination step 3X+2A ≥ 6nw this yields ≈ (7n−1)w/3: 6.67w at n=3 (53 < 60 at w=8),
+  9w at n=4 (72 < 90) — cannot separate (3,8)/(4,8); fallback only.
