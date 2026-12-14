@@ -25,6 +25,9 @@ def candidates(kind, n, w):
         assert P.check_network(net, n) if n <= 12 else True
         comp = 'AND/OR' if w == 1 else ('SAT-optimal SORT(2,2) box' if w == 2 else 'shared-xor 7w-3')
         out.append((f'{name} network ({len(net)} comparators), {comp}', P.sorter_net(n, w, net)))
+    if 2 <= w <= 4 and n * (1 << w) <= 4096:
+        import tricks
+        out.append(('bucket: per-value indicators [key >= v], one 1-bit sort each, XOR decode (tricks.py)', tricks.build_bucket(n, w)[0]))
     if w == 1:
         out.append(('full-adder recursion (parity chain + thermometer of carries)', P.sorter_1bit_fa(n)))
         out.append(('best of networks / FA recursion / pair-merge recursion per level', P.sorter_1bit_best(n)))
