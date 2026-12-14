@@ -1,0 +1,242 @@
+{
+"16/2": {
+"bucket": 322,
+"batcher": 567,
+"lb": 315,
+"checker": 89
+},
+"20/2": {
+"bucket": 419,
+"batcher": 927,
+"lb": 434,
+"checker": 113
+},
+"24/2": {
+"bucket": 516,
+"batcher": 1188,
+"lb": 560,
+"checker": 137
+},
+"32/2": {
+"bucket": 710,
+"batcher": 1719,
+"lb": 826,
+"checker": 185
+},
+"48/2": {
+"bucket": 1104,
+"batcher": 3456,
+"lb": 1421,
+"checker": 281
+},
+"64/2": {
+"bucket": 1498,
+"batcher": 4887,
+"lb": 2072,
+"checker": 377
+},
+"96/2": {
+"bucket": 2292,
+"batcher": 9504,
+"lb": 3493,
+"checker": 569
+},
+"128/2": {
+"bucket": 3086,
+"batcher": 13239,
+"lb": 5019,
+"checker": 761
+},
+"16/3": {
+"bucket": 858,
+"batcher": 1134,
+"lb": 495,
+"checker": 149
+},
+"20/3": {
+"bucket": 1111,
+"batcher": 1854,
+"lb": 682,
+"checker": 189
+},
+"24/3": {
+"bucket": 1364,
+"batcher": 2376,
+"lb": 880,
+"checker": 229
+},
+"32/3": {
+"bucket": 1870,
+"batcher": 3438,
+"lb": 1298,
+"checker": 309
+},
+"48/3": {
+"bucket": 2896,
+"batcher": 6912,
+"lb": 2233,
+"checker": 469
+},
+"64/3": {
+"bucket": 3922,
+"batcher": 9774,
+"lb": 3256,
+"checker": 629
+},
+"96/3": {
+"bucket": 5988,
+"batcher": 19008,
+"lb": 5489,
+"checker": 949
+},
+"128/3": {
+"bucket": 8054,
+"batcher": 26478,
+"lb": 7887,
+"checker": 1269
+},
+"16/4": {
+"bucket": 1994,
+"batcher": 1575,
+"lb": 675,
+"checker": 209
+},
+"20/4": {
+"bucket": 2575,
+"batcher": 2575,
+"lb": 930,
+"checker": 265
+},
+"24/4": {
+"bucket": 3156,
+"batcher": 3300,
+"lb": 1200,
+"checker": 321
+},
+"32/4": {
+"bucket": 4318,
+"batcher": 4775,
+"lb": 1770,
+"checker": 433
+},
+"48/4": {
+"bucket": 6672,
+"batcher": 9600,
+"lb": 3045,
+"checker": 657
+},
+"64/4": {
+"bucket": 9026,
+"batcher": 13575,
+"lb": 4440,
+"checker": 881
+},
+"96/4": {
+"bucket": 13764,
+"batcher": 26400,
+"lb": 7485,
+"checker": 1329
+},
+"128/4": {
+"bucket": 18502,
+"batcher": 36775,
+"lb": 10755,
+"checker": 1777
+},
+"16/5": {
+"bucket": 4330,
+"batcher": 2016,
+"lb": 855,
+"checker": 269
+},
+"20/5": {
+"bucket": 5583,
+"batcher": 3296,
+"lb": 1178,
+"checker": 341
+},
+"24/5": {
+"bucket": 6836,
+"batcher": 4224,
+"lb": 1520,
+"checker": 413
+},
+"32/5": {
+"bucket": 9342,
+"batcher": 6112,
+"lb": 2242,
+"checker": 557
+},
+"48/5": {
+"bucket": 14416,
+"batcher": 12288,
+"lb": 3857,
+"checker": 845
+},
+"64/5": {
+"bucket": 19490,
+"batcher": 17376,
+"lb": 5624,
+"checker": 1133
+},
+"96/5": {
+"bucket": 29700,
+"batcher": 33792,
+"lb": 9481,
+"checker": 1709
+},
+"128/5": {
+"bucket": 39910,
+"batcher": 47072,
+"lb": 13623,
+"checker": 2285
+},
+"16/6": {
+"bucket": 9066,
+"batcher": 2457,
+"lb": 1035,
+"checker": 329
+},
+"20/6": {
+"bucket": 11679,
+"batcher": 4017,
+"lb": 1426,
+"checker": 417
+},
+"24/6": {
+"bucket": 14292,
+"batcher": 5148,
+"lb": 1840,
+"checker": 505
+},
+"32/6": {
+"bucket": 19518,
+"batcher": 7449,
+"lb": 2714,
+"checker": 681
+},
+"48/6": {
+"bucket": 30096,
+"batcher": 14976,
+"lb": 4669,
+"checker": 1033
+},
+"64/6": {
+"bucket": 40674,
+"batcher": 21177,
+"lb": 6808,
+"checker": 1385
+},
+"96/6": {
+"bucket": 61956,
+"batcher": 41184,
+"lb": 11477,
+"checker": 2089
+},
+"128/6": {
+"bucket": 83238,
+"batcher": 57369,
+"lb": 16491,
+"checker": 2793
+}
+}
