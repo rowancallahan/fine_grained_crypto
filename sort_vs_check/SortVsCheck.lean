@@ -42,3 +42,4 @@ public import SortVsCheck.TwoKeyWidth
 public import SortVsCheck.Restricted.Comparison
 public import SortVsCheck.Restricted.Network
 public import SortVsCheck.Tiny.Sort22b
+public import SortVsCheck.TwoKeyFive
