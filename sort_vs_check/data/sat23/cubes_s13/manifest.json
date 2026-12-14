@@ -1,0 +1,13 @@
+{
+ "config": {
+  "kind": "sort",
+  "n": 2,
+  "w": 3,
+  "s": 13,
+  "k0": 3,
+  "extra": 2,
+  "solver": "cadical195"
+ },
+ "root_cubes": 244150,
+ "note": "cube ids are prefix strings j.k:code|...; roots = gen_prefixes(N,k0); see README.md"
+}

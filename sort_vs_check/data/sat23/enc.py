@@ -30,7 +30,7 @@ def targets(kind, n, w):
         T = [T[i*w+j] for i in sel for j in range(w)]
     return T
 
-def solve(kind, n, w, s, solver='cadical153', extra=0):
+def build(kind, n, w, s, extra=2):
     N = n*w; R = 1<<N
     T = targets(kind, n, w)
     comp = [t[0] for t in T]                       # complement outputs that are 1 on all-zero input
@@ -120,31 +120,10 @@ def solve(kind, n, w, s, solver='cadical153', extra=0):
                     for i2 in range(i+1, W):
                         cl.append([-S[i,j,k], -S[i2,j,i]]); cl.append([-S[i,j,k], -S[i2,k,i]])
     nv = next(cnt) - 1
-    t0 = time.time()
-    if solver == 'kissat':
-        import subprocess, os, tempfile
-        fn = tempfile.mktemp(suffix='.cnf', dir='.')
-        with open(fn, 'w') as f:
-            f.write('p cnf %d %d\n' % (nv, len(cl)))
-            f.write('\n'.join(' '.join(map(str, c)) + ' 0' for c in cl) + '\n')
-        try:
-            r = subprocess.run([KISSAT, '-q', fn], capture_output=True, text=True)
-        finally:
-            os.unlink(fn)
-        dt = time.time() - t0
-        if r.returncode == 20: return None, dt
-        assert r.returncode == 10, r.returncode
-        m = set()
-        for ln in r.stdout.splitlines():
-            if ln.startswith('v'):
-                m.update(int(t) for t in ln.split()[1:] if int(t) > 0)
-    else:
-        sol = Solver(name=solver, bootstrap_with=cl)
-        ok = sol.solve()
-        dt = time.time() - t0
-        if not ok:
-            return None, dt
-        m = set(l for l in sol.get_model() if l > 0)
+    return dict(cl=cl, nv=nv, S=S, F=F, G=G, X=X, comp=comp, Tn=Tn, N=N, W=W, kind=kind, n=n, w=w, s=s)
+
+def decode(B, m):
+    S, F, G, comp, Tn, N, W, kind, n, w, s = (B[k] for k in 'S F G comp Tn N W kind n w s'.split())
     gates = []
     for i in range(N, W):
         (j, k), = [(j,k) for k in range(i) for j in range(k) if S[i,j,k] in m]
@@ -159,17 +138,18 @@ def solve(kind, n, w, s, solver='cadical153', extra=0):
     for gi, g in enumerate(gates):
         j, k, tt = g
         nt = [0]*4
-        for b in (0,1):
+        for bb in (0,1):
             for c in (0,1):
-                v = tt[2*(b ^ (j in flip)) + (c ^ (k in flip))]
-                nt[2*b+c] = v ^ ((N+gi) in flip)
+                v = tt[2*(bb ^ (j in flip)) + (c ^ (k in flip))]
+                nt[2*bb+c] = v ^ ((N+gi) in flip)
         g[2] = nt
-    return {'kind': kind, 'n': n, 'w': w, 'size': s, 'gates': gates, 'outputs': outs}, dt
+    return {'kind': kind, 'n': n, 'w': w, 'size': s, 'gates': gates, 'outputs': outs}
 
-if __name__ == '__main__':
-    kind, n, w, s = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
-    solver = sys.argv[5] if len(sys.argv) > 5 else 'cadical153'
-    extra = int(sys.argv[6]) if len(sys.argv) > 6 else 0
-    c, dt = solve(kind, n, w, s, solver, extra)
-    print(json.dumps({'kind': kind, 'n': n, 'w': w, 's': s, 'result': 'SAT' if c else 'UNSAT',
-                      'time': round(dt, 2), 'solver': solver, 'extra': extra, 'circuit': c}), flush=True)
+
+def solve(kind, n, w, s, solver='cadical153', extra=2):
+    B = build(kind, n, w, s, extra)
+    t0 = time.time()
+    sol = Solver(name=solver, bootstrap_with=B['cl'])
+    ok = sol.solve(); dt = time.time() - t0
+    if not ok: return None, dt
+    return decode(B, set(l for l in sol.get_model() if l > 0)), dt
