@@ -258,3 +258,33 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   is the ceiling of this family.
 - Average case: FALSE at ε < 1/2. `fwd_not_oneWay_half`: an (n−1)-gate attacker (guess x_{n−1} := y_{n−1}, then chain) inverts `fwd n`
   on exactly half the inputs. Only the worst-case statement ε = 1 − 2^{−n} holds (`spider_isOneWay_worstCase`).
+
+## k8-column lead (2026-12-14): key zeroing, masking cap, adaptive restrictions
+
+- PROVED (KeyZero.lean, standard axioms): `sl_key_zero` — zeroing the last key of an SL family containing a sorter of
+  n+1 ≥ 3 keys yields a family containing a sorter of n keys with ≥ 2w fewer classes (per bit c_j, MSB first: bit j of the
+  smallest output dies, and the first member depending on c_j outside that class collapses onto its other wire).
+  `SortFamBound`, `sortFamBound_succ` (B → B+2w), `sortFamBound_of_two`, `size_of_sortFamBound`.
+- CONDITIONAL (KeyZeroSep.lean; hypotheses are OPEN): SortFamBound 2 8 44 ⇒ StrictSeparation 3 8;
+  SortFamBound 2 8 58 ⇒ StrictSeparation 4 8; SortFamBound 3 8 74 ⇒ StrictSeparation 4 8. Alone the key step gives only
+  2nw−2 (< sorter_bound); it transports a family-level two-key bound (e.g. TwoKeyN from lead/two-key) to n = 3, 4.
+- VERIFIED (data/keyfix/VERIFY.md, independent checker verify_sl.py): keyfix-notes masked families adv_3_2_0, adv_3_3_0,
+  adv_4_2_0 (N = 327/695/759) contain a sorter and lose EXACTLY 2w when the designated key is fixed to 0^w. So a fixed,
+  pre-chosen key-fixing scheme is capped at 2w per key (same as layer zeroing).
+- NOT CAPPED adaptively (data/keyfix/ALLFIX.md): no family found that loses ≤ 2w + small under ALL 2n extreme fixings
+  (key k := 0^w or 1^w). Best (max over fixings / min over fixings): (2,2) exact optimum 7/7 (exhaustive: ≤ 6 impossible),
+  (2,3) 18/14, (3,2) 22/18, (3,3) 36/28, (4,2) 22/18 — all plain networks; every masked attempt is far worse.
+  kadv_all.py's failure is a genuine obstruction: a masked wire a⊕m with a constant under the fixing restricts to m, so in masked
+  ANDs pairs of products coincide; comparison/borrow bits of key k vs others are constant under k := 0^w.
+  Rigorous piece ("touch lemma"): every gate reading a key-k variable directly restricts to 0, 1, ±(other wire), so
+  loss(k := c) ≥ number of classes of direct readers of key k. Open lead: prove max over the 2n extreme fixings of loss
+  ≥ (2 + δ)w for n ≥ 3; nothing proved yet for n ≥ 3.
+- FUNCTIONAL substitution x := h ⊕ c (data/keyfix/FUNCSUB.md): beats 2/var on the masked and plain families (designated key,
+  greedy: 17.5, 7, 8 per variable on masked (3,2),(3,3),(4,2); 10.5–13 on plain). Caveat: the masked families were built only
+  against constant fixing; the restricted function is not a sorter and outputs barely change (non-trivial distinct outputs
+  (3,2) 6→6, (3,3) 9→8), so any invariant must charge internal classes. No substitution-closed target class found.
+- Analysis (not proved): "first-gate" potential Φ = 2·(relevant vars) + (distinct output classes) (Threshold52 generalised:
+  g = a 2-variable member, g* = first non-factoring member, both die) loses on deficits when g or g* is a dying output,
+  when no g* exists, or when variables become irrelevant (keys separated). The top column of a 3-sorter forces 2-variable
+  outputs (AND/OR of two top bits) once one top bit is fixed, so deficits look ≥ ~1 per layer: estimated ≈ 3nw − O(w),
+  enough for (3,8) only if deficits ≤ 12 total, for (4,8) ≤ 6. Not attempted in Lean.
