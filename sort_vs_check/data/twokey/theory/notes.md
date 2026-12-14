@@ -111,3 +111,35 @@ Verdict on the quantifier question: no extra falsity from "any g".
 By monotonicity (R1) it suffices to search cones, s distinct classes.  SAT (`adv_top.py 3 s 4 z0 T [forbid]`, only the item Z0=0; forbidding
 XPQ resp. XQ is WLOG by 7.1/section 1 since K=3; letter M additionally restricts to the doubly-masked SHAPE: a gate reading x or y is AND/OR(x,y)
 or an XOR with a lower wire; M is a restriction, so UNSAT under M is NOT a proof).  Status at commit time: see the table below.
+
+## 8. Lemma decomposition and targeted counterexample hunts (table)
+Quadrant calculus (paper, proved): write f = (f00,f01,f10,f11) in BF(u) for the four values of (x,y).  Sym2 <=> f01=f10.  Z(0,0): f -> f00.
+Sorter outputs: m_i=(lo_i,a_i,b_i,lo_i), M_i=(hi_i,b_i,a_i,hi_i); A=(0,0,0,1), O=(0,1,1,1); mask X=x^h1=(h1,h1,~h1,~h1), Y=y^h2=(h2,~h2,h2,~h2).
+Criterion: kills(Z(0,0)) = #{classes f in D : f00 trivial or f00 ~ f'00 for another member f'} counted as drop_set does.  In the doubly masked shape A,O,X,Y die
+(X,Y merge into the wires h1,h2).  A fifth kill needs a member with f00 trivial / merging; a gate op(X-side, Y-side) has f00 = op(p00,q00) = op(h1-side, h2-side)
+which is an arbitrary u-function: NOTHING forces it to die (it did at w=1 only because g11 -> a1&~b1&b1 = 0).  So the open core really needs the sorter semantics
+(Delta(f)=f00^f01^f10^f11 = d_i != 0 for the outputs m_i, while Delta(X)=Delta(Y)=0: some gate must be non-affine in (x,y)), no paper proof found.
+
+Lemmas (hypotheses = region of the hunt) and results.  "w=1" = 2-bit keys, "w=2" = 3-bit keys.  Violation = Z(0,0) kills <= 4 (w=2) / <=5 (w=1, strengthened, to see the margin).
+| lemma / region | search | result |
+|---|---|---|
+| L0 |K|>=4 => Z kills>=5 (K = A,O,X,P,Q classes + g) | paper + Lean | PROVED |
+| L1 thin top, unmasked at t' => >=5 | paper + Lean | PROVED |
+| L2 doubly masked thin (XPQ forbidden, x,y read only by AND/OR(x,y) or XOR), Z(0,0)<=4 | w=1 s=9 (UNSAT trivially, counting bound >=5 for N>=10); w=2 s=19..22 | w=2: NO ANSWER in 118 s (see 8.1) |
+| L2' same, strengthened "Z(0,0) kills>=6" | w=1 s=10 / 11,12 | s=10 SAT (kills 5, N=10), s=11,12 UNSAT |
+| L3 singly masked (x XOR-mask, no XOR reads y) strengthened >=6 | w=1 s=10 / 11,12 | s=10 SAT(5), s=11,12 UNSAT |
+| L4 AND-type thin (no XOR gate reads x or y) strengthened >=6 | w=1 s=10 / 11,12 | s=10 SAT (kills 5), s=11,12 UNSAT |
+| L5 E=1 (class x&~y allowed, y&~x/X forbidden), plain and doubly masked, >=6 | w=1 | same pattern: s=10 SAT(5), s=11,12 UNSAT |
+| L6 "step-1 kills >= 4 at t_g" (=H1) in regions XPQ, XPQM, XQ, XQM | w=1 s=10,11,12 | COUNTEREXAMPLES (all four single fixings kill 3) |
+| L6 same, regions XPQN (AND-type), XPQaU (mixed), XQN | w=1 s=10,11,12 | TIMEOUT (118 s) - AND-type / mixed H1 undecided |
+| L2,L3,L4,L5 at 3-bit keys, s=19 | w=2 | even FEASIBILITY (B=100, any sorter in the region, also with the u-part of the ripple circuit fixed) did not finish in 118 s |
+8.1 Why 3-bit hunts failed: (i) pysat's cadical153 ignores interrupt(), so my earlier "3000 s" runs were never capped (and ran >15 min); (ii) with a hard 118 s cap the plain
+SAT encoding cannot even synthesise a 19-gate 3-bit sorter in any region, with or without the ripple u-part (6 gates) fixed.  Needs a different method (structured
+search over the few gates that touch x,y with the u-part fixed, or long cloud runs).  `run_chunk.py` (cubes by number of readers of x,y) is committed but not useful at this
+speed; its --tmo is not enforced (use `timeout`).  Tools added: `adv_top.py` letters M/a/b (reader restriction), N/V/U (no XOR reader), cube/symbrk/fixed options, `hunt.py`, `hunt_all.sh`, `run2.sh`.
+8.2 Data point worth keeping: at w=1 the thin-top families with N=10 have Z(0,0) kills exactly 5 = N-5 (tight), N>=11 give >=6 in every region (UNSAT of "<=5").
+Candidates for Lean (precise):
+ (C1) quadrant criterion: for S SL, kills(Z(0,0)) >= #{f in D-classes : f00 trivial or f00 ~ f'00, f' member, f' != f class} (reformulation of drop_set; proved).
+ (C2) AND-type thin case: if no non-trivial member of S of XOR type reads x or y, then kills(Z(0,0)) >= 5.  Paper sketch in section 3 covers t_f = t_g; hunts at w=1 consistent (L4); the t_f != t_g part is the gap.
+ (C3) singly masked: g = t^v XOR-type but second reader G of t' in R = AND-type (G = ~t'&h with a'>b' => h=1, proved side condition 2).  Consistent with all w=1 hunts.
+ The doubly masked XOR/XOR case (L2) is the real core; no proof, no counterexample at w=2.
