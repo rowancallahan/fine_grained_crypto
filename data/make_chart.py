@@ -1,0 +1,49 @@
+import json
+NS = range(2, 9); KS = [1, 2, 3, 4, 8]
+COMP = {2: 1, 3: 3, 4: 5, 5: 9, 6: 12, 7: 16, 8: 19}          # optimal comparator counts
+SAT = {  # (kind,n,k): (lower, upper) from SAT search; lower = last UNSAT + 1
+    ('check',2,2): (5,5), ('check',4,1): (5,5), ('check',5,1): (7,7), ('check',2,3): (8,9), ('check',3,2): (8,10),
+    ('sort',2,2): (9,9), ('sort',3,1): (6,6), ('sort',4,1): (10,10), ('sort',5,1): (11,16), ('sort',2,3): (11,18)}
+def bounds(kind, n, k):
+    if kind == 'check':
+        lo, up = n*k - 1, (n-1)*(4*k-3) + (n-2)        # essential inputs / Lean exists_checker_B2
+    else:
+        s2 = {1: 2, 2: 9}.get(k, 7*k - 3)
+        lo, up = n*k + 2*n - 4, COMP[n]*s2             # Lean sorting_lower_bound_multibit / comparator network
+    if (kind, n, k) in SAT: lo, up = max(lo, SAT[kind, n, k][0]), min(up, SAT[kind, n, k][1])
+    assert lo <= up, (kind, n, k, lo, up)
+    return lo, up
+rows = [dict(n=n, k=k, check=bounds('check', n, k), sort=bounds('sort', n, k)) for k in KS for n in NS]
+json.dump(rows, open('data/small_cases.json', 'w'), indent=0)
+COL = {'check': '#257de0', 'sort': '#f47230'}
+W, H, L, B, T = 330, 270, 44, 44, 30
+def panel(k):
+    rs = [r for r in rows if r['k'] == k]; ymax = max(r['sort'][1] for r in rs)
+    X = lambda n, d: L + (n-2)*(W-L-16)/6 + 8 + d; Y = lambda v: H - B - v*(H-B-T)/ymax
+    s = f'<svg width="{W}" height="{H}" role="img"><text x="{L}" y="16" class="t">k = {k} bit{"s" if k>1 else ""}</text>'
+    step = max(1, round(ymax/4/5)*5) if ymax > 20 else 5
+    for v in range(0, ymax+1, step):
+        s += f'<line x1="{L}" x2="{W-8}" y1="{Y(v)}" y2="{Y(v)}" class="g"/><text x="{L-6}" y="{Y(v)+4}" class="a" text-anchor="end">{v}</text>'
+    for r in rs:
+        s += f'<text x="{X(r["n"],0)}" y="{H-26}" class="a" text-anchor="middle">{r["n"]}</text>'
+        for kind, d in (('check', -5), ('sort', 5)):
+            lo, up = r[kind]; x = X(r['n'], d); tip = f'{kind.upper()} n={r["n"]} k={k}: ' + (f'exactly {lo}' if lo == up else f'between {lo} and {up}')
+            s += f'<g><title>{tip}</title>'
+            s += (f'<circle cx="{x}" cy="{Y(lo)}" r="5" fill="{COL[kind]}" stroke="#fff" stroke-width="2"/>' if lo == up else
+                  f'<line x1="{x}" x2="{x}" y1="{Y(lo)}" y2="{Y(up)}" stroke="{COL[kind]}" stroke-width="4" stroke-linecap="round" opacity=".55"/>')
+            s += '</g>'
+    return s + f'<text x="{(W+L)/2}" y="{H-8}" class="a" text-anchor="middle">n (number of keys)</text></svg>'
+cell = lambda b: f'<b>{b[0]}</b>' if b[0] == b[1] else f'{b[0]}–{b[1]}'
+table = ''.join(f'<tr><td>{r["n"]}</td><td>{r["k"]}</td><td>{cell(r["check"])}</td><td>{cell(r["sort"])}</td></tr>' for r in rows)
+open('data/chart.html', 'w').write(f'''<!DOCTYPE html><meta charset="utf-8"><title>Sort vs check: gate counts</title>
+<style>body{{font:14px system-ui;color:#191919;background:#f9f9f9;margin:24px;max-width:1040px}}svg{{background:#fff;margin:4px}}
+.t{{font-weight:600;font-size:13px}}.a{{font-size:11px;fill:#666}}.g{{stroke:#e6e6e6}}td,th{{padding:2px 12px;text-align:right}}
+.k{{display:inline-block;width:10px;height:10px;border-radius:5px;margin:0 4px 0 12px}}</style>
+<h2>Gates needed to check vs sort n keys of k bits (all 2-input gates)</h2>
+<p><span class="k" style="background:{COL['check']}"></span>check sortedness<span class="k" style="background:{COL['sort']}"></span>sort.
+Dot = exact minimum. Bar = known range (lower bound to best circuit). Each panel has its own y scale. Hover for values.</p>
+{''.join(panel(k) for k in KS)}
+<p>Exact values and the tightened ends at (n,k) = (5,1), (2,3), (3,2) come from SAT search. Other lower ends: sort n·k+2n−4 (Lean-proved),
+check n·k−1 (standard, not proved in this project). Other upper ends: check (n−1)(4k−3)+(n−2) (Lean-proved);
+sort = optimal comparator network × two-key sorter (7k−3 gates, 9 for k=2, 2 for k=1), by formula, not machine-checked.</p>
+<details><summary>Table</summary><table><tr><th>n</th><th>k</th><th>check</th><th>sort</th></tr>{table}</table></details>''')

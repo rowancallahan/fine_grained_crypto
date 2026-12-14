@@ -102,3 +102,20 @@ read in full. Items marked (snippet) rest on search-result abstracts, (memory) o
   size gap plus an average-case error; nothing conceptually new.
 - Repositories: `anthropics/formal-math` exists (six Lean projects, nothing on sorting);
   `google-deepmind/alphadev` is assembly instruction counts, not circuits.
+
+## Reusable techniques (running list)
+
+- T1 Class counting (Threshold.lean): count gate functions up to complement that are not constant/±input; restrict one variable, show ≥ c classes die. No circuit surgery. Gives 2n−2 (c=2), 3n−4 (c=3).
+- T2 Restriction + disjoint gate sets (MultiBit.lean): restrict inputs so some outputs become constant; those output gates are disjoint from the gates still non-trivial after restriction. Adds bounds: n·w + 2n − 4.
+- T3 Output uniqueness (Trivial.lean): a sorter's output is determined, outputs are pairwise distinct non-input functions ⇒ one gate per output.
+- T4 Synthesis combinators (Checker.lean): upper bounds as cost algebra over a `BasisCosts` structure; one proof serves B2 and De Morgan.
+- T5 Concrete circuits by `decide +kernel` (SmallCases.lean): upper bounds for fixed (n,k). Exact lower bounds for fixed (n,k) currently only by SAT (UNSAT), not in Lean.
+- T6 Candidates not yet used: "pairing" encoding (p, p⊕q) from Demenkov et al. for adder-based sorters; SUM_n + binary→unary decoder as sorter for k=1 (16 gates at n=5 vs 18 for the comparator network).
+
+## Literature update (alphaXiv read, 2026-12-14)
+
+- FHLS/ALS/Lin–Shi: lower bounds are conditional on Li–Li; ALS Thm 1.4 needs payload w > log n − k. All asymptotic. ALS states no unconditional bound is known.
+- Li–Li: two Oct 2026 preprints (2610.09367 with Lean; 2610.10108 Braverman–He) claim it false. Unverified by us. Conditional bounds then say nothing.
+- 3n−O(1) for all thresholds in B2: not found; classical sources (Lamagna–Savage, Red'kin, Wegener) still unread. Known: SUM_n ≥ 2.5n−O(1) (Stockmeyer), exact SUM_n = 2,5,9,11 for n=2..5 (Knuth).
+- Exact B2 sizes for sorting n bits (2,6,10) or k-bit comparators/checkers: no published table found.
+- pequalnp.com redirects to opengoat.com (blocked by session network); public repo rustling-inc/opengoat-checker holds only a checker stub, no circuit bounds.
