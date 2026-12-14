@@ -17,3 +17,4 @@ public import SortVsCheck.CheckerLower
 public import SortVsCheck.OneBitBetter
 public import SortVsCheck.ManyKey
 public import SortVsCheck.Margins
+public import SortVsCheck.Reduction
