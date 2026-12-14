@@ -32,5 +32,14 @@ public import SortVsCheck.Tiny.Sort22
 public import SortVsCheck.BlockZero
 public import SortVsCheck.Feebly
 public import SortVsCheck.Tiny.Check41
+public import SortVsCheck.TwoKeyLift
 public import SortVsCheck.KeyZero
 public import SortVsCheck.KeyZeroSep
+public import SortVsCheck.CheckerTwo
+public import SortVsCheck.Open
+public import SortVsCheck.Lift
+public import SortVsCheck.TwoKeyWidth
+public import SortVsCheck.Restricted.Comparison
+public import SortVsCheck.Restricted.Network
+public import SortVsCheck.Tiny.Sort22b
+public import SortVsCheck.TwoKeyFive

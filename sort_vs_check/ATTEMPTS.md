@@ -259,6 +259,79 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
 - Average case: FALSE at ε < 1/2. `fwd_not_oneWay_half`: an (n−1)-gate attacker (guess x_{n−1} := y_{n−1}, then chain) inverts `fwd n`
   on exactly half the inputs. Only the worst-case statement ε = 1 − 2^{−n} holds (`spider_isOneWay_worstCase`).
 
+## Two keys, slope above 4 (lead/two-key, 2026-12-14)
+
+- PROVED `two_key_lower_bound_4w1` (TwoKeyLift.lean): 4w − 1 for w ≥ 2, from `sort22_N` (7 classes) via `two_key_lower_bound_of_base`
+  (any class-count base `TwoKeyN w₀ B` ⇒ B + 4(w − w₀)). A base sort(2,2) ≥ 9 (class count) would give 4w + 1.
+- Data (data/twokey/README.md, README_w3.md; numeric, not proofs):
+  - Menu of sorter-preserving restrictions (brute-force verified): Z(j,c) layer := (c,c); identifications a_j=b_j:=u; duplication
+    a_j:=a_k, b_j:=b_k valid ONLY for k < j or k = j+1 (j < k, k > j+1 fails: a middle bit decides first); negated duplication for j > k.
+  - Minimal sort(2,2) (165 circuits): one top-bit fixing kills 5 and leaves 4 classes on 163–164 of 165. Base-case target:
+    "top-bit fixing kills ≥ 5 or residual ≥ 5".
+  - Adaptive menu ("some item kills ≥ 5"): no refutation. w=2 exact SAT: every family with ≤ 11 gates has an item killing ≥ 6.
+    w=3,4 annealing (N ≈ 17–40): smallest max-kill 7; D/Dn items alone can be held to 4, Z and EQ items cannot. SAT at w=3 timed out (s=11,12,13: unknown).
+  - Functional substitutions a_j=b_j:=h⊕c (h a wire): on available masked families (n=3,4) worse than best constant; on natural circuits ≤ +1.
+  - Repo masked builders (blockzero, kadv) cannot build n=2 sorters. No n=2 family resisting the adaptive menu is known.
+- Theory note: for a middle layer j, Z(j,0) applied as a_j := 0 then b_j := 0 gives only 1 + 2 robust kills: L_j|a_j=0 = b_j ∧ [b' < a'] can itself be
+  the first gate reading b_j. The top layer is better because AND/OR die at the first fixing (step4: 4 kills).
+## Column w = 2 closed for all n (CheckerTwo.lean, lead/k2-column, 2026-12-14). PROVED
+
+- Reduction: key i = (h_i, l_i), t_i = l_i && !l_{i+1}. Then k_i ≤ k_{i+1} iff the 1-bit sequence
+  (h_i, h_i ⊕ t_i, h_{i+1}) is sorted (also with h_{i+1} ⊕ t_i in the middle). t_{i-1} && t_i = false always,
+  so an internal h_i between h_i ⊕ t_{i-1} and h_i ⊕ t_i can be dropped:
+  k_{i-1} ≤ k_i ≤ k_{i+1} iff (h_{i-1}, h_i ⊕ t_{i-1}, h_i ⊕ t_i, h_{i+1}) is sorted. 9 gates for two comparisons.
+- `CheckerTwo.exists_checker_B2_two`: checker with size + n % 2 ≤ 5n − 5 (5n − 6 odd n, 5n − 5 even n), n ≥ 2.
+  New data point: check(3,2) ≤ 9 (check32 had 10; SAT at 8 timed out at 2 min, so 9 is not known optimal).
+- `CheckerTwo.margin_two_bit` (n ≥ 3): every sorter ≥ checker + 2 + n % 2 (with `BlockZero.sorter_bound` 5n − 3).
+- `CheckerTwo.strictSeparation_two_bit`, `CheckerTwo.strictSeparation_one_two`: ∀ n ≥ 2, StrictSeparation n 1 ∧ StrictSeparation n 2.
+- Dead ends on the way (data/k2/): a uniform left-to-right step with a 2-bit state equal to (dead | alive with h = 0 | alive with h = 1)
+  needs > 5 gates per step (SAT UNSAT at 3, 4, 5); 2-bit states depending on the last two keys: 5-gate step not found
+  (timeouts, so unknown). Direct SAT for check(4,2) at 14–16 gates timed out (unknown).
+- Does not extend as is to w ≥ 3: there T_i = [low_i > low_{i+1}] for (w−1)-bit lows, and T_{i-1}, T_i can both hold.
+- w ≥ 3 probe (data/kw/, brute force n ≤ 4, w ≤ 3): the reduction itself holds (T_i = [L_i > L_{i+1}] strict comparator on the low
+  w−1 bits, x_i = h_i ⊕ T_i), but it costs exactly the generic (n−1)(4w−3)+(n−2). The exact replacement for dropping h_i when T_{i-1}, T_i
+  can both hold needs a 5-gate gadget (2–4 refuted by exhaustive search), a net loss of 1 per dropped key. Not tried: sharing carry
+  chains of adjacent comparators directly, exact synthesis at (3,3).
+
+## Route B (sort(4,1) ≥ 10 kernel-checked): measured, not done (data/b41/, 2026-12-14)
+
+- C++ exhaustive search (`sfix.cpp`): no chain of ≤ 9 normalised gate classes contains nrm(T1..T4) of 4 variables; nodes 940 / 33k /
+  1.41M / 72.7M at lengths 6/7/8/9 (54 s); length 10 finds the sorting network. Cross-checked by a set-based BFS with S4 reduction
+  (`bfs.cpp`, `bfs2.cpp`: 140k states at depth 5). These are C++ runs, NOT Lean proofs.
+- Lean `decide +kernel` estimate: Check41's search is ~10^6 primitive ops; length 9 here is ~10^9–10^10, so ~4 orders too slow.
+- On the 10-gate network every restriction x_i := c kills exactly 4 classes; the induction step only guarantees 3, so the base needs a
+  4-kill lemma or a certificate (depth-4 state list, ~22k states with symmetry, likely still too slow). Not pursued: route A closed w = 2.
+
+## Statement change: open separation narrowed (Open.lean, 2026-12-14)
+
+- OLD (Margins.lean:65, `sorry`): `strictSeparation_all : ∀ n w, 2 ≤ n → 1 ≤ w → StrictSeparation n w`.
+- NEW: `strictSeparation_open : ∀ n w, 3 ≤ n → 3 ≤ w → StrictSeparation n w` (`sorry`, SortVsCheck/Open.lean:17), and
+  `strictSeparation_all` (same statement as before) is now PROVED from it plus the proved cells w = 1, w = 2, n = 2.
+- Why: w = 2 is now proved for all n (CheckerTwo), so the one `sorry` covered cells that are no longer open. The overall claim is
+  unchanged; only the open part is stated precisely. `strictSeparation_all` moved after CheckerTwo for imports.
+
+## PARKED: average-case one-bit sorting (data/avg/, 2026-12-14; stopped by owner: worst case only)
+
+- MaxSAT tables (`data/avg/maxsat.py`, `table45.txt`; 2-min cap) give the best number of inputs a size-s circuit handles correctly.
+  Sort, n=3: 4,4,6,6,7,7,8 (s=0..6); n=4: 5,6,8,8,10,10 (s=0..5); n=5: 6,8,12,13 (s=0..3). Checker (uniform and balanced) in table45.txt.
+- Face argument (paper only, NOT in Lean): if C sorts every input of an m-face, the restricted gate family is SL with all m
+  thresholds, so size ≥ 3m−3. Faces with a fixed coordinate set partition the cube, so < 2^{n−m} failing inputs ⇒ size ≥ 3m−3.
+  ε reached is only 2^{−m}: exponentially small. Class counting itself does not survive partial correctness.
+## Two keys, slope above 4 (lead/two-key, 2026-12-14)
+
+- PROVED `two_key_lower_bound_4w1` (TwoKeyLift.lean): 4w − 1 for w ≥ 2, from `sort22_N` (7 classes) via `two_key_lower_bound_of_base`
+  (any class-count base `TwoKeyN w₀ B` ⇒ B + 4(w − w₀)). A base sort(2,2) ≥ 9 (class count) would give 4w + 1.
+- Data (data/twokey/README.md, README_w3.md; numeric, not proofs):
+  - Menu of sorter-preserving restrictions (brute-force verified): Z(j,c) layer := (c,c); identifications a_j=b_j:=u; duplication
+    a_j:=a_k, b_j:=b_k valid ONLY for k < j or k = j+1 (j < k, k > j+1 fails: a middle bit decides first); negated duplication for j > k.
+  - Minimal sort(2,2) (165 circuits): one top-bit fixing kills 5 and leaves 4 classes on 163–164 of 165. Base-case target:
+    "top-bit fixing kills ≥ 5 or residual ≥ 5".
+  - Adaptive menu ("some item kills ≥ 5"): no refutation. w=2 exact SAT: every family with ≤ 11 gates has an item killing ≥ 6.
+    w=3,4 annealing (N ≈ 17–40): smallest max-kill 7; D/Dn items alone can be held to 4, Z and EQ items cannot. SAT at w=3 timed out (s=11,12,13: unknown).
+  - Functional substitutions a_j=b_j:=h⊕c (h a wire): on available masked families (n=3,4) worse than best constant; on natural circuits ≤ +1.
+  - Repo masked builders (blockzero, kadv) cannot build n=2 sorters. No n=2 family resisting the adaptive menu is known.
+- Theory note: for a middle layer j, Z(j,0) applied as a_j := 0 then b_j := 0 gives only 1 + 2 robust kills: L_j|a_j=0 = b_j ∧ [b' < a'] can itself be
+  the first gate reading b_j. The top layer is better because AND/OR die at the first fixing (step4: 4 kills).
 ## k8-column lead (2026-12-14): key zeroing, masking cap, adaptive restrictions
 
 - PROVED (KeyZero.lean, standard axioms): `sl_key_zero` — zeroing the last key of an SL family containing a sorter of

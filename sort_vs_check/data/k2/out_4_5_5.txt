@@ -1,0 +1,1 @@
+Gs,Gi,Gf,SB 4 5 5 2 UNSAT
