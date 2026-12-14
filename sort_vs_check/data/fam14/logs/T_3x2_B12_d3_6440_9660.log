@@ -2739,3 +2739,10 @@ chunk 9176 RESULT n=3 w=2 B=12 nodes=1088991 found=0 best=-1 splitcount=38630 ti
 chunk 9178 RESULT n=3 w=2 B=12 nodes=1089234 found=0 best=-1 splitcount=38630 time=4.98s
 chunk 9179 RESULT n=3 w=2 B=12 nodes=390915 found=0 best=-1 splitcount=38630 time=5.03s
 chunk 9180 RESULT n=3 w=2 B=12 nodes=392223 found=0 best=-1 splitcount=38630 time=5.22s
+chunk 9181 RESULT n=3 w=2 B=12 nodes=402779 found=0 best=-1 splitcount=38630 time=5.52s
+chunk 9182 RESULT n=3 w=2 B=12 nodes=376614 found=0 best=-1 splitcount=38630 time=5.22s
+chunk 9183 RESULT n=3 w=2 B=12 nodes=378448 found=0 best=-1 splitcount=38630 time=4.90s
+chunk 9184 RESULT n=3 w=2 B=12 nodes=307738 found=0 best=-1 splitcount=38630 time=4.73s
+chunk 9185 RESULT n=3 w=2 B=12 nodes=359295 found=0 best=-1 splitcount=38630 time=2.90s
+chunk 9186 RESULT n=3 w=2 B=12 nodes=377228 found=0 best=-1 splitcount=38630 time=3.29s
+chunk 9189 RESULT n=3 w=2 B=12 nodes=293466 found=0 best=-1 splitcount=38630 time=2.97s
