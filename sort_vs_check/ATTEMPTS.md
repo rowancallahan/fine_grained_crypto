@@ -333,3 +333,11 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   `gsearch_sound`) then has 22 nodes for the whole family (`main0`, `main2`).
 - Why not 9: needs rigidity for <= 5-class families (436k nodes and 59-class lists per (variable, constant), ~12 min kernel each, 4 cases) plus a
   budget-2 main search (~3k nodes in C++). Not built.
+
+## sort(2,2) >= 9 by the Sort22c route: measured, not built (data/twokey22/k8.cpp, rig5.cpp, rfU.py)
+
+- K = 8 gives N(S|c) <= 5. Case N(S|c) = 4: fine (budget 2 dead gates per constant, 9-class lists: ~5.1k leaf nodes in C++).
+- Case N(S|c) = 5 (the `|KSet| = 3` thin-top case): a 5-class restricted family may be a 4-class cover plus ANY extra gate, so rigidity is weak:
+  class lists have 59 codes, rigidity search itself is 436k nodes per (variable, constant), and the main search has 1.4M (no exception) to 2.6M
+  (one extra class per constant) leaf nodes. Kernel cost ~1e6 nodes ~ hours and tens of GB; key-swap / complement symmetry only cuts the
+  rigidity searches, not the main search. Not built.
