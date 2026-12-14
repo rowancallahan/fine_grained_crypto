@@ -1,0 +1,3 @@
+chunk 30601 RESULT n=3 w=2 B=12 nodes=325164 found=0 best=-1 splitcount=38630 time=5.60s
+chunk 30602 RESULT n=3 w=2 B=12 nodes=348117 found=0 best=-1 splitcount=38630 time=6.49s
+chunk 30603 RESULT n=3 w=2 B=12 nodes=382297 found=0 best=-1 splitcount=38630 time=7.52s
