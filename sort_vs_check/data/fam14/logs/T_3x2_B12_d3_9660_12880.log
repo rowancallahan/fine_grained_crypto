@@ -2649,3 +2649,5 @@ chunk 12308 RESULT n=3 w=2 B=12 nodes=516104 found=0 best=-1 splitcount=38630 ti
 chunk 12307 RESULT n=3 w=2 B=12 nodes=601244 found=0 best=-1 splitcount=38630 time=10.92s
 chunk 12311 RESULT n=3 w=2 B=12 nodes=557365 found=0 best=-1 splitcount=38630 time=7.48s
 chunk 12310 RESULT n=3 w=2 B=12 nodes=535782 found=0 best=-1 splitcount=38630 time=9.96s
+chunk 12309 RESULT n=3 w=2 B=12 nodes=557929 found=0 best=-1 splitcount=38630 time=11.09s
+chunk 12312 RESULT n=3 w=2 B=12 nodes=631321 found=0 best=-1 splitcount=38630 time=12.43s
