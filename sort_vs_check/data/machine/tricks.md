@@ -20,7 +20,7 @@ verified for n ≥ 9. Bold = best trick and it beats both network columns.
 | (d) | bucket/counting over values: per key unary decode [k ≥ v] (≈2·2^w), per v a 1-bit counting sorter on the n indicators, output bit = ⊕ of thresholds (monotone-sequence parity) | (2^w−1)·(≈6n sorter + 2n decode) + 2n·2^w ≈ c_w·2^w·n, c_w ≈ 6.2, 8.1, 9.3, 9.9, 10.3 for w = 2..6 (slope n=64→128) |
 | (e) | rank-and-route: n(n−1)/2 comparisons (4w−3 each), per-key thermometer of rank (1-bit sorter on n−1 bits), one-hot decode, selector routing | n(n−1)/2·(4w−3) + n·S₁(n−1) + n² + 2n²w ≈ 4n²w |
 | (f) | MSB-first radix, oblivious: pass t partitions *within groups* (position-wise group-equality flags, counters reset at group boundaries); only bits ≥ t are routed (prefix bits are already fixed per position) | ≈ n²(w² + 5.5w) at n=16: half the routing of LSD |
-| (g) | tried within (d)/(e): thermometer-per-value = (d) at w=1 equals (b) gate for gate | – |
+| (g) | no further literature trick built; note (d) at w=1 is gate-for-gate (b) | – |
 
 Beneš / other permutation-network routing was **not implemented**: the data path alone costs ≈ (2log₂n−1)(n/2)·4w gates
 (n=16: 224w vs ≈ 512w for selectors), but the switch settings of a stable-partition permutation need a control
@@ -193,10 +193,9 @@ counts at n=16; they include a few constant gates the simplifier removes):
 - **w = 4:** bucket beats Batcher only for n ≥ 24 and stays above LB (1.7× at n=128). Extrapolating its ≈148n slope
   against LB ≈ 15·n(log₂n−1.44), the crossing is near n ≈ 3000 (**extrapolation, not built**).
 - **w ≥ 5 (all of 8, 16):** nothing beats LB. Bucket costs ∝ 2^w·n (w=6, n=128: 83k vs LB 16k). Rank-route (e) ≈ 4n²w
-  is ≥ 3.8× LB already at n=16 (w=16: 16696 vs 2835 → 5.9×) and grows linearly in n. Both radix sorts are Θ(n²w²)
+  is ≥ 5.9× LB already at n=16 (w=16: 16696 vs 2835) and grows linearly in n. Both radix sorts are Θ(n²w²)
   with selector routing, far worse. Batcher itself is 2.4× LB at (16,16).
-- Within n ≤ 16 no trick beats LB for w ≥ 2; for w ≥ 3 not even the best-known-count network column except bucket at
-  w = 3 (n ≥ 9) and rank-route only loses by 1.3–2.8×.
+- Summary for n ≤ 16: no trick beats LB for w ≥ 2; tricks beat the best-known-count network only for w=1 (n ≥ 5), w=2 (n ≥ 5), w=3 (n ≥ 9), all via (b)/(d).
 
 **Does any trick get within a constant factor of the checker for w ≥ log₂ n?** No. Over all cells with w ≥ ⌈log₂ n⌉,
 the best (trick or network) ÷ checker rises from 1.8 (n=2) to 7.2 (n=15/16, w=4/8/16). Batcher already has a
