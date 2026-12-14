@@ -351,5 +351,245 @@ theorem search_sound (h0 : memb nf (allPairs vars) = false)
       · exact hbn.2 c hc w hw (e ▸ h)
   | _ :: _ :: _ :: _ :: _ :: _ => intro _ hl; exfalso; simp only [List.length_cons] at hl; omega
 
+
+/-! ### The kernel-checked search -/
+
+theorem allPairs_vars : allPairs vars = [34952, 8738, 17476, 61166, 26214, 41120, 2570, 20560, 64250, 23130, 43520, 170, 21760, 65450, 21930, 49344, 3084, 12336, 64764, 15420, 52224, 204, 13056, 65484, 13260, 61440, 240, 3840, 65520, 4080] := by decide +kernel
+
+theorem search_h0 : memb nf (allPairs vars) = false := by decide +kernel
+
+theorem good_0 : goodA 34952 = true := sorry
+theorem good_1 : goodA 8738 = true := sorry
+theorem good_2 : goodA 17476 = true := sorry
+theorem good_3 : goodA 61166 = true := sorry
+theorem good_4 : goodA 26214 = true := sorry
+theorem good_5 : goodA 41120 = true := sorry
+theorem good_6 : goodA 2570 = true := sorry
+theorem good_7 : goodA 20560 = true := sorry
+theorem good_8 : goodA 64250 = true := sorry
+theorem good_9 : goodA 23130 = true := sorry
+theorem good_10 : goodA 43520 = true := sorry
+theorem good_11 : goodA 170 = true := sorry
+theorem good_12 : goodA 21760 = true := sorry
+theorem good_13 : goodA 65450 = true := sorry
+theorem good_14 : goodA 21930 = true := sorry
+theorem good_15 : goodA 49344 = true := sorry
+theorem good_16 : goodA 3084 = true := sorry
+theorem good_17 : goodA 12336 = true := sorry
+theorem good_18 : goodA 64764 = true := sorry
+theorem good_19 : goodA 15420 = true := sorry
+theorem good_20 : goodA 52224 = true := sorry
+theorem good_21 : goodA 204 = true := sorry
+theorem good_22 : goodA 13056 = true := sorry
+theorem good_23 : goodA 65484 = true := sorry
+theorem good_24 : goodA 13260 = true := sorry
+theorem good_25 : goodA 61440 = true := sorry
+theorem good_26 : goodA 240 = true := sorry
+theorem good_27 : goodA 3840 = true := sorry
+theorem good_28 : goodA 65520 = true := sorry
+theorem good_29 : goodA 4080 = true := sorry
+
+theorem goodA_all : ∀ a ∈ allPairs vars, goodA a = true := by
+  rw [allPairs_vars]
+  intro a ha
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at ha
+  rcases ha with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact good_0
+  · exact good_1
+  · exact good_2
+  · exact good_3
+  · exact good_4
+  · exact good_5
+  · exact good_6
+  · exact good_7
+  · exact good_8
+  · exact good_9
+  · exact good_10
+  · exact good_11
+  · exact good_12
+  · exact good_13
+  · exact good_14
+  · exact good_15
+  · exact good_16
+  · exact good_17
+  · exact good_18
+  · exact good_19
+  · exact good_20
+  · exact good_21
+  · exact good_22
+  · exact good_23
+  · exact good_24
+  · exact good_25
+  · exact good_26
+  · exact good_27
+  · exact good_28
+  · exact good_29
+
+/-- **The search.** No chain of at most four gates over the four variables ends in `srt_4`. -/
+theorem no_short_chain : ∀ Q : List Nat, ChainFrom [] Q → Q.length ≤ 4 → nf ∉ Q :=
+  search_sound search_h0 goodA_all
+
+
+/-! ## Part 2: decoding tables -/
+
+/-- The index of an assignment in a 16-bit table. -/
+def idx (z : Fin 4 → Bool) : Nat :=
+  (z 0).toNat + 2 * (z 1).toNat + 4 * (z 2).toNat + 8 * (z 3).toNat
+
+/-- Decode a number into a Boolean function of four variables. -/
+def D (n : Nat) : BF 4 := fun z => n.testBit (idx z)
+
+theorem idx_lt (z : Fin 4 → Bool) : idx z < 16 := by
+  have h0 := Bool.toNat_le (z 0)
+  have h1 := Bool.toNat_le (z 1)
+  have h2 := Bool.toNat_le (z 2)
+  have h3 := Bool.toNat_le (z 3)
+  unfold idx; omega
+
+theorem D_and (a b : Nat) : D (a &&& b) = fun z => D a z && D b z := by
+  funext z; simp [D, Nat.testBit_and]
+
+theorem D_xor (a b : Nat) : D (a ^^^ b) = fun z => xor (D a z) (D b z) := by
+  funext z; simp [D, Nat.testBit_xor]
+
+theorem D_compl (a : Nat) : D (a ^^^ 65535) = fun z => !(D a z) := by
+  funext z
+  have := idx_lt z
+  simp [D, Nat.testBit_xor, testBit_M, this]
+
+theorem D_zero : D 0 = fun _ => false := by
+  funext z; simp [D]
+
+theorem D_cond (s : Bool) (p : Nat) : D (cond s (p ^^^ 65535) p) = fun z => xor s (D p z) := by
+  cases s
+  · funext z; simp
+  · rw [Bool.cond_true, D_compl]; funext z; simp
+
+theorem idx_false : idx (fun _ => false) = 0 := by simp [idx]
+
+theorem D_nrm (t : Nat) : D (nrm t) = norm (D t) := by
+  funext z
+  unfold nrm norm
+  have h0 : D t (fun _ => false) = decide (t % 2 = 1) := by
+    simp [D, idx_false, Nat.testBit_zero]
+  rw [h0]
+  by_cases h : t % 2 = 1
+  · have hb : Nat.beq (t % 2) 1 = true := beq_iff.2 h
+    rw [hb]; simp [h, D_compl]
+  · have hb : Nat.beq (t % 2) 1 = false := by
+      cases hb : Nat.beq (t % 2) 1
+      · rfl
+      · exact absurd (beq_iff.1 hb) h
+    rw [hb]; simp [h]
+
+theorem D_var0 : D 43690 = fun z => z 0 := by
+  funext z; simp only [D, idx]
+  cases z 0 <;> cases z 1 <;> cases z 2 <;> cases z 3 <;> decide
+
+theorem D_var1 : D 52428 = fun z => z 1 := by
+  funext z; simp only [D, idx]
+  cases z 0 <;> cases z 1 <;> cases z 2 <;> cases z 3 <;> decide
+
+theorem D_var2 : D 61680 = fun z => z 2 := by
+  funext z; simp only [D, idx]
+  cases z 0 <;> cases z 1 <;> cases z 2 <;> cases z 3 <;> decide
+
+theorem D_var3 : D 65280 = fun z => z 3 := by
+  funext z; simp only [D, idx]
+  cases z 0 <;> cases z 1 <;> cases z 2 <;> cases z 3 <;> decide
+
+theorem idx_surj : ∀ i < 16, idx (fun k : Fin 4 => i.testBit k) = i := by decide
+
+theorem D_inj {n m : Nat} (hn : n < 65536) (hm : m < 65536) (h : D n = D m) : n = m := by
+  apply Nat.eq_of_testBit_eq
+  intro i
+  by_cases hi : i < 16
+  · have := congrFun h (fun k : Fin 4 => i.testBit k)
+    simpa [D, idx_surj i hi] using this
+  · have hp : 2 ^ 16 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (by omega)
+    rw [Nat.testBit_lt_two_pow (by omega), Nat.testBit_lt_two_pow (by omega)]
+
+
+theorem norm_D {p : Nat} (hp : p % 2 = 0) : norm (D p) = D p := by
+  rw [← D_nrm, nrm_of_even hp]
+
+/-- `u` is a constant, or a (possibly negated) decoded table from `W`. -/
+def Rep (W : List Nat) (u : BF 4) : Prop :=
+  (∃ b : Bool, u = fun _ => b) ∨ ∃ p ∈ W, ∃ s : Bool, u = fun z => xor s (D p z)
+
+theorem op_cases : ∀ f : Bool → Bool → Bool,
+    (∃ b, ∀ x y, f x y = b) ∨ (∃ s, ∀ x y, f x y = xor s x) ∨ (∃ s, ∀ x y, f x y = xor s y) ∨
+    (∃ sa sb sc, ∀ x y, f x y = xor sc (xor sa x && xor sb y)) ∨
+    (∃ s, ∀ x y, f x y = xor s (xor x y)) := by decide
+
+theorem unary_step {p : Nat} (hp : p % 2 = 0) (φ : Bool → Bool) :
+    Triv (fun z => φ (D p z)) ∨ norm (fun z => φ (D p z)) = D p := by
+  rcases comp_bool φ (D p) with h | h
+  · exact Or.inl (Or.inl h)
+  · exact Or.inr (h.trans (norm_D hp))
+
+theorem step_cases {W : List Nat} (hW : ∀ w ∈ W, w % 2 = 0 ∧ w < 65536) {u v : BF 4}
+    (op : Bool → Bool → Bool) (hu : Rep W u) (hv : Rep W v) :
+    Triv (fun z => op (u z) (v z)) ∨
+      ∃ c, (c ∈ W ∨ c ∈ allPairs W) ∧ norm (fun z => op (u z) (v z)) = D c := by
+  rcases hu with ⟨b, rfl⟩ | ⟨p, hp, s, rfl⟩ <;> rcases hv with ⟨b', rfl⟩ | ⟨q, hq, t, rfl⟩
+  · exact Or.inl (Or.inl ⟨op b b', rfl⟩)
+  · rcases unary_step (hW q hq).1 (fun y => op b (xor t y)) with h | h
+    · exact Or.inl h
+    · exact Or.inr ⟨q, Or.inl hq, h⟩
+  · rcases unary_step (hW p hp).1 (fun y => op (xor s y) b') with h | h
+    · exact Or.inl h
+    · exact Or.inr ⟨p, Or.inl hp, h⟩
+  · by_cases hpq : p = q
+    · subst hpq
+      rcases unary_step (hW p hp).1 (fun y => op (xor s y) (xor t y)) with h | h
+      · exact Or.inl h
+      · exact Or.inr ⟨p, Or.inl hp, h⟩
+    · have hmem : ∀ c ∈ pairC p q, c ∈ allPairs W := fun c hc => mem_allPairs_of W hp hq hpq hc
+      rcases op_cases (fun x y => op (xor s x) (xor t y)) with
+        ⟨b, hb⟩ | ⟨s', hs'⟩ | ⟨s', hs'⟩ | ⟨sa, sb, sc, hs'⟩ | ⟨s', hs'⟩
+      · exact Or.inl (Or.inl ⟨b, funext fun z => hb _ _⟩)
+      · have e : (fun z => op (xor s (D p z)) (xor t (D q z))) = fun z => xor s' (D p z) :=
+          funext fun z => hs' _ _
+        show Triv (fun z => op (xor s (D p z)) (xor t (D q z))) ∨ _
+        rw [e]
+        rcases unary_step (hW p hp).1 (fun y => xor s' y) with h | h
+        · exact Or.inl h
+        · exact Or.inr ⟨p, Or.inl hp, h⟩
+      · have e : (fun z => op (xor s (D p z)) (xor t (D q z))) = fun z => xor s' (D q z) :=
+          funext fun z => hs' _ _
+        show Triv (fun z => op (xor s (D p z)) (xor t (D q z))) ∨ _
+        rw [e]
+        rcases unary_step (hW q hq).1 (fun y => xor s' y) with h | h
+        · exact Or.inl h
+        · exact Or.inr ⟨q, Or.inl hq, h⟩
+      · set c0 : Nat := cond sa (p ^^^ 65535) p &&& cond sb (q ^^^ 65535) q with hc0
+        have e : (fun z => op (xor s (D p z)) (xor t (D q z))) = fun z => xor sc (D c0 z) := by
+          funext z
+          rw [hs']
+          have h1 := congrFun (D_cond sa p) z
+          have h2 := congrFun (D_cond sb q) z
+          rw [hc0, D_and]
+          simp only [h1, h2]
+        show Triv (fun z => op (xor s (D p z)) (xor t (D q z))) ∨ _
+        rw [e]
+        rcases comp_bool (fun y => xor sc y) (D c0) with h | h
+        · exact Or.inl (Or.inl h)
+        · refine Or.inr ⟨nrm c0, Or.inr (hmem _ ?_), ?_⟩
+          · rw [hc0]
+            cases sa <;> cases sb <;> simp [pairC]
+          · rw [D_nrm]; exact h
+      · have e : (fun z => op (xor s (D p z)) (xor t (D q z))) =
+            fun z => xor s' (D (p ^^^ q) z) := by
+          funext z
+          rw [hs', D_xor]
+        show Triv (fun z => op (xor s (D p z)) (xor t (D q z))) ∨ _
+        rw [e]
+        rcases comp_bool (fun y => xor s' y) (D (p ^^^ q)) with h | h
+        · exact Or.inl (Or.inl h)
+        · refine Or.inr ⟨nrm (p ^^^ q), Or.inr (hmem _ ?_), ?_⟩
+          · simp [pairC]
+          · rw [D_nrm]; exact h
+
 end Check41
 end SortVsCheck

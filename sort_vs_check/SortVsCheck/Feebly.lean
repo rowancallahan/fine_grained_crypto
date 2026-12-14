@@ -653,4 +653,430 @@ theorem feebly_ratio (n : ℕ) (hn : 44 ≤ n) :
   have := inverse_size_ge G hG
   omega
 
+/-! # Second family: the spider. Forward `n + o(n)`, inverse `2n - o(n)`
+
+Parameters: `n` bits, leg length `d ≥ 1`. Vertex `0` is the root; the vertices `1 … n-1` are
+cut into legs `{1..d}, {d+1..2d}, …` (the last leg may be shorter). The parent of `v ≥ 1` is
+`0` if `v` starts a leg and `v - 1` otherwise.
+
+* `y_v = x_v ⊕ x_{parent v}` for `v ≥ 1`;
+* `y_0 = x_0 ⊕ ⨁_{legs i} (x_0 ⊕ x_{e_i})`, where `e_i` is the last vertex of leg `i`.
+
+Inverse: `x_v = ⨁ { y_j : j is not on the path from the root to v }` (the root index `0` is
+never on a path). Every row of the inverse matrix has at least `n - d` ones, and rows `v` and
+`parent v` differ exactly in column `v`, so the rows form a `Chain` with anchor `0`.
+-/
+
+instance : Std.Commutative Bool.xor := ⟨Bool.xor_comm⟩
+instance : Std.Associative Bool.xor := ⟨Bool.xor_assoc⟩
+
+/-- Parent of `v` in the spider with leg length `d` (the root is its own parent). -/
+def par (d : ℕ) {n : ℕ} (v : Fin n) : Fin n :=
+  if (v.val - 1) % d = 0 then ⟨0, v.pos⟩ else ⟨v.val - 1, by have := v.isLt; omega⟩
+
+/-- Last vertex of leg `i`. -/
+def legEnd (n d : ℕ) (hn : 0 < n) (i : ℕ) : Fin n := ⟨min ((i + 1) * d) (n - 1), by omega⟩
+
+/-- The spider map. -/
+def spider (n d : ℕ) (x : Fin n → Bool) : Fin n → Bool := fun v =>
+  if v.val = 0 then
+    (Finset.range ((n - 2) / d + 1)).fold Bool.xor (x v)
+      (fun i => xor (x v) (x (legEnd n d v.pos i)))
+  else xor (x v) (x (par d v))
+
+/-- Row `v` of the inverse matrix of the spider: column `j` is set iff `j` is not on the path
+from the root to `v`, i.e. unless `1 ≤ j ≤ v` and `j`, `v` are in the same leg. -/
+def srow (n d : ℕ) (v : Fin n) : Fin n → Bool := fun j =>
+  !decide (1 ≤ j.val ∧ j.val ≤ v.val ∧ (j.val - 1) / d = (v.val - 1) / d)
+
+/-- The inverse of the spider map. -/
+def sinv (n d : ℕ) (y : Fin n → Bool) : Fin n → Bool := fun v => lin (srow n d v) y
+
+/-! ### Tests on small cases -/
+
+example : ∀ x : Fin 2 → Bool, spider 2 1 x = ![x 1, xor (x 1) (x 0)] := by decide
+example : ∀ x : Fin 3 → Bool,
+    spider 3 1 x = ![xor (xor (x 0) (x 1)) (x 2), xor (x 1) (x 0), xor (x 2) (x 0)] := by decide
+example : ∀ x : Fin 3 → Bool, spider 3 2 x = ![x 2, xor (x 1) (x 0), xor (x 2) (x 1)] := by decide
+example : ∀ x : Fin 2 → Bool, sinv 2 1 (spider 2 1 x) = x := by decide
+example : ∀ x : Fin 3 → Bool, sinv 3 1 (spider 3 1 x) = x := by decide
+example : ∀ x : Fin 3 → Bool, sinv 3 2 (spider 3 2 x) = x := by decide
+example : ∀ y : Fin 3 → Bool, spider 3 1 (sinv 3 1 y) = y := by decide
+
+/-! ### Arithmetic of legs -/
+
+theorem path_root {d v j : ℕ} (hmod : (v - 1) % d = 0) (hv : 1 ≤ v) :
+    (1 ≤ j ∧ j ≤ v ∧ (j - 1) / d = (v - 1) / d) ↔ j = v := by
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    have a := Nat.div_add_mod (v - 1) d
+    have b := Nat.mul_div_le (j - 1) d
+    rw [hmod] at a
+    rw [h3] at b
+    omega
+  · rintro rfl
+    exact ⟨hv, le_rfl, rfl⟩
+
+theorem path_step {d v j : ℕ} (hmod : (v - 1) % d ≠ 0) :
+    (1 ≤ j ∧ j ≤ v ∧ (j - 1) / d = (v - 1) / d) ↔
+      (j = v ∨ (1 ≤ j ∧ j ≤ v - 1 ∧ (j - 1) / d = (v - 1 - 1) / d)) := by
+  have hv2 : 2 ≤ v := by
+    by_contra hc
+    have : v - 1 = 0 := by omega
+    simp [this] at hmod
+  have e : (v - 1) / d = (v - 1 - 1) / d := by
+    obtain ⟨a, ha⟩ : ∃ a, v - 1 = a + 1 := ⟨v - 2, by omega⟩
+    have hnd : ¬ d ∣ a + 1 := by
+      rw [Nat.dvd_iff_mod_eq_zero, ← ha]; exact hmod
+    rw [ha, Nat.add_sub_cancel, Nat.succ_div]
+    simp [hnd]
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    by_cases hjv : j = v
+    · exact Or.inl hjv
+    · exact Or.inr ⟨h1, by omega, h3.trans e⟩
+  · rintro (rfl | ⟨h1, h2, h3⟩)
+    · exact ⟨by omega, le_rfl, rfl⟩
+    · exact ⟨h1, by omega, h3.trans e.symm⟩
+
+theorem path_short {d v j : ℕ} (hd : 0 < d) (h : (j - 1) / d = (v - 1) / d) (h1 : 1 ≤ j) :
+    v < j + d := by
+  have a := Nat.lt_mul_div_succ (v - 1) hd
+  have b := Nat.mul_div_le (j - 1) d
+  rw [← h, Nat.mul_add, Nat.mul_one] at a
+  omega
+
+theorem legEnd_div {n d i : ℕ} (hd : 0 < d) (hn : 2 ≤ n) (hi : i ≤ (n - 2) / d) :
+    (min ((i + 1) * d) (n - 1) - 1) / d = i := by
+  have h1 : i * d ≤ n - 2 := (Nat.mul_le_mul_right d hi).trans (Nat.div_mul_le_self _ _)
+  apply Nat.div_eq_of_lt_le
+  · rw [Nat.succ_mul]; omega
+  · rw [Nat.succ_mul]; omega
+
+theorem end_path {n d i j : ℕ} (hd : 0 < d) (hn : 2 ≤ n) (hi : i ≤ (n - 2) / d) (hj1 : 1 ≤ j)
+    (hjn : j ≤ n - 1) :
+    (1 ≤ j ∧ j ≤ min ((i + 1) * d) (n - 1) ∧
+      (j - 1) / d = (min ((i + 1) * d) (n - 1) - 1) / d) ↔ i = (j - 1) / d := by
+  rw [legEnd_div hd hn hi]
+  constructor
+  · rintro ⟨-, -, h⟩
+    exact h.symm
+  · rintro rfl
+    refine ⟨hj1, ?_, rfl⟩
+    have a := Nat.lt_mul_div_succ (j - 1) hd
+    rw [Nat.mul_comm] at a
+    omega
+
+/-! ### `spider` and `sinv` are mutually inverse -/
+
+theorem srow_xor_par {n d : ℕ} (v : Fin n) (hv : v.val ≠ 0) (j : Fin n) :
+    xor (srow n d v j) (srow n d (par d v) j) = decide (j = v) := by
+  have hjv : (j = v) ↔ j.val = v.val := Fin.ext_iff
+  unfold par
+  split
+  · rename_i hmod
+    have h1 := path_root (j := j.val) hmod (by omega)
+    have h2 : ¬(1 ≤ j.val ∧ j.val ≤ 0 ∧ (j.val - 1) / d = (0 - 1) / d) := by omega
+    change xor (!decide (1 ≤ j.val ∧ j.val ≤ v.val ∧ (j.val - 1) / d = (v.val - 1) / d))
+      (!decide (1 ≤ j.val ∧ j.val ≤ 0 ∧ (j.val - 1) / d = (0 - 1) / d)) = _
+    rw [decide_eq_false h2]
+    by_cases hp : j = v
+    · rw [decide_eq_true hp, decide_eq_true (h1.2 (hjv.1 hp))]; rfl
+    · rw [decide_eq_false hp, decide_eq_false (fun h => hp (hjv.2 (h1.1 h)))]; rfl
+  · rename_i hmod
+    have h1 := path_step (j := j.val) hmod
+    change xor (!decide (1 ≤ j.val ∧ j.val ≤ v.val ∧ (j.val - 1) / d = (v.val - 1) / d))
+      (!decide (1 ≤ j.val ∧ j.val ≤ v.val - 1 ∧ (j.val - 1) / d = (v.val - 1 - 1) / d)) = _
+    by_cases hp : j = v
+    · have h3 : ¬(1 ≤ j.val ∧ j.val ≤ v.val - 1 ∧ (j.val - 1) / d = (v.val - 1 - 1) / d) := by
+        have := hjv.1 hp
+        omega
+      rw [decide_eq_true hp, decide_eq_true (h1.2 (Or.inl (hjv.1 hp))), decide_eq_false h3]; rfl
+    · by_cases hq : (1 ≤ j.val ∧ j.val ≤ v.val - 1 ∧ (j.val - 1) / d = (v.val - 1 - 1) / d)
+      · rw [decide_eq_false hp, decide_eq_true (h1.2 (Or.inr hq)), decide_eq_true hq]; rfl
+      · rw [decide_eq_false hp, decide_eq_false hq, decide_eq_false
+          (fun h => (h1.1 h).elim (fun e => hp (hjv.2 e)) hq)]; rfl
+
+theorem fold_lin {n : ℕ} {ι : Type} [DecidableEq ι] (s : Finset ι) (a : Fin n → Bool)
+    (b : ι → Fin n → Bool) (y : Fin n → Bool) :
+    s.fold Bool.xor (lin a y) (fun i => lin (b i) y) =
+      lin (fun j => s.fold Bool.xor (a j) (fun i => b i j)) y := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert i s hi ih =>
+    simp only [Finset.fold_insert hi]
+    rw [ih]
+    exact (lin_xor _ _ y).symm
+
+theorem fold_xor_indicator {ι : Type} [DecidableEq ι] (s : Finset ι) (b : Bool) (i0 : ι) :
+    s.fold Bool.xor b (fun i => decide (i = i0)) = xor b (decide (i0 ∈ s)) := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert i s hi ih =>
+    rw [Finset.fold_insert hi, ih]
+    by_cases h : i = i0
+    · subst h; simp [hi]
+    · have : i0 ≠ i := fun e => h e.symm
+      simp [h, this]
+
+theorem spider_sinv {n d : ℕ} (hd : 0 < d) (y : Fin n → Bool) : spider n d (sinv n d y) = y := by
+  funext v
+  unfold spider
+  split
+  · rename_i hv
+    simp only [sinv]
+    have e1 : ∀ i, xor (lin (srow n d v) y) (lin (srow n d (legEnd n d v.pos i)) y) =
+        lin (fun j => xor (srow n d v j) (srow n d (legEnd n d v.pos i) j)) y :=
+      fun i => (lin_xor _ _ y).symm
+    simp only [e1]
+    rw [fold_lin]
+    have e : (fun j : Fin n => (Finset.range ((n - 2) / d + 1)).fold Bool.xor (srow n d v j)
+        (fun i => xor (srow n d v j) (srow n d (legEnd n d v.pos i) j))) =
+        fun j => decide (j = v) := by
+      funext j
+      have hr : srow n d v j = true := by
+        simp only [srow, hv]
+        have : ¬(1 ≤ j.val ∧ j.val ≤ 0 ∧ (j.val - 1) / d = (0 - 1) / d) := by omega
+        rw [decide_eq_false this]; rfl
+      rw [hr]
+      by_cases hj : j.val = 0
+      · have hjv : j = v := Fin.ext (hj.trans hv.symm)
+        have : ∀ i ∈ Finset.range ((n - 2) / d + 1),
+            xor true (srow n d (legEnd n d v.pos i) j) = decide (i = (n - 2) / d + 1) := by
+          intro i hi
+          have hi' := Finset.mem_range.1 hi
+          have h1 : ¬(1 ≤ j.val ∧ j.val ≤ (legEnd n d v.pos i).val ∧
+              (j.val - 1) / d = ((legEnd n d v.pos i).val - 1) / d) := by omega
+          simp only [srow]
+          rw [decide_eq_false h1, decide_eq_false (by omega)]; rfl
+        rw [Finset.fold_congr this, fold_xor_indicator]
+        simp [hjv]
+      · have hjv : j ≠ v := fun e => hj (by rw [e]; exact hv)
+        have hjn := j.isLt
+        have : ∀ i ∈ Finset.range ((n - 2) / d + 1),
+            xor true (srow n d (legEnd n d v.pos i) j) = decide (i = (j.val - 1) / d) := by
+          intro i hi
+          have hi' := Finset.mem_range.1 hi
+          have h1 := end_path (i := i) (j := j.val) hd (n := n) (by omega) (by omega) (by omega)
+            (by omega)
+          change xor true (!decide (1 ≤ j.val ∧ j.val ≤ min ((i + 1) * d) (n - 1) ∧
+            (j.val - 1) / d = (min ((i + 1) * d) (n - 1) - 1) / d)) = _
+          rw [decide_eq_decide.2 h1]
+          cases decide (i = (j.val - 1) / d) <;> rfl
+        rw [Finset.fold_congr this, fold_xor_indicator]
+        have hmem : (j.val - 1) / d ∈ Finset.range ((n - 2) / d + 1) :=
+          Finset.mem_range.2 (Nat.lt_succ_of_le (Nat.div_le_div_right (by omega)))
+        simp [hmem, hjv]
+    rw [e, lin_unit]
+  · rename_i hv
+    simp only [sinv]
+    rw [← lin_xor]
+    have e : (fun j => xor (srow n d v j) (srow n d (par d v) j)) = fun j => decide (j = v) :=
+      funext fun j => srow_xor_par v hv j
+    rw [e, lin_unit]
+
+theorem spider_injective {n d : ℕ} (hd : 0 < d) : Function.Injective (spider n d) :=
+  Finite.injective_iff_surjective.2 fun y => ⟨sinv n d y, spider_sinv hd y⟩
+
+theorem sinv_spider {n d : ℕ} (hd : 0 < d) (x : Fin n → Bool) : sinv n d (spider n d x) = x :=
+  spider_injective hd (spider_sinv hd _)
+
+/-- `spider n d` is a permutation of `{0,1}^n` with inverse `sinv n d`. -/
+def spiderEquiv (n d : ℕ) (hd : 0 < d) : (Fin n → Bool) ≃ (Fin n → Bool) where
+  toFun := spider n d
+  invFun := sinv n d
+  left_inv := sinv_spider hd
+  right_inv := spider_sinv hd
+
+/-! ### Forward upper bound: `n + 1 + 2⌊(n-2)/d⌋` gates -/
+
+theorem spider_synth (n d : ℕ) :
+    Synthesis B2 (inputs n) (Set.range fun (v : Fin n) (x : Fin n → Bool) => spider n d x v)
+      (n + 1 + 2 * ((n - 2) / d)) := by
+  have hin : ∀ i : Fin n, (fun x : Fin n → Bool => x i) ∈ inputs (U := Bool) n := fun i => ⟨i, rfl⟩
+  have hop : ∀ f g : (Fin n → Bool) → Bool,
+      Synthesis B2 {f, g} {fun x => Bool.xor (f x) (g x)} 1 := fun f g => by
+    simpa using Synthesis.full_binary (Synthesis.of_mem (s := {f, g}) (by simp))
+      (Synthesis.of_mem (by simp)) Bool.xor
+  have h := Synthesis.family (I := B2) (s := inputs n)
+    (fun (v : Fin n) (x : Fin n → Bool) => spider n d x v)
+    (fun v => 1 + if v.val = 0 then 2 * ((n - 2) / d) + 1 else 0) (fun v => by
+      by_cases hv : v.val = 0
+      · have e : (fun x : Fin n → Bool => spider n d x v) = fun x =>
+            (Finset.range ((n - 2) / d + 1)).fold Bool.xor (x v)
+              (fun i => xor (x v) (x (legEnd n d v.pos i))) := by
+          funext x; simp [spider, hv]
+        rw [e]
+        have := Synthesis.finset_fold (I := B2) (s := inputs n) Bool.xor 1 hop
+          (Finset.range ((n - 2) / d + 1))
+          (f := fun i (x : Fin n → Bool) => xor (x v) (x (legEnd n d v.pos i)))
+          (cost := fun _ => 1) (seed := fun x => x v) (Synthesis.of_mem (hin v))
+          (fun i _ => ((Synthesis.of_mem (hin v)).full_binary (Synthesis.of_mem (hin _)) xor).mono
+            subset_rfl subset_rfl (by omega))
+        refine this.mono subset_rfl subset_rfl ?_
+        simp [hv]
+        omega
+      · have e : (fun x : Fin n → Bool => spider n d x v) = fun x => xor (x v) (x (par d v)) := by
+          funext x; simp [spider, hv]
+        rw [e]
+        exact ((Synthesis.of_mem (hin v)).full_binary (Synthesis.of_mem (hin _)) xor).mono
+          subset_rfl subset_rfl (by omega))
+  refine h.mono subset_rfl subset_rfl ?_
+  rw [Finset.sum_add_distrib]
+  have h1 : ∑ _k : Fin n, 1 = n := by simp
+  have h2 : ∑ v : Fin n, (if v.val = 0 then 2 * ((n - 2) / d) + 1 else 0) ≤
+      2 * ((n - 2) / d) + 1 := by
+    rw [← Finset.sum_filter, Finset.sum_const, smul_eq_mul]
+    have : (Finset.univ.filter fun v : Fin n => v.val = 0).card ≤ 1 :=
+      Finset.card_le_one.2 fun a ha b hb => by
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha hb
+        exact Fin.ext (by omega)
+    calc _ ≤ 1 * (2 * ((n - 2) / d) + 1) := Nat.mul_le_mul_right _ this
+      _ = _ := Nat.one_mul _
+  omega
+
+/-- **Forward upper bound for the spider.** -/
+theorem exists_spider_forward (n d : ℕ) :
+    ∃ F : Circuit (fullSignature 2 Bool) n n, (∀ x, F.eval B2 x = spider n d x) ∧
+      F.size ≤ n + 1 + 2 * ((n - 2) / d) := by
+  obtain ⟨F, hF, hs⟩ := (spider_synth n d).exists_circuit_outputs
+  exact ⟨F, fun x => hF x, hs⟩
+
+/-! ### Inverse lower bound: `2n - d - 3` gates -/
+
+/-- Every row of the inverse matrix of the spider has at least `n - d` ones. -/
+theorem weight_srow {n d : ℕ} (hd : 0 < d) (v : Fin n) : n - d ≤ weight (srow n d v) := by
+  have hsplit := Finset.card_filter_add_card_filter_not
+    (s := (Finset.univ : Finset (Fin n))) (fun j => srow n d v j = true)
+  have hz : (Finset.univ.filter fun j : Fin n => ¬ srow n d v j = true).card ≤ d := by
+    have := Finset.card_le_card_of_injOn (s := Finset.univ.filter fun j : Fin n =>
+        ¬ srow n d v j = true) (t := Finset.range d) (fun j => v.val - j.val) ?_ ?_
+    · simpa using this
+    · intro j hj
+      have hj' := (Finset.mem_filter.1 hj).2
+      simp only [srow, Bool.not_eq_false, decide_eq_true_eq,
+        Bool.not_eq_eq_eq_not, Bool.not_true] at hj'
+      have := path_short hd hj'.2.2 hj'.1
+      have := hj'.2.1
+      exact Finset.mem_coe.2 (Finset.mem_range.2 (show v.val - j.val < d by omega))
+    · intro j hj j' hj' e
+      have h1 := (Finset.mem_filter.1 (Finset.mem_coe.1 hj)).2
+      have h2 := (Finset.mem_filter.1 (Finset.mem_coe.1 hj')).2
+      simp only [srow, Bool.not_eq_false, decide_eq_true_eq,
+        Bool.not_eq_eq_eq_not, Bool.not_true] at h1 h2
+      have := h1.2.1
+      have := h2.2.1
+      exact Fin.ext (by simp only at e; omega)
+  simp only [Finset.card_univ, Fintype.card_fin] at hsplit
+  unfold weight
+  omega
+
+/-- The gate functions of a circuit inverting the spider form a chain with anchor `0`. -/
+theorem chain_of_spider_inverter {n d : ℕ} (hd : 0 < d) (G : Circuit (fullSignature 2 Bool) n n)
+    (h : ∀ x, G.eval B2 (spider n d x) = x) (z : Fin n) (hz : z.val = 0) :
+    Chain (gateSet G.program B2) (Finset.univ.image (srow n d)) z := by
+  have hE : ∀ y, G.eval B2 y = sinv n d y := fun y => by
+    have := h (sinv n d y)
+    rwa [spider_sinv hd] at this
+  refine ⟨sl_gateSet _ _ (fanInAtMost_two_full _), ?_, ?_, ?_⟩
+  · intro a ha
+    obtain ⟨k, -, rfl⟩ := Finset.mem_image.1 ha
+    have e : lin (srow n d k) = G.program.wireFunction B2 (G.outputs k) := by
+      funext y
+      exact (congrFun (hE y) k).symm
+    rw [e]
+    exact isWire_wireFunction _ _ _
+  · intro a ha
+    obtain ⟨k, -, rfl⟩ := Finset.mem_image.1 ha
+    have : ¬(1 ≤ z.val ∧ z.val ≤ k.val ∧ (z.val - 1) / d = (k.val - 1) / d) := by omega
+    simp only [srow]
+    rw [decide_eq_false this]; rfl
+  · intro c hc
+    have hcv : c.val ≠ 0 := fun e => hc (Fin.ext (e.trans hz.symm))
+    refine ⟨srow n d c, Finset.mem_image_of_mem _ (Finset.mem_univ _),
+      srow n d (par d c), Finset.mem_image_of_mem _ (Finset.mem_univ _), ?_, ?_⟩
+    · intro e
+      have h1 := srow_xor_par (d := d) c hcv c
+      rw [congrFun e c] at h1
+      simp at h1
+    · intro j hj
+      have h1 := srow_xor_par (d := d) c hcv j
+      rw [decide_eq_false hj] at h1
+      revert h1
+      cases srow n d c j <;> cases srow n d (par d c) j <;> simp
+
+/-- **Inverse lower bound for the spider.** Every `B₂` circuit that inverts `spider n d` on all
+inputs has at least `2n - d - 3` gates. -/
+theorem spider_inverse_size_ge {n d : ℕ} (hd : 0 < d) (G : Circuit (fullSignature 2 Bool) n n)
+    (h : ∀ x, G.eval B2 (spider n d x) = x) : 2 * n - d - 3 ≤ G.size := by
+  rcases Nat.eq_zero_or_pos n with rfl | hpos
+  · simp
+  have hch := chain_of_spider_inverter hd G h ⟨0, hpos⟩ rfl
+  have hw : ∀ a ∈ Finset.univ.image (srow n d), n - d ≤ weight a := by
+    intro a ha
+    obtain ⟨k, -, rfl⟩ := Finset.mem_image.1 ha
+    exact weight_srow hd k
+  have hc : (gateSet G.program B2).card ≤ G.size := by
+    simpa [gateSet] using (Finset.card_image_le (s := (Finset.univ : Finset (Fin G.size)))
+      (f := fun j => G.program.gateFunction B2 j))
+  by_cases hn : n - d < 2
+  · have hb := chain_bound_one n _ _ _ hch
+    have := hb.trans ((N_le_card _).trans hc)
+    omega
+  · have hb := chain_bound n (n - d - 2) (n - d) _ _ _ hch hw (by omega) (by omega)
+    have := hb.trans ((N_le_card _).trans hc)
+    omega
+
+/-! ### The gap: ratio tending to `2` -/
+
+/-- **Spider gap, general leg length.** Forward: at most `n + 1 + 2⌊(n-2)/d⌋` gates.
+Inverse: at least `2n - d - 3` gates. -/
+theorem spider_gap (n d : ℕ) (hd : 0 < d) :
+    ∃ F : Circuit (fullSignature 2 Bool) n n, (∀ x, F.eval B2 x = spider n d x) ∧
+      F.size ≤ n + 1 + 2 * ((n - 2) / d) ∧
+      ∀ G : Circuit (fullSignature 2 Bool) n n, (∀ x, G.eval B2 (spider n d x) = x) →
+        2 * n - d - 3 ≤ G.size := by
+  obtain ⟨F, hF, hs⟩ := exists_spider_forward n d
+  exact ⟨F, hF, hs, fun G hG => spider_inverse_size_ge hd G hG⟩
+
+/-- **Spider gap with `d = ⌊√n⌋`.** Forward at most `n + 2√n + 5` gates, inverse at least
+`2n - √n - 3` gates. -/
+theorem spider_gap_sqrt (n : ℕ) (hn : 1 ≤ n) :
+    ∃ F : Circuit (fullSignature 2 Bool) n n, (∀ x, F.eval B2 x = spider n (Nat.sqrt n) x) ∧
+      F.size ≤ n + 2 * Nat.sqrt n + 5 ∧
+      ∀ G : Circuit (fullSignature 2 Bool) n n, (∀ x, G.eval B2 (spider n (Nat.sqrt n) x) = x) →
+        2 * n - Nat.sqrt n - 3 ≤ G.size := by
+  have hs0 : 0 < Nat.sqrt n := Nat.sqrt_pos.2 hn
+  obtain ⟨F, hF, hs, hG⟩ := spider_gap n (Nat.sqrt n) hs0
+  refine ⟨F, hF, hs.trans ?_, hG⟩
+  have h1 : (n - 2) / Nat.sqrt n ≤ Nat.sqrt n + 2 := by
+    rw [Nat.div_le_iff_le_mul_add_pred hs0]
+    have := Nat.lt_succ_sqrt n
+    simp only [Nat.succ_eq_add_one] at this
+    have h' : n ≤ Nat.sqrt n * (Nat.sqrt n + 2) := by nlinarith
+    omega
+  omega
+
+/-- **Ratio tending to `2`.** For every `k ≥ 1` and every `n ≥ (5k + 13)²`, every circuit
+inverting `spider n ⌊√n⌋` is at least `2 - 1/k` times larger than some circuit computing it:
+`(2k - 1) · |F| ≤ k · |G|`. -/
+theorem feebly_ratio_two (k n : ℕ) (hk : 1 ≤ k) (hn : (5 * k + 13) ^ 2 ≤ n) :
+    ∃ F : Circuit (fullSignature 2 Bool) n n, (∀ x, F.eval B2 x = spider n (Nat.sqrt n) x) ∧
+      ∀ G : Circuit (fullSignature 2 Bool) n n, (∀ x, G.eval B2 (spider n (Nat.sqrt n) x) = x) →
+        (2 * k - 1) * F.size ≤ k * G.size := by
+  have hn1 : 1 ≤ n := le_trans (Nat.one_le_pow _ _ (by omega)) hn
+  obtain ⟨F, hF, hs, hG⟩ := spider_gap_sqrt n hn1
+  refine ⟨F, hF, fun G hGinv => ?_⟩
+  have hg := hG G hGinv
+  have hsq : 5 * k + 13 ≤ Nat.sqrt n := by
+    rw [Nat.le_sqrt, ← pow_two]; exact hn
+  have hle : Nat.sqrt n * Nat.sqrt n ≤ n := Nat.sqrt_le n
+  set s := Nat.sqrt n with hs_def
+  obtain ⟨k, rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
+  have e : 2 * (k + 1) - 1 = 2 * k + 1 := by omega
+  rw [e]
+  have h3 : 2 * n ≤ G.size + s + 3 := by omega
+  nlinarith [Nat.mul_le_mul_right s hsq, Nat.mul_le_mul_left (2 * k + 1) hs,
+    Nat.mul_le_mul_left (k + 1) h3]
+
 end SortVsCheck.Feebly

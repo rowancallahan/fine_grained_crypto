@@ -224,3 +224,15 @@ Reusable for other tiny exact lower bounds (3 variables, depth ≤ 3–4 feasibl
   (one more bit costs a minimum checker ≤ 4(n−1)) imply StrictSeparation n w for all w. `LowLevel 2` proved only via absolute bounds.
 - Not achieved: any SAME-width relative inequality. Gain is bounded by (inputs fixed + merges); same width has nothing to fix.
 - Note: subagents in this environment have no Agent tool, so leads cannot delegate; delegation must come from the coordinator.
+
+## Block-zeroing conjecture REFUTED (BlockZero.lean, data/blockzero/, 2026-12-14)
+
+Supersedes the Layered note "no counterexample, no proof".
+- Counterexamples (computer-found, re-checked by an independent script here; not formalised in Lean): a straight-line family
+  containing all outputs of a sorter of 4 keys of 3 bits (verified on all 4096 inputs) with N = 1142 where zeroing the 4 top bits
+  loses exactly 8 = 2n classes. Thresholds: n=4 loses 8 (< 3n−3 = 9), n=5 loses 10 (< 12).
+- Mechanism (masking at scale): carry every top-bit-dependent value v as v ⊕ m with m an XOR of lower variables never computed alone.
+- Consequence: any argument that counts classes lost when a top layer is zeroed is capped at 2n per layer. ManyKey.layer is exact
+  at n=4. The (3n−3)·w route by this method is closed; c·n·w with c > 2 needs a different restriction or measure.
+- Proved: `thr_block_loss` (loss ≥ 2k−2 for thresholds on a block), `sorter_bound`: 2nw+n−3 (n ≥ 3), conditional `sorter_bound_of_layerLoss`.
+- Caveat: these counterexample families are huge (1142 classes); they refute the PROOF METHOD, not the conjectured bound on minimum sorters.
