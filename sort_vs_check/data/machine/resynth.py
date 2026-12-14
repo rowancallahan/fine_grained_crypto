@@ -128,19 +128,21 @@ def substitute(c, W, I, O, ngates, nouts):
     return new
 
 
-def resynth(c, kind, n, w, K=8, maxin=7, timeout=20, tries=200, seed=0, log=None):
+def resynth(c, kind, n, w, K=8, maxin=7, timeout=20, tries=200, seed=0, log=None, deadline=None):
+    import time
     rng = random.Random(seed)
     c = simplify(c)
     verify(c, kind, n, w)
     stale = 0
-    while stale < tries and c.size > 0:
+    while stale < tries and c.size > 1 and (deadline is None or time.time() < deadline):
         if c.N <= FULL_LIMIT:
             vals, mask = tables(c)
         else:
             vals, mask = None, None
         root = c.N + rng.randrange(c.size)
         W = window(c, root, rng.randint(3, K), maxin, rng)
-        r = try_window(c, W, vals, mask, timeout)
+        to = timeout if deadline is None else max(1, min(timeout, deadline - time.time()))
+        r = try_window(c, W, vals, mask, to)
         if r is None:
             stale += 1; continue
         I, O, ng, no = r

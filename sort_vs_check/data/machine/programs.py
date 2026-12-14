@@ -378,3 +378,29 @@ def sorter_1bit_best(n):
     T = thermo_best(c, list(range(n)))
     c.outputs = [T[n - 1 - i] for i in range(n)]
     return c
+
+
+# ------------------------------------------------------------ 2-bit checker (CheckerTwo.lean trick)
+def checker_k2(n):
+    """w = 2. Key i = (h_i, l_i); t_i = l_i & !l_{i+1}. k_{i-1} <= k_i <= k_{i+1} iff the 1-bit sequence
+    h_{i-1}, h_i ^ t_{i-1}, h_i ^ t_i, h_{i+1} is sorted: 9 gates per two comparisons.  Blocks on
+    (0,1,2), (2,3,4), ... joined by AND; a leftover single comparison costs 5."""
+    c = Circ(2 * n)
+    h = lambda i: 2 * i
+    l = lambda i: 2 * i + 1
+    parts = []
+    i = 0
+    while i + 2 <= n - 1:
+        t1 = c.ANDN(l(i), l(i + 1)); t2 = c.ANDN(l(i + 1), l(i + 2))
+        u = c.XOR(h(i + 1), t1); v = c.XOR(h(i + 1), t2)
+        a = c.LE(h(i), u); b = c.LE(u, v); d = c.LE(v, h(i + 2))
+        parts.append(c.AND(c.AND(a, b), d))
+        i += 2
+    if i + 1 == n - 1:                       # one comparison left: k_i <= k_{i+1}
+        t = c.ANDN(l(i), l(i + 1)); u = c.XOR(h(i), t)
+        parts.append(c.AND(c.LE(h(i), u), c.LE(u, h(i + 1))))
+    acc = parts[0]
+    for p in parts[1:]:
+        acc = c.AND(acc, p)
+    c.outputs = [acc]
+    return c

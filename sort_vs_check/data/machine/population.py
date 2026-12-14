@@ -315,12 +315,19 @@ def build_population(n, w, seed=1, nrand=120):
 def make_library(n, w):
     N = n * w; R = 1 << N
     words, mask = full_inputs(N)
+    from circ import target_tables
     lib = {}
-    def add(name, t):
-        k = norm(t, mask)
-        if k not in lib or len(name) < len(lib[k]): lib[k] = name
+    def add(name, t):                  # first name wins
+        lib.setdefault(norm(t, mask), name)
     xn = lambda i, j: 'x%d.%d' % (i, j)
-    # parity of subsets and conjunctions of literals (support <= 4 for conj, any for parity)
+    for h, t in enumerate(target_tables('sort', n, w)):
+        add('OUT[sorted key %d bit %d]' % (h // w, h % w), t)
+    for j in range(w):
+        for th in range(1, n + 1):
+            t = 0
+            for x in range(R):
+                if sum((x >> (i * w + j)) & 1 for i in range(n)) >= th: t |= 1 << x
+            add('layer%d: >=%d of %d bits' % (j, th, n), t)
     for r in range(2, N + 1):
         for S in itertools.combinations(range(N), r):
             t = 0
@@ -331,15 +338,7 @@ def make_library(n, w):
             for pol in itertools.product((0, 1), repeat=r):
                 t = mask
                 for p, pl in zip(S, pol): t &= words[p] ^ (mask if pl else 0)
-                add('AND(' + ','.join(('~' if pl else '') + xn(p // w, p % w) for p, pl in zip(S, pol)) + ')/OR-dual', t)
-    # per layer thresholds over all keys
-    for j in range(w):
-        for th in range(1, n + 1):
-            t = 0
-            for x in range(R):
-                if sum((x >> (i * w + j)) & 1 for i in range(n)) >= th: t |= 1 << x
-            add('layer%d: >=%d of %d bits' % (j, th, n), t)
-    # prefix comparisons
+                add('AND/OR(' + ','.join(('~' if pl else '') + xn(p // w, p % w) for p, pl in zip(S, pol)) + ')', t)
     for i in range(n):
         for k in range(n):
             if i == k: continue
@@ -351,16 +350,31 @@ def make_library(n, w):
                     if a <= b: le |= 1 << x
                     if a < b: lt |= 1 << x
                     if a == b: eq |= 1 << x
-                add('[key%d<=key%d on top %d bit%s]' % (i, k, tpre, 's' if tpre > 1 else ''), le)
-                add('[key%d<key%d on top %d bit%s]' % (i, k, tpre, 's' if tpre > 1 else ''), lt)
-                if i < k: add('[key%d==key%d on top %d bit%s]' % (i, k, tpre, 's' if tpre > 1 else ''), eq)
-    # sorted outputs and order-statistic bits
-    T = []
-    from circ import target_tables
-    T = target_tables('sort', n, w)
-    for h, t in enumerate(T):
-        add('OUT[sorted key %d bit %d]' % (h // w, h % w), t)
-    # [k-th smallest key's prefix compares]: sorted key m prefix (top t bits) >= / <= ... skip
+                sf = 'top %d bit%s' % (tpre, 's' if tpre > 1 else '')
+                add('[key%d<=key%d on %s]' % (i, k, sf), le)
+                add('[key%d<key%d on %s]' % (i, k, sf), lt)
+                if i < k: add('[key%d==key%d on %s]' % (i, k, sf), eq)
+    # bit j of the m-th smallest (0-based) of a sub-collection of keys: internals of sub-sorters
+    for r in range(2, n + 1):
+        for S in itertools.combinations(range(n), r):
+            tabs = [[0] * w for _ in range(r)]
+            for x in range(R):
+                ks = sorted(tuple((x >> (i * w + j)) & 1 for j in range(w)) for i in S)
+                for m in range(r):
+                    for j in range(w):
+                        if ks[m][j]: tabs[m][j] |= 1 << x
+            for m in range(r):
+                for j in range(w):
+                    add('bit%d of %s of keys{%s}' % (j, ['min', '2nd-smallest', '3rd-smallest', '4th-smallest', '5th-smallest'][m] if m < r - 1 else 'max', ','.join(map(str, S))), tabs[m][j])
+    # symmetric functions of one bit layer (weight sets)
+    for j in range(w):
+        wt = [bin(x).count('1') for x in range(1 << n)]
+        for ws in range(1, (1 << (n + 1)) - 1):
+            W = {q for q in range(n + 1) if (ws >> q) & 1}
+            t = 0
+            for x in range(R):
+                if sum((x >> (i * w + j)) & 1 for i in range(n)) in W: t |= 1 << x
+            add('layer%d symmetric: weight in %s' % (j, sorted(W)), t)
     return lib
 
 def describe(t, lib, N, w):
@@ -416,7 +430,20 @@ def run_cell(n, w, nrand=120):
     for lab in rows[0]['losses']:
         if rows[0]['losses'][lab][0] == 'a_key':
             vals = [r['losses'][lab][1] for r in rows]; perkey[lab] = (min(vals), max(vals))
-    summ = {'n': n, 'w': w, 'stats': stats, 'population': P_,
+    top = sorted(((k / P_, t) for t, k in cnt.items()), reverse=True)[:40]
+    top = [(round(f, 3), describe(t, lib, N, w)) for f, t in top]
+    # per circuit: classes by deepest bit layer of the support, and by number of keys in support
+    def supp(t):
+        b = to_bits(t, 1 << N).reshape([2] * N)
+        return [p for p in range(N) if (b[(slice(None),) * (N - 1 - p) + (0,)] != b[(slice(None),) * (N - 1 - p) + (1,)]).any()]
+    sp = {t: supp(t) for t in cnt}
+    deep = []
+    for s_ in sets:
+        d = [0] * w
+        for t in s_: d[max(p % w for p in sp[t])] += 1
+        deep.append(d)
+    deepstat = [[min(d[L] for d in deep), round(sum(d[L] for d in deep) / P_, 1), max(d[L] for d in deep)] for L in range(w)]
+    summ = {'top': top, 'deepest_layer_counts': deepstat, 'n': n, 'w': w, 'stats': stats, 'population': P_,
             'size': [min(r['size'] for r in rows), max(r['size'] for r in rows)],
             'classes': [min(r['classes'] for r in rows), max(r['classes'] for r in rows)],
             'minloss': minloss, 'perlayer': perlayer, 'perkey': perkey,
@@ -428,6 +455,59 @@ def run_cell(n, w, nrand=120):
     print(json.dumps(summ, indent=1)[:3000], flush=True)
     return summ
 
+def report():
+    L = ['# Population of correct sorters: class counts, restriction losses, common functions\n',
+         'Generated by `population.py --report` from `population/stats_n_w.json`; circuits in `population/sorters_n_w.jsonl`.\n',
+         '## Conventions\n',
+         '- Class = {f, ~f} of a gate wire truth table over all 2^(nw) inputs, normalised to value 0 at input 0 (as blockzero `Fam.norm`). '
+         'Non-trivial = not constant and not an input literal (+-x_p). N(S) = number of distinct non-trivial classes of gate wires. '
+         'After `simplify` (which merges equal/complementary wires) N(S) equals the gate count in every circuit here, so "classes" range = size range.',
+         '- Input x_{i.j} = bit j (0 = MSB) of key i. Sorted output key m = m-th smallest.',
+         '- Loss under restriction rho = N(S) - N(S|rho), N(S|rho) = distinct non-trivial classes of the gate functions restricted to rho '
+         '(trivial = constants and the remaining input literals). This is the class count of the restricted circuit after function-merging simplification, no re-synthesis. '
+         'Restrictions: (a) key i := 0^w or 1^w (all i); (b) bit layer j of every key := 0 or 1 (all j; layer 0 := 0 is the blockzero "top bits := 0"); '
+         '(c) single input x_p := 0/1; (d) affine substitution x_p := x_q ^ c, all ordered pairs, c in {0,1}. '
+         '(d) is my adaptation: blockzero/mask.py only uses (b) top bits := 0 (its masking gates are in a synthetic family, not applicable to a given circuit), so (d) is the closest circuit-level analogue.',
+         '- "min" = smallest loss over all circuits and all instances of the restriction type; "minmax" = min over circuits of (max over instances of the type), i.e. the best worst-case loss.',
+         '- Population = distinct sets of non-trivial classes (circuits with the same function set are merged; they restrict identically). '
+         'Also shown: number of distinct (size, multiset of gate truth tables) keys, and number built.',
+         '- Programs: bubble/insertion/selection/oddeven_transposition/batcher networks, odd-even-merge and insertion-merge mergesort networks (two splits), recursive insertion merge, '
+         'random pruned correct networks (120 per cell, any pair or adjacent only) x comparators {generic, shared, box (w=2), msb1/msb2 MSB-first eq/gt scans, lsb/msb x xor-swap/mux-swap variants, random mixed per comparator}; '
+         'rank sorter (all-pairs comparisons, one-hot rank, mux), and for w=1 FA-recursion and counting sorters. Each simplified and verified exhaustively.\n']
+    L.append('## Per-cell summary\n')
+    L.append('| cell | built | distinct fn sets | distinct spec key | size range | min loss a (key:=const) | min loss b (layer:=const) | min loss c (input:=const) | min loss d (x_p:=x_q^c) | common (all) | common (>=90%) |')
+    L.append('|---|---|---|---|---|---|---|---|---|---|---|')
+    cells = [(2, 2), (2, 3), (3, 2), (3, 3), (4, 2), (4, 1), (5, 1)]
+    S = {}
+    for n, w in cells:
+        p = os.path.join(OUT, 'stats_%d_%d.json' % (n, w))
+        if not os.path.exists(p): continue
+        s = json.load(open(p))['summary']; S[n, w] = s
+        m = s['minloss']
+        f = lambda k: '%d (minmax %d)' % (m[k]['min'], m[k]['min_over_circuits_of_max_over_instances'])
+        L.append('| (%d,%d) | %d | %d | %d | %d-%d | %s | %s | %s | %s | %d | %d |' % (n, w, s['stats']['built'], s['population'], s['stats']['distinct_spec_key'],
+                 s['size'][0], s['size'][1], f('a_key'), f('b_layer'), f('c_input'), f('d_affine'), s['common_count'], s['ninety_count']))
+    for (n, w), s in S.items():
+        L.append('\n## Cell (n=%d, w=%d)\n' % (n, w))
+        L.append('Population %d distinct function sets (of %d built); size/classes %d..%d; smallest circuit from `%s`.\n' % (s['population'], s['stats']['built'], s['size'][0], s['size'][1], s['best_sizes']))
+        L.append('| restriction type | min loss | where (circuit) | min over circuits of max over instances | mean over all |')
+        L.append('|---|---|---|---|---|')
+        for k, nm in (('a_key', '(a) key := const'), ('b_layer', '(b) bit layer := const'), ('c_input', '(c) single input := const'), ('d_affine', '(d) x_p := x_q ^ c')):
+            m = s['minloss'][k]
+            L.append('| %s | %d | %s in `%s` (size %d) | %d | %.1f |' % (nm, m['min'], m['at'], m['circuit'], m['size'], m['min_over_circuits_of_max_over_instances'], m['mean']))
+        L.append('\nLoss range [min, max] over the population per bit layer (:=0 and :=1 identical): ' +
+                 '; '.join('layer %d: %s' % (j, s['perlayer']['bit%d(all keys):=0' % j]) for j in range(w)) + '.')
+        L.append('Loss range per key := all-0 / all-1: ' + '; '.join('%s %s' % (k, v) for k, v in s['perkey'].items()) + '.\n')
+        L.append('Classes by deepest bit layer in their support [min, mean, max over population]: ' + '; '.join('layer<=%d only-deepest=%d: %s' % (j, j, v) for j, v in enumerate(s['deepest_layer_counts'])) + '.\n')
+        L.append('Common to ALL %d sorters (%d classes): ' % (s['population'], s['common_count']) + '; '.join('`%s`' % x for x in s['common']) + '.\n')
+        L.append('In >=90%% but not all (%d): ' % s['ninety_count'] + ('; '.join('`%s`' % x for x in s['ninety']) if s['ninety'] else 'none') + '.\n')
+        L.append('Most frequent non-universal classes (frequency, description): ' + '; '.join('%.2f `%s`' % (f_, d) for f_, d in s['top'] if f_ < 1)[:1500].rsplit(';', 1)[0] + '.\n')
+    pat = os.path.join(HERE, 'patterns.txt')
+    if os.path.exists(pat): L.append(open(pat).read())
+    open(os.path.join(HERE, 'results_population.md'), 'w').write('\n'.join(L) + '\n')
+
+if __name__ == '__main__' and sys.argv[1:] == ['--report']:
+    report(); sys.exit()
 if __name__ == '__main__':
     cells = [tuple(map(int, a.split(','))) for a in sys.argv[1:]] or [(2, 2), (2, 3), (3, 2), (3, 3), (4, 2), (4, 1), (5, 1)]
     for n, w in cells:

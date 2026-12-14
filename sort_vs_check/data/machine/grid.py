@@ -17,6 +17,8 @@ def candidates(kind, n, w):
     out = []
     if kind == 'check':
         out.append(('ripple comparators + AND chain', P.checker_ripple(n, w)))
+        if w == 2:
+            out.append(('CheckerTwo 9-gate double-comparison blocks', P.checker_k2(n)))
         return out
     for name in ('batcher', 'bubble', 'insertion', 'oddeven_transposition'):
         net = P.NETWORKS[name](n)
@@ -43,11 +45,11 @@ def best_cell(args):
             best = (note, s, how)
     note, c, how = best
     if rs_secs and n * w <= rs_maxN:
-        t0 = time.time()
-        tries = 0
-        while time.time() - t0 < rs_secs:
-            d = resynth(c, kind, n, w, tries=40, timeout=20, seed=tries)
-            tries += 1
+        t_end = time.time() + rs_secs
+        seed = 0
+        while time.time() < t_end:
+            d = resynth(c, kind, n, w, K=10, maxin=8, tries=60, timeout=20, seed=seed, deadline=t_end)
+            seed += 1
             if d.size < c.size:
                 c = d
                 note = best[0] + ' + SAT window resynthesis'
