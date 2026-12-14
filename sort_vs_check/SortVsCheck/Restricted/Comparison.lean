@@ -34,7 +34,7 @@ where pure computation is charged and is not restricted to comparisons.
 
 @[expose] public section
 
-namespace SortVsCheck.Machine.Comparison
+namespace SortVsCheck.Restricted.Comparison
 
 open Cslib Cslib.Query
 
@@ -273,4 +273,4 @@ theorem sort_vs_check_comparison :
     fun _ hs => hs.lowerBound_infinite, clog_factorial_growth⟩
 
 
-end SortVsCheck.Machine.Comparison
+end SortVsCheck.Restricted.Comparison
