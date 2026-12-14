@@ -396,5 +396,218 @@ theorem stepAc {m : ℕ} {S : Finset (BF m)} {x y t : Fin m} (hxy : x ≠ y) (ht
         simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
         exact ⟨e1, e2, fun e3 => hgP (closed_norm sym2_op e3 hhP)⟩
 
+/-! ### Rigidity of small restricted families -/
+
+theorem triv_xor_iff {m : ℕ} {g : BF m} (r : Bool) : Triv (fun x => xor r (g x)) ↔ Triv g := by
+  cases r
+  · simp
+  · simpa using triv_not_iff
+
+def rtriv (m : ℕ) : Bool := hit m 0 || atoms.any (hit m)
+
+def inU (U : List ℕ) (n : ℕ) : Bool := U.any (hit n)
+
+theorem tbl_zero0 : tbl 0 = fun _ => false := tbl_zero_of_masked (by decide)
+
+theorem rtriv_of_triv {m : ℕ} (h : Triv (tbl m)) : rtriv m = true := by
+  unfold rtriv
+  rcases h with ⟨b, hb⟩ | ⟨i, b, hb⟩
+  · have : hit m 0 = true := hit_of_eq (r := b) (by rw [hb, tbl_zero0]; funext x; simp)
+    simp [this]
+  · have key : ∃ a ∈ atoms, hit m a = true := by
+      fin_cases i
+      · exact ⟨43690, by simp [atoms], hit_of_eq (r := b) (by rw [hb]; funext x; rw [tbl_atom0 x]; rfl)⟩
+      · exact ⟨52428, by simp [atoms], hit_of_eq (r := b) (by rw [hb]; funext x; rw [tbl_atom1 x]; rfl)⟩
+      · exact ⟨61680, by simp [atoms], hit_of_eq (r := b) (by rw [hb]; funext x; rw [tbl_atom2 x]; rfl)⟩
+      · exact ⟨65280, by simp [atoms], hit_of_eq (r := b) (by rw [hb]; funext x; rw [tbl_atom3 x]; rfl)⟩
+    obtain ⟨a, ha, h⟩ := key
+    have : atoms.any (hit m) = true := List.any_eq_true.2 ⟨a, ha, h⟩
+    simp [this]
+
+/-- Final test of a rigidity list: four classes, all in `U`. -/
+def finR (U : List ℕ) (L : List ℕ) : Bool := L.length == 4 && L.all (inU U)
+
+def indepAdm (p : ℕ) (c : Bool) (n : ℕ) : Bool := hit (rs p c n) n
+
+theorem precomp_upd_indep {t : Fin 4} (c : Bool) {f : BF 4} (hf : IndepOf t f) :
+    precomp (upd t c) f = f := by
+  funext z; exact hf z c
+
+theorem indep_precomp {t : Fin 4} (c c' : Bool) (f : BF 4) :
+    IndepOf t (precomp (upd t c) f) := by
+  intro z c''
+  simp [precomp, upd]
+
+theorem rigid {p : ℕ} (hp : p = 0 ∨ p = 2) (c : Bool) (tg U : List ℕ)
+    (htg : tg.Pairwise (fun a b => hit a b = false))
+    (hs : gsearch (indepAdm p c) tg (finR U) 4 [] = true)
+    {S' : Finset (BF 4)} (hS' : SL S') (hind : ∀ f ∈ S', IndepOf (tv p hp) f)
+    (htgS : ∀ t ∈ tg, tbl t ∈ S') (htgN : ∀ t ∈ tg, ¬Triv (tbl t)) (hN : N S' ≤ 4) :
+    ∀ f ∈ S', ¬Triv f → ∃ u ∈ U, ∃ r : Bool, f = fun x => xor r (tbl u x) := by
+  have hadm : ∀ f ∈ S', ¬Triv f → ∀ n r, f = (fun x => xor r (tbl n x)) →
+      indepAdm p c n = true := by
+    intro f hf _ n r hfn
+    unfold indepAdm
+    apply hit_of_eq (r := false)
+    rw [← tbl_rs hp c n]
+    have e1 : ∀ z, tbl n z = xor r (f z) := by
+      intro z
+      have h : f z = xor r (tbl n z) := congrFun hfn z
+      rw [h]; cases r <;> cases tbl n z <;> rfl
+    funext z
+    show tbl n (upd (tv p hp) c z) = xor false (tbl n z)
+    rw [e1 (upd (tv p hp) c z), hind f hf z c, ← e1 z]
+    simp
+  obtain ⟨L, hG, hC, hI, hlen⟩ := cover_exists_gen ∅ [] (indepAdm p c)
+    (by simp) (by simp) (by simp) hS' hadm
+  rw [Finset.union_empty] at hlen
+  have hu : uncT tg L = [] := by
+    unfold uncT
+    rw [List.filter_eq_nil_iff]
+    intro t ht
+    obtain ⟨n, hn, r, hr⟩ := hC _ (htgS t ht) (htgN t ht)
+    have : L.any (hit t) = true := List.any_eq_true.2 ⟨n, hn, hit_of_eq hr⟩
+    simp [this]
+  have hfin := gsearch_cover (indepAdm p c) tg (finR U) htg [] 4
+    (by intro L h; unfold finR at h; simp at h; omega) (by simp) (by simpa using hs) hG
+    (by omega) hu
+  unfold finR at hfin
+  simp only [Bool.and_eq_true, List.all_eq_true] at hfin
+  intro f hf hfT
+  obtain ⟨n, hn, r, hr⟩ := hC f hf hfT
+  have hnU := hfin.2 n hn
+  unfold inU at hnU
+  obtain ⟨u, hu', hhit⟩ := List.any_eq_true.1 hnU
+  obtain ⟨r2, hr2⟩ := hit_imp hhit
+  refine ⟨u, hu', xor r r2, ?_⟩
+  rw [hr]
+  funext x
+  have h2 : tbl n x = xor r2 (tbl u x) := congrFun hr2 x
+  show xor r (tbl n x) = xor (xor r r2) (tbl u x)
+  rw [h2]
+  cases r <;> cases r2 <;> cases tbl u x <;> rfl
+
+/-! ### The main search -/
+
+def okc (p : ℕ) (c : Bool) (U : List ℕ) (n : ℕ) : Bool := rtriv (rs p c n) || inU U (rs p c n)
+
+def admM (p : ℕ) (U0 U1 : List ℕ) (n : ℕ) : Bool := okc p false U0 n && okc p true U1 n
+
+def tgM : List ℕ := [41120, 52800, 64250, 64908]
+
+theorem code_ok {p : ℕ} (hp : p = 0 ∨ p = 2) (c : Bool) (U : List ℕ) {S : Finset (BF 4)}
+    (hrig : ∀ f ∈ S.image (precomp (upd (tv p hp) c)), ¬Triv f →
+      ∃ u ∈ U, ∃ r : Bool, f = fun x => xor r (tbl u x))
+    {f : BF 4} (hf : f ∈ S) (hfT : ¬Triv f) {n : ℕ} {r : Bool}
+    (hfn : f = fun x => xor r (tbl n x)) : okc p c U n = true := by
+  unfold okc
+  have e : precomp (upd (tv p hp) c) f = fun z => xor r (tbl (rs p c n) z) := by
+    rw [← tbl_rs hp c n]
+    funext z
+    simp only [precomp]
+    have h : f (upd (tv p hp) c z) = xor r (tbl n (upd (tv p hp) c z)) :=
+      congrFun hfn (upd (tv p hp) c z)
+    exact h
+  by_cases hT : Triv (precomp (upd (tv p hp) c) f)
+  · rw [e, triv_xor_iff] at hT
+    simp [rtriv_of_triv hT]
+  · obtain ⟨u, hu, r2, hr2⟩ := hrig _ (Finset.mem_image_of_mem _ hf) hT
+    have : inU U (rs p c n) = true := by
+      unfold inU
+      refine List.any_eq_true.2 ⟨u, hu, hit_of_eq (r := xor r r2) ?_⟩
+      funext z
+      have h1 : xor r (tbl (rs p c n) z) = xor r2 (tbl u z) := by
+        have := congrFun e z
+        have h3 := congrFun hr2 z
+        rw [← this]; exact h3
+      show tbl (rs p c n) z = xor (xor r r2) (tbl u z)
+      cases r <;> cases r2 <;> cases hh : tbl (rs p c n) z <;> cases hu' : tbl u z <;>
+        simp_all
+    simp [this]
+
+theorem fA_nt : ¬Triv fA := by rw [fA_eq]; exact nt_41120
+theorem fO_nt : ¬Triv fO := by rw [fO_eq]; exact nt_64250
+
+theorem seven_for_p {p : ℕ} (hp : p = 0 ∨ p = 2) (U0 U1 : List ℕ)
+    (hr0 : gsearch (indepAdm p false) [rs p false 52800, rs p false 64908] (finR U0) 4 [] = true)
+    (hr1 : gsearch (indepAdm p true) [rs p true 52800, rs p true 64908] (finR U1) 4 [] = true)
+    (hpw0 : [rs p false 52800, rs p false 64908].Pairwise (fun a b => hit a b = false))
+    (hpw1 : [rs p true 52800, rs p true 64908].Pairwise (fun a b => hit a b = false))
+    (hnt0 : ∀ t ∈ [rs p false 52800, rs p false 64908], ¬Triv (tbl t))
+    (hnt1 : ∀ t ∈ [rs p true 52800, rs p true 64908], ¬Triv (tbl t))
+    (hM : gsearch (admM p U0 U1) tgM (fun _ => false) 5 [41120, 64250] = true)
+    {S : Finset (BF 4)} (hS : SL S) (h1 : tbl 41120 ∈ S) (h2 : tbl 52800 ∈ S)
+    (h3 : tbl 64250 ∈ S) (h4 : tbl 64908 ∈ S) (hN : N S ≤ 7)
+    (hN0 : N (S.image (precomp (upd (tv p hp) false))) ≤ 4)
+    (hN1 : N (S.image (precomp (upd (tv p hp) true))) ≤ 4) : False := by
+  have hrig : ∀ (c : Bool) (U : List ℕ),
+      gsearch (indepAdm p c) [rs p c 52800, rs p c 64908] (finR U) 4 [] = true →
+      [rs p c 52800, rs p c 64908].Pairwise (fun a b => hit a b = false) →
+      (∀ t ∈ [rs p c 52800, rs p c 64908], ¬Triv (tbl t)) →
+      N (S.image (precomp (upd (tv p hp) c))) ≤ 4 →
+      ∀ f ∈ S.image (precomp (upd (tv p hp) c)), ¬Triv f →
+        ∃ u ∈ U, ∃ r : Bool, f = fun x => xor r (tbl u x) := by
+    intro c U hs hpw hnt hNc
+    refine rigid hp c _ U hpw hs (sl_cmp _ (upd_atom _ c) hS) ?_ ?_ hnt hNc
+    · intro f hf
+      obtain ⟨g, _, rfl⟩ := Finset.mem_image.1 hf
+      exact indep_precomp c c g
+    · intro t ht
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
+      rcases ht with rfl | rfl
+      · rw [← tbl_rs hp c]; exact Finset.mem_image_of_mem _ h2
+      · rw [← tbl_rs hp c]; exact Finset.mem_image_of_mem _ h4
+  have hR0 := hrig false U0 hr0 hpw0 hnt0 hN0
+  have hR1 := hrig true U1 hr1 hpw1 hnt1 hN1
+  have hadm : ∀ f ∈ S, ¬Triv f → ∀ n r, f = (fun x => xor r (tbl n x)) →
+      admM p U0 U1 n = true := by
+    intro f hf hfT n r hfn
+    unfold admM
+    simp only [Bool.and_eq_true]
+    exact ⟨code_ok hp false U0 hR0 hf hfT hfn, code_ok hp true U1 hR1 hf hfT hfn⟩
+  have hXS : ({fA, fO} : Finset (BF 4)) ⊆ S := by
+    intro x hx
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+    rcases hx with rfl | rfl
+    · rw [fA_eq]; exact h1
+    · rw [fO_eq]; exact h3
+  obtain ⟨L, hG, hC, hI, hlen⟩ := cover_exists_gen ({fA, fO} : Finset (BF 4)) [41120, 64250]
+    (admM p U0 U1)
+    (by
+      intro n hn
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hn
+      rcases hn with rfl | rfl
+      · exact ⟨fA, by simp, fA_nt, false, by rw [fA_eq]; funext x; simp⟩
+      · exact ⟨fO, by simp, fO_nt, false, by rw [fO_eq]; funext x; simp⟩)
+    (by
+      intro g hg hgT
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hg
+      rcases hg with rfl | rfl
+      · exact ⟨41120, by simp, false, by rw [fA_eq]; funext x; simp⟩
+      · exact ⟨64250, by simp, false, by rw [fO_eq]; funext x; simp⟩)
+    (by simpa using two_le_N_AO) hS hadm
+  rw [Finset.union_eq_left.2 hXS] at hlen
+  have hu : uncT tgM L = [] := by
+    unfold uncT
+    rw [List.filter_eq_nil_iff]
+    intro t ht
+    have hcov : ∀ t, tbl t ∈ S → ¬Triv (tbl t) → L.any (hit t) = true := by
+      intro t htS hnt
+      obtain ⟨n, hn, r, hr⟩ := hC _ htS hnt
+      exact List.any_eq_true.2 ⟨n, hn, hit_of_eq hr⟩
+    have : L.any (hit t) = true := by
+      unfold tgM at ht
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
+      rcases ht with rfl | rfl | rfl | rfl
+      · exact hcov _ h1 nt_41120
+      · exact hcov _ h2 nt_52800
+      · exact hcov _ h3 nt_64250
+      · exact hcov _ h4 nt_64908
+    simp [this]
+  have hpw : tgM.Pairwise (fun a b => hit a b = false) := by unfold tgM; decide +kernel
+  have := gsearch_cover (admM p U0 U1) tgM (fun _ => false) hpw [41120, 64250] 7
+    (by intro L h; simp at h) (by simp) (by simpa using hM) hG (by omega) hu
+  simp at this
+
 end Sort22c
 end SortVsCheck
