@@ -38,11 +38,10 @@ theorem restrict_program {m m' : ℕ} (e : (Fin m' → Bool) → (Fin m → Bool
           Synthesis.full_const (k := 2) (s := available B2 p') c g' p' subset_rfl
         exact ⟨g₂, p₂, h1, h2, h3 (Set.mem_singleton _)⟩
       | fn f =>
-        obtain ⟨g₂, p₂, h1, h2, h3⟩ := Lit.gate (hw (wires 0)) (hw (wires 1))
+        obtain ⟨g₂, p₂, h1, h2, h3⟩ := Lit.gate (hw (wires ⟨0, show 0 < 2 by decide⟩)) (hw (wires ⟨1, show 1 < 2 by decide⟩))
           (fun a b => f ![a, b])
         refine ⟨g₂, p₂, h1, h2, ?_⟩
         convert h3 using 2
-        funext y
         simp only [Line.eval, B2, fullInterpretation]
         congr 1
         funext k
@@ -238,7 +237,7 @@ theorem sorter_mono_keys {n' d k : ℕ}
       have hnlt : ¬ val (key y (Fin.natAdd n' i)) < 2 ^ k - 1 := by
         intro h
         have := hr.1 h
-        simp only [Fin.natAdd, Fin.val_natAdd] at this
+        simp only [Fin.natAdd] at this
         omega
       have hlt := val_lt (key y (Fin.natAdd n' i))
       have hpos := Nat.one_le_two_pow (n := k)
@@ -251,7 +250,10 @@ theorem sorter_mono_keys {n' d k : ℕ}
       intro v
       obtain ⟨π, hπ⟩ := (hS (padRows d x)).1
       refine Finset.card_equiv π fun t => ?_
-      simp [hπ]
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      have h := hπ t
+      change key y t = _ at h
+      rw [h]
     have hcnt2 : ∀ v : Fin k → Bool,
         (Finset.univ.filter fun i : Fin n' => key y (Fin.castAdd d i) = v).card =
         (Finset.univ.filter fun i : Fin n' => key x i = v).card := by
@@ -265,7 +267,7 @@ theorem sorter_mono_keys {n' d k : ℕ}
     refine ⟨⟨σ, hσ⟩, ?_⟩
     intro i j hij
     rw [hkF, hkF]
-    exact (hS (padRows d x)).2 _ _ (by simpa [Fin.le_def] using hij)
+    exact (hS (padRows d x)).2 _ _ (Fin.le_def.mpr (Fin.le_def.mp hij))
   obtain ⟨S', hsz, hev⟩ := restrict_circuit (padRows d) (padRows_atom d) S
     (selKey (Fin.castAdd d : Fin n' → Fin (n' + d)) (id : Fin k → Fin k))
     (fun p b => nonconst_of_rearr F (fun x => (hF x).1) p b)
@@ -273,7 +275,11 @@ theorem sorter_mono_keys {n' d k : ℕ}
   have : S'.eval B2 x = F x := funext fun p => hev x p
   rw [this]; exact hF x
 
-/-- Monotonicity of sorting size in the parameters. -/
+/-- **Sorting is monotone in `(n, k)`.** A `B₂` sorter for `n` keys of `k` bits yields, with no
+more gates, a sorter for `n' ≤ n` keys of `k' ≤ k` bits. Keys are padded with `k - k'` leading
+zero bits and `n - n'` all-ones keys; the output is the low `k'` bits of the first `n'` output
+keys. Fixing inputs to constants is free in `B₂`: a gate with a constant argument is a unary
+gate (`restrict_program`). Unconditional. -/
 theorem sorter_mono {n' k' n k : ℕ} (hn : n' ≤ n) (hk : k' ≤ k)
     (S : Circuit (fullSignature 2 Bool) (n * k) (n * k)) (hS : Sorts B2 S) :
     ∃ S' : Circuit (fullSignature 2 Bool) (n' * k') (n' * k'), Sorts B2 S' ∧ S'.size ≤ S.size := by
@@ -283,6 +289,14 @@ theorem sorter_mono {n' k' n k : ℕ} (hn : n' ≤ n) (hk : k' ≤ k)
   obtain ⟨S2, h2, s2⟩ := sorter_mono_bits S1 h1
   exact ⟨S2, h2, s2.trans s1⟩
 
+/-- **Conditional (on `DistinctLowerBound c η`, an external hypothesis not proved here).**
+For all large `w`, every `B₂` sorter of `n` keys of `k` bits with `2^w ≤ n` and `2w ≤ k` has at
+least `c * N_w * w^η - 4 * N_w` gates, `N_w = 2w * 2^w ≤ n * k`.
+
+What this gives against the `(n, k)` checker (size `≤ (n-1)(4k-3) + (n-2) ≈ 4nk`): the sorter/
+checker ratio is at least `(c * w^η - 4) * N_w / (4 n k)`. This grows only while `n * k = O(N_w)`,
+i.e. `n = Θ(2^w)` and `k = Θ(w) = Θ(log n)`. For `k ≫ log n` or `n ≫ 2^w` the bound gives
+nothing beyond a constant (the ratio bound tends to `0` relative to `nk`). -/
 theorem sorter_lower_of_distinct {c η : ℝ} (h : DistinctLowerBound c η) :
     ∀ᶠ w in Filter.atTop, ∀ n k : ℕ, 2 ^ w ≤ n → 2 * w ≤ k →
       ∀ S : Circuit (fullSignature 2 Bool) (n * k) (n * k), Sorts B2 S →

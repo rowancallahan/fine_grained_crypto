@@ -43,3 +43,4 @@ public import SortVsCheck.Restricted.Comparison
 public import SortVsCheck.Restricted.Network
 public import SortVsCheck.Routing
 public import SortVsCheck.Distinct
+public import SortVsCheck.Monotone
