@@ -1,0 +1,18 @@
+ripple_xor w=3: gates=19 N=19
+   layer 0: const-menu max 7 (Z0=0) | functional A 8 (h=(9, 0)) B 7 | verify True
+   layer 1: const-menu max 7 (Z1=0) | functional A 8 (h=(9, 0)) B 7 | verify True
+   layer 2: const-menu max 7 (Z2=0) | functional A 8 (h=(6, 0)) B 7 | verify True
+prefix w=3: gates=21 N=19
+   layer 0: const-menu max 8 (Z0=0) | functional A 9 (h=(7, 0)) B 8 | verify True
+   layer 1: const-menu max 8 (Z1=0) | functional A 9 (h=(6, 0)) B 8 | verify True
+   layer 2: const-menu max 7 (Z2=0) | functional A 8 (h=(6, 0)) B 7 | verify True
+ripple_xor w=4: gates=26 N=26
+   layer 0: const-menu max 7 (Z0=0) | functional A 8 (h=(15, 0)) B 7 | verify True
+   layer 1: const-menu max 7 (Z1=0) | functional A 8 (h=(12, 0)) B 7 | verify True
+   layer 2: const-menu max 7 (Z2=0) | functional A 8 (h=(12, 0)) B 7 | verify True
+   layer 3: const-menu max 7 (Z3=0) | functional A 8 (h=(8, 0)) B 7 | verify True
+prefix w=4: gates=29 N=27
+   layer 0: const-menu max 8 (Z0=0) | functional A 9 (h=(9, 0)) B 8 | verify True
+   layer 1: const-menu max 8 (Z1=0) | functional A 9 (h=(8, 0)) B 8 | verify True
+   layer 2: const-menu max 8 (Z2=0) | functional A 9 (h=(8, 0)) B 8 | verify True
+   layer 3: const-menu max 7 (Z3=0) | functional A 8 (h=(8, 0)) B 7 | verify True
