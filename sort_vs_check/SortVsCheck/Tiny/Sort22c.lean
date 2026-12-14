@@ -226,7 +226,7 @@ def gsearch (adm : ℕ → Bool) (tg : List ℕ) (fin : List ℕ → Bool) : ℕ
     if u.length == 0 then fin L else
       decide (k + 1 < u.length) ||
         (pairsFrom (ws L)).all fun x =>
-          !(adm x && (u.length != k + 1 || u.any (fun t => hit t x)) && newc L x) ||
+          !((u.length != k + 1 || u.any (fun t => hit t x)) && adm x && newc L x) ||
             gsearch adm tg fin k (x :: L)
 
 theorem countP_le_one' {α : Type} (l : List α) (h : α → Bool)
@@ -310,7 +310,7 @@ theorem gsearch_sound (adm : ℕ → Bool) (tg : List ℕ) (fin : List ℕ → B
         rcases h with h | h
         · left; omega
         · have := h c hc
-          rw [hadmc, hnc, Bool.true_and, Bool.and_true] at this
+          rw [hadmc, hnc, Bool.and_true, Bool.and_true] at this
           by_cases hcond : (((uncT tg L).length != k + 1) ||
               (uncT tg L).any (fun t => hit t c)) = true
           · right
@@ -608,6 +608,32 @@ theorem seven_for_p {p : ℕ} (hp : p = 0 ∨ p = 2) (U0 U1 : List ℕ)
   have := gsearch_cover (admM p U0 U1) tgM (fun _ => false) hpw [41120, 64250] 7
     (by intro L h; simp at h) (by simp) (by simpa using hM) hG (by omega) hu
   simp at this
+
+/-! ### Splitting the root of a search into chunks -/
+
+/-- The children of `L` that the search actually explores. -/
+def passing (adm : ℕ → Bool) (tg : List ℕ) (k : ℕ) (L : List ℕ) : List ℕ :=
+  (pairsFrom (ws L)).filter fun x =>
+    ((uncT tg L).length != k + 1 || (uncT tg L).any (fun t => hit t x)) && adm x && newc L x
+
+theorem gsearch_succ_of (adm : ℕ → Bool) (tg : List ℕ) (fin : List ℕ → Bool) (k : ℕ)
+    (L : List ℕ) (hfin : (uncT tg L).length = 0 → fin L = true)
+    (h : ∀ x ∈ passing adm tg k L, gsearch adm tg fin k (x :: L) = true) :
+    gsearch adm tg fin (k + 1) L = true := by
+  unfold gsearch
+  by_cases h0 : (uncT tg L).length = 0
+  · simp [h0, hfin h0]
+  · have h0' : ((uncT tg L).length == 0) = false := by simpa using h0
+    simp only [h0', Bool.false_eq_true, if_false, Bool.or_eq_true, decide_eq_true_eq,
+      List.all_eq_true]
+    right
+    intro x hx
+    by_cases hg : (((uncT tg L).length != k + 1 ||
+        (uncT tg L).any (fun t => hit t x)) && adm x && newc L x) = true
+    · have : x ∈ passing adm tg k L := List.mem_filter.2 ⟨hx, hg⟩
+      simp [h x this]
+    · simp only [Bool.not_eq_true] at hg
+      simp [hg]
 
 end Sort22c
 end SortVsCheck
