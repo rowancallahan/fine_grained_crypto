@@ -322,3 +322,14 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
 - SORT(2,3) exact: SAT 2-min calls unknown for s = 11..17; cube-and-conquer at s = 13: 244k cubes × 50–100+ s ≈ 100+ CPU-days (stopped;
   tender/twokey-sat23). k8 lead: no class family ≤ 10 for two 3-bit keys (search), 13 extrapolates to ~2 CPU-years.
 - Two-key checker in the XOR-free basis U2: ≥ 3w − 1 proved (`checker_size_ge_u2`); XOR reader is the B2 obstruction.
+
+## Two 2-bit keys: TwoKeyN 2 8 kernel-checked (Tiny/Sort22c.lean)
+
+- `sort22_N8 : TwoKeyN 2 8`, `two_key_lower_bound_4w` (4w gates, w >= 2). Standard axioms; no native_decide. Build of the file ~100 s, ~4 GB.
+- Route: first_bad gives g, t in {a0,b0}; `stepAc` (stepA for either constant c) gives N(S|c) <= 4 for c = 0,1.
+  `rigid`: any SL family of t-independent functions with <= 4 classes containing the restricted min1,max1 has all classes in a 9-class list
+  (4 kernel searches, `rigXY`). `code_ok`: every code of the cover list restricts (trivially or) into that list. `badc_le`: with N(S|c) >= 4 and a
+  cover list of <= 7 codes, at most one of the 5 non-base codes dies per c (`bud`). `gsearch` (generic pruned gate-list search with soundness
+  `gsearch_sound`) then has 22 nodes for the whole family (`main0`, `main2`).
+- Why not 9: needs rigidity for <= 5-class families (436k nodes and 59-class lists per (variable, constant), ~12 min kernel each, 4 cases) plus a
+  budget-2 main search (~3k nodes in C++). Not built.
