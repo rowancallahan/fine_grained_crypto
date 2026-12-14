@@ -10,11 +10,11 @@ Restriction family (`LEVEL=1`): all 2^n constant patterns for the low bits; and 
 
 | cell S -> K | pop | conj. gain | |S| min/med/max | derived min/med/max | gain min/med/max | gain(const only) min/med/max | #gain<conj | #nonconst restriction strictly better | g (0/1/2) |
 |---|---|---|---|---|---|---|---|---|---|
-| (2,2) -> K(2,1) | 10 | 5 | 9 / 12 / 18 | 1 / 1 / 1 | 8 / 11 / 17 | 8 / 11 / 17 | 0 | 0 | 3/7/0 |
-| (2,3) -> K(2,2) | 9 | 5 | 18 / 19 / 29 | 5 / 5 / 6 | 13 / 14 / 23 | 11 / 14 / 23 | 0 | 5 | 9/0/0 |
-| (3,2) -> K(3,1) | 94 | 9 | 27 / 36.5 / 60 | 3 / 3 / 3 | 24 / 33.5 / 57 | 17 / 33 / 57 | 0 | 41 | 0/1/93 |
-| (4,2) -> K(4,1) | 835 | 13 | 45 / 72 / 138 | 5 / 10 / 20 | 30 / 63 / 133 | -999999946 / 57 / 129 | 0 | 787 | 0/9/826 |
-| (3,3) -> K(3,2) | 86 | 9 | 54 / 65 / 87 | 11 / 27 / 38 | 27 / 41.5 / 76 | 23 / 40 / 72 | 0 | 58 | 1/39/46 |
+| (2,2) -> K(2,1) | 10 | 5 | 9 / 12 / 18 | 1 / 1 / 1 | 8 / 11 / 17 | 8 / 11 / 17 (0 none) | 0 | 0 | 3/7/0 |
+| (2,3) -> K(2,2) | 9 | 5 | 18 / 19 / 29 | 5 / 5 / 6 | 13 / 14 / 23 | 11 / 14 / 23 (0 none) | 0 | 5 | 9/0/0 |
+| (3,2) -> K(3,1) | 94 | 9 | 27 / 36.5 / 60 | 3 / 3 / 3 | 24 / 33.5 / 57 | 17 / 33 / 57 (0 none) | 0 | 41 | 0/1/93 |
+| (4,2) -> K(4,1) | 835 | 13 | 45 / 72 / 138 | 5 / 10 / 20 | 30 / 63 / 133 | 17 / 58 / 129 (43 none) | 0 | 787 | 0/9/826 |
+| (3,3) -> K(3,2) | 86 | 9 | 54 / 65 / 87 | 11 / 27 / 38 | 27 / 41.5 / 76 | 23 / 40 / 72 (0 none) | 0 | 58 | 1/39/46 |
 
 Smallest sorters per cell (by |S|; ties by derived):
 
@@ -111,4 +111,28 @@ Presence = a gate wire (not an input) equal up to complement to [key_i <= key_j]
 | (5,1) | 105 | 16 | 1 | 1 | 1 | 0 |
 
 (smallest sorters of each cell: (2,2) ['size 9 adj=0/1 check=False', 'size 11 adj=1/1 check=True']; (2,3) ['size 18 adj=1/1 check=True', 'size 19 adj=1/1 check=True']; (3,1) ['size 6 adj=0/2 check=False', 'size 6 adj=0/2 check=False']; (3,2) ['size 27 adj=0/2 check=False', 'size 27 adj=0/2 check=False']; (4,1) ['size 10 adj=0/3 check=False', 'size 10 adj=0/3 check=False'])
+
+
+## Consistency with LowLevel (SORT(n,w+1) >= CHECK(n,w) + 4(n-1) + 1)
+
+Known values / bounds (bounds.json, task statement): CHECK(2,k)=1,5,9 (k=1,2,3), CHECK(3,1)=3, CHECK(4,1)=5, CHECK(5,1)=7, CHECK(3,2)<=9
+(bounds.json: [8,10]); SORT(2,2)=9, SORT(3,1)=6, SORT(4,1)=10, SORT(2,3) in [11,18], SORT(2,4) in [14,25], SORT(3,2) in [12,27],
+SORT(3,3) in [18,54], SORT(4,2) in [17,45], SORT(5,2) in [22,81].
+
+| (n,w) | needs SORT(n,w+1) >= | known SORT range | status |
+|---|---|---|---|
+| (2,1) | 1+5 = 6 | 9 (exact) | holds, slack 3 |
+| (2,2) | 5+5 = 10 | [11,18] | holds for every value in range (slack >= 1) |
+| (2,3) | 9+5 = 14 | [14,25] | holds, tight at the lower bound: SORT(2,4)=14 is allowed, 13 impossible |
+| (3,1) | 3+9 = 12 | [12,27] | holds, tight at the lower bound: SORT(3,2)=12 is allowed (=> LowLevel would be exactly tight) |
+| (3,2) | CHECK(3,2)+9 <= 18 | [18,54] | holds (lower bound 18 already meets 9+9); refuted only if CHECK(3,2)=10 (bounds.json upper bound 10, task says <=9) and SORT(3,3)=18 |
+| (4,1) | 5+13 = 18 | [17,45] | NOT implied by the lower bound: SORT(4,2)=17 refutes; 18 or more is consistent |
+| (5,1) | 7+17 = 24 | [22,81] | SORT(5,2) in {22,23} would refute |
+| (6,1) | CHECK(6,1)+21 in [26,30] | [27,108] | SORT(6,2)=27 with CHECK(6,1)>=7 would refute |
+| (4,2) | CHECK(4,2)+13 in [20,30] | SORT(4,3) in [25,90] | refuted by SORT(4,3) <= 29 together with large CHECK(4,2) (e.g. SORT(4,3) = 25..29 and CHECK(4,2) >= SORT(4,3)-12) |
+| (3,3) | CHECK(3,3)+9 in [17,28] | SORT(3,4) in [24,75] | refuted by SORT(3,4) <= 27 with CHECK(3,3) > SORT(3,4)-9 |
+
+All known exact values and bounds are consistent with LowLevel; the data that can refute it are SORT(4,2)=17, SORT(5,2) in {22,23}, and the
+cells where the sorting lower bounds (2nk+n-3 or nk+2n-3) fall below CHECK(n,w)+4n-3, i.e. all k=1 with n >= 4.
+Since CHECK(n,1) = 2n-3 for n <= 5 the k=1 instance of LowLevel reads SORT(n,2) >= 6n-6, while the proved lower bound is 5n-3.
 

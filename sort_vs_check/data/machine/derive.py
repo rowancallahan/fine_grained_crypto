@@ -397,6 +397,32 @@ def _mm(xs):
 CHECK_REF = {(1, 2): '1', (2, 2): '5', (2, 3): '9', (3, 1): '3', (4, 1): '5', (3, 2): '8..10'}
 
 
+CONSISTENCY = '''
+## Consistency with LowLevel (SORT(n,w+1) >= CHECK(n,w) + 4(n-1) + 1)
+
+Known values / bounds (bounds.json, task statement): CHECK(2,k)=1,5,9 (k=1,2,3), CHECK(3,1)=3, CHECK(4,1)=5, CHECK(5,1)=7, CHECK(3,2)<=9
+(bounds.json: [8,10]); SORT(2,2)=9, SORT(3,1)=6, SORT(4,1)=10, SORT(2,3) in [11,18], SORT(2,4) in [14,25], SORT(3,2) in [12,27],
+SORT(3,3) in [18,54], SORT(4,2) in [17,45], SORT(5,2) in [22,81].
+
+| (n,w) | needs SORT(n,w+1) >= | known SORT range | status |
+|---|---|---|---|
+| (2,1) | 1+5 = 6 | 9 (exact) | holds, slack 3 |
+| (2,2) | 5+5 = 10 | [11,18] | holds for every value in range (slack >= 1) |
+| (2,3) | 9+5 = 14 | [14,25] | holds, tight at the lower bound: SORT(2,4)=14 is allowed, 13 impossible |
+| (3,1) | 3+9 = 12 | [12,27] | holds, tight at the lower bound: SORT(3,2)=12 is allowed (=> LowLevel would be exactly tight) |
+| (3,2) | CHECK(3,2)+9 <= 18 | [18,54] | holds (lower bound 18 already meets 9+9); refuted only if CHECK(3,2)=10 (bounds.json upper bound 10, task says <=9) and SORT(3,3)=18 |
+| (4,1) | 5+13 = 18 | [17,45] | NOT implied by the lower bound: SORT(4,2)=17 refutes; 18 or more is consistent |
+| (5,1) | 7+17 = 24 | [22,81] | SORT(5,2) in {22,23} would refute |
+| (6,1) | CHECK(6,1)+21 in [26,30] | [27,108] | SORT(6,2)=27 with CHECK(6,1)>=7 would refute |
+| (4,2) | CHECK(4,2)+13 in [20,30] | SORT(4,3) in [25,90] | refuted by SORT(4,3) <= 29 together with large CHECK(4,2) (e.g. SORT(4,3) = 25..29 and CHECK(4,2) >= SORT(4,3)-12) |
+| (3,3) | CHECK(3,3)+9 in [17,28] | SORT(3,4) in [24,75] | refuted by SORT(3,4) <= 27 with CHECK(3,3) > SORT(3,4)-9 |
+
+All known exact values and bounds are consistent with LowLevel; the data that can refute it are SORT(4,2)=17, SORT(5,2) in {22,23}, and the
+cells where the sorting lower bounds (2nk+n-3 or nk+2n-3) fall below CHECK(n,w)+4n-3, i.e. all k=1 with n >= 4.
+Since CHECK(n,1) = 2n-3 for n <= 5 the k=1 instance of LowLevel reads SORT(n,2) >= 6n-6, while the proved lower bound is 5n-3.
+'''
+
+
 def report():
     L = []
     A = L.append
@@ -421,7 +447,7 @@ def report():
         for r in R: g[r['g']] += 1
         A('| (%d,%d) -> K(%d,%d) | %d | %d | %s | %s | %s | %s | %d | %d | %d/%d/%d |' % (
             n, w1, n, w1 - 1, len(R), conj[n], _mm([r['size'] for r in R]), _mm([r['derived'] for r in R]),
-            _mm([r['gain'] for r in R]), _mm([r['gain_const'] for r in R]),
+            _mm([r['gain'] for r in R]), (_mm([r['gain_const'] for r in R if r['derived_const'] < INF]) + ' (%d none)' % sum(r['derived_const'] >= INF for r in R)),
             sum(r['gain'] < conj[n] for r in R), sum(r['derived'] < r['derived_const'] for r in R), g[0], g[1], g[2]))
     A('\nSmallest sorters per cell (by |S|; ties by derived):\n')
     A('| cell | name | |S| | derived | gain | g | best restriction | const-only derived |')
@@ -484,6 +510,7 @@ def report():
         '(%d,%d) %s' % (n, w, ['size %d adj=%d/%d check=%s' % (r['size'], r['adj_count'], n - 1, r['check'])
                                for r in sorted(_load('q3', n, w), key=lambda r: r['size'])[:2]])
         for (n, w) in [(2, 2), (2, 3), (3, 1), (3, 2), (4, 1)] if _load('q3', n, w)) + ')\n')
+    A(CONSISTENCY)
     open(os.path.join(HERE, 'derive.md'), 'w').write('\n'.join(L) + '\n')
 
 
@@ -524,7 +551,7 @@ def q2x_one(args):
     out = dict(idx=idx, name=name, size=S, found=None)
     for g in range(3, gmax + 1):
         targets = TARGETS[(n, w)]
-        items = list(targets.items()) if g == 3 else [(t, v) for t, v in targets.items() if v[0] == tuple(range(n)) and v[1] == 0]
+        items = list(targets.items()) if (g == 3 and not os.environ.get('IDONLY')) else [(t, v) for t, v in targets.items() if v[0] == tuple(range(n)) and v[1] == 0]
         for cT, (perm, neg) in items:
             r = sat_extra(K, cT, S, g)
             if r:
