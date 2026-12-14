@@ -133,3 +133,18 @@ Not used: the sum trick kill(Z(j,0)) + kill(Z(j,1)) >= 13, layers j > 0 (no argu
   not use lower bits. So the "buckets" hook is exactly (L-II): the extra kills come from the residual still having to sort
   inside a top-bucket. At (3,2), (3,3) we have 2^w' ≥ 4 > 3 = n. Not examined: whether 2^w' > n (rather than w' ≥ 2) is the
   right condition for n ≥ 4.
+
+## 11. What blocks an 8th kill per layer (the all-widths target: per-bit step ≥ 8 = 4(n−1) for n = 3)
+
+Both branches of T stop at exactly 7, for identifiable reasons:
+* Claim B branch: 3 (first top, readers ∪ {a_c}) + 4 (`last_two` on the remaining two tops). The 4 is the two-key-style step on
+  the last two tops. The two-key lead's `TwoKeyFive` proves 5 kills for that situation except in the thin masked case
+  (`TwoKeyThinMaskedOpen`); if its proof transfers to "two free tops inside a 3-key family" (the extra key only adds wires),
+  Claim B gives 3 + 5 = 8. Alternatively 4 at the first top (|R_t ∪ {a_c}| ≥ 4).
+* THETA branch: 6 static deaths (3 outputs + 3 XOR readers) + 1 forced by the first top output's gate. An 8th needs a second
+  forced death, e.g. from the gate of the SECOND top output, or from the readers' masks v_s (Lemma U applied twice).
+Data that would decide it: (i) the minimum, over families, of kill(Z(0,c)) restricted to THETA families (thin: every top read
+once, by XOR) — observed ≥ 22 in 22 thin families, far above 8, but these are heuristic adversaries; (ii) a targeted search for
+a THETA family where only the first top output's inputs die beyond X ∪ R (i.e. kill exactly 7 at the top layer) — if none exists
+in small budgets, the "second output gate" lemma is the candidate; (iii) whether TwoKeyFive's argument uses anything special
+to n = 2 (ask the two-key lead).
