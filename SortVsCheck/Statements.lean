@@ -1,0 +1,63 @@
+module
+
+public import SortVsCheck.Checker
+public import SortVsCheck.Trivial
+
+/-!
+# The statements
+
+Circuit model: CSLib circuits over the full binary basis `B₂` (any 2-input gate, cost 1 each;
+see `SortVsCheck.Defs`). Lower bounds over `B₂` hold over every fan-in-2 basis.
+
+* Statement 3 (proved): `checker_upper_bound`.
+* Statement 4 (proved): `sorting_trivial_lower_bound`.
+* Statement 5 (OPEN, `sorry`): `sorting_lower_bound_target`.
+* Statement 6 (OPEN, `sorry`): `sorting_checking_constant_gap`.
+-/
+
+@[expose] public section
+
+namespace SortVsCheck
+
+open Cslib.Circuits
+
+/-- **Statement 3 (checker upper bound).** For `n ≥ 1` keys of `w ≥ 1` bits there is a `B₂`
+circuit of size at most `4 * n * w` that checks sortedness. -/
+theorem checker_upper_bound :
+    ∃ c₁ : ℕ, ∀ n w : ℕ, 1 ≤ n → 1 ≤ w →
+      ∃ C : Circuit (fullSignature 2 Bool) (n * w) 1, ChecksSorted B2 C ∧ C.size ≤ c₁ * n * w :=
+  ⟨4, fun _ _ hn hw => exists_checker_B2_linear hn hw⟩
+
+/-- **Statement 4 (trivial sorting lower bound).** Every circuit, over any basis whatsoever,
+that sorts `n ≥ 2` keys of `w` bits has at least `n * w` gates. -/
+theorem sorting_trivial_lower_bound {σ : Signature} (I : Interpretation σ Bool) (n w : ℕ)
+    (hn : 2 ≤ n) (C : Circuit σ (n * w) (n * w)) (h : Sorts I C) : n * w ≤ C.size :=
+  h.size_ge hn
+
+/-- **Statement 5 (target, OPEN).** Sorting `n` keys of `w ≥ log₂ n` bits needs
+`Ω(w * n * log n)` gates: for some constant `c`, `n * w * ⌊log₂ n⌋ ≤ c * size`.
+
+Not proved. Farhadi, Hajiaghayi, Larsen and Shi (STOC 2019) derive it from the Li–Li network
+coding conjecture. Unconditionally it would be a superlinear circuit lower bound for an explicit
+function. The restriction `log₂ n ≤ w` is needed: Asharov, Lin and Shi give sorting circuits
+below `n log n` size for short keys. -/
+theorem sorting_lower_bound_target :
+    ∃ c : ℕ, 0 < c ∧ ∀ n w : ℕ, Nat.log 2 n ≤ w →
+      ∀ C : Circuit (fullSignature 2 Bool) (n * w) (n * w), Sorts B2 C →
+        n * w * Nat.log 2 n ≤ c * C.size := by
+  sorry
+
+/-- **Statement 6 (weaker target, OPEN).** A constant-factor gap: for all large enough `n` and
+all `w ≥ 1`, checking needs at most `(b/d) * n * w` gates and sorting needs at least
+`(a/d) * n * w` gates, with `a > b`.
+
+Not proved. The checker above gives `b/d = 4`, so this needs a sorting lower bound above
+`4 * n * w`, beyond the best known bounds for explicit functions in this model (about `3.1 N`
+gates on `N` inputs). -/
+theorem sorting_checking_constant_gap :
+    ∃ a b d n₀ : ℕ, b < a ∧ ∀ n w : ℕ, n₀ ≤ n → 1 ≤ w →
+      (∃ C : Circuit (fullSignature 2 Bool) (n * w) 1, ChecksSorted B2 C ∧ d * C.size ≤ b * n * w) ∧
+      (∀ C : Circuit (fullSignature 2 Bool) (n * w) (n * w), Sorts B2 C → a * n * w ≤ d * C.size) := by
+  sorry
+
+end SortVsCheck
