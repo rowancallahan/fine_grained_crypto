@@ -1,0 +1,68 @@
+== (3,2) items=21 4(n-1)=8
+ size 3: 6 sorting networks
+ size 4: 36 sorting networks
+ best of style (3,2) net[(0, 1), (0, 2), (1, 2)]/pxor   N=  33 Zmax= 21 [Z1=1] menu_max= 21 [Z1=1] types={'Z': 21, 'EQx': 21, 'EQv': 21, 'D': 21, 'Dn': 18}
+ best of style (3,2) net[(0, 1), (0, 2), (1, 2)]/xor    N=  36 Zmax= 24 [Z1=1] menu_max= 24 [Z1=1] types={'Z': 24, 'EQx': 24, 'EQv': 24, 'D': 24, 'Dn': 21}
+ best of style (3,2) rank-ripple                        N=  57 Zmax= 40 [Z1=1] menu_max= 40 [Z1=1] types={'Z': 40, 'EQx': 28, 'EQv': 38, 'D': 38, 'Dn': 33}
+ best of style (3,2) rank-prefix                        N=  57 Zmax= 40 [Z1=1] menu_max= 40 [Z1=1] types={'Z': 40, 'EQx': 28, 'EQv': 38, 'D': 40, 'Dn': 35}
+ best of style (3,2) net[(0, 1), (0, 2), (1, 2)]/mux    N=  54 Zmax= 42 [Z1=1] menu_max= 42 [Z1=1] types={'Z': 42, 'EQx': 36, 'EQv': 40, 'D': 42, 'Dn': 39}
+ best of style (3,2) net[(0, 1), (0, 2), (1, 2)]/pmux   N=  54 Zmax= 42 [Z1=1] menu_max= 42 [Z1=1] types={'Z': 42, 'EQx': 36, 'EQv': 40, 'D': 42, 'Dn': 39}
+ best by Z-only: (3,2) net[(0, 1), (0, 2), (1, 2)]/pxor   N=  33 Zmax= 21 [Z1=1] menu_max= 21 [Z1=1] types={'Z': 21, 'EQx': 21, 'EQv': 21, 'D': 21, 'Dn': 18}
+ worst: (3,2) net[(1, 2), (0, 2), (1, 2), (0, 1) N=  58 Zmax= 45 [Z1=1] menu_max= 45 [Z1=1] types={'Z': 45, 'EQx': 39, 'EQv': 43, 'D': 45, 'Dn': 42}
+ BEST menu: (3,2) net[(0, 1), (0, 2), (1, 2)]/pxor   N=  33 Zmax= 21 [Z1=1] menu_max= 21 [Z1=1] types={'Z': 21, 'EQx': 21, 'EQv': 21, 'D': 21, 'Dn': 18}
+ random +2 redundant gates on best (15 seeds): menu_max min/med/max = 21/23/23 Zmax min = 21  (base 21/21)
+ random +5 redundant gates on best (15 seeds): menu_max min/med/max = 23/25/26 Zmax min = 23  (base 21/21)
+ random +10 redundant gates on best (15 seeds): menu_max min/med/max = 26/29/30 Zmax min = 26  (base 21/21)
+ random +3 on standard xor network (15 seeds): menu_max min/max = 25/27
+ random +8 on standard xor network (15 seeds): menu_max min/max = 29/32
+== (3,3) items=53 4(n-1)=8
+ size 3: 6 sorting networks
+ size 4: 36 sorting networks
+ best of style (3,3) net[(0, 1), (0, 2), (1, 2)]/xor    N=  57 Zmax= 21 [Z2=1] menu_max= 21 [Z2=1] types={'Z': 21, 'EQx': 21, 'EQv': 21, 'D': 18, 'Dn': 15}
+ best of style (3,3) net[(0, 1), (0, 2), (1, 2)]/pxor   N=  57 Zmax= 24 [Z1=1] menu_max= 24 [Z1=1] types={'Z': 24, 'EQx': 24, 'EQv': 24, 'D': 24, 'Dn': 21}
+ best of style (3,3) rank-ripple                        N=  84 Zmax= 27 [Z2=1] menu_max= 27 [Z2=1] types={'Z': 27, 'EQx': 15, 'EQv': 18, 'D': 24, 'Dn': 9}
+ best of style (3,3) net[(0, 1), (0, 2), (1, 2)]/mux    N=  84 Zmax= 30 [Z2=1] menu_max= 30 [Z2=1] types={'Z': 30, 'EQx': 24, 'EQv': 26, 'D': 27, 'Dn': 12}
+ best of style (3,3) rank-prefix                        N=  87 Zmax= 30 [Z1=1] menu_max= 30 [Z1=1] types={'Z': 30, 'EQx': 18, 'EQv': 21, 'D': 30, 'Dn': 15}
+ best of style (3,3) net[(0, 1), (0, 2), (1, 2)]/pmux   N=  87 Zmax= 33 [Z1=1] menu_max= 33 [Z1=1] types={'Z': 33, 'EQx': 27, 'EQv': 29, 'D': 33, 'Dn': 18}
+ best by Z-only: (3,3) net[(0, 1), (0, 2), (1, 2)]/xor    N=  57 Zmax= 21 [Z2=1] menu_max= 21 [Z2=1] types={'Z': 21, 'EQx': 21, 'EQv': 21, 'D': 18, 'Dn': 15}
+ worst: (3,3) net[(1, 2), (0, 2), (1, 2), (0, 1) N=  93 Zmax= 36 [Z1=1] menu_max= 36 [Z1=1] types={'Z': 36, 'EQx': 30, 'EQv': 32, 'D': 36, 'Dn': 21}
+ BEST menu: (3,3) net[(0, 1), (0, 2), (1, 2)]/xor    N=  57 Zmax= 21 [Z2=1] menu_max= 21 [Z2=1] types={'Z': 21, 'EQx': 21, 'EQv': 21, 'D': 18, 'Dn': 15}
+ random +2 redundant gates on best (15 seeds): menu_max min/med/max = 22/23/23 Zmax min = 22  (base 21/21)
+ random +5 redundant gates on best (15 seeds): menu_max min/med/max = 23/24/25 Zmax min = 23  (base 21/21)
+ random +10 redundant gates on best (15 seeds): menu_max min/med/max = 26/27/29 Zmax min = 26  (base 21/21)
+ random +3 on standard xor network (15 seeds): menu_max min/max = 22/24
+ random +8 on standard xor network (15 seeds): menu_max min/max = 25/29
+== (4,2) items=25 4(n-1)=12
+ size 5: 12 sorting networks
+ size 6: 900 sorting networks
+ best of style (4,2) net[(0, 1), (2, 3), (0, 2), (1, 3) N=  55 Zmax= 35 [Z1=1] menu_max= 35 [Z1=1] types={'Z': 35, 'EQx': 35, 'EQv': 35, 'D': 35, 'Dn': 30}
+ best of style (4,2) net[(0, 1), (2, 3), (0, 2), (1, 3) N=  60 Zmax= 40 [Z1=1] menu_max= 40 [Z1=1] types={'Z': 40, 'EQx': 40, 'EQv': 40, 'D': 40, 'Dn': 35}
+ best of style (4,2) net[(0, 1), (2, 3), (0, 2), (1, 3) N=  90 Zmax= 70 [Z1=1] menu_max= 70 [Z1=1] types={'Z': 70, 'EQx': 60, 'EQv': 64, 'D': 70, 'Dn': 65}
+ best of style (4,2) net[(0, 1), (2, 3), (0, 2), (1, 3) N=  90 Zmax= 70 [Z1=1] menu_max= 70 [Z1=1] types={'Z': 70, 'EQx': 60, 'EQv': 64, 'D': 70, 'Dn': 65}
+ best of style (4,2) rank-ripple                        N= 124 Zmax= 80 [Z1=0] menu_max= 80 [Z1=0] types={'Z': 80, 'EQx': 56, 'EQv': 68, 'D': 75, 'Dn': 64}
+ best of style (4,2) rank-prefix                        N= 124 Zmax= 80 [Z1=0] menu_max= 80 [Z1=0] types={'Z': 80, 'EQx': 56, 'EQv': 68, 'D': 80, 'Dn': 69}
+ best by Z-only: (4,2) net[(0, 1), (2, 3), (0, 2), (1, 3) N=  55 Zmax= 35 [Z1=1] menu_max= 35 [Z1=1] types={'Z': 35, 'EQx': 35, 'EQv': 35, 'D': 35, 'Dn': 30}
+ worst: (4,2) net[(0, 1), (1, 3), (0, 2), (2, 3) N= 108 Zmax= 84 [Z1=1] menu_max= 84 [Z1=1] types={'Z': 84, 'EQx': 72, 'EQv': 79, 'D': 84, 'Dn': 78}
+ BEST menu: (4,2) net[(0, 1), (2, 3), (0, 2), (1, 3), (1, 2)]/pxor N=  55 Zmax= 35 [Z1=1] menu_max= 35 [Z1=1] types={'Z': 35, 'EQx': 35, 'EQv': 35, 'D': 35, 'Dn': 30}
+ random +2 redundant gates on best (15 seeds): menu_max min/med/max = 36/37/37 Zmax min = 36  (base 35/35)
+ random +5 redundant gates on best (15 seeds): menu_max min/med/max = 38/39/40 Zmax min = 38  (base 35/35)
+ random +10 redundant gates on best (15 seeds): menu_max min/med/max = 40/43/45 Zmax min = 40  (base 35/35)
+ random +3 on standard xor network (15 seeds): menu_max min/max = 42/43
+ random +8 on standard xor network (15 seeds): menu_max min/max = 44/48
+== (4,3) items=65 4(n-1)=12
+ size 5: 12 sorting networks
+ size 6: 900 sorting networks
+ best of style (4,3) net[(0, 1), (2, 3), (0, 2), (1, 3) N=  95 Zmax= 35 [Z2=1] menu_max= 35 [Z2=1] types={'Z': 35, 'EQx': 35, 'EQv': 35, 'D': 30, 'Dn': 25}
+ best of style (4,3) net[(0, 1), (2, 3), (0, 2), (1, 3) N=  95 Zmax= 40 [Z1=1] menu_max= 40 [Z1=1] types={'Z': 40, 'EQx': 40, 'EQv': 40, 'D': 40, 'Dn': 35}
+ best of style (4,3) net[(0, 1), (2, 3), (0, 2), (1, 3) N= 140 Zmax= 50 [Z2=1] menu_max= 50 [Z2=1] types={'Z': 50, 'EQx': 40, 'EQv': 42, 'D': 45, 'Dn': 20}
+ best of style (4,3) rank-ripple                        N= 176 Zmax= 52 [Z2=0] menu_max= 52 [Z2=0] types={'Z': 52, 'EQx': 28, 'EQv': 32, 'D': 46, 'Dn': 16}
+ best of style (4,3) net[(0, 1), (2, 3), (0, 2), (1, 3) N= 145 Zmax= 55 [Z1=1] menu_max= 55 [Z1=1] types={'Z': 55, 'EQx': 45, 'EQv': 47, 'D': 55, 'Dn': 30}
+ best of style (4,3) rank-prefix                        N= 182 Zmax= 58 [Z1=0] menu_max= 58 [Z1=0] types={'Z': 58, 'EQx': 34, 'EQv': 38, 'D': 58, 'Dn': 28}
+ best by Z-only: (4,3) net[(0, 1), (2, 3), (0, 2), (1, 3) N=  95 Zmax= 35 [Z2=1] menu_max= 35 [Z2=1] types={'Z': 35, 'EQx': 35, 'EQv': 35, 'D': 30, 'Dn': 25}
+ worst: (4,3) net[(0, 1), (1, 3), (0, 2), (2, 3) N= 174 Zmax= 66 [Z1=1] menu_max= 66 [Z1=1] types={'Z': 66, 'EQx': 54, 'EQv': 57, 'D': 66, 'Dn': 36}
+ BEST menu: (4,3) net[(0, 1), (2, 3), (0, 2), (1, 3), (1, 2)]/xor N=  95 Zmax= 35 [Z2=1] menu_max= 35 [Z2=1] types={'Z': 35, 'EQx': 35, 'EQv': 35, 'D': 30, 'Dn': 25}
+ random +2 redundant gates on best (15 seeds): menu_max min/med/max = 36/37/37 Zmax min = 36  (base 35/35)
+ random +5 redundant gates on best (15 seeds): menu_max min/med/max = 38/39/40 Zmax min = 38  (base 35/35)
+ random +10 redundant gates on best (15 seeds): menu_max min/med/max = 39/41/43 Zmax min = 39  (base 35/35)
+ random +3 on standard xor network (15 seeds): menu_max min/max = 37/38
+ random +8 on standard xor network (15 seeds): menu_max min/max = 39/42
