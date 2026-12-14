@@ -2,6 +2,7 @@ module
 
 public import SortVsCheck.Checker
 public import SortVsCheck.Trivial
+public import SortVsCheck.OneBit
 
 /-!
 # The statements
@@ -13,6 +14,7 @@ see `SortVsCheck.Defs`). Lower bounds over `B₂` hold over every fan-in-2 basis
 * Statement 4 (proved): `sorting_trivial_lower_bound`.
 * Statement 5 (OPEN, `sorry`): `sorting_lower_bound_target`.
 * Statement 6 (OPEN, `sorry`): `sorting_checking_constant_gap`.
+* Statement 6, weakened to `w = 1` and an additive gap (proved): `sorting_harder_than_checking_one_bit`.
 -/
 
 @[expose] public section
@@ -59,5 +61,13 @@ theorem sorting_checking_constant_gap :
       (∃ C : Circuit (fullSignature 2 Bool) (n * w) 1, ChecksSorted B2 C ∧ d * C.size ≤ b * n * w) ∧
       (∀ C : Circuit (fullSignature 2 Bool) (n * w) (n * w), Sorts B2 C → a * n * w ≤ d * C.size) := by
   sorry
+
+/-- **Statement 6, weakened (proved).** Changes from statement 6: one-bit keys only (`w = 1`),
+and the gap is additive (`2n - 2` against `2n - 3`), not a constant factor. It holds for every
+`n ≥ 2`: the smallest sorter is strictly larger than the smallest checker. -/
+theorem sorting_harder_than_checking_one_bit (n : ℕ) (hn : 2 ≤ n) :
+    (∃ C : Circuit (fullSignature 2 Bool) (n * 1) 1, ChecksSorted B2 C ∧ C.size ≤ 2 * n - 3) ∧
+    (∀ C : Circuit (fullSignature 2 Bool) (n * 1) (n * 1), Sorts B2 C → 2 * n - 2 ≤ C.size) :=
+  one_bit_sorting_harder_than_checking n hn
 
 end SortVsCheck
