@@ -13,3 +13,4 @@
 {"n": 3, "t": 2, "p": 2, "variant": "full", "N": 12, "rows": 1536, "U": 57, "down": [[56, "SKIPPED_MEM", 0.0]], "up": [[1, "UNSAT", 0.3], [2, "UNSAT", 0.8], [3, "UNSAT", 1.5], [4, "UNSAT", 2.4], [5, "UNSAT", 3.7], [6, "UNSAT", 5.2], [7, "UNSAT", 8.6], [8, "UNSAT", 18.2], [9, "UNSAT", 68.1], [10, "SKIPPED_MEM", 0.0]], "best": 57, "L": 10, "exact": false}
 {"n": 4, "t": 2, "p": 2, "variant": "full", "N": 16, "rows": 6144, "U": 82, "down": [[81, "SKIPPED_MEM", 0.0]], "up": [[1, "UNSAT", 2.6], [2, "UNSAT", 6.8], [3, "SKIPPED_MEM", 0.0]], "best": 82, "L": 3, "exact": false}
 {"n": 3, "t": 2, "p": 3, "variant": "pay", "N": 15, "rows": 12288, "U": 57, "down": [[56, "SKIPPED_MEM", 0.0]], "up": [[1, "UNSAT", 4.4], [2, "SKIPPED_MEM", 0.0]], "best": 57, "L": 2, "exact": false}
+{"n": 3, "t": 2, "p": 3, "variant": "full", "N": 15, "rows": 12288, "U": 69, "down": [[68, "SKIPPED_MEM", 0.0]], "up": [[1, "UNSAT", 4.5], [2, "SKIPPED_MEM", 0.0]], "best": 69, "L": 2, "exact": false}
