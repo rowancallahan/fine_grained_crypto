@@ -301,3 +301,12 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   no class is non-trivial under both restrictions. Against minima, no circuit found below 2·SORT(n,w)+3(n−1) (smallest N:
   (2,4) 24 vs 21, (3,2) 30 vs 18, (3,4) 73 vs ≥66, (4,2) 50 vs 29), but that form is not inductive over families.
   Verdict: the adaptive single-layer step (WidthStep) is the more provable formulation; doubling follows from it (Lift.lean).
+- LAYER MENU (adaptive WidthStep target, data/layermenu/README.md, numeric; menu = Z(j,c), EQ(j), valid D-items, all
+  brute-force checked to leave an exact width-w sorter): min over tested families of the MAX kill: (3,2) 18 (local search,
+  N=30), (3,3) 21, (4,2) 35, (4,3) 35 vs 4(n−1) = 8, 8, 12, 12. Natural networks kill exactly 7 per comparator at their best
+  item; redundant gates never help; masked builders with per-item loss accounting FAIL at every cap 0..64 (8 seeds each), and
+  without accounting are destroyed by layer zeroing (max-kill 299–483). Exact SAT (data/layermenu/sat) undecided at (3,2).
+  So the data support WidthStep 3 8 and 4 12 with large slack; NO proof idea yet beyond the touch lemma (readers of layer-j
+  variables and column-j outputs die under Z(j,c)), which alone gives only ~2n.
+- Note (coordinator/owner framing): split patterns (top layer fixed to m zeros, n−m ones) leave two independent sorters; with
+  linear per-key/per-layer bounds the recursion alone still gives c·n·w, so an n·log n-type gain must come from elsewhere.

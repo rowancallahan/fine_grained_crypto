@@ -1,0 +1,39 @@
+chain (n,w')=(3,2) cap=0 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=1s
+chain (n,w')=(3,2) cap=8 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=7s
+chain (n,w')=(3,2) cap=16 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=3s
+chain (n,w')=(3,2) cap=32 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=26s
+chain (n,w')=(3,2) cap=64 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 7, "RuntimeError('mxor failed')": 1} best(menu_max,Zmax,seed,N,arg)=None t=38s
+top (n,w')=(3,2) cap=0 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=2s
+top (n,w')=(3,2) cap=8 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=3s
+top (n,w')=(3,2) cap=16 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=9s
+top (n,w')=(3,2) cap=32 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=8s
+top (n,w')=(3,2) cap=64 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=15s
+chain (n,w')=(3,3) cap=0 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=3s
+chain (n,w')=(3,3) cap=8 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=15s
+chain (n,w')=(3,3) cap=16 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=40s
+chain (n,w')=(3,3) cap=32 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=115s
+chain (n,w')=(3,3) cap=64 seeds 0-8: built 0 failed 2 {"RuntimeError('mand failed')": 2} best(menu_max,Zmax,seed,N,arg)=None t=116s
+top (n,w')=(3,3) cap=0 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=4s
+top (n,w')=(3,3) cap=8 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=8s
+top (n,w')=(3,3) cap=16 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 7, "RuntimeError('mxor failed')": 1} best(menu_max,Zmax,seed,N,arg)=None t=36s
+top (n,w')=(3,3) cap=32 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=49s
+top (n,w')=(3,3) cap=64 seeds 0-8: built 0 failed 6 {"RuntimeError('mand failed')": 6} best(menu_max,Zmax,seed,N,arg)=None t=103s
+chain (n,w')=(4,2) cap=0 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=1s
+chain (n,w')=(4,2) cap=8 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=7s
+chain (n,w')=(4,2) cap=16 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=8s
+chain (n,w')=(4,2) cap=32 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=15s
+chain (n,w')=(4,2) cap=64 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=42s
+top (n,w')=(4,2) cap=0 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=2s
+top (n,w')=(4,2) cap=8 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=3s
+top (n,w')=(4,2) cap=16 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=14s
+top (n,w')=(4,2) cap=32 seeds 0-8: built 0 failed 8 {"RuntimeError('mxor failed')": 1, "RuntimeError('mand failed')": 7} best(menu_max,Zmax,seed,N,arg)=None t=15s
+top (n,w')=(4,2) cap=64 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=32s
+chain (n,w')=(4,3) cap=0 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=20s
+chain (n,w')=(4,3) cap=8 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=39s
+chain (n,w')=(4,3) cap=16 seeds 0-8: built 0 failed 4 {"RuntimeError('mand failed')": 3, "RuntimeError('mxor failed')": 1} best(menu_max,Zmax,seed,N,arg)=None t=204s
+chain (n,w')=(4,3) cap=32 seeds 0-8: built 0 failed 2 {"RuntimeError('mand failed')": 2} best(menu_max,Zmax,seed,N,arg)=None t=229s
+chain (n,w')=(4,3) cap=64 seeds 0-8: built 0 failed 2 {"RuntimeError('mand failed')": 2} best(menu_max,Zmax,seed,N,arg)=None t=117s
+top (n,w')=(4,3) cap=0 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=7s
+top (n,w')=(4,3) cap=8 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=17s
+top (n,w')=(4,3) cap=16 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=79s
+top (n,w')=(4,3) cap=32 seeds 0-8: built 0 failed 8 {"RuntimeError('mand failed')": 8} best(menu_max,Zmax,seed,N,arg)=None t=55s
