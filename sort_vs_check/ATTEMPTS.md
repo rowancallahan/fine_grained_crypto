@@ -273,3 +273,16 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   needs > 5 gates per step (SAT UNSAT at 3, 4, 5); 2-bit states depending on the last two keys: 5-gate step not found
   (timeouts, so unknown). Direct SAT for check(4,2) at 14–16 gates timed out (unknown).
 - Does not extend as is to w ≥ 3: there T_i = [low_i > low_{i+1}] for (w−1)-bit lows, and T_{i-1}, T_i can both hold.
+- w ≥ 3 probe (data/kw/, brute force n ≤ 4, w ≤ 3): the reduction itself holds (T_i = [L_i > L_{i+1}] strict comparator on the low
+  w−1 bits, x_i = h_i ⊕ T_i), but it costs exactly the generic (n−1)(4w−3)+(n−2). The exact replacement for dropping h_i when T_{i-1}, T_i
+  can both hold needs a 5-gate gadget (2–4 refuted by exhaustive search), a net loss of 1 per dropped key. Not tried: sharing carry
+  chains of adjacent comparators directly, exact synthesis at (3,3).
+
+## Route B (sort(4,1) ≥ 10 kernel-checked): measured, not done (data/b41/, 2026-12-14)
+
+- C++ exhaustive search (`sfix.cpp`): no chain of ≤ 9 normalised gate classes contains nrm(T1..T4) of 4 variables; nodes 940 / 33k /
+  1.41M / 72.7M at lengths 6/7/8/9 (54 s); length 10 finds the sorting network. Cross-checked by a set-based BFS with S4 reduction
+  (`bfs.cpp`, `bfs2.cpp`: 140k states at depth 5). These are C++ runs, NOT Lean proofs.
+- Lean `decide +kernel` estimate: Check41's search is ~10^6 primitive ops; length 9 here is ~10^9–10^10, so ~4 orders too slow.
+- On the 10-gate network every restriction x_i := c kills exactly 4 classes; the induction step only guarantees 3, so the base needs a
+  4-kill lemma or a certificate (depth-4 state list, ~22k states with symmetry, likely still too slow). Not pursued: route A closed w = 2.
