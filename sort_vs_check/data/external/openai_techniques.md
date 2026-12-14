@@ -63,3 +63,22 @@ See `sort_vs_check/data/machine/buckets.md` (written by the lead). Summary as re
 - Within n ≤ 16, the best construction switches from bucket/counting to networks exactly at 2^w ≥ n.
 - Non-comparison (bucket/counting) tricks win in every cell with buckets/n ≤ 0.89 and in none with buckets/n ≥ 1.
 - Exact data exist only for (2,1), (3,1), (2,2), with (3,2) partial. No proved-margin jump is visible at the boundary.
+
+## Central idea (why superlinear at all)
+
+Read-only reading of `Diagonal/Broadcast.lean` l.556-667 (`hard_of_resists`), `Diagonal/Bounds.lean` l.12-33 (`Resists`, `Descent`), and `BatchDescent/Encoded.lean` l.82-96. Paths are relative to `lean/OAI/LinearAlgebra/MatrixExponent/`.
+
+**The mechanism is a bootstrapping contradiction: self-reduction (descent) against a counting floor. It is not any one of the four candidates alone.**
+1. Assume `Hard` fails: permutation verification (tag tensor) has networks of size `N·w^(1+ε)` for every ε>0, infinitely often (`frequent_tags`, `BatchDescent/Dictionary.lean` l.378-384).
+2. **Descent** (`Bounds.lean` l.23-33, proved `Encoded.lean` l.82-96): using such a cheap verifier as a routing/sorting gadget, any network `U` of size `M ≤ N^1.05` can be re-implemented, in a restricted "Wide" form on `d` simultaneous copies, with cost `≤ d·(M·w^(-α) + wd·w^(α/4))`. That is a polylog saving factor `w^(-α)` on the bulk term `M`.
+3. **Batch amortisation is what makes the saving repeatable.** The exterior-bit term `wd·w^(α/4)` is paid per copy, but the copies are batched (`t` copies, `power U t`, `copies`), so after each round the new network is again of the form "t·N·(something)" and can be fed back (`Broadcast.lean` l.577-640, `iterate`: `u + t·N ≤ t·N·w^(k+1-j·b)`, with `hl : t·N ≤ M·w^(-α)` at l.620-632).
+4. **Resists** (`Bounds.lean` l.12-18, `Processor/Resistance.lean` l.67): a fixed cheap family `U` (size `≤ N·w^k`) cannot be implemented in Wide form for any `d ≤ N^δ` at cost `≤ C·N·d`. This is a *linear floor per copy*, a counting/information bound on a bounded-size processor.
+5. After `J` rounds (`J > (k+1)/b`, `b = α/2`, l.562-563) the descent has pushed the cost per copy below `N` (exponent `k+1 - J·b < 0`), contradicting the linear floor of step 4 (`hl`, `hstop` l.563, final contradiction after l.640).
+6. So the superlinearity is "no polylog saving can repeat forever against a linear floor": cost `N·w^σ` is forced because each round's `w^(-α)` saving would otherwise accumulate to below `N`. The threshold `σ` and the exponent η = σ/15 come from this exponent bookkeeping (`Tagged/Reduction.lean` l.31-36).
+7. In plain terms: counting gives only linear; the repeated compression (descent) turns "any polylog saving" into "arbitrarily large saving", which counting forbids. Batch amortisation keeps the exterior overhead from eating the saving.
+
+**Smallest self-contained sub-closure carrying the mechanism** (my own import scan, no repo code run).
+- The abstract theorem `hard_of_resists (hr : Resists F L) (hd : Descent F L) : Tagged.Hard F` (Broadcast l.556-667, plus helpers `large` l.527-540 and `join` l.517) needs only the definitions of `Resists`/`Descent`. Their import closure (`Diagonal/Bounds.lean`) is **8 files, 798 lines**: `Diagonal/Bounds` 36, `Diagram/Wide` 323, `FunctionNetwork` 119, `ListBounds` 34, `Network` 96, `Shaving/Defs` 61, `Tagged/Hard` 16, `Tagged/Tags` 113. Imports outside it: Mathlib only.
+- Add roughly 150 lines of the proof from Broadcast.lean (l.517-667). This is my estimate: I did not verify that those lines use nothing from the rest of that file's imports (`Replay`, `Fixing`, `TemplateSize`, `Transcript/Seats`, ...), so a port may need a few extra lemmas. Importing the whole `Diagonal/Broadcast.lean` instead costs **68 files / 16,782 lines** (it pulls in 9 `TensorSpectrum`-type and other unrelated files through `Tagged/Reduction`).
+- **This core is only the contradiction step.** It takes `Resists` and `Descent` as hypotheses. Discharging them costs far more: `Processor/Resistance.lean` (Resists) closure **98 files / 30,254 lines**, and `BatchDescent/Encoded.lean` (Descent) closure **163 files / 67,874 lines**. The full `manyList_full` closure is 309 files / 168,333 lines.
+- **Verdict:** porting the ~950-line core to see the mechanism is cheap, but it contains no quantitative content by itself (it is exponent bookkeeping), and the two hypotheses it needs are exactly where all the real work, and all the non-explicit constants, live.
