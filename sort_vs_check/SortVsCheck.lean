@@ -33,3 +33,4 @@ public import SortVsCheck.BlockZero
 public import SortVsCheck.Feebly
 public import SortVsCheck.Tiny.Check41
 public import SortVsCheck.KeyZero
+public import SortVsCheck.KeyZeroSep
