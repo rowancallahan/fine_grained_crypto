@@ -40,3 +40,4 @@ public import SortVsCheck.Open
 public import SortVsCheck.Lift
 public import SortVsCheck.TwoKeyWidth
 public import SortVsCheck.Tiny.Sort22b
+public import SortVsCheck.TwoKeyFive
