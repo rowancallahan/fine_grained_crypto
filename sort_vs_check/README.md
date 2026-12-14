@@ -13,7 +13,9 @@ for a function that is cheap forward and provably expensive to reverse.
 3. **Grows with n.** Conditional: `Distinct.lean` proves an unbounded ratio for 2^w keys of 2w bits from the named external hypothesis `DistinctLowerBound` (source: openai/math `manyList_full`; copy in `../external_openai/`). Purely asymptotic: no numbers at practical sizes.
 4. **Grows faster.** Not started.
 
-Practical target: 512 keys of 16-bit keys and wider. Small cells are for exact data and proofs that reveal the general step.
+Scope of goal 1: every number of keys and every key width, not selected cells.
+
+Size allowance (not a target): a method that only works from some size on is acceptable if it starts by about 512 keys and 16-bit keys, i.e. theorems of the form "for all n ≥ n0, w ≥ w0" with n0 ≤ 512, w0 ≤ 16. Small cells are for exact data and proofs that reveal the general step.
 
 ## Spec (small; nothing else belongs here)
 
