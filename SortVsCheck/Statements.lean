@@ -42,9 +42,9 @@ coding conjecture. Unconditionally it would be a superlinear circuit lower bound
 function. The restriction `log₂ n ≤ w` is needed: Asharov, Lin and Shi give sorting circuits
 below `n log n` size for short keys. -/
 theorem sorting_lower_bound_target :
-    ∃ c : ℕ, 0 < c ∧ ∀ n w : ℕ, Nat.log 2 n ≤ w →
+    ∃ c : ℕ, 0 < c ∧ ∀ n w : ℕ, Nat.log2 n ≤ w →
       ∀ C : Circuit (fullSignature 2 Bool) (n * w) (n * w), Sorts B2 C →
-        n * w * Nat.log 2 n ≤ c * C.size := by
+        n * w * Nat.log2 n ≤ c * C.size := by
   sorry
 
 /-- **Statement 6 (weaker target, OPEN).** A constant-factor gap: for all large enough `n` and
