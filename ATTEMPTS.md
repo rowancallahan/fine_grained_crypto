@@ -135,3 +135,14 @@ sort(n,1) = 2,6,10 (n=2..4); sort(2,2) = 9. Ranges: check(3,2) 8–10, sort(5,1)
 - P5 Optimal sort(2,2): top bits by AND/OR; max-low by a 3-gate select; min-low = (a1 XOR b1) XOR max-low.
   Reusable identity: per bit position, XOR of outputs = XOR of inputs (a sorter permutes keys). One output
   per bit column is determined by the others and the inputs.
+
+## open-goat/pequalnp-proofs sweep (2026-12-14, partial read: Defs/, CircuitLowerBounds/, ~18 other files; 147k Outside/ files unread)
+
+- No theorem on sorting, k-bit comparison, thresholds in B2, or any exact B2 size. Nothing to import.
+- Has a B2 definition (Defs/BinaryCircuit.lean) unused by the proofs read; most exact results are in {AND,OR,NOT} fan-in 2.
+- T7 (lead) LRAT link: Library/LRAT/Link.lean `lower_of_unsat` — SAT encoding of "circuit with ≤ s gates exists" + LRAT UNSAT
+  certificate checked by `decide +kernel` ⇒ size ≥ s+1, on standard axioms only. Covers monotone and AND/OR/NOT; a 16-op (B2)
+  version would have to be written. Unverified by us.
+- T8 (lead) TableSearch + `decide +kernel`: reachable-truth-table search certifying tiny lower bounds (their Maj3 = 4 in AND/OR/NOT).
+- T9 (idea only) `fix_many` in MetaComplexity/Helpers/PermInputs.lean: template for "fix inputs in order, charge gates" arguments;
+  its 2-gates-per-input step is false in B2 (XOR does not collapse under a constant).
