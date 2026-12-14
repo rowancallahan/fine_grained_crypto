@@ -15,3 +15,4 @@ public import SortVsCheck.SmallCases
 public import SortVsCheck.TwoKey
 public import SortVsCheck.CheckerLower
 public import SortVsCheck.OneBitBetter
+public import SortVsCheck.ManyKey

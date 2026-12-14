@@ -9,7 +9,7 @@ def bounds(kind, n, k):
         lo, up = n*k - 1, (n-1)*(4*k-3) + (n-2)        # essential inputs / Lean exists_checker_B2
     else:
         s2 = {1: 2, 2: 9}.get(k, 7*k - 3)
-        lo, up = max(n*k + 2*n - (3 if n >= 3 else 4), 4*k - 2 if n == 2 else 0), COMP[n]*s2             # Lean sorting_lower_bound_multibit / comparator network
+        lo, up = max(n*k + 2*n - (3 if n >= 3 else 4), 2*n*k + n - 4), COMP[n]*s2             # Lean sorting_lower_bound_multibit / comparator network
     if (kind, n, k) in SAT: lo, up = max(lo, SAT[kind, n, k][0]), min(up, SAT[kind, n, k][1])
     assert lo <= up, (kind, n, k, lo, up)
     return lo, up
@@ -44,7 +44,7 @@ open('data/chart.html', 'w').write(f'''<!DOCTYPE html><meta charset="utf-8"><tit
 Dot = exact minimum. Bar = known range (lower bound to best circuit). Each panel has its own y scale. Hover for values.</p>
 {''.join(panel(k) for k in KS)}
 <h3>8-bit keys, n = 2 to 20</h3>{panel(8, range(2, 21), 1000)}
-<p>Exact values and the tightened ends at (n,k) = (5,1), (2,3), (3,2) come from SAT search. Other lower ends: sort n·k+2n−3 for n ≥ 3 and 4k−2 for n = 2 (Lean-proved),
+<p>Exact values and the tightened ends at (n,k) = (5,1), (2,3), (3,2) come from SAT search. Other lower ends: sort max(2n·k+n−4, n·k+2n−3) (Lean-proved),
 check n·k−1 (Lean-proved). Other upper ends: check (n−1)(4k−3)+(n−2) (Lean-proved);
 sort = optimal comparator network × two-key sorter (7k−3 gates, 9 for k=2, 2 for k=1), by formula, not machine-checked.</p>
 <details><summary>Table</summary><table><tr><th>n</th><th>k</th><th>check</th><th>sort</th></tr>{table}</table></details>''')
