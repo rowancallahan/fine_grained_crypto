@@ -274,3 +274,38 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   - Repo masked builders (blockzero, kadv) cannot build n=2 sorters. No n=2 family resisting the adaptive menu is known.
 - Theory note: for a middle layer j, Z(j,0) applied as a_j := 0 then b_j := 0 gives only 1 + 2 robust kills: L_j|a_j=0 = b_j ∧ [b' < a'] can itself be
   the first gate reading b_j. The top layer is better because AND/OR die at the first fixing (step4: 4 kills).
+## Column w = 2 closed for all n (CheckerTwo.lean, lead/k2-column, 2026-12-14). PROVED
+
+- Reduction: key i = (h_i, l_i), t_i = l_i && !l_{i+1}. Then k_i ≤ k_{i+1} iff the 1-bit sequence
+  (h_i, h_i ⊕ t_i, h_{i+1}) is sorted (also with h_{i+1} ⊕ t_i in the middle). t_{i-1} && t_i = false always,
+  so an internal h_i between h_i ⊕ t_{i-1} and h_i ⊕ t_i can be dropped:
+  k_{i-1} ≤ k_i ≤ k_{i+1} iff (h_{i-1}, h_i ⊕ t_{i-1}, h_i ⊕ t_i, h_{i+1}) is sorted. 9 gates for two comparisons.
+- `CheckerTwo.exists_checker_B2_two`: checker with size + n % 2 ≤ 5n − 5 (5n − 6 odd n, 5n − 5 even n), n ≥ 2.
+  New data point: check(3,2) ≤ 9 (check32 had 10; SAT at 8 timed out at 2 min, so 9 is not known optimal).
+- `CheckerTwo.margin_two_bit` (n ≥ 3): every sorter ≥ checker + 2 + n % 2 (with `BlockZero.sorter_bound` 5n − 3).
+- `CheckerTwo.strictSeparation_two_bit`, `CheckerTwo.strictSeparation_one_two`: ∀ n ≥ 2, StrictSeparation n 1 ∧ StrictSeparation n 2.
+- Dead ends on the way (data/k2/): a uniform left-to-right step with a 2-bit state equal to (dead | alive with h = 0 | alive with h = 1)
+  needs > 5 gates per step (SAT UNSAT at 3, 4, 5); 2-bit states depending on the last two keys: 5-gate step not found
+  (timeouts, so unknown). Direct SAT for check(4,2) at 14–16 gates timed out (unknown).
+- Does not extend as is to w ≥ 3: there T_i = [low_i > low_{i+1}] for (w−1)-bit lows, and T_{i-1}, T_i can both hold.
+- w ≥ 3 probe (data/kw/, brute force n ≤ 4, w ≤ 3): the reduction itself holds (T_i = [L_i > L_{i+1}] strict comparator on the low
+  w−1 bits, x_i = h_i ⊕ T_i), but it costs exactly the generic (n−1)(4w−3)+(n−2). The exact replacement for dropping h_i when T_{i-1}, T_i
+  can both hold needs a 5-gate gadget (2–4 refuted by exhaustive search), a net loss of 1 per dropped key. Not tried: sharing carry
+  chains of adjacent comparators directly, exact synthesis at (3,3).
+
+## Route B (sort(4,1) ≥ 10 kernel-checked): measured, not done (data/b41/, 2026-12-14)
+
+- C++ exhaustive search (`sfix.cpp`): no chain of ≤ 9 normalised gate classes contains nrm(T1..T4) of 4 variables; nodes 940 / 33k /
+  1.41M / 72.7M at lengths 6/7/8/9 (54 s); length 10 finds the sorting network. Cross-checked by a set-based BFS with S4 reduction
+  (`bfs.cpp`, `bfs2.cpp`: 140k states at depth 5). These are C++ runs, NOT Lean proofs.
+- Lean `decide +kernel` estimate: Check41's search is ~10^6 primitive ops; length 9 here is ~10^9–10^10, so ~4 orders too slow.
+- On the 10-gate network every restriction x_i := c kills exactly 4 classes; the induction step only guarantees 3, so the base needs a
+  4-kill lemma or a certificate (depth-4 state list, ~22k states with symmetry, likely still too slow). Not pursued: route A closed w = 2.
+
+## Statement change: open separation narrowed (Open.lean, 2026-12-14)
+
+- OLD (Margins.lean:65, `sorry`): `strictSeparation_all : ∀ n w, 2 ≤ n → 1 ≤ w → StrictSeparation n w`.
+- NEW: `strictSeparation_open : ∀ n w, 3 ≤ n → 3 ≤ w → StrictSeparation n w` (`sorry`, SortVsCheck/Open.lean:17), and
+  `strictSeparation_all` (same statement as before) is now PROVED from it plus the proved cells w = 1, w = 2, n = 2.
+- Why: w = 2 is now proved for all n (CheckerTwo), so the one `sorry` covered cells that are no longer open. The overall claim is
+  unchanged; only the open part is stated precisely. `strictSeparation_all` moved after CheckerTwo for imports.

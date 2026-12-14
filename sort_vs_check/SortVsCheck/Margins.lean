@@ -61,8 +61,7 @@ theorem strictSeparation_three_two : StrictSeparation 3 2 :=
   ⟨SmallCases.check32, SmallCases.check32_correct, fun S hS => by
     have := margin_three_two S hS; omega⟩
 
-/-- Open: the separation for all `n ≥ 2`, `w ≥ 1`. -/
-theorem strictSeparation_all (n w : ℕ) (hn : 2 ≤ n) (hw : 1 ≤ w) : StrictSeparation n w := by
-  sorry
+-- `strictSeparation_all` moved to `SortVsCheck/Open.lean` (proved there from the open cells
+-- `n ≥ 3, w ≥ 3` and the proved cases).
 
 end SortVsCheck
