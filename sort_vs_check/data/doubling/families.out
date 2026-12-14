@@ -1,0 +1,52 @@
+(2,2) | ripple-xor | N=12 | N0=4 | Nc0=4 Nc1=4 | D0=4 D1=4 | ov(both/L0only/Hconly/neither) c0=1/5/6/0 c1=1/5/6/0 | merges L0=2 c0=3 c1=3 | exact_out=True
+(2,2) | ripple-mux | N=18 | N0=4 | Nc0=4 Nc1=4 | D0=10 D1=10 | ov(both/L0only/Hconly/neither) c0=1/6/7/4 c1=3/4/9/2 | merges L0=3 c0=4 c1=8 | exact_out=True
+(2,2) | lsb7w-3 | N=11 | N0=5 | Nc0=4 Nc1=4 | D0=2 D1=2 | ov(both/L0only/Hconly/neither) c0=2/4/5/0 c1=2/4/5/0 | merges L0=1 c0=3 c1=3 | exact_out=True
+(2,2) | msb | N=9 | N0=4 | Nc0=3 Nc1=3 | D0=2 D1=2 | ov(both/L0only/Hconly/neither) c0=0/6/3/0 c1=0/6/3/0 | merges L0=2 c0=0 c1=0 | exact_out=True
+(2,2) | xor+rand3s0 | N=14 | N0=4 | Nc0=4 Nc1=4 | D0=6 D1=6 | ov(both/L0only/Hconly/neither) c0=1/5/8/0 c1=1/5/7/1 | merges L0=2 c0=5 c1=4 | exact_out=True
+(2,2) | xor+rand3s1 | N=14 | N0=4 | Nc0=4 Nc1=4 | D0=6 D1=6 | ov(both/L0only/Hconly/neither) c0=2/6/6/0 c1=2/6/6/0 | merges L0=4 c0=4 c1=4 | exact_out=True
+(2,2) | xor+rand3s2 | N=15 | N0=4 | Nc0=4 Nc1=4 | D0=7 D1=7 | ov(both/L0only/Hconly/neither) c0=1/5/6/3 c1=1/5/6/3 | merges L0=2 c0=3 c1=3 | exact_out=True
+(2,2) | xor+rand10s0 | N=19 | N0=5 | Nc0=5 Nc1=4 | D0=9 D1=10 | ov(both/L0only/Hconly/neither) c0=1/6/9/3 c1=1/6/9/3 | merges L0=2 c0=5 c1=6 | exact_out=True
+(2,2) | xor+rand10s1 | N=20 | N0=4 | Nc0=4 Nc1=4 | D0=12 D1=12 | ov(both/L0only/Hconly/neither) c0=2/5/9/4 c1=1/6/8/5 | merges L0=3 c0=7 c1=5 | exact_out=True
+(2,2) | xor+rand10s2 | N=21 | N0=5 | Nc0=4 Nc1=4 | D0=12 D1=12 | ov(both/L0only/Hconly/neither) c0=2/8/8/3 c1=1/9/8/3 | merges L0=5 c0=6 c1=5 | exact_out=True
+(2,4) | ripple-xor | N=26 | N0=12 | Nc0=12 Nc1=12 | D0=2 D1=2 | ov(both/L0only/Hconly/neither) c0=3/10/13/0 c1=3/10/13/0 | merges L0=1 c0=4 c1=4 | exact_out=True
+(2,4) | ripple-mux | N=38 | N0=18 | Nc0=18 Nc1=18 | D0=2 D1=2 | ov(both/L0only/Hconly/neither) c0=3/16/19/0 c1=11/8/19/0 | merges L0=1 c0=4 c1=12 | exact_out=True
+(2,4) | lsb7w-3 | N=25 | N0=11 | Nc0=11 Nc1=11 | D0=3 D1=3 | ov(both/L0only/Hconly/neither) c0=3/9/13/0 c1=3/9/13/0 | merges L0=1 c0=5 c1=5 | exact_out=True
+(2,4) | msb | N=25 | N0=12 | Nc0=9 Nc1=9 | D0=4 D1=4 | ov(both/L0only/Hconly/neither) c0=6/13/6/0 c1=6/13/6/0 | merges L0=7 c0=3 c1=3 | exact_out=True
+(2,4) | xor+rand3s0 | N=28 | N0=13 | Nc0=12 Nc1=12 | D0=3 D1=3 | ov(both/L0only/Hconly/neither) c0=4/11/13/0 c1=4/11/13/0 | merges L0=2 c0=5 c1=5 | exact_out=True
+(2,4) | xor+rand3s1 | N=29 | N0=12 | Nc0=13 Nc1=13 | D0=4 D1=4 | ov(both/L0only/Hconly/neither) c0=4/10/15/0 c1=4/10/14/1 | merges L0=2 c0=6 c1=5 | exact_out=True
+(2,4) | xor+rand3s2 | N=28 | N0=12 | Nc0=13 Nc1=13 | D0=3 D1=3 | ov(both/L0only/Hconly/neither) c0=3/10/15/0 c1=3/10/15/0 | merges L0=1 c0=5 c1=5 | exact_out=True
+(2,4) | xor+rand10s0 | N=35 | N0=13 | Nc0=13 Nc1=14 | D0=9 D1=8 | ov(both/L0only/Hconly/neither) c0=4/12/17/2 c1=4/12/17/2 | merges L0=3 c0=8 c1=7 | exact_out=True
+(2,4) | xor+rand10s1 | N=33 | N0=14 | Nc0=14 Nc1=14 | D0=5 D1=5 | ov(both/L0only/Hconly/neither) c0=5/12/15/1 c1=3/14/15/1 | merges L0=3 c0=6 c1=4 | exact_out=True
+(2,4) | xor+rand10s2 | N=35 | N0=15 | Nc0=13 Nc1=14 | D0=7 D1=6 | ov(both/L0only/Hconly/neither) c0=5/12/17/1 c1=5/12/16/2 | merges L0=2 c0=9 c1=7 | exact_out=True
+(3,2) | ripple-xor | N=36 | N0=12 | Nc0=12 Nc1=12 | D0=12 D1=12 | ov(both/L0only/Hconly/neither) c0=5/15/16/0 c1=5/15/16/0 | merges L0=8 c0=9 c1=9 | exact_out=True
+(3,2) | ripple-mux | N=54 | N0=12 | Nc0=12 Nc1=12 | D0=30 D1=30 | ov(both/L0only/Hconly/neither) c0=5/19/20/10 c1=12/12/25/5 | merges L0=12 c0=13 c1=25 | exact_out=True
+(3,2) | plain | N=33 | N0=12 | Nc0=12 Nc1=12 | D0=9 D1=9 | ov(both/L0only/Hconly/neither) c0=3/12/18/0 c1=3/12/18/0 | merges L0=3 c0=9 c1=9 | exact_out=True
+(3,2) | xor+rand3s0 | N=39 | N0=13 | Nc0=12 Nc1=12 | D0=14 D1=14 | ov(both/L0only/Hconly/neither) c0=6/16/17/0 c1=6/16/16/1 | merges L0=9 c0=11 c1=10 | exact_out=True
+(3,2) | xor+rand3s1 | N=39 | N0=12 | Nc0=12 Nc1=12 | D0=15 D1=15 | ov(both/L0only/Hconly/neither) c0=6/16/16/1 c1=6/16/17/0 | merges L0=10 c0=10 c1=11 | exact_out=True
+(3,2) | xor+rand3s2 | N=39 | N0=13 | Nc0=12 Nc1=12 | D0=14 D1=14 | ov(both/L0only/Hconly/neither) c0=5/18/16/0 c1=5/18/16/0 | merges L0=10 c0=9 c1=9 | exact_out=True
+(3,2) | xor+rand10s0 | N=46 | N0=14 | Nc0=12 Nc1=13 | D0=20 D1=19 | ov(both/L0only/Hconly/neither) c0=6/19/19/2 c1=6/19/18/3 | merges L0=11 c0=13 c1=11 | exact_out=True
+(3,2) | xor+rand10s1 | N=41 | N0=13 | Nc0=13 Nc1=13 | D0=15 D1=15 | ov(both/L0only/Hconly/neither) c0=6/17/17/1 c1=6/17/18/0 | merges L0=10 c0=10 c1=11 | exact_out=True
+(3,2) | xor+rand10s2 | N=46 | N0=12 | Nc0=14 Nc1=14 | D0=20 D1=20 | ov(both/L0only/Hconly/neither) c0=10/17/17/2 c1=10/17/19/0 | merges L0=15 c0=13 c1=15 | exact_out=True
+(3,4) | ripple-xor | N=78 | N0=36 | Nc0=36 Nc1=36 | D0=6 D1=6 | ov(both/L0only/Hconly/neither) c0=11/30/37/0 c1=11/30/37/0 | merges L0=5 c0=12 c1=12 | exact_out=True
+(3,4) | ripple-mux | N=114 | N0=54 | Nc0=54 Nc1=54 | D0=6 D1=6 | ov(both/L0only/Hconly/neither) c0=11/48/55/0 c1=35/24/55/0 | merges L0=5 c0=12 c1=36 | exact_out=True
+(3,4) | xor+rand3s0 | N=81 | N0=36 | Nc0=37 Nc1=37 | D0=8 D1=8 | ov(both/L0only/Hconly/neither) c0=12/30/39/0 c1=12/30/38/1 | merges L0=6 c0=14 c1=13 | exact_out=True
+(3,4) | xor+rand3s1 | N=81 | N0=36 | Nc0=38 Nc1=38 | D0=7 D1=7 | ov(both/L0only/Hconly/neither) c0=12/31/38/0 c1=12/31/38/0 | merges L0=7 c0=12 c1=12 | exact_out=True
+(3,4) | xor+rand3s2 | N=80 | N0=37 | Nc0=37 Nc1=37 | D0=6 D1=6 | ov(both/L0only/Hconly/neither) c0=12/30/38/0 c1=12/30/38/0 | merges L0=5 c0=13 c1=13 | exact_out=True
+(3,4) | xor+rand10s0 | N=88 | N0=39 | Nc0=41 Nc1=41 | D0=8 D1=8 | ov(both/L0only/Hconly/neither) c0=14/31/42/1 c1=13/32/42/1 | merges L0=6 c0=15 c1=14 | exact_out=True
+(3,4) | xor+rand10s1 | N=88 | N0=39 | Nc0=41 Nc1=41 | D0=8 D1=8 | ov(both/L0only/Hconly/neither) c0=17/33/37/1 c1=17/33/37/1 | merges L0=11 c0=13 c1=13 | exact_out=True
+(3,4) | xor+rand10s2 | N=88 | N0=38 | Nc0=39 Nc1=39 | D0=11 D1=11 | ov(both/L0only/Hconly/neither) c0=13/32/41/2 c1=13/32/42/1 | merges L0=7 c0=15 c1=16 | exact_out=True
+(4,2) | ripple-xor | N=60 | N0=20 | Nc0=20 Nc1=20 | D0=20 D1=20 | ov(both/L0only/Hconly/neither) c0=8/25/27/0 c1=8/25/27/0 | merges L0=13 c0=15 c1=15 | exact_out=True
+(4,2) | ripple-mux | N=90 | N0=20 | Nc0=20 Nc1=20 | D0=50 D1=50 | ov(both/L0only/Hconly/neither) c0=8/33/35/14 c1=21/20/42/7 | merges L0=21 c0=23 c1=43 | exact_out=True
+(4,2) | plain | N=55 | N0=20 | Nc0=20 Nc1=20 | D0=15 D1=15 | ov(both/L0only/Hconly/neither) c0=5/20/30/0 c1=5/20/30/0 | merges L0=5 c0=15 c1=15 | exact_out=True
+(4,2) | xor+rand3s0 | N=62 | N0=20 | Nc0=20 Nc1=20 | D0=22 D1=22 | ov(both/L0only/Hconly/neither) c0=9/25/27/1 c1=9/25/27/1 | merges L0=14 c0=16 c1=16 | exact_out=True
+(4,2) | xor+rand3s1 | N=63 | N0=21 | Nc0=21 Nc1=21 | D0=21 D1=21 | ov(both/L0only/Hconly/neither) c0=9/26/28/0 c1=9/26/28/0 | merges L0=14 c0=16 c1=16 | exact_out=True
+(4,2) | xor+rand3s2 | N=63 | N0=21 | Nc0=20 Nc1=20 | D0=22 D1=22 | ov(both/L0only/Hconly/neither) c0=8/27/27/1 c1=9/26/27/1 | merges L0=14 c0=15 c1=16 | exact_out=True
+(4,2) | xor+rand10s0 | N=68 | N0=21 | Nc0=22 Nc1=22 | D0=25 D1=25 | ov(both/L0only/Hconly/neither) c0=11/26/31/0 c1=12/25/31/0 | merges L0=16 c0=20 c1=21 | exact_out=True
+(4,2) | xor+rand10s1 | N=70 | N0=23 | Nc0=21 Nc1=20 | D0=26 D1=27 | ov(both/L0only/Hconly/neither) c0=10/29/28/3 c1=11/28/28/3 | merges L0=16 c0=17 c1=19 | exact_out=True
+(4,2) | xor+rand10s2 | N=68 | N0=21 | Nc0=23 Nc1=23 | D0=24 D1=24 | ov(both/L0only/Hconly/neither) c0=13/26/29/0 c1=12/27/29/0 | merges L0=18 c0=19 c1=18 | exact_out=True
+(2,2) all 165 optimal circuits: N {9}
+  (N0,Nc0,Nc1,D0,D1,ov_c0(both,L0,Hc,none),ov_c1)= (2, 3, 3, 4, 4, (0, 2, 5, 2), (0, 2, 5, 2)) x 1
+  (N0,Nc0,Nc1,D0,D1,ov_c0(both,L0,Hc,none),ov_c1)= (3, 3, 3, 3, 3, (0, 3, 4, 2), (0, 3, 5, 1)) x 1
+  (N0,Nc0,Nc1,D0,D1,ov_c0(both,L0,Hc,none),ov_c1)= (3, 3, 3, 3, 3, (0, 3, 5, 1), (0, 3, 4, 2)) x 1
+  (N0,Nc0,Nc1,D0,D1,ov_c0(both,L0,Hc,none),ov_c1)= (4, 3, 3, 2, 2, (0, 4, 3, 2), (0, 4, 3, 2)) x 99
+  (N0,Nc0,Nc1,D0,D1,ov_c0(both,L0,Hc,none),ov_c1)= (4, 3, 3, 2, 2, (0, 6, 3, 0), (0, 6, 3, 0)) x 63

@@ -295,3 +295,9 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   nw ≤ 12 tested (min/max rows: n, 2n−1, 3n−2, …; for n=3 the median row is 2,3,4,…). Gives only A ≥ (n−1)w AND-type gates
   (Schnorr). With an (unproved) typed elimination step 3X+2A ≥ 6nw this yields ≈ (7n−1)w/3: 6.67w at n=3 (53 < 60 at w=8),
   9w at n=4 (72 < 90) — cannot separate (3,8)/(4,8); fallback only.
+- DOUBLING (data/doubling/README.md, numeric): the family form "N(S) ≥ N(S|low=0) + N(S|high=c) + 3(n−1)" is REFUTED as a
+  general family inequality: padded families give D = N − N(L0) − N(Hc) ≤ 0 (down to −7 at (2,4); 0 at (3,2)) because junk
+  classes non-trivial under both restrictions are counted once in N and twice on the right. In all 165 optimal (2,2) circuits
+  no class is non-trivial under both restrictions. Against minima, no circuit found below 2·SORT(n,w)+3(n−1) (smallest N:
+  (2,4) 24 vs 21, (3,2) 30 vs 18, (3,4) 73 vs ≥66, (4,2) 50 vs 29), but that form is not inductive over families.
+  Verdict: the adaptive single-layer step (WidthStep) is the more provable formulation; doubling follows from it (Lift.lean).
