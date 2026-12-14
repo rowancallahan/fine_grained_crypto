@@ -153,3 +153,13 @@ sort(n,1) = 2,6,10 (n=2..4); sort(2,2) = 9. Ranges: check(3,2) 8–10, sort(5,1)
 This is an addition, weaker than statement 6 (constant-factor gap) and incomparable in form; statements 5 and 6 are unchanged.
 Proved cases: w = 1 all n (`strictSeparation_one_bit`), n = 2 all w (`strictSeparation_two_key`), (3,2) (`strictSeparation_three_two`).
 Needed for the rest: sorter lower bound > (n−1)(4w−3)+(n−2); have 2nw+n−4. Any uniform "sort as cheap as check" trick is refuted by the proved cases.
+
+## Masking gate (CheckerExact.lean, 2026-12-14)
+
+- T10 `Mask.masking_dichotomy` (proved, general): fixing variable t := c either kills 2 classes, or the family is "masked":
+  every dependence on t goes through one gate g = op(t, h). `Mask.drop_one`: one class always dies.
+- One-bit checker 2n−3 reduced to `MaskedTarget` (open Prop): the case where both ends of the window are strictly masked.
+- Not proved: any unconditional c·n−d with c > 1 for the one-bit checker (best: n−1).
+- Why: masking occurs in OPTIMAL checkers (e.g. ¬((x1 ∨ (x0 ⊕ x2)) ⊕ x2), 3 gates); exhaustive search at n=4 finds families where
+  no single restriction kills two classes. Any proof needs a global quantity, not a bounded local step.
+- Lead (unproved): at a masked end replace g by a fresh variable ("cut"), aim for N ≥ 2|W| − 3 + (number of cuts).

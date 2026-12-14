@@ -20,3 +20,4 @@ public import SortVsCheck.Margins
 public import SortVsCheck.Reduction
 public import SortVsCheck.Induction
 public import SortVsCheck.CheckToSort
+public import SortVsCheck.CheckerExact
