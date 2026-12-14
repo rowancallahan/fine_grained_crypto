@@ -1,0 +1,15 @@
+name = "SortVsCheck"
+version = "0.1.0"
+defaultTargets = ["SortVsCheck"]
+
+[leanOptions]
+autoImplicit = false
+
+# complexitylib (package name `cslib-frontier`); CSLib and Mathlib come transitively at its pins.
+[[require]]
+name = "cslib-frontier"
+git = "https://github.com/cslib-community/complexitylib"
+rev = "f95cb53dc35b3de688c8506de7efbc406ec3d2dd"
+
+[[lean_lib]]
+name = "SortVsCheck"
