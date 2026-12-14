@@ -286,3 +286,11 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
 - Lean `decide +kernel` estimate: Check41's search is ~10^6 primitive ops; length 9 here is ~10^9–10^10, so ~4 orders too slow.
 - On the 10-gate network every restriction x_i := c kills exactly 4 classes; the induction step only guarantees 3, so the base needs a
   4-kill lemma or a certificate (depth-4 state list, ~22k states with symmetry, likely still too slow). Not pursued: route A closed w = 2.
+
+## Statement change: open separation narrowed (Open.lean, 2026-12-14)
+
+- OLD (Margins.lean:65, `sorry`): `strictSeparation_all : ∀ n w, 2 ≤ n → 1 ≤ w → StrictSeparation n w`.
+- NEW: `strictSeparation_open : ∀ n w, 3 ≤ n → 3 ≤ w → StrictSeparation n w` (`sorry`, SortVsCheck/Open.lean:17), and
+  `strictSeparation_all` (same statement as before) is now PROVED from it plus the proved cells w = 1, w = 2, n = 2.
+- Why: w = 2 is now proved for all n (CheckerTwo), so the one `sorry` covered cells that are no longer open. The overall claim is
+  unchanged; only the open part is stated precisely. `strictSeparation_all` moved after CheckerTwo for imports.
