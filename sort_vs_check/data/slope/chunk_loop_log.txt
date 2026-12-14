@@ -130,3 +130,23 @@ FRONTIER count=304865 checksum=fd996328414ef862 cap=7
 CHUNK 49/64 L=11 D=5 states=4763 found=0 COMPLETE
 FRONTIER count=304865 checksum=fd996328414ef862 cap=7; mine=4763
 depth 6 states 409920 t=0.7
+depth 7 states 24890405 t=99.4
+depth 8 states 760189 t=149.0
+depth 9 states 122 t=149.5
+depth 10 states 0 t=149.5
+depth 11 states 0 t=149.5
+time=149.5s
+FRONTIER count=304865 checksum=fd996328414ef862 cap=7
+CHUNK 53/64 L=11 D=5 states=4763 found=0 COMPLETE
+FRONTIER count=304865 checksum=fd996328414ef862 cap=7; mine=4763
+depth 6 states 410334 t=0.6
+depth 7 states 24927809 t=95.8
+depth 8 states 796522 t=144.7
+depth 9 states 108 t=145.2
+depth 10 states 0 t=145.2
+depth 11 states 0 t=145.2
+time=145.2s
+FRONTIER count=304865 checksum=fd996328414ef862 cap=7
+CHUNK 57/64 L=11 D=5 states=4763 found=0 COMPLETE
+FRONTIER count=304865 checksum=fd996328414ef862 cap=7; mine=4763
+depth 6 states 409015 t=0.8
