@@ -27,6 +27,18 @@ leaves of one of three shapes, and each shape is refuted by evaluating at a few 
 * a leaf `OR₃` (`AND₃`) is constant on the inputs of weight `≥ 1` (`≤ 2`), where the read-once
   shape `Φ (x_i, G (x_j, x_k))` is still impossible (`R1a`, `R1b`);
 * the two shapes with a repeated literal are impossible (`CR`, `BR`).
+
+Where the `3n - 4` proof loses the gate: not in the base case (`N(2) = 2` is exact) but in the
+step from 2 to 3 variables. `step3` certifies three dead classes (`g`, `g*`, one output). In each
+of the six optimal families for `n = 3` (classes `OR₃, MAJ₃, AND₃, x ∧ y, x ∨ y` and one of
+`(x ∨ y) ∧ z`, `(x ∧ y) ∨ z`, for a pair `x, y`) every restriction of a variable kills exactly
+four classes; the fourth death is a merge of two surviving classes (for instance `MAJ₃` and
+`(x ∨ y) ∧ z` both become `y ∧ z` under `x := 0`), which `step3` does not see. The proof below
+does not try to exhibit a fourth death; it counts the classes directly.
+
+Main results: `sl_three` (`6 ≤ N S` for three bits), `sl_bound_better` (`3n - 3` for `n ≥ 3`),
+`sl_bound_of_base` (any base case `N(n₀) ≥ B` gives `B + 3 (n - n₀)`), and the circuit and
+sorting corollaries at the end of the file.
 -/
 
 @[expose] public section
@@ -121,7 +133,11 @@ theorem R1b (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) (G : Bool → Bool �
   revert h1 h2 h3
   cases G false false <;> cases G false true <;> cases G true true <;> simp
 
-/-- `MAJ₃` is not `Φ (x_i, Ψ (G (x_i, x_j), x_k))`. -/
+/-- `MAJ₃` is not `Φ (x_i, Ψ (G (x_i, x_j), x_k))`.
+
+At `x_i = 0` the function is `x_j ∧ x_k`, so `Ψ (·, 1)` is injective, `G (0, ·)` is injective and
+`Ψ (·, 0)` is constant. At `x_i = 1` it is `x_j ∨ x_k`, so `Ψ (·, 0)` is not constant.
+The proof below checks this by cases on the truth tables of `G` and `Ψ`. -/
 theorem CR (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) (Φ Ψ G : Bool → Bool → Bool)
     (h : ∀ p : Fin 3 → Bool, thr 3 2 p = Φ (p i) (Ψ (G (p i) (p j)) (p k))) : False := by
   have ev := fun (a b c : Bool) => h (pt i j a b c)
@@ -140,7 +156,11 @@ theorem CR (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) (Φ Ψ G : Bool → B
     cases hH : Ψ true true <;> simp only [hE, hF, hG, hH] at e011 e001 e010 e000 e100 e110 <;>
     grind
 
-/-- `MAJ₃` is not `Φ (G (x_i, x_j), G₂ (x_k, x_i))`. -/
+/-- `MAJ₃` is not `Φ (G (x_i, x_j), G₂ (x_k, x_i))`.
+
+At `x_i = 0` the function is `x_j ∧ x_k`, so `G (0, ·)` and `G₂ (·, 0)` are injective and `Φ`
+has exactly one `1` in its truth table. At `x_i = 1` it is `x_j ∨ x_k`, so `Φ` has three.
+The proof below checks this by cases on the truth tables of `G` and `G₂`. -/
 theorem BR (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) (Φ G G2 : Bool → Bool → Bool)
     (h : ∀ p : Fin 3 → Bool, thr 3 2 p = Φ (G (p i) (p j)) (G2 (p k) (p i))) : False := by
   have ev := fun (a b c : Bool) => h (pt i j a b c)
@@ -492,5 +512,203 @@ theorem sl_three (S : Finset (BF 3)) (hS : SL S)
       exact ⟨⟨m1.symm, n13, n1g, hq21.symm, hq31.symm⟩, ⟨m3, mg, mq2, mq3⟩,
         ⟨n3g, hq23.symm, hq33.symm⟩, ⟨hq2g.symm, hq3g.symm⟩, hq3q.symm⟩)
   simpa using this
+
+/-! ### `3n - 3` for `n ≥ 3` -/
+
+theorem sl_bound_better_aux : ∀ (m : ℕ) (S : Finset (BF (m + 3))), SL S →
+    (∀ k, 1 ≤ k → k ≤ m + 3 → IsWire S (thr (m + 3) k)) → 3 * (m + 3) - 3 ≤ N S
+  | 0, S, hS, hT => sl_three S hS hT
+  | m + 1, S, hS, hT => by
+    obtain ⟨x, c, hstep⟩ := step3 (m := m + 1) hS hT
+    have ih := sl_bound_better_aux m (S.image (rs x c)) (sl_rs x c hS) (by
+      intro k hk1 hk2
+      cases c
+      · rw [← rs_false_thr x]; exact isWire_rs x false (hT k hk1 (by omega))
+      · rw [← rs_true_thr x]; exact isWire_rs x true (hT (k + 1) (by omega) (by omega)))
+    omega
+
+/-- A straight-line family containing all thresholds of `n ≥ 3` bits has at least `3n - 3`
+non-trivial classes. -/
+theorem sl_bound_better (n : ℕ) (hn : 3 ≤ n) (S : Finset (BF n)) (hS : SL S)
+    (hT : ∀ k, 1 ≤ k → k ≤ n → IsWire S (thr n k)) : 3 * n - 3 ≤ N S := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 3 := ⟨n - 3, by omega⟩
+  exact sl_bound_better_aux m S hS hT
+
+/-- **Any base case feeds the induction.** If every straight-line family containing all
+thresholds of `n₀ ≥ 2` bits has at least `B` non-trivial classes, then for `n ≥ n₀` bits there are
+at least `B + 3 (n - n₀)`. (With `n₀ = 3`, `B = 6` this is `sl_bound_better`; a proof of
+`N(4) ≥ 10` would give `3n - 2` for `n ≥ 4`.) -/
+theorem sl_bound_of_base {n₀ B : ℕ} (h₀ : 2 ≤ n₀)
+    (base : ∀ S : Finset (BF n₀), SL S → (∀ k, 1 ≤ k → k ≤ n₀ → IsWire S (thr n₀ k)) → B ≤ N S) :
+    ∀ n, n₀ ≤ n → ∀ S : Finset (BF n), SL S → (∀ k, 1 ≤ k → k ≤ n → IsWire S (thr n k)) →
+      B + 3 * (n - n₀) ≤ N S := by
+  intro n hn
+  induction n, hn using Nat.le_induction with
+  | base => intro S hS hT; simpa using base S hS hT
+  | succ n hn ih =>
+    intro S hS hT
+    obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
+    obtain ⟨x, c, hstep⟩ := step3 (m := m) hS hT
+    have := ih (S.image (rs x c)) (sl_rs x c hS) (by
+      intro k hk1 hk2
+      cases c
+      · rw [← rs_false_thr x]; exact isWire_rs x false (hT k hk1 (by omega))
+      · rw [← rs_true_thr x]; exact isWire_rs x true (hT (k + 1) (by omega) (by omega)))
+    omega
+
+universe v
+
+/-- Any circuit of fan-in at most 2, over any basis, that outputs all `n ≥ 3` threshold functions
+of `n` bits has at least `3n - 3` gates. -/
+theorem thresholds_size_ge_better_of_fanIn {σ : Signature.{v}} {n m : ℕ} (hn : 3 ≤ n)
+    (I : Interpretation σ Bool) (C : Circuit σ n m) (hC : C.FanInAtMost 2)
+    (h : ∀ k : ℕ, 1 ≤ k → k ≤ n → ∃ o : Fin m, ∀ x, C.eval I x o = decide (k ≤ weight x)) :
+    3 * n - 3 ≤ C.size := by
+  have hb := sl_bound_better n hn (gateSet C.program I) (sl_gateSet C.program I hC) (by
+    intro k hk1 hk2
+    obtain ⟨o, ho⟩ := h k hk1 hk2
+    have : thr n k = C.program.wireFunction I (C.outputs o) := by
+      funext x; exact (ho x).symm
+    rw [this]
+    exact isWire_wireFunction _ _ _)
+  have hc : (gateSet C.program I).card ≤ C.size := by
+    simpa [gateSet] using (Finset.card_image_le (s := (Finset.univ : Finset (Fin C.size)))
+      (f := fun j => C.program.gateFunction I j))
+  exact hb.trans ((N_le_card _).trans hc)
+
+/-- Any `B₂` circuit that outputs all `n ≥ 3` threshold functions of `n` bits has at least
+`3n - 3` gates. -/
+theorem thresholds_size_ge_better {n m : ℕ} (hn : 3 ≤ n) (C : Circuit (fullSignature 2 Bool) n m)
+    (h : ∀ k : ℕ, 1 ≤ k → k ≤ n →
+      ∃ o : Fin m, ∀ x, C.eval fullInterpretation x o = decide (k ≤ weight x)) :
+    3 * n - 3 ≤ C.size :=
+  thresholds_size_ge_better_of_fanIn hn fullInterpretation C (fanInAtMost_two_full C.program) h
+
+/-- **`OR₃`, `MAJ₃`, `AND₃` together need `6` gates** over any fan-in-2 basis. -/
+theorem three_thresholds_size_ge_of_fanIn {σ : Signature.{v}} {m : ℕ}
+    (I : Interpretation σ Bool) (C : Circuit σ 3 m) (hC : C.FanInAtMost 2)
+    (h : ∀ k : ℕ, 1 ≤ k → k ≤ 3 → ∃ o : Fin m, ∀ x, C.eval I x o = decide (k ≤ weight x)) :
+    6 ≤ C.size :=
+  thresholds_size_ge_better_of_fanIn le_rfl I C hC h
+
+/-- **`OR₃`, `MAJ₃`, `AND₃` together need `6` gates** in `B₂`. -/
+theorem three_thresholds_size_ge {m : ℕ} (C : Circuit (fullSignature 2 Bool) 3 m)
+    (h : ∀ k : ℕ, 1 ≤ k → k ≤ 3 →
+      ∃ o : Fin m, ∀ x, C.eval fullInterpretation x o = decide (k ≤ weight x)) :
+    6 ≤ C.size :=
+  thresholds_size_ge_better le_rfl C h
+
+/-! ### Sorting one-bit keys -/
+
+/-- **Sorting `n ≥ 3` one-bit keys needs `3n - 3` gates** over any fan-in-2 basis. -/
+theorem one_bit_sorting_lower_bound_better_of_fanIn {σ : Signature} (I : Interpretation σ Bool)
+    {n : ℕ} (hn : 3 ≤ n) (C : Circuit σ (n * 1) (n * 1)) (hC : C.FanInAtMost 2)
+    (h : Sorts I C) : 3 * n - 3 ≤ C.size := by
+  simpa using thresholds_size_ge_better_of_fanIn (by omega) I C hC
+    fun k h1 hk => h.one_bit_thresholds k h1 hk
+
+/-- **Sorting `n ≥ 3` one-bit keys needs `3n - 3` gates** in `B₂`. -/
+theorem one_bit_sorting_lower_bound_better {n : ℕ} (hn : 3 ≤ n)
+    (C : Circuit (fullSignature 2 Bool) (n * 1) (n * 1)) (h : Sorts B2 C) :
+    3 * n - 3 ≤ C.size :=
+  one_bit_sorting_lower_bound_better_of_fanIn B2 hn C (fanInAtMost_two_full C.program) h
+
+/-- **Sorting three one-bit keys needs `6` gates** over any fan-in-2 basis. -/
+theorem sort_three_bits_lower_bound_of_fanIn {σ : Signature} (I : Interpretation σ Bool)
+    (C : Circuit σ (3 * 1) (3 * 1)) (hC : C.FanInAtMost 2) (h : Sorts I C) : 6 ≤ C.size :=
+  one_bit_sorting_lower_bound_better_of_fanIn I le_rfl C hC h
+
+/-- **Sorting three one-bit keys needs `6` gates** in `B₂` (the exact minimum). -/
+theorem sort_three_bits_lower_bound (C : Circuit (fullSignature 2 Bool) (3 * 1) (3 * 1))
+    (h : Sorts B2 C) : 6 ≤ C.size :=
+  one_bit_sorting_lower_bound_better le_rfl C h
+
+/-! ### Multi-bit keys: `n * w + 2 * n - 3` for `n ≥ 3`
+
+The argument of `MultiBit.lean`, with `sl_bound_better` in place of `sl_bound3`. -/
+
+/-- **Sorting `n ≥ 3` keys of `w ≥ 1` bits needs `n * w + 2 * n - 3` gates** over any fan-in-2
+basis. -/
+theorem sorting_lower_bound_multibit_better_of_fanIn {σ : Signature.{v}}
+    (I : Interpretation σ Bool) (n w : ℕ) (hn : 3 ≤ n) (hw : 1 ≤ w)
+    (C : Circuit σ (n * w) (n * w)) (hC : C.FanInAtMost 2) (h : Sorts I C) :
+    n * w + 2 * n - 3 ≤ C.size := by
+  obtain ⟨w, rfl⟩ : ∃ w', w = w' + 1 := ⟨w - 1, by omega⟩
+  -- restricted function of each gate
+  let φ : Fin C.size → BF n := fun g => fun y => C.program.gateFunction I g (emb n w y)
+  let S' : Finset (BF n) := (gateSet C.program I).image fun f => fun y => f (emb n w y)
+  have hSL : SL S' := sl_comp (emb n w) (emb_atom n w) (sl_gateSet C.program I hC)
+  -- thresholds are wires of the restricted family
+  have hthr : ∀ k, 1 ≤ k → k ≤ n → IsWire S' (thr n k) := by
+    intro k hk1 hkn
+    have e : thr n k = fun y => C.program.wireFunction I
+        (C.outputs (pos ⟨n - k, by omega⟩ (Fin.last w))) (emb n w y) := by
+      funext y
+      have := h.eval_emb y ⟨n - k, by omega⟩ (Fin.last w)
+      change _ = C.eval I (emb n w y) (pos ⟨n - k, by omega⟩ (Fin.last w))
+      rw [this]
+      simp only [thr, decide_true, Bool.true_and]
+      have := weight_le y
+      rw [Bool.eq_iff_iff, decide_eq_true_iff, decide_eq_true_iff]
+      omega
+    rw [e]
+    exact isWire_comp (emb n w) (emb_atom n w) (isWire_wireFunction _ _ _)
+  have hN := sl_bound_better n hn S' hSL hthr
+  -- gates whose restricted function is non-trivial
+  let A : Finset (Fin C.size) := Finset.univ.filter fun g => ¬Triv (φ g)
+  have hA : N S' ≤ A.card := by
+    have sub : ((S'.image norm).filter fun f => ¬Triv f) ⊆ A.image fun g => norm (φ g) := by
+      intro f hf
+      simp only [S', gateSet, Finset.mem_filter, Finset.mem_image, Finset.mem_univ,
+        true_and] at hf
+      obtain ⟨⟨_, ⟨_, ⟨g, rfl⟩, rfl⟩, rfl⟩, hT⟩ := hf
+      refine Finset.mem_image.2 ⟨g, ?_, rfl⟩
+      simp only [A, Finset.mem_filter, Finset.mem_univ, true_and]
+      exact fun hφ => hT (triv_norm.2 hφ)
+    exact (Finset.card_le_card sub).trans Finset.card_image_le
+  -- outputs are distinct gates
+  have hg : ∀ p, ∃ g, C.outputs p = .gate g := fun p => by
+    cases hp : C.outputs p with
+    | input m => exact absurd hp (h.outputs_ne_input (by omega) p m)
+    | gate g => exact ⟨g, rfl⟩
+  choose og hog using hg
+  have hoginj : Function.Injective og := fun p q hpq =>
+    h.outputs_injective (by rw [hog p, hog q, hpq])
+  -- the high outputs
+  let hi : Fin n × Fin w → Fin C.size := fun q => og (pos q.1 q.2.castSucc)
+  have hhi : Function.Injective hi := by
+    rintro ⟨i, j⟩ ⟨i', j'⟩ hq
+    obtain ⟨h1, h2⟩ := pos_injective (hoginj hq)
+    exact Prod.ext h1 (Fin.castSucc_injective _ h2)
+  let H : Finset (Fin C.size) := Finset.univ.image hi
+  have hHcard : H.card = n * w := by
+    rw [Finset.card_image_of_injective _ hhi]; simp
+  have hdisj : Disjoint A H := by
+    rw [Finset.disjoint_left]
+    intro g hgA hgH
+    simp only [A, Finset.mem_filter, Finset.mem_univ, true_and] at hgA
+    obtain ⟨⟨i, j⟩, -, rfl⟩ := Finset.mem_image.1 hgH
+    apply hgA
+    refine Or.inl ⟨false, ?_⟩
+    funext y
+    have e := h.eval_emb y i j.castSucc
+    have e2 : C.eval I (emb n w y) (pos i j.castSucc) =
+        C.program.wireFunction I (C.outputs (pos i j.castSucc)) (emb n w y) := rfl
+    rw [e2, hog] at e
+    change C.program.gateFunction I (og (pos i j.castSucc)) (emb n w y) = false
+    rw [Program.wireFunction_gate] at e
+    rw [e]
+    simp [Fin.castSucc_ne_last]
+  have hcard : (A ∪ H).card ≤ C.size := by
+    simpa using Finset.card_le_univ (A ∪ H)
+  rw [Finset.card_union_of_disjoint hdisj, hHcard] at hcard
+  have : n * (w + 1) = n * w + n := Nat.mul_succ n w
+  omega
+
+/-- **Sorting `n ≥ 3` keys of `w ≥ 1` bits needs `n * w + 2 * n - 3` gates** in `B₂`. -/
+theorem sorting_lower_bound_multibit_better (n w : ℕ) (hn : 3 ≤ n) (hw : 1 ≤ w)
+    (C : Circuit (fullSignature 2 Bool) (n * w) (n * w)) (h : Sorts B2 C) :
+    n * w + 2 * n - 3 ≤ C.size :=
+  sorting_lower_bound_multibit_better_of_fanIn B2 n w hn hw C (fanInAtMost_two_full C.program) h
 
 end SortVsCheck
