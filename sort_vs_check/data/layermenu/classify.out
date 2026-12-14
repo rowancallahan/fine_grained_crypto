@@ -1,0 +1,30 @@
+best_3_2.json                      n=3 wp=2 N=  33 maxZ=  21 2n+1=7 4(n-1)=8 I1slack=   26 I2slack=   28 I3min=  11 I5slack=  14 Rsum=14 |O|=[3, 3] |R|=[7, 7] |OuR|=[10, 10]
+best_3_3.json                      n=3 wp=3 N=  57 maxZ=  21 2n+1=7 4(n-1)=8 I1slack=   39 I2slack=   28 I3min=  11 I5slack=  14 Rsum=19 |O|=[3, 3, 3] |R|=[6, 6, 7] |OuR|=[9, 9, 10]
+best_4_2.json                      n=4 wp=2 N=  55 maxZ=  35 2n+1=9 4(n-1)=12 I1slack=   46 I2slack=   52 I3min=  23 I5slack=  26 Rsum=16 |O|=[4, 4] |R|=[8, 8] |OuR|=[12, 12]
+best_4_3.json                      n=4 wp=3 N=  95 maxZ=  35 2n+1=9 4(n-1)=12 I1slack=   69 I2slack=   52 I3min=  23 I5slack=  26 Rsum=24 |O|=[4, 4, 4] |R|=[8, 8, 8] |OuR|=[12, 12, 12]
+bestZ_3_2.json                     n=3 wp=2 N=  33 maxZ=  21 2n+1=7 4(n-1)=8 I1slack=   26 I2slack=   28 I3min=  11 I5slack=  14 Rsum=14 |O|=[3, 3] |R|=[7, 7] |OuR|=[10, 10]
+bestZ_3_3.json                     n=3 wp=3 N=  57 maxZ=  21 2n+1=7 4(n-1)=8 I1slack=   39 I2slack=   28 I3min=  11 I5slack=  14 Rsum=19 |O|=[3, 3, 3] |R|=[6, 6, 7] |OuR|=[9, 9, 10]
+bestZ_4_2.json                     n=4 wp=2 N=  55 maxZ=  35 2n+1=9 4(n-1)=12 I1slack=   46 I2slack=   52 I3min=  23 I5slack=  26 Rsum=16 |O|=[4, 4] |R|=[8, 8] |OuR|=[12, 12]
+bestZ_4_3.json                     n=4 wp=3 N=  95 maxZ=  35 2n+1=9 4(n-1)=12 I1slack=   69 I2slack=   52 I3min=  23 I5slack=  26 Rsum=24 |O|=[4, 4, 4] |R|=[8, 8, 8] |OuR|=[12, 12, 12]
+ls_3_2_s0.json                     n=3 wp=2 N=  30 maxZ=  18 2n+1=7 4(n-1)=8 I1slack=   20 I2slack=   21 I3min=   8 I5slack=  11 Rsum=14 |O|=[3, 3] |R|=[8, 6] |OuR|=[10, 8]
+ls_3_2_s1.json                     n=3 wp=2 N=  31 maxZ=  19 2n+1=7 4(n-1)=8 I1slack=   21 I2slack=   22 I3min=  11 I5slack=  12 Rsum=13 |O|=[3, 3] |R|=[7, 6] |OuR|=[7, 8]
+ls_3_2_s2.json                     n=3 wp=2 N=  38 maxZ=  19 2n+1=7 4(n-1)=8 I1slack=   20 I2slack=   20 I3min=   9 I5slack=  12 Rsum=11 |O|=[3, 3] |R|=[6, 5] |OuR|=[8, 7]
+ls_3_3_s1.json                     n=3 wp=3 N=  81 maxZ=  21 2n+1=7 4(n-1)=8 I1slack=   36 I2slack=   22 I3min=   8 I5slack=  14 Rsum=22 |O|=[3, 3, 3] |R|=[9, 7, 6] |OuR|=[10, 10, 9]
+ls_3_3_s2.json                     n=3 wp=3 N=  55 maxZ=  21 2n+1=7 4(n-1)=8 I1slack=   36 I2slack=   22 I3min=   9 I5slack=  14 Rsum=21 |O|=[3, 3, 3] |R|=[8, 6, 7] |OuR|=[9, 9, 10]
+ls_4_2_s1.json                     n=4 wp=2 N=  61 maxZ=  35 2n+1=9 4(n-1)=12 I1slack=   44 I2slack=   48 I3min=  21 I5slack=  26 Rsum=15 |O|=[4, 4] |R|=[8, 7] |OuR|=[12, 11]
+ls_4_2_s2.json                     n=4 wp=2 N=  55 maxZ=  35 2n+1=9 4(n-1)=12 I1slack=   46 I2slack=   52 I3min=  23 I5slack=  26 Rsum=16 |O|=[4, 4] |R|=[8, 8] |OuR|=[12, 12]
+ls_4_3_s1.json                     n=4 wp=3 N=  93 maxZ=  35 2n+1=9 4(n-1)=12 I1slack=   67 I2slack=   48 I3min=  20 I5slack=  26 Rsum=25 |O|=[4, 4, 4] |R|=[9, 8, 8] |OuR|=[13, 12, 12]
+ls_4_3_s2.json                     n=4 wp=3 N=  93 maxZ=  35 2n+1=9 4(n-1)=12 I1slack=   67 I2slack=   48 I3min=  21 I5slack=  26 Rsum=24 |O|=[4, 4, 4] |R|=[8, 8, 8] |OuR|=[12, 12, 12]
+adv_chain_3_2_c-1.json             n=3 wp=2 N= 369 maxZ= 295 2n+1=7 4(n-1)=8 I1slack=  554 I2slack=  536 I3min= 268 I5slack= 288 Rsum=13 |O|=[3, 3] |R|=[4, 9] |OuR|=[7, 12]
+adv_top_3_2_c-1.json               n=3 wp=2 N= 564 maxZ= 483 2n+1=7 4(n-1)=8 I1slack=  949 I2slack=  937 I3min= 343 I5slack= 476 Rsum=247 |O|=[3, 3] |R|=[126, 121] |OuR|=[129, 124]
+Traceback (most recent call last):
+  File "/home/user/fine_grained_crypto/.claude/worktrees/agent-a4927c09805f535d5/sort_vs_check/data/layermenu/classify.py", line 99, in <module>
+    try: r = analyse(c)
+             ~~~~~~~^^^
+  File "/home/user/fine_grained_crypto/.claude/worktrees/agent-a4927c09805f535d5/sort_vs_check/data/layermenu/classify.py", line 12, in analyse
+    if not kf.sort_ok(c, cols): return None
+           ~~~~~~~~~~^^^^^^^^^
+  File "/home/user/fine_grained_crypto/.claude/worktrees/agent-a4927c09805f535d5/sort_vs_check/data/layermenu/../keyfix/kf.py", line 28, in sort_ok
+    if not np.array_equal(cols[c['outputs'][i * w + j]], want): return False
+                               ~~~~~~~~~~~~^^^^^^^^^^^
+IndexError: list index out of range

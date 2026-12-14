@@ -1,0 +1,84 @@
+best_3_2.json                      n=3 wp=2 N=  33 2n+1=7 min over items: kill=  21 |C|= 12 |R|=  7 |CuR|= 12 |CuRuL|= 12 | kill-|CuRuL| min=3
+best_3_3.json                      n=3 wp=3 N=  57 2n+1=7 min over items: kill=  21 |C|= 15 |R|=  6 |CuR|= 15 |CuRuL|= 16 | kill-|CuRuL| min=5
+best_4_2.json                      n=4 wp=2 N=  55 2n+1=9 min over items: kill=  35 |C|= 20 |R|=  8 |CuR|= 20 |CuRuL|= 20 | kill-|CuRuL| min=5
+best_4_3.json                      n=4 wp=3 N=  95 2n+1=9 min over items: kill=  35 |C|= 25 |R|=  8 |CuR|= 25 |CuRuL|= 27 | kill-|CuRuL| min=8
+bestZ_3_2.json                     n=3 wp=2 N=  33 2n+1=7 min over items: kill=  21 |C|= 12 |R|=  7 |CuR|= 12 |CuRuL|= 12 | kill-|CuRuL| min=3
+bestZ_3_3.json                     n=3 wp=3 N=  57 2n+1=7 min over items: kill=  21 |C|= 15 |R|=  6 |CuR|= 15 |CuRuL|= 16 | kill-|CuRuL| min=5
+bestZ_4_2.json                     n=4 wp=2 N=  55 2n+1=9 min over items: kill=  35 |C|= 20 |R|=  8 |CuR|= 20 |CuRuL|= 20 | kill-|CuRuL| min=5
+bestZ_4_3.json                     n=4 wp=3 N=  95 2n+1=9 min over items: kill=  35 |C|= 25 |R|=  8 |CuR|= 25 |CuRuL|= 27 | kill-|CuRuL| min=8
+ls_3_2_s0.json                     n=3 wp=2 N=  30 2n+1=7 min over items: kill=  17 |C|= 12 |R|=  6 |CuR|= 12 |CuRuL|= 15 | kill-|CuRuL| min=1
+ls_3_2_s1.json                     n=3 wp=2 N=  31 2n+1=7 min over items: kill=  18 |C|= 11 |R|=  6 |CuR|= 11 |CuRuL|= 11 | kill-|CuRuL| min=3
+ls_3_2_s2.json                     n=3 wp=2 N=  38 2n+1=7 min over items: kill=  17 |C|=  9 |R|=  5 |CuR|= 10 |CuRuL|= 10 | kill-|CuRuL| min=3
+ls_3_3_s1.json                     n=3 wp=3 N=  81 2n+1=7 min over items: kill=  18 |C|= 10 |R|=  6 |CuR|= 12 |CuRuL|= 12 | kill-|CuRuL| min=4
+ls_3_3_s2.json                     n=3 wp=3 N=  55 2n+1=7 min over items: kill=  18 |C|= 12 |R|=  6 |CuR|= 13 |CuRuL|= 13 | kill-|CuRuL| min=5
+ls_4_2_s1.json                     n=4 wp=2 N=  61 2n+1=9 min over items: kill=  33 |C|= 18 |R|=  7 |CuR|= 19 |CuRuL|= 19 | kill-|CuRuL| min=4
+ls_4_2_s2.json                     n=4 wp=2 N=  55 2n+1=9 min over items: kill=  35 |C|= 20 |R|=  8 |CuR|= 20 |CuRuL|= 20 | kill-|CuRuL| min=5
+ls_4_3_s1.json                     n=4 wp=3 N=  93 2n+1=9 min over items: kill=  33 |C|= 22 |R|=  8 |CuR|= 24 |CuRuL|= 24 | kill-|CuRuL| min=8
+ls_4_3_s2.json                     n=4 wp=3 N=  93 2n+1=9 min over items: kill=  33 |C|= 23 |R|=  8 |CuR|= 25 |CuRuL|= 25 | kill-|CuRuL| min=7
+adv_chain_3_2_c-1.json             n=3 wp=2 N= 369 2n+1=7 min over items: kill= 275 |C|= 19 |R|=  4 |CuR|= 23 |CuRuL|= 43 | kill-|CuRuL| min=207
+adv_top_3_2_c-1.json               n=3 wp=2 N= 564 2n+1=7 min over items: kill= 468 |C|= 90 |R|=121 |CuR|=160 |CuRuL|=194 | kill-|CuRuL| min=258
+partial/chain_3_2_cap0_s0.json     n=3 wp=2 N=   6 2n+1=7 min over items: kill=   3 |C|=  0 |R|=  3 |CuR|=  3 |CuRuL|=  3 | kill-|CuRuL| min=0
+partial/chain_3_2_cap0_s1.json     n=3 wp=2 N=   6 2n+1=7 min over items: kill=   3 |C|=  0 |R|=  3 |CuR|=  3 |CuRuL|=  3 | kill-|CuRuL| min=0
+partial/chain_3_2_cap0_s2.json     n=3 wp=2 N=   6 2n+1=7 min over items: kill=   3 |C|=  0 |R|=  3 |CuR|=  3 |CuRuL|=  3 | kill-|CuRuL| min=0
+partial/chain_3_2_cap0_s3.json     n=3 wp=2 N=   6 2n+1=7 min over items: kill=   3 |C|=  0 |R|=  3 |CuR|=  3 |CuRuL|=  3 | kill-|CuRuL| min=0
+partial/chain_3_2_cap16_s0.json    n=3 wp=2 N=  24 2n+1=7 min over items: kill=  13 |C|=  1 |R|=  3 |CuR|=  4 |CuRuL|=  4 | kill-|CuRuL| min=5
+partial/chain_3_2_cap16_s1.json    n=3 wp=2 N=  25 2n+1=7 min over items: kill=  11 |C|=  1 |R|=  3 |CuR|=  5 |CuRuL|=  5 | kill-|CuRuL| min=5
+partial/chain_3_2_cap16_s2.json    n=3 wp=2 N=  25 2n+1=7 min over items: kill=  13 |C|=  1 |R|=  4 |CuR|=  5 |CuRuL|=  5 | kill-|CuRuL| min=4
+partial/chain_3_2_cap16_s3.json    n=3 wp=2 N=  27 2n+1=7 min over items: kill=  11 |C|=  1 |R|=  3 |CuR|=  4 |CuRuL|=  6 | kill-|CuRuL| min=5
+partial/chain_3_3_cap0_s0.json     n=3 wp=3 N=  11 2n+1=7 min over items: kill=   3 |C|=  0 |R|=  3 |CuR|=  3 |CuRuL|=  3 | kill-|CuRuL| min=0
+partial/chain_3_3_cap0_s1.json     n=3 wp=3 N=  13 2n+1=7 min over items: kill=   3 |C|=  0 |R|=  3 |CuR|=  3 |CuRuL|=  3 | kill-|CuRuL| min=0
+partial/chain_3_3_cap0_s2.json     n=3 wp=3 N=  13 2n+1=7 min over items: kill=   3 |C|=  0 |R|=  3 |CuR|=  3 |CuRuL|=  3 | kill-|CuRuL| min=0
+partial/chain_3_3_cap0_s3.json     n=3 wp=3 N=  10 2n+1=7 min over items: kill=   3 |C|=  0 |R|=  3 |CuR|=  3 |CuRuL|=  3 | kill-|CuRuL| min=0
+partial/chain_3_3_cap16_s0.json    n=3 wp=3 N=  76 2n+1=7 min over items: kill=   7 |C|=  0 |R|=  3 |CuR|=  3 |CuRuL|=  4 | kill-|CuRuL| min=3
+partial/chain_3_3_cap16_s1.json    n=3 wp=3 N=  90 2n+1=7 min over items: kill=   6 |C|=  0 |R|=  3 |CuR|=  3 |CuRuL|=  3 | kill-|CuRuL| min=2
+partial/chain_3_3_cap16_s2.json    n=3 wp=3 N=  96 2n+1=7 min over items: kill=   8 |C|=  0 |R|=  3 |CuR|=  3 |CuRuL|=  3 | kill-|CuRuL| min=3
+partial/chain_3_3_cap16_s3.json    n=3 wp=3 N= 157 2n+1=7 min over items: kill=   7 |C|=  0 |R|=  3 |CuR|=  3 |CuRuL|=  3 | kill-|CuRuL| min=3
+partial/chain_4_2_cap0_s0.json     n=4 wp=2 N=   8 2n+1=9 min over items: kill=   4 |C|=  0 |R|=  4 |CuR|=  4 |CuRuL|=  4 | kill-|CuRuL| min=0
+partial/chain_4_2_cap0_s1.json     n=4 wp=2 N=   9 2n+1=9 min over items: kill=   4 |C|=  0 |R|=  4 |CuR|=  4 |CuRuL|=  4 | kill-|CuRuL| min=0
+partial/chain_4_2_cap0_s2.json     n=4 wp=2 N=   8 2n+1=9 min over items: kill=   4 |C|=  0 |R|=  4 |CuR|=  4 |CuRuL|=  4 | kill-|CuRuL| min=0
+partial/chain_4_2_cap0_s3.json     n=4 wp=2 N=   8 2n+1=9 min over items: kill=   4 |C|=  0 |R|=  4 |CuR|=  4 |CuRuL|=  4 | kill-|CuRuL| min=0
+partial/chain_4_2_cap16_s0.json    n=4 wp=2 N=  21 2n+1=9 min over items: kill=  11 |C|=  1 |R|=  4 |CuR|=  5 |CuRuL|=  7 | kill-|CuRuL| min=0
+partial/chain_4_2_cap16_s1.json    n=4 wp=2 N=  27 2n+1=9 min over items: kill=  13 |C|=  2 |R|=  5 |CuR|=  7 |CuRuL|=  8 | kill-|CuRuL| min=4
+partial/chain_4_2_cap16_s2.json    n=4 wp=2 N=  29 2n+1=9 min over items: kill=  10 |C|=  1 |R|=  4 |CuR|=  5 |CuRuL|=  7 | kill-|CuRuL| min=2
+partial/chain_4_2_cap16_s3.json    n=4 wp=2 N=  25 2n+1=9 min over items: kill=  10 |C|=  0 |R|=  4 |CuR|=  4 |CuRuL|=  5 | kill-|CuRuL| min=3
+partial/top_3_2_cap0_s0.json       n=3 wp=2 N=   6 2n+1=7 min over items: kill=   4 |C|=  0 |R|=  3 |CuR|=  3 |CuRuL|=  4 | kill-|CuRuL| min=0
+partial/top_3_2_cap0_s1.json       n=3 wp=2 N=   6 2n+1=7 min over items: kill=   5 |C|=  0 |R|=  4 |CuR|=  4 |CuRuL|=  4 | kill-|CuRuL| min=0
+partial/top_3_2_cap0_s2.json       n=3 wp=2 N=   6 2n+1=7 min over items: kill=   4 |C|=  0 |R|=  4 |CuR|=  4 |CuRuL|=  4 | kill-|CuRuL| min=0
+partial/top_3_2_cap0_s3.json       n=3 wp=2 N=   6 2n+1=7 min over items: kill=   3 |C|=  0 |R|=  3 |CuR|=  3 |CuRuL|=  3 | kill-|CuRuL| min=0
+partial/top_3_2_cap16_s0.json      n=3 wp=2 N=  24 2n+1=7 min over items: kill=  15 |C|=  2 |R|=  8 |CuR|=  8 |CuRuL|= 11 | kill-|CuRuL| min=3
+partial/top_3_2_cap16_s1.json      n=3 wp=2 N=  16 2n+1=7 min over items: kill=  11 |C|=  1 |R|=  8 |CuR|=  8 |CuRuL|= 10 | kill-|CuRuL| min=0
+partial/top_3_2_cap16_s2.json      n=3 wp=2 N=  20 2n+1=7 min over items: kill=  11 |C|=  1 |R|=  6 |CuR|=  6 |CuRuL|=  9 | kill-|CuRuL| min=2
+partial/top_3_2_cap16_s3.json      n=3 wp=2 N=  23 2n+1=7 min over items: kill=  14 |C|=  2 |R|=  7 |CuR|=  9 |CuRuL|= 11 | kill-|CuRuL| min=2
+partial/top_3_3_cap0_s0.json       n=3 wp=3 N=   6 2n+1=7 min over items: kill=   2 |C|=  0 |R|=  2 |CuR|=  2 |CuRuL|=  2 | kill-|CuRuL| min=0
+partial/top_3_3_cap0_s1.json       n=3 wp=3 N=   6 2n+1=7 min over items: kill=   2 |C|=  0 |R|=  2 |CuR|=  2 |CuRuL|=  2 | kill-|CuRuL| min=0
+partial/top_3_3_cap0_s2.json       n=3 wp=3 N=   6 2n+1=7 min over items: kill=   2 |C|=  0 |R|=  2 |CuR|=  2 |CuRuL|=  2 | kill-|CuRuL| min=0
+partial/top_3_3_cap0_s3.json       n=3 wp=3 N=   6 2n+1=7 min over items: kill=   1 |C|=  0 |R|=  1 |CuR|=  1 |CuRuL|=  1 | kill-|CuRuL| min=0
+partial/top_3_3_cap16_s0.json      n=3 wp=3 N=  32 2n+1=7 min over items: kill=  10 |C|=  0 |R|= 10 |CuR|= 10 |CuRuL|= 10 | kill-|CuRuL| min=0
+partial/top_3_3_cap16_s1.json      n=3 wp=3 N=  27 2n+1=7 min over items: kill=   6 |C|=  1 |R|=  4 |CuR|=  4 |CuRuL|=  5 | kill-|CuRuL| min=1
+partial/top_3_3_cap16_s2.json      n=3 wp=3 N=  31 2n+1=7 min over items: kill=   8 |C|=  0 |R|=  7 |CuR|=  7 |CuRuL|=  8 | kill-|CuRuL| min=0
+partial/top_3_3_cap16_s3.json      n=3 wp=3 N=  25 2n+1=7 min over items: kill=   7 |C|=  1 |R|=  6 |CuR|=  6 |CuRuL|=  6 | kill-|CuRuL| min=1
+partial/top_4_2_cap0_s0.json       n=4 wp=2 N=   8 2n+1=9 min over items: kill=   4 |C|=  0 |R|=  3 |CuR|=  3 |CuRuL|=  3 | kill-|CuRuL| min=0
+partial/top_4_2_cap0_s1.json       n=4 wp=2 N=   8 2n+1=9 min over items: kill=   5 |C|=  0 |R|=  4 |CuR|=  4 |CuRuL|=  4 | kill-|CuRuL| min=0
+partial/top_4_2_cap0_s2.json       n=4 wp=2 N=   8 2n+1=9 min over items: kill=   6 |C|=  0 |R|=  4 |CuR|=  4 |CuRuL|=  6 | kill-|CuRuL| min=0
+partial/top_4_2_cap0_s3.json       n=4 wp=2 N=   8 2n+1=9 min over items: kill=   6 |C|=  0 |R|=  4 |CuR|=  4 |CuRuL|=  6 | kill-|CuRuL| min=0
+partial/top_4_2_cap16_s0.json      n=4 wp=2 N=  12 2n+1=9 min over items: kill=   8 |C|=  1 |R|=  5 |CuR|=  5 |CuRuL|=  5 | kill-|CuRuL| min=0
+partial/top_4_2_cap16_s1.json      n=4 wp=2 N=  12 2n+1=9 min over items: kill=   8 |C|=  1 |R|=  6 |CuR|=  6 |CuRuL|=  8 | kill-|CuRuL| min=0
+partial/top_4_2_cap16_s2.json      n=4 wp=2 N=  22 2n+1=9 min over items: kill=  15 |C|=  2 |R|=  8 |CuR|= 10 |CuRuL|= 13 | kill-|CuRuL| min=1
+partial/top_4_2_cap16_s3.json      n=4 wp=2 N=  21 2n+1=9 min over items: kill=  15 |C|=  1 |R|=  9 |CuR|=  9 |CuRuL|= 12 | kill-|CuRuL| min=2
+../keyfix/plain_2_2.json           n=2 wp=2 N=  11 2n+1=5 min over items: kill=   7 |C|=  4 |R|=  4 |CuR|=  4 |CuRuL|=  4 | kill-|CuRuL| min=1
+../keyfix/plain_2_3.json           n=2 wp=3 N=  18 2n+1=5 min over items: kill=   7 |C|=  4 |R|=  4 |CuR|=  4 |CuRuL|=  4 | kill-|CuRuL| min=1
+../keyfix/plain_3_2.json           n=3 wp=2 N=  33 2n+1=7 min over items: kill=  21 |C|= 12 |R|=  7 |CuR|= 12 |CuRuL|= 12 | kill-|CuRuL| min=3
+../keyfix/plain_3_3.json           n=3 wp=3 N=  54 2n+1=7 min over items: kill=  21 |C|= 12 |R|=  7 |CuR|= 12 |CuRuL|= 12 | kill-|CuRuL| min=3
+../keyfix/plain_4_2.json           n=4 wp=2 N=  55 2n+1=9 min over items: kill=  35 |C|= 20 |R|=  8 |CuR|= 20 |CuRuL|= 20 | kill-|CuRuL| min=5
+../keyfix/adv_3_2_0.json           n=3 wp=2 N= 327 2n+1=7 min over items: kill= 277 |C|= 52 |R|= 74 |CuR|= 98 |CuRuL|=138 | kill-|CuRuL| min=125
+../keyfix/adv_3_2_1.json           n=3 wp=2 N= 318 2n+1=7 min over items: kill= 267 |C|= 65 |R|= 72 |CuR|=104 |CuRuL|=138 | kill-|CuRuL| min=102
+../keyfix/adv_3_2_3.json           n=3 wp=2 N= 337 2n+1=7 min over items: kill= 280 |C|= 51 |R|= 74 |CuR|= 99 |CuRuL|=129 | kill-|CuRuL| min=126
+../keyfix/adv_3_3_0.json           n=3 wp=3 N= 695 2n+1=7 min over items: kill= 276 |C|= 66 |R|=106 |CuR|=134 |CuRuL|=154 | kill-|CuRuL| min=122
+../keyfix/adv_4_2_0.json           n=4 wp=2 N= 759 2n+1=9 min over items: kill= 503 |C|=100 |R|=157 |CuR|=196 |CuRuL|=243 | kill-|CuRuL| min=250
+../keyfix/gen_2_3_1000_0.json      n=2 wp=3 N= 291 2n+1=5 min over items: kill=  58 |C|=  8 |R|=  2 |CuR|= 10 |CuRuL|= 11 | kill-|CuRuL| min=47
+../keyfix/gen_2_3_1000_1.json      n=2 wp=3 N= 276 2n+1=5 min over items: kill=  80 |C|= 11 |R|=  2 |CuR|= 13 |CuRuL|= 14 | kill-|CuRuL| min=63
+../keyfix/gen_3_2_1000_0.json      n=3 wp=2 N= 904 2n+1=7 min over items: kill= 780 |C|= 56 |R|=  3 |CuR|= 59 |CuRuL|= 83 | kill-|CuRuL| min=678
+../keyfix/gen_3_2_1000_1.json      n=3 wp=2 N= 863 2n+1=7 min over items: kill= 740 |C|= 46 |R|=  3 |CuR|= 50 |CuRuL|= 71 | kill-|CuRuL| min=632
+../keyfix/gen_3_2_1000_2.json      n=3 wp=2 N=1078 2n+1=7 min over items: kill= 955 |C|= 58 |R|=  3 |CuR|= 61 |CuRuL|= 81 | kill-|CuRuL| min=844
+../keyfix/gen_3_3_1000_0.json      n=3 wp=3 N=1580 2n+1=7 min over items: kill=  65 |C|=  9 |R|=  3 |CuR|= 12 |CuRuL|= 12 | kill-|CuRuL| min=47
+../keyfix/gen_4_2_1000_0.json      n=4 wp=2 N=1762 2n+1=9 min over items: kill= 365 |C|= 45 |R|= 11 |CuR|= 55 |CuRuL|= 64 | kill-|CuRuL| min=301
