@@ -406,3 +406,7 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   `gsearch_sound`) then has 22 nodes for the whole family (`main0`, `main2`).
 - Why not 9: needs rigidity for <= 5-class families (436k nodes and 59-class lists per (variable, constant), ~12 min kernel each, 4 cases) plus a
   budget-2 main search (~3k nodes in C++). Not built.
+- EXHAUSTIVE class-family search for (3,3) (data/fam14/, C++, search-checked, NOT a proof): validated (2 keys × 2 bits: none
+  ≤ 8, a 9-class family found). Three 2-bit keys: no family ≤ 11 classes (2728 CPU-s); two 3-bit keys: none ≤ 10 (432 CPU-s).
+  Growth ≈ 60–80× per budget unit ⇒ budget 13 (needed for SortFamBound 3 2 14 / 2 3 14) costs ~0.5–3 CPU-years. DEAD without
+  a stronger sound prune ("every non-output class must be used" is not a sound cheap count). (3,3) switched to a hand proof.
