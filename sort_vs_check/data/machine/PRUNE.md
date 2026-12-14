@@ -97,3 +97,9 @@ node (R_ORD/R_SYM assume the lex-min circuit is reachable). Do not combine with 
 restriction has no known LB (LB=0) R_RESTR is vacuous; add entries to `lbSort/lbCheck` or push extra `Restr{vars,c,lb,name}` onto `P.restr`
 (any set of variables fixed to a constant is allowed as long as `lb` is a true lower bound for the nontrivial restricted targets).
 Tables are u64, so N<=6 as shipped (sort(2,3), check(2,3), sort(3,2), sort(6,1) ...); N=8 (2 keys x 4 bits) needs a 256-bit table type.
+
+## Status of the lower-bound table entries (rule 5)
+
+Rule 5 is only as sound as its table. Status (per the k2 lead and origin/main):
+- Lean-proved: SORT(n,1) >= 3n-3 (n >= 3), SORT(n,w) >= 2nw+n-3 (n >= 3), SORT(2,w) >= 4w-1 (w >= 2, `two_key_lower_bound_4w1`, TwoKeyLift.lean on main), CHECK(2,2) >= 5, CHECK(4,1) >= 5, SORT(2,1) = 2, SORT >= nw.
+- Computational only: SORT(4,1) = 10 (C++ enumeration), SORT(2,2) = 9 (SAT). Any search result that uses these inside rule 5 inherits that status. Never use SORT(n,w) itself inside the SORT(n,w) search (the code only uses restricted, strictly smaller instances).
