@@ -12,7 +12,8 @@ see `SortVsCheck.Defs`). Lower bounds over `B₂` hold over every fan-in-2 basis
 
 * Statement 3 (proved): `checker_upper_bound`.
 * Statement 4 (proved): `sorting_trivial_lower_bound`.
-* Statement 5 (OPEN, `sorry`): `sorting_lower_bound_target`.
+* Statement 5 (OPEN, `sorry`): `sorting_lower_bound_target`, and the variant
+  `sorting_lower_bound_target_wide` for `w ≥ 2 log₂ n`.
 * Statement 6 (OPEN, `sorry`): `sorting_checking_constant_gap`.
 * Statement 6, weakened to `w = 1` and an additive gap (proved): `sorting_harder_than_checking_one_bit`.
 -/
@@ -45,6 +46,16 @@ function. The restriction `log₂ n ≤ w` is needed: Asharov, Lin and Shi give 
 below `n log n` size for short keys. -/
 theorem sorting_lower_bound_target :
     ∃ c : ℕ, 0 < c ∧ ∀ n w : ℕ, Nat.log2 n ≤ w →
+      ∀ C : Circuit (fullSignature 2 Bool) (n * w) (n * w), Sorts B2 C →
+        n * w * Nat.log2 n ≤ c * C.size := by
+  sorry
+
+/-- **Statement 5, wide-key variant (OPEN).** Same as statement 5 but only for `w ≥ 2 log₂ n`.
+This is the regime the conditional result supports: its bound has the shape
+`n * (w - log n) * log n`, which says nothing at `w = log n` exactly. Implied by
+`sorting_lower_bound_target`. -/
+theorem sorting_lower_bound_target_wide :
+    ∃ c : ℕ, 0 < c ∧ ∀ n w : ℕ, 2 * Nat.log2 n ≤ w →
       ∀ C : Circuit (fullSignature 2 Bool) (n * w) (n * w), Sorts B2 C →
         n * w * Nat.log2 n ≤ c * C.size := by
   sorry
