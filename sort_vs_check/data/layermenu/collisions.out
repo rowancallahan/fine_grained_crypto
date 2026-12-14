@@ -1,0 +1,6 @@
+best_3_2.json {'Z0=0': {'pure': 0, 'zeroset': 9, 'trivpure': 0, 'trivother': 0}, 'Z1=0': {'pure': 0, 'zeroset': 3, 'trivpure': 0, 'trivother': 0}}
+best_3_3.json {'Z0=0': {'pure': 3, 'zeroset': 3, 'trivpure': 0, 'trivother': 0}, 'Z1=0': {'pure': 1, 'zeroset': 5, 'trivpure': 0, 'trivother': 0}, 'Z2=0': {'pure': 1, 'zeroset': 4, 'trivpure': 0, 'trivother': 0}}
+best_4_2.json {'Z0=0': {'pure': 0, 'zeroset': 15, 'trivpure': 0, 'trivother': 0}, 'Z1=0': {'pure': 0, 'zeroset': 5, 'trivpure': 0, 'trivother': 0}}
+ls_3_2_s0.json {'Z0=0': {'pure': 1, 'zeroset': 2, 'trivpure': 0, 'trivother': 0}, 'Z1=0': {'pure': 0, 'zeroset': 3, 'trivpure': 0, 'trivother': 0}}
+chain_3_2_cap16_s0.json {'Z0=0': {'pure': 4, 'zeroset': 5, 'trivpure': 0, 'trivother': 0}, 'Z1=0': {'pure': 5, 'zeroset': 3, 'trivpure': 0, 'trivother': 0}}
+top_3_2_cap16_s0.json {'Z0=0': {'pure': 2, 'zeroset': 5, 'trivpure': 0, 'trivother': 0}, 'Z1=0': {'pure': 5, 'zeroset': 3, 'trivpure': 0, 'trivother': 0}}

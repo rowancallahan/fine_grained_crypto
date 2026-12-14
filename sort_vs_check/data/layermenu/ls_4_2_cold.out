@@ -1,0 +1,23 @@
+start N=55 members=55 kills max=35 E=36825000 items=25
+it=400 t=3s N=57 max=35 E=29067157 best=(35, 29067157) acc=79
+it=1000 t=8s N=60 max=36 E=28926109 best=(35, 28267297) acc=212
+it=1200 t=11s N=65 max=36 E=28783036 best=(35, 27992607) acc=252
+it=1400 t=13s N=70 max=36 E=28947147 best=(35, 27992607) acc=294
+it=2400 t=26s N=84 max=35 E=29699509 best=(35, 27741006) acc=501
+it=3200 t=42s N=120 max=35 E=28958466 best=(35, 27741006) acc=662
+it=3400 t=47s N=134 max=36 E=31707363 best=(35, 27741006) acc=700
+it=3600 t=54s N=137 max=35 E=28743714 best=(35, 27741006) acc=741
+it=4000 t=70s N=164 max=35 E=29258516 best=(35, 27741006) acc=841
+it=4200 t=81s N=185 max=35 E=29484046 best=(35, 27741006) acc=888
+it=4400 t=96s N=206 max=35 E=29322097 best=(35, 27741006) acc=935
+it=4600 t=110s N=224 max=35 E=29220866 best=(35, 27741006) acc=978
+it=5000 t=144s N=272 max=36 E=31656625 best=(35, 27741006) acc=1084
+it=5600 t=225s N=337 max=38 E=33831842 best=(35, 27741006) acc=1238
+it=5800 t=260s N=354 max=37 E=32644867 best=(35, 27741006) acc=1296
+it=6200 t=328s N=386 max=37 E=32468336 best=(35, 27741006) acc=1397
+it=6600 t=401s N=427 max=36 E=32573793 best=(35, 27741006) acc=1485
+it=6800 t=443s N=439 max=36 E=31669695 best=(35, 27741006) acc=1532
+it=7000 t=483s N=458 max=37 E=33123860 best=(35, 27741006) acc=1572
+it=7400 t=564s N=490 max=36 E=31957455 best=(35, 27741006) acc=1631
+VERIFIED best circuit: gates 55 N 55 Zmax 35 menu_max 35 Z1=1 {'Z': 35, 'EQx': 35, 'EQv': 35, 'D': 34, 'Dn': 29}
+FINAL best max-kill 35 start file best_4_2.json

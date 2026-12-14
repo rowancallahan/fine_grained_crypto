@@ -1,0 +1,64 @@
+== masked(3,2) V=6 gates=333 N=327 2w=4
+  [all vars] best loss per var min/med/max: const=8/112.5/128  reader=10/78/93  any=10/83.5/93
+  [designated key 2] best loss per var min/med/max: const=8/8.5/9  reader=10/11.5/13  any=10/15/20
+  per-var (const,reader,any): 0:115,93,93 1:122,82,88 2:128,93,93 3:110,74,79 4:8,13,20 5:9,10,10
+  greedy[key2,reader] cum loss/step: [13, 35] avg/var=17.50 | out (nontriv,distinct) after k: [(6, 6), (6, 6), (6, 6)]
+  greedy[key2,any] cum loss/step: [20, 41] avg/var=20.50 | out (nontriv,distinct) after k: [(6, 6), (6, 6), (6, 6)]
+  greedy[all,reader] cum loss/step: [128, 266, 311, 327, 327, 327] avg/var=54.50 | out (nontriv,distinct) after k: [(6, 6), (5, 5), (3, 3), (2, 2), (0, 0), (0, 0), (0, 0)]
+  greedy[all,any] cum loss/step: [128, 266, 311, 327, 327, 327] avg/var=54.50 | out (nontriv,distinct) after k: [(6, 6), (5, 5), (3, 3), (2, 2), (0, 0), (0, 0), (0, 0)]
+== masked(3,3) V=9 gates=702 N=695 2w=6
+  [all vars] best loss per var min/med/max: const=2/110/169  reader=4/70/101  any=5/70/101
+  [designated key 2] best loss per var min/med/max: const=2/3/11  reader=4/5/12  any=5/6/20
+  per-var (const,reader,any): 0:110,101,101 1:110,70,70 2:122,63,63 3:168,101,101 4:155,82,93 5:169,74,82 6:11,12,20 7:2,5,5 8:3,4,6
+  greedy[key2,reader] cum loss/step: [12, 17, 21] avg/var=7.00 | out (nontriv,distinct) after k: [(9, 9), (8, 8), (8, 8), (8, 8)]
+  greedy[key2,any] cum loss/step: [20, 26, 32] avg/var=10.67 | out (nontriv,distinct) after k: [(9, 9), (8, 8), (8, 8), (8, 8)]
+  greedy[all,reader] cum loss/step: [169, 342, 504, 614, 676, 695, 695, 695, 695] avg/var=77.22 | out (nontriv,distinct) after k: [(9, 9), (9, 9), (8, 8), (6, 6), (4, 4), (4, 4), (0, 0), (0, 0), (0, 0), (0, 0)]
+  greedy[all,any] cum loss/step: [169, 342, 504, 614, 676, 695, 695, 695, 695] avg/var=77.22 | out (nontriv,distinct) after k: [(9, 9), (9, 9), (8, 8), (6, 6), (4, 4), (4, 4), (0, 0), (0, 0), (0, 0), (0, 0)]
+== masked(4,2) V=8 gates=766 N=759 2w=4
+  [all vars] best loss per var min/med/max: const=2/147/199  reader=5/81/118  any=7/87/142
+  [designated key 3] best loss per var min/med/max: const=2/4/6  reader=5/7/9  any=7/12/17
+  per-var (const,reader,any): 0:160,77,91 1:127,83,83 2:167,83,91 3:134,79,79 4:198,118,118 5:199,118,142 6:6,9,17 7:2,5,7
+  greedy[key3,reader] cum loss/step: [9, 16] avg/var=8.00 | out (nontriv,distinct) after k: [(8, 8), (8, 8), (8, 8)]
+  greedy[key3,any] cum loss/step: [17, 26] avg/var=13.00 | out (nontriv,distinct) after k: [(8, 8), (8, 8), (8, 8)]
+  greedy[all,reader] cum loss/step: [199, 362, 551, 682, 735, 755, 759, 759] avg/var=94.88 | out (nontriv,distinct) after k: [(8, 8), (8, 8), (6, 6), (5, 5), (4, 4), (4, 4), (0, 0), (0, 0), (0, 0)]
+  greedy[all,any] cum loss/step: [199, 362, 551, 682, 735, 755, 759, 759] avg/var=94.88 | out (nontriv,distinct) after k: [(8, 8), (8, 8), (6, 6), (5, 5), (4, 4), (4, 4), (0, 0), (0, 0), (0, 0)]
+== plain(2,2) V=4 gates=12 N=11 2w=4
+  [all vars] best loss per var min/med/max: const=5/5.5/6  reader=7/7/7  any=7/7/7
+  [designated key 1] best loss per var min/med/max: const=5/5.5/6  reader=7/7/7  any=7/7/7
+  per-var (const,reader,any): 0:6,7,7 1:5,7,7 2:6,7,7 3:5,7,7
+  greedy[key1,reader] cum loss/step: [7, 11] avg/var=5.50 | out (nontriv,distinct) after k: [(4, 4), (2, 2), (0, 0)]
+  greedy[key1,any] cum loss/step: [7, 11] avg/var=5.50 | out (nontriv,distinct) after k: [(4, 4), (2, 2), (0, 0)]
+  greedy[all,reader] cum loss/step: [7, 11, 11, 11] avg/var=2.75 | out (nontriv,distinct) after k: [(4, 4), (2, 2), (0, 0), (0, 0), (0, 0)]
+  greedy[all,any] cum loss/step: [7, 11, 11, 11] avg/var=2.75 | out (nontriv,distinct) after k: [(4, 4), (2, 2), (0, 0), (0, 0), (0, 0)]
+== plain(2,3) V=6 gates=19 N=18 2w=6
+  [all vars] best loss per var min/med/max: const=4/5/5  reader=7/7/7  any=7/7/7
+  [designated key 1] best loss per var min/med/max: const=4/5/5  reader=7/7/7  any=7/7/7
+  per-var (const,reader,any): 0:5,7,7 1:4,7,7 2:5,7,7 3:5,7,7 4:4,7,7 5:5,7,7
+  greedy[key1,reader] cum loss/step: [7, 14, 18] avg/var=6.00 | out (nontriv,distinct) after k: [(6, 6), (4, 4), (2, 2), (0, 0)]
+  greedy[key1,any] cum loss/step: [7, 14, 18] avg/var=6.00 | out (nontriv,distinct) after k: [(6, 6), (4, 4), (2, 2), (0, 0)]
+  greedy[all,reader] cum loss/step: [7, 14, 18, 18, 18, 18] avg/var=3.00 | out (nontriv,distinct) after k: [(6, 6), (4, 4), (2, 2), (0, 0), (0, 0), (0, 0), (0, 0)]
+  greedy[all,any] cum loss/step: [7, 14, 18, 18, 18, 18] avg/var=3.00 | out (nontriv,distinct) after k: [(6, 6), (4, 4), (2, 2), (0, 0), (0, 0), (0, 0), (0, 0)]
+== plain(3,2) V=6 gates=36 N=33 2w=4
+  [all vars] best loss per var min/med/max: const=5/8.5/12  reader=8/10.5/16  any=8/10.5/16
+  [designated key 2] best loss per var min/med/max: const=7/9.5/12  reader=8/10.5/13  any=8/10.5/13
+  per-var (const,reader,any): 0:12,16,16 1:5,8,8 2:10,16,16 3:5,8,8 4:12,13,13 5:7,8,8
+  greedy[key2,reader] cum loss/step: [13, 21] avg/var=10.50 | out (nontriv,distinct) after k: [(6, 6), (6, 5), (5, 4)]
+  greedy[key2,any] cum loss/step: [13, 21] avg/var=10.50 | out (nontriv,distinct) after k: [(6, 6), (6, 5), (5, 4)]
+  greedy[all,reader] cum loss/step: [16, 24, 30, 33, 33, 33] avg/var=5.50 | out (nontriv,distinct) after k: [(6, 6), (3, 3), (3, 3), (2, 2), (0, 0), (0, 0), (0, 0)]
+  greedy[all,any] cum loss/step: [16, 24, 30, 33, 33, 33] avg/var=5.50 | out (nontriv,distinct) after k: [(6, 6), (3, 3), (3, 3), (2, 2), (0, 0), (0, 0), (0, 0)]
+== plain(3,3) V=9 gates=57 N=54 2w=6
+  [all vars] best loss per var min/med/max: const=4/5/10  reader=8/8/15  any=8/8/15
+  [designated key 2] best loss per var min/med/max: const=4/5/10  reader=8/8/12  any=8/8/12
+  per-var (const,reader,any): 0:10,15,15 1:4,8,8 2:5,8,8 3:9,15,15 4:4,8,8 5:5,8,8 6:10,12,12 7:4,8,8 8:5,8,8
+  greedy[key2,reader] cum loss/step: [12, 24, 32] avg/var=10.67 | out (nontriv,distinct) after k: [(9, 9), (9, 8), (9, 7), (8, 6)]
+  greedy[key2,any] cum loss/step: [12, 24, 32] avg/var=10.67 | out (nontriv,distinct) after k: [(9, 9), (9, 8), (9, 7), (8, 6)]
+  greedy[all,reader] cum loss/step: [15, 25, 34, 43, 50, 54, 54, 54, 54] avg/var=6.00 | out (nontriv,distinct) after k: [(9, 9), (6, 6), (6, 6), (5, 5), (4, 4), (2, 2), (0, 0), (0, 0), (0, 0), (0, 0)]
+  greedy[all,any] cum loss/step: [15, 25, 34, 43, 50, 54, 54, 54, 54] avg/var=6.00 | out (nontriv,distinct) after k: [(9, 9), (6, 6), (6, 6), (5, 5), (4, 4), (2, 2), (0, 0), (0, 0), (0, 0), (0, 0)]
+== plain(4,2) V=8 gates=60 N=55 2w=4
+  [all vars] best loss per var min/med/max: const=5/7.5/12  reader=7/13.5/20  any=7/13.5/20
+  [designated key 3] best loss per var min/med/max: const=5/8.5/12  reader=7/13.5/20  any=7/13.5/20
+  per-var (const,reader,any): 0:12,20,20 1:5,7,7 2:10,20,20 3:5,7,7 4:10,20,20 5:5,7,7 6:12,20,20 7:5,7,7
+  greedy[key3,reader] cum loss/step: [20, 26] avg/var=13.00 | out (nontriv,distinct) after k: [(8, 8), (6, 6), (6, 6)]
+  greedy[key3,any] cum loss/step: [20, 26] avg/var=13.00 | out (nontriv,distinct) after k: [(8, 8), (6, 6), (6, 6)]
+  greedy[all,reader] cum loss/step: [20, 35, 41, 51, 55, 55, 55, 55] avg/var=6.88 | out (nontriv,distinct) after k: [(8, 8), (6, 6), (4, 4), (4, 4), (4, 2), (0, 0), (0, 0), (0, 0), (0, 0)]
+  greedy[all,any] cum loss/step: [20, 35, 41, 51, 55, 55, 55, 55] avg/var=6.88 | out (nontriv,distinct) after k: [(8, 8), (6, 6), (4, 4), (4, 4), (4, 2), (0, 0), (0, 0), (0, 0), (0, 0)]

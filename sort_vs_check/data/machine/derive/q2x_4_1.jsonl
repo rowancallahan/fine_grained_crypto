@@ -1,0 +1,58 @@
+{"idx": 0, "name": "bubble/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 1, "name": "selection/generic", "size": 12, "found": {"cost": 9, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 3}}
+{"idx": 2, "name": "oddeven_transposition/generic", "size": 12, "found": {"cost": 10, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 2}}
+{"idx": 4, "name": "mergesort-oddeven-one/generic", "size": 12, "found": null}
+{"idx": 5, "name": "mergesort-insertion-one/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 6, "name": "random1/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 8, "name": "random3/generic", "size": 12, "found": {"cost": 7, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 5}}
+{"idx": 9, "name": "random5/generic", "size": 12, "found": null}
+{"idx": 10, "name": "random7/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 11, "name": "random10/generic", "size": 12, "found": {"cost": 9, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 3}}
+{"idx": 12, "name": "random12/generic", "size": 12, "found": {"cost": 6, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 6}}
+{"idx": 13, "name": "random13/generic", "size": 12, "found": {"cost": 10, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 2}}
+{"idx": 15, "name": "random16/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 16, "name": "random17/generic", "size": 12, "found": {"cost": 8, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 4}}
+{"idx": 17, "name": "random20/generic", "size": 12, "found": {"cost": 9, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 3}}
+{"idx": 18, "name": "random23/generic", "size": 12, "found": {"cost": 8, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 4}}
+{"idx": 19, "name": "random25/generic", "size": 12, "found": {"cost": 7, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 5}}
+{"idx": 20, "name": "random26/generic", "size": 12, "found": {"cost": 5, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 7}}
+{"idx": 21, "name": "random28/generic", "size": 12, "found": {"cost": 5, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 7}}
+{"idx": 22, "name": "random29/generic", "size": 12, "found": {"cost": 8, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 4}}
+{"idx": 23, "name": "random31/generic", "size": 12, "found": {"cost": 10, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 2}}
+{"idx": 25, "name": "random34/generic", "size": 12, "found": {"cost": 8, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 4}}
+{"idx": 26, "name": "random35/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 27, "name": "random37/generic", "size": 12, "found": null}
+{"idx": 28, "name": "random38/generic", "size": 12, "found": {"cost": 9, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 3}}
+{"idx": 29, "name": "random40/generic", "size": 12, "found": null}
+{"idx": 30, "name": "random41/generic", "size": 12, "found": {"cost": 10, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 2}}
+{"idx": 31, "name": "random43/generic", "size": 12, "found": null}
+{"idx": 32, "name": "random45/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 33, "name": "random47/generic", "size": 12, "found": {"cost": 7, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 5}}
+{"idx": 34, "name": "random49/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 35, "name": "random52/generic", "size": 12, "found": {"cost": 7, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 5}}
+{"idx": 36, "name": "random53/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 37, "name": "random55/generic", "size": 12, "found": null}
+{"idx": 38, "name": "random59/generic", "size": 12, "found": {"cost": 9, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 3}}
+{"idx": 39, "name": "random62/generic", "size": 12, "found": null}
+{"idx": 40, "name": "random64/generic", "size": 12, "found": {"cost": 8, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 4}}
+{"idx": 41, "name": "random68/generic", "size": 12, "found": {"cost": 8, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 4}}
+{"idx": 42, "name": "random71/generic", "size": 12, "found": {"cost": 8, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 4}}
+{"idx": 43, "name": "random73/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 44, "name": "random74/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 45, "name": "random76/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 46, "name": "random77/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 47, "name": "random79/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 48, "name": "random84/generic", "size": 12, "found": {"cost": 5, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 7}}
+{"idx": 49, "name": "random85/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 50, "name": "random86/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 51, "name": "random88/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 52, "name": "random89/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 53, "name": "random91/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 54, "name": "random92/generic", "size": 12, "found": {"cost": 9, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 3}}
+{"idx": 55, "name": "random95/generic", "size": 12, "found": null}
+{"idx": 56, "name": "random98/generic", "size": 12, "found": {"cost": 10, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 2}}
+{"idx": 57, "name": "random100/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 58, "name": "random107/generic", "size": 12, "found": null}
+{"idx": 59, "name": "random118/generic", "size": 12, "found": {"cost": 11, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}
+{"idx": 61, "name": "fa-recursion", "size": 12, "found": {"cost": 6, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 6}}
+{"idx": 62, "name": "counting", "size": 14, "found": {"cost": 13, "g": 4, "perm": [0, 1, 2, 3], "neg": 0, "gain": 1}}

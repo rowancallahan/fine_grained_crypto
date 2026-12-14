@@ -1,0 +1,14 @@
+start N=57 members=57 kills max=21 E=7067720 items=53
+it=400 t=10s N=65 max=22 E=7804747 best=(21, 6019669) acc=201
+it=1000 t=32s N=77 max=21 E=6232921 best=(21, 6019669) acc=492
+it=1400 t=49s N=105 max=22 E=7030298 best=(21, 5740126) acc=702
+it=1600 t=60s N=121 max=21 E=6304665 best=(21, 5730665) acc=812
+it=1800 t=76s N=151 max=22 E=7200766 best=(21, 5730665) acc=920
+it=2400 t=154s N=243 max=21 E=6580199 best=(21, 5730665) acc=1238
+it=2800 t=233s N=321 max=23 E=8501795 best=(21, 5730665) acc=1450
+it=3400 t=376s N=492 max=22 E=7965888 best=(21, 5730665) acc=1793
+it=3600 t=433s N=550 max=23 E=7920899 best=(21, 5730665) acc=1891
+it=3800 t=520s N=607 max=23 E=8107378 best=(21, 5730665) acc=1990
+it=4000 t=595s N=680 max=23 E=8214327 best=(21, 5730665) acc=2088
+VERIFIED best circuit: gates 81 N 81 Zmax 21 menu_max 21 Z2=1 {'Z': 21, 'EQx': 20, 'EQv': 20, 'D': 15, 'Dn': 14}
+FINAL best max-kill 21 start file best_3_3.json

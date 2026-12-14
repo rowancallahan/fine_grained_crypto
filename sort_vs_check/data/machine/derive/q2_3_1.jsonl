@@ -1,0 +1,7 @@
+{"idx": 0, "name": "net010212", "size": 6, "derived": 3, "gain": 3, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 3, "g_id": 2}
+{"idx": 1, "name": "net011201", "size": 6, "derived": 3, "gain": 3, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 3, "g_id": 2}
+{"idx": 2, "name": "net020112", "size": 6, "derived": 3, "gain": 3, "g": 2, "transform": [[0, 2, 1], 0], "derived_id": null, "g_id": null}
+{"idx": 3, "name": "net021201", "size": 6, "derived": 3, "gain": 3, "g": 2, "transform": [[0, 2, 1], 0], "derived_id": null, "g_id": null}
+{"idx": 4, "name": "net120112", "size": 6, "derived": 3, "gain": 3, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 3, "g_id": 2}
+{"idx": 5, "name": "net120201", "size": 6, "derived": 3, "gain": 3, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 3, "g_id": 2}
+{"idx": 6, "name": "fa", "size": 7, "derived": 3, "gain": 4, "g": 2, "transform": [[0, 1, 2], 2], "derived_id": 4, "g_id": 2}
