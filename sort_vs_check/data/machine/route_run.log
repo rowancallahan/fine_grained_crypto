@@ -1,0 +1,127 @@
+{'n': 2, 't': 1, 'p': 1, 'variant': 'pay', 'N': 4, 'rows': 8, 'U': 4, 'down': [[3, 'UNSAT', 0.0]], 'up': [[1, 'UNSAT', 0.0], [2, 'UNSAT', 0.0], [3, 'UNSAT', 0.0]], 'best': 4, 'L': 4, 'exact': True}
+{'n': 2, 't': 1, 'p': 1, 'variant': 'full', 'N': 4, 'rows': 8, 'U': 8, 'down': [[7, 'SAT', 0.1], [6, 'SAT', 0.0], [5, 'UNSAT', 0.0]], 'up': [[1, 'UNSAT', 0.0], [2, 'UNSAT', 0.0], [3, 'UNSAT', 0.0], [4, 'UNSAT', 0.0], [5, 'UNSAT', 0.0]], 'best': 6, 'L': 6, 'exact': True}
+{'n': 2, 't': 1, 'p': 2, 'variant': 'pay', 'N': 6, 'rows': 32, 'U': 8, 'down': [[7, 'UNSAT', 1.2]], 'up': [[1, 'UNSAT', 0.0], [2, 'UNSAT', 0.0], [3, 'UNSAT', 0.0], [4, 'UNSAT', 0.1], [5, 'UNSAT', 0.1], [6, 'UNSAT', 0.1], [7, 'UNSAT', 1.2]], 'best': 8, 'L': 8, 'exact': True}
+{'n': 2, 't': 1, 'p': 2, 'variant': 'full', 'N': 6, 'rows': 32, 'U': 12, 'down': [[11, 'SAT', 38.3], [10, 'SAT', 65.8], [9, 'UNSAT', 27.8]], 'up': [[1, 'UNSAT', 0.0], [2, 'UNSAT', 0.0], [3, 'UNSAT', 0.0], [4, 'UNSAT', 0.1], [5, 'UNSAT', 0.1], [6, 'UNSAT', 0.1], [7, 'UNSAT', 0.3], [8, 'UNSAT', 1.7], [9, 'UNSAT', 23.2]], 'best': 10, 'L': 10, 'exact': True}
+{'n': 2, 't': 1, 'p': 3, 'variant': 'pay', 'N': 8, 'rows': 128, 'U': 12, 'down': [[11, 'TIMEOUT', 120.1]], 'up': [[1, 'UNSAT', 0.0], [2, 'UNSAT', 0.0], [3, 'UNSAT', 0.1], [4, 'UNSAT', 0.1], [5, 'UNSAT', 0.2], [6, 'UNSAT', 0.5], [7, 'UNSAT', 0.8], [8, 'UNSAT', 2.1], [9, 'UNSAT', 12.1], [10, 'TIMEOUT', 120.1]], 'best': 12, 'L': 10, 'exact': False}
+Traceback (most recent call last):
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 150, in <module>
+    n, t, p = map(int, sys.argv[1:4]); run(n, t, p, sys.argv[4], float(sys.argv[5]) if len(sys.argv) > 5 else 120)
+                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 121, in run
+    check_synth(N, rows, T, gates, o)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/exact.py", line 112, in check_synth
+    assert v[o] == T[h][r], (r, h)
+           ^^^^^^^^^^^^^^^
+AssertionError: (1, 1)
+Traceback (most recent call last):
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 150, in <module>
+    n, t, p = map(int, sys.argv[1:4]); run(n, t, p, sys.argv[4], float(sys.argv[5]) if len(sys.argv) > 5 else 120)
+                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 121, in run
+    check_synth(N, rows, T, gates, o)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/exact.py", line 112, in check_synth
+    assert v[o] == T[h][r], (r, h)
+           ^^^^^^^^^^^^^^^
+AssertionError: (0, 3)
+Traceback (most recent call last):
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 150, in <module>
+    n, t, p = map(int, sys.argv[1:4]); run(n, t, p, sys.argv[4], float(sys.argv[5]) if len(sys.argv) > 5 else 120)
+                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 121, in run
+    check_synth(N, rows, T, gates, o)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/exact.py", line 112, in check_synth
+    assert v[o] == T[h][r], (r, h)
+           ^^^^^^^^^^^^^^^
+AssertionError: (1, 1)
+Traceback (most recent call last):
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 150, in <module>
+    n, t, p = map(int, sys.argv[1:4]); run(n, t, p, sys.argv[4], float(sys.argv[5]) if len(sys.argv) > 5 else 120)
+                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 121, in run
+    check_synth(N, rows, T, gates, o)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/exact.py", line 112, in check_synth
+    assert v[o] == T[h][r], (r, h)
+           ^^^^^^^^^^^^^^^
+AssertionError: (0, 3)
+Traceback (most recent call last):
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 150, in <module>
+    n, t, p = map(int, sys.argv[1:4]); run(n, t, p, sys.argv[4], float(sys.argv[5]) if len(sys.argv) > 5 else 120)
+                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 121, in run
+    check_synth(N, rows, T, gates, o)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/exact.py", line 112, in check_synth
+    assert v[o] == T[h][r], (r, h)
+           ^^^^^^^^^^^^^^^
+AssertionError: (1, 3)
+Traceback (most recent call last):
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 150, in <module>
+    n, t, p = map(int, sys.argv[1:4]); run(n, t, p, sys.argv[4], float(sys.argv[5]) if len(sys.argv) > 5 else 120)
+                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 121, in run
+    check_synth(N, rows, T, gates, o)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/exact.py", line 112, in check_synth
+    assert v[o] == T[h][r], (r, h)
+           ^^^^^^^^^^^^^^^
+AssertionError: (0, 4)
+Traceback (most recent call last):
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 150, in <module>
+    n, t, p = map(int, sys.argv[1:4]); run(n, t, p, sys.argv[4], float(sys.argv[5]) if len(sys.argv) > 5 else 120)
+                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 121, in run
+    check_synth(N, rows, T, gates, o)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/exact.py", line 112, in check_synth
+    assert v[o] == T[h][r], (r, h)
+           ^^^^^^^^^^^^^^^
+AssertionError: (1, 3)
+Traceback (most recent call last):
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 150, in <module>
+    n, t, p = map(int, sys.argv[1:4]); run(n, t, p, sys.argv[4], float(sys.argv[5]) if len(sys.argv) > 5 else 120)
+                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 121, in run
+    check_synth(N, rows, T, gates, o)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/exact.py", line 112, in check_synth
+    assert v[o] == T[h][r], (r, h)
+           ^^^^^^^^^^^^^^^
+AssertionError: (0, 4)
+Traceback (most recent call last):
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 150, in <module>
+    n, t, p = map(int, sys.argv[1:4]); run(n, t, p, sys.argv[4], float(sys.argv[5]) if len(sys.argv) > 5 else 120)
+                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 121, in run
+    check_synth(N, rows, T, gates, o)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/exact.py", line 112, in check_synth
+    assert v[o] == T[h][r], (r, h)
+           ^^^^^^^^^^^^^^^
+AssertionError: (1, 5)
+Traceback (most recent call last):
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 150, in <module>
+    n, t, p = map(int, sys.argv[1:4]); run(n, t, p, sys.argv[4], float(sys.argv[5]) if len(sys.argv) > 5 else 120)
+                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/route.py", line 121, in run
+    check_synth(N, rows, T, gates, o)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/exact.py", line 112, in check_synth
+    assert v[o] == T[h][r], (r, h)
+           ^^^^^^^^^^^^^^^
+AssertionError: (0, 5)
+{'n': 2, 't': 1, 'p': 3, 'variant': 'full', 'N': 8, 'rows': 128, 'U': 16, 'down': [[15, 'TIMEOUT', 120.1]], 'up': [[1, 'UNSAT', 0.0], [2, 'UNSAT', 0.0], [3, 'UNSAT', 0.1], [4, 'UNSAT', 0.1], [5, 'UNSAT', 0.2], [6, 'UNSAT', 0.3], [7, 'UNSAT', 0.7], [8, 'UNSAT', 1.3], [9, 'UNSAT', 4.1], [10, 'UNSAT', 45.7], [11, 'TIMEOUT', 120.1]], 'best': 16, 'L': 11, 'exact': False}
+{'n': 3, 't': 2, 'p': 1, 'variant': 'pay', 'N': 9, 'rows': 192, 'U': 33, 'down': [[32, 'SKIPPED_MEM', 0.0]], 'up': [[1, 'UNSAT', 0.0], [2, 'UNSAT', 0.1], [3, 'UNSAT', 0.1], [4, 'UNSAT', 0.2], [5, 'UNSAT', 0.3], [6, 'UNSAT', 1.1], [7, 'UNSAT', 7.6], [8, 'UNSAT', 50.9], [9, 'TIMEOUT', 120.1]], 'best': 33, 'L': 9, 'exact': False}
+{'n': 4, 't': 2, 'p': 1, 'variant': 'pay', 'N': 12, 'rows': 384, 'U': 60, 'down': [[59, 'SKIPPED_MEM', 0.0]], 'up': [[1, 'UNSAT', 0.1], [2, 'UNSAT', 0.2], [3, 'UNSAT', 0.4], [4, 'UNSAT', 0.6], [5, 'UNSAT', 0.9], [6, 'UNSAT', 2.4], [7, 'UNSAT', 7.2], [8, 'UNSAT', 65.4], [9, 'TIMEOUT', 120.2]], 'best': 60, 'L': 9, 'exact': False}
+{'n': 3, 't': 2, 'p': 1, 'variant': 'full', 'N': 9, 'rows': 192, 'U': 45, 'down': [[44, 'SKIPPED_MEM', 0.0]], 'up': [[1, 'UNSAT', 0.0], [2, 'UNSAT', 0.2], [3, 'UNSAT', 0.2], [4, 'UNSAT', 0.2], [5, 'UNSAT', 0.3], [6, 'UNSAT', 0.4], [7, 'UNSAT', 0.8], [8, 'UNSAT', 1.8], [9, 'UNSAT', 4.6], [10, 'UNSAT', 22.3], [11, 'TIMEOUT', 120.2]], 'best': 45, 'L': 11, 'exact': False}
+{'n': 4, 't': 2, 'p': 1, 'variant': 'full', 'N': 12, 'rows': 384, 'U': 62, 'down': [[61, 'SKIPPED_MEM', 0.0]], 'up': [[1, 'UNSAT', 0.1], [2, 'UNSAT', 0.2], [3, 'UNSAT', 0.4], [4, 'UNSAT', 0.6], [5, 'UNSAT', 0.9], [6, 'UNSAT', 1.4], [7, 'UNSAT', 3.1], [8, 'UNSAT', 47.5], [9, 'UNSAT', 85.8], [10, 'TIMEOUT', 120.2]], 'best': 62, 'L': 10, 'exact': False}
+{'n': 2, 't': 1, 'p': 3, 'variant': 'full', 'N': 8, 'rows': 128, 'U': 14, 'down': [[13, 'TIMEOUT', 120.2]], 'up': [[1, 'UNSAT', 0.0], [2, 'UNSAT', 0.0], [3, 'UNSAT', 0.1], [4, 'UNSAT', 0.1], [5, 'UNSAT', 0.1], [6, 'UNSAT', 0.3], [7, 'UNSAT', 0.7], [8, 'UNSAT', 1.2], [9, 'UNSAT', 3.9], [10, 'UNSAT', 51.2], [11, 'TIMEOUT', 120.2]], 'best': 14, 'L': 11, 'exact': False}
+{'n': 3, 't': 2, 'p': 2, 'variant': 'pay', 'N': 12, 'rows': 1536, 'U': 45, 'down': [[44, 'SKIPPED_MEM', 0.0]], 'up': [[1, 'UNSAT', 0.3], [2, 'UNSAT', 0.9], [3, 'UNSAT', 1.6], [4, 'UNSAT', 2.5], [5, 'UNSAT', 4.0], [6, 'UNSAT', 5.6], [7, 'UNSAT', 10.1], [8, 'UNSAT', 38.7], [9, 'TIMEOUT', 120.2]], 'best': 45, 'L': 9, 'exact': False}
+{'n': 4, 't': 2, 'p': 2, 'variant': 'pay', 'N': 16, 'rows': 6144, 'U': 80, 'down': [[79, 'SKIPPED_MEM', 0.0]], 'up': [[1, 'UNSAT', 2.6], [2, 'UNSAT', 6.7], [3, 'SKIPPED_MEM', 0.0]], 'best': 80, 'L': 3, 'exact': False}
+{'n': 3, 't': 2, 'p': 2, 'variant': 'full', 'N': 12, 'rows': 1536, 'U': 57, 'down': [[56, 'SKIPPED_MEM', 0.0]], 'up': [[1, 'UNSAT', 0.3], [2, 'UNSAT', 0.8], [3, 'UNSAT', 1.5], [4, 'UNSAT', 2.4], [5, 'UNSAT', 3.7], [6, 'UNSAT', 5.2], [7, 'UNSAT', 8.6], [8, 'UNSAT', 18.2], [9, 'UNSAT', 68.1], [10, 'SKIPPED_MEM', 0.0]], 'best': 57, 'L': 10, 'exact': False}
+{'n': 4, 't': 2, 'p': 2, 'variant': 'full', 'N': 16, 'rows': 6144, 'U': 82, 'down': [[81, 'SKIPPED_MEM', 0.0]], 'up': [[1, 'UNSAT', 2.6], [2, 'UNSAT', 6.8], [3, 'SKIPPED_MEM', 0.0]], 'best': 82, 'L': 3, 'exact': False}
+{'n': 3, 't': 2, 'p': 3, 'variant': 'pay', 'N': 15, 'rows': 12288, 'U': 57, 'down': [[56, 'SKIPPED_MEM', 0.0]], 'up': [[1, 'UNSAT', 4.4], [2, 'SKIPPED_MEM', 0.0]], 'best': 57, 'L': 2, 'exact': False}
+{'n': 3, 't': 2, 'p': 3, 'variant': 'full', 'N': 15, 'rows': 12288, 'U': 69, 'down': [[68, 'SKIPPED_MEM', 0.0]], 'up': [[1, 'UNSAT', 4.5], [2, 'SKIPPED_MEM', 0.0]], 'best': 69, 'L': 2, 'exact': False}

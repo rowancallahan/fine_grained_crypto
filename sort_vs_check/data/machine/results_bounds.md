@@ -26,12 +26,12 @@ for nk <= 16, else random + structured tests (3000 random, 3000 sorted/reversed/
 | 15 | 1 | 14 | 27 | open | machine | ripple comparators + AND chain |
 | 16 | 1 | 15 | 29 | open | machine | ripple comparators + AND chain |
 | 2 | 2 | 5 | 5 | exact | machine | ripple comparators + AND chain |
-| 3 | 2 | 8 | 10 | open | prior | (prior) |
-| 4 | 2 | 7 | 17 | open | machine | ripple comparators + AND chain |
-| 5 | 2 | 9 | 23 | open | machine | ripple comparators + AND chain |
-| 6 | 2 | 11 | 29 | open | machine | ripple comparators + AND chain |
-| 7 | 2 | 13 | 35 | open | machine | ripple comparators + AND chain |
-| 8 | 2 | 15 | 41 | open | machine | ripple comparators + AND chain |
+| 3 | 2 | 8 | 9 | open | machine | CheckerTwo 9-gate double-comparison blocks |
+| 4 | 2 | 7 | 15 | open | machine | CheckerTwo 9-gate double-comparison blocks |
+| 5 | 2 | 9 | 19 | open | machine | CheckerTwo 9-gate double-comparison blocks |
+| 6 | 2 | 11 | 25 | open | machine | CheckerTwo 9-gate double-comparison blocks |
+| 7 | 2 | 13 | 29 | open | machine | CheckerTwo 9-gate double-comparison blocks |
+| 8 | 2 | 15 | 35 | open | machine | CheckerTwo 9-gate double-comparison blocks |
 | 2 | 3 | 9 | 9 | exact | machine | ripple comparators + AND chain |
 | 3 | 3 | 8 | 19 | open | machine | ripple comparators + AND chain |
 | 4 | 3 | 11 | 29 | open | machine | ripple comparators + AND chain |
@@ -88,10 +88,10 @@ for nk <= 16, else random + structured tests (3000 random, 3000 sorted/reversed/
 | 2 | 2 | 9 | 9 | exact | machine | batcher network (1 comparators), SAT-optimal SORT(2,2) box |
 | 3 | 2 | 12 | 27 | open | machine | batcher network (3 comparators), SAT-optimal SORT(2,2) box |
 | 4 | 2 | 17 | 45 | open | machine | batcher network (5 comparators), SAT-optimal SORT(2,2) box |
-| 5 | 2 | 22 | 81 | open | machine | batcher network (9 comparators), SAT-optimal SORT(2,2) box |
-| 6 | 2 | 27 | 108 | open | machine | batcher network (12 comparators), SAT-optimal SORT(2,2) box |
-| 7 | 2 | 32 | 144 | open | machine | batcher network (16 comparators), SAT-optimal SORT(2,2) box |
-| 8 | 2 | 37 | 171 | open | machine | batcher network (19 comparators), SAT-optimal SORT(2,2) box |
+| 5 | 2 | 22 | 68 | open | machine | bucket: per-value indicators [key >= v], one 1-bit sort each, XOR decode (tricks.py) |
+| 6 | 2 | 27 | 90 | open | machine | bucket: per-value indicators [key >= v], one 1-bit sort each, XOR decode (tricks.py) |
+| 7 | 2 | 32 | 109 | open | machine | bucket: per-value indicators [key >= v], one 1-bit sort each, XOR decode (tricks.py) |
+| 8 | 2 | 37 | 134 | open | machine | bucket: per-value indicators [key >= v], one 1-bit sort each, XOR decode (tricks.py) |
 | 2 | 3 | 11 | 18 | open | machine | batcher network (1 comparators), shared-xor 7w-3 |
 | 3 | 3 | 18 | 54 | open | machine | batcher network (3 comparators), shared-xor 7w-3 |
 | 4 | 3 | 25 | 90 | open | machine | batcher network (5 comparators), shared-xor 7w-3 |
@@ -99,14 +99,14 @@ for nk <= 16, else random + structured tests (3000 random, 3000 sorted/reversed/
 | 6 | 3 | 39 | 216 | open | machine | batcher network (12 comparators), shared-xor 7w-3 |
 | 7 | 3 | 46 | 288 | open | machine | batcher network (16 comparators), shared-xor 7w-3 |
 | 8 | 3 | 53 | 342 | open | machine | batcher network (19 comparators), shared-xor 7w-3 |
-| 2 | 4 | 14 | 25 | open | machine | batcher network (1 comparators), shared-xor 7w-3 |
+| 2 | 4 | 15 | 25 | open | machine | batcher network (1 comparators), shared-xor 7w-3 |
 | 3 | 4 | 24 | 75 | open | machine | batcher network (3 comparators), shared-xor 7w-3 |
 | 4 | 4 | 33 | 125 | open | machine | batcher network (5 comparators), shared-xor 7w-3 |
 | 5 | 4 | 42 | 225 | open | machine | batcher network (9 comparators), shared-xor 7w-3 |
 | 6 | 4 | 51 | 300 | open | machine | batcher network (12 comparators), shared-xor 7w-3 |
 | 7 | 4 | 60 | 400 | open | machine | batcher network (16 comparators), shared-xor 7w-3 |
 | 8 | 4 | 69 | 475 | open | machine | batcher network (19 comparators), shared-xor 7w-3 |
-| 2 | 8 | 30 | 53 | open | machine | batcher network (1 comparators), shared-xor 7w-3 |
+| 2 | 8 | 31 | 53 | open | machine | batcher network (1 comparators), shared-xor 7w-3 |
 | 3 | 8 | 48 | 159 | open | machine | batcher network (3 comparators), shared-xor 7w-3 |
 | 4 | 8 | 65 | 265 | open | machine | batcher network (5 comparators), shared-xor 7w-3 |
 | 5 | 8 | 82 | 477 | open | machine | batcher network (9 comparators), shared-xor 7w-3 |

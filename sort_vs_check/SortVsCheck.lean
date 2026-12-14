@@ -45,3 +45,4 @@ public import SortVsCheck.Restricted.Network
 public import SortVsCheck.Tiny.Sort22b
 public import SortVsCheck.TwoKeyFive
 public import SortVsCheck.ComparatorU2
+public import SortVsCheck.Routing

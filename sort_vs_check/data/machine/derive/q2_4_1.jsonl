@@ -1,0 +1,63 @@
+{"idx": 0, "name": "bubble/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 1, "name": "selection/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 2, "name": "oddeven_transposition/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 3, "name": "batcher/generic", "size": 10, "derived": 5, "gain": 5, "g": 2, "transform": [[0, 1, 2, 3], 5], "derived_id": null, "g_id": null}
+{"idx": 4, "name": "mergesort-oddeven-one/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 5, "name": "mergesort-insertion-one/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 6, "name": "random1/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 7, "name": "random2/generic", "size": 10, "derived": 5, "gain": 5, "g": 2, "transform": [[0, 2, 1, 3], 5], "derived_id": null, "g_id": null}
+{"idx": 8, "name": "random3/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 9, "name": "random5/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 10, "name": "random7/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 11, "name": "random10/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 12, "name": "random12/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 13, "name": "random13/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 14, "name": "random14/generic", "size": 10, "derived": 5, "gain": 5, "g": 2, "transform": [[0, 3, 1, 2], 5], "derived_id": null, "g_id": null}
+{"idx": 15, "name": "random16/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 16, "name": "random17/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 17, "name": "random20/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 18, "name": "random23/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 19, "name": "random25/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 20, "name": "random26/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 21, "name": "random28/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 22, "name": "random29/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 23, "name": "random31/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 24, "name": "random32/generic", "size": 12, "derived": 5, "gain": 7, "g": 2, "transform": [[0, 2, 1, 3], 5], "derived_id": null, "g_id": null}
+{"idx": 25, "name": "random34/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 26, "name": "random35/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 27, "name": "random37/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 28, "name": "random38/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 29, "name": "random40/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 30, "name": "random41/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 31, "name": "random43/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 32, "name": "random45/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 33, "name": "random47/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 34, "name": "random49/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 35, "name": "random52/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 36, "name": "random53/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 37, "name": "random55/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 38, "name": "random59/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 39, "name": "random62/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 40, "name": "random64/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 41, "name": "random68/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 42, "name": "random71/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 43, "name": "random73/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 44, "name": "random74/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 45, "name": "random76/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 46, "name": "random77/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 47, "name": "random79/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 48, "name": "random84/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 49, "name": "random85/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 50, "name": "random86/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 51, "name": "random88/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 52, "name": "random89/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 53, "name": "random91/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 54, "name": "random92/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 55, "name": "random95/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 56, "name": "random98/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 57, "name": "random100/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 58, "name": "random107/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 59, "name": "random118/generic", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 60, "name": "ranksort", "size": 34, "derived": 5, "gain": 29, "g": 1, "transform": [[0, 1, 2, 3], 0], "derived_id": 5, "g_id": 1}
+{"idx": 61, "name": "fa-recursion", "size": 12, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 62, "name": "counting", "size": 14, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}

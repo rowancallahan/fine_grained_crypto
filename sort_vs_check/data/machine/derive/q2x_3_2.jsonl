@@ -1,0 +1,13 @@
+{"idx": 9, "name": "oddeven_transposition/box", "size": 27, "found": {"cost": 20, "g": 4, "perm": [0, 1, 2], "neg": 0, "gain": 7}}
+{"idx": 11, "name": "oddeven_transposition/mixed1", "size": 32, "found": {"cost": 21, "g": 3, "perm": [0, 1, 2], "neg": 0, "gain": 11}}
+{"idx": 22, "name": "batcher/box", "size": 27, "found": null}
+{"idx": 25, "name": "batcher/mixed2", "size": 37, "found": {"cost": 28, "g": 4, "perm": [0, 1, 2], "neg": 0, "gain": 9}}
+{"idx": 35, "name": "mergesort-oddeven-half/box", "size": 27, "found": {"cost": 20, "g": 4, "perm": [0, 1, 2], "neg": 0, "gain": 7}}
+{"idx": 60, "name": "random1/box", "size": 27, "found": null}
+{"idx": 62, "name": "random1/mixed1", "size": 38, "found": {"cost": 19, "g": 3, "perm": [0, 2, 1], "neg": 0, "gain": 19}}
+{"idx": 73, "name": "random4/box", "size": 27, "found": null}
+{"idx": 74, "name": "random4/mixed0", "size": 33, "found": {"cost": 15, "g": 3, "perm": [1, 0, 2], "neg": 0, "gain": 18}}
+{"idx": 76, "name": "random4/mixed2", "size": 31, "found": {"cost": 18, "g": 3, "perm": [1, 0, 2], "neg": 0, "gain": 13}}
+{"idx": 86, "name": "random5/box", "size": 27, "found": null}
+{"idx": 88, "name": "random5/mixed1", "size": 37, "found": {"cost": 31, "g": 4, "perm": [0, 1, 2], "neg": 0, "gain": 6}}
+{"idx": 89, "name": "random5/mixed2", "size": 43, "found": {"cost": 23, "g": 3, "perm": [0, 2, 1], "neg": 7, "gain": 20}}
