@@ -87,3 +87,59 @@ F (cone of outputs), g first non-symmetric gate, t=t_g, E=|C|-2
 ```
 Counterexamples to sub-claims: none found. Sub-claim "kills(t:=c)>=|K| for t != t_g" is FALSE (ripple xor w=2 shows t=y kills 4 with |K|=5):
 use t_g.  No family with total top-layer kills <= 4 known; minimal thin-top circuits (#7,#154,#155) have 6.
+
+## 7. Follow-up: refuting H1, the "any g" Prop, 3-bit keys
+**7.1 H1 is FALSE (computer-found).** `adv_top.py 2 s 3 h1 150 XPQ` (2-bit keys, s distinct classes, all gates used, no class x^y, x&~y, ~x&y, and
+every one of x:=0, x:=1, y:=0, y:=1 kills <= 3) is SAT for s=10, 11, 12 (files `h1_w1_s*.out`).  So thin-top circuits with step-1 kills EXACTLY 3
+at t_g exist (they are non-minimal, which is why the 165 minimal ones never showed it).  Anatomy of the s=10 one (x=0,a1=1,y=2,b1=3):
+g4=x^a1 (mask), g5=x|y, g6=a1|b1, g7=a1^b1, g8=y^b1 (second mask), g9=g4&g7, g10=x&y, g11=g8&g9, g12=g6&~g11 (=max_1), g13=g7^g12 (=min_1).
+x and y are read only by A, O and one XOR mask each: DOUBLY MASKED, exactly the picture of section 4.  x:=0 kills {A,O,g4} = 3.
+Step 2 (y:=0) kills 3 (not 1): the mask g8 -> b1, its READER g11=g8&g9 -> 0 (g9 restricted is a1&~b1, incompatible with b1), and g6, g12 merge.
+Total Z(0,c) kills 6,7,7 (s=10,11,12); w=1 cannot violate 5 anyway (counting bound), so no contradiction with the claim, only with the
+route "step 1 already gives 4".  So the proof must use steps 1 and 2 jointly: Z kills A,O,g,G (4) and one more from a reader/merge.
+Remaining sub-claim H2 (what is needed): doubly masked thin top => a fifth class dies under (x,y):=(0,0).  Mechanism seen at w=1: a reader of
+the second mask collapses (g11) or two classes merge (g6=g12).  Not proved; w=1 cannot test it, w=2 needed.
+
+**7.2 "Any g" vs "first g" in `TwoKeyThinMaskedOpen`.** The two versions are equivalent in truth value (paper):
+the Prop's conclusion (Z(0,false) kills >=5) depends only on S.  If S has Z(0,false) kills <= 4, apply the proved cases to the FIRST non-symmetric g
+(first_bad): |K|>=4 and unmasked both give >=5, so that g is thin and masked, i.e. it satisfies the Prop's hypotheses (g collapses for both c by
+first_bad) -> S refutes the Prop.  Conversely a refutation of the Prop is a family with kills <= 4.  Hence
+  Prop (any g)  <=>  Prop (first g)  <=>  "every sort(2,w+2) family has Z(0,false) kills >= 5".
+Verdict on the quantifier question: no extra falsity from "any g".
+
+**7.3 Instance 3-bit keys (Prop w=1; 6 variables).** Equivalent to: no SL family containing sort(2,3) outputs has kills(Z(0,0)) <= 4.
+By monotonicity (R1) it suffices to search cones, s distinct classes.  SAT (`adv_top.py 3 s 4 z0 T [forbid]`, only the item Z0=0; forbidding
+XPQ resp. XQ is WLOG by 7.1/section 1 since K=3; letter M additionally restricts to the doubly-masked SHAPE: a gate reading x or y is AND/OR(x,y)
+or an XOR with a lower wire; M is a restriction, so UNSAT under M is NOT a proof).  Status at commit time: see the table below.
+
+## 8. Lemma decomposition and targeted counterexample hunts (table)
+Quadrant calculus (paper, proved): write f = (f00,f01,f10,f11) in BF(u) for the four values of (x,y).  Sym2 <=> f01=f10.  Z(0,0): f -> f00.
+Sorter outputs: m_i=(lo_i,a_i,b_i,lo_i), M_i=(hi_i,b_i,a_i,hi_i); A=(0,0,0,1), O=(0,1,1,1); mask X=x^h1=(h1,h1,~h1,~h1), Y=y^h2=(h2,~h2,h2,~h2).
+Criterion: kills(Z(0,0)) = #{classes f in D : f00 trivial or f00 ~ f'00 for another member f'} counted as drop_set does.  In the doubly masked shape A,O,X,Y die
+(X,Y merge into the wires h1,h2).  A fifth kill needs a member with f00 trivial / merging; a gate op(X-side, Y-side) has f00 = op(p00,q00) = op(h1-side, h2-side)
+which is an arbitrary u-function: NOTHING forces it to die (it did at w=1 only because g11 -> a1&~b1&b1 = 0).  So the open core really needs the sorter semantics
+(Delta(f)=f00^f01^f10^f11 = d_i != 0 for the outputs m_i, while Delta(X)=Delta(Y)=0: some gate must be non-affine in (x,y)), no paper proof found.
+
+Lemmas (hypotheses = region of the hunt) and results.  "w=1" = 2-bit keys, "w=2" = 3-bit keys.  Violation = Z(0,0) kills <= 4 (w=2) / <=5 (w=1, strengthened, to see the margin).
+| lemma / region | search | result |
+|---|---|---|
+| L0 |K|>=4 => Z kills>=5 (K = A,O,X,P,Q classes + g) | paper + Lean | PROVED |
+| L1 thin top, unmasked at t' => >=5 | paper + Lean | PROVED |
+| L2 doubly masked thin (XPQ forbidden, x,y read only by AND/OR(x,y) or XOR), Z(0,0)<=4 | w=1 s=9 (UNSAT trivially, counting bound >=5 for N>=10); w=2 s=19..22 | w=2: NO ANSWER in 118 s (see 8.1) |
+| L2' same, strengthened "Z(0,0) kills>=6" | w=1 s=10 / 11,12 | s=10 SAT (kills 5, N=10), s=11,12 UNSAT |
+| L3 singly masked (x XOR-mask, no XOR reads y) strengthened >=6 | w=1 s=10 / 11,12 | s=10 SAT(5), s=11,12 UNSAT |
+| L4 AND-type thin (no XOR gate reads x or y) strengthened >=6 | w=1 s=10 / 11,12 | s=10 SAT (kills 5), s=11,12 UNSAT |
+| L5 E=1 (class x&~y allowed, y&~x/X forbidden), plain and doubly masked, >=6 | w=1 | same pattern: s=10 SAT(5), s=11,12 UNSAT |
+| L6 "step-1 kills >= 4 at t_g" (=H1) in regions XPQ, XPQM, XQ, XQM | w=1 s=10,11,12 | COUNTEREXAMPLES (all four single fixings kill 3) |
+| L6 same, regions XPQN (AND-type), XPQaU (mixed), XQN | w=1 s=10,11,12 | TIMEOUT (118 s) - AND-type / mixed H1 undecided |
+| L2,L3,L4,L5 at 3-bit keys, s=19 | w=2 | even FEASIBILITY (B=100, any sorter in the region, also with the u-part of the ripple circuit fixed) did not finish in 118 s |
+8.1 Why 3-bit hunts failed: (i) pysat's cadical153 ignores interrupt(), so my earlier "3000 s" runs were never capped (and ran >15 min); (ii) with a hard 118 s cap the plain
+SAT encoding cannot even synthesise a 19-gate 3-bit sorter in any region, with or without the ripple u-part (6 gates) fixed.  Needs a different method (structured
+search over the few gates that touch x,y with the u-part fixed, or long cloud runs).  `run_chunk.py` (cubes by number of readers of x,y) is committed but not useful at this
+speed; its --tmo is not enforced (use `timeout`).  Tools added: `adv_top.py` letters M/a/b (reader restriction), N/V/U (no XOR reader), cube/symbrk/fixed options, `hunt.py`, `hunt_all.sh`, `run2.sh`.
+8.2 Data point worth keeping: at w=1 the thin-top families with N=10 have Z(0,0) kills exactly 5 = N-5 (tight), N>=11 give >=6 in every region (UNSAT of "<=5").
+Candidates for Lean (precise):
+ (C1) quadrant criterion: for S SL, kills(Z(0,0)) >= #{f in D-classes : f00 trivial or f00 ~ f'00, f' member, f' != f class} (reformulation of drop_set; proved).
+ (C2) AND-type thin case: if no non-trivial member of S of XOR type reads x or y, then kills(Z(0,0)) >= 5.  Paper sketch in section 3 covers t_f = t_g; hunts at w=1 consistent (L4); the t_f != t_g part is the gap.
+ (C3) singly masked: g = t^v XOR-type but second reader G of t' in R = AND-type (G = ~t'&h with a'>b' => h=1, proved side condition 2).  Consistent with all w=1 hunts.
+ The doubly masked XOR/XOR case (L2) is the real core; no proof, no counterexample at w=2.
