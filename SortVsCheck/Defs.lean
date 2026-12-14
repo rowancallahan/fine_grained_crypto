@@ -44,9 +44,11 @@ def pos {n w : ℕ} (i : Fin n) (j : Fin w) : Fin (n * w) :=
 def key {n w : ℕ} (x : Fin (n * w) → Bool) (i : Fin n) : Fin w → Bool :=
   fun j => x (pos i j)
 
-/-- The number written by a bit string, most significant bit first. -/
-def val {w : ℕ} (b : Fin w → Bool) : ℕ :=
-  (List.ofFn b).foldl (fun acc bit => 2 * acc + bit.toNat) 0
+/-- The number written by a bit string, most significant bit first:
+`val (b₀ … b_{w-1}) = 2 * val (b₀ … b_{w-2}) + b_{w-1}`. -/
+def val : {w : ℕ} → (Fin w → Bool) → ℕ
+  | 0, _ => 0
+  | w + 1, b => 2 * val (fun j : Fin w => b j.castSucc) + (b (Fin.last w)).toNat
 
 /-- The keys of `x` are in non-decreasing order. -/
 def SortedKeys {n w : ℕ} (x : Fin (n * w) → Bool) : Prop :=

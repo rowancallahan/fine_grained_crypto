@@ -27,6 +27,10 @@ def rev21 : Circuit (fullSignature 2 Bool) (2 * 1) (2 * 1) :=
 def check21 : Circuit (fullSignature 2 Bool) (2 * 1) 1 :=
   ⟨Program.empty.gate (g2 (fun a b => !a || b) (.input 0) (.input 1)), fun _ => .gate 0⟩
 
+/-- `val` reads most significant bit first: 110 is 6, 011 is 3. -/
+example : val (fun j : Fin 3 => decide (j.val < 2)) = 6 ∧ val (fun j : Fin 3 => decide (0 < j.val)) = 3 := by
+  decide +kernel
+
 example : Sorts B2 sort21 := by decide +kernel
 example : ¬ Sorts B2 rev21 := by decide +kernel
 example : ¬ Sorts B2 (Circuit.id _ (2 * 1)) := by decide +kernel
