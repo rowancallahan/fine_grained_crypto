@@ -119,3 +119,19 @@ read in full. Items marked (snippet) rest on search-result abstracts, (memory) o
 - 3n−O(1) for all thresholds in B2: not found; classical sources (Lamagna–Savage, Red'kin, Wegener) still unread. Known: SUM_n ≥ 2.5n−O(1) (Stockmeyer), exact SUM_n = 2,5,9,11 for n=2..5 (Knuth).
 - Exact B2 sizes for sorting n bits (2,6,10) or k-bit comparators/checkers: no published table found.
 - pequalnp.com redirects to opengoat.com (blocked by session network); public repo rustling-inc/opengoat-checker holds only a checker stub, no circuit bounds.
+
+## Patterns in the exact data (2026-12-14; candidates, not conjectures yet)
+
+Exact (SAT for minimality, Lean for the circuit): check(n,1) = 1,3,5,7 (n=2..5); check(2,k) = 1,5,9 (k=1..3);
+sort(n,1) = 2,6,10 (n=2..4); sort(2,2) = 9. Ranges: check(3,2) 8–10, sort(5,1) 11–16, sort(2,3) 11–18.
+
+- P1 check(n,1) = 2n−3: fits all 4 points; equals the proved upper bound. Proof target (CheckerLower).
+- P2 check(2,k) = 4k−3: fits all 3 points; equals the ripple comparator. Proof target.
+- P3 The checker formula (n−1)(4k−3)+(n−2) is NOT tight in general: gives 11 at (3,2), SAT found 10.
+  The 10-gate circuit shares work on the middle key b between the two comparisons (b0 XOR'd with both low-bit
+  borrow signals, results merged by OR/XOR/AND) instead of two separate comparators + AND.
+- P4 sort(n,1) = 2 × (optimal comparator count) for n ≤ 4 (= 4n−6). Cannot persist: comparator counts grow
+  like n log n but adder-based sorters are linear; already sort(5,1) ≤ 16 < 18.
+- P5 Optimal sort(2,2): top bits by AND/OR; max-low by a 3-gate select; min-low = (a1 XOR b1) XOR max-low.
+  Reusable identity: per bit position, XOR of outputs = XOR of inputs (a sorter permutes keys). One output
+  per bit column is determined by the others and the inputs.
