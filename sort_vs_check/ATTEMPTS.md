@@ -258,3 +258,19 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   is the ceiling of this family.
 - Average case: FALSE at ε < 1/2. `fwd_not_oneWay_half`: an (n−1)-gate attacker (guess x_{n−1} := y_{n−1}, then chain) inverts `fwd n`
   on exactly half the inputs. Only the worst-case statement ε = 1 − 2^{−n} holds (`spider_isOneWay_worstCase`).
+
+## Two keys, slope above 4 (lead/two-key, 2026-12-14)
+
+- PROVED `two_key_lower_bound_4w1` (TwoKeyLift.lean): 4w − 1 for w ≥ 2, from `sort22_N` (7 classes) via `two_key_lower_bound_of_base`
+  (any class-count base `TwoKeyN w₀ B` ⇒ B + 4(w − w₀)). A base sort(2,2) ≥ 9 (class count) would give 4w + 1.
+- Data (data/twokey/README.md, README_w3.md; numeric, not proofs):
+  - Menu of sorter-preserving restrictions (brute-force verified): Z(j,c) layer := (c,c); identifications a_j=b_j:=u; duplication
+    a_j:=a_k, b_j:=b_k valid ONLY for k < j or k = j+1 (j < k, k > j+1 fails: a middle bit decides first); negated duplication for j > k.
+  - Minimal sort(2,2) (165 circuits): one top-bit fixing kills 5 and leaves 4 classes on 163–164 of 165. Base-case target:
+    "top-bit fixing kills ≥ 5 or residual ≥ 5".
+  - Adaptive menu ("some item kills ≥ 5"): no refutation. w=2 exact SAT: every family with ≤ 11 gates has an item killing ≥ 6.
+    w=3,4 annealing (N ≈ 17–40): smallest max-kill 7; D/Dn items alone can be held to 4, Z and EQ items cannot. SAT at w=3 timed out (s=11,12,13: unknown).
+  - Functional substitutions a_j=b_j:=h⊕c (h a wire): on available masked families (n=3,4) worse than best constant; on natural circuits ≤ +1.
+  - Repo masked builders (blockzero, kadv) cannot build n=2 sorters. No n=2 family resisting the adaptive menu is known.
+- Theory note: for a middle layer j, Z(j,0) applied as a_j := 0 then b_j := 0 gives only 1 + 2 robust kills: L_j|a_j=0 = b_j ∧ [b' < a'] can itself be
+  the first gate reading b_j. The top layer is better because AND/OR die at the first fixing (step4: 4 kills).
