@@ -146,3 +146,10 @@ sort(n,1) = 2,6,10 (n=2..4); sort(2,2) = 9. Ranges: check(3,2) 8–10, sort(5,1)
 - T8 (lead) TableSearch + `decide +kernel`: reachable-truth-table search certifying tiny lower bounds (their Maj3 = 4 in AND/OR/NOT).
 - T9 (idea only) `fix_many` in MetaComplexity/Helpers/PermInputs.lean: template for "fix inputs in order, charge gates" arguments;
   its 2-gates-per-input step is false in B2 (XOR does not collapse under a constant).
+
+## New open statement added 2026-12-14 (user's stated goal: some separation for every n and k)
+
+`strictSeparation_all` (Margins.lean:65, `sorry`): ∀ n ≥ 2, w ≥ 1, some B2 checker is strictly smaller than every B2 sorter.
+This is an addition, weaker than statement 6 (constant-factor gap) and incomparable in form; statements 5 and 6 are unchanged.
+Proved cases: w = 1 all n (`strictSeparation_one_bit`), n = 2 all w (`strictSeparation_two_key`), (3,2) (`strictSeparation_three_two`).
+Needed for the rest: sorter lower bound > (n−1)(4w−3)+(n−2); have 2nw+n−4. Any uniform "sort as cheap as check" trick is refuted by the proved cases.
