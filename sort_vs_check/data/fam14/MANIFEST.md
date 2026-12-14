@@ -1,0 +1,20 @@
+# fam14 chunk manifest (search data, not proofs)
+
+Each tender runs `./tender.sh n w B 3 lo hi` (4 workers), which exits 1 unless every chunk in [lo,hi) printed RESULT. Coverage: A = chunks [0,38630) of (3 keys, 2 bits, budget 12), B = [0,82888) of (2 keys, 3 bits, budget 11), split depth 3.
+
+| id | n | w | B | d | lo | hi | branch | status | nodes | found |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A0 | 3 | 2 | 12 | 3 | 0 | 3220 | tender/k8-fam14-A0 | pending | | |
+| A1 | 3 | 2 | 12 | 3 | 3220 | 6440 | tender/k8-fam14-A1 | pending | | |
+| A2 | 3 | 2 | 12 | 3 | 6440 | 9660 | tender/k8-fam14-A2 | pending | | |
+| A3 | 3 | 2 | 12 | 3 | 9660 | 12880 | tender/k8-fam14-A3 | pending | | |
+| A4 | 3 | 2 | 12 | 3 | 12880 | 16100 | tender/k8-fam14-A4 | pending | | |
+| A5 | 3 | 2 | 12 | 3 | 16100 | 19320 | tender/k8-fam14-A5 | pending | | |
+| A6 | 3 | 2 | 12 | 3 | 19320 | 22540 | tender/k8-fam14-A6 | pending | | |
+| A7 | 3 | 2 | 12 | 3 | 22540 | 25760 | tender/k8-fam14-A7 | pending | | |
+| A8 | 3 | 2 | 12 | 3 | 25760 | 28980 | tender/k8-fam14-A8 | pending | | |
+| A9 | 3 | 2 | 12 | 3 | 28980 | 32200 | tender/k8-fam14-A9 | pending | | |
+| A10 | 3 | 2 | 12 | 3 | 32200 | 35420 | tender/k8-fam14-A10 | pending | | |
+| A11 | 3 | 2 | 12 | 3 | 35420 | 38630 | tender/k8-fam14-A11 | pending | | |
+| B0 | 2 | 3 | 11 | 3 | 0 | 41444 | tender/k8-fam14-B0 | pending | | |
+| B1 | 2 | 3 | 11 | 3 | 41444 | 82888 | tender/k8-fam14-B1 | pending | | |
