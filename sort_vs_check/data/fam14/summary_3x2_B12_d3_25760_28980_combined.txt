@@ -1,0 +1,4 @@
+n=3 w=2 B=12 d=3 range=[25760,28980) want=3220 got=3220 found=0 nodes=1010381860
+  run 1: logs/T_3x2_B12_d3_25760_28980.log (3139 chunks, killed by container restart; nodes=991888119)
+  run 2: logs/T_3x2_B12_d3_28899_28980.log (81 chunks, relaunched; nodes=18493741)
+  coverage: 3220 unique chunk ids, 0 duplicates, 0 gaps
