@@ -35,3 +35,4 @@ public import SortVsCheck.Tiny.Check41
 public import SortVsCheck.TwoKeyLift
 public import SortVsCheck.KeyZero
 public import SortVsCheck.KeyZeroSep
+public import SortVsCheck.CheckerTwo
