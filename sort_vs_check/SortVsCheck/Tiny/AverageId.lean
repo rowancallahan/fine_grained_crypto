@@ -16,14 +16,14 @@ theorem sortsAt_id_iff {σ : Signature} (I : Interpretation σ Bool) {n w : ℕ}
   rw [he]
   exact ⟨fun h => h.2, fun h => ⟨⟨Equiv.refl _, fun i => rfl⟩, h⟩⟩
 
-theorem sortedKeys_one_iff {n : ℕ} (x : Fin (n * 1) → Bool) :
+theorem sortedKeys_one_mono_iff {n : ℕ} (x : Fin (n * 1) → Bool) :
     SortedKeys x ↔ ∀ i j : Fin n, i ≤ j → (x (pos i 0)).toNat ≤ (x (pos j 0)).toNat := by
   unfold SortedKeys key
   simp [val]
 
-theorem sortedKeys_one_iff' {n : ℕ} (x : Fin (n * 1) → Bool) :
+theorem sortedKeys_one_mono_iff' {n : ℕ} (x : Fin (n * 1) → Bool) :
     SortedKeys x ↔ ∀ k l : Fin (n * 1), k ≤ l → (x k).toNat ≤ (x l).toNat := by
-  rw [sortedKeys_one_iff]
+  rw [sortedKeys_one_mono_iff]
   have e : ∀ k : Fin (n * 1), ∃ i : Fin n, pos i 0 = k := fun k =>
     ⟨⟨k.val, by have := k.isLt; omega⟩, Fin.ext (by simp [pos])⟩
   constructor
@@ -61,7 +61,7 @@ theorem card_sorted_one (n : ℕ) :
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
     constructor
     · intro hx
-      rw [sortedKeys_one_iff'] at hx
+      rw [sortedKeys_one_mono_iff'] at hx
       by_cases h : ∃ k, x k = true
       · have hne : (Finset.univ.filter fun k => x k = true).Nonempty := by
           obtain ⟨k, hk⟩ := h; exact ⟨k, by simp [hk]⟩
@@ -88,7 +88,7 @@ theorem card_sorted_one (n : ℕ) :
         simp [g, h k]
         omega
     · rintro ⟨a, rfl⟩
-      rw [sortedKeys_one_iff']
+      rw [sortedKeys_one_mono_iff']
       intro k l hkl
       have hkl' : k.val ≤ l.val := hkl
       by_cases hk : a.val ≤ k.val <;> by_cases hl : a.val ≤ l.val <;>
