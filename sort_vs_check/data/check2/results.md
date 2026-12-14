@@ -1,14 +1,24 @@
-# CHECK(n,2) exact-size searches (B2 gates) — interim
+# CHECK(n,2) exact-size searches (B2 gates, size = gate count)
 
-Labels: "SAT" = sat.py/satcube.py (Knuth normal form, extra=2, cadical153); "C++ search" = enum6.cpp.
+Labels: "SAT" = sat.py / satcube.py (Knuth normal form, extra=2 i.e. every-input-read + Knuth rewiring clause, cadical153);
+"C++ search" = enum6.cpp (exhaustive chain search). Exact-size-s runs require every gate used and non-degenerate;
+a circuit of size < s is covered by the smaller-size runs.
 
-| Problem | Size | Status | Method | Time |
-|---|---|---|---|---|
-| CHECK(3,2) | 5 | UNSAT, complete | SAT; C++ search agrees | 0.13 s; 0.4 s |
-| CHECK(3,2) | 6 | UNSAT, complete | SAT; C++ search agrees | 3 s; 66 s |
-| CHECK(3,2) | 7 | UNSAT, complete | SAT | 64 s |
-| CHECK(3,2) | 8 | INCOMPLETE (single run still going at time of commit) | SAT | - |
-| CHECK(4,2) | 14 | INCOMPLETE (3 runs going) | SAT / fixsat presets | - |
+## CHECK(3,2)
+| Size | Status | Method | Time |
+|---|---|---|---|
+| 5 | UNSAT, complete | SAT; C++ search agrees | 0.13 s; 0.4 s |
+| 6 | UNSAT, complete | SAT; C++ search agrees | 3 s; 66 s |
+| 7 | UNSAT, complete | SAT | 64 s |
+| 8 | UNSAT, complete | SAT, 15 cubes (first gate reads inputs j<k<6 for all 15 pairs), each UNSAT (cubes/c_*.json, 7-193 s each, 1050 s total, 4 parallel). The single uncubed run did NOT finish in 30 min. | see cubes/ |
+| 9 | SAT: circuit found, brute-force verified (n3_s9.json, `python3 verify.py n3_s9.json`) | fixsat.py preset tx (t1,t2,h2^t1,h2^t2) + 5 SAT gates | seconds |
 
-No circuits found yet; CHECK(3,2) = 9 is not established until size 8 finishes UNSAT.
-Raw outputs: n3_s{5,6,7}_e2.json. enum6.cpp: exhaustive chain search (too slow beyond size 6). satcube.py: sat.py plus env CUBE=j,k to fix first gate's input pair (cube-and-conquer).
+Conclusion (SAT, relies on the Knuth rewiring clause being WLOG and on encoding correctness): CHECK(3,2) = 9.
+
+## CHECK(4,2)
+Upper bound 15 from construction (not re-derived here). Searches for 14, each capped at 30 min:
+| Run | Status |
+|---|---|
+| plain SAT size 14 (sat.py check 4 2 14, extra 2) | timeout, incomplete |
+| fixsat preset t (3 fixed gates) + 11 | timeout, incomplete |
+| fixsat preset ty + 8 (total 14) | timeout, incomplete |

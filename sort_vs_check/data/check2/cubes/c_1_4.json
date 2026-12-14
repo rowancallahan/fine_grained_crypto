@@ -1,0 +1,1 @@
+{"kind": "check", "n": 3, "w": 2, "s": 8, "result": "UNSAT", "time": 36.25, "solver": "cadical153", "extra": 2, "circuit": null}
