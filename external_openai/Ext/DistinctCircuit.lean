@@ -1,4 +1,4 @@
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Permute
+import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Hard
 
 namespace Ext
 open OAI.LinearAlgebra.MatrixExponent
@@ -467,5 +467,29 @@ theorem realizes_of_circuit (F : Type) [Field F] (w : ℕ) (C : BCirc (2 ^ w * (
   have key : C.eval (fun i => bits (lists w 1) x (τ i)) = true ↔ (flatten w x.1).Nodup :=
     (hC _).trans (hτ x).symm
   split_ifs <;> first | rfl | (exfalso; tauto)
+
+
+/-- The Boolean lower bound, with the same shape as `SortVsCheck.DistinctLowerBound c η` (there:
+`∀ D : Circuit (fullSignature 2 Bool) (2 ^ w * (2 * w)) 1, ComputesDistinct D → … ≤ D.size`). -/
+def DistinctLowerBound (c η : ℝ) : Prop :=
+  ∀ᶠ w in Filter.atTop, ∀ D : BCirc (2 ^ w * (2 * w)), ComputesDistinct D →
+    c * ((2 * w) * 2 ^ w : ℝ) * (w : ℝ) ^ η ≤ D.size
+
+theorem distinct_lower_bound : ∃ c η : ℝ, 0 < c ∧ 0 < η ∧ DistinctLowerBound c η := by
+  obtain ⟨η, hη, hev⟩ := OAI.LinearAlgebra.MatrixExponent.BatchDescent.manyList_full (ZMod 2)
+  refine ⟨1 / 8, η, by norm_num, hη, ?_⟩
+  have hpow : ∀ᶠ w : ℕ in Filter.atTop, (6 : ℝ) ≤ (w : ℝ) ^ η :=
+    ((tendsto_rpow_atTop hη).comp tendsto_natCast_atTop_atTop).eventually_ge_atTop 6
+  filter_upwards [hev, hpow] with w hw hP D hD
+  obtain ⟨m, hR, hm⟩ := realizes_of_circuit (ZMod 2) w D hD
+  have h1 : (1 : ℝ) ≤ (2 : ℝ) ^ ((w : ℝ) ^ (1 + η)) :=
+    Real.one_le_rpow (by norm_num) (by positivity)
+  have h2 := hw 1 m le_rfl (by simpa using h1) hR
+  have hN : (listBits w : ℝ) = (2 * w) * 2 ^ w := by unfold listBits; push_cast; ring
+  have hm' : (m : ℝ) ≤ 4 * D.size + 3 * (listBits w : ℝ) := by exact_mod_cast hm
+  rw [hN] at h2 hm'
+  have hN0 : (0 : ℝ) ≤ (2 * w) * 2 ^ w := by positivity
+  simp only [Nat.cast_one, one_mul] at h2
+  nlinarith [mul_nonneg hN0 (sub_nonneg.2 hP)]
 
 end Ext
