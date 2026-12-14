@@ -13,7 +13,7 @@ Labels: Lean = proved in this repo; SAT/C++ = solver or search result (not prove
 | SORT(4,2) | [17, 45] | Lean | constr |
 | SORT(5..8,2) | [5n−3, 68/90/109/134] | Lean | constr (lead/machine-motif, bucket/indicator sort) |
 | SORT(2,3) | [11, 17] | | constr |
-| SORT(5,1) | [12, 16] | Lean (3n−3) | constr (SUM+decoder); SAT 13–15 timeouts |
+| SORT(5,1) | [12, 16] proved; [13, 16] by C++ | Lean 12; C++ pruned enumeration refutes 12 (lead/machine-motif, uses SORT(4,1)=10 which is itself C++) | constr (SUM+decoder) |
 | SORT(6,1) | [15, 22] | Lean | constr |
 
 Pattern: CHECK(n,2) = 5n − 5 − n%2 fits n = 2, 3 exactly (5, 9). Sorter side has no exact data beyond n = 2.
