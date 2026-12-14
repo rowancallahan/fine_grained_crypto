@@ -143,3 +143,13 @@
 {"cube": "0.1:7|1.3:2", "status": "UNSAT", "time": 0.77, "solver": "cadical195", "circuit": null}
 {"cube": "0.1:7|0.3:3", "status": "UNSAT", "time": 1.78, "solver": "cadical195", "circuit": null}
 {"cube": "0.1:7|1.2:4", "status": "UNSAT", "time": 1.42, "solver": "cadical195", "circuit": null}
+{"cube": "0.1:7|0.2:7", "status": "UNSAT", "time": 6.3, "solver": "cadical195", "circuit": null}
+{"cube": "0.1:7|0.2:1", "status": "UNSAT", "time": 8.35, "solver": "cadical195", "circuit": null}
+{"cube": "0.1:4|3.4:2", "status": "UNSAT", "time": 0.23, "solver": "cadical195", "circuit": null}
+{"cube": "0.1:4|2.4:3", "status": "UNSAT", "time": 2.7, "solver": "cadical195", "circuit": null}
+{"cube": "0.1:4|2.3:4", "status": "UNSAT", "time": 0.42, "solver": "cadical195", "circuit": null}
+{"cube": "0.1:4|1.3:7", "status": "UNSAT", "time": 0.77, "solver": "cadical195", "circuit": null}
+{"cube": "0.1:4|1.3:1", "status": "UNSAT", "time": 0.36, "solver": "cadical195", "circuit": null}
+{"cube": "0.1:4|0.3:2", "status": "UNSAT", "time": 0.57, "solver": "cadical195", "circuit": null}
+{"cube": "0.1:4|1.2:3", "status": "UNSAT", "time": 1.03, "solver": "cadical195", "circuit": null}
+{"cube": "0.1:4|0.2:4", "status": "UNSAT", "time": 6.39, "solver": "cadical195", "circuit": null}
