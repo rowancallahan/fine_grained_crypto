@@ -214,3 +214,13 @@ technique: best proved B2 lower bounds for explicit functions are ≈ 3.1 gates 
 time; `decide +kernel` shows no list of 3 gates reaches a given 3-variable function. Standard axioms only (no native_decide).
 Used for check(2,2) ≥ 5 (exact, with the 5-gate circuit): fix a1 := 1 (one class dies), residual maj(¬a0,b0,b1) needs N ≥ 4.
 Reusable for other tiny exact lower bounds (3 variables, depth ≤ 3–4 feasible in ~40 s).
+
+## Relative route (Relative.lean, 2026-12-14): size-DEcreasing sorter → checker, different widths
+
+- T12 `realize`/`circuit_of_sl`: an SL family with N classes is computed by a circuit with ≤ N gates ⇒ class-drop statements become circuit transformations.
+- `checker_of_sorter_two`: sorter of 2 keys, w+1 bits ⇒ checker of 2 keys, w bits with ≥ 3 fewer gates (low bits := 0,1; low bit of MAX = [a' ≤ b']).
+- `checker_of_sorter_log`: n ≥ 3, n ≤ 2^t: sorter of n keys, w+t bits ⇒ checker of n keys, w bits with ≥ t+1 fewer gates (index tags make the sort stable).
+- `strictSeparation_of_relative`: open Props `LowLevel n` (sorter at w+1 bits ≥ checker at w bits + 4(n−1)+1) and `CheckStep n`
+  (one more bit costs a minimum checker ≤ 4(n−1)) imply StrictSeparation n w for all w. `LowLevel 2` proved only via absolute bounds.
+- Not achieved: any SAME-width relative inequality. Gain is bounded by (inputs fixed + merges); same width has nothing to fix.
+- Note: subagents in this environment have no Agent tool, so leads cannot delegate; delegation must come from the coordinator.

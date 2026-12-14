@@ -979,11 +979,5 @@ theorem strictSeparation_of_relative {n : ℕ} (hn : 2 ≤ n) (hL : LowLevel n) 
     have := hmin K₁ hK₁
     omega
 
-#print axioms checker_of_tagged_sorter
-#print axioms checker_of_sorter_two
-#print axioms checker_of_sorter_log
-#print axioms strictSeparation_of_relative
-#print axioms lowLevel_two
-#print axioms realize
 
 end SortVsCheck
