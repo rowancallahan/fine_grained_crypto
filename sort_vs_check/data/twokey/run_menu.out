@@ -1,0 +1,57 @@
+menu(2) size 13 ['Z0=0', 'Z0=1', 'EQ0=x', 'EQ0=a1', 'EQ0=b1', 'D0<-1', 'Z1=0', 'Z1=1', 'EQ1=x', 'EQ1=a0', 'EQ1=b0', 'D1<-0', 'Dn1<-0']
+min (2,2) circuits: 165 items failing sorter verify: 0
+ N0 distribution: Counter({9: 165})
+ max kill over menu histogram: [(6, 164), (7, 1)]  min-kill histogram [(3, 163), (4, 2)]
+ type Z max-kill over circuits: min 6 max 7 Counter({6: 164, 7: 1})
+ type EQx max-kill over circuits: min 6 max 7 Counter({6: 164, 7: 1})
+ type EQv max-kill over circuits: min 6 max 7 Counter({6: 164, 7: 1})
+ type D max-kill over circuits: min 4 max 5 Counter({5: 116, 4: 49})
+ type Dn max-kill over circuits: min 4 max 5 Counter({5: 116, 4: 49})
+ripple_xor_w2: gates=12 N=12 min-kill=7 max-kill=8 bytype={'Z': 8, 'EQx': 8, 'EQv': 8, 'D': 8, 'Dn': 7} argmax=['Z0=0', 'Z0=1', 'EQ0=a1', 'EQ0=b1'] verifyfail=0
+ripple_mux_w2: gates=18 N=18 min-kill=11 max-kill=14 bytype={'Z': 14, 'EQx': 12, 'EQv': 14, 'D': 14, 'Dn': 13} argmax=['Z0=0', 'Z0=1', 'EQ0=a1', 'EQ0=b1'] verifyfail=0
+prefix_w2: gates=13 N=11 min-kill=6 max-kill=7 bytype={'Z': 7, 'EQx': 7, 'EQv': 7, 'D': 7, 'Dn': 6} argmax=['Z0=0', 'Z0=1', 'EQ0=x', 'EQ0=a1'] verifyfail=0
+ripple_xor_w3: gates=19 N=19 min-kill=4 max-kill=7 bytype={'Z': 7, 'EQx': 7, 'EQv': 7, 'D': 6, 'Dn': 5} argmax=['Z0=0', 'Z0=1', 'Z1=0', 'Z1=1'] verifyfail=0
+ripple_mux_w3: gates=28 N=28 min-kill=3 max-kill=10 bytype={'Z': 10, 'EQx': 8, 'EQv': 10, 'D': 9, 'Dn': 4} argmax=['Z0=0', 'Z0=1', 'Z1=0', 'Z1=1'] verifyfail=0
+prefix_w3: gates=21 N=19 min-kill=6 max-kill=8 bytype={'Z': 8, 'EQx': 8, 'EQv': 8, 'D': 8, 'Dn': 7} argmax=['Z0=0', 'Z0=1', 'EQ0=x', 'EQ0=a1'] verifyfail=0
+ripple_xor_w4: gates=26 N=26 min-kill=4 max-kill=7 bytype={'Z': 7, 'EQx': 7, 'EQv': 7, 'D': 6, 'Dn': 5} argmax=['Z0=0', 'Z0=1', 'Z1=0', 'Z1=1'] verifyfail=0
+ripple_mux_w4: gates=38 N=38 min-kill=3 max-kill=10 bytype={'Z': 10, 'EQx': 8, 'EQv': 10, 'D': 9, 'Dn': 4} argmax=['Z0=0', 'Z0=1', 'Z1=0', 'Z1=1'] verifyfail=0
+prefix_w4: gates=29 N=27 min-kill=6 max-kill=8 bytype={'Z': 8, 'EQx': 8, 'EQv': 8, 'D': 8, 'Dn': 7} argmax=['Z0=0', 'Z0=1', 'EQ0=x', 'EQ0=a1'] verifyfail=0
+ripple_xor_w5: gates=33 N=33 min-kill=4 max-kill=7 bytype={'Z': 7, 'EQx': 7, 'EQv': 7, 'D': 6, 'Dn': 5} argmax=['Z0=0', 'Z0=1', 'Z1=0', 'Z1=1'] verifyfail=0
+ripple_mux_w5: gates=48 N=48 min-kill=3 max-kill=10 bytype={'Z': 10, 'EQx': 8, 'EQv': 10, 'D': 9, 'Dn': 4} argmax=['Z0=0', 'Z0=1', 'Z1=0', 'Z1=1'] verifyfail=0
+prefix_w5: gates=37 N=35 min-kill=6 max-kill=8 bytype={'Z': 8, 'EQx': 8, 'EQv': 8, 'D': 8, 'Dn': 7} argmax=['Z0=0', 'Z0=1', 'EQ0=x', 'EQ0=a1'] verifyfail=0
+rand ripple v0 w=2 extra=3 seed=0: gates=15 N=14 min=7 max=10 bytype={'Z': 10, 'EQx': 9, 'EQv': 10, 'D': 10, 'Dn': 9}
+rand ripple v0 w=2 extra=3 seed=1: gates=15 N=14 min=8 max=10 bytype={'Z': 10, 'EQx': 9, 'EQv': 10, 'D': 10, 'Dn': 9}
+rand ripple v0 w=2 extra=3 seed=2: gates=15 N=14 min=8 max=10 bytype={'Z': 10, 'EQx': 9, 'EQv': 10, 'D': 10, 'Dn': 9}
+rand ripple v0 w=2 extra=8 seed=0: gates=20 N=18 min=10 max=14 bytype={'Z': 14, 'EQx': 11, 'EQv': 14, 'D': 14, 'Dn': 13}
+rand ripple v0 w=2 extra=8 seed=1: gates=20 N=18 min=9 max=14 bytype={'Z': 14, 'EQx': 10, 'EQv': 14, 'D': 13, 'Dn': 13}
+rand ripple v0 w=2 extra=8 seed=2: gates=20 N=19 min=11 max=15 bytype={'Z': 15, 'EQx': 12, 'EQv': 15, 'D': 15, 'Dn': 14}
+rand ripple v1 w=2 extra=3 seed=0: gates=21 N=19 min=12 max=15 bytype={'Z': 15, 'EQx': 13, 'EQv': 15, 'D': 15, 'Dn': 14}
+rand ripple v1 w=2 extra=3 seed=1: gates=21 N=20 min=13 max=16 bytype={'Z': 16, 'EQx': 13, 'EQv': 16, 'D': 16, 'Dn': 15}
+rand ripple v1 w=2 extra=3 seed=2: gates=21 N=20 min=12 max=16 bytype={'Z': 16, 'EQx': 12, 'EQv': 16, 'D': 16, 'Dn': 15}
+rand ripple v1 w=2 extra=8 seed=0: gates=26 N=22 min=13 max=18 bytype={'Z': 18, 'EQx': 15, 'EQv': 18, 'D': 18, 'Dn': 17}
+rand ripple v1 w=2 extra=8 seed=1: gates=26 N=23 min=15 max=19 bytype={'Z': 19, 'EQx': 15, 'EQv': 19, 'D': 19, 'Dn': 18}
+rand ripple v1 w=2 extra=8 seed=2: gates=26 N=25 min=16 max=21 bytype={'Z': 21, 'EQx': 17, 'EQv': 21, 'D': 21, 'Dn': 20}
+rand ripple v0 w=3 extra=3 seed=0: gates=22 N=22 min=4 max=9 bytype={'Z': 9, 'EQx': 8, 'EQv': 9, 'D': 7, 'Dn': 7}
+rand ripple v0 w=3 extra=3 seed=1: gates=22 N=22 min=5 max=10 bytype={'Z': 10, 'EQx': 10, 'EQv': 10, 'D': 7, 'Dn': 6}
+rand ripple v0 w=3 extra=3 seed=2: gates=22 N=22 min=5 max=10 bytype={'Z': 10, 'EQx': 8, 'EQv': 10, 'D': 8, 'Dn': 7}
+rand ripple v0 w=3 extra=8 seed=0: gates=27 N=27 min=5 max=13 bytype={'Z': 13, 'EQx': 11, 'EQv': 13, 'D': 8, 'Dn': 9}
+rand ripple v0 w=3 extra=8 seed=1: gates=27 N=26 min=5 max=13 bytype={'Z': 13, 'EQx': 11, 'EQv': 12, 'D': 8, 'Dn': 9}
+rand ripple v0 w=3 extra=8 seed=2: gates=27 N=26 min=5 max=13 bytype={'Z': 13, 'EQx': 11, 'EQv': 13, 'D': 8, 'Dn': 8}
+rand ripple v1 w=3 extra=3 seed=0: gates=31 N=31 min=4 max=13 bytype={'Z': 13, 'EQx': 8, 'EQv': 12, 'D': 11, 'Dn': 6}
+rand ripple v1 w=3 extra=3 seed=1: gates=31 N=30 min=4 max=12 bytype={'Z': 12, 'EQx': 9, 'EQv': 12, 'D': 10, 'Dn': 5}
+rand ripple v1 w=3 extra=3 seed=2: gates=31 N=30 min=4 max=11 bytype={'Z': 11, 'EQx': 8, 'EQv': 11, 'D': 9, 'Dn': 5}
+rand ripple v1 w=3 extra=8 seed=0: gates=36 N=35 min=4 max=16 bytype={'Z': 16, 'EQx': 10, 'EQv': 13, 'D': 11, 'Dn': 7}
+rand ripple v1 w=3 extra=8 seed=1: gates=36 N=35 min=6 max=16 bytype={'Z': 16, 'EQx': 9, 'EQv': 13, 'D': 12, 'Dn': 7}
+rand ripple v1 w=3 extra=8 seed=2: gates=36 N=35 min=5 max=15 bytype={'Z': 15, 'EQx': 8, 'EQv': 13, 'D': 12, 'Dn': 7}
+rand ripple v0 w=4 extra=3 seed=0: gates=29 N=29 min=4 max=9 bytype={'Z': 9, 'EQx': 8, 'EQv': 8, 'D': 6, 'Dn': 5}
+rand ripple v0 w=4 extra=3 seed=1: gates=29 N=28 min=4 max=8 bytype={'Z': 8, 'EQx': 7, 'EQv': 7, 'D': 6, 'Dn': 5}
+rand ripple v0 w=4 extra=3 seed=2: gates=29 N=29 min=4 max=9 bytype={'Z': 9, 'EQx': 7, 'EQv': 9, 'D': 7, 'Dn': 6}
+rand ripple v0 w=4 extra=8 seed=0: gates=34 N=34 min=4 max=12 bytype={'Z': 12, 'EQx': 8, 'EQv': 9, 'D': 7, 'Dn': 6}
+rand ripple v0 w=4 extra=8 seed=1: gates=34 N=32 min=4 max=11 bytype={'Z': 11, 'EQx': 8, 'EQv': 10, 'D': 7, 'Dn': 6}
+rand ripple v0 w=4 extra=8 seed=2: gates=34 N=34 min=4 max=13 bytype={'Z': 13, 'EQx': 9, 'EQv': 10, 'D': 8, 'Dn': 7}
+rand ripple v1 w=4 extra=3 seed=0: gates=41 N=40 min=3 max=11 bytype={'Z': 11, 'EQx': 8, 'EQv': 10, 'D': 10, 'Dn': 5}
+rand ripple v1 w=4 extra=3 seed=1: gates=41 N=40 min=3 max=12 bytype={'Z': 12, 'EQx': 8, 'EQv': 10, 'D': 9, 'Dn': 4}
+rand ripple v1 w=4 extra=3 seed=2: gates=41 N=41 min=3 max=12 bytype={'Z': 12, 'EQx': 8, 'EQv': 11, 'D': 9, 'Dn': 4}
+rand ripple v1 w=4 extra=8 seed=0: gates=46 N=45 min=3 max=15 bytype={'Z': 15, 'EQx': 11, 'EQv': 14, 'D': 10, 'Dn': 7}
+rand ripple v1 w=4 extra=8 seed=1: gates=46 N=44 min=3 max=15 bytype={'Z': 15, 'EQx': 9, 'EQv': 13, 'D': 10, 'Dn': 5}
+rand ripple v1 w=4 extra=8 seed=2: gates=46 N=44 min=3 max=14 bytype={'Z': 14, 'EQx': 10, 'EQv': 13, 'D': 9, 'Dn': 5}
