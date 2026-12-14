@@ -1,0 +1,8 @@
+start N=95 members=95 kills max=35 E=67080334 items=65
+it=800 t=26s N=131 max=36 E=57550234 best=(35, 53445419) acc=292
+it=1000 t=37s N=148 max=36 E=59246586 best=(35, 53445419) acc=360
+it=1200 t=51s N=176 max=36 E=57043901 best=(35, 53445419) acc=441
+it=1400 t=67s N=209 max=36 E=54594518 best=(35, 53445419) acc=522
+it=2000 t=182s N=345 max=36 E=57902825 best=(35, 53445419) acc=745
+VERIFIED best circuit: gates 93 N 93 Zmax 35 menu_max 35 Z2=1 {'Z': 35, 'EQx': 34, 'EQv': 34, 'D': 30, 'Dn': 24}
+FINAL best max-kill 35 start file best_4_3.json

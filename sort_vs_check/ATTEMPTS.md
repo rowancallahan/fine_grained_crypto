@@ -364,3 +364,22 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
 - sort(2,w) UPPER bounds (data/experiments/sort2_upper.md, verified on all inputs): ≤ min(8w−7, 7w−3): 2, 9, 17, 25, 32, 39, 46, 53
   for w = 1..8 (LSB-first carry block, 7 gates per middle bit; 4–6 gates UNSAT for that block). sort(2,3) ∈ [11,17].
   So the key-zeroing route to (3,8) (needs a two-key family bound 44) is NOT refuted by the known upper bound 53.
+- GF(2) degree of sorter outputs (data/degree/deg.py, numeric): max output degree = (n−1)w + 1 for all (n,w) with n ≤ 4,
+  nw ≤ 12 tested (min/max rows: n, 2n−1, 3n−2, …; for n=3 the median row is 2,3,4,…). Gives only A ≥ (n−1)w AND-type gates
+  (Schnorr). With an (unproved) typed elimination step 3X+2A ≥ 6nw this yields ≈ (7n−1)w/3: 6.67w at n=3 (53 < 60 at w=8),
+  9w at n=4 (72 < 90) — cannot separate (3,8)/(4,8); fallback only.
+- DOUBLING (data/doubling/README.md, numeric): the family form "N(S) ≥ N(S|low=0) + N(S|high=c) + 3(n−1)" is REFUTED as a
+  general family inequality: padded families give D = N − N(L0) − N(Hc) ≤ 0 (down to −7 at (2,4); 0 at (3,2)) because junk
+  classes non-trivial under both restrictions are counted once in N and twice on the right. In all 165 optimal (2,2) circuits
+  no class is non-trivial under both restrictions. Against minima, no circuit found below 2·SORT(n,w)+3(n−1) (smallest N:
+  (2,4) 24 vs 21, (3,2) 30 vs 18, (3,4) 73 vs ≥66, (4,2) 50 vs 29), but that form is not inductive over families.
+  Verdict: the adaptive single-layer step (WidthStep) is the more provable formulation; doubling follows from it (Lift.lean).
+- LAYER MENU (adaptive WidthStep target, data/layermenu/README.md, numeric; menu = Z(j,c), EQ(j), valid D-items, all
+  brute-force checked to leave an exact width-w sorter): min over tested families of the MAX kill: (3,2) 18 (local search,
+  N=30), (3,3) 21, (4,2) 35, (4,3) 35 vs 4(n−1) = 8, 8, 12, 12. Natural networks kill exactly 7 per comparator at their best
+  item; redundant gates never help; masked builders with per-item loss accounting FAIL at every cap 0..64 (8 seeds each), and
+  without accounting are destroyed by layer zeroing (max-kill 299–483). Exact SAT (data/layermenu/sat) undecided at (3,2).
+  So the data support WidthStep 3 8 and 4 12 with large slack; NO proof idea yet beyond the touch lemma (readers of layer-j
+  variables and column-j outputs die under Z(j,c)), which alone gives only ~2n.
+- Note (coordinator/owner framing): split patterns (top layer fixed to m zeros, n−m ones) leave two independent sorters; with
+  linear per-key/per-layer bounds the recursion alone still gives c·n·w, so an n·log n-type gain must come from elsewhere.
