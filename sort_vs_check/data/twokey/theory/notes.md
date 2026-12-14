@@ -87,3 +87,27 @@ F (cone of outputs), g first non-symmetric gate, t=t_g, E=|C|-2
 ```
 Counterexamples to sub-claims: none found. Sub-claim "kills(t:=c)>=|K| for t != t_g" is FALSE (ripple xor w=2 shows t=y kills 4 with |K|=5):
 use t_g.  No family with total top-layer kills <= 4 known; minimal thin-top circuits (#7,#154,#155) have 6.
+
+## 7. Follow-up: refuting H1, the "any g" Prop, 3-bit keys
+**7.1 H1 is FALSE (computer-found).** `adv_top.py 2 s 3 h1 150 XPQ` (2-bit keys, s distinct classes, all gates used, no class x^y, x&~y, ~x&y, and
+every one of x:=0, x:=1, y:=0, y:=1 kills <= 3) is SAT for s=10, 11, 12 (files `h1_w1_s*.out`).  So thin-top circuits with step-1 kills EXACTLY 3
+at t_g exist (they are non-minimal, which is why the 165 minimal ones never showed it).  Anatomy of the s=10 one (x=0,a1=1,y=2,b1=3):
+g4=x^a1 (mask), g5=x|y, g6=a1|b1, g7=a1^b1, g8=y^b1 (second mask), g9=g4&g7, g10=x&y, g11=g8&g9, g12=g6&~g11 (=max_1), g13=g7^g12 (=min_1).
+x and y are read only by A, O and one XOR mask each: DOUBLY MASKED, exactly the picture of section 4.  x:=0 kills {A,O,g4} = 3.
+Step 2 (y:=0) kills 3 (not 1): the mask g8 -> b1, its READER g11=g8&g9 -> 0 (g9 restricted is a1&~b1, incompatible with b1), and g6, g12 merge.
+Total Z(0,c) kills 6,7,7 (s=10,11,12); w=1 cannot violate 5 anyway (counting bound), so no contradiction with the claim, only with the
+route "step 1 already gives 4".  So the proof must use steps 1 and 2 jointly: Z kills A,O,g,G (4) and one more from a reader/merge.
+Remaining sub-claim H2 (what is needed): doubly masked thin top => a fifth class dies under (x,y):=(0,0).  Mechanism seen at w=1: a reader of
+the second mask collapses (g11) or two classes merge (g6=g12).  Not proved; w=1 cannot test it, w=2 needed.
+
+**7.2 "Any g" vs "first g" in `TwoKeyThinMaskedOpen`.** The two versions are equivalent in truth value (paper):
+the Prop's conclusion (Z(0,false) kills >=5) depends only on S.  If S has Z(0,false) kills <= 4, apply the proved cases to the FIRST non-symmetric g
+(first_bad): |K|>=4 and unmasked both give >=5, so that g is thin and masked, i.e. it satisfies the Prop's hypotheses (g collapses for both c by
+first_bad) -> S refutes the Prop.  Conversely a refutation of the Prop is a family with kills <= 4.  Hence
+  Prop (any g)  <=>  Prop (first g)  <=>  "every sort(2,w+2) family has Z(0,false) kills >= 5".
+Verdict on the quantifier question: no extra falsity from "any g".
+
+**7.3 Instance 3-bit keys (Prop w=1; 6 variables).** Equivalent to: no SL family containing sort(2,3) outputs has kills(Z(0,0)) <= 4.
+By monotonicity (R1) it suffices to search cones, s distinct classes.  SAT (`adv_top.py 3 s 4 z0 T [forbid]`, only the item Z0=0; forbidding
+XPQ resp. XQ is WLOG by 7.1/section 1 since K=3; letter M additionally restricts to the doubly-masked SHAPE: a gate reading x or y is AND/OR(x,y)
+or an XOR with a lower wire; M is a restriction, so UNSAT under M is NOT a proof).  Status at commit time: see the table below.
