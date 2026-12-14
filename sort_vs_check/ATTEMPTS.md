@@ -288,3 +288,6 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   when no g* exists, or when variables become irrelevant (keys separated). The top column of a 3-sorter forces 2-variable
   outputs (AND/OR of two top bits) once one top bit is fixed, so deficits look ≥ ~1 per layer: estimated ≈ 3nw − O(w),
   enough for (3,8) only if deficits ≤ 12 total, for (4,8) ≤ 6. Not attempted in Lean.
+- sort(2,w) UPPER bounds (data/experiments/sort2_upper.md, verified on all inputs): ≤ min(8w−7, 7w−3): 2, 9, 17, 25, 32, 39, 46, 53
+  for w = 1..8 (LSB-first carry block, 7 gates per middle bit; 4–6 gates UNSAT for that block). sort(2,3) ∈ [11,17].
+  So the key-zeroing route to (3,8) (needs a two-key family bound 44) is NOT refuted by the known upper bound 53.
