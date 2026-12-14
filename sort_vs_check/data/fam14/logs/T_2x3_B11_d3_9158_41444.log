@@ -7201,3 +7201,9 @@ chunk 16357 RESULT n=2 w=3 B=11 nodes=804730 found=0 best=-1 splitcount=82888 ti
 chunk 16358 RESULT n=2 w=3 B=11 nodes=735212 found=0 best=-1 splitcount=82888 time=5.14s
 chunk 16359 RESULT n=2 w=3 B=11 nodes=835157 found=0 best=-1 splitcount=82888 time=6.73s
 chunk 16360 RESULT n=2 w=3 B=11 nodes=731539 found=0 best=-1 splitcount=82888 time=6.15s
+chunk 16361 RESULT n=2 w=3 B=11 nodes=735510 found=0 best=-1 splitcount=82888 time=6.50s
+chunk 16362 RESULT n=2 w=3 B=11 nodes=757377 found=0 best=-1 splitcount=82888 time=6.65s
+chunk 16364 RESULT n=2 w=3 B=11 nodes=676303 found=0 best=-1 splitcount=82888 time=4.36s
+chunk 16363 RESULT n=2 w=3 B=11 nodes=702802 found=0 best=-1 splitcount=82888 time=5.59s
+chunk 16366 RESULT n=2 w=3 B=11 nodes=550426 found=0 best=-1 splitcount=82888 time=3.83s
+chunk 16365 RESULT n=2 w=3 B=11 nodes=627929 found=0 best=-1 splitcount=82888 time=5.59s
