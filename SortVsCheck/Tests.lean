@@ -37,4 +37,37 @@ example : ¬ Sorts B2 (Circuit.id _ (2 * 1)) := by decide +kernel
 example : ChecksSorted B2 check21 := by decide +kernel
 example : sort21.size = 2 ∧ check21.size = 1 := by decide +kernel
 
+/-- n = 3, w = 1: `(x₀ ≤ x₁) ∧ (x₁ ≤ x₂)`, three gates (`2n - 3`). -/
+def check31 : Circuit (fullSignature 2 Bool) (3 * 1) 1 :=
+  ⟨((Program.empty.gate (g2 (fun a b => !a || b) (.input 0) (.input 1))).gate
+      (g2 (fun a b => !a || b) (.input 1) (.input 2))).gate (g2 and (.gate 0) (.gate 1)),
+    fun _ => .gate 2⟩
+
+/-- n = 3, w = 1 with the last comparison missing: not a checker. -/
+def bad31 : Circuit (fullSignature 2 Bool) (3 * 1) 1 :=
+  ⟨Program.empty.gate (g2 (fun a b => !a || b) (.input 0) (.input 1)), fun _ => .gate 0⟩
+
+example : ChecksSorted B2 check31 := by decide +kernel
+example : ¬ ChecksSorted B2 bad31 := by decide +kernel
+
+/-- n = 2, w = 2: ripple comparison of `(x₀ x₁) ≤ (x₂ x₃)`, most significant bit first,
+five gates (`4w - 3`). -/
+def check22 : Circuit (fullSignature 2 Bool) (2 * 2) 1 :=
+  ⟨((((Program.empty.gate (g2 (fun a b => !a || b) (.input 1) (.input 3))).gate
+      (g2 xor (.input 0) (.input 2))).gate (g2 xor (.gate 0) (.input 2))).gate
+      (g2 and (.gate 1) (.gate 2))).gate (g2 xor (.gate 0) (.gate 3)),
+    fun _ => .gate 4⟩
+
+/-- The same circuit reading the keys least significant bit first: not a checker, so the spec
+does fix the bit order. -/
+def check22_wrongEndian : Circuit (fullSignature 2 Bool) (2 * 2) 1 :=
+  ⟨((((Program.empty.gate (g2 (fun a b => !a || b) (.input 0) (.input 2))).gate
+      (g2 xor (.input 1) (.input 3))).gate (g2 xor (.gate 0) (.input 3))).gate
+      (g2 and (.gate 1) (.gate 2))).gate (g2 xor (.gate 0) (.gate 3)),
+    fun _ => .gate 4⟩
+
+example : ChecksSorted B2 check22 := by decide +kernel
+example : ¬ ChecksSorted B2 check22_wrongEndian := by decide +kernel
+example : check31.size = 3 ∧ check22.size = 5 := by decide
+
 end SortVsCheck.Tests

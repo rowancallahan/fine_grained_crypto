@@ -8,3 +8,4 @@ public import SortVsCheck.Threshold
 public import SortVsCheck.OneBit
 public import SortVsCheck.Statements
 public import SortVsCheck.FineGrained
+public import SortVsCheck.AverageCase
