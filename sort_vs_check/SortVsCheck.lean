@@ -35,12 +35,16 @@ public import SortVsCheck.Tiny.Check41
 public import SortVsCheck.TwoKeyLift
 public import SortVsCheck.KeyZero
 public import SortVsCheck.KeyZeroSep
+public import SortVsCheck.Cell33
 public import SortVsCheck.CheckerTwo
 public import SortVsCheck.Open
 public import SortVsCheck.Lift
 public import SortVsCheck.TwoKeyWidth
+public import SortVsCheck.Restricted.Comparison
+public import SortVsCheck.Restricted.Network
 public import SortVsCheck.Tiny.Sort22b
 public import SortVsCheck.Tiny.Sort22c
 public import SortVsCheck.TwoKeyFive
 public import SortVsCheck.ComparatorU2
 public import SortVsCheck.TwoKeyBase8
+public import SortVsCheck.Routing

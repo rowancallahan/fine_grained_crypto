@@ -1,0 +1,10 @@
+{"idx": 0, "name": "batcher/generic", "size": 12, "derived": 1, "gain": 11, "g": 1, "restriction": "const:00", "derived_const": 1, "gain_const": 11, "g_const": 1, "restriction_const": "const:00", "nrestr": 22}
+{"idx": 1, "name": "batcher/shared", "size": 11, "derived": 1, "gain": 10, "g": 1, "restriction": "const:00", "derived_const": 1, "gain_const": 10, "g_const": 1, "restriction_const": "const:00", "nrestr": 22}
+{"idx": 2, "name": "batcher/msb1", "size": 11, "derived": 1, "gain": 10, "g": 0, "restriction": "const:00", "derived_const": 1, "gain_const": 10, "g_const": 0, "restriction_const": "const:00", "nrestr": 22}
+{"idx": 3, "name": "batcher/msb2", "size": 11, "derived": 1, "gain": 10, "g": 0, "restriction": "const:00", "derived_const": 1, "gain_const": 10, "g_const": 0, "restriction_const": "const:00", "nrestr": 22}
+{"idx": 4, "name": "batcher/lsbmux+mux", "size": 17, "derived": 1, "gain": 16, "g": 1, "restriction": "const:00", "derived_const": 1, "gain_const": 16, "g_const": 1, "restriction_const": "const:00", "nrestr": 22}
+{"idx": 5, "name": "batcher/lsbborrow+xor", "size": 12, "derived": 1, "gain": 11, "g": 1, "restriction": "const:00", "derived_const": 1, "gain_const": 11, "g_const": 1, "restriction_const": "const:00", "nrestr": 22}
+{"idx": 6, "name": "batcher/lsbborrow+mux", "size": 17, "derived": 1, "gain": 16, "g": 1, "restriction": "const:00", "derived_const": 1, "gain_const": 16, "g_const": 1, "restriction_const": "const:00", "nrestr": 22}
+{"idx": 7, "name": "batcher/msbeq+mux", "size": 17, "derived": 1, "gain": 16, "g": 0, "restriction": "const:00", "derived_const": 1, "gain_const": 16, "g_const": 0, "restriction_const": "const:00", "nrestr": 22}
+{"idx": 8, "name": "batcher/msbd+mux", "size": 18, "derived": 1, "gain": 17, "g": 1, "restriction": "const:00", "derived_const": 1, "gain_const": 17, "g_const": 1, "restriction_const": "const:00", "nrestr": 22}
+{"idx": 9, "name": "batcher/box", "size": 9, "derived": 1, "gain": 8, "g": 1, "restriction": "const:00", "derived_const": 1, "gain_const": 8, "g_const": 1, "restriction_const": "const:00", "nrestr": 22}
