@@ -1,0 +1,26 @@
+spec=top start=plain_3_2.json seed=5: best max-kill over subset = 20 (items ['Z0=0', 'Z0=1'])
+   VERIFIED (exact sorter, full menu): N 33 Z kills {'Z0=0': 20, 'Z0=1': 20, 'Z1=0': 22, 'Z1=1': 22} menu max 22
+spec=top start=ls_3_2_s0.json seed=3: best max-kill over subset = 17 (items ['Z0=0', 'Z0=1'])
+   VERIFIED (exact sorter, full menu): N 30 Z kills {'Z0=0': 17, 'Z0=1': 17, 'Z1=0': 18, 'Z1=1': 19} menu max 19
+spec=top start=best_3_2.json seed=2: best max-kill over subset = 19 (items ['Z0=0', 'Z0=1'])
+   VERIFIED (exact sorter, full menu): N 43 Z kills {'Z0=0': 19, 'Z0=1': 19, 'Z1=0': 32, 'Z1=1': 32} menu max 32
+spec=top start=ls_3_2_s2.json seed=4: best max-kill over subset = 17 (items ['Z0=0', 'Z0=1'])
+spec=bot start=ls_3_2_s0.json seed=7: best max-kill over subset = 17 (items ['Z1=0', 'Z1=1'])
+   VERIFIED (exact sorter, full menu): N 84 Z kills {'Z0=0': 71, 'Z0=1': 71, 'Z1=0': 17, 'Z1=1': 17} menu max 71
+spec=bot start=best_3_2.json seed=6: best max-kill over subset = 21 (items ['Z1=0', 'Z1=1'])
+spec=Z00 start=best_3_2.json seed=8: best max-kill over subset = 20 (items ['Z0=0'])
+   VERIFIED (exact sorter, full menu): N 32 Z kills {'Z0=0': 20, 'Z0=1': 20, 'Z1=0': 21, 'Z1=1': 21} menu max 21
+spec=top_bot start=best_3_2.json seed=9: best max-kill over subset = 20 (items ['Z0=0', 'Z0=1', 'Z1=0', 'Z1=1'])
+   VERIFIED (exact sorter, full menu): N 31 Z kills {'Z0=0': 18, 'Z0=1': 18, 'Z1=0': 19, 'Z1=1': 20} menu max 20
+spec=top start=ls_3_3_s2.json seed=11: best max-kill over subset = 18 (items ['Z0=0', 'Z0=1'])
+spec=top start=best_3_3.json seed=10: best max-kill over subset = 18 (items ['Z0=0', 'Z0=1'])
+   VERIFIED (exact sorter, full menu): N 55 Z kills {'Z0=0': 18, 'Z0=1': 18, 'Z1=0': 22, 'Z1=1': 22, 'Z2=0': 21, 'Z2=1': 21} menu max 22
+spec=bot start=best_3_3.json seed=12: best max-kill over subset = 21 (items ['Z2=0', 'Z2=1'])
+spec=mid start=ls_3_3_s2.json seed=13: best max-kill over subset = 21 (items ['Z1=0', 'Z1=1'])
+spec=Z00 start=best_3_3.json seed=14: best max-kill over subset = 18 (items ['Z0=0'])
+   VERIFIED (exact sorter, full menu): N 55 Z kills {'Z0=0': 18, 'Z0=1': 18, 'Z1=0': 22, 'Z1=1': 22, 'Z2=0': 22, 'Z2=1': 22} menu max 22
+spec=top_bot start=best_3_3.json seed=15: best max-kill over subset = 21 (items ['Z0=0', 'Z0=1', 'Z2=0', 'Z2=1'])
+   VERIFIED (exact sorter, full menu): N 55 Z kills {'Z0=0': 18, 'Z0=1': 18, 'Z1=0': 22, 'Z1=1': 22, 'Z2=0': 21, 'Z2=1': 21} menu max 22
+spec=Zall start=best_3_3.json seed=17: best max-kill over subset = 21 (items ['Z0=0', 'Z0=1', 'Z1=0', 'Z1=1', 'Z2=0', 'Z2=1'])
+   VERIFIED (exact sorter, full menu): N 56 Z kills {'Z0=0': 19, 'Z0=1': 19, 'Z1=0': 21, 'Z1=1': 21, 'Z2=0': 21, 'Z2=1': 21} menu max 21
+spec=top start=ls_3_3_s1.json seed=16: best max-kill over subset = 18 (items ['Z0=0', 'Z0=1'])
