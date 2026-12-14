@@ -487,3 +487,6 @@ chunk 6926 RESULT n=3 w=2 B=12 nodes=723324 found=0 best=-1 splitcount=38630 tim
 chunk 6925 RESULT n=3 w=2 B=12 nodes=729999 found=0 best=-1 splitcount=38630 time=10.45s
 chunk 6927 RESULT n=3 w=2 B=12 nodes=707855 found=0 best=-1 splitcount=38630 time=10.04s
 chunk 6928 RESULT n=3 w=2 B=12 nodes=696022 found=0 best=-1 splitcount=38630 time=10.12s
+chunk 6929 RESULT n=3 w=2 B=12 nodes=689985 found=0 best=-1 splitcount=38630 time=8.55s
+chunk 6931 RESULT n=3 w=2 B=12 nodes=739272 found=0 best=-1 splitcount=38630 time=8.92s
+chunk 6930 RESULT n=3 w=2 B=12 nodes=673606 found=0 best=-1 splitcount=38630 time=9.34s
