@@ -397,6 +397,15 @@ def _mm(xs):
 CHECK_REF = {(1, 2): '1', (2, 2): '5', (2, 3): '9', (3, 1): '3', (4, 1): '5', (3, 2): '8..10'}
 
 
+SUMMARY = '''## Summary
+
+1. Q1: for every sorter in every population the derived checker beats the conjectured gain 4(n-1)+1 (5/9/13): min gain 8 (2,2), 13 (2,3), 24 (3,2), 30 (4,2), 27 (3,3) (smallest sorters: 9, 18, 27, 45, 54 gates; their gains 8, 13, 24, 30..36, 27..39). Nothing refutes LowLevel, but the populations are far from optimal (SORT(3,2) in [12,27], SORT(4,2) in [17,45]), so large gains say little about tightness.
+2. Derived checkers reach the exact CHECK value for the 1-bit targets (K(2,1)=1, K(3,1)=3, K(4,1)=5 for some sorters; K(2,2)=5) but the median is far above (K(4,1): median 10, K(3,2): min 11 vs <=9): the cone left after the restriction is mostly not minimal; 2-gate patches (g=2) dominate for n >= 3. Constants alone suffice for (2,2); "low := high bit of the same/next/previous key" (own/next/prev, with constants elsewhere) beats all-constant patterns in 5/9 (2,3), 41/94 (3,2), 787/835 (4,2), 58/86 (3,3) sorters, and is the only option in 43 of the (4,2) sorters.
+3. Q2: g <= 2 gives gain >= 1 for every sorter of (2,2), (2,3), (3,1) (min gains 2, 8, 3; smallest sorters 9/18/6 gates give 2/9/3) and 81/94 of (3,2); for (4,1) only 5/63 (gain 5 for 10-gate sorters = exactly CHECK(4,1)). The SAT extension (g = 3,4) raises this to 90/94 and 54/63; no sorter was found with gain <= 0, the remaining 4 + 9 are undecided at that budget (not refuted).
+4. Q3: the check function is a gate wire only for (2,k) sorters (9/10, 9/9; not in the 9-gate (2,2) sorter) and in 1 sorter each of (3,2), (3,3); never for (3,1), (4,1), (4,2), (5,1). A wire [key_i <= key_j] for some adjacent pair is present in 62/94 (3,2), 446/835 (4,2), 63/86 (3,3) sorters but in only 1 sorter of (4,1) and of (5,1) and none of (3,1); it is absent from the smallest sorters of (2,2), (3,1), (3,2), (4,1), (4,2) (9/6/27/10/45 gates) and present in the smallest of (2,3), (3,3). All adjacent pairs at once: 1 sorter per cell for n >= 3.
+5. Consistency: all exact values/bounds satisfy SORT(n,w+1) >= CHECK(n,w) + 4(n-1) + 1; tight cases SORT(3,2) = 12 and SORT(2,4) = 14 are allowed; SORT(4,2) = 17 (needs >= 18) or SORT(5,2) in {22,23} (needs >= 24) would refute it, as would SORT(3,3) = 18 with CHECK(3,2) = 10 and SORT(6,2) = 27 with CHECK(6,1) >= 7.
+'''
+
 CONSISTENCY = '''
 ## Consistency with LowLevel (SORT(n,w+1) >= CHECK(n,w) + 4(n-1) + 1)
 
@@ -433,6 +442,7 @@ def report():
       'classes {f,~f} in the union of the fan-in cones + g (wires equal up to complement merged, constants dropped, '
       'negations free). derived = cheapest over all restrictions tried, gain = |S| - derived. Conjectured gain '
       '(LowLevel) = 4(n-1)+1 = 5, 9, 13 for n = 2, 3, 4. "min / median / max" over the population of verified simplified sorters.\n')
+    A(SUMMARY)
     A('## Q1: low bit of every key restricted (S of n keys x (w+1) bits -> checker of n keys x w bits)\n')
     A('Restriction family (`LEVEL=1`): all 2^n constant patterns for the low bits; and for each source in '
       '{own key, next key, previous key}, each bit b of the w kept bits, each sign, and each assignment in {literal, 0, 1}^n '
@@ -489,6 +499,14 @@ def report():
             _mm([r['gain'] for r in F]) if F else '-', sum(1 for r in F if r['gain'] >= 1), len(R) - len(F),
             ('%d, ' % len(Fi) + _mm([r['size'] - r['derived_id'] for r in Fi])) if Fi else '0',
             CHECK_REF.get((n, w), '?')))
+    A('\nQ2 extension for sorters with no derivation at g<=2: SAT search for g=3,4 extra gates over wires with cone cost <= |S|-1-g '
+      '(g=3: all relabellings for (3,2); identity target only for (4,1); g=4: identity target only). A hit means gain >= 1 is achieved.\n')
+    for (n, w) in [(3, 2), (4, 1)]:
+        X = _load('q2x', n, w)
+        if X:
+            A('- (%d,%d): %d sorters had no g<=2 derivation; SAT found gain>=1 for %d, none for %d (inconclusive, not a refutation); found gains: %s' % (
+                n, w, len(X), sum(1 for r in X if r['found']), sum(1 for r in X if not r['found']),
+                sorted(r['found']['gain'] for r in X if r['found'])))
     A('\nSmallest sorters, Q2:\n')
     A('| cell | name | |S| | derived | gain | g | transform (perm, complement mask) |')
     A('|---|---|---|---|---|---|---|')
