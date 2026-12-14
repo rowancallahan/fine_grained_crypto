@@ -26,18 +26,18 @@ two classes: the first gate that depends on the input, and one output that becom
 Result: for every `n ≥ 2`, min sorter size > min checker size at `w = 1`. Additive gap of 1,
 not a constant factor.
 
-### A3. `w = 1`, constant factor: sorting ≥ `⌊5n/2⌋ - 3`. Paper proof found; formalization in progress.
+### A3. `w = 1`, constant factor: sorting ≥ `3n - 4`. PROVED (`SortVsCheck/Threshold52.lean`).
 Same class-counting framework. Let `g` be the first non-trivial gate, a function of two inputs
 `x, y`. Call a function *factoring* if it depends on `(x, y)` only through `g(x, y)`. Let `g*`
-be the first non-trivial non-factoring gate; one of its inputs is `±x` or `±y`.
-- If no factoring class other than `g` depending on `x, y` precedes `g*`: fix one variable,
-  three classes die (`g`, `g*`, a constant output).
-- Otherwise let `g2` be the first such class (`g2 = op(g, v)`).
-  - `g2` is the AND of all inputs (resp. OR): fix `x = 0` (resp. 1); `g`, `g2` and the next
-    class depending on `x` die.
-  - else fix both `x` and `y` to `(0,0)` or `(1,1)`: `g`, `g2`, `g*` and two outputs die.
-Recurrence `N(n) ≥ min(N(n-1)+3, N(n-2)+5)` gives `⌊5n/2⌋ - 3`, against a `2n - 3` checker:
-ratio 5/4 asymptotically. This would be statement 6 restricted to `w = 1`.
+be the first non-trivial non-factoring gate; one of its inputs is `±x` or `±y`. Fix that
+variable to a constant `c`: three classes die, namely `g` (becomes a function of one variable),
+`g*` (one input becomes constant, so it collapses onto its other input, which is an earlier,
+different class) and one output (AND under 0, OR under 1, chosen to differ from `g*`).
+So `N(n) ≥ N(n-1) + 3` for `n ≥ 3`, giving `3n - 4`. Against the `2n - 3` checker this is a
+ratio of 3/2 asymptotically: statement 6 restricted to `w = 1`.
+History: my first paper proof had a second case (fix two variables, five classes die) and gave
+only `⌊5n/2⌋ - 3`. During formalization the second case turned out to be unnecessary.
+Not known to be tight: exact search will say for small `n`.
 
 ### A4. Padding from `w = 1` to general `w`. Fails.
 Restricting low bits to 0 embeds 1-bit sorting, giving only `sort(n, w) ≥ sort(n, 1)`. No factor `w`.

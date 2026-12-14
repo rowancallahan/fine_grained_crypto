@@ -3,6 +3,7 @@ module
 public import SortVsCheck.Checker
 public import SortVsCheck.Trivial
 public import SortVsCheck.Threshold
+public import SortVsCheck.Threshold52
 
 /-!
 # One-bit keys: sorting is strictly harder than checking
@@ -71,5 +72,16 @@ theorem one_bit_sorting_harder_than_checking (n : ℕ) (hn : 2 ≤ n) :
   refine ⟨?_, fun C h => one_bit_sorting_lower_bound C h⟩
   obtain ⟨C, hC, hs⟩ := exists_checker_B2 (w := 1) hn le_rfl
   exact ⟨C, hC, hs.trans (by omega)⟩
+
+/-- **Sorting one-bit keys needs `3n - 4` gates** over any fan-in-2 basis. -/
+theorem one_bit_sorting_lower_bound3_of_fanIn {σ : Signature} (I : Interpretation σ Bool) {n : ℕ}
+    (C : Circuit σ (n * 1) (n * 1)) (hC : C.FanInAtMost 2) (h : Sorts I C) :
+    3 * n - 4 ≤ C.size := by
+  simpa using thresholds_size_ge3_of_fanIn I C hC fun k h1 hk => h.one_bit_thresholds k h1 hk
+
+/-- **Sorting one-bit keys needs `3n - 4` gates** in `B₂`. -/
+theorem one_bit_sorting_lower_bound3 {n : ℕ} (C : Circuit (fullSignature 2 Bool) (n * 1) (n * 1))
+    (h : Sorts B2 C) : 3 * n - 4 ≤ C.size := by
+  simpa using thresholds_size_ge3 C fun k h1 hk => h.one_bit_thresholds k h1 hk
 
 end SortVsCheck

@@ -5,6 +5,7 @@ public import SortVsCheck.Tests
 public import SortVsCheck.Checker
 public import SortVsCheck.Trivial
 public import SortVsCheck.Threshold
+public import SortVsCheck.Threshold52
 public import SortVsCheck.OneBit
 public import SortVsCheck.Statements
 public import SortVsCheck.FineGrained

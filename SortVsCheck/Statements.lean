@@ -15,7 +15,8 @@ see `SortVsCheck.Defs`). Lower bounds over `B₂` hold over every fan-in-2 basis
 * Statement 5 (OPEN, `sorry`): `sorting_lower_bound_target`, and the variant
   `sorting_lower_bound_target_wide` for `w ≥ 2 log₂ n`.
 * Statement 6 (OPEN, `sorry`): `sorting_checking_constant_gap`.
-* Statement 6, weakened to `w = 1` and an additive gap (proved): `sorting_harder_than_checking_one_bit`.
+* Statement 6 restricted to `w = 1` (proved): `sorting_checking_gap_one_bit_exact`
+  (`2n - 3` against `3n - 4`) and `sorting_checking_constant_gap_one_bit`.
 -/
 
 @[expose] public section
@@ -80,5 +81,22 @@ theorem sorting_harder_than_checking_one_bit (n : ℕ) (hn : 2 ≤ n) :
     (∃ C : Circuit (fullSignature 2 Bool) (n * 1) 1, ChecksSorted B2 C ∧ C.size ≤ 2 * n - 3) ∧
     (∀ C : Circuit (fullSignature 2 Bool) (n * 1) (n * 1), Sorts B2 C → 2 * n - 2 ≤ C.size) :=
   one_bit_sorting_harder_than_checking n hn
+
+/-- **Statement 6 for one-bit keys (proved).** Change from statement 6: `w = 1` only.
+Checking takes at most `2n - 3` gates and sorting at least `3n - 4`. -/
+theorem sorting_checking_gap_one_bit_exact (n : ℕ) (hn : 2 ≤ n) :
+    (∃ C : Circuit (fullSignature 2 Bool) (n * 1) 1, ChecksSorted B2 C ∧ C.size ≤ 2 * n - 3) ∧
+    (∀ C : Circuit (fullSignature 2 Bool) (n * 1) (n * 1), Sorts B2 C → 3 * n - 4 ≤ C.size) :=
+  ⟨(one_bit_sorting_harder_than_checking n hn).1, fun C h => one_bit_sorting_lower_bound3 C h⟩
+
+/-- **Statement 6 for one-bit keys, in the constant-factor form (proved).** With `w = 1`:
+for all `n ≥ 8`, checking takes at most `2 * n` gates and sorting at least `(5/2) * n`. -/
+theorem sorting_checking_constant_gap_one_bit :
+    ∃ a b d n₀ : ℕ, b < a ∧ ∀ n : ℕ, n₀ ≤ n →
+      (∃ C : Circuit (fullSignature 2 Bool) (n * 1) 1, ChecksSorted B2 C ∧ d * C.size ≤ b * n) ∧
+      (∀ C : Circuit (fullSignature 2 Bool) (n * 1) (n * 1), Sorts B2 C → a * n ≤ d * C.size) := by
+  refine ⟨5, 4, 2, 8, by decide, fun n hn => ?_⟩
+  obtain ⟨⟨C, hC, hs⟩, hlow⟩ := sorting_checking_gap_one_bit_exact n (by omega)
+  exact ⟨⟨C, hC, by omega⟩, fun C' h' => by have := hlow C' h'; omega⟩
 
 end SortVsCheck
