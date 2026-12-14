@@ -22,3 +22,9 @@ Upper bound 15 from construction (not re-derived here). Searches for 14, each ca
 | plain SAT size 14 (sat.py check 4 2 14, extra 2) | timeout, incomplete |
 | fixsat preset t (3 fixed gates) + 11 | timeout, incomplete |
 | fixsat preset ty + 8 (total 14) | timeout, incomplete |
+| fixsat preset tx (7 fixed) + 7 (total 14) | timeout, incomplete |
+| fixsat preset tz (6 fixed) + 8 (total 14) | timeout, incomplete |
+| fixsat preset tx + 8 (total 15), sanity check | timeout at 30 min (even the known bound not reproduced) |
+| fixsat preset tx + 9 (total 16) | SAT (n4/tx_G9_total16.txt; not a useful bound) |
+
+No size-14 circuit found and no CHECK(4,2) lower bound completed: CHECK(4,2) in [?, 15], status incomplete.
