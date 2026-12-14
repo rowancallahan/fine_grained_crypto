@@ -13,3 +13,7 @@ require mathlib from git
 @[default_target]
 lean_lib OAI where
   roots := #[`OAI.LinearAlgebra.MatrixExponent.BatchDescent.Hard]
+  globs := #[.submodules `OAI]
+
+lean_lib Ext where
+  roots := #[`Ext.DistinctCircuit]
