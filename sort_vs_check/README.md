@@ -3,6 +3,18 @@
 Circuits over B2 (all 2-input gates), size = number of gates. Inputs: `n` keys of `w` bits.
 Build: `lake build` (expect success with four `sorry` warnings, listed under "Open").
 
+## Long-term goals (in order)
+
+The end goal is a proved gap between sorting and checking that grows with the input, as groundwork
+for a function that is cheap forward and provably expensive to reverse.
+
+1. **Exists.** Sorter strictly larger than checker. Proved: 1-bit and 2-bit keys (all n), two keys (all widths). Open: n ≥ 3 with w ≥ 3; cell (3,3) has a reviewed paper proof being formalised.
+2. **Constant ratio above 1.** Proved only for 1-bit keys (ratio tends to 1.5).
+3. **Grows with n.** Conditional: `Distinct.lean` proves an unbounded ratio for 2^w keys of 2w bits from the named external hypothesis `DistinctLowerBound` (source: openai/math `manyList_full`; copy in `../external_openai/`). Purely asymptotic: no numbers at practical sizes.
+4. **Grows faster.** Not started.
+
+Practical target: 512 keys of 16-bit keys and wider. Small cells are for exact data and proofs that reveal the general step.
+
 ## Spec (small; nothing else belongs here)
 
 | File | Content |
