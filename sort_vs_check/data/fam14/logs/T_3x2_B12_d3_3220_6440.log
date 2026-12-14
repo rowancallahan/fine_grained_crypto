@@ -1669,3 +1669,9 @@ chunk 4889 RESULT n=3 w=2 B=12 nodes=113532 found=0 best=-1 splitcount=38630 tim
 chunk 4891 RESULT n=3 w=2 B=12 nodes=101128 found=0 best=-1 splitcount=38630 time=0.86s
 chunk 4888 RESULT n=3 w=2 B=12 nodes=236336 found=0 best=-1 splitcount=38630 time=4.11s
 chunk 4892 RESULT n=3 w=2 B=12 nodes=86909 found=0 best=-1 splitcount=38630 time=1.16s
+chunk 4893 RESULT n=3 w=2 B=12 nodes=78467 found=0 best=-1 splitcount=38630 time=1.01s
+chunk 4890 RESULT n=3 w=2 B=12 nodes=243993 found=0 best=-1 splitcount=38630 time=4.22s
+chunk 4894 RESULT n=3 w=2 B=12 nodes=94707 found=0 best=-1 splitcount=38630 time=1.37s
+chunk 4896 RESULT n=3 w=2 B=12 nodes=88584 found=0 best=-1 splitcount=38630 time=0.66s
+chunk 4895 RESULT n=3 w=2 B=12 nodes=91604 found=0 best=-1 splitcount=38630 time=1.29s
+chunk 4897 RESULT n=3 w=2 B=12 nodes=74198 found=0 best=-1 splitcount=38630 time=0.89s
