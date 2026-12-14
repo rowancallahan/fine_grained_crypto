@@ -294,3 +294,11 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   `strictSeparation_all` (same statement as before) is now PROVED from it plus the proved cells w = 1, w = 2, n = 2.
 - Why: w = 2 is now proved for all n (CheckerTwo), so the one `sorry` covered cells that are no longer open. The overall claim is
   unchanged; only the open part is stated precisely. `strictSeparation_all` moved after CheckerTwo for imports.
+
+## PARKED: average-case one-bit sorting (data/avg/, 2026-12-14; stopped by owner: worst case only)
+
+- MaxSAT tables (`data/avg/maxsat.py`, `table45.txt`; 2-min cap) give the best number of inputs a size-s circuit handles correctly.
+  Sort, n=3: 4,4,6,6,7,7,8 (s=0..6); n=4: 5,6,8,8,10,10 (s=0..5); n=5: 6,8,12,13 (s=0..3). Checker (uniform and balanced) in table45.txt.
+- Face argument (paper only, NOT in Lean): if C sorts every input of an m-face, the restricted gate family is SL with all m
+  thresholds, so size ≥ 3m−3. Faces with a fixed coordinate set partition the cube, so < 2^{n−m} failing inputs ⇒ size ≥ 3m−3.
+  ε reached is only 2^{−m}: exponentially small. Class counting itself does not survive partial correctness.
