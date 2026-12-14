@@ -148,3 +148,16 @@ once, by XOR) — observed ≥ 22 in 22 thin families, far above 8, but these ar
 a THETA family where only the first top output's inputs die beyond X ∪ R (i.e. kill exactly 7 at the top layer) — if none exists
 in small budgets, the "second output gate" lemma is the candidate; (iii) whether TwoKeyFive's argument uses anything special
 to n = 2 (ask the two-key lead).
+
+## 12. Does any step get easier with many keys (n) or wide keys (w)?  (user allowance: n0 ≤ ~512, w0 ≤ ~16)
+
+* Large w: T uses only the TOP layer, so it does not exploit width at all. With w' layers available, any averaging over layers
+  could help: the empirical inequality I1 (data/layermenu/WHY.md) Σ_j max_c kill(Z(j,c)) ≥ 4(n−1)·w' holds on all 37 tested
+  families with slack, and a layer-averaged version of the reader/constant counting (each gate reads at most 2 variables, so
+  Σ_j |R_j| is bounded below by ~nw'/2 and above by 2·size) is the natural place where width helps. Not attempted.
+* Large n: T's mechanism scales as 2n + 1 per layer (Claim B: 3 + 2(n−3) + 4; THETA: 2n static + 1), while the checker's slope is
+  4(n−1). The ratio (2n+1)/(4n−4) → 1/2, so this mechanism LOSES ground as n grows; it cannot by itself give separation for all n.
+  Many keys would help only through a different count, e.g. averaging over the n·(n−1)/2 key pairs (each adjacent comparison
+  should force ~4 deaths per layer, matching 4(n−1)): that is the statement to look for, not a refinement of T.
+* So for goal 1 (all n, all w from a threshold) the T-type argument is a base-cell tool; the general machinery needs a per-layer
+  kill ≈ 4(n−1), most plausibly from a per-adjacent-pair count, possibly using w large to pick a layer where each pair is "live".
