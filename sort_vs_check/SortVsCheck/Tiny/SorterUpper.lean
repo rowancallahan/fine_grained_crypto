@@ -40,7 +40,7 @@ theorem sorter_of_two_checker {n w : ℕ} (hn : 2 ≤ n)
     (K : Circuit (fullSignature 2 Bool) (2 * w) 1) (hK : ChecksSorted B2 K) :
     ∃ S : Circuit (fullSignature 2 Bool) (n * w) (n * w), Sorts B2 S ∧
       S.size ≤ n * (n - 1) / 2 * (K.size + 4 * w) := by
-  obtain ⟨T, hT, hv⟩ := rounds_impl (fun i j => cs_impl_two (n * w) K hK i j) (n - 1) (by omega)
+  obtain ⟨T, hT, hv⟩ := rounds_impl (fun i j => cs_impl_two (n * w) K hK i j) (n - 1) (by omega : n - 1 + 1 ≤ n)
   rw [sum_passes] at hT
   have h := hT (inputs (n * w)) (fun x => key x) (fun a b => ⟨pos a b, rfl⟩)
   have h' : Synthesis B2 (inputs (n * w))
