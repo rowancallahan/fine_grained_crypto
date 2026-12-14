@@ -1482,3 +1482,8 @@ chunk 24338 RESULT n=3 w=2 B=12 nodes=761330 found=0 best=-1 splitcount=38630 ti
 chunk 24341 RESULT n=3 w=2 B=12 nodes=720243 found=0 best=-1 splitcount=38630 time=15.92s
 chunk 24343 RESULT n=3 w=2 B=12 nodes=670173 found=0 best=-1 splitcount=38630 time=10.26s
 chunk 24342 RESULT n=3 w=2 B=12 nodes=681259 found=0 best=-1 splitcount=38630 time=13.43s
+chunk 24345 RESULT n=3 w=2 B=12 nodes=675510 found=0 best=-1 splitcount=38630 time=8.75s
+chunk 24344 RESULT n=3 w=2 B=12 nodes=658407 found=0 best=-1 splitcount=38630 time=13.38s
+chunk 24347 RESULT n=3 w=2 B=12 nodes=679447 found=0 best=-1 splitcount=38630 time=6.75s
+chunk 24346 RESULT n=3 w=2 B=12 nodes=632548 found=0 best=-1 splitcount=38630 time=12.77s
+chunk 24349 RESULT n=3 w=2 B=12 nodes=655112 found=0 best=-1 splitcount=38630 time=4.57s
