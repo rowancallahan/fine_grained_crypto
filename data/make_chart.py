@@ -1,6 +1,6 @@
 import json
 NS = range(2, 9); KS = [1, 2, 3, 4, 8]
-COMP = {2: 1, 3: 3, 4: 5, 5: 9, 6: 12, 7: 16, 8: 19}          # optimal comparator counts
+COMP = {2: 1, 3: 3, 4: 5, 5: 9, 6: 12, 7: 16, 8: 19, 9: 25, 10: 29, 11: 35, 12: 39, 13: 45, 14: 51, 15: 56, 16: 60, 17: 71, 18: 77, 19: 85, 20: 91}  # n>8: best known          # optimal comparator counts
 SAT = {  # (kind,n,k): (lower, upper) from SAT search; lower = last UNSAT + 1
     ('check',2,2): (5,5), ('check',3,1): (3,3), ('check',2,1): (1,1), ('check',4,1): (5,5), ('check',5,1): (7,7), ('check',2,3): (9,9), ('check',3,2): (8,10),
     ('sort',2,2): (9,9), ('sort',3,1): (6,6), ('sort',4,1): (10,10), ('sort',5,1): (11,16), ('sort',2,3): (11,18)}
@@ -9,7 +9,7 @@ def bounds(kind, n, k):
         lo, up = n*k - 1, (n-1)*(4*k-3) + (n-2)        # essential inputs / Lean exists_checker_B2
     else:
         s2 = {1: 2, 2: 9}.get(k, 7*k - 3)
-        lo, up = n*k + 2*n - 4, COMP[n]*s2             # Lean sorting_lower_bound_multibit / comparator network
+        lo, up = max(n*k + 2*n - 4, 4*k - 2 if n == 2 else 0), COMP[n]*s2             # Lean sorting_lower_bound_multibit / comparator network
     if (kind, n, k) in SAT: lo, up = max(lo, SAT[kind, n, k][0]), min(up, SAT[kind, n, k][1])
     assert lo <= up, (kind, n, k, lo, up)
     return lo, up
@@ -17,11 +17,11 @@ rows = [dict(n=n, k=k, check=bounds('check', n, k), sort=bounds('sort', n, k)) f
 json.dump(rows, open('data/small_cases.json', 'w'), indent=0)
 COL = {'check': '#257de0', 'sort': '#f47230'}
 W, H, L, B, T = 330, 270, 44, 44, 30
-def panel(k):
-    rs = [r for r in rows if r['k'] == k]; ymax = max(r['sort'][1] for r in rs)
-    X = lambda n, d: L + (n-2)*(W-L-16)/6 + 8 + d; Y = lambda v: H - B - v*(H-B-T)/ymax
+def panel(k, ns=NS, W=W):
+    rs = [dict(n=n, k=k, check=bounds('check', n, k), sort=bounds('sort', n, k)) for n in ns]; ymax = max(r['sort'][1] for r in rs)
+    X = lambda n, d: L + (n-2)*(W-L-16)/(len(ns)-1) + 8 + d; Y = lambda v: H - B - v*(H-B-T)/ymax
     s = f'<svg width="{W}" height="{H}" role="img"><text x="{L}" y="16" class="t">k = {k} bit{"s" if k>1 else ""}</text>'
-    step = max(1, round(ymax/4/5)*5) if ymax > 20 else 5
+    step = next(m*10**e for e in range(5) for m in (1, 2, 5) if m*10**e >= ymax/5)
     for v in range(0, ymax+1, step):
         s += f'<line x1="{L}" x2="{W-8}" y1="{Y(v)}" y2="{Y(v)}" class="g"/><text x="{L-6}" y="{Y(v)+4}" class="a" text-anchor="end">{v}</text>'
     for r in rs:
@@ -43,6 +43,7 @@ open('data/chart.html', 'w').write(f'''<!DOCTYPE html><meta charset="utf-8"><tit
 <p><span class="k" style="background:{COL['check']}"></span>check sortedness<span class="k" style="background:{COL['sort']}"></span>sort.
 Dot = exact minimum. Bar = known range (lower bound to best circuit). Each panel has its own y scale. Hover for values.</p>
 {''.join(panel(k) for k in KS)}
+<h3>8-bit keys, n = 2 to 20</h3>{panel(8, range(2, 21), 1000)}
 <p>Exact values and the tightened ends at (n,k) = (5,1), (2,3), (3,2) come from SAT search. Other lower ends: sort n·k+2n−4 (Lean-proved),
 check n·k−1 (standard, not proved in this project). Other upper ends: check (n−1)(4k−3)+(n−2) (Lean-proved);
 sort = optimal comparator network × two-key sorter (7k−3 gates, 9 for k=2, 2 for k=1), by formula, not machine-checked.</p>
