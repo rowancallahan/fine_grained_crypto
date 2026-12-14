@@ -1,0 +1,2 @@
+FRONTIER count=304865 checksum=fd996328414ef862 cap=7; mine=4764
+depth 6 states 409259 t=0.8
