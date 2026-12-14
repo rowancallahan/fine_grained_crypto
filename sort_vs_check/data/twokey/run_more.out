@@ -1,0 +1,37 @@
+== Task 4: single-variable fixings, 165 minimal (2,2) circuits (N0=9 for all)
+  a0:=0  (kills,N_residual):count   {(3, 6): 1, (4, 5): 1, (5, 4): 163}
+  a0:=1  (kills,N_residual):count   {(3, 6): 1, (4, 5): 2, (5, 4): 162}
+  a1:=0  (kills,N_residual):count   {(1, 8): 2, (2, 7): 64, (3, 6): 99}
+  a1:=1  (kills,N_residual):count   {(1, 8): 2, (2, 7): 100, (3, 6): 63}
+  b0:=0  (kills,N_residual):count   {(3, 6): 1, (5, 4): 164}
+  b0:=1  (kills,N_residual):count   {(4, 5): 1, (5, 4): 164}
+  b1:=0  (kills,N_residual):count   {(1, 8): 1, (2, 7): 65, (3, 6): 99}
+  b1:=1  (kills,N_residual):count   {(1, 8): 1, (2, 7): 101, (3, 6): 63}
+  summary kills histogram over all fixings: [(1, 6), (2, 330), (3, 327), (4, 4), (5, 653)]
+  per-circuit min kills over the 8 fixings: [(1, 3), (2, 162)]  max: [(5, 165)]
+== identifications x_u := x_v for all ordered pairs (kills histogram over circuits)
+  a0:=a1 {0: 2, 1: 163}
+  a0:=b0 {3: 1, 4: 2, 6: 162}
+  a0:=b1 {0: 1, 1: 164}
+  a1:=a0 {0: 2, 1: 163}
+  a1:=b0 {0: 2, 1: 163}
+  a1:=b1 {3: 162, 6: 2, 7: 1}
+  b0:=a0 {3: 1, 4: 2, 6: 162}
+  b0:=a1 {0: 2, 1: 163}
+  b0:=b1 {0: 1, 1: 164}
+  b1:=a0 {0: 1, 1: 164}
+  b1:=a1 {3: 162, 6: 2, 7: 1}
+  b1:=b0 {0: 1, 1: 164}
+== 2-layer peels (residual sort(2,w-2))
+ w=3: menu2 items total 27, verified-valid 27
+   ripple_xor: gates=19 N=19 2-layer kills min (15, 'D0<-1+D2<-1') max (15, 'Z1=1+Z2=1'); number with kills>=10: 27/27; best layer-pair constant-only max 15
+   ripple_mux: gates=28 N=28 2-layer kills min (24, 'D0<-1+D2<-1') max (24, 'Z1=1+Z2=1'); number with kills>=10: 27/27; best layer-pair constant-only max 24
+   prefix: gates=21 N=19 2-layer kills min (15, 'D0<-1+D2<-1') max (15, 'Z1=1+Z2=1'); number with kills>=10: 27/27; best layer-pair constant-only max 15
+ w=4: menu2 items total 96, verified-valid 82
+   ripple_xor: gates=26 N=26 2-layer kills min (10, 'D0<-2+D1<-3') max (14, 'Z2=1+Z3=1'); number with kills>=10: 82/82; best layer-pair constant-only max 14
+   ripple_mux: gates=38 N=38 2-layer kills min (16, 'D0<-1+D3<-1') max (20, 'Z2=1+Z3=1'); number with kills>=10: 82/82; best layer-pair constant-only max 20
+   prefix: gates=29 N=27 2-layer kills min (15, 'D0<-1+D2<-3') max (16, 'Z1=1+Z2=1'); number with kills>=10: 82/82; best layer-pair constant-only max 16
+ w=5: menu2 items total 250, verified-valid 184
+   ripple_xor: gates=33 N=33 2-layer kills min (8, 'D2<-0+D4<-1') max (14, 'Z3=1+Z4=1'); number with kills>=10: 178/184; best layer-pair constant-only max 14
+   ripple_mux: gates=48 N=48 2-layer kills min (14, 'D2<-0+D4<-0') max (20, 'Z3=1+Z4=1'); number with kills>=10: 184/184; best layer-pair constant-only max 20
+   prefix: gates=37 N=35 2-layer kills min (15, 'D0<-1+D3<-4') max (16, 'Z2=1+Z3=1'); number with kills>=10: 184/184; best layer-pair constant-only max 16
