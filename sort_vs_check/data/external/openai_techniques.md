@@ -39,3 +39,27 @@
   - **3 words × 2 bits (6 inputs):** max flattening rank 8 over Q and GF(3), only 5 over GF(2). So the rank bound depends on the field and is at best 2^3, i.e. 3 wires across a 3|3 cut. For gate counts that yields about "≥ 3 + a few", vs our distinctness circuit sizes (≈ SORT + CHECK, tens of gates).
   - Cut-rank can only give `s ≥ c·(#cut wires)`, and the max cut-rank here is bounded by the smaller side's input bits, so at best about 1 gate per input bit, below our 4 per bit. This is the generic limitation of rank/cut arguments for B2 circuits (linear bounds with small constants, never 4 per bit of a sorter).
 - **Conclusion.** Nothing in their proof gives a finite, effective per-key bound above 4 gates per added bit. The one thing that transfers is the *definition* (trivalent-network size, `Net`) and the lemma of section 2 of `openai_distinct.md` (circuit → network, `m ≤ 3s + 2N + 2`), which is useful only for citing their asymptotic theorem, not for exact small-size gate counts.
+
+## Buckets hypothesis (a): where does word length 2w enter? (from their proof; read-only)
+
+**Short answer.** The word length 2w is not a "buckets ≥ n²" threshold that their hardness argument needs. It is the exact width of the record `(flag, index, payload)` that the reduction from permutation verification to distinctness packs into one word. The hardness itself is proved for permutation verification (`Tagged.Hard`), never for distinctness directly. Nothing in the tree covers distinctness at w + c or (1+ε)w bits. Below is what the reduction forces, not a proved theorem.
+
+**Where 2w appears (file:line).**
+1. `Network.lean` l.85-87 (`lists`, `word (2*w)`) and `ListBounds.lean` l.13-14 (`listBits w = 2·w·2^w`). These are definitions only.
+2. `Tagged/Reduction.lean` l.150-200 (`tag_of_distinct`; 14 `listBits`/`word (2*..)` hits in the file). At l.181-183, `Rewire.exists_of_width` identifies `pair .bit (row w (word (w+1)))` with `word (2*(w+1))`, with width `1 + w + (w+1) = 2(w+1)` checked by `omega`. So the word is 1 flag bit + w index bits + (w+1) payload bits.
+3. The index bits come from `Tagged/Tags.lean` l.76-94 (`indices`, `label`, `label_nodup`): the proposed output rows are labelled with their own addresses, which makes that half of the list duplicate-free by construction (`nodup_zipRows`, l.67-80). The flag and signed sum (`sign`, l.19-22; `prepare_comp`, `Reduction.lean` l.169-178) are an inclusion-exclusion turning "B is a permutation of A" into distinctness values, at overhead `3·t·listBits`. The binding constraint is `Function.Injective (Function.uncurry E)` (l.171): the (flag, index, payload) encoding must be injective, which needs `1 + w + payload` bits.
+4. `Tagged.Hard` (`Tagged/Hard.lean` l.11-14) is about `tag F w (word w)`: a w-bit payload at n = 2^w rows ("only square payloads at powers of two are required", l.9).
+
+**Would w + c or (1+ε)w bits suffice?**
+- *For their reduction:* no. The index (w bits) makes the B side duplicate-free and the payload (w bits) is what makes it the full permutation problem. A c-bit payload turns it into a multiset equality over 2^c values, which is a different, histogram-type problem. The word stays ≈ 2w, so buckets ≈ 4n², not 2^c·n.
+- *For (1+ε)w:* nothing in the tree. A hashed or padded index would be a new argument, and I found none.
+- The descent and resistance steps (steps 3-5 of the map) never mention word width. The buckets count enters only through the reduction in item 2 and the n = 2^w indexing.
+
+**Exactly w bits (buckets = n)?** Their file never treats distinctness at w bits, and the injectivity condition in item 3 fails there, so the reduction breaks. That says nothing about the truth for that case. The claim that "permutation of all values is cheap by counting" is neither supported nor contradicted by their tree, and I would not rely on it for circuits. Also, their hard statement is a w^σ super-linear factor over input length (about 3nw input bits, bound `2^w·w·w^σ`), not a buckets phenomenon.
+
+## Buckets hypothesis (b), (c): data
+
+See `sort_vs_check/data/machine/buckets.md` (written by the lead). Summary as reported by the lead:
+- Within n ≤ 16, the best construction switches from bucket/counting to networks exactly at 2^w ≥ n.
+- Non-comparison (bucket/counting) tricks win in every cell with buckets/n ≤ 0.89 and in none with buckets/n ≥ 1.
+- Exact data exist only for (2,1), (3,1), (2,2), with (3,2) partial. No proved-margin jump is visible at the boundary.
