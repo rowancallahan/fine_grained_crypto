@@ -74,7 +74,24 @@ def solve(w, s, B, items, tmo=110, extra_out_dist=True, forbid=()):
             cl.append([(-X[i, r] if inp[p][r] else X[i, r]) for r in range(1, R)])
     inpv = inp
     FT = {'X': [inpv[0][r]^inpv[w][r] for r in range(R)], 'P': [inpv[0][r]&(1-inpv[w][r]) for r in range(R)], 'Q': [(1-inpv[0][r])&inpv[w][r] for r in range(R)]}
+    if 'M' in forbid:   # restricted shape: gates reading x or y are AND/OR of (x,y) or XOR with a lower wire
+        for i in range(N, W):
+            for k in range(i):
+                for j in range(k):
+                    jx = j in (0, w); kx = k in (0, w)
+                    if jx and kx:
+                        cl.append([-S[i, j, k], -F[i, 0, 1], F[i, 1, 0]]); cl.append([-S[i, j, k], F[i, 0, 1], -F[i, 1, 0]])  # f01=f10 (forbid P,Q)
+                        cl.append([-S[i, j, k], -F[i, 0, 1], -F[i, 1, 0], F[i, 1, 1]])
+                    elif jx or kx:
+                        cl.append([-S[i, j, k], F[i, 0, 1]]); cl.append([-S[i, j, k], F[i, 1, 0]]); cl.append([-S[i, j, k], -F[i, 1, 1]])
+    if 'N' in forbid:   # no XOR-type gate reads x or y directly
+        for i in range(N, W):
+            for k in range(i):
+                for j in range(k):
+                    if j in (0, w) or k in (0, w):
+                        cl.append([-S[i, j, k], -F[i, 0, 1], -F[i, 1, 0], F[i, 1, 1]])
     for nm in forbid:
+        if nm in ('N', 'M'): continue
         t = FT[nm]
         for i in range(N, W):
             cl.append([(-X[i, r] if t[r] else X[i, r]) for r in range(1, R)])
@@ -156,6 +173,12 @@ if __name__ == '__main__':
     w, s_, B = map(int, sys.argv[1:4]); which = sys.argv[4]; tmo = int(sys.argv[5]); forbid = sys.argv[6] if len(sys.argv) > 6 else ''
     items = tk.menu(w)
     if which == 'top': items = [i for i in items if i['name'] in ('Z0=0', 'Z0=1')]
+    if which == 'h1':   # all four single top-variable fixings
+        items = [{'name': f'{"xy"[k]}={c}', 'rho': {(0 if k == 0 else w): ('c', c)}} for k in (0, 1) for c in (0, 1)]
+    if which == 'z0':
+        items = [i for i in items if i['name'] == 'Z0=0']
+    if which == 'xonly':
+        items = [{'name': f'x={c}', 'rho': {0: ('c', c)}} for c in (0, 1)]
     if which == 'topall': items = [i for i in items if i['j'] == 0]
     res, c, dt = solve(w, s_, B, items, tmo, forbid=[ch for ch in forbid])
     out = {'w': w, 's': s_, 'B': B, 'menu': which, 'forbid': forbid, 'items': len(items), 'result': res, 'time': round(dt, 1)}
@@ -163,4 +186,5 @@ if __name__ == '__main__':
         tc = to_tk(c); cols = kf.evaluate(tc); assert kf.sort_ok(tc, cols)
         r = tk.run_menu(tc, tk.menu(w), cols)
         out['circuit'] = c; out['N'] = tk.N_of(cols, 2 * w); out['kills'] = {n: k for n, k, v in r}
+        out['single'] = {f'{"xy"[k]}={cc}': tk.kills(tc, cols, {(0 if k == 0 else w): ('c', cc)}) for k in (0, 1) for cc in (0, 1)}
     print(json.dumps(out))
