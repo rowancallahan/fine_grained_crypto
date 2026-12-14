@@ -5,3 +5,19 @@
 {"kind": "min", "n": 2, "w": 3, "s": 5, "result": "UNSAT", "time": 0.1, "solver": "cadical153", "circuit": null}
 {"kind": "min", "n": 2, "w": 3, "s": 6, "result": "UNSAT", "time": 0.8, "solver": "cadical153", "circuit": null}
 {"kind": "min", "n": 2, "w": 3, "s": 7, "result": "UNSAT", "time": 7.4, "solver": "cadical153", "circuit": null}
+{"kind": "min", "n": 2, "w": 3, "s": 8, "result": "UNSAT", "time": 81.2, "solver": "cadical153", "circuit": null}
+{"kind": "sort", "n": 2, "w": 3, "s": 12, "result": "unknown", "time": 120.0, "solver": "cadical153", "circuit": null}
+{"kind": "sort", "n": 2, "w": 3, "s": 13, "result": "unknown", "time": 120.0, "solver": "cadical153", "circuit": null}
+{"kind": "sort", "n": 2, "w": 3, "s": 11, "result": "unknown", "time": 120.0, "solver": "cadical153", "circuit": null}
+{"kind": "max", "n": 2, "w": 3, "s": 5, "result": "UNSAT", "time": 0.1, "solver": "cadical153", "circuit": null}
+{"kind": "max", "n": 2, "w": 3, "s": 6, "result": "UNSAT", "time": 0.3, "solver": "cadical153", "circuit": null}
+{"kind": "max", "n": 2, "w": 3, "s": 7, "result": "UNSAT", "time": 3.8, "solver": "cadical153", "circuit": null}
+{"kind": "max", "n": 2, "w": 3, "s": 8, "result": "UNSAT", "time": 46.2, "solver": "cadical153", "circuit": null}
+{"kind": "min", "n": 2, "w": 3, "s": 9, "result": "unknown", "time": 120.0, "solver": "cadical153", "circuit": null}
+{"kind": "min", "n": 2, "w": 3, "s": 10, "result": "unknown", "time": 120.0, "solver": "cadical153", "circuit": null}
+{"kind": "max", "n": 2, "w": 3, "s": 9, "result": "unknown", "time": 120.0, "solver": "cadical153", "circuit": null}
+{"kind": "max", "n": 2, "w": 3, "s": 10, "result": "unknown", "time": 120.0, "solver": "cadical153", "circuit": null}
+{"kind": "sort", "n": 2, "w": 3, "s": 11, "result": "unknown", "time": 120.0, "solver": "glucose4", "circuit": null}{"kind": "sort", "n": 2, "w": 3, "s": 11, "result": "unknown", "time": 120.0, "solver": "maplechrono", "circuit": null}
+
+{"kind": "sort", "n": 2, "w": 3, "s": 12, "result": "unknown", "time": 120.0, "solver": "glucose4", "circuit": null}
+{"kind": "sort", "n": 2, "w": 3, "s": 12, "result": "unknown", "time": 120.0, "solver": "maplechrono", "circuit": null}
