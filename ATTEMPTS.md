@@ -163,3 +163,20 @@ Needed for the rest: sorter lower bound > (n−1)(4w−3)+(n−2); have 2nw+n−
 - Why: masking occurs in OPTIMAL checkers (e.g. ¬((x1 ∨ (x0 ⊕ x2)) ⊕ x2), 3 gates); exhaustive search at n=4 finds families where
   no single restriction kills two classes. Any proof needs a global quantity, not a bounded local step.
 - Lead (unproved): at a masked end replace g by a fresh variable ("cut"), aim for N ≥ 2|W| − 3 + (number of cuts).
+
+## Literature update 2 (alphaXiv, 2026-12-14)
+
+Read directly: Sergeev, "Complexity of basic boolean operators for digital circuit design" (arXiv 2603.24319, B2 survey);
+Carmosino–Dang–Jackman (arXiv 2602.17942, 2604.23958); Kulikov–Pechenev–Slezkin (2102.12579); Dalirrooyfard–Lincoln–V. Williams (2008.06591).
+- PRIOR ART for one-bit sorting: survey gives C(SORT_n) ≥ 3n−6 (Kloss–Malyshev 1965: 2n−3 per non-extreme component, plus
+  multi-output bound) and ≤ 6.5n+O(√n). So "3n−O(1) for all thresholds" is KNOWN; our 3n−3 improves the constant by 3. Earlier
+  note "no reference found, possibly new" is superseded. Kloss–Malyshev and Lamagna–Savage themselves still unread.
+- Comparator CMP_k: survey lists upper bound 4k−3, lower bound column empty. Our 2k−1 (checker) / observed 4k−3 for k ≤ 3 not contradicted.
+- Related: Red'kin 1981 C(ADD_n) = 5n−3 exact; Paul 1977 C(MUX_n) ≥ 2n−2; Stockmeyer THR bound.
+- Masking gate (x ⊕ h only reader of x): standard remedy is substituting a FUNCTION for x (Paul 1975; Demenkov–Kulikov 2011 affine
+  substitutions; measure μ = gates + inputs). Works for affine dispersers because they stay hard under affine restrictions; sorting /
+  sortedness are not closed under such substitutions — that is the obstacle here.
+- NOT verified (pre-arXiv or not indexed): Hiltgen 1992/1998 "factor ≈ 2"; Hirsch–Nikolenko 25/22; Degwekar–Vaikuntanathan–Vasudevan;
+  Ball–Rosen–Sabin–Vasudevan. These remain "from memory / user-supplied, unverified".
+- Unread leads: Mishra–Santhanam ECCC TR26-260 (claimed 4n−O(log n) explicit bound, unrefereed); a Lean note by Gegenschatz
+  formalising Schnorr-type bounds (AI-written, unrefereed).
