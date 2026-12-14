@@ -199,3 +199,11 @@ Carmosino–Dang–Jackman (arXiv 2602.17942, 2604.23958); Kulikov–Pechenev–
 User's target: forward cost s, inversion cost ≥ 2^400 · s at ≥ 1024-bit inputs. This is a CONSTANT-factor gap (or a
 fixed-size statement), so it does NOT imply P ≠ NP; only a super-polynomially growing gap would. The obstacle is proof
 technique: best proved B2 lower bounds for explicit functions are ≈ 3.1 gates per input bit. Not known to be impossible.
+
+## Experiments on minimum sorters (data/experiments/results.md, 2026-12-14; SAT, capped; (2,1),(3,1) exhaustive, (2,2) sampled, (4,1) networks only)
+
+- No minimum sorter found contains sortedness or a pairwise comparison as a gate function (0 of 26 distinct gate-function sets).
+  So "a sorter computes the check internally" is false at small sizes.
+- Minimum size of a circuit outputting sorted keys AND sortedness: SORT+1 in all solved cases ((2,1): 3, (3,1): 7, (2,2): 10).
+- Restriction identity (2 keys, w+1 bits, low bits := 0,1 ⇒ low bit of min = [a' > b']) verified for w ≤ 3; in sampled minimum
+  SORT(2,2) circuits 5–7 of 9 gates die under it.
