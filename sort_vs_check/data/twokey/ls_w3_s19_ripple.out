@@ -1,0 +1,11 @@
+  it=0 cost=216.2 best=216.2 missing=0 maxk=7 N0=19 t=0s
+  it=15000 cost=215.7 best=215.7 missing=0 maxk=7 N0=17 t=7s
+  it=30000 cost=215.8 best=215.6 missing=0 maxk=7 N0=17 t=15s
+  it=45000 cost=215.8 best=215.6 missing=0 maxk=7 N0=17 t=24s
+  it=60000 cost=215.7 best=215.6 missing=0 maxk=7 N0=17 t=34s
+  it=75000 cost=215.7 best=215.4 missing=0 maxk=7 N0=18 t=46s
+  it=90000 cost=216.1 best=215.4 missing=0 maxk=7 N0=18 t=56s
+  it=105000 cost=215.7 best=215.4 missing=0 maxk=7 N0=18 t=63s
+  it=120000 cost=215.8 best=215.4 missing=0 maxk=7 N0=18 t=70s
+  it=135000 cost=215.7 best=215.4 missing=0 maxk=7 N0=18 t=76s
+RESULT {"w": 3, "s": 19, "seed": 1, "start": "ripple", "missing": 0, "maxk": 7, "N0": 18, "ks": [7, 7, 6, 6, 7, 6, 6, 3, 7, 7, 6, 6, 6, 6, 6, 3, 4, 3, 7, 6, 4, 6, 4, 5, 4, 5, 5, 3, 3], "ops": [6, 6, 6, 4, 9, 1, 6, 6, 1, 6, 7, 5, 14, 11, 13, 6, 9, 6, 6], "A": [0, 4, 2, 6, 4, 7, 11, 0, 13, 14, 6, 5, 17, 15, 0, 19, 2, 19, 18], "B": [3, 1, 5, 2, 9, 10, 2, 12, 6, 12, 3, 15, 8, 7, 6, 1, 18, 4, 5]}
