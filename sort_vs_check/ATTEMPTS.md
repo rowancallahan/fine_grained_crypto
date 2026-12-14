@@ -258,3 +258,18 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   is the ceiling of this family.
 - Average case: FALSE at ε < 1/2. `fwd_not_oneWay_half`: an (n−1)-gate attacker (guess x_{n−1} := y_{n−1}, then chain) inverts `fwd n`
   on exactly half the inputs. Only the worst-case statement ε = 1 − 2^{−n} holds (`spider_isOneWay_worstCase`).
+
+## Column w = 2 closed for all n (CheckerTwo.lean, lead/k2-column, 2026-12-14). PROVED
+
+- Reduction: key i = (h_i, l_i), t_i = l_i && !l_{i+1}. Then k_i ≤ k_{i+1} iff the 1-bit sequence
+  (h_i, h_i ⊕ t_i, h_{i+1}) is sorted (also with h_{i+1} ⊕ t_i in the middle). t_{i-1} && t_i = false always,
+  so an internal h_i between h_i ⊕ t_{i-1} and h_i ⊕ t_i can be dropped:
+  k_{i-1} ≤ k_i ≤ k_{i+1} iff (h_{i-1}, h_i ⊕ t_{i-1}, h_i ⊕ t_i, h_{i+1}) is sorted. 9 gates for two comparisons.
+- `CheckerTwo.exists_checker_B2_two`: checker with size + n % 2 ≤ 5n − 5 (5n − 6 odd n, 5n − 5 even n), n ≥ 2.
+  New data point: check(3,2) ≤ 9 (check32 had 10; SAT at 8 timed out at 2 min, so 9 is not known optimal).
+- `CheckerTwo.margin_two_bit` (n ≥ 3): every sorter ≥ checker + 2 + n % 2 (with `BlockZero.sorter_bound` 5n − 3).
+- `CheckerTwo.strictSeparation_two_bit`, `CheckerTwo.strictSeparation_one_two`: ∀ n ≥ 2, StrictSeparation n 1 ∧ StrictSeparation n 2.
+- Dead ends on the way (data/k2/): a uniform left-to-right step with a 2-bit state equal to (dead | alive with h = 0 | alive with h = 1)
+  needs > 5 gates per step (SAT UNSAT at 3, 4, 5); 2-bit states depending on the last two keys: 5-gate step not found
+  (timeouts, so unknown). Direct SAT for check(4,2) at 14–16 gates timed out (unknown).
+- Does not extend as is to w ≥ 3: there T_i = [low_i > low_{i+1}] for (w−1)-bit lows, and T_{i-1}, T_i can both hold.
