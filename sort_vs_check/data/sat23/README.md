@@ -18,3 +18,12 @@ breaking (colex order, E1, E2 — inherited from data/search/sat.py) is assumed,
 Manifest deviation: cube list is regenerated deterministically (ids are prefix strings) instead of being listed; results go to `DIR/results/*.jsonl`.
 
 **Usage.** `make_manifest.py DIR sort 2 3 13 3`; `run_chunk.py DIR --chunk k --of K --workers 4 --timeout 120`; `check.py DIR`.
+
+**Outputs up to complement.** enc.py builds *normal* circuits (every gate has f(0,0)=0) and complements any target that is 1 on the all-zero input
+(`comp`). Every sort output is 0 on the all-zero input, so no complementing is needed: given any B2 circuit with free output negation, push negations
+into the gates (standard normalization, same size) to get a normal circuit; its outputs are 0 at the all-zero input, so each equals the target itself
+rather than its negation. Hence "exists size-s circuit with outputs up to complement" <=> "exists normal size-s circuit with exact outputs", which is what the CNF encodes.
+No output is an input wire (targets are non-trivial).
+
+**Status (stopped by lead).** SORT(2,2): s=8 all 735 cubes UNSAT; s=9 SAT cubes found, circuits verified. SORT(2,3) s=13 (k0=3, 244,150 roots): sampled cubes take 49 s, 68 s, >100 s (cadical195),
+estimate >= 1e7 CPU-s: infeasible, not run. SORT(2,3) s=17 not validated. Soundness of colex/E1/E2 symmetry breaking (inherited from sat.py) is assumed, not proved.
