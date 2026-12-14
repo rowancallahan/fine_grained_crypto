@@ -1,0 +1,1 @@
+n=3 w=2 B=12 d=3 range=[32200,35420) want=3220 got=3220 found=0 nodes=1408203081 missing_sample=
