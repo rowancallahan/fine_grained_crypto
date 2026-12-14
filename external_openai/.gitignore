@@ -1,3 +1,2 @@
 .lake/
-build.log
-lake-manifest.json.bak
+build*.log
