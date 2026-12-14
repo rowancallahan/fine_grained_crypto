@@ -364,3 +364,12 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
 - sort(2,w) UPPER bounds (data/experiments/sort2_upper.md, verified on all inputs): ≤ min(8w−7, 7w−3): 2, 9, 17, 25, 32, 39, 46, 53
   for w = 1..8 (LSB-first carry block, 7 gates per middle bit; 4–6 gates UNSAT for that block). sort(2,3) ∈ [11,17].
   So the key-zeroing route to (3,8) (needs a two-key family bound 44) is NOT refuted by the known upper bound 53.
+
+## Exact values, 2-bit column (data/k2/exact.md, 2026-12-14)
+
+- CHECK(3,2) = 9 (SAT, not proved: 5–7 UNSAT; 8 UNSAT via 15 exhaustive first-gate cubes; relies on Knuth normal form + rewiring
+  clause; tender/k2-check data/check2). Matches the CheckerTwo construction (5n−5−n%2) at n = 2, 3.
+- Single-step kill lemma ("some x_v := c kills ≥ 4 classes") REFUTED by search: n=4 (two 11-class families, all 8 kills = 3,
+  exhaustive set-BFS, Python-verified) and n=5 (17-gate threshold circuit, all 10 kills = 3). Two-step kill ≥ 8 holds on every
+  sampled and on all L = 10 families at n = 4 (complete); unknown beyond. data/slope/.
+- SORT(5,1), SORT(3,2), SORT(2,3): windows unchanged after 30-min SAT runs and C++ BFS (infeasible at n = 5).
