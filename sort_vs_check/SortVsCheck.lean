@@ -31,3 +31,4 @@ public import SortVsCheck.Relative
 public import SortVsCheck.Tiny.Sort22
 public import SortVsCheck.BlockZero
 public import SortVsCheck.Feebly
+public import SortVsCheck.Tiny.Check41

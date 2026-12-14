@@ -785,5 +785,3 @@ theorem oneBitCheckerTarget_four : OneBitCheckerTarget 4 := by
   omega
 
 end SortVsCheck
-
-#print axioms SortVsCheck.oneBitCheckerTarget_four
