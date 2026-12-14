@@ -236,3 +236,25 @@ Supersedes the Layered note "no counterexample, no proof".
   at n=4. The (3n−3)·w route by this method is closed; c·n·w with c > 2 needs a different restriction or measure.
 - Proved: `thr_block_loss` (loss ≥ 2k−2 for thresholds on a block), `sorter_bound`: 2nw+n−3 (n ≥ 3), conditional `sorter_bound_of_layerLoss`.
 - Caveat: these counterexample families are huge (1142 classes); they refute the PROOF METHOD, not the conjectured bound on minimum sorters.
+
+## Feebly one-way track (Feebly.lean, 2026-12-14): our own function with a forward/inverse gap. PROVED
+
+Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standard axioms only.
+- T11 Chain counting (`Feebly.chain_bound`): target = rows of the inverse matrix as linear forms. Hypotheses (`Chain`): every row
+  contains an anchor column z; for every other column c two rows differ exactly in c. Fix y_c := 0: the two rows merge (one class).
+  If all rows have ≥ 3 ones, the first non-trivial gate g(y_a, y_b) is a third class and becomes trivial when a non-anchor one of
+  a, b is fixed: 2 classes per variable. Result: N ≥ n − 1 + k when all rows have ≥ k + 2 ones. No masking problem: the adversary's
+  gate is the FIRST gate (reads two inputs), not "the first gate reading x".
+- Family 1 `fwd n`: y_k = x_k ⊕ x_{k+1}, y_{n−1} = x_0 ⊕ x_{n/2} ⊕ x_{n−1}. Forward ≤ n + 1, inverse ≥ 2n − ⌊n/2⌋ − 3 (`feebly_gap`,
+  strict for n ≥ 9, ratio → 3/2). Inverse upper bound n − 1 + ⌊n/2⌋ (not formalised) shows 3/2 is the truth for this function.
+- CHANGE of function, and why: ratio 3/2 is tight for family 1 (rows i and i+1 of the inverse differ in one column, so in a path-shaped
+  chain some row has ≤ n/2 ones). Replaced the path by a shallow tree. Family 2 `spider n d`: root 0, legs of length d,
+  y_v = x_v ⊕ x_{parent v}, y_0 = x_0 ⊕ XOR over legs of (x_0 ⊕ x_{leg end}). Inverse rows = complement of root-to-v path: ≥ n − d ones.
+  Forward ≤ n + 1 + 2⌊(n−2)/d⌋, inverse ≥ 2n − d − 3 (`spider_gap`). With d = ⌊√n⌋: (2k−1)·|F| ≤ k·|G| for n ≥ (5k+13)² (`feebly_ratio_two`),
+  ratio → 2.
+- Dead end noted: "rows pairwise far apart ⇒ n + distance" cannot give a gap when forward ≈ n gates: almost every forward gate is an
+  output, which forces inverse rows at distance 1 or weight 2.
+- Limit of the technique: one input fixed kills ≤ 2 classes here and the inverse of any such tree map has a 2n-gate circuit, so ratio 2
+  is the ceiling of this family.
+- Average case: FALSE at ε < 1/2. `fwd_not_oneWay_half`: an (n−1)-gate attacker (guess x_{n−1} := y_{n−1}, then chain) inverts `fwd n`
+  on exactly half the inputs. Only the worst-case statement ε = 1 − 2^{−n} holds (`spider_isOneWay_worstCase`).

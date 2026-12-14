@@ -3,13 +3,13 @@ NS = range(2, 9); KS = [1, 2, 3, 4, 8]
 COMP = {2: 1, 3: 3, 4: 5, 5: 9, 6: 12, 7: 16, 8: 19, 9: 25, 10: 29, 11: 35, 12: 39, 13: 45, 14: 51, 15: 56, 16: 60, 17: 71, 18: 77, 19: 85, 20: 91}  # n>8: best known          # optimal comparator counts
 SAT = {  # (kind,n,k): (lower, upper) from SAT search; lower = last UNSAT + 1
     ('check',2,2): (5,5), ('check',3,1): (3,3), ('check',2,1): (1,1), ('check',4,1): (5,5), ('check',5,1): (7,7), ('check',2,3): (9,9), ('check',3,2): (8,10),
-    ('sort',2,2): (9,9),  # Lean-proved lower bound: 7 ('sort',3,1): (6,6), ('sort',4,1): (10,10), ('sort',5,1): (11,16), ('sort',2,3): (11,18)}
+    ('sort',2,2): (9,9), ('sort',3,1): (6,6), ('sort',4,1): (10,10), ('sort',5,1): (11,16), ('sort',2,3): (11,18)}
 def bounds(kind, n, k):
     if kind == 'check':
         lo, up = n*k - 1, (n-1)*(4*k-3) + (n-2)        # essential inputs / Lean exists_checker_B2
     else:
         s2 = {1: 2, 2: 9}.get(k, 7*k - 3)
-        lo, up = max(n*k + 2*n - (3 if n >= 3 else 4), 2*n*k + n - 4), min(COMP[n]*s2, n*(n-1)//2*(8*k-3))             # Lean sorting_lower_bound_multibit / comparator network
+        lo, up = max(n*k + 2*n - (3 if n >= 3 else 4), 2*n*k + n - (3 if n >= 3 else 4)), min(COMP[n]*s2, n*(n-1)//2*(8*k-3))             # Lean sorting_lower_bound_multibit / comparator network
     if (kind, n, k) in SAT: lo, up = max(lo, SAT[kind, n, k][0]), min(up, SAT[kind, n, k][1])
     assert lo <= up, (kind, n, k, lo, up)
     return lo, up
@@ -35,9 +35,15 @@ def panel(k, ns=NS, W=W):
     return s + f'<text x="{(W+L)/2}" y="{H-8}" class="a" text-anchor="middle">n (number of keys)</text></svg>'
 cell = lambda b: f'<b>{b[0]}</b>' if b[0] == b[1] else f'{b[0]}–{b[1]}'
 table = ''.join(f'<tr><td>{r["n"]}</td><td>{r["k"]}</td><td>{cell(r["check"])}</td><td>{cell(r["sort"])}</td></tr>' for r in rows)
+def lean_margin(n, k):
+    lo = max(n*k + 2*n - (3 if n >= 3 else 4), 2*n*k + n - (3 if n >= 3 else 4), 7 if (n, k) == (2, 2) else 0)
+    up = 10 if (n, k) == (3, 2) else (n-1)*(4*k-3) + (n-2)
+    return lo - up
 def mcell(n, k):
-    c, t = bounds('check', n, k), bounds('sort', n, k); m = t[0] - c[1]
-    return f'<td style="{"font-weight:600" if m > 0 else "color:#999"}">{"+" + str(m) if m > 0 else "none (" + str(m) + ")"}</td>'
+    c, t = bounds('check', n, k), bounds('sort', n, k); m = t[0] - c[1]; lm = lean_margin(n, k)
+    exact = c[0] == c[1] and t[0] == t[1]
+    txt = (f'+{lm}' if lm > 0 else 'none') + (f' <span style="color:#666;font-weight:400">(measured {"" if exact else "≥ "}+{m})</span>' if m > lm and m > 0 else '')
+    return f'<td style="{"font-weight:600" if lm > 0 else "color:#999"}">{txt}</td>'
 margin = '<tr><th>n \\ k</th>' + ''.join(f'<th>{k}</th>' for k in (1, 2, 3, 4, 8)) + '</tr>' + ''.join(
     f'<tr><th>{n}</th>' + ''.join(mcell(n, k) for k in (1, 2, 3, 4, 8)) + '</tr>' for n in range(2, 7))
 open('data/chart.html', 'w').write(f'''<!DOCTYPE html><meta charset="utf-8"><title>Sort vs check: gate counts</title>
@@ -49,8 +55,8 @@ open('data/chart.html', 'w').write(f'''<!DOCTYPE html><meta charset="utf-8"><tit
 Dot = exact minimum. Bar = known range (lower bound to best circuit). Each panel has its own y scale. Hover for values.</p>
 {''.join(panel(k) for k in KS)}
 <h3>8-bit keys, n = 2 to 20</h3>{panel(8, range(2, 21), 1000)}
-<p>Exact values and the tightened ends at (n,k) = (5,1), (2,3), (3,2) come from SAT search. Other lower ends: sort max(2n·k+n−4, n·k+2n−3) (Lean-proved),
+<p>Exact values and the tightened ends at (n,k) = (5,1), (2,3), (3,2) come from SAT search. Other lower ends: sort 2n·k+n−3 for n ≥ 3, 4k−2 for n = 2 (Lean-proved),
 check n·k−1 (Lean-proved). Other upper ends: check (n−1)(4k−3)+(n−2) (Lean-proved);
 sort = optimal comparator network × two-key sorter (7k−3 gates, 9 for k=2, 2 for k=1), by formula, not machine-checked; Lean-proved for all n, k: n(n−1)/2·(8k−3); Lean-checked circuits at (5,1)=16, (2,3)=18, (3,2)=27.</p>
-<h3>Margin of safety: sort lower end minus check upper end (gates)</h3><p>Positive = sorting is guaranteed to need at least that many more gates than the best known checker. Negative = the ranges overlap, nothing guaranteed.</p><table>{margin}</table>
+<h3>Margin of safety: sort lower end minus check upper end (gates)</h3><p>Bold = proved in Lean: every sorter has at least that many more gates than a known checker. In brackets = larger gap measured by the solver at that size. “none” = the proved ranges overlap, so nothing is guaranteed there.</p><table>{margin}</table>
 <details><summary>Table</summary><table><tr><th>n</th><th>k</th><th>check</th><th>sort</th></tr>{table}</table></details>''')

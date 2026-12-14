@@ -358,36 +358,36 @@ theorem allPairs_vars : allPairs vars = [34952, 8738, 17476, 61166, 26214, 41120
 
 theorem search_h0 : memb nf (allPairs vars) = false := by decide +kernel
 
-theorem good_0 : goodA 34952 = true := sorry
-theorem good_1 : goodA 8738 = true := sorry
-theorem good_2 : goodA 17476 = true := sorry
-theorem good_3 : goodA 61166 = true := sorry
-theorem good_4 : goodA 26214 = true := sorry
-theorem good_5 : goodA 41120 = true := sorry
-theorem good_6 : goodA 2570 = true := sorry
-theorem good_7 : goodA 20560 = true := sorry
-theorem good_8 : goodA 64250 = true := sorry
-theorem good_9 : goodA 23130 = true := sorry
-theorem good_10 : goodA 43520 = true := sorry
-theorem good_11 : goodA 170 = true := sorry
-theorem good_12 : goodA 21760 = true := sorry
-theorem good_13 : goodA 65450 = true := sorry
-theorem good_14 : goodA 21930 = true := sorry
-theorem good_15 : goodA 49344 = true := sorry
-theorem good_16 : goodA 3084 = true := sorry
-theorem good_17 : goodA 12336 = true := sorry
-theorem good_18 : goodA 64764 = true := sorry
-theorem good_19 : goodA 15420 = true := sorry
-theorem good_20 : goodA 52224 = true := sorry
-theorem good_21 : goodA 204 = true := sorry
-theorem good_22 : goodA 13056 = true := sorry
-theorem good_23 : goodA 65484 = true := sorry
-theorem good_24 : goodA 13260 = true := sorry
-theorem good_25 : goodA 61440 = true := sorry
-theorem good_26 : goodA 240 = true := sorry
-theorem good_27 : goodA 3840 = true := sorry
-theorem good_28 : goodA 65520 = true := sorry
-theorem good_29 : goodA 4080 = true := sorry
+theorem good_0 : goodA 34952 = true := by decide +kernel
+theorem good_1 : goodA 8738 = true := by decide +kernel
+theorem good_2 : goodA 17476 = true := by decide +kernel
+theorem good_3 : goodA 61166 = true := by decide +kernel
+theorem good_4 : goodA 26214 = true := by decide +kernel
+theorem good_5 : goodA 41120 = true := by decide +kernel
+theorem good_6 : goodA 2570 = true := by decide +kernel
+theorem good_7 : goodA 20560 = true := by decide +kernel
+theorem good_8 : goodA 64250 = true := by decide +kernel
+theorem good_9 : goodA 23130 = true := by decide +kernel
+theorem good_10 : goodA 43520 = true := by decide +kernel
+theorem good_11 : goodA 170 = true := by decide +kernel
+theorem good_12 : goodA 21760 = true := by decide +kernel
+theorem good_13 : goodA 65450 = true := by decide +kernel
+theorem good_14 : goodA 21930 = true := by decide +kernel
+theorem good_15 : goodA 49344 = true := by decide +kernel
+theorem good_16 : goodA 3084 = true := by decide +kernel
+theorem good_17 : goodA 12336 = true := by decide +kernel
+theorem good_18 : goodA 64764 = true := by decide +kernel
+theorem good_19 : goodA 15420 = true := by decide +kernel
+theorem good_20 : goodA 52224 = true := by decide +kernel
+theorem good_21 : goodA 204 = true := by decide +kernel
+theorem good_22 : goodA 13056 = true := by decide +kernel
+theorem good_23 : goodA 65484 = true := by decide +kernel
+theorem good_24 : goodA 13260 = true := by decide +kernel
+theorem good_25 : goodA 61440 = true := by decide +kernel
+theorem good_26 : goodA 240 = true := by decide +kernel
+theorem good_27 : goodA 3840 = true := by decide +kernel
+theorem good_28 : goodA 65520 = true := by decide +kernel
+theorem good_29 : goodA 4080 = true := by decide +kernel
 
 theorem goodA_all : ∀ a ∈ allPairs vars, goodA a = true := by
   rw [allPairs_vars]
@@ -591,5 +591,197 @@ theorem step_cases {W : List Nat} (hW : ∀ w ∈ W, w % 2 = 0 ∧ w < 65536) {u
           · simp [pairC]
           · rw [D_nrm]; exact h
 
+
+/-! ## Part 3: from straight-line families to chains -/
+
+section Bridge
+
+open scoped Classical
+
+theorem N_le_insert {m : ℕ} (S : Finset (BF m)) (T : BF m) : N S ≤ N (insert T S) := by
+  unfold N
+  apply Finset.card_le_card
+  intro x hx
+  simp only [Finset.mem_filter, Finset.mem_image] at hx ⊢
+  obtain ⟨⟨f, hf, rfl⟩, hxT⟩ := hx
+  exact ⟨⟨f, Finset.mem_insert_of_mem hf, rfl⟩, hxT⟩
+
+theorem N_insert_new {m : ℕ} {S : Finset (BF m)} {T : BF m} (hT : ¬Triv T)
+    (hnew : ∀ f ∈ S, ¬Triv f → norm f ≠ norm T) : N S + 1 ≤ N (insert T S) := by
+  unfold N
+  have hnot : norm T ∉ (S.image norm).filter (fun f => ¬Triv f) := by
+    simp only [Finset.mem_filter, Finset.mem_image, not_and]
+    rintro ⟨f, hf, hfe⟩ hxT
+    exact hnew f hf (fun hf' => hxT (hfe ▸ triv_norm.2 hf')) hfe
+  rw [← Finset.card_insert_of_notMem hnot]
+  apply Finset.card_le_card
+  intro x hx
+  simp only [Finset.mem_insert, Finset.mem_filter, Finset.mem_image] at hx ⊢
+  rcases hx with rfl | ⟨⟨f, hf, rfl⟩, hxT⟩
+  · exact ⟨⟨T, Or.inl rfl, rfl⟩, fun h => hT (triv_norm.1 h)⟩
+  · exact ⟨⟨f, Or.inr hf, rfl⟩, hxT⟩
+
+/-- Chain invariant of a straight-line family. -/
+def Inv (S : Finset (BF 4)) (L : List Nat) : Prop :=
+  (∀ f ∈ S, Triv f ∨ ∃ n ∈ L, norm f = D n) ∧ L.length ≤ N S ∧ ChainFrom [] L
+
+theorem chain_props : ∀ (L pre : List Nat), (∀ w ∈ pre, w % 2 = 0 ∧ w < 65536) →
+    ChainFrom pre L → ∀ n ∈ L, n % 2 = 0 ∧ n < 65536
+  | [], _, _, _, n, hn => by simp at hn
+  | c :: rest, pre, hpre, ⟨hc, hrest⟩, n, hn => by
+    have hb : ∀ w ∈ vars ++ pre, w < 65536 := by
+      intro w hw
+      rcases List.mem_append.1 hw with hw | hw
+      · exact (vars_prop w hw).2
+      · exact (hpre w hw).2
+    have hcp := allPairs_prop _ hb c hc
+    rcases List.mem_cons.1 hn with rfl | hn
+    · exact hcp
+    · refine chain_props rest (pre ++ [c]) ?_ hrest n hn
+      intro w hw
+      rcases List.mem_append.1 hw with hw | hw
+      · exact hpre w hw
+      · rw [List.mem_singleton] at hw; rw [hw]; exact hcp
+
+theorem chainFrom_snoc : ∀ (L pre : List Nat) (c : Nat),
+    ChainFrom pre (L ++ [c]) ↔ ChainFrom pre L ∧ c ∈ allPairs (vars ++ (pre ++ L))
+  | [], pre, c => by simp [ChainFrom]
+  | d :: L, pre, c => by
+    simp only [List.cons_append, ChainFrom]
+    rw [chainFrom_snoc L (pre ++ [d]) c]
+    simp only [List.append_assoc, List.singleton_append, and_assoc]
+
+theorem rep_triv {W : List Nat} (hW : ∀ x ∈ vars, x ∈ W) {u : BF 4} (h : Triv u) : Rep W u := by
+  rcases h with ⟨b, rfl⟩ | ⟨i, b, rfl⟩
+  · exact Or.inl ⟨b, rfl⟩
+  · refine Or.inr ?_
+    fin_cases i
+    · exact ⟨43690, hW _ (by simp [vars]), b, by funext z; rw [D_var0]; rfl⟩
+    · exact ⟨52428, hW _ (by simp [vars]), b, by funext z; rw [D_var1]; rfl⟩
+    · exact ⟨61680, hW _ (by simp [vars]), b, by funext z; rw [D_var2]; rfl⟩
+    · exact ⟨65280, hW _ (by simp [vars]), b, by funext z; rw [D_var3]; rfl⟩
+
+theorem rep_of_wire {S : Finset (BF 4)} {L : List Nat}
+    (hcov : ∀ f ∈ S, Triv f ∨ ∃ n ∈ L, norm f = D n) (hch : ChainFrom [] L)
+    {u : BF 4} (hu : IsWire S u) : Rep (vars ++ L) u := by
+  have hvars : ∀ x ∈ vars, x ∈ vars ++ L := fun x hx => List.mem_append_left _ hx
+  rcases hu with ha | hS
+  · exact rep_triv hvars (atom_triv ha)
+  · rcases hcov u hS with ht | ⟨n, hn, hnorm⟩
+    · exact rep_triv hvars ht
+    · have hne : n % 2 = 0 := (chain_props L [] (by simp) hch n hn).1
+      have h1 : norm u = norm (D n) := by rw [hnorm, norm_D hne]
+      refine Or.inr ⟨n, List.mem_append_right _ hn, ?_⟩
+      rcases norm_eq_cases h1 with e | e
+      · exact ⟨false, by rw [e]; funext z; simp⟩
+      · exact ⟨true, by rw [e]; funext z; simp⟩
+
+theorem inv_exists : ∀ S : Finset (BF 4), SL S → ∃ L, Inv S L := by
+  intro S hS
+  induction hS with
+  | empty => exact ⟨[], by simp, by simp [N], trivial⟩
+  | @step S op u v hS' hu hv ih =>
+    obtain ⟨L, hcov, hlen, hch⟩ := ih
+    have hW : ∀ w ∈ vars ++ L, w % 2 = 0 ∧ w < 65536 := by
+      intro w hw
+      rcases List.mem_append.1 hw with hw | hw
+      · exact vars_prop w hw
+      · exact chain_props L [] (by simp) hch w hw
+    have hru := rep_of_wire hcov hch hu
+    have hrv := rep_of_wire hcov hch hv
+    by_cases hT : Triv (fun z => op (u z) (v z))
+    · refine ⟨L, ?_, hlen.trans (N_le_insert _ _), hch⟩
+      intro f hf
+      rcases Finset.mem_insert.1 hf with rfl | hf
+      · exact Or.inl hT
+      · exact hcov f hf
+    · obtain ⟨c, hc, hcT⟩ := (step_cases hW op hru hrv).resolve_left hT
+      by_cases hold : ∃ n ∈ L, norm (fun z => op (u z) (v z)) = D n
+      · obtain ⟨n, hn, hnT⟩ := hold
+        refine ⟨L, ?_, hlen.trans (N_le_insert _ _), hch⟩
+        intro f hf
+        rcases Finset.mem_insert.1 hf with rfl | hf
+        · exact Or.inr ⟨n, hn, hnT⟩
+        · exact hcov f hf
+      · push Not at hold
+        have hcA : c ∈ allPairs (vars ++ L) := by
+          rcases hc with hc | hc
+          · exfalso
+            rcases List.mem_append.1 hc with hc | hc
+            · apply hT
+              apply triv_norm.1
+              rw [hcT]
+              simp only [vars, List.mem_cons, List.not_mem_nil, or_false] at hc
+              rcases hc with rfl | rfl | rfl | rfl
+              · rw [D_var0]; exact Or.inr ⟨0, false, by funext z; simp⟩
+              · rw [D_var1]; exact Or.inr ⟨1, false, by funext z; simp⟩
+              · rw [D_var2]; exact Or.inr ⟨2, false, by funext z; simp⟩
+              · rw [D_var3]; exact Or.inr ⟨3, false, by funext z; simp⟩
+            · exact hold c hc hcT
+          · exact hc
+        refine ⟨L ++ [c], ?_, ?_, ?_⟩
+        · intro f hf
+          rcases Finset.mem_insert.1 hf with rfl | hf
+          · exact Or.inr ⟨c, List.mem_append_right _ (List.mem_singleton_self c), hcT⟩
+          · rcases hcov f hf with h | ⟨n, hn, hnf⟩
+            · exact Or.inl h
+            · exact Or.inr ⟨n, List.mem_append_left _ hn, hnf⟩
+        · have := N_insert_new (S := S) hT (fun f hf hft hfe => by
+            rcases hcov f hf with h | ⟨n, hn, hnf⟩
+            · exact hft h
+            · exact hold n hn (hfe ▸ hnf))
+          simp only [List.length_append, List.length_singleton]
+          omega
+        · rw [chainFrom_snoc]
+          exact ⟨hch, by simpa using hcA⟩
+
+end Bridge
+
+
+theorem norm_oneBit4 : norm (oneBit 4) = D nf := by
+  funext z
+  revert z
+  decide +kernel
+
+/-- **The class bound.** A straight-line family containing sortedness of four bits has at least
+`5` non-trivial classes. -/
+theorem srt4_N (S : Finset (BF 4)) (hS : SL S) (hf : oneBit 4 ∈ S) : 5 ≤ N S := by
+  by_contra hlt
+  have hle : N S ≤ 4 := by omega
+  obtain ⟨L, hcov, hlen, hch⟩ := inv_exists S hS
+  have hnt : ¬Triv (oneBit 4) := by
+    rw [oneBit_eq_srtI]; exact srtI_not_triv (by norm_num) (by norm_num)
+  rcases hcov _ hf with h | ⟨n, hn, hnorm⟩
+  · exact hnt h
+  · have hp := chain_props L [] (by simp) hch n hn
+    have hnn : n = nf :=
+      D_inj hp.2 (by norm_num [nf]) (hnorm.symm.trans norm_oneBit4)
+    exact no_short_chain L hch (by omega) (hnn ▸ hn)
+
 end Check41
+
+open Cslib.Circuits
+
+/-- **`OneBitCheckerTarget 4`**: every `B₂` circuit checking sortedness of four one-bit keys has at
+least `2 * 4 - 3 = 5` gates. -/
+theorem oneBitCheckerTarget_four : OneBitCheckerTarget 4 := by
+  intro C h
+  have hw : oneBit (4 * 1) = C.program.wireFunction B2 (C.outputs 0) := by
+    funext x
+    rw [Bool.eq_iff_iff, ← sortedKeys_one_iff]
+    exact (h x).symm
+  have hnt : ¬Triv (oneBit (4 * 1)) := by
+    rw [oneBit_eq_srtI]; exact srtI_not_triv (by norm_num) (by norm_num)
+  have hmem : oneBit (4 * 1) ∈ gateSet C.program B2 := by
+    have := isWire_wireFunction C.program B2 (C.outputs 0)
+    rw [← hw] at this
+    exact this.resolve_left fun ha => hnt (atom_triv ha)
+  have h5 := Check41.srt4_N (gateSet C.program B2)
+    (sl_gateSet C.program B2 (fanInAtMost_two_full C.program)) hmem
+  have hc : (gateSet C.program B2).card ≤ C.size := by
+    simpa [gateSet] using (Finset.card_image_le (s := (Finset.univ : Finset (Fin C.size)))
+      (f := fun j => C.program.gateFunction B2 j))
+  have := (N_le_card _).trans hc
+  omega
+
 end SortVsCheck

@@ -7,37 +7,53 @@ public import Mathlib.Order.Interval.Finset.Fin
 public import Mathlib.Tactic.Linarith
 
 /-!
-# A feebly one-way linear permutation: forward `n + 1` gates, inverse `≥ 3n/2 - 3` gates
+# Feebly one-way linear permutations in `B₂`
 
-The function (`fwd n`), on `n` bits `x₀ … x_{n-1}`:
+Two explicit families of linear permutations of `{0,1}^n` with a machine-checked gap between
+the circuit size of the function and of its inverse. Basis: full binary basis `B₂`
+(`SortVsCheck.B2`), size = number of gates, worst-case inversion.
+
+## Family 1 (`fwd n`): ratio `3/2`
 
 * `y_k = x_k ⊕ x_{k+1}` for `k < n - 1`,
 * `y_{n-1} = x₀ ⊕ x_{n/2} ⊕ x_{n-1}`.
 
-It is a linear permutation of `{0,1}^n`. Its inverse (`inv n`) is
-`x_k = y_{n-1} ⊕ (y₀ ⊕ … ⊕ y_{n/2-1}) ⊕ (y_k ⊕ … ⊕ y_{n-2})`.
+Inverse (`inv n`): `x_k = y_{n-1} ⊕ (y₀ ⊕ … ⊕ y_{n/2-1}) ⊕ (y_k ⊕ … ⊕ y_{n-2})`.
 
-Results, all in the full binary basis `B₂` (`SortVsCheck.B2`), size = number of gates:
-
-* `exists_forward`: a circuit with at most `n + 1` gates computes `fwd n`;
+* `exists_forward`: at most `n + 1` gates compute `fwd n`;
 * `inverse_size_ge`: every circuit `G` with `G (fwd n x) = x` for all `x` has at least
   `2n - ⌊n/2⌋ - 3` gates;
-* `feebly_gap`: for `n ≥ 9` the inverse is strictly more expensive, and `2·|G| ≥ 3n - 6`,
-  so the ratio tends to `3/2`;
-* `exists_inverse`: the inverse has a circuit with `n - 1 + ⌊n/2⌋` gates, so the lower bound
-  is tight up to the additive constant `2` (and the ratio `3/2` cannot be improved for this
-  function);
-* `oneWay_worstCase`: the same statement in the `OneWaySecure` format with `ε = 1 - 2⁻ⁿ`
-  (worst case only);
-* `not_oneWay_half`: an attacker with `n - 1` gates inverts on at least half of the inputs, so
-  there is no average-case security at `ε < 1/2`.
+* `feebly_gap`: for `n ≥ 9` the inverse is strictly more expensive, and `2·|G| ≥ 3n - 6`.
 
-Lower-bound technique: class counting (`SortVsCheck.N`, technique T1 of `ATTEMPTS.md`).
-The rows of the inverse matrix form a chain: rows `c` and `c + 1` differ exactly in column `c`.
-Fixing `y_c := 0` therefore merges two output classes. While all rows have at least three
-ones, the first non-trivial gate of the circuit (a function of two inputs) is a third class,
-different from both, and it dies under the same restriction: two classes per fixed variable.
-When the rows get light we still lose one class per fixed variable.
+Not formalised: the inverse has a circuit with `n - 1 + ⌊n/2⌋` gates (compute `x_{n-1}` with
+`⌊n/2⌋` XORs, then `x_k = x_{k+1} ⊕ y_k`), so for this family `3/2` is the true ratio.
+
+## Family 2 (`spider n d`): ratio tending to `2`
+
+Root `0`; the vertices `1 … n-1` are cut into legs of length `d`; `y_v = x_v ⊕ x_{parent v}`,
+and `y_0 = x_0 ⊕ ⨁_legs (x_0 ⊕ x_{end of leg})`.
+
+* `exists_spider_forward`: at most `n + 1 + 2⌊(n-2)/d⌋` gates;
+* `spider_inverse_size_ge`: every inverter has at least `2n - d - 3` gates;
+* `spider_gap_sqrt` (`d = ⌊√n⌋`): forward `≤ n + 2√n + 5`, inverse `≥ 2n - √n - 3`;
+* `feebly_ratio_two`: for `n ≥ (5k+13)²`, `(2k-1)·|F| ≤ k·|G|`.
+
+## `OneWaySecure` format
+
+* `spider_isOneWay_worstCase`: `IsOneWay` with `ε = 1 - 2⁻ⁿ` (worst case only);
+* `fwd_not_oneWay_half`: an attacker with `n - 1` gates inverts `fwd n` on half of the inputs,
+  so there is no average-case security at any `ε < 1/2`.
+
+## Technique
+
+Class counting (`SortVsCheck.N`, technique T1 of `ATTEMPTS.md`). The rows of the inverse
+matrix form a `Chain`: all rows contain an anchor column, and for every other column `c` two
+rows differ exactly in `c`. Fixing `y_c := 0` therefore merges two output classes. While all
+rows have at least three ones, the first non-trivial gate of the circuit (a function of two
+inputs, one of which is not the anchor) is a third class, different from both, and it becomes
+trivial under the same restriction: two classes per fixed variable (`drop_two`). When rows get
+light we still lose one class per fixed variable (`drop_one`). Result (`chain_bound`):
+`n - 1 + k` classes if all rows have at least `k + 2` ones.
 -/
 
 @[expose] public section
@@ -1078,5 +1094,200 @@ theorem feebly_ratio_two (k n : ℕ) (hk : 1 ≤ k) (hn : (5 * k + 13) ^ 2 ≤ n
   have h3 : 2 * n ≤ G.size + s + 3 := by omega
   nlinarith [Nat.mul_le_mul_right s hsq, Nat.mul_le_mul_left (2 * k + 1) hs,
     Nat.mul_le_mul_left (k + 1) h3]
+
+/-! # The `OneWaySecure` format: what is true and what is not
+
+Both families are permutations, so "the attacker inverts at `x`" means `A (f x) = x`.
+
+* True (worst case only): no attacker below the inverse lower bound inverts on *all* inputs,
+  i.e. `OneWaySecure` holds with `ε = 1 - 2⁻ⁿ`.
+* False (average case): for `fwd n` an attacker with `n - 1` gates, fewer than the forward
+  circuit, inverts on exactly half of the inputs. So `OneWaySecure` fails for every `ε < 1/2`.
+-/
+
+/-- Worst-case inversion lower bound, restated in the `OneWaySecure` format: an attacker smaller
+than the bound `B` fails on at least one of the `2 ^ n` inputs. -/
+theorem oneWaySecure_of_inverse_bound {n : ℕ} (F : Circuit (fullSignature 2 Bool) n n)
+    (φ : (Fin n → Bool) → Fin n → Bool) (hF : ∀ x, F.eval B2 x = φ x)
+    (hinj : Function.Injective φ) (B S : ℕ)
+    (hB : ∀ G : Circuit (fullSignature 2 Bool) n n, (∀ x, G.eval B2 (φ x) = x) → B ≤ G.size)
+    (hS : S < B) : FineGrained.OneWaySecure B2 F S (1 - 1 / 2 ^ n) := by
+  intro A hA
+  have hex : ∃ x, ¬FineGrained.Inverts B2 F A x := by
+    by_contra hall
+    have hall' : ∀ x, FineGrained.Inverts B2 F A x := fun x =>
+      by_contra fun hx => hall ⟨x, hx⟩
+    have := hB A (fun x => by
+      have h := hall' x
+      unfold FineGrained.Inverts at h
+      simp only [hF] at h
+      exact hinj h)
+    omega
+  obtain ⟨x, hx⟩ := hex
+  have hsub : (Finset.univ.filter fun x => FineGrained.Inverts B2 F A x) ⊆
+      Finset.univ.erase x := by
+    intro t ht
+    rw [Finset.mem_erase]
+    refine ⟨?_, Finset.mem_univ _⟩
+    rintro rfl
+    exact hx (Finset.mem_filter.1 ht).2
+  have hcard := Finset.card_le_card hsub
+  rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fun,
+    Fintype.card_bool, Fintype.card_fin] at hcard
+  have hpos : 1 ≤ 2 ^ n := Nat.one_le_two_pow
+  have h1 : (Finset.univ.filter fun x => FineGrained.Inverts B2 F A x).card + 1 ≤ 2 ^ n := by
+    omega
+  have h2 : (((Finset.univ.filter fun x => FineGrained.Inverts B2 F A x).card : ℚ)) + 1 ≤ 2 ^ n := by
+    exact_mod_cast h1
+  have hne : (2 : ℚ) ^ n ≠ 0 := by positivity
+  have e : (1 - 1 / 2 ^ n : ℚ) * 2 ^ n = 2 ^ n - 1 := by
+    rw [sub_mul, one_mul, one_div, inv_mul_cancel₀ hne]
+  rw [e]
+  linarith
+
+/-- **The spider as a fine-grained one-way function, worst case.** Honest size
+`n + 1 + 2⌊(n-2)/d⌋`; every attacker with fewer than `2n - d - 3` gates fails on some input. -/
+theorem spider_isOneWay_worstCase (n d S : ℕ) (hd : 0 < d) (hS : S < 2 * n - d - 3) :
+    ∃ F : Circuit (fullSignature 2 Bool) n n, (∀ x, F.eval B2 x = spider n d x) ∧
+      FineGrained.IsOneWay B2 F (n + 1 + 2 * ((n - 2) / d)) S (1 - 1 / 2 ^ n) := by
+  obtain ⟨F, hF, hs⟩ := exists_spider_forward n d
+  exact ⟨F, hF, hs, oneWaySecure_of_inverse_bound F _ hF (spider_injective hd) _ S
+    (fun G hG => spider_inverse_size_ge hd G hG) hS⟩
+
+/-! ### The cheap attacker for `fwd n` -/
+
+/-- The attacker: guess `x_{n-1} := y_{n-1}`, then `x_k := x_{k+1} ⊕ y_k`. Written here through
+the true inverse: every output is off by the same bit `inv y (n-1) ⊕ y (n-1)`. -/
+def att (n : ℕ) (y : Fin n → Bool) : Fin n → Bool := fun k =>
+  xor (inv n y k) (xor (inv n y ⟨n - 1, by have := k.isLt; omega⟩)
+    (y ⟨n - 1, by have := k.isLt; omega⟩))
+
+theorem att_last {n : ℕ} (y : Fin n → Bool) (k : Fin n) (hk : k.val + 1 = n) :
+    att n y k = y k := by
+  have e : (⟨n - 1, by have := k.isLt; omega⟩ : Fin n) = k := Fin.ext (by simp; omega)
+  unfold att
+  rw [e]
+  cases inv n y k <;> cases y k <;> rfl
+
+theorem att_step {n : ℕ} (y : Fin n → Bool) (k : Fin n) (h : k.val + 1 < n) :
+    att n y k = xor (att n y ⟨k.val + 1, h⟩) (y k) := by
+  have h1 := congrFun (fwd_inv n y) k
+  simp only [fwd, h, dite_true] at h1
+  unfold att
+  rw [← h1]
+  change xor (inv n y k) (xor (inv n y ⟨n - 1, _⟩) (y ⟨n - 1, _⟩)) =
+    xor (xor (inv n y ⟨k.val + 1, h⟩) (xor (inv n y ⟨n - 1, _⟩) (y ⟨n - 1, _⟩)))
+      (xor (inv n y k) (inv n y ⟨k.val + 1, h⟩))
+  cases inv n y k <;> cases inv n y ⟨k.val + 1, h⟩ <;>
+    cases (xor (inv n y ⟨n - 1, by omega⟩) (y ⟨n - 1, by omega⟩)) <;> rfl
+
+theorem att_synth (n : ℕ) : ∀ t, t < n →
+    Synthesis B2 (inputs n)
+      {f | ∃ k : Fin n, n - 1 - t ≤ k.val ∧ f = fun y => att n y k} t
+  | 0, h0 => by
+    refine Synthesis.of_subset ?_
+    rintro f ⟨k, hk, rfl⟩
+    have hk' : k.val + 1 = n := by have := k.isLt; omega
+    refine ⟨k, ?_⟩
+    funext y
+    exact (att_last y k hk').symm
+  | t + 1, ht => by
+    have ih := att_synth n t (by omega)
+    let k0 : Fin n := ⟨n - 2 - t, by omega⟩
+    have hk0 : k0.val + 1 < n := by simp only [k0]; omega
+    have hstep : Synthesis B2 (inputs n ∪ {f | ∃ k : Fin n, n - 1 - t ≤ k.val ∧
+        f = fun y => att n y k}) {fun y => att n y k0} 1 := by
+      have e : (fun y => att n y k0) =
+          fun y : Fin n → Bool => xor (att n y ⟨k0.val + 1, hk0⟩) (y k0) := by
+        funext y; exact att_step y k0 hk0
+      rw [e]
+      exact ((Synthesis.of_mem (Or.inr ⟨⟨k0.val + 1, hk0⟩, by simp only [k0]; omega, rfl⟩)).full_binary
+        (Synthesis.of_mem (Or.inl ⟨k0, rfl⟩)) xor).mono subset_rfl subset_rfl (by omega)
+    refine (ih.comp hstep).mono subset_rfl ?_ le_rfl
+    rintro f ⟨k, hk, rfl⟩
+    by_cases hkk : k = k0
+    · exact Or.inr (by rw [hkk]; rfl)
+    · have hv : k.val ≠ k0.val := fun e => hkk (Fin.ext e)
+      simp only [k0] at hv
+      exact Or.inl ⟨k, by omega, rfl⟩
+
+theorem card_eq_half {n : ℕ} (i j : Fin n) (hij : i ≠ j) :
+    2 * (Finset.univ.filter fun x : Fin n → Bool => x i = x j).card = 2 ^ n := by
+  have hsplit := Finset.card_filter_add_card_filter_not
+    (s := (Finset.univ : Finset (Fin n → Bool))) (fun x => x i = x j)
+  rw [Finset.card_univ, Fintype.card_fun, Fintype.card_bool, Fintype.card_fin] at hsplit
+  have hb : (Finset.univ.filter fun x : Fin n → Bool => x i = x j).card =
+      (Finset.univ.filter fun x : Fin n → Bool => ¬x i = x j).card := by
+    refine Finset.card_bij (fun x _ => Function.update x i (!x i)) ?_ ?_ ?_
+    · intro x hx
+      have hx' := (Finset.mem_filter.1 hx).2
+      refine Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩
+      rw [Function.update_self, Function.update_of_ne (Ne.symm hij), ← hx']
+      cases x i <;> simp
+    · intro x _ x' _ e
+      funext t
+      by_cases ht : t = i
+      · have := congrFun e i
+        rw [Function.update_self, Function.update_self] at this
+        rw [ht]
+        revert this
+        cases x i <;> cases x' i <;> simp
+      · have := congrFun e t
+        rwa [Function.update_of_ne ht, Function.update_of_ne ht] at this
+    · intro x' hx'
+      have hx'' := (Finset.mem_filter.1 hx').2
+      refine ⟨Function.update x' i (!x' i), Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩, ?_⟩
+      · rw [Function.update_self, Function.update_of_ne (Ne.symm hij)]
+        revert hx''
+        cases x' i <;> cases x' j <;> simp
+      · funext t
+        by_cases ht : t = i
+        · rw [ht, Function.update_self, Function.update_self]; simp
+        · rw [Function.update_of_ne ht, Function.update_of_ne ht]
+  omega
+
+/-- **No average-case security.** For `n ≥ 2`, an attacker with `n - 1` gates (two fewer than
+the forward circuit of `exists_forward`) inverts `fwd n` on at least half of the inputs; hence
+`OneWaySecure` fails for every `ε < 1/2` as soon as the attacker budget is `n - 1`. -/
+theorem fwd_not_oneWay_half (n S : ℕ) (hn : 2 ≤ n) (hS : n - 1 ≤ S) (ε : ℚ) (hε : ε < 1 / 2)
+    (F : Circuit (fullSignature 2 Bool) n n) (hF : ∀ x, F.eval B2 x = fwd n x) :
+    ¬FineGrained.OneWaySecure B2 F S ε := by
+  intro hsec
+  have hsyn := att_synth n (n - 1) (by omega)
+  have hsyn' : Synthesis B2 (inputs n) (Set.range fun (k : Fin n) (y : Fin n → Bool) => att n y k)
+      (n - 1) := hsyn.mono subset_rfl (by rintro _ ⟨k, rfl⟩; exact ⟨k, by omega, rfl⟩) le_rfl
+  obtain ⟨A, hA, hAs⟩ := hsyn'.exists_circuit_outputs
+  have hle := hsec A (hAs.trans hS)
+  let i0 : Fin n := ⟨0, by omega⟩
+  let m : Fin n := ⟨n / 2, by omega⟩
+  let l : Fin n := ⟨n - 1, by omega⟩
+  have hne : i0 ≠ m := fun e => by
+    have := congrArg Fin.val e
+    simp only [i0, m] at this
+    omega
+  have hsub : (Finset.univ.filter fun x : Fin n → Bool => x i0 = x m) ⊆
+      Finset.univ.filter fun x => FineGrained.Inverts B2 F A x := by
+    intro x hx
+    have hx' := (Finset.mem_filter.1 hx).2
+    refine Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩
+    unfold FineGrained.Inverts
+    simp only [hF]
+    congr 1
+    have hAe : A.eval B2 (fwd n x) = att n (fwd n x) := hA (fwd n x)
+    rw [hAe]
+    funext k
+    have hl : fwd n x l = xor (xor (x i0) (x m)) (x l) := by
+      have hlt : ¬(n - 1 + 1 < n) := by omega
+      simp only [fwd, l, i0, m, hlt, ↓reduceDIte]
+    change xor (inv n (fwd n x) k) (xor (inv n (fwd n x) l) (fwd n x l)) = x k
+    rw [inv_fwd, hl, hx']
+    cases x k <;> cases x m <;> cases x l <;> rfl
+  have hc := Finset.card_le_card hsub
+  have hhalf := card_eq_half i0 m hne
+  have hpos : (0 : ℚ) < 2 ^ n := by positivity
+  have h1 : (2 : ℚ) ^ n ≤ 2 * ((Finset.univ.filter fun x => FineGrained.Inverts B2 F A x).card : ℚ) := by
+    have : 2 ^ n ≤ 2 * (Finset.univ.filter fun x => FineGrained.Inverts B2 F A x).card := by omega
+    exact_mod_cast this
+  nlinarith
 
 end SortVsCheck.Feebly
