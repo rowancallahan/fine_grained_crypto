@@ -3,7 +3,6 @@ resynthesis, verify, and write circuits/, best.jsonl (one line per cell) .
 
 usage: grid.py [resynth_seconds_per_cell] [max_N_for_resynth]"""
 import json, os, sys, time
-from multiprocessing import Pool
 from circ import Circ, simplify, verify
 import programs as P
 from resynth import resynth
@@ -57,16 +56,34 @@ def best_cell(args):
             'candidates': log, 'circuit': c.to_json(kind, n, w)}
 
 
+def run_cell_subprocess(job):
+    """resynthesis forks solver processes, so each cell runs in its own (non-daemon) process"""
+    import subprocess
+    kind, n, k, rs_secs, rs_maxN = job
+    r = subprocess.run([sys.executable, __file__, '--cell', kind, str(n), str(k), str(rs_secs), str(rs_maxN)],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-2000:]
+    return json.loads(r.stdout.strip().splitlines()[-1])
+
+
 def main():
+    if sys.argv[1:2] == ['--cell']:
+        kind, n, k, secs, mx = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5]), int(sys.argv[6])
+        print(json.dumps(best_cell((kind, n, k, secs, mx))))
+        return
     rs_secs = float(sys.argv[1]) if len(sys.argv) > 1 else 0
     rs_maxN = int(sys.argv[2]) if len(sys.argv) > 2 else 12
     jobs = [(kind, n, k, rs_secs, rs_maxN) for (n, k) in CELLS for kind in ('check', 'sort')]
     jobs.sort(key=lambda j: j[1] * j[2])
     os.makedirs(os.path.join(HERE, 'circuits'), exist_ok=True)
     out = open(os.path.join(HERE, os.environ.get('OUT', 'best.jsonl')), 'w')
-    with Pool(int(os.environ.get('POOL', 4))) as pool:
-        for r in pool.imap_unordered(best_cell, jobs):
-            json.dump(r['circuit'], open(os.path.join(HERE, 'circuits', f"{r['kind']}_{r['n']}_{r['k']}.json"), 'w'))
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(int(os.environ.get('POOL', 4))) as pool:
+        for r in pool.map(run_cell_subprocess, jobs):
+            fn = os.path.join(HERE, 'circuits', f"{r['kind']}_{r['n']}_{r['k']}.json")
+            old = json.load(open(fn)) if os.path.exists(fn) else None
+            if old is None or r['circuit']['size'] <= old['size']:
+                json.dump(r['circuit'], open(fn, 'w'))
             out.write(json.dumps({k: v for k, v in r.items() if k != 'circuit'}) + '\n'); out.flush()
             print(r['kind'], r['n'], r['k'], r['size'], r['verified'], r['note'], flush=True)
 
