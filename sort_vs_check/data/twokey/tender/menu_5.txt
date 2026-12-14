@@ -1,0 +1,159 @@
+10 79
+Z0=0
+c0 f f f f c0 f f f f
+Z0=1
+c1 f f f f c1 f f f f
+EQ0=x
+f f f f f v0 f f f f
+EQ0=a1
+v1 f f f f v1 f f f f
+EQ0=a2
+v2 f f f f v2 f f f f
+EQ0=a3
+v3 f f f f v3 f f f f
+EQ0=a4
+v4 f f f f v4 f f f f
+EQ0=b1
+v6 f f f f v6 f f f f
+EQ0=b2
+v7 f f f f v7 f f f f
+EQ0=b3
+v8 f f f f v8 f f f f
+EQ0=b4
+v9 f f f f v9 f f f f
+D0<-1
+v1 f f f f v6 f f f f
+Z1=0
+f c0 f f f f c0 f f f
+Z1=1
+f c1 f f f f c1 f f f
+EQ1=x
+f f f f f f v1 f f f
+EQ1=a0
+f v0 f f f f v0 f f f
+EQ1=a2
+f v2 f f f f v2 f f f
+EQ1=a3
+f v3 f f f f v3 f f f
+EQ1=a4
+f v4 f f f f v4 f f f
+EQ1=b0
+f v5 f f f f v5 f f f
+EQ1=b2
+f v7 f f f f v7 f f f
+EQ1=b3
+f v8 f f f f v8 f f f
+EQ1=b4
+f v9 f f f f v9 f f f
+D1<-0
+f v0 f f f f v5 f f f
+Dn1<-0
+f n0 f f f f n5 f f f
+D1<-2
+f v2 f f f f v7 f f f
+Z2=0
+f f c0 f f f f c0 f f
+Z2=1
+f f c1 f f f f c1 f f
+EQ2=x
+f f f f f f f v2 f f
+EQ2=a0
+f f v0 f f f f v0 f f
+EQ2=a1
+f f v1 f f f f v1 f f
+EQ2=a3
+f f v3 f f f f v3 f f
+EQ2=a4
+f f v4 f f f f v4 f f
+EQ2=b0
+f f v5 f f f f v5 f f
+EQ2=b1
+f f v6 f f f f v6 f f
+EQ2=b3
+f f v8 f f f f v8 f f
+EQ2=b4
+f f v9 f f f f v9 f f
+D2<-0
+f f v0 f f f f v5 f f
+Dn2<-0
+f f n0 f f f f n5 f f
+D2<-1
+f f v1 f f f f v6 f f
+Dn2<-1
+f f n1 f f f f n6 f f
+D2<-3
+f f v3 f f f f v8 f f
+Z3=0
+f f f c0 f f f f c0 f
+Z3=1
+f f f c1 f f f f c1 f
+EQ3=x
+f f f f f f f f v3 f
+EQ3=a0
+f f f v0 f f f f v0 f
+EQ3=a1
+f f f v1 f f f f v1 f
+EQ3=a2
+f f f v2 f f f f v2 f
+EQ3=a4
+f f f v4 f f f f v4 f
+EQ3=b0
+f f f v5 f f f f v5 f
+EQ3=b1
+f f f v6 f f f f v6 f
+EQ3=b2
+f f f v7 f f f f v7 f
+EQ3=b4
+f f f v9 f f f f v9 f
+D3<-0
+f f f v0 f f f f v5 f
+Dn3<-0
+f f f n0 f f f f n5 f
+D3<-1
+f f f v1 f f f f v6 f
+Dn3<-1
+f f f n1 f f f f n6 f
+D3<-2
+f f f v2 f f f f v7 f
+Dn3<-2
+f f f n2 f f f f n7 f
+D3<-4
+f f f v4 f f f f v9 f
+Z4=0
+f f f f c0 f f f f c0
+Z4=1
+f f f f c1 f f f f c1
+EQ4=x
+f f f f f f f f f v4
+EQ4=a0
+f f f f v0 f f f f v0
+EQ4=a1
+f f f f v1 f f f f v1
+EQ4=a2
+f f f f v2 f f f f v2
+EQ4=a3
+f f f f v3 f f f f v3
+EQ4=b0
+f f f f v5 f f f f v5
+EQ4=b1
+f f f f v6 f f f f v6
+EQ4=b2
+f f f f v7 f f f f v7
+EQ4=b3
+f f f f v8 f f f f v8
+D4<-0
+f f f f v0 f f f f v5
+Dn4<-0
+f f f f n0 f f f f n5
+D4<-1
+f f f f v1 f f f f v6
+Dn4<-1
+f f f f n1 f f f f n6
+D4<-2
+f f f f v2 f f f f v7
+Dn4<-2
+f f f f n2 f f f f n7
+D4<-3
+f f f f v3 f f f f v8
+Dn4<-3
+f f f f n3 f f f f n8

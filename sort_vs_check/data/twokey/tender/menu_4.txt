@@ -1,0 +1,103 @@
+8 51
+Z0=0
+c0 f f f c0 f f f
+Z0=1
+c1 f f f c1 f f f
+EQ0=x
+f f f f v0 f f f
+EQ0=a1
+v1 f f f v1 f f f
+EQ0=a2
+v2 f f f v2 f f f
+EQ0=a3
+v3 f f f v3 f f f
+EQ0=b1
+v5 f f f v5 f f f
+EQ0=b2
+v6 f f f v6 f f f
+EQ0=b3
+v7 f f f v7 f f f
+D0<-1
+v1 f f f v5 f f f
+Z1=0
+f c0 f f f c0 f f
+Z1=1
+f c1 f f f c1 f f
+EQ1=x
+f f f f f v1 f f
+EQ1=a0
+f v0 f f f v0 f f
+EQ1=a2
+f v2 f f f v2 f f
+EQ1=a3
+f v3 f f f v3 f f
+EQ1=b0
+f v4 f f f v4 f f
+EQ1=b2
+f v6 f f f v6 f f
+EQ1=b3
+f v7 f f f v7 f f
+D1<-0
+f v0 f f f v4 f f
+Dn1<-0
+f n0 f f f n4 f f
+D1<-2
+f v2 f f f v6 f f
+Z2=0
+f f c0 f f f c0 f
+Z2=1
+f f c1 f f f c1 f
+EQ2=x
+f f f f f f v2 f
+EQ2=a0
+f f v0 f f f v0 f
+EQ2=a1
+f f v1 f f f v1 f
+EQ2=a3
+f f v3 f f f v3 f
+EQ2=b0
+f f v4 f f f v4 f
+EQ2=b1
+f f v5 f f f v5 f
+EQ2=b3
+f f v7 f f f v7 f
+D2<-0
+f f v0 f f f v4 f
+Dn2<-0
+f f n0 f f f n4 f
+D2<-1
+f f v1 f f f v5 f
+Dn2<-1
+f f n1 f f f n5 f
+D2<-3
+f f v3 f f f v7 f
+Z3=0
+f f f c0 f f f c0
+Z3=1
+f f f c1 f f f c1
+EQ3=x
+f f f f f f f v3
+EQ3=a0
+f f f v0 f f f v0
+EQ3=a1
+f f f v1 f f f v1
+EQ3=a2
+f f f v2 f f f v2
+EQ3=b0
+f f f v4 f f f v4
+EQ3=b1
+f f f v5 f f f v5
+EQ3=b2
+f f f v6 f f f v6
+D3<-0
+f f f v0 f f f v4
+Dn3<-0
+f f f n0 f f f n4
+D3<-1
+f f f v1 f f f v5
+Dn3<-1
+f f f n1 f f f n5
+D3<-2
+f f f v2 f f f v6
+Dn3<-2
+f f f n2 f f f n6

@@ -1,0 +1,59 @@
+6 29
+Z0=0
+c0 f f c0 f f
+Z0=1
+c1 f f c1 f f
+EQ0=x
+f f f v0 f f
+EQ0=a1
+v1 f f v1 f f
+EQ0=a2
+v2 f f v2 f f
+EQ0=b1
+v4 f f v4 f f
+EQ0=b2
+v5 f f v5 f f
+D0<-1
+v1 f f v4 f f
+Z1=0
+f c0 f f c0 f
+Z1=1
+f c1 f f c1 f
+EQ1=x
+f f f f v1 f
+EQ1=a0
+f v0 f f v0 f
+EQ1=a2
+f v2 f f v2 f
+EQ1=b0
+f v3 f f v3 f
+EQ1=b2
+f v5 f f v5 f
+D1<-0
+f v0 f f v3 f
+Dn1<-0
+f n0 f f n3 f
+D1<-2
+f v2 f f v5 f
+Z2=0
+f f c0 f f c0
+Z2=1
+f f c1 f f c1
+EQ2=x
+f f f f f v2
+EQ2=a0
+f f v0 f f v0
+EQ2=a1
+f f v1 f f v1
+EQ2=b0
+f f v3 f f v3
+EQ2=b1
+f f v4 f f v4
+D2<-0
+f f v0 f f v3
+Dn2<-0
+f f n0 f f n3
+D2<-1
+f f v1 f f v4
+Dn2<-1
+f f n1 f f n4

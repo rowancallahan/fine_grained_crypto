@@ -1,0 +1,25 @@
+start_ls_3_lsI_D_Dn_s22_ripple.txt N0 18 max 8 min 3 cnt 1 C++ match True w=3 s=22 missing=0 N0=18 maxk=8 (x1) mink=3
+start_ls_3_lsI_Z_EQx_s21_prefix.txt N0 18 max 8 min 3 cnt 7 C++ match True w=3 s=21 missing=0 N0=18 maxk=8 (x7) mink=3
+start_ls_3_lsI_Z_s19_ripple.txt N0 17 max 7 min 3 cnt 7 C++ match True w=3 s=19 missing=0 N0=17 maxk=7 (x7) mink=3
+start_ls_3_lsI_Z_s24_ripple.txt N0 17 max 7 min 3 cnt 7 C++ match True w=3 s=24 missing=0 N0=17 maxk=7 (x7) mink=3
+start_ls_3_lsZ_w3_s19_ripple_5.txt N0 17 max 7 min 3 cnt 7 C++ match True w=3 s=19 missing=0 N0=17 maxk=7 (x7) mink=3
+start_ls_3_lsZ_w3_s28_ripple_6.txt N0 17 max 7 min 3 cnt 7 C++ match True w=3 s=28 missing=0 N0=17 maxk=7 (x7) mink=3
+start_ls_3_ls_w3_s19_ripple.txt N0 18 max 7 min 3 cnt 6 C++ match True w=3 s=19 missing=0 N0=18 maxk=7 (x6) mink=3
+start_ls_3_ls_w3_s19_ripple_t3.0.txt N0 17 max 7 min 3 cnt 7 C++ match True w=3 s=19 missing=0 N0=17 maxk=7 (x7) mink=3
+start_ls_3_ls_w3_s21_prefix_t1.5.txt N0 18 max 7 min 3 cnt 17 C++ match True w=3 s=21 missing=0 N0=18 maxk=7 (x17) mink=3
+start_ls_3_ls_w3_s24_ripple.txt N0 17 max 7 min 3 cnt 7 C++ match True w=3 s=24 missing=0 N0=17 maxk=7 (x7) mink=3
+start_ls_3_ls_w3_s26_ripple_t3.0.txt N0 18 max 7 min 3 cnt 7 C++ match True w=3 s=26 missing=0 N0=18 maxk=7 (x7) mink=3
+start_ls_3_ls_w3_s40_ripple_t1.5.txt N0 18 max 7 min 3 cnt 6 C++ match True w=3 s=40 missing=0 N0=18 maxk=7 (x6) mink=3
+start_ls_4_lsW4_Z_D_Dn_EQx_EQv_s26_ripple.txt N0 24 max 7 min 3 cnt 12 C++ match True w=4 s=26 missing=0 N0=24 maxk=7 (x12) mink=3
+start_ls_4_lsW4_Z_s26_ripple.txt N0 24 max 7 min 3 cnt 14 C++ match True w=4 s=26 missing=0 N0=24 maxk=7 (x14) mink=3
+start_ls_4_lsW4_Z_s34_prefix.txt N0 26 max 8 min 3 cnt 20 C++ match True w=4 s=34 missing=0 N0=26 maxk=8 (x20) mink=3
+start_mux_3.txt N0 28 max 10 min 3 cnt 11 C++ match True w=3 s=28 missing=0 N0=28 maxk=10 (x11) mink=3
+start_mux_4.txt N0 38 max 10 min 3 cnt 16 C++ match True w=4 s=38 missing=0 N0=38 maxk=10 (x16) mink=3
+start_mux_5.txt N0 48 max 10 min 3 cnt 21 C++ match True w=5 s=48 missing=0 N0=48 maxk=10 (x21) mink=3
+start_prefix_3.txt N0 19 max 8 min 6 cnt 16 C++ match True w=3 s=21 missing=0 N0=19 maxk=8 (x16) mink=6
+start_prefix_4.txt N0 27 max 8 min 6 cnt 32 C++ match True w=4 s=29 missing=0 N0=27 maxk=8 (x32) mink=6
+start_prefix_5.txt N0 35 max 8 min 6 cnt 53 C++ match True w=5 s=37 missing=0 N0=35 maxk=8 (x53) mink=6
+start_ripple_3.txt N0 19 max 7 min 4 cnt 12 C++ match True w=3 s=19 missing=0 N0=19 maxk=7 (x12) mink=4
+start_ripple_4.txt N0 26 max 7 min 4 cnt 17 C++ match True w=4 s=26 missing=0 N0=26 maxk=7 (x17) mink=4
+start_ripple_5.txt N0 33 max 7 min 4 cnt 22 C++ match True w=5 s=33 missing=0 N0=33 maxk=7 (x22) mink=4
+MISMATCH 0
