@@ -122,3 +122,14 @@ Not used: the sum trick kill(Z(j,0)) + kill(Z(j,1)) >= 13, layers j > 0 (no argu
 * Purely syntactic bound |R_j u O_j| >= 7: false in general (tight masked chains have R_j = n, O_j = n, 2n = 6 at the thin layers); only a SEMANTIC extra class (Lemma U / Lemma O) can give the 7th.
 * Static counting X u P u R cannot exceed 6 (THETA0, THETA1): the 7th death is always a class of C(c) outside X u R (data: thin families have 3..55 such classes).
 * "everything factors through g1 = x xor v": Fac is vacuous for XOR of a top with a non-literal v (E_g empty); this is why S2 only excludes AND/OR-type readers and the XOR case is handled by Lemma O instead.
+
+## 10. Where the argument uses that keys still have room (note for a 2^w vs n statement)
+
+* The only place width w' ≥ 2 enters is (L-II) = `last_two`: its hypotheses `hex` (a member not symmetric in the two free tops)
+  and `hx`/`hy` (dependence after one top is fixed) are witnessed by the SECOND output bit (`IsSort.low_dep`, `low_nonsym`),
+  i.e. by lower bits that can still separate two keys whose top bits tie. With w' = 1 (2^w' = 2 < n = 3) these witnesses are
+  missing and the one-bit bound is 3n − 3 total, not 2n + 1 per layer.
+* Sections 2–5 (THETA) use only the three top outputs (thresholds of the tops) and their dependence on all three tops; they do
+  not use lower bits. So the "buckets" hook is exactly (L-II): the extra kills come from the residual still having to sort
+  inside a top-bucket. At (3,2), (3,3) we have 2^w' ≥ 4 > 3 = n. Not examined: whether 2^w' > n (rather than w' ≥ 2) is the
+  right condition for n ≥ 4.
