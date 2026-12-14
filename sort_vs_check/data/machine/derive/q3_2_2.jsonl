@@ -1,0 +1,10 @@
+{"adj_all": true, "adj_any": true, "adj_count": 1, "any_pair": true, "check": true, "size": 12, "name": "batcher/generic"}
+{"adj_all": true, "adj_any": true, "adj_count": 1, "any_pair": true, "check": true, "size": 11, "name": "batcher/shared"}
+{"adj_all": true, "adj_any": true, "adj_count": 1, "any_pair": true, "check": true, "size": 11, "name": "batcher/msb1"}
+{"adj_all": true, "adj_any": true, "adj_count": 1, "any_pair": true, "check": true, "size": 11, "name": "batcher/msb2"}
+{"adj_all": true, "adj_any": true, "adj_count": 1, "any_pair": true, "check": true, "size": 17, "name": "batcher/lsbmux+mux"}
+{"adj_all": true, "adj_any": true, "adj_count": 1, "any_pair": true, "check": true, "size": 12, "name": "batcher/lsbborrow+xor"}
+{"adj_all": true, "adj_any": true, "adj_count": 1, "any_pair": true, "check": true, "size": 17, "name": "batcher/lsbborrow+mux"}
+{"adj_all": true, "adj_any": true, "adj_count": 1, "any_pair": true, "check": true, "size": 17, "name": "batcher/msbeq+mux"}
+{"adj_all": true, "adj_any": true, "adj_count": 1, "any_pair": true, "check": true, "size": 18, "name": "batcher/msbd+mux"}
+{"adj_all": false, "adj_any": false, "adj_count": 0, "any_pair": false, "check": false, "size": 9, "name": "batcher/box"}

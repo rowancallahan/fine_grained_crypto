@@ -1,0 +1,94 @@
+{"idx": 0, "name": "oddeven_transposition/generic", "size": 36, "derived": 16, "gain": 20, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 16, "g_id": 1}
+{"idx": 1, "name": "oddeven_transposition/shared", "size": 33, "derived": 15, "gain": 18, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 15, "g_id": 1}
+{"idx": 2, "name": "oddeven_transposition/msb1", "size": 33, "derived": 15, "gain": 18, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 15, "g_id": 1}
+{"idx": 3, "name": "oddeven_transposition/msb2", "size": 33, "derived": 16, "gain": 17, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 16, "g_id": 1}
+{"idx": 4, "name": "oddeven_transposition/lsbmux+mux", "size": 51, "derived": 17, "gain": 34, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 17, "g_id": 1}
+{"idx": 5, "name": "oddeven_transposition/lsbborrow+xor", "size": 36, "derived": 16, "gain": 20, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 16, "g_id": 1}
+{"idx": 6, "name": "oddeven_transposition/lsbborrow+mux", "size": 51, "derived": 17, "gain": 34, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 17, "g_id": 1}
+{"idx": 7, "name": "oddeven_transposition/msbeq+mux", "size": 51, "derived": 17, "gain": 34, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 17, "g_id": 1}
+{"idx": 8, "name": "oddeven_transposition/msbd+mux", "size": 54, "derived": 19, "gain": 35, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 19, "g_id": 1}
+{"idx": 9, "name": "oddeven_transposition/box", "size": 27, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 10, "name": "oddeven_transposition/mixed0", "size": 40, "derived": 17, "gain": 23, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 17, "g_id": 1}
+{"idx": 11, "name": "oddeven_transposition/mixed1", "size": 32, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 12, "name": "oddeven_transposition/mixed2", "size": 40, "derived": 17, "gain": 23, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 17, "g_id": 1}
+{"idx": 13, "name": "batcher/generic", "size": 36, "derived": 29, "gain": 7, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 29, "g_id": 2}
+{"idx": 14, "name": "batcher/shared", "size": 33, "derived": 27, "gain": 6, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 27, "g_id": 2}
+{"idx": 15, "name": "batcher/msb1", "size": 33, "derived": 27, "gain": 6, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 27, "g_id": 2}
+{"idx": 16, "name": "batcher/msb2", "size": 33, "derived": 28, "gain": 5, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 28, "g_id": 2}
+{"idx": 17, "name": "batcher/lsbmux+mux", "size": 51, "derived": 35, "gain": 16, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 35, "g_id": 2}
+{"idx": 18, "name": "batcher/lsbborrow+xor", "size": 36, "derived": 29, "gain": 7, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 29, "g_id": 2}
+{"idx": 19, "name": "batcher/lsbborrow+mux", "size": 51, "derived": 35, "gain": 16, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 35, "g_id": 2}
+{"idx": 20, "name": "batcher/msbeq+mux", "size": 51, "derived": 35, "gain": 16, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 35, "g_id": 2}
+{"idx": 21, "name": "batcher/msbd+mux", "size": 54, "derived": 38, "gain": 16, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 38, "g_id": 2}
+{"idx": 22, "name": "batcher/box", "size": 27, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 23, "name": "batcher/mixed0", "size": 40, "derived": 33, "gain": 7, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 33, "g_id": 2}
+{"idx": 24, "name": "batcher/mixed1", "size": 34, "derived": 29, "gain": 5, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 29, "g_id": 2}
+{"idx": 25, "name": "batcher/mixed2", "size": 37, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 26, "name": "mergesort-oddeven-half/generic", "size": 36, "derived": 16, "gain": 20, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 16, "g_id": 1}
+{"idx": 27, "name": "mergesort-oddeven-half/shared", "size": 33, "derived": 15, "gain": 18, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 15, "g_id": 1}
+{"idx": 28, "name": "mergesort-oddeven-half/msb1", "size": 33, "derived": 15, "gain": 18, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 15, "g_id": 1}
+{"idx": 29, "name": "mergesort-oddeven-half/msb2", "size": 33, "derived": 16, "gain": 17, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 16, "g_id": 1}
+{"idx": 30, "name": "mergesort-oddeven-half/lsbmux+mux", "size": 51, "derived": 17, "gain": 34, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 17, "g_id": 1}
+{"idx": 31, "name": "mergesort-oddeven-half/lsbborrow+xor", "size": 36, "derived": 16, "gain": 20, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 16, "g_id": 1}
+{"idx": 32, "name": "mergesort-oddeven-half/lsbborrow+mux", "size": 51, "derived": 17, "gain": 34, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 17, "g_id": 1}
+{"idx": 33, "name": "mergesort-oddeven-half/msbeq+mux", "size": 51, "derived": 17, "gain": 34, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 17, "g_id": 1}
+{"idx": 34, "name": "mergesort-oddeven-half/msbd+mux", "size": 54, "derived": 19, "gain": 35, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 19, "g_id": 1}
+{"idx": 35, "name": "mergesort-oddeven-half/box", "size": 27, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 36, "name": "mergesort-oddeven-half/mixed0", "size": 35, "derived": 16, "gain": 19, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 16, "g_id": 1}
+{"idx": 37, "name": "mergesort-oddeven-half/mixed1", "size": 34, "derived": 15, "gain": 19, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 15, "g_id": 1}
+{"idx": 38, "name": "mergesort-oddeven-half/mixed2", "size": 40, "derived": 18, "gain": 22, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 18, "g_id": 1}
+{"idx": 39, "name": "mergesort-insertion-half/generic", "size": 36, "derived": 16, "gain": 20, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 16, "g_id": 1}
+{"idx": 40, "name": "mergesort-insertion-half/shared", "size": 33, "derived": 15, "gain": 18, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 15, "g_id": 1}
+{"idx": 41, "name": "mergesort-insertion-half/msb1", "size": 33, "derived": 15, "gain": 18, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 15, "g_id": 1}
+{"idx": 42, "name": "mergesort-insertion-half/msb2", "size": 33, "derived": 16, "gain": 17, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 16, "g_id": 1}
+{"idx": 43, "name": "mergesort-insertion-half/lsbmux+mux", "size": 51, "derived": 17, "gain": 34, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 17, "g_id": 1}
+{"idx": 44, "name": "mergesort-insertion-half/lsbborrow+xor", "size": 36, "derived": 16, "gain": 20, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 16, "g_id": 1}
+{"idx": 45, "name": "mergesort-insertion-half/lsbborrow+mux", "size": 51, "derived": 17, "gain": 34, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 17, "g_id": 1}
+{"idx": 46, "name": "mergesort-insertion-half/msbeq+mux", "size": 51, "derived": 17, "gain": 34, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 17, "g_id": 1}
+{"idx": 47, "name": "mergesort-insertion-half/msbd+mux", "size": 54, "derived": 19, "gain": 35, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 19, "g_id": 1}
+{"idx": 48, "name": "mergesort-insertion-half/mixed0", "size": 38, "derived": 17, "gain": 21, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 17, "g_id": 1}
+{"idx": 49, "name": "mergesort-insertion-half/mixed1", "size": 40, "derived": 18, "gain": 22, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 18, "g_id": 1}
+{"idx": 50, "name": "mergesort-insertion-half/mixed2", "size": 41, "derived": 17, "gain": 24, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 17, "g_id": 1}
+{"idx": 51, "name": "random1/generic", "size": 36, "derived": 29, "gain": 7, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 29, "g_id": 2}
+{"idx": 52, "name": "random1/shared", "size": 33, "derived": 27, "gain": 6, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 27, "g_id": 2}
+{"idx": 53, "name": "random1/msb1", "size": 33, "derived": 27, "gain": 6, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 27, "g_id": 2}
+{"idx": 54, "name": "random1/msb2", "size": 33, "derived": 28, "gain": 5, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 28, "g_id": 2}
+{"idx": 55, "name": "random1/lsbmux+mux", "size": 51, "derived": 35, "gain": 16, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 35, "g_id": 2}
+{"idx": 56, "name": "random1/lsbborrow+xor", "size": 36, "derived": 29, "gain": 7, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 29, "g_id": 2}
+{"idx": 57, "name": "random1/lsbborrow+mux", "size": 51, "derived": 35, "gain": 16, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 35, "g_id": 2}
+{"idx": 58, "name": "random1/msbeq+mux", "size": 51, "derived": 35, "gain": 16, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 35, "g_id": 2}
+{"idx": 59, "name": "random1/msbd+mux", "size": 54, "derived": 38, "gain": 16, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 38, "g_id": 2}
+{"idx": 60, "name": "random1/box", "size": 27, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 61, "name": "random1/mixed0", "size": 40, "derived": 34, "gain": 6, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 34, "g_id": 2}
+{"idx": 62, "name": "random1/mixed1", "size": 38, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 63, "name": "random1/mixed2", "size": 47, "derived": 31, "gain": 16, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 31, "g_id": 2}
+{"idx": 64, "name": "random4/generic", "size": 36, "derived": 29, "gain": 7, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 29, "g_id": 2}
+{"idx": 65, "name": "random4/shared", "size": 33, "derived": 27, "gain": 6, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 27, "g_id": 2}
+{"idx": 66, "name": "random4/msb1", "size": 33, "derived": 27, "gain": 6, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 27, "g_id": 2}
+{"idx": 67, "name": "random4/msb2", "size": 33, "derived": 28, "gain": 5, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 28, "g_id": 2}
+{"idx": 68, "name": "random4/lsbmux+mux", "size": 51, "derived": 35, "gain": 16, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 35, "g_id": 2}
+{"idx": 69, "name": "random4/lsbborrow+xor", "size": 36, "derived": 29, "gain": 7, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 29, "g_id": 2}
+{"idx": 70, "name": "random4/lsbborrow+mux", "size": 51, "derived": 35, "gain": 16, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 35, "g_id": 2}
+{"idx": 71, "name": "random4/msbeq+mux", "size": 51, "derived": 35, "gain": 16, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 35, "g_id": 2}
+{"idx": 72, "name": "random4/msbd+mux", "size": 54, "derived": 38, "gain": 16, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 38, "g_id": 2}
+{"idx": 73, "name": "random4/box", "size": 27, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 74, "name": "random4/mixed0", "size": 33, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 75, "name": "random4/mixed1", "size": 39, "derived": 29, "gain": 10, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 29, "g_id": 2}
+{"idx": 76, "name": "random4/mixed2", "size": 31, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 77, "name": "random5/generic", "size": 36, "derived": 29, "gain": 7, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 29, "g_id": 2}
+{"idx": 78, "name": "random5/shared", "size": 33, "derived": 27, "gain": 6, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 27, "g_id": 2}
+{"idx": 79, "name": "random5/msb1", "size": 33, "derived": 27, "gain": 6, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 27, "g_id": 2}
+{"idx": 80, "name": "random5/msb2", "size": 33, "derived": 28, "gain": 5, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 28, "g_id": 2}
+{"idx": 81, "name": "random5/lsbmux+mux", "size": 51, "derived": 35, "gain": 16, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 35, "g_id": 2}
+{"idx": 82, "name": "random5/lsbborrow+xor", "size": 36, "derived": 29, "gain": 7, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 29, "g_id": 2}
+{"idx": 83, "name": "random5/lsbborrow+mux", "size": 51, "derived": 35, "gain": 16, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 35, "g_id": 2}
+{"idx": 84, "name": "random5/msbeq+mux", "size": 51, "derived": 35, "gain": 16, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 35, "g_id": 2}
+{"idx": 85, "name": "random5/msbd+mux", "size": 54, "derived": 38, "gain": 16, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 38, "g_id": 2}
+{"idx": 86, "name": "random5/box", "size": 27, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 87, "name": "random5/mixed0", "size": 40, "derived": 33, "gain": 7, "g": 2, "transform": [[0, 1, 2], 0], "derived_id": 33, "g_id": 2}
+{"idx": 88, "name": "random5/mixed1", "size": 37, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 89, "name": "random5/mixed2", "size": 43, "derived": null, "gain": null, "g": null, "transform": null, "derived_id": null, "g_id": null}
+{"idx": 90, "name": "random6/mixed0", "size": 38, "derived": 19, "gain": 19, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 19, "g_id": 1}
+{"idx": 91, "name": "random6/mixed1", "size": 39, "derived": 18, "gain": 21, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 18, "g_id": 1}
+{"idx": 92, "name": "random6/mixed2", "size": 39, "derived": 15, "gain": 24, "g": 1, "transform": [[0, 1, 2], 0], "derived_id": 15, "g_id": 1}
+{"idx": 93, "name": "ranksort", "size": 60, "derived": 11, "gain": 49, "g": 0, "transform": [[0, 1, 2], 0], "derived_id": 11, "g_id": 0}

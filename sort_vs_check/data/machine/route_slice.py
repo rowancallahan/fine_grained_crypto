@@ -54,3 +54,21 @@ if __name__ == '__main__':
     n = int(sys.argv[1])
     for code in sys.argv[2:]:
         r = slice_min(n, code); print(json.dumps(r)); open('route_slice_results.jsonl', 'a').write(json.dumps(r) + '\n')
+
+
+def slice_down(n, code_name, start, cap=120):
+    """SAT downward from `start`: returns list of (s, status)."""
+    global route
+    import types
+    res = []
+    # reuse slice_min's row construction by a tiny monkeypatch of the size loop
+    orig = route.synth
+    s_iter = iter(range(start, 0, -1))
+    def fake(N, rows, T, s, cap_):
+        return orig(N, rows, T, next(s_iter), cap_)
+    route.synth = fake
+    try:
+        r = slice_min(n, code_name, cap, smax=start + 1)   # loop var s only used for bookkeeping
+    finally:
+        route.synth = orig
+    return r

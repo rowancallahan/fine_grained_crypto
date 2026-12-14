@@ -487,6 +487,71 @@ def report():
     open(os.path.join(HERE, 'derive.md'), 'w').write('\n'.join(L) + '\n')
 
 
+# ---------------------------------------------------------------- Q2 extension: g = 3, 4 by SAT
+def sat_extra(K, Ctab, size, g, timeout=None):
+    """Is Ctab (or complement) a function of <= g extra gates over wires whose total cone cost
+    stays <= size-1-g?  wires are restricted to pc <= size-1-g.  Returns (cost, g) or None.
+    (heuristic w.r.t. the cone: the solver's wire choice is not cost-aware; cost verified after.)"""
+    import exact
+    N = K.Nn
+    cap = size - 1 - g
+    W = [i for i in range(len(K.tab)) if K.pc[i] <= cap]
+    rows = []
+    for x in range(1 << N):
+        v = 0
+        for b, i in enumerate(W):
+            if (K.tab[i] >> x) & 1: v |= 1 << b
+        rows.append(v)
+    T = [[(Ctab >> x) & 1 for x in range(1 << N)]]
+    r = exact.synth(len(W), rows, T, g, timeout)
+    if r[0] != 'SAT': return None
+    gates = r[1]
+    used = set()
+    for a, b, _ in gates:
+        for u in (a, b):
+            if u < len(W): used.add(W[u])
+    cone = 0
+    for u in used: cone |= K.cone[u]
+    cost = pc(cone) + g
+    return (cost, g) if cost <= size - 1 else None
+
+
+def q2x_one(args):
+    idx, name, gates, outputs, n, w, gmax = args
+    c = Circ(n * w, gates, outputs)
+    K = sorter_classes(c)
+    S = len(gates)
+    out = dict(idx=idx, name=name, size=S, found=None)
+    for g in range(3, gmax + 1):
+        targets = TARGETS[(n, w)]
+        items = list(targets.items()) if g == 3 else [(t, v) for t, v in targets.items() if v[0] == tuple(range(n)) and v[1] == 0]
+        for cT, (perm, neg) in items:
+            r = sat_extra(K, cT, S, g)
+            if r:
+                out['found'] = dict(cost=r[0], g=g, perm=list(perm), neg=neg, gain=S - r[0]); return out
+    return out
+
+
+def run_q2x(cells, gmax=4, procs=2):
+    import multiprocessing as mp
+    for (n, w) in cells:
+        mask = (1 << (1 << (n * w))) - 1
+        d = {}
+        for perm in itertools.permutations(range(n)):
+            for neg in range(1 << n):
+                T = target_T(n, w, perm, neg)
+                d.setdefault(T ^ mask if T & 1 else T, (perm, neg))
+        TARGETS[(n, w)] = d
+        pop = load_pop(n, w)
+        base = _load('q2', n, w)
+        jobs = [(i, nm, c.gates, c.outputs, n, w, gmax) for i, (nm, c) in enumerate(pop) if base[i]['derived'] is None]
+        with mp.get_context('fork').Pool(procs) as pool:
+            rows = pool.map(q2x_one, jobs, chunksize=1)
+        with open(os.path.join(OUT, 'q2x_%d_%d.jsonl' % (n, w)), 'w') as f:
+            for r in rows: f.write(json.dumps(r) + '\n')
+        print('q2x', n, w, len(rows), 'found', sum(1 for r in rows if r['found']), flush=True)
+
+
 def parse_cells(args, default):
     return [tuple(int(v) for v in a.split(',')) for a in args] or default
 
@@ -497,6 +562,8 @@ if __name__ == '__main__':
         run_q1(parse_cells(sys.argv[2:], [(2, 2), (2, 3), (3, 2), (4, 2), (3, 3)]), int(os.environ.get('LEVEL', '1')))
     elif cmd == 'q2':
         run_q2(parse_cells(sys.argv[2:], [(2, 2), (2, 3), (3, 1), (3, 2), (4, 1)]))
+    elif cmd == 'q2x':
+        run_q2x(parse_cells(sys.argv[2:], [(3, 2), (4, 1)]))
     elif cmd == 'report':
         report()
     elif cmd == 'q3':
