@@ -1409,3 +1409,6 @@ chunk 7840 RESULT n=3 w=2 B=12 nodes=334578 found=0 best=-1 splitcount=38630 tim
 chunk 7850 RESULT n=3 w=2 B=12 nodes=770385 found=0 best=-1 splitcount=38630 time=6.08s
 chunk 7848 RESULT n=3 w=2 B=12 nodes=724583 found=0 best=-1 splitcount=38630 time=7.30s
 chunk 7849 RESULT n=3 w=2 B=12 nodes=782617 found=0 best=-1 splitcount=38630 time=8.12s
+chunk 7851 RESULT n=3 w=2 B=12 nodes=801255 found=0 best=-1 splitcount=38630 time=8.46s
+chunk 7852 RESULT n=3 w=2 B=12 nodes=735520 found=0 best=-1 splitcount=38630 time=7.88s
+chunk 7853 RESULT n=3 w=2 B=12 nodes=772922 found=0 best=-1 splitcount=38630 time=7.74s
