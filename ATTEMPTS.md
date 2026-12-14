@@ -193,3 +193,9 @@ Carmosino–Dang–Jackman (arXiv 2602.17942, 2604.23958); Kulikov–Pechenev–
   circuit lower bound. Realistic next absolute target: ~3nw (conjecture: zeroing a block x loses at least the cost of the
   functions of x alone; no counterexample, no proof).
 - Alternative not needing absolute bounds: a size-DEcreasing transformation sorter → checker (current reduction adds 2nw−1).
+
+## Note on the one-way-gap target (2026-12-14)
+
+User's target: forward cost s, inversion cost ≥ 2^400 · s at ≥ 1024-bit inputs. This is a CONSTANT-factor gap (or a
+fixed-size statement), so it does NOT imply P ≠ NP; only a super-polynomially growing gap would. The obstacle is proof
+technique: best proved B2 lower bounds for explicit functions are ≈ 3.1 gates per input bit. Not known to be impossible.
