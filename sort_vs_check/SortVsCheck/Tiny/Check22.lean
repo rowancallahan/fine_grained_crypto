@@ -376,8 +376,8 @@ theorem E_atom (p : Fin (2 * 2)) : Atom (fun y => E y p) := by
   · by_cases h1 : p.val = 1
     · exact Or.inl ⟨true, by funext y; simp [h1]⟩
     · by_cases h2 : p.val = 2
-      · exact Or.inr ⟨1, by funext y; simp [h0, h1, h2]⟩
-      · exact Or.inr ⟨2, by funext y; simp [h0, h1, h2]⟩
+      · exact Or.inr ⟨1, by funext y; simp [h2]⟩
+      · exact Or.inr ⟨2, by funext y; simp [h2]⟩
 
 theorem F_restrict : precomp E (precomp (upd (1 : Fin (2 * 2)) true) F) = tbl 212 := by
   have key : ∀ y0 y1 y2 : Bool,
