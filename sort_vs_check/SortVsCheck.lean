@@ -28,3 +28,4 @@ public import SortVsCheck.Tiny.AverageId
 public import SortVsCheck.Tiny.Lifting
 public import SortVsCheck.Tiny.Check22
 public import SortVsCheck.Relative
+public import SortVsCheck.Tiny.Sort22

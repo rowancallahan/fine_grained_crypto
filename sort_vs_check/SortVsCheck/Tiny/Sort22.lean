@@ -309,4 +309,105 @@ theorem check_F2G2 : Check F2 G2 := by
 theorem check_G2F2 : Check G2 F2 := by
   unfold Check F2 G2 sel4 sel5 sel6 mk2; decide +kernel
 
+theorem mem_of_wire {S : Finset (BF 4)} {W : Bool → Bool → Bool → Bool → Bool}
+    (h : IsWire S (ofB W)) (hW : ¬TwoVar W) : ofB W ∈ S :=
+  h.resolve_left fun a => hW (triv_twoVar (atom_triv a))
+
+theorem r_min_a0 : ∀ z : Fin (2 * 2) → Bool,
+    sort2 2 (upd (pos 0 0) false z) (pos 0 1) = F1 (z 0) (z 1) (z 2) (z 3) := by
+  decide +kernel
+theorem r_max_a0 : ∀ z : Fin (2 * 2) → Bool,
+    sort2 2 (upd (pos 0 0) false z) (pos 1 1) = G1 (z 0) (z 1) (z 2) (z 3) := by
+  decide +kernel
+theorem r_min_b0 : ∀ z : Fin (2 * 2) → Bool,
+    sort2 2 (upd (pos 1 0) false z) (pos 0 1) = F2 (z 0) (z 1) (z 2) (z 3) := by
+  decide +kernel
+theorem r_max_b0 : ∀ z : Fin (2 * 2) → Bool,
+    sort2 2 (upd (pos 1 0) false z) (pos 1 1) = G2 (z 0) (z 1) (z 2) (z 3) := by
+  decide +kernel
+
+theorem top_min : ∀ z : Fin (2 * 2) → Bool,
+    sort2 2 z (pos 0 0) = (z (pos 0 0) && z (pos 1 0)) := by decide +kernel
+theorem top_max : ∀ z : Fin (2 * 2) → Bool,
+    sort2 2 z (pos 1 0) = (z (pos 0 0) || z (pos 1 0)) := by decide +kernel
+
+theorem min1_not_sym :
+    ¬Sym2 (pos 0 0 : Fin (2 * 2)) (pos 1 0) (fun z => sort2 2 z (pos 0 1)) := by
+  unfold Sym2; decide +kernel
+
+
+/-- **Two 2-bit keys: at least seven classes.** -/
+theorem sort22_N (S : Finset (BF (2 * 2))) (hS : SL S)
+    (hW : ∀ p, IsWire S (fun z => sort2 2 z p)) : 7 ≤ N S := by
+  have hxy : (pos 0 0 : Fin (2 * 2)) ≠ pos 1 0 := by decide +kernel
+  have hm : (fun z : Fin (2 * 2) → Bool => z (pos 0 0) && z (pos 1 0)) ∈ S := by
+    have := hW (pos 0 0)
+    rw [funext top_min] at this
+    exact this.resolve_left fun h => and_not_triv' hxy (atom_triv h)
+  have hM : (fun z : Fin (2 * 2) → Bool => z (pos 0 0) || z (pos 1 0)) ∈ S := by
+    have := hW (pos 1 0)
+    rw [funext top_max] at this
+    exact this.resolve_left fun h => or_not_triv' hxy (atom_triv h)
+  set o : BF (2 * 2) := fun z => sort2 2 z (pos 0 1) with ho
+  have hoT : ¬Triv o := by
+    intro hT
+    have := triv_cmp (upd (pos 0 0) false) (upd_atom (pos 0 0) false) hT
+    have e : precomp (upd (pos 0 0) false) o = ofB F1 := funext r_min_a0
+    rw [e] at this
+    exact F1_not (triv_twoVar this)
+  have hoS : o ∈ S := (hW (pos 0 1)).resolve_left fun h => hoT (atom_triv h)
+  obtain ⟨g, hg, hgT, hgP, t, ht, hgc⟩ :=
+    first_bad hS (Sym2 (pos 0 0) (pos 1 0)) (fun _ _ => rfl) sym2_op ⟨o, hoS, hoT, min1_not_sym⟩
+  have ht' : t = pos 0 0 ∨ t = pos 1 0 := by
+    by_contra h
+    simp only [not_or] at h
+    exact ht fun z => by
+      change z (Equiv.swap (pos 0 0) (pos 1 0) t) = z t
+      rw [Equiv.swap_apply_of_ne_of_ne h.1 h.2]
+  have hA := stepA hxy ht' hm hM hg hgT hgP (hgc false)
+  have hS' := sl_cmp _ (upd_atom t false) hS
+  have hW' : ∀ p, IsWire (S.image (precomp (upd t false))) (precomp (upd t false)
+      (fun z => sort2 2 z p)) := fun p => isWire_cmp _ (upd_atom t false) (hW p)
+  rcases ht' with rfl | rfl
+  · have e1 : precomp (upd (pos 0 0) false) (fun z => sort2 2 z (pos 0 1)) = ofB F1 :=
+      funext r_min_a0
+    have e2 : precomp (upd (pos 0 0) false) (fun z => sort2 2 z (pos 1 1)) = ofB G1 :=
+      funext r_max_a0
+    have h1 := hW' (pos 0 1)
+    have h2 := hW' (pos 1 1)
+    rw [e1] at h1
+    rw [e2] at h2
+    have := four_le_N hS' F1 G1 (mem_of_wire h1 F1_not) (mem_of_wire h2 G1_not) FG1_ne F1_not
+      G1_not check_F1G1 check_G1F1
+    omega
+  · have e1 : precomp (upd (pos 1 0) false) (fun z => sort2 2 z (pos 0 1)) = ofB F2 :=
+      funext r_min_b0
+    have e2 : precomp (upd (pos 1 0) false) (fun z => sort2 2 z (pos 1 1)) = ofB G2 :=
+      funext r_max_b0
+    have h1 := hW' (pos 0 1)
+    have h2 := hW' (pos 1 1)
+    rw [e1] at h1
+    rw [e2] at h2
+    have := four_le_N hS' F2 G2 (mem_of_wire h1 F2_not) (mem_of_wire h2 G2_not) FG2_ne F2_not
+      G2_not check_F2G2 check_G2F2
+    omega
+
+
+/-- **Sorting two 2-bit keys needs at least 7 gates** in `B₂`. -/
+theorem sort22_ge_seven (C : Circuit (fullSignature 2 Bool) (2 * 2) (2 * 2)) (h : Sorts B2 C) :
+    7 ≤ C.size := by
+  have hb := sort22_N (gateSet C.program B2) (sl_gateSet C.program B2 (fanInAtMost_two_full C.program))
+    (by
+      intro p
+      have e : (fun z => sort2 2 z p) = C.program.wireFunction B2 (C.outputs p) := by
+        funext z
+        rw [← h.eval_eq_sort2 z]
+        rfl
+      rw [e]
+      exact isWire_wireFunction _ _ _)
+  have hc : (gateSet C.program B2).card ≤ C.size := by
+    simpa [gateSet] using (Finset.card_image_le (s := (Finset.univ : Finset (Fin C.size)))
+      (f := fun j => C.program.gateFunction B2 j))
+  exact hb.trans ((N_le_card _).trans hc)
+
 end SortVsCheck

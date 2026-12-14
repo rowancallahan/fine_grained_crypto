@@ -3,7 +3,7 @@ NS = range(2, 9); KS = [1, 2, 3, 4, 8]
 COMP = {2: 1, 3: 3, 4: 5, 5: 9, 6: 12, 7: 16, 8: 19, 9: 25, 10: 29, 11: 35, 12: 39, 13: 45, 14: 51, 15: 56, 16: 60, 17: 71, 18: 77, 19: 85, 20: 91}  # n>8: best known          # optimal comparator counts
 SAT = {  # (kind,n,k): (lower, upper) from SAT search; lower = last UNSAT + 1
     ('check',2,2): (5,5), ('check',3,1): (3,3), ('check',2,1): (1,1), ('check',4,1): (5,5), ('check',5,1): (7,7), ('check',2,3): (9,9), ('check',3,2): (8,10),
-    ('sort',2,2): (9,9), ('sort',3,1): (6,6), ('sort',4,1): (10,10), ('sort',5,1): (11,16), ('sort',2,3): (11,18)}
+    ('sort',2,2): (9,9),  # Lean-proved lower bound: 7 ('sort',3,1): (6,6), ('sort',4,1): (10,10), ('sort',5,1): (11,16), ('sort',2,3): (11,18)}
 def bounds(kind, n, k):
     if kind == 'check':
         lo, up = n*k - 1, (n-1)*(4*k-3) + (n-2)        # essential inputs / Lean exists_checker_B2
