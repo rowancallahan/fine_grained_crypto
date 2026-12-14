@@ -77,3 +77,8 @@ chunk 22937 RESULT n=3 w=2 B=12 nodes=96188 found=0 best=-1 splitcount=38630 tim
 chunk 22935 RESULT n=3 w=2 B=12 nodes=91864 found=0 best=-1 splitcount=38630 time=1.11s
 chunk 22938 RESULT n=3 w=2 B=12 nodes=82120 found=0 best=-1 splitcount=38630 time=0.89s
 chunk 22940 RESULT n=3 w=2 B=12 nodes=260236 found=0 best=-1 splitcount=38630 time=4.08s
+chunk 22939 RESULT n=3 w=2 B=12 nodes=303613 found=0 best=-1 splitcount=38630 time=5.09s
+chunk 22941 RESULT n=3 w=2 B=12 nodes=299971 found=0 best=-1 splitcount=38630 time=5.16s
+chunk 22943 RESULT n=3 w=2 B=12 nodes=293262 found=0 best=-1 splitcount=38630 time=3.46s
+chunk 22942 RESULT n=3 w=2 B=12 nodes=285608 found=0 best=-1 splitcount=38630 time=4.98s
+chunk 22944 RESULT n=3 w=2 B=12 nodes=248105 found=0 best=-1 splitcount=38630 time=3.94s
