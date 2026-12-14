@@ -1,0 +1,7 @@
+{"n": 2, "w": 1, "s": 2, "mode": "func", "enumerated": 1, "exhausted": true, "distinct": 1, "time": 0.0, "frac_sorted": 0.0, "frac_cmp": 0.0, "extra_dist": {"1": 1}, "distinct_multisets": 1}
+{"n": 3, "w": 1, "s": 6, "mode": "func", "enumerated": 12, "exhausted": true, "distinct": 6, "time": 0.2, "frac_sorted": 0.0, "frac_cmp": 0.0, "extra_dist": {"2": 4, "3": 2}, "distinct_multisets": 6}
+{"n": 2, "w": 2, "s": 9, "mode": "func", "enumerated": 20, "exhausted": false, "distinct": 7, "time": 102.5, "frac_sorted": 0.0, "frac_cmp": 0.0, "extra_dist": {"1": 1, "2": 3, "3": 3}, "distinct_multisets": 7}
+
+real	2m0.005s
+user	1m58.098s
+sys	0m0.337s
