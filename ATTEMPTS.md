@@ -180,3 +180,16 @@ Carmosino–Dang–Jackman (arXiv 2602.17942, 2604.23958); Kulikov–Pechenev–
   Ball–Rosen–Sabin–Vasudevan. These remain "from memory / user-supplied, unverified".
 - Unread leads: Mishra–Santhanam ECCC TR26-260 (claimed 4n−O(log n) explicit bound, unrefereed); a Lean note by Gegenschatz
   formalising Schnorr-type bounds (AI-written, unrefereed).
+
+## Attempt at > 4nw / per-key step (Layered.lean, 2026-12-14): not achieved
+
+- Proved: at EVERY bit level a sorter has ≥ 3n−3 gates non-trivial under that level's restriction (`level_gates`);
+  hence (3n−3)·w ≤ Σ_g (number of levels where g is non-trivial) (`layered_overlap_B2`); a size bound only if no gate
+  serves two levels (`layered_of_separated_B2`, conditional on that hypothesis).
+- Fails: disjointness across levels is false for general straight-line families (u_i = x_i ∨ y_i or x_i ⊕ y_i feeding a shared circuit).
+- Per-key step 4w−2 (`KeyStep`): not proved; technique gives ~2 classes per fixed bit, best anywhere in project is 3.
+- BARRIER: the absolute route to `strictSeparation_all` needs sorter ≥ ~4·N gates on N = n·w inputs. Best published B2 lower
+  bounds for explicit functions are ≈ 3.1·N (Li–Yang 2022, as cited in papers read). So this route asks for a new record
+  circuit lower bound. Realistic next absolute target: ~3nw (conjecture: zeroing a block x loses at least the cost of the
+  functions of x alone; no counterexample, no proof).
+- Alternative not needing absolute bounds: a size-DEcreasing transformation sorter → checker (current reduction adds 2nw−1).
