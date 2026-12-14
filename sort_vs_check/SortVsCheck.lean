@@ -39,3 +39,4 @@ public import SortVsCheck.CheckerTwo
 public import SortVsCheck.Open
 public import SortVsCheck.Lift
 public import SortVsCheck.TwoKeyWidth
+public import SortVsCheck.TwoKeyFive
