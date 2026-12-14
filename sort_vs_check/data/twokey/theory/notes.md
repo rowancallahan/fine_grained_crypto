@@ -143,3 +143,38 @@ Candidates for Lean (precise):
  (C2) AND-type thin case: if no non-trivial member of S of XOR type reads x or y, then kills(Z(0,0)) >= 5.  Paper sketch in section 3 covers t_f = t_g; hunts at w=1 consistent (L4); the t_f != t_g part is the gap.
  (C3) singly masked: g = t^v XOR-type but second reader G of t' in R = AND-type (G = ~t'&h with a'>b' => h=1, proved side condition 2).  Consistent with all w=1 hunts.
  The doubly masked XOR/XOR case (L2) is the real core; no proof, no counterexample at w=2.
+
+## 9. Restricted 3-bit hunt (lower part from known sorters, search only over x,y-dependent gates)
+Exact SAT over the x,y-dependent gates with the u-only gates fixed (ripple u-part: 6 fixed, 13 free gates) did NOT terminate in 118 s even for plain
+feasibility (section 8.1); fewer free gates would need a different base circuit, so the restricted space was explored by ANNEALING instead
+(`ls_z.py`: s gates, genome (op,A,B), cost = 25*missing outputs + 30*kills(Z(0,0)) only; starts ripple / prefix / mux and the MASKED REWRITE of each
+(X=x^h1, Y=y^h2 with h in {a1,a2,b1,b2}, x'=X^h1, y'=Y^h2 substituted for x,y; then free to mutate); `freeze=1` mutates only gates that read x,y or are
+descendants, i.e. the u-part stays fixed).  Wrapped in `timeout 118`; many runs hit the cap and were recorded TIMEOUT.  Completed runs, 3-bit keys:
+smallest Z(0,0) kills found = 6 (ripple-derived family with N=17 classes; prefix start: 7-8; mux/masked starts: 6-7).  Nothing <= 5, so no counterexample
+to TwoKeyThinMaskedOpen at 3-bit keys in this restricted space (NOT an exhaustive statement: local search, ~10^5-10^6 evaluations per run).
+Earlier unrestricted menu annealing in the repo (ls_w3_*.out) also bottoms at menu-max 6-7.
+
+## 10. Do the k8-column lemmas (reader lemma, forced death, unmasking) close the two-key core?
+Source: origin/lead/k8-column `data/cell33/PROOF.md` (n=3).  Transfer to n=2, tops {x,y}, X={A,O} = top outputs, R = members whose gate reads a top literal.
+**New numerically checked fact (all-readers bound, B3).**  kills(Z(0,c)) >= |R u {A,O}| : every reader op(+-t,w) has image const or = image(w) of an earlier
+member (or a literal).  This subsumes my Lemma K (which only counted 2-variable classes and g) and does not need "t_g".  Checked: 524 (circuit, c) pairs
+(165 minimal 2-bit circuits, ripple/prefix/random w=2..4, the SAT families of 7.1/8), 0 violations, slack >= 1 only 9 times.
+**Reader lemma for n=2** (paper).  |R u {A,O}| >= 5 => done.  The doubly masked thin top has R u {A,O} = {A,O,X,Y}, exactly 4 = 2n, the same static count as THETA0.
+**Forced death, analogue of Lemma O (paper, new for n=2).**  Let o* be the first of {A,O}.  Suppose, as in the doubly masked shape, every reader other than A,O is an
+XOR mask +-t^h with h independent of BOTH tops (so a mask is non-constant on Q_c = {x=y=c}, hence never in C(c)).
+ (i) if o* = op(p,q) is NOT a reader (neither input a top literal): AND/OR-type => p,q constant on Q_c for the c with o*(Q_c) = the active value, so p,q are non-trivial members
+     in C(c) (a low literal is not constant on Q_c), p,q not in {A,O} (earlier than o*, but o* is the first), not in {X,Y}  => a FIFTH death.  XOR-type => p|Q_c = +-q|Q_c for both c, the later
+     input u dies for both c and u not in {A,O}; u = X would give A = X^w with w independent of x, contradicting x^A = x&~y depending on x (B5)  => fifth death.
+ (ii) if o* is a reader (A = op(+-x,+-y) directly) but the other one o2 is not: the same argument with o2, using that o2 = op(p,q), p,q in C(c), cannot have both inputs in {A,O}
+     (o2 would be a copy/constant of A) => fifth death.
+ So in the shape "readers = {A,O,X,Y} (masks independent of the tops)", a fifth kill is PROVED unless BOTH A and O are computed directly as op(+-x,+-y) from the top literals.
+ This is exactly where the n=3 argument has no analogue ((S3): "no class reads two top literals" is false for n=2, AND2 is itself an output).
+**Unmasking lemma U** does not help: it needs a reader constant on Q_c; for XOR masks with h independent of both tops that would make h constant, i.e. the reader trivial.
+**Remaining core after this section (precise):** readers(x) u readers(y) = {A,O,X,Y}, A and O both direct gates of (x,y), masks X=x^h1, Y=y^h2 with h1,h2 independent of x,y.  Then any fifth
+death must come from a member that is neither an output of the top layer nor a reader; the n=3 proof has no handle there (its extra death is the first top OUTPUT's input, which here
+reads literals directly).  The 2-bit SAT/hunt data (7.1, 8) lives in this region and shows kills 6-7, with the fifth/sixth deaths coming from a reader of a mask (g11 = G & g9) and from merges.
+Paper caveats: (a) I assumed readers other than A,O are XOR masks with tops-independent h; the general thin case (AND-type readers, h depending on the other top) needs the
+(S1)-(S4) style case analysis of PROOF.md, not redone; (b) not Lean-checked.
+**Toward WidthStep 2 6 (a 6th kill).**  Static count is 4 (A,O,X,Y) + forced 5th (above) + at best one more forced death from the second output gate; PROOF.md section 11 lists the
+same obstruction (7 -> 8).  Data: minimal 2-bit circuits have Z(0,c) kills 6 (all 165), the best 3-bit family found by annealing has Z(0,0)=6 (N=17), so 6 is tight for Z(0,c) alone;
+a 6th kill would have to come from an adaptive restriction (choice between Z(0,0), Z(0,1), identification a0=b0:=a1, ...) rather than from one fixed Z.  No paper route found.
