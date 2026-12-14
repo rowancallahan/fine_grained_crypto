@@ -951,3 +951,6 @@ chunk 7391 RESULT n=3 w=2 B=12 nodes=914479 found=0 best=-1 splitcount=38630 tim
 chunk 7389 RESULT n=3 w=2 B=12 nodes=891396 found=0 best=-1 splitcount=38630 time=15.18s
 chunk 7390 RESULT n=3 w=2 B=12 nodes=879391 found=0 best=-1 splitcount=38630 time=16.46s
 chunk 7393 RESULT n=3 w=2 B=12 nodes=826774 found=0 best=-1 splitcount=38630 time=14.31s
+chunk 7394 RESULT n=3 w=2 B=12 nodes=822925 found=0 best=-1 splitcount=38630 time=14.45s
+chunk 7392 RESULT n=3 w=2 B=12 nodes=915554 found=0 best=-1 splitcount=38630 time=16.93s
+chunk 7395 RESULT n=3 w=2 B=12 nodes=873626 found=0 best=-1 splitcount=38630 time=15.32s
