@@ -383,3 +383,7 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   variables and column-j outputs die under Z(j,c)), which alone gives only ~2n.
 - Note (coordinator/owner framing): split patterns (top layer fixed to m zeros, n−m ones) leave two independent sorters; with
   linear per-key/per-layer bounds the recursion alone still gives c·n·w, so an n·log n-type gain must come from elsewhere.
+- EXHAUSTIVE class-family search for (3,3) (data/fam14/, C++, search-checked, NOT a proof): validated (2 keys × 2 bits: none
+  ≤ 8, a 9-class family found). Three 2-bit keys: no family ≤ 11 classes (2728 CPU-s); two 3-bit keys: none ≤ 10 (432 CPU-s).
+  Growth ≈ 60–80× per budget unit ⇒ budget 13 (needed for SortFamBound 3 2 14 / 2 3 14) costs ~0.5–3 CPU-years. DEAD without
+  a stronger sound prune ("every non-output class must be used" is not a sound cheap count). (3,3) switched to a hand proof.
