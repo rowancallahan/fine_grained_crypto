@@ -2675,3 +2675,6 @@ chunk 34873 RESULT n=3 w=2 B=12 nodes=919753 found=0 best=-1 splitcount=38630 ti
 chunk 34876 RESULT n=3 w=2 B=12 nodes=866866 found=0 best=-1 splitcount=38630 time=6.92s
 chunk 34875 RESULT n=3 w=2 B=12 nodes=885951 found=0 best=-1 splitcount=38630 time=7.25s
 chunk 34877 RESULT n=3 w=2 B=12 nodes=767853 found=0 best=-1 splitcount=38630 time=6.87s
+chunk 34878 RESULT n=3 w=2 B=12 nodes=827870 found=0 best=-1 splitcount=38630 time=6.30s
+chunk 34879 RESULT n=3 w=2 B=12 nodes=813087 found=0 best=-1 splitcount=38630 time=6.29s
+chunk 34880 RESULT n=3 w=2 B=12 nodes=814037 found=0 best=-1 splitcount=38630 time=10.21s
