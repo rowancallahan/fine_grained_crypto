@@ -893,3 +893,4 @@ chunk 1056 RESULT n=3 w=2 B=12 nodes=233241 found=0 best=-1 splitcount=38630 tim
 chunk 1054 RESULT n=3 w=2 B=12 nodes=251397 found=0 best=-1 splitcount=38630 time=3.15s
 chunk 1060 RESULT n=3 w=2 B=12 nodes=75763 found=0 best=-1 splitcount=38630 time=0.68s
 chunk 1061 RESULT n=3 w=2 B=12 nodes=79302 found=0 best=-1 splitcount=38630 time=0.45s
+chunk 1062 RESULT n=3 w=2 B=12 nodes=77585 found=0 best=-1 splitcount=38630 time=0.89s
