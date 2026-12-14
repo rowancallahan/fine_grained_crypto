@@ -1,0 +1,89 @@
+# Five kills per top layer: case tree (two keys, w+1 -> w bits)
+
+Notation. F = SL family containing the 2w+2 outputs of sort(2,w+1). x=a0, y=b0, u=(a',b') the lower bits.
+rho_c = Z(0,c) = (x,y):=(c,c).  kills = N(F) - N(F|rho).  Classes up to complement, trivial = const / literal.
+Scripts (all in this directory, run with python3): `analyze.py` (per (t,c): step-1 / step-2 kills, functional top-layer kills),
+`t1_kset.py` (test of Lemma K), `show.py` (dump E<2 minimal circuits and what dies), `adv_top.py` (SAT adversary, top-layer
+menu only, optional "forbid classes X,P,Q"), `run_w3_*.out` (SAT logs, see section 5).
+
+## 0. Free reductions
+* (R1, paper) Monotonicity: if F0 subset F (both SL) then kills(F) >= kills(F0) (a class of F\F0 either dies/merges, +1, or survives
+  as a new class, +0; it never lowers the count). So WLOG F = cone of the outputs (every gate used).
+* (R2, computation, known) w=1 (keys of 2 bits, residual 2 variables): at most 5 non-trivial classes survive, so N>=10 gives kills>=5;
+  the 165 minimal 9-gate circuits all have min over the four (t,c) of the top-layer total kill = 6 (`analyze.py` run, `min22` rows). So the
+  claim is true for w=1 with the menu element Z(0,c) alone.
+
+## 1. Lemma K (paper; same proof as stepA via drop_set)  -- PROVED
+Let C = set of non-trivial classes of F that are functions of (x,y) alone. Always A=x&y, O=x|y are in C (outputs). The other possible
+members are X=x^y (symmetric) and P=x&~y, Q=~x&y (non-symmetric). Put E = |C|-2 in {0,1,2,3}. Let g be the first non-symmetric gate
+(first_bad with Sym2), g = op(+-t, v), v a symmetric wire, t in {x,y}. Then for the SAME t and either c, t:=c kills
+K = C u {g}, |K| = 2 + E + [g not in {P,Q}]. (every class of C becomes trivial; g collapses onto v.)
+Corollary C1. If |K| >= 4 (i.e. E+[g notin{P,Q}] >= 2) then Z(0,c) kills >= |K| + 1 >= 5 for both c  [t:=c kills |K|, then
+t':=c kills >= 1 by `Mask.drop_one`; if g reads t then t is the right variable, and Z(0,c) = (t:=c) then (t':=c)].
+In particular: if F contains the class x^y (very common: every ripple/prefix circuit has it), done.
+Numeric (t1_kset.py): kills(t_g:=c) >= |K| on all 165 minimal circuits and ~300 ripple/prefix/random-redundant circuits w=2..4 (0 violations;
+the claim is false for t != t_g, which is why t_g must be used).
+
+Leftover ("thin top") cases:  (L0) E=0.   (L1) E=1 and C\{A,O}={g}, g in {P,Q}.
+Both have |K| = 3. Minimal-circuit data: 3 of 165 circuits are thin-top (one L0 = circuit #7, two L1 = #154, #155); on them the total
+Z(0,c) kill is 6 for every (t,c): (step1,step2) in {(5,1),(4,2),(3,3),(4,2)} for #7 (t=x,c=0..1; t=y,c=0..1).
+
+## 2. Step 2 in the thin-top case (paper, uses mask lemma + sorter structure)
+R = F|t:=c. Output bits of R (take t=x:=0; c=1 and t=y are mirror images): m_i = y ? a_i : lo_i, M_i = y ? b_i : hi_i (i=1..w),
+min_0=0, max_0=y.  `masking_dichotomy`: step 2 >= 2 unless R is Masked at (y,c'=c): a gate G=op(y,h), h wire of R independent of y.
+* XOR-type G (= y^h or complement): Thru is VACUOUS (z is determined by (G, z|y=0) since y = G^h(z|y=0)). So "R masked at y" just says
+  R contains the class y^h for some wire h independent of y. No further information. (This is the docstring's masking gate.)
+* AND-type G: Masked needs strictness (op(c')=id/not, else G would be the only class depending on y, impossible since the 2w outputs m_i,M_i
+  depend on y), so G = ~y&h-type, and Thru applied to the output m_i gives the PROVED side condition
+  {u : op(0,h(u)) = op(1,h(u))} subset {a' <= b'}  i.e.  a' > b' => h(u)=h1 (the active value); mirror for c=1: b'>a' => h=h1.
+  So in the AND-type masked case h is forced to equal h1 on the whole region {a'>b'} (e.g. h = [a'>b'] works, as in ripple "swap" signals).
+Neither gives a kill by itself. Also h is a wire of R = image of a wire of F; h independent of y in R, but h~ may still depend on x in F.
+
+## 3. Thin-top, g AND-type: partial proof (paper, sketch)  -- PARTIAL
+Let Fact(f) :<=> f(z)=Phi(g(z),A(z),O(z),u) (closed under gates, contains constants, so first_bad applies). For g=(x^a)&(v^b) the variables
+x,y do not factor (on {v^b=0} g carries no information on which of x,y is 1 when x!=y, assuming that region meets x!=y; otherwise
+every non-symmetric gate collapses already), so there is a 4th class g' notin Fact collapsing under t_f:=c for all c, with g' notin K.
+If t_f = t_g this is a 4th kill in step 1, hence total >= 5 by drop_one.   OPEN: t_f != t_g. (Then A,O,g' die under t_f and A,O,g under t_g,
+only 3 each; one would need the other order / identification.)
+
+## 4. Thin-top, g XOR-type (g = t ^ v): the open core
+Everything factors through g (Fact is vacuous); this is exactly the masking obstruction of the docstring: all of F can be computed from x'=x^v.
+Observations (paper):
+1. v is a symmetric wire; if v is independent of x,y (v=v(u)), the coordinator's Paul-type substitution is legal:
+   rho_P = (x,y):=(v^c, v^c) (equal top bits, residual still contains sort(2,w) of u, v is an ordinary wire of the residual).
+   Kills under rho_P: A,O -> +-v (class of v, or trivial if v is a variable) = 2, g -> constant = 1.  So 3 guaranteed, same as step 1 of Z;
+   an additional kill must again come from something else, i.e. Paul does not by itself beat Z at the paper level.
+2. If v depends on x,y (e.g. v = A&a1 or O^a1) rho_P is unavailable; then g = t^v with t, and symmetric v: t:=c turns g into v|t:=c, a non-trivial class
+   which may or may not be outside K.
+3. Candidate source of the 4th kill in step 1 is the second-order collapse seen in circuit #7: g=x&d, d=a1^b1, g9=b1^g, g10=g^g8: under x:=0
+   g -> 0, so every gate reading g with a wire independent of x,y collapses to that wire or to a gate that already exists
+   (g9 -> b1 trivial, g10 -> g8). Conjecture H1: if the thin-top circuit is the cone of the outputs, then under t_g := c at least one more class
+   (a reader of g) collapses, i.e. step-1 kills >= 4. Reason to believe: every output other than A,O depends on x, so g (when it is not itself an output)
+   has a reader; the reader g' = op(g,w) collapses unless w depends on t... NOT PROVED (g' with w depending on t,t' exists in principle).
+   Numerically H1 holds on all data: step-1 kills at t_g are >=4 on all 165 minimal circuits and all ripple/prefix/random circuits tested (min 4);
+   on circuit #7 the slack over K is 1 and 2 (kills 4 and 5).
+Paul-type test (numerics): over the 165 minimal circuits `analyze.py` gives best functional top-layer substitution (convention B: h not free)
+= 6 whenever an x,y-independent wire exists (49+3 circuits), never more than Z; so functional top-layer gains nothing at w=1.
+
+## 5. Adversarial search at w=2 (keys of 3 bits; 6 variables)  -- RUNNING / status in run_w3_*.out
+`adv_top.py 3 s 4 top T XPQ`: SAT, exactly s distinct non-trivial classes (all != X,P,Q), sorting 3-bit keys, kills(Z(0,0)), kills(Z(0,1)) <= 4.
+w=1 sanity (keys of 2 bits): `adv_top.py 2 9 4 top 200 XPQ` -> UNSAT (110 s); `adv_top.py 2 9 5 top` -> SAT (a circuit with top-layer kills exactly 5,5,
+and Z1 kills 7), so the bound 5 for the top layer alone is tight at w=1 on some circuits (non-thin ones), while the full menu always gives >= 6.
+w=2, s=19,20,21 with XPQ forbidden (and s=19 forbidding only X): launched with 3000 s limit; result lines are in run_w3_*.out (empty file = no answer
+yet when this note was committed).
+
+## 6. Case tree and status
+```
+F (cone of outputs), g first non-symmetric gate, t=t_g, E=|C|-2
+|- |K|=2+E+[g notin PQ] >= 4  : t:=c kills |K|, t':=c kills >=1  -> >=5            PROVED (Lemma K + drop_one); numerics ok
+|- thin top (|K|=3)
+   |- step 2 unmasked (masking_dichotomy)                                     -> 3+2 = 5   PROVED
+   |- step 2 masked at t'
+      |- g AND-type, t_f = t_g  (4th class g' in step 1)                      -> 4+1 = 5   SKETCH (section 3)
+      |- g AND-type, t_f != t_g                                               OPEN
+      |- g XOR-type: g=t^v
+          |- v indep of x,y : Paul rho_P gives 3 only; need H1 or 2nd order   OPEN (H1 numerically true)
+          |- v symmetric, depends on x,y                                       OPEN
+```
+Counterexamples to sub-claims: none found. Sub-claim "kills(t:=c)>=|K| for t != t_g" is FALSE (ripple xor w=2 shows t=y kills 4 with |K|=5):
+use t_g.  No family with total top-layer kills <= 4 known; minimal thin-top circuits (#7,#154,#155) have 6.
