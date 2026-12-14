@@ -3,6 +3,40 @@ module
 public import SortVsCheck.CheckToSort
 public import SortVsCheck.CheckerExact
 
+/-!
+# The relative route: a sorter contains a smaller checker
+
+Basis: all 2-input gates (`B2`), size = gate count. Nothing here compares absolute bounds: each
+theorem takes an arbitrary sorter and produces a checker with fewer gates.
+
+Method. (1) Restrict some inputs of the sorter to constants so that sortedness of the remaining
+inputs can be read off few output wires. (2) Count the classes (gate functions up to complement,
+non-trivial) that die under the restriction (`drop_many`, `merge_step`, on top of `drop_set` and
+`Mask.drop_one`). (3) `realize`: a straight-line family with `N` classes is computed by a `B₂`
+program with `N` gates, every member being available up to complement. This is the converse of
+the class-counting lower bounds and turns every class-drop statement into a size-decreasing
+circuit transformation.
+
+Proved (no `sorry`):
+
+* `realize`, `circuit_of_sl`: straight-line family ⟶ circuit with one gate per class.
+* `checker_of_sorter_two`: for `w ≥ 1`, every sorter `S` of 2 keys of `w + 1` bits yields a checker
+  `K` of 2 keys of `w` bits with `|K| + 3 ≤ |S|` (low bits `:= 0, 1`; the low bit of the max is
+  `[a' ≤ b']`).
+* `checker_of_tagged_sorter`: `n ≥ 2`, `w ≥ 1`, strictly increasing `t`-bit tags `τ` with at least
+  two `1` bits: every sorter of `n` keys of `w + t` bits yields a checker of `n` keys of `w` bits
+  with `|K| + n * t + 1 ≤ |S| + ones τ`. Semantics in `tag_check`: `x` is sorted iff each output
+  position carries a `1` wherever its own tag has a `1`.
+* `checker_of_sorter_log`: `n ≥ 3`, `n ≤ 2 ^ t`: `|K| + t + 1 ≤ |S|`.
+* `strictSeparation_of_relative`: the open conjectures `LowLevel n` and `CheckStep n` imply
+  `StrictSeparation n w` for all `w ≥ 1`. `lowLevel_two`: `LowLevel 2` holds (by absolute bounds).
+
+Not proved: any same-width relative inequality `|K| < |S|`. The gain here is bounded by the
+number of fixed inputs (one class per fixed input, plus one merge for two keys); gates outside
+the cone of the kept wires are not removed, because a sorter may compute the kept wire from its
+other outputs.
+-/
+
 @[expose] public section
 
 namespace SortVsCheck
@@ -573,6 +607,383 @@ theorem checker_of_tagged_sorter {n w t : ℕ} (hn : 2 ≤ n) (hw : 1 ≤ w) (τ
     have := N_le_card G
     omega
 
+/-! ## Two keys: one more class dies (the two low outputs merge) -/
+
+theorem dep_not_indep {m : ℕ} {f : BF m} {t : Fin m} {z : Fin m → Bool}
+    (h : f (upd t true z) ≠ f (upd t false z)) : ¬IndepOf t f := fun hI =>
+  h ((hI z true).trans (hI z false).symm)
+
+/-- A function that reads `t` at one point and ignores it at another is not trivial. -/
+theorem dep_not_triv {m : ℕ} {f : BF m} {t : Fin m} {z z' : Fin m → Bool}
+    (h : f (upd t true z) ≠ f (upd t false z)) (h' : f (upd t true z') = f (upd t false z')) :
+    ¬Triv f := by
+  rintro (⟨b, rfl⟩ | ⟨q, b, rfl⟩)
+  · exact h rfl
+  · by_cases hq : q = t
+    · subst hq; simp at h'
+    · simp [upd_ne hq] at h
+
+/-- **Two classes die** when `y := c` makes two distinct classes, both depending on `y`, merge:
+the first gate depending on `y`, and one of the two merging classes. -/
+theorem merge_step {m : ℕ} {S : Finset (BF m)} (hS : SL S) (y : Fin m) (c : Bool) {A B : BF m}
+    (hA : A ∈ S) (hB : B ∈ S) (hAT : ¬Triv A) (hBT : ¬Triv B) (hAy : ¬IndepOf y A)
+    (hBy : ¬IndepOf y B) (hne : norm A ≠ norm B)
+    (hmerge : norm (precomp (upd y c) A) = norm (precomp (upd y c) B)) :
+    N (S.image (precomp (upd y c))) + 2 ≤ N S := by
+  obtain ⟨g, hg, hgT, hgP, t, ht, hgc⟩ :=
+    first_bad hS (IndepOf y) (fun _ _ _ => rfl) indepOf_op ⟨A, hA, hAT, hAy⟩
+  have : t = y := by
+    by_contra h
+    exact ht fun z c => upd_ne h c z
+  subst this
+  have key : ∀ X X' : BF m, X ∈ S → ¬Triv X → ¬IndepOf t X → X' ∈ S → ¬Triv X' →
+      norm X' ≠ norm X → norm (precomp (upd t c) X') = norm (precomp (upd t c) X) →
+      norm X ≠ norm g → N (S.image (precomp (upd t c))) + 2 ≤ N S := by
+    intro X X' hX hXT hXy hX' hX'T hXX' hm hXg
+    have key := drop_set (upd t c) (upd_atom t c) (S := S) {norm g, norm X} ?_ ?_
+    · rwa [Finset.card_pair (Ne.symm hXg)] at key
+    · intro k hk
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+      rcases hk with rfl | rfl
+      · exact ⟨g, hg, hgT, rfl⟩
+      · exact ⟨X, hX, hXT, rfl⟩
+    · intro f hf hfK
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hfK
+      have hnotK : ∀ h : BF m, IndepOf t h → norm h ∉ ({norm g, norm X} : Finset (BF m)) := by
+        intro h hhP hmem
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
+        rcases hmem with e | e
+        · exact hgP (closed_norm indepOf_op e hhP)
+        · exact hXy (closed_norm indepOf_op e hhP)
+      rcases hfK with e | e
+      · rcases hgc c with hT | ⟨h, hh, hhT, hhP, heq⟩
+        · exact Or.inl ((triv_congr (cmp_congr _ e)).2 hT)
+        · exact Or.inr ⟨h, hh, hhT, hnotK h hhP, heq.trans (cmp_congr _ e).symm⟩
+      · by_cases e' : norm X' = norm g
+        · have e3 : norm (precomp (upd t c) g) = norm (precomp (upd t c) f) :=
+            (cmp_congr _ e').symm.trans (hm.trans (cmp_congr _ e).symm)
+          rcases hgc c with hT | ⟨h, hh, hhT, hhP, heq⟩
+          · exact Or.inl ((triv_congr e3).1 hT)
+          · exact Or.inr ⟨h, hh, hhT, hnotK h hhP, heq.trans e3⟩
+        · refine Or.inr ⟨X', hX', hX'T, ?_, hm.trans (cmp_congr _ e).symm⟩
+          simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+          exact ⟨e', hXX'⟩
+  by_cases e : norm A = norm g
+  · exact key B A hB hBT hBy hA hAT hne hmerge (fun e' => hne (e.trans e'.symm))
+  · exact key A B hA hAT hAy hB hBT (Ne.symm hne) hmerge.symm e
+
+/-- The tags `0, 1` for two keys. -/
+def tau2 : Fin 2 → Fin 1 → Bool := fun i _ => decide (i = 1)
+
+theorem tau2_mono : ∀ i j : Fin 2, i < j → val (tau2 i) < val (tau2 j) := by
+  intro i j hij
+  fin_cases i <;> fin_cases j <;> simp [tau2, val] at hij ⊢
+
+/-- **Two keys: a `(w+1)`-bit sorter contains a `w`-bit checker, three gates smaller.**
+Restrict the least significant bits to `a_w := 0`, `b_w := 1`; the least significant bit of the
+maximum is then `[a' ≤ b']`. Fixing `a_w` kills one class, fixing `b_w` kills two (the first
+gate reading `b_w`, and the low bit of the minimum, which becomes the complement of the low bit of
+the maximum). The surviving classes are realized by one gate each. -/
+theorem checker_of_sorter_two {w : ℕ} (hw : 1 ≤ w)
+    (S : Circuit (fullSignature 2 Bool) (2 * (w + 1)) (2 * (w + 1))) (hS : Sorts B2 S) :
+    ∃ K : Circuit (fullSignature 2 Bool) (2 * w) 1, ChecksSorted B2 K ∧ K.size + 3 ≤ S.size := by
+  obtain ⟨w, rfl⟩ : ∃ w', w = w' + 1 := ⟨w - 1, by omega⟩
+  have hF : IsSort (S.eval B2) := hS
+  have hc : (gateSet S.program B2).card ≤ S.size := by
+    simpa [gateSet] using (Finset.card_image_le (s := (Finset.univ : Finset (Fin S.size)))
+      (f := fun j => S.program.gateFunction B2 j))
+  set G := gateSet S.program B2 with hGdef
+  have hG : SL G := sl_gateSet S.program B2 (fanInAtMost_two_full S.program)
+  have hW : ∀ p, IsWire G (fun z => S.eval B2 z p) := fun p =>
+    isWire_wireFunction S.program B2 (S.outputs p)
+  set lst : Fin (w + 1 + 1) := Fin.natAdd (w + 1) (0 : Fin 1) with hlst
+  have hl0 : lst ≠ 0 := fun h => by simpa [hlst] using congrArg Fin.val h
+  set x : Fin (2 * (w + 1 + 1)) := pos 0 lst with hx
+  set y : Fin (2 * (w + 1 + 1)) := pos 1 lst with hy
+  have hxy : x ≠ y := by simp [hx, hy, pos_eq_iff]
+  set M : BF (2 * (w + 1 + 1)) := fun z => S.eval B2 z y with hM
+  set mn : BF (2 * (w + 1 + 1)) := fun z => S.eval B2 z x with hmn
+  let zt : Fin 2 → Fin (2 * (w + 1 + 1)) → Bool := fun i p => decide (p = pos i 0)
+  -- values at the test points
+  have top : ∀ (i k : Fin 2) (cx cy : Bool), upd x cx (upd y cy (zt i)) (pos k 0) = decide (k = i) := by
+    intro i k cx cy
+    have h1 : pos k (0 : Fin (w + 1 + 1)) ≠ x := by simp [hx, pos_eq_iff, Ne.symm hl0]
+    have h2 : pos k (0 : Fin (w + 1 + 1)) ≠ y := by simp [hy, pos_eq_iff, Ne.symm hl0]
+    simp [upd_ne h1, upd_ne h2, zt, pos_eq_iff]
+  have atx : ∀ (z : Fin (2 * (w + 1 + 1)) → Bool) (cx cy : Bool), upd x cx (upd y cy z) x = cx := by
+    intro z cx cy; simp
+  have aty : ∀ (z : Fin (2 * (w + 1 + 1)) → Bool) (cx cy : Bool), upd x cx (upd y cy z) y = cy := by
+    intro z cx cy; rw [upd_ne (Ne.symm hxy)]; simp
+  have le_pt : ∀ cx cy, M (upd x cx (upd y cy (zt 1))) = cy ∧ mn (upd x cx (upd y cy (zt 1))) = cx := by
+    intro cx cy
+    have hlt := val_key_lt (z := upd x cx (upd y cy (zt 1))) (i := 0) (i' := 1)
+      (by rw [top]; simp) (by rw [top]; simp)
+    have e := hS.eval_eq_sort2 (upd x cx (upd y cy (zt 1)))
+    rw [sort2_of_le hlt.le] at e
+    simp only [hM, hmn, e]
+    exact ⟨aty _ _ _, atx _ _ _⟩
+  have gt_pt : ∀ cx cy, M (upd x cx (upd y cy (zt 0))) = cx ∧ mn (upd x cx (upd y cy (zt 0))) = cy := by
+    intro cx cy
+    have hlt := val_key_lt (z := upd x cx (upd y cy (zt 0))) (i := 1) (i' := 0)
+      (by rw [top]; simp) (by rw [top]; simp)
+    have e := hS.eval_eq_sort2 (upd x cx (upd y cy (zt 0)))
+    have e1 := (congrFun e y).trans (sort2_of_gt hlt 1 lst)
+    have e0 := (congrFun e x).trans (sort2_of_gt hlt 0 lst)
+    simp only [Equiv.swap_apply_left, Equiv.swap_apply_right] at e0 e1
+    exact ⟨e1.trans (atx _ _ _), e0.trans (aty _ _ _)⟩
+  -- under `x := 0`, `y := 1` the two low outputs are complementary
+  have compl : ∀ z, mn (upd x false (upd y true z)) = !M (upd x false (upd y true z)) := by
+    intro z
+    have e := hS.eval_eq_sort2 (upd x false (upd y true z))
+    rcases le_or_gt (val (key (upd x false (upd y true z)) 0))
+        (val (key (upd x false (upd y true z)) 1)) with h | h
+    · rw [sort2_of_le h] at e
+      simp only [hM, hmn, e, atx, aty]; rfl
+    · have e1 := (congrFun e y).trans (sort2_of_gt h 1 lst)
+      have e0 := (congrFun e x).trans (sort2_of_gt h 0 lst)
+      simp only [Equiv.swap_apply_left, Equiv.swap_apply_right] at e0 e1
+      have e1' : M (upd x false (upd y true z)) = false := e1.trans (atx _ _ _)
+      have e0' : mn (upd x false (upd y true z)) = true := e0.trans (aty _ _ _)
+      rw [e1', e0']; rfl
+  -- `M` and `mn` are gates
+  have hMx : M (upd x true (upd y false (zt 0))) ≠ M (upd x false (upd y false (zt 0))) := by
+    rw [(gt_pt true false).1, (gt_pt false false).1]; simp
+  have hMT : ¬Triv M := dep_not_triv hMx (z' := upd y false (zt 1))
+    (by rw [(le_pt true false).1, (le_pt false false).1])
+  have hMG : M ∈ G := (hW y).resolve_left fun h => hMT (atom_triv h)
+  -- the family after `x := 0`
+  set Ga := G.image (precomp (upd x false)) with hGa
+  have hGaSL : SL Ga := sl_cmp _ (upd_atom x false) hG
+  have h1 : N Ga + 1 ≤ N G := Mask.drop_one hG x false ⟨M, hMG, hMT, dep_not_indep hMx⟩
+  set Ma : BF (2 * (w + 1 + 1)) := precomp (upd x false) M with hMa
+  set ma : BF (2 * (w + 1 + 1)) := precomp (upd x false) mn with hma
+  have comm : ∀ (c : Bool) (z : Fin (2 * (w + 1 + 1)) → Bool),
+      upd x false (upd y c z) = upd y c (upd x false z) := fun c z => upd_comm hxy false c z
+  have hMay : Ma (upd y true (zt 1)) ≠ Ma (upd y false (zt 1)) := by
+    simp only [hMa, precomp]
+    rw [(le_pt false true).1, (le_pt false false).1]; simp
+  have hMaT : ¬Triv Ma := dep_not_triv hMay (z' := zt 0) (by
+    simp only [hMa, precomp]
+    rw [(gt_pt false true).1, (gt_pt false false).1])
+  have hmay : ma (upd y true (zt 0)) ≠ ma (upd y false (zt 0)) := by
+    simp only [hma, precomp]
+    rw [(gt_pt false true).2, (gt_pt false false).2]; simp
+  have hmaT : ¬Triv ma := dep_not_triv hmay (z' := zt 1) (by
+    simp only [hma, precomp]
+    rw [(le_pt false true).2, (le_pt false false).2])
+  have hmnG : mn ∈ G := (hW x).resolve_left fun h =>
+    hmaT (triv_cmp _ (upd_atom x false) (atom_triv h))
+  have hne : norm Ma ≠ norm ma := by
+    intro e
+    rcases norm_eq_cases e with e | e
+    · have := congrFun e (upd y true (zt 1))
+      simp only [hMa, hma, precomp] at this
+      rw [(le_pt false true).1, (le_pt false true).2] at this
+      cases this
+    · have := congrFun e (upd y false (zt 1))
+      simp only [hMa, hma, precomp] at this
+      rw [(le_pt false false).1, (le_pt false false).2] at this
+      cases this
+  have hmerge : norm (precomp (upd y true) Ma) = norm (precomp (upd y true) ma) := by
+    have e : precomp (upd y true) ma = fun z => !precomp (upd y true) Ma z := by
+      funext z
+      exact compl z
+    rw [e, norm_not]
+  have h2 : N (Ga.image (precomp (upd y true))) + 2 ≤ N Ga :=
+    merge_step hGaSL y true (Finset.mem_image_of_mem _ hMG) (Finset.mem_image_of_mem _ hmnG)
+      hMaT hmaT (dep_not_indep hMay) (dep_not_indep hmay) hne hmerge
+  -- the tagged family
+  have e3 : G.image (precomp (tagIn tau2)) =
+      (Ga.image (precomp (upd y true))).image (precomp (tagIn tau2)) := by
+    rw [hGa, Finset.image_image, Finset.image_image]
+    congr 1
+    funext f z
+    have e1 : upd y true (tagIn tau2 z) = tagIn tau2 z :=
+      upd_eq_self (by rw [hy, hlst, tagIn_tag]; simp [tau2])
+    have e2 : upd x false (tagIn tau2 z) = tagIn tau2 z :=
+      upd_eq_self (by rw [hx, hlst, tagIn_tag]; simp [tau2])
+    change f (tagIn tau2 z) = f (upd x false (upd y true (tagIn tau2 z)))
+    rw [e1, e2]
+  have h3 := N_cmp_le (tagIn tau2) (tagIn_atom tau2) (Ga.image (precomp (upd y true)))
+  rw [← e3] at h3
+  have hG2 : SL (G.image (precomp (tagIn tau2))) := sl_cmp _ (tagIn_atom tau2) hG
+  -- the checker function
+  set o : BF (2 * (w + 1)) := precomp (tagIn tau2) M with ho
+  have hchk : ∀ z, o z = true ↔ SortedKeys z := by
+    intro z
+    rw [← tag_check hF tau2 tau2_mono z]
+    constructor
+    · intro h i c hτ
+      have hi : i = 1 := by simpa [tau2] using hτ
+      have hc0 : c = 0 := Subsingleton.elim _ _
+      rw [hi, hc0]; exact h
+    · intro h
+      exact h 1 0 (by simp [tau2])
+  have hconst : ∀ b : Bool, SortedKeys (fun _ : Fin (2 * (w + 1)) => b) := fun b i j _ => le_rfl
+  have hbad : ¬SortedKeys (fun p : Fin (2 * (w + 1)) => decide (p = pos 0 0)) := by
+    intro h
+    have h1 := h 0 1 (by decide)
+    have h2 := val_key_lt (z := fun p : Fin (2 * (w + 1)) => decide (p = pos 0 0)) (i := 1) (i' := 0)
+      (by simp [pos_eq_iff]) (by simp)
+    omega
+  have hoT : ¬Triv o := by
+    rintro (⟨b, hb⟩ | ⟨q, b, hb⟩)
+    · have h1 := (hchk _).2 (hconst false)
+      have h2 := hbad
+      rw [← hchk, hb] at h2
+      rw [hb] at h1
+      exact h2 h1
+    · have h1 := (hchk _).2 (hconst false)
+      have h2 := hbad
+      have h3 := (hchk _).2 (hconst true)
+      rw [← hchk] at h2
+      rw [hb] at h1 h2 h3
+      cases b <;> simp at h1 h2 h3
+  have hoG : o ∈ G.image (precomp (tagIn tau2)) := Finset.mem_image_of_mem _ hMG
+  obtain ⟨K, hK, hKe⟩ := circuit_of_sl hG2 hoG hoT
+  refine ⟨K, fun z => ?_, ?_⟩
+  · rw [hKe, hchk]
+  · have := N_le_card G
+    omega
+
+/-! ## Binary tags: `t ≥ log₂ n` extra bits -/
+
+/-- The `t`-bit binary expansion of `i`, most significant bit first. -/
+def binTag (t i : ℕ) : Fin t → Bool := fun c => i.testBit (t - 1 - c)
+
+theorem val_binTag : ∀ (t i : ℕ), val (binTag t i) = i % 2 ^ t
+  | 0, i => by simp [val, Nat.mod_one]
+  | t + 1, i => by
+    have e1 : val (binTag (t + 1) i) = 2 * val (fun j : Fin t => binTag (t + 1) i j.castSucc) +
+        (binTag (t + 1) i (Fin.last t)).toNat := rfl
+    have e2 : (fun j : Fin t => binTag (t + 1) i j.castSucc) = binTag t (i / 2) := by
+      funext j
+      have hj := j.isLt
+      have e : t + 1 - 1 - (j.castSucc : ℕ) = (t - 1 - (j : ℕ)) + 1 := by
+        simp only [Fin.val_castSucc]; omega
+      simp only [binTag, e, Nat.testBit_succ]
+    have e3 : (binTag (t + 1) i (Fin.last t)).toNat = i % 2 := by
+      have e : t + 1 - 1 - ((Fin.last t : Fin (t + 1)) : ℕ) = 0 := by simp
+      simp only [binTag, e, Nat.testBit_zero]
+      rcases Nat.mod_two_eq_zero_or_one i with h | h <;> simp [h]
+    rw [e1, e2, e3, val_binTag t (i / 2), pow_succ', Nat.mod_mul]
+    omega
+
+/-- **Sorter with `t ≥ log₂ n` extra bits ⟶ checker, `t + 1` gates smaller** (`n ≥ 3`).
+Binary position tags; the tag of position `0` is all zeros, so at most `n * t - t` tag bits are
+`1`. (The true count is about `n * t / 2`, which would give a gain of about `n * t / 2`;
+`checker_of_tagged_sorter` gives that once the `1` bits are counted.) -/
+theorem checker_of_sorter_log {n w t : ℕ} (hn : 3 ≤ n) (hw : 1 ≤ w) (hnt : n ≤ 2 ^ t)
+    (S : Circuit (fullSignature 2 Bool) (n * (w + t)) (n * (w + t))) (hS : Sorts B2 S) :
+    ∃ K : Circuit (fullSignature 2 Bool) (n * w) 1, ChecksSorted B2 K ∧
+      K.size + t + 1 ≤ S.size := by
+  set τ : Fin n → Fin t → Bool := fun i => binTag t i with hτdef
+  have hval : ∀ i : Fin n, val (τ i) = i := fun i => by
+    rw [hτdef, val_binTag, Nat.mod_eq_of_lt (lt_of_lt_of_le i.isLt hnt)]
+  have hτ : ∀ i j : Fin n, i < j → val (τ i) < val (τ j) := fun i j h => by
+    rw [hval, hval]; exact h
+  have hone : ∀ i : Fin n, 0 < i.val → ∃ c, τ i c = true := by
+    intro i hi
+    by_contra hno
+    have : val (τ i) = 0 := val_eq_zero fun c => by
+      cases h : τ i c
+      · rfl
+      · exact absurd ⟨c, h⟩ hno
+    rw [hval] at this
+    omega
+  -- at least two ones
+  obtain ⟨c1, hc1⟩ := hone ⟨1, by omega⟩ (by simp)
+  obtain ⟨c2, hc2⟩ := hone ⟨2, by omega⟩ (by simp)
+  have hO : 2 ≤ ones τ := by
+    have hsub : ({((⟨1, by omega⟩ : Fin n), c1), ((⟨2, by omega⟩ : Fin n), c2)} :
+        Finset (Fin n × Fin t)) ⊆ Finset.univ.filter fun ic => τ ic.1 ic.2 = true := by
+      intro ic hic
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hic
+      rcases hic with rfl | rfl
+      · exact Finset.mem_filter.2 ⟨Finset.mem_univ _, hc1⟩
+      · exact Finset.mem_filter.2 ⟨Finset.mem_univ _, hc2⟩
+    have := Finset.card_le_card hsub
+    rwa [Finset.card_pair (by simp [Prod.ext_iff, Fin.ext_iff])] at this
+  -- at most `n * t - t` ones
+  have hU : ones τ + t ≤ n * t := by
+    have hzero : ∀ c, τ ⟨0, by omega⟩ c = false := by
+      intro c; simp [hτdef, binTag]
+    have hdisj : Disjoint (Finset.univ.filter fun ic : Fin n × Fin t => τ ic.1 ic.2 = true)
+        (Finset.univ.image fun c : Fin t => ((⟨0, by omega⟩ : Fin n), c)) := by
+      rw [Finset.disjoint_left]
+      intro ic h1 h2
+      obtain ⟨c, -, rfl⟩ := Finset.mem_image.1 h2
+      have := (Finset.mem_filter.1 h1).2
+      rw [hzero] at this; cases this
+    have h1 := Finset.card_le_card (Finset.subset_univ
+      ((Finset.univ.filter fun ic : Fin n × Fin t => τ ic.1 ic.2 = true) ∪
+        (Finset.univ.image fun c : Fin t => ((⟨0, by omega⟩ : Fin n), c))))
+    rw [Finset.card_union_of_disjoint hdisj, Finset.card_image_of_injective _
+      (fun a b h => (Prod.ext_iff.1 h).2)] at h1
+    simpa [ones] using h1
+  obtain ⟨K, hK, hs⟩ := checker_of_tagged_sorter (by omega) hw τ hτ hO S hS
+  exact ⟨K, hK, by omega⟩
+
+/-! ## The relative conjecture -/
+
+/-- **Conjecture (low level of a sorter, relative form).** Every sorter of `n` keys of `w + 1`
+bits is at least `4 * (n - 1) + 1` gates bigger than some checker of `n` keys of `w` bits.
+OPEN. This is a `Prop`-valued definition, not an assumption of any theorem above.
+
+Evidence. `n = 2`: true (compare `many_key_lower_bound` with `exists_checker_B2`); the relative
+proof `checker_of_sorter_two` reaches `3` of the required `5`. Exact data: `SORT(2,2) = 9`,
+`CHECK(2,1) = 1`. For general `n` the relative technique of this file proves a version with
+`⌈log₂ n⌉` extra bits and gain `⌈log₂ n⌉ + 1` (`checker_of_sorter_log`).
+Reason to believe it: the low level of a sorter has `2 * n` outputs' worth of work
+(`layer` in `ManyKey.lean` proves `2 * n` classes die when a level is removed), and what remains
+still sorts, which is more than checking. -/
+def LowLevel (n : ℕ) : Prop :=
+  ∀ w : ℕ, 1 ≤ w → ∀ S : Circuit (fullSignature 2 Bool) (n * (w + 1)) (n * (w + 1)), Sorts B2 S →
+    ∃ K : Circuit (fullSignature 2 Bool) (n * w) 1, ChecksSorted B2 K ∧
+      K.size + 4 * (n - 1) + 1 ≤ S.size
+
+/-- **Conjecture (one more bit costs a checker at most `4 * (n - 1)` gates).** OPEN.
+True for the ripple checker of `Checker.lean` (it is how that checker is built); the content of
+the conjecture is that it holds starting from an arbitrary (e.g. minimum) checker. Exact data:
+`CHECK(2,k) = 1, 5, 9`, `CHECK(3,1) = 3`, `CHECK(3,2) ≤ 10`. -/
+def CheckStep (n : ℕ) : Prop :=
+  ∀ w : ℕ, 1 ≤ w → ∀ K : Circuit (fullSignature 2 Bool) (n * w) 1, ChecksSorted B2 K →
+    ∃ K' : Circuit (fullSignature 2 Bool) (n * (w + 1)) 1, ChecksSorted B2 K' ∧
+      K'.size ≤ K.size + 4 * (n - 1)
+
+/-- `LowLevel 2` holds, but only by comparing absolute bounds (`4w + 2` against `4w - 3`). -/
+theorem lowLevel_two : LowLevel 2 := by
+  intro w hw S hS
+  obtain ⟨K, hK, hs⟩ := exists_checker_B2 (n := 2) (w := w) le_rfl hw
+  have := many_key_lower_bound 2 (w + 1) le_rfl (by omega) S hS
+  exact ⟨K, hK, by omega⟩
+
+/-- The two relative conjectures give the separation for every `w`: no absolute lower bound
+is used beyond the proved one-bit case. -/
+theorem strictSeparation_of_relative {n : ℕ} (hn : 2 ≤ n) (hL : LowLevel n) (hC : CheckStep n)
+    (w : ℕ) (hw : 1 ≤ w) : StrictSeparation n w := by
+  rcases Nat.lt_or_ge w 2 with h1 | h2
+  · obtain rfl : w = 1 := by omega
+    exact strictSeparation_one_bit hn
+  · obtain ⟨v, rfl⟩ : ∃ v, w = v + 1 := ⟨w - 1, by omega⟩
+    have hv : 1 ≤ v := by omega
+    obtain ⟨K₀, hK₀, -⟩ := exists_checker_B2 (n := n) (w := v) hn hv
+    have hex : ∃ m, ∃ K : Circuit (fullSignature 2 Bool) (n * v) 1, ChecksSorted B2 K ∧ K.size = m :=
+      ⟨_, K₀, hK₀, rfl⟩
+    obtain ⟨K, hK, hKm⟩ := Nat.find_spec hex
+    have hmin : ∀ K' : Circuit (fullSignature 2 Bool) (n * v) 1, ChecksSorted B2 K' →
+        K.size ≤ K'.size := fun K' hK' => hKm ▸ Nat.find_min' hex ⟨K', hK', rfl⟩
+    obtain ⟨K', hK', hs'⟩ := hC v hv K hK
+    refine ⟨K', hK', fun S hS => ?_⟩
+    obtain ⟨K₁, hK₁, hs₁⟩ := hL v hv S hS
+    have := hmin K₁ hK₁
+    omega
+
 #print axioms checker_of_tagged_sorter
+#print axioms checker_of_sorter_two
+#print axioms checker_of_sorter_log
+#print axioms strictSeparation_of_relative
+#print axioms lowLevel_two
+#print axioms realize
 
 end SortVsCheck

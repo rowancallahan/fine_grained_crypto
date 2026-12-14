@@ -207,3 +207,10 @@ technique: best proved B2 lower bounds for explicit functions are ≈ 3.1 gates 
 - Minimum size of a circuit outputting sorted keys AND sortedness: SORT+1 in all solved cases ((2,1): 3, (3,1): 7, (2,2): 10).
 - Restriction identity (2 keys, w+1 bits, low bits := 0,1 ⇒ low bit of min = [a' > b']) verified for w ≤ 3; in sampled minimum
   SORT(2,2) circuits 5–7 of 9 gates die under it.
+
+## T11 Kernel-checked gate-list search (Tiny/Check22.lean, 2026-12-14)
+
+`Chk22.search` + `cover_exists` + `search_sound`: any SL family is covered by a list of ≤ N gate truth tables built one gate at a
+time; `decide +kernel` shows no list of 3 gates reaches a given 3-variable function. Standard axioms only (no native_decide).
+Used for check(2,2) ≥ 5 (exact, with the 5-gate circuit): fix a1 := 1 (one class dies), residual maj(¬a0,b0,b1) needs N ≥ 4.
+Reusable for other tiny exact lower bounds (3 variables, depth ≤ 3–4 feasible in ~40 s).

@@ -26,3 +26,4 @@ public import SortVsCheck.Tiny.SorterUpper
 public import SortVsCheck.Tiny.UpperCircuits
 public import SortVsCheck.Tiny.AverageId
 public import SortVsCheck.Tiny.Lifting
+public import SortVsCheck.Tiny.Check22
