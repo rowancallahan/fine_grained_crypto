@@ -1,0 +1,56 @@
+sort 4 0 best 5 / 16
+sort 4 1 best 6 / 16
+sort 4 2 best 8 / 16
+sort 4 3 best 8 / 16
+check 4 0 best 11 / 16
+check 4 1 best 13 / 16
+sort 4 4 best 10 / 16
+check 4 2 best 13 / 16
+check 4 3 best 14 / 16
+check 4 5 best 16 / 16
+check 4 6 best 16 / 16
+checkbal 4 0 best 79 / 110
+checkbal 4 1 best 83 / 110
+checkbal 4 2 best 89 / 110
+check 4 4 best 15 / 16
+checkbal 4 3 best 100 / 110
+checkbal 4 4 best 105 / 110
+checkbal 4 5 best 110 / 110
+sort 5 0 best 6 / 32
+checkbal 4 6 best 110 / 110
+sort 5 1 best 8 / 32
+sort 5 2 best 12 / 32
+sort 5 3 best 13 / 32
+sort 4 5 best 10 / 16
+sort 4 6 timeout
+sort 4 7 timeout
+sort 4 8 timeout
+sort 4 9 timeout
+sort 4 10 timeout
+sort 5 4 timeout
+sort 5 5 timeout
+check 5 0 best 20 / 32
+check 5 1 best 26 / 32
+check 5 2 best 28 / 32
+check 5 3 best 28 / 32
+check 5 4 best 29 / 32
+sort 5 6 timeout
+sort 5 7 timeout
+sort 5 8 timeout
+sort 5 9 timeout
+sort 5 10 timeout
+sort 5 11 timeout
+checkbal 5 0 best 220 / 312
+checkbal 5 1 best 236 / 312
+checkbal 5 2 best 244 / 312
+sort 5 12 timeout
+check 5 8 best 32 / 32
+checkbal 5 3 best 264 / 312
+check 5 7 best 32 / 32
+checkbal 5 8 best 312 / 312
+checkbal 5 7 best 312 / 312
+check 5 5 timeout
+checkbal 5 4 best 282 / 312
+check 5 6 timeout
+checkbal 5 5 timeout
+checkbal 5 6 timeout
