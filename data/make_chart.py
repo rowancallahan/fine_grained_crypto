@@ -35,6 +35,11 @@ def panel(k, ns=NS, W=W):
     return s + f'<text x="{(W+L)/2}" y="{H-8}" class="a" text-anchor="middle">n (number of keys)</text></svg>'
 cell = lambda b: f'<b>{b[0]}</b>' if b[0] == b[1] else f'{b[0]}–{b[1]}'
 table = ''.join(f'<tr><td>{r["n"]}</td><td>{r["k"]}</td><td>{cell(r["check"])}</td><td>{cell(r["sort"])}</td></tr>' for r in rows)
+def mcell(n, k):
+    c, t = bounds('check', n, k), bounds('sort', n, k); m = t[0] - c[1]
+    return f'<td style="{"font-weight:600" if m > 0 else "color:#999"}">{"+" + str(m) if m > 0 else "none (" + str(m) + ")"}</td>'
+margin = '<tr><th>n \\ k</th>' + ''.join(f'<th>{k}</th>' for k in (1, 2, 3, 4, 8)) + '</tr>' + ''.join(
+    f'<tr><th>{n}</th>' + ''.join(mcell(n, k) for k in (1, 2, 3, 4, 8)) + '</tr>' for n in range(2, 7))
 open('data/chart.html', 'w').write(f'''<!DOCTYPE html><meta charset="utf-8"><title>Sort vs check: gate counts</title>
 <style>body{{font:14px system-ui;color:#191919;background:#f9f9f9;margin:24px;max-width:1040px}}svg{{background:#fff;margin:4px}}
 .t{{font-weight:600;font-size:13px}}.a{{font-size:11px;fill:#666}}.g{{stroke:#e6e6e6}}td,th{{padding:2px 12px;text-align:right}}
@@ -47,4 +52,5 @@ Dot = exact minimum. Bar = known range (lower bound to best circuit). Each panel
 <p>Exact values and the tightened ends at (n,k) = (5,1), (2,3), (3,2) come from SAT search. Other lower ends: sort max(2n·k+n−4, n·k+2n−3) (Lean-proved),
 check n·k−1 (Lean-proved). Other upper ends: check (n−1)(4k−3)+(n−2) (Lean-proved);
 sort = optimal comparator network × two-key sorter (7k−3 gates, 9 for k=2, 2 for k=1), by formula, not machine-checked.</p>
+<h3>Margin of safety: sort lower end minus check upper end (gates)</h3><p>Positive = sorting is guaranteed to need at least that many more gates than the best known checker. Negative = the ranges overlap, nothing guaranteed.</p><table>{margin}</table>
 <details><summary>Table</summary><table><tr><th>n</th><th>k</th><th>check</th><th>sort</th></tr>{table}</table></details>''')

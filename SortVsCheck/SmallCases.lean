@@ -123,4 +123,22 @@ def sort41 : Circuit (fullSignature 2 Bool) (4 * 1) (4 * 1) :=
 theorem sort41_correct : Sorts B2 sort41 := by decide +kernel
 theorem sort41_size : sort41.size = 10 := by decide +kernel
 
+/-- SAT-found 10-gate checker for three 2-bit keys (the generic construction uses 11). -/
+def check32 : Circuit (fullSignature 2 Bool) (3 * 2) 1 :=
+  ⟨Program.empty
+    |>.gate (g2 (fun a b => a && !b) (.input ⟨1, by decide⟩) (.input ⟨3, by decide⟩))
+    |>.gate (g2 (fun a b => a && !b) (.input ⟨3, by decide⟩) (.input ⟨5, by decide⟩))
+    |>.gate (g2 (fun a b => a != b) (.input ⟨2, by decide⟩) (.gate ⟨0, by decide⟩))
+    |>.gate (g2 (fun a b => a != b) (.input ⟨2, by decide⟩) (.gate ⟨1, by decide⟩))
+    |>.gate (g2 (fun a b => a && !b) (.input ⟨0, by decide⟩) (.gate ⟨2, by decide⟩))
+    |>.gate (g2 (fun a b => a || b) (.gate ⟨2, by decide⟩) (.gate ⟨3, by decide⟩))
+    |>.gate (g2 (fun a b => a || b) (.input ⟨4, by decide⟩) (.gate ⟨4, by decide⟩))
+    |>.gate (g2 (fun a b => a != b) (.gate ⟨4, by decide⟩) (.gate ⟨5, by decide⟩))
+    |>.gate (g2 (fun a b => a && b) (.gate ⟨3, by decide⟩) (.gate ⟨6, by decide⟩))
+    |>.gate (g2 (fun a b => a == b) (.gate ⟨7, by decide⟩) (.gate ⟨8, by decide⟩)),
+    fun _ => (.gate ⟨9, by decide⟩)⟩
+
+theorem check32_correct : ChecksSorted B2 check32 := by decide +kernel
+theorem check32_size : check32.size = 10 := by decide +kernel
+
 end SortVsCheck.SmallCases

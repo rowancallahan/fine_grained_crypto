@@ -16,3 +16,4 @@ public import SortVsCheck.TwoKey
 public import SortVsCheck.CheckerLower
 public import SortVsCheck.OneBitBetter
 public import SortVsCheck.ManyKey
+public import SortVsCheck.Margins
