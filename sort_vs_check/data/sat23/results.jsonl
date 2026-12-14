@@ -1,0 +1,7 @@
+{"kind": "sort", "n": 2, "w": 3, "s": 15, "result": "unknown", "time": 120.0, "solver": "cadical153", "circuit": null}
+{"kind": "sort", "n": 2, "w": 3, "s": 16, "result": "unknown", "time": 120.0, "solver": "cadical153", "circuit": null}
+{"kind": "sort", "n": 2, "w": 3, "s": 17, "result": "unknown", "time": 120.0, "solver": "cadical153", "circuit": null}
+{"kind": "sort", "n": 2, "w": 3, "s": 14, "result": "unknown", "time": 120.0, "solver": "cadical153", "circuit": null}
+{"kind": "min", "n": 2, "w": 3, "s": 5, "result": "UNSAT", "time": 0.1, "solver": "cadical153", "circuit": null}
+{"kind": "min", "n": 2, "w": 3, "s": 6, "result": "UNSAT", "time": 0.8, "solver": "cadical153", "circuit": null}
+{"kind": "min", "n": 2, "w": 3, "s": 7, "result": "UNSAT", "time": 7.4, "solver": "cadical153", "circuit": null}
