@@ -71,19 +71,43 @@ def build_top(n, w, items, cap, seed, nlin=30):
     F.pool = pool + [F.var[v] for v in range(n * w)]; F.grow = True
     return F, rng, K
 
+STATE = {}   # filled while building: F (partial family), stage (offending comparator/bit/gate), for dump_partial
+
+def dump_partial(path, extra=None):
+    """write the partial family at the moment of failure: gates as (op, a_idx, b_idx) over wire ids (0..V-1 vars, V+t gates)
+    in construction order, plus the offending gate description, per-item loss counters and the item names."""
+    F = STATE['F']; V = F.V; wid = {F.var[v]: v for v in range(V)}; gates = []
+    for t in F.order:
+        op, a, b = F.defs[t]
+        if op == 'xor': op4 = (0, 1, 1, 0)
+        else:
+            i, j = op; op4 = tuple(int(((x ^ i) & (y ^ j))) for x in (0, 1) for y in (0, 1))
+        gates.append((op4, wid[a] if a in wid else (-1 if a == 0 else None), wid[b] if b in wid else (-1 if b == 0 else None)))
+        wid[t] = V + len(gates) - 1
+    for k, (op4, a, b) in enumerate(gates):   # resolve gate inputs (second pass, defs order guarantees availability)
+        t = F.order[k]; op, aa, bb = F.defs[t]
+        gates[k] = (op4, wid.get(aa, -1), wid.get(bb, -1))
+    json.dump(dict(n=F.n, w=F.w, gates=gates, outputs=[], stage=STATE.get('stage'), loss=F.loss, N=F.N, extra=extra), open(path, 'w'))
+
 def build(mode, n, w, items, cap, seed):
     F, rng, Kk = (build_chain if mode == 'chain' else build_top)(n, w, items, cap, seed)
+    STATE['F'] = F; STATE['stage'] = 'init'
     gen.mand = gen.wrap(gen.mand0); gen.mxor = gen.wrap(gen.mxor0)
     F.strict = True
     mand_, mxor_ = gen.mand, gen.mxor
     for (a, b) in NETS[n]:
         A, Bk = Kk[a], Kk[b]; g = None; ts = [None] * w
         for j in range(w - 1, -1, -1):
-            ts[j] = mxor_(F, A[j], Bk[j], rng); h = mand_(F, A[j], neg(F, Bk[j]), rng)
-            g = h if g is None else mxor_(F, h, mand_(F, neg(F, ts[j]), g, rng), rng)
+            STATE['stage'] = f'cmp({a},{b}) bit{j} t=mxor'; ts[j] = mxor_(F, A[j], Bk[j], rng)
+            STATE['stage'] = f'cmp({a},{b}) bit{j} h=mand(A&~B)'; h = mand_(F, A[j], neg(F, Bk[j]), rng)
+            if g is None: g = h
+            else:
+                STATE['stage'] = f'cmp({a},{b}) bit{j} mand(~t&g)'; u_ = mand_(F, neg(F, ts[j]), g, rng)
+                STATE['stage'] = f'cmp({a},{b}) bit{j} mxor(h,..)'; g = mxor_(F, h, u_, rng)
         mn = []; mx = []
         for j in range(w):
-            p = mand_(F, g, ts[j], rng); mx.append(mxor_(F, Bk[j], p, rng)); mn.append(mxor_(F, A[j], p, rng))
+            STATE['stage'] = f'cmp({a},{b}) bit{j} p=mand(g&t)'; p = mand_(F, g, ts[j], rng)
+            STATE['stage'] = f'cmp({a},{b}) bit{j} swap'; mx.append(mxor_(F, Bk[j], p, rng)); mn.append(mxor_(F, A[j], p, rng))
         Kk[a], Kk[b] = mn, mx
     F.strict = False; F.cap = 10 ** 9
     import kadv_all as KA; KA.S = S
@@ -102,6 +126,8 @@ if __name__ == '__main__':
         if time.time() - t00 > tl: break
         try: F, outs = build(mode, n, wp, items, cap, seed)
         except (RuntimeError, AssertionError, ValueError, IndexError, KeyError) as e:
+            os.makedirs(os.path.join(HERE, 'partial'), exist_ok=True)
+            if 'F' in STATE: dump_partial(os.path.join(HERE, 'partial', f'{mode}_{n}_{wp}_cap{cap}_s{seed}.json'), repr(e))
             fail += 1; errs[repr(e)[:40]] = errs.get(repr(e)[:40], 0) + 1; continue
         try:
             c = to_circuit(F, outs); r = ctx.report(c)

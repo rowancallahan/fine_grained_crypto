@@ -1,0 +1,11 @@
+families: 37
+I1 {(2, 2): (4, '../keyfix/opt_2_2.json'), (2, 3): (9, '../keyfix/plain_2_3.json'), (3, 2): (20, 'ls_3_2_s0.json'), (3, 3): (36, 'ls_3_3_s1.json'), (4, 2): (44, 'ls_4_2_s1.json'), (4, 3): (67, 'ls_4_3_s1.json')}
+I2 {(2, 2): (0, '../keyfix/opt_2_2.json'), (2, 3): (4, '../keyfix/plain_2_3.json'), (3, 2): (20, 'ls_3_2_s2.json'), (3, 3): (22, 'ls_3_3_s1.json'), (4, 2): (48, 'ls_4_2_s1.json'), (4, 3): (48, 'ls_4_3_s1.json')}
+I3 {(2, 2): (1, '../keyfix/opt_2_2.json'), (2, 3): (3, '../keyfix/plain_2_3.json'), (3, 2): (8, 'ls_3_2_s0.json'), (3, 3): (8, 'ls_3_3_s1.json'), (4, 2): (21, 'ls_4_2_s1.json'), (4, 3): (20, 'ls_4_3_s1.json')}
+I5 {(2, 2): (2, '../keyfix/plain_2_2.json'), (2, 3): (2, '../keyfix/plain_2_3.json'), (3, 2): (11, 'ls_3_2_s0.json'), (3, 3): (14, 'best_3_3.json'), (4, 2): (26, 'best_4_2.json'), (4, 3): (26, 'best_4_3.json')}
+maxkill_minus_2n1 {(2, 2): (2, '../keyfix/plain_2_2.json'), (2, 3): (2, '../keyfix/plain_2_3.json'), (3, 2): (11, 'ls_3_2_s0.json'), (3, 3): (14, 'best_3_3.json'), (4, 2): (26, 'best_4_2.json'), (4, 3): (26, 'best_4_3.json')}
+maxkill_minus_4n1 {(2, 2): (3, '../keyfix/plain_2_2.json'), (2, 3): (3, '../keyfix/plain_2_3.json'), (3, 2): (10, 'ls_3_2_s0.json'), (3, 3): (13, 'best_3_3.json'), (4, 2): (23, 'best_4_2.json'), (4, 3): (23, 'best_4_3.json')}
+ORmin {(2, 2): (4, '../keyfix/plain_2_2.json'), (2, 3): (4, '../keyfix/plain_2_3.json'), (3, 2): (6, '../keyfix/gen_3_2_1000_0.json'), (3, 3): (6, '../keyfix/gen_3_3_1000_0.json'), (4, 2): (11, 'ls_4_2_s1.json'), (4, 3): (12, 'best_4_3.json')}
+CRmin {(2, 2): (4, '../keyfix/plain_2_2.json'), (2, 3): (4, '../keyfix/plain_2_3.json'), (3, 2): (10, 'ls_3_2_s2.json'), (3, 3): (12, 'ls_3_3_s1.json'), (4, 2): (19, 'ls_4_2_s1.json'), (4, 3): (24, 'ls_4_3_s1.json')}
+CRLmin {(2, 2): (4, '../keyfix/plain_2_2.json'), (2, 3): (4, '../keyfix/plain_2_3.json'), (3, 2): (10, 'ls_3_2_s2.json'), (3, 3): (12, 'ls_3_3_s1.json'), (4, 2): (19, 'ls_4_2_s1.json'), (4, 3): (24, 'ls_4_3_s1.json')}
+Rsum {(2, 2): (7, '../keyfix/opt_2_2.json'), (2, 3): (9, '../keyfix/gen_2_3_1000_0.json'), (3, 2): (7, '../keyfix/gen_3_2_1000_1.json'), (3, 3): (10, '../keyfix/gen_3_3_1000_0.json'), (4, 2): (15, 'ls_4_2_s1.json'), (4, 3): (24, 'best_4_3.json')}
