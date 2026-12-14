@@ -13,3 +13,4 @@ public import SortVsCheck.AverageCase
 public import SortVsCheck.MultiBit
 public import SortVsCheck.SmallCases
 public import SortVsCheck.TwoKey
+public import SortVsCheck.CheckerLower

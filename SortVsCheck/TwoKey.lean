@@ -42,19 +42,19 @@ open scoped Classical
 /-! ### Substitutions and dropping a set of classes -/
 
 /-- Compose a function with a substitution of its inputs. -/
-def cmp {n m : ℕ} (e : (Fin n → Bool) → (Fin m → Bool)) (f : BF m) : BF n := fun y => f (e y)
+def precomp {n m : ℕ} (e : (Fin n → Bool) → (Fin m → Bool)) (f : BF m) : BF n := fun y => f (e y)
 
 theorem norm_cmp_norm {n m : ℕ} (e : (Fin n → Bool) → (Fin m → Bool)) (f : BF m) :
-    norm (cmp e (norm f)) = norm (cmp e f) := by
+    norm (precomp e (norm f)) = norm (precomp e f) := by
   rcases norm_cases f with h | h <;> rw [h]
-  exact norm_not (cmp e f)
+  exact norm_not (precomp e f)
 
 theorem cmp_congr {n m : ℕ} (e : (Fin n → Bool) → (Fin m → Bool)) {f g : BF m}
-    (h : norm f = norm g) : norm (cmp e f) = norm (cmp e g) := by
+    (h : norm f = norm g) : norm (precomp e f) = norm (precomp e g) := by
   rw [← norm_cmp_norm, h, norm_cmp_norm]
 
 theorem triv_cmp {n m : ℕ} (e : (Fin n → Bool) → (Fin m → Bool))
-    (he : ∀ p, Atom (fun y => e y p)) {f : BF m} (h : Triv f) : Triv (cmp e f) := by
+    (he : ∀ p, Atom (fun y => e y p)) {f : BF m} (h : Triv f) : Triv (precomp e f) := by
   rcases h with ⟨b, rfl⟩ | ⟨i, b, rfl⟩
   · exact Or.inl ⟨b, rfl⟩
   · rcases he i with ⟨b', hb'⟩ | ⟨j, hj⟩
@@ -62,12 +62,12 @@ theorem triv_cmp {n m : ℕ} (e : (Fin n → Bool) → (Fin m → Bool))
     · exact Or.inr ⟨j, b, by funext y; exact congrArg (xor b) (congrFun hj y)⟩
 
 theorem sl_cmp {n m : ℕ} (e : (Fin n → Bool) → (Fin m → Bool))
-    (he : ∀ p, Atom (fun y => e y p)) {S : Finset (BF m)} (h : SL S) : SL (S.image (cmp e)) :=
+    (he : ∀ p, Atom (fun y => e y p)) {S : Finset (BF m)} (h : SL S) : SL (S.image (precomp e)) :=
   sl_comp e he h
 
 theorem isWire_cmp {n m : ℕ} (e : (Fin n → Bool) → (Fin m → Bool))
     (he : ∀ p, Atom (fun y => e y p)) {S : Finset (BF m)} {u : BF m} (h : IsWire S u) :
-    IsWire (S.image (cmp e)) (cmp e u) :=
+    IsWire (S.image (precomp e)) (precomp e u) :=
   isWire_comp e he h
 
 /-- **Dropping a set of classes.** If every class in `K` becomes trivial under the substitution
@@ -75,9 +75,9 @@ theorem isWire_cmp {n m : ℕ} (e : (Fin n → Bool) → (Fin m → Bool))
 theorem drop_set {n m : ℕ} (e : (Fin n → Bool) → (Fin m → Bool))
     (he : ∀ p, Atom (fun y => e y p)) {S : Finset (BF m)} (K : Finset (BF m))
     (hK : ∀ k ∈ K, ∃ f ∈ S, ¬Triv f ∧ norm f = k)
-    (hdead : ∀ f ∈ S, norm f ∈ K → Triv (cmp e f) ∨
-      ∃ h ∈ S, ¬Triv h ∧ norm h ∉ K ∧ norm (cmp e h) = norm (cmp e f)) :
-    N (S.image (cmp e)) + K.card ≤ N S := by
+    (hdead : ∀ f ∈ S, norm f ∈ K → Triv (precomp e f) ∨
+      ∃ h ∈ S, ¬Triv h ∧ norm h ∉ K ∧ norm (precomp e h) = norm (precomp e f)) :
+    N (S.image (precomp e)) + K.card ≤ N S := by
   set A := (S.image norm).filter (fun f => ¬Triv f) with hA
   have memA : ∀ f ∈ S, ¬Triv f → norm f ∈ A := fun f hf hT => by
     simp only [hA, Finset.mem_filter, Finset.mem_image]
@@ -86,8 +86,8 @@ theorem drop_set {n m : ℕ} (e : (Fin n → Bool) → (Fin m → Bool))
     intro k hk
     obtain ⟨f, hf, hT, rfl⟩ := hK k hk
     exact memA f hf hT
-  have sub : ((S.image (cmp e)).image norm).filter (fun f => ¬Triv f) ⊆
-      (A \ K).image (fun a => norm (cmp e a)) := by
+  have sub : ((S.image (precomp e)).image norm).filter (fun f => ¬Triv f) ⊆
+      (A \ K).image (fun a => norm (precomp e a)) := by
     intro z hz
     simp only [Finset.mem_filter, Finset.mem_image] at hz
     obtain ⟨⟨_, ⟨f, hf, rfl⟩, rfl⟩, hzT⟩ := hz
@@ -101,12 +101,12 @@ theorem drop_set {n m : ℕ} (e : (Fin n → Bool) → (Fin m → Bool))
         norm_cmp_norm e f⟩
   have hle := (Finset.card_le_card sub).trans Finset.card_image_le
   have hc := Finset.card_sdiff_add_card_eq_card hKA
-  change (((S.image (cmp e)).image norm).filter (fun f => ¬Triv f)).card + K.card ≤ A.card
+  change (((S.image (precomp e)).image norm).filter (fun f => ¬Triv f)).card + K.card ≤ A.card
   omega
 
 /-- A substitution never creates classes. -/
 theorem N_cmp_le {n m : ℕ} (e : (Fin n → Bool) → (Fin m → Bool))
-    (he : ∀ p, Atom (fun y => e y p)) (S : Finset (BF m)) : N (S.image (cmp e)) ≤ N S := by
+    (he : ∀ p, Atom (fun y => e y p)) (S : Finset (BF m)) : N (S.image (precomp e)) ≤ N S := by
   have := drop_set e he (S := S) ∅ (by simp) (by simp)
   simpa using this
 
@@ -157,8 +157,8 @@ theorem first_bad {m : ℕ} {S : Finset (BF m)} (hS : SL S) (P : BF m → Prop)
     (hop : ∀ (op : Bool → Bool → Bool) (u v : BF m), P u → P v → P (fun z => op (u z) (v z)))
     (hex : ∃ f ∈ S, ¬Triv f ∧ ¬P f) :
     ∃ g ∈ S, ¬Triv g ∧ ¬P g ∧ ∃ t : Fin m, ¬P (fun z => z t) ∧
-      ∀ c, Triv (cmp (upd t c) g) ∨
-        ∃ h ∈ S, ¬Triv h ∧ P h ∧ norm (cmp (upd t c) h) = norm (cmp (upd t c) g) := by
+      ∀ c, Triv (precomp (upd t c) g) ∨
+        ∃ h ∈ S, ¬Triv h ∧ P h ∧ norm (precomp (upd t c) h) = norm (precomp (upd t c) g) := by
   obtain ⟨S0, op, u, v, hsub, hu, hv, hall, hm, hgT, hgP⟩ :=
     sl_first hS (fun f => ¬Triv f ∧ ¬P f) hex
   -- a wire without `P` is `± z t`
@@ -174,20 +174,20 @@ theorem first_bad {m : ℕ} {S : Finset (BF m)} (hS : SL S) (P : BF m → Prop)
     · exact ⟨i, b, fun h => hP (hop (fun a _ => xor b a) _ _ h h), rfl⟩
   -- collapsing
   have key : ∀ (op : Bool → Bool → Bool) (t : Fin m) (b : Bool) (v : BF m), IsWire S0 v →
-      ∀ c, Triv (cmp (upd t c) (fun z => op (xor b (z t)) (v z))) ∨
+      ∀ c, Triv (precomp (upd t c) (fun z => op (xor b (z t)) (v z))) ∨
         ∃ h ∈ S, ¬Triv h ∧ P h ∧
-          norm (cmp (upd t c) h) = norm (cmp (upd t c) (fun z => op (xor b (z t)) (v z))) := by
+          norm (precomp (upd t c) h) = norm (precomp (upd t c) (fun z => op (xor b (z t)) (v z))) := by
     intro op t b v hv c
-    have e : cmp (upd t c) (fun z => op (xor b (z t)) (v z)) =
-        fun z => op (xor b c) (cmp (upd t c) v z) := by
-      funext z; simp [cmp]
+    have e : precomp (upd t c) (fun z => op (xor b (z t)) (v z)) =
+        fun z => op (xor b c) (precomp (upd t c) v z) := by
+      funext z; simp [precomp]
     rw [e]
     by_cases hvT : Triv v
     · exact Or.inl (triv_comp _ (triv_cmp _ (upd_atom t c) hvT))
     · have hvS : v ∈ S0 := hv.resolve_left fun ha => hvT (atom_triv ha)
       have hvP : P v := by
         by_contra hP; exact hall v hvS ⟨hvT, hP⟩
-      rcases comp_bool (op (xor b c)) (cmp (upd t c) v) with h | h
+      rcases comp_bool (op (xor b c)) (precomp (upd t c) v) with h | h
       · exact Or.inl (Or.inl h)
       · exact Or.inr ⟨v, hsub hvS, hvT, hvP, h.symm⟩
   by_cases hPu : P u
@@ -249,16 +249,16 @@ theorem and_or_norm_ne {m : ℕ} {x y : Fin m} (hxy : x ≠ y) :
     simp at this
 
 theorem and_upd_triv {m : ℕ} {x y t : Fin m} (hxy : x ≠ y) (ht : t = x ∨ t = y) :
-    Triv (cmp (upd t false) (fun z : Fin m → Bool => z x && z y)) := by
+    Triv (precomp (upd t false) (fun z : Fin m → Bool => z x && z y)) := by
   refine Or.inl ⟨false, ?_⟩
   funext z
-  rcases ht with rfl | rfl <;> simp [cmp]
+  rcases ht with rfl | rfl <;> simp [precomp]
 
 theorem or_upd_triv {m : ℕ} {x y t : Fin m} (hxy : x ≠ y) (ht : t = x ∨ t = y) :
-    Triv (cmp (upd t false) (fun z : Fin m → Bool => z x || z y)) := by
+    Triv (precomp (upd t false) (fun z : Fin m → Bool => z x || z y)) := by
   rcases ht with rfl | rfl
-  · exact Or.inr ⟨y, false, by funext z; simp [cmp, upd_ne hxy.symm]⟩
-  · exact Or.inr ⟨x, false, by funext z; simp [cmp, upd_ne hxy]⟩
+  · exact Or.inr ⟨y, false, by funext z; simp [precomp, upd_ne hxy.symm]⟩
+  · exact Or.inr ⟨x, false, by funext z; simp [precomp, upd_ne hxy]⟩
 
 /-- **Three classes die** when one of `x, y` is fixed: AND, OR, and the first non-symmetric
 gate. -/
@@ -266,9 +266,9 @@ theorem stepA {m : ℕ} {S : Finset (BF m)} {x y t : Fin m} (hxy : x ≠ y) (ht 
     (hm : (fun z : Fin m → Bool => z x && z y) ∈ S)
     (hM : (fun z : Fin m → Bool => z x || z y) ∈ S)
     {g : BF m} (hg : g ∈ S) (hgT : ¬Triv g) (hgP : ¬Sym2 x y g)
-    (hgc : Triv (cmp (upd t false) g) ∨ ∃ h ∈ S, ¬Triv h ∧ Sym2 x y h ∧
-      norm (cmp (upd t false) h) = norm (cmp (upd t false) g)) :
-    N (S.image (cmp (upd t false))) + 3 ≤ N S := by
+    (hgc : Triv (precomp (upd t false) g) ∨ ∃ h ∈ S, ¬Triv h ∧ Sym2 x y h ∧
+      norm (precomp (upd t false) h) = norm (precomp (upd t false) g)) :
+    N (S.image (precomp (upd t false))) + 3 ≤ N S := by
   set a : BF m := fun z => z x && z y with ha
   set o : BF m := fun z => z x || z y with ho
   have sa : Sym2 x y a := fun z => by simp [ha, Bool.and_comm]
@@ -276,8 +276,8 @@ theorem stepA {m : ℕ} {S : Finset (BF m)} {x y t : Fin m} (hxy : x ≠ y) (ht 
   have hag : norm a ≠ norm g := fun e => hgP (closed_norm sym2_op e sa)
   have hog : norm o ≠ norm g := fun e => hgP (closed_norm sym2_op e so)
   have hao : norm a ≠ norm o := and_or_norm_ne hxy
-  have ta : Triv (cmp (upd t false) a) := and_upd_triv hxy ht
-  have tO : Triv (cmp (upd t false) o) := or_upd_triv hxy ht
+  have ta : Triv (precomp (upd t false) a) := and_upd_triv hxy ht
+  have tO : Triv (precomp (upd t false) o) := or_upd_triv hxy ht
   have key := drop_set (upd t false) (upd_atom t false) (S := S) {norm a, norm o, norm g} ?_ ?_
   · have hc : ({norm a, norm o, norm g} : Finset (BF m)).card = 3 := by
       rw [Finset.card_insert_of_notMem (by simp [hao, hag]), Finset.card_pair hog]
@@ -308,7 +308,7 @@ theorem stepA {m : ℕ} {S : Finset (BF m)} {x y t : Fin m} (hxy : x ≠ y) (ht 
 /-- **One class dies** when a variable some non-trivial member depends on is fixed. -/
 theorem stepB {m : ℕ} {S : Finset (BF m)} (hS : SL S) (t : Fin m)
     (hex : ∃ f ∈ S, ¬Triv f ∧ ¬IndepOf t f) :
-    N (S.image (cmp (upd t false))) + 1 ≤ N S := by
+    N (S.image (precomp (upd t false))) + 1 ≤ N S := by
   obtain ⟨g, hg, hgT, hgP, t2, ht2, hgc⟩ :=
     first_bad hS (IndepOf t) (fun _ _ _ => rfl) indepOf_op hex
   have : t2 = t := by
@@ -489,7 +489,7 @@ set_option linter.unusedSimpArgs false in
 /-- **Peeling the top bit pair kills four classes.** -/
 theorem step4 {w : ℕ} {S : Finset (BF (2 * (w + 2)))} (hS : SL S)
     (hW : ∀ p, IsWire S (fun z => sort2 (w + 2) z p)) :
-    N (S.image (cmp (emb0 (w + 1)))) + 4 ≤ N S := by
+    N (S.image (precomp (emb0 (w + 1)))) + 4 ≤ N S := by
   have hxy : (pos 0 0 : Fin (2 * (w + 2))) ≠ pos 1 0 := by simp [pos_eq_iff]
   have hm : (fun z : Fin (2 * (w + 2)) → Bool => z (pos 0 0) && z (pos 1 0)) ∈ S := by
     have := hW (pos 0 0)
@@ -539,21 +539,21 @@ theorem step4 {w : ℕ} {S : Finset (BF (2 * (w + 2)))} (hS : SL S)
   have hA := stepA hxy ht' hm hM hg hgT hgP (hgc false)
   -- step 2: one more class
   obtain ⟨t', ht'', hex⟩ : ∃ t', (t' = pos 0 0 ∨ t' = pos 1 0) ∧
-      ∃ f ∈ S.image (cmp (upd t false)), ¬Triv f ∧ ¬IndepOf t' f := by
+      ∃ f ∈ S.image (precomp (upd t false)), ¬Triv f ∧ ¬IndepOf t' f := by
     rcases ht' with rfl | rfl
-    · refine ⟨pos 1 0, Or.inr rfl, cmp (upd (pos 0 0) false) o, Finset.mem_image_of_mem _ hoS,
+    · refine ⟨pos 1 0, Or.inr rfl, precomp (upd (pos 0 0) false) o, Finset.mem_image_of_mem _ hoS,
         ?_, ?_⟩
       · intro hT
         refine triv_dep_unique hT (by simp [pos_eq_iff]) (i := pos 1 0) (j := pos 0 1)
           (z := fun p => decide (p = pos 0 1)) (c := true)
           (z' := fun p => decide (p = pos 1 0)) (c' := true) ?_ ?_
-        · simp only [ho, cmp]
+        · simp only [ho, precomp]
           rw [low_lt (by simp [upd, Function.update_apply, pos_eq_iff])
             (by simp [upd, Function.update_apply, pos_eq_iff]),
             low_zero1 (by simp [upd, Function.update_apply, pos_eq_iff])
               (by simp [upd, Function.update_apply, pos_eq_iff])]
           simp [upd, Function.update_apply, pos_eq_iff]
-        · simp only [ho, cmp]
+        · simp only [ho, precomp]
           rw [low_lt (by simp [upd, Function.update_apply, pos_eq_iff])
             (by simp [upd, Function.update_apply, pos_eq_iff]),
             low_lt (by simp [upd, Function.update_apply, pos_eq_iff])
@@ -561,24 +561,24 @@ theorem step4 {w : ℕ} {S : Finset (BF (2 * (w + 2)))} (hS : SL S)
           simp [upd, Function.update_apply, pos_eq_iff]
       · intro hI
         have h1 := hI (fun p => decide (p = pos 0 1)) true
-        simp only [ho, cmp] at h1
+        simp only [ho, precomp] at h1
         rw [low_lt (by simp [upd, Function.update_apply, pos_eq_iff])
             (by simp [upd, Function.update_apply, pos_eq_iff]),
           low_zero1 (by simp [upd, Function.update_apply, pos_eq_iff])
             (by simp [upd, Function.update_apply, pos_eq_iff])] at h1
         simp [upd, Function.update_apply, pos_eq_iff] at h1
-    · refine ⟨pos 0 0, Or.inl rfl, cmp (upd (pos 1 0) false) o, Finset.mem_image_of_mem _ hoS,
+    · refine ⟨pos 0 0, Or.inl rfl, precomp (upd (pos 1 0) false) o, Finset.mem_image_of_mem _ hoS,
         ?_, ?_⟩
       · intro hT
         refine triv_dep_unique hT (by simp [pos_eq_iff]) (i := pos 0 0) (j := pos 1 1)
           (z := fun p => decide (p = pos 1 1)) (c := true)
           (z' := fun p => decide (p = pos 0 0)) (c' := true) ?_ ?_
-        · simp only [ho, cmp]
+        · simp only [ho, precomp]
           rw [low_gt (by simp [upd, Function.update_apply, pos_eq_iff])
             (by simp [upd, Function.update_apply, pos_eq_iff]),
             low_zero0 (by simp [upd, Function.update_apply, pos_eq_iff])]
           simp [upd, Function.update_apply, pos_eq_iff]
-        · simp only [ho, cmp]
+        · simp only [ho, precomp]
           rw [low_gt (by simp [upd, Function.update_apply, pos_eq_iff])
             (by simp [upd, Function.update_apply, pos_eq_iff]),
             low_gt (by simp [upd, Function.update_apply, pos_eq_iff])
@@ -586,15 +586,15 @@ theorem step4 {w : ℕ} {S : Finset (BF (2 * (w + 2)))} (hS : SL S)
           simp [upd, Function.update_apply, pos_eq_iff]
       · intro hI
         have h1 := hI (fun p => decide (p = pos 1 1)) true
-        simp only [ho, cmp] at h1
+        simp only [ho, precomp] at h1
         rw [low_gt (by simp [upd, Function.update_apply, pos_eq_iff])
             (by simp [upd, Function.update_apply, pos_eq_iff]),
           low_zero0 (by simp [upd, Function.update_apply, pos_eq_iff])] at h1
         simp [upd, Function.update_apply, pos_eq_iff] at h1
   have hB := stepB (sl_cmp _ (upd_atom t false) hS) t' hex
   -- what is left
-  have e : S.image (cmp (emb0 (w + 1))) =
-      ((S.image (cmp (upd t false))).image (cmp (upd t' false))).image (cmp (emb0 (w + 1))) := by
+  have e : S.image (precomp (emb0 (w + 1))) =
+      ((S.image (precomp (upd t false))).image (precomp (upd t' false))).image (precomp (emb0 (w + 1))) := by
     rw [Finset.image_image, Finset.image_image]
     congr 1
     funext f z
@@ -605,7 +605,7 @@ theorem step4 {w : ℕ} {S : Finset (BF (2 * (w + 2)))} (hS : SL S)
     change f (emb0 (w + 1) z) = f (upd t false (upd t' false (emb0 (w + 1) z)))
     rw [e1, e2]
   have hC := N_cmp_le (emb0 (w + 1)) (emb0_atom (w + 1))
-    ((S.image (cmp (upd t false))).image (cmp (upd t' false)))
+    ((S.image (precomp (upd t false))).image (precomp (upd t' false)))
   rw [e]
   omega
 
@@ -626,12 +626,12 @@ theorem sl_two_key : ∀ (w : ℕ) (S : Finset (BF (2 * w))), SL S →
       (and_not_triv' hxy) (or_not_triv' hxy) (and_or_norm_ne hxy)
   | w + 2, S, hS, hW => by
     have h4 := step4 hS hW
-    have ih := sl_two_key (w + 1) (S.image (cmp (emb0 (w + 1))))
+    have ih := sl_two_key (w + 1) (S.image (precomp (emb0 (w + 1))))
       (sl_cmp _ (emb0_atom (w + 1)) hS) (by
         intro p
         obtain ⟨i, j, rfl⟩ := pos_surjective p
         have e : (fun z => sort2 (w + 1) z (pos i j)) =
-            cmp (emb0 (w + 1)) (fun z => sort2 (w + 2) z (pos i j.succ)) := by
+            precomp (emb0 (w + 1)) (fun z => sort2 (w + 2) z (pos i j.succ)) := by
           funext z; exact (sort2_emb0 (w + 1) z i j).symm
         rw [e]
         exact isWire_cmp _ (emb0_atom (w + 1)) (hW _))
