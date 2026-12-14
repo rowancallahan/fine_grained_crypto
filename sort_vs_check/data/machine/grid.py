@@ -26,6 +26,7 @@ def candidates(kind, n, w):
         out.append((f'{name} network ({len(net)} comparators), {comp}', P.sorter_net(n, w, net)))
     if w == 1:
         out.append(('full-adder recursion (parity chain + thermometer of carries)', P.sorter_1bit_fa(n)))
+        out.append(('best of networks / FA recursion / pair-merge recursion per level', P.sorter_1bit_best(n)))
         out.append(('full/half-adder column compression + threshold decoding', P.sorter_1bit_counting(n)))
     return out
 
@@ -62,8 +63,8 @@ def main():
     jobs = [(kind, n, k, rs_secs, rs_maxN) for (n, k) in CELLS for kind in ('check', 'sort')]
     jobs.sort(key=lambda j: j[1] * j[2])
     os.makedirs(os.path.join(HERE, 'circuits'), exist_ok=True)
-    out = open(os.path.join(HERE, 'best.jsonl'), 'w')
-    with Pool(4) as pool:
+    out = open(os.path.join(HERE, os.environ.get('OUT', 'best.jsonl')), 'w')
+    with Pool(int(os.environ.get('POOL', 4))) as pool:
         for r in pool.imap_unordered(best_cell, jobs):
             json.dump(r['circuit'], open(os.path.join(HERE, 'circuits', f"{r['kind']}_{r['n']}_{r['k']}.json"), 'w'))
             out.write(json.dumps({k: v for k, v in r.items() if k != 'circuit'}) + '\n'); out.flush()

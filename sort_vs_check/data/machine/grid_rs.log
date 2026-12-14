@@ -1,0 +1,33 @@
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/grid.py", line 50, in best_cell
+    d = resynth(c, kind, n, w, tries=40, timeout=20, seed=tries)
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/resynth.py", line 143, in resynth
+    r = try_window(c, W, vals, mask, timeout)
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/resynth.py", line 77, in try_window
+    res = synth(m, rows, T, s, timeout=timeout)
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/exact.py", line 128, in synth
+    pr.start()
+    ~~~~~~~~^^
+  File "/usr/local/lib/python3.13/multiprocessing/process.py", line 118, in start
+    assert not _current_process._config.get('daemon'), \
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: daemonic processes are not allowed to have children
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/grid.py", line 75, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/fine_grained_crypto/sort_vs_check/data/machine/grid.py", line 68, in main
+    for r in pool.imap_unordered(best_cell, jobs):
+             ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 873, in next
+    raise value
+AssertionError: daemonic processes are not allowed to have children

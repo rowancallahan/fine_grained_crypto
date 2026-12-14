@@ -327,3 +327,54 @@ def sorter_1bit_fa(n):
 def sorter_1bit_hybrid(n, base=4):
     """thermometer by networks for blocks of <= base bits, merged by FA recursion on top"""
     return sorter_1bit_fa(n)
+
+
+def thermo_pair(c, xs):
+    """even split: FA chain over xs[:-1] gives parity s and carries; (x, s) taken as a sorted pair
+    a = x|s, b = x&s; T_{2m} = T'_m | (b & T'_{m-1}), T_{2m+1} = T'_{m+1} | (a & T'_m)."""
+    n = len(xs)
+    if n <= 2: return thermo_net(c, xs)
+    s = xs[0]; rest = list(xs[1:-1]); carries = []
+    while len(rest) >= 2:
+        s, cy = fa(c, s, rest[0], rest[1]); carries.append(cy); rest = rest[2:]
+    if rest:
+        s, cy = ha(c, s, rest[0]); carries.append(cy)
+    x = xs[-1]
+    a, b = c.OR(x, s), c.AND(x, s)
+    Tp = thermo_best(c, carries)
+    C = len(carries)
+    def tp(m):
+        if m <= 0: return 'T'
+        return Tp[m - 1] if m <= C else None
+    T = []
+    for k in range(1, n + 1):
+        m = k // 2
+        hi, lo, sel = (tp(m), tp(m - 1), b) if k % 2 == 0 else (tp(m + 1), tp(m), a)
+        sl = None if lo is None else (sel if lo == 'T' else c.AND(sel, lo))
+        if hi == 'T': T.append('T')
+        elif hi is None: T.append(sl)
+        elif sl is None: T.append(hi)
+        else: T.append(c.OR(hi, sl))
+    return T
+
+
+THERMO = {'net': thermo_net, 'fa': thermo_rec, 'pair': thermo_pair}
+
+
+def thermo_best(c, xs):
+    m = len(xs)
+    if m not in _cost:
+        best = None
+        for how, f in THERMO.items():
+            cc = Circ(m)
+            f(cc, list(range(m)))
+            if best is None or cc.size < best[0]: best = (cc.size, how)
+        _cost[m] = best[1]
+    return THERMO[_cost[m]](c, xs)
+
+
+def sorter_1bit_best(n):
+    c = Circ(n)
+    T = thermo_best(c, list(range(n)))
+    c.outputs = [T[n - 1 - i] for i in range(n)]
+    return c
