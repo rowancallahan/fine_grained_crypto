@@ -1,7 +1,7 @@
 module
 
 public import SortVsCheck.Reduction
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Order.Filter.AtTopBot.Basic
 
 /-!
@@ -300,7 +300,7 @@ theorem sort_check_ratio_unbounded {c η : ℝ} (hc : 0 < c) (hη : 0 < η)
         ∀ S : Circuit (fullSignature 2 Bool) (2 ^ w * (2 * w)) (2 ^ w * (2 * w)), Sorts B2 S →
           C' * K.size ≤ S.size := by
   have ht : Filter.Tendsto (fun w : ℕ => (w : ℝ) ^ η) Filter.atTop Filter.atTop :=
-    (Real.tendsto_rpow_atTop hη).comp tendsto_natCast_atTop_atTop
+    (tendsto_rpow_atTop hη).comp tendsto_natCast_atTop_atTop
   filter_upwards [sort_check_ratio_of_distinct h, ht.eventually_ge_atTop ((4 * C' + 4) / c),
     Filter.eventually_ge_atTop 1] with w ⟨hS, K, hK, hKs⟩ hpow hw1
   refine ⟨K, hK, hKs, fun S hSort => ?_⟩
