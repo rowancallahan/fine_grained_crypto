@@ -234,4 +234,88 @@ theorem distinct_of_sorter {n w : ℕ} (hn : 2 ≤ n) (hw : 1 ≤ w)
     rw [e, e1, e2]
     nlinarith
 
+/-! ## An external hypothesis and the conditional separation -/
+
+/-- **EXTERNAL HYPOTHESIS, NOT PROVED HERE.** Every `B₂` circuit deciding element distinctness
+for `n = 2^w` keys of `2w` bits has at least `c * N * w^η` gates, `N = 2w * 2^w` the number of
+input bits, for all large `w`.
+
+Source: `manyList_full` in `lean/OAI/LinearAlgebra/MatrixExponent/BatchDescent/Hard.lean` of
+openai/math (github.com/openai/math, HEAD `0a7d702`), together with a circuit-to-tensor-network
+translation step. Neither the cited theorem nor that translation is formalized in this project.
+
+This is an assumption of `sort_check_ratio_of_distinct` and `sort_check_ratio_unbounded` only;
+nothing else in the project depends on it. -/
+def DistinctLowerBound (c η : ℝ) : Prop :=
+  ∀ᶠ w in Filter.atTop, ∀ D : Circuit (fullSignature 2 Bool) (2 ^ w * (2 * w)) 1,
+    ComputesDistinct D → c * ((2 * w) * 2 ^ w : ℝ) * (w : ℝ) ^ η ≤ D.size
+
+theorem distinct_extra_le {n w : ℕ} (hn : 2 ≤ n) (hw : 1 ≤ w) :
+    (n - 1) * (4 * (2 * w) - 3) + (n - 2) ≤ 4 * (2 * w * n) := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
+  obtain ⟨v, rfl⟩ : ∃ v, w = v + 1 := ⟨w - 1, by omega⟩
+  have e1 : 4 * (2 * (v + 1)) - 3 = 8 * v + 5 := by omega
+  have e2 : m + 2 - 1 = m + 1 := by omega
+  have e3 : m + 2 - 2 = m := by omega
+  rw [e1, e2, e3]
+  nlinarith [Nat.zero_le (m * v)]
+
+/-- **Conditional (on `DistinctLowerBound c η`).** For all large `w`, with `n = 2^w` keys of
+`2w` bits and `N = 2w * 2^w` input bits: every `B₂` sorter has at least `c * N * w^η - 4 * N`
+gates, while some `B₂` checker has at most `4 * N` gates. -/
+theorem sort_check_ratio_of_distinct {c η : ℝ} (h : DistinctLowerBound c η) :
+    ∀ᶠ w in Filter.atTop,
+      (∀ S : Circuit (fullSignature 2 Bool) (2 ^ w * (2 * w)) (2 ^ w * (2 * w)), Sorts B2 S →
+        c * ((2 * w) * 2 ^ w : ℝ) * (w : ℝ) ^ η - 4 * ((2 * w) * 2 ^ w : ℝ) ≤ S.size) ∧
+      ∃ K : Circuit (fullSignature 2 Bool) (2 ^ w * (2 * w)) 1,
+        ChecksSorted B2 K ∧ (K.size : ℝ) ≤ 4 * ((2 * w) * 2 ^ w : ℝ) := by
+  filter_upwards [h, Filter.eventually_ge_atTop 1] with w hw hw1
+  have hn : 2 ≤ 2 ^ w := by
+    calc 2 = 2 ^ 1 := by norm_num
+      _ ≤ 2 ^ w := Nat.pow_le_pow_right (by norm_num) hw1
+  have hw2 : 1 ≤ 2 * w := by omega
+  constructor
+  · intro S hS
+    obtain ⟨D, hD, hsz⟩ := distinct_of_sorter hn hw2 S hS
+    have h1 := hw D hD
+    have h2 := distinct_extra_le hn hw1
+    have h3 : D.size ≤ S.size + 4 * (2 * w * 2 ^ w) := hsz.trans (by omega)
+    have h4 : (D.size : ℝ) ≤ S.size + 4 * ((2 * w) * 2 ^ w : ℝ) := by exact_mod_cast h3
+    linarith
+  · obtain ⟨K, hK, hs⟩ := exists_checker_B2_linear (n := 2 ^ w) (w := 2 * w)
+      (Nat.one_le_two_pow) hw2
+    refine ⟨K, hK, ?_⟩
+    have : K.size ≤ 4 * (2 * w * 2 ^ w) := by nlinarith
+    exact_mod_cast this
+
+/-- **Conditional (on `DistinctLowerBound c η`, `c, η > 0`): the sort/check ratio is
+unbounded.** For every `C' ≥ 0`, for all large `w` there is a `B₂` checker `K` for `2^w` keys of
+`2w` bits with `K.size ≤ 4 * N` such that every `B₂` sorter `S` of these keys has
+`C' * K.size ≤ S.size`. -/
+theorem sort_check_ratio_unbounded {c η : ℝ} (hc : 0 < c) (hη : 0 < η)
+    (h : DistinctLowerBound c η) (C' : ℝ) (hC' : 0 ≤ C') :
+    ∀ᶠ w in Filter.atTop,
+      ∃ K : Circuit (fullSignature 2 Bool) (2 ^ w * (2 * w)) 1,
+        ChecksSorted B2 K ∧ (K.size : ℝ) ≤ 4 * ((2 * w) * 2 ^ w : ℝ) ∧
+        ∀ S : Circuit (fullSignature 2 Bool) (2 ^ w * (2 * w)) (2 ^ w * (2 * w)), Sorts B2 S →
+          C' * K.size ≤ S.size := by
+  have ht : Filter.Tendsto (fun w : ℕ => (w : ℝ) ^ η) Filter.atTop Filter.atTop :=
+    (Real.tendsto_rpow_atTop hη).comp tendsto_natCast_atTop_atTop
+  filter_upwards [sort_check_ratio_of_distinct h, ht.eventually_ge_atTop ((4 * C' + 4) / c),
+    Filter.eventually_ge_atTop 1] with w ⟨hS, K, hK, hKs⟩ hpow hw1
+  refine ⟨K, hK, hKs, fun S hSort => ?_⟩
+  have hN : 0 < ((2 * w) * 2 ^ w : ℝ) := by
+    have : (1 : ℝ) ≤ w := by exact_mod_cast hw1
+    positivity
+  have h1 := hS S hSort
+  have h2 : 4 * C' + 4 ≤ c * (w : ℝ) ^ η := by
+    have := (div_le_iff₀ hc).mp hpow
+    linarith
+  have h3 : C' * (4 * ((2 * w) * 2 ^ w : ℝ)) ≤
+      c * ((2 * w) * 2 ^ w : ℝ) * (w : ℝ) ^ η - 4 * ((2 * w) * 2 ^ w : ℝ) := by
+    nlinarith
+  have h4 : C' * K.size ≤ C' * (4 * ((2 * w) * 2 ^ w : ℝ)) :=
+    mul_le_mul_of_nonneg_left hKs hC'
+  linarith
+
 end SortVsCheck
