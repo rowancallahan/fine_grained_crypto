@@ -672,3 +672,11 @@ FAILED in the inverter case (mo = ¬c): only {mo, c, first dead reader d} forced
 Data: |R| ≥ 3 (members dying to constant 1) on all 673 instances with ≥ 4 keys (fails only at 3 keys); "a consumer of a
 dead-to-1 member other than f0 dies or merges" 0 failures — unproved (consumer NAND(d,k) → ¬k need not merge).
 Bucket sorters (BITKILL_BUCKET.md): last-bit kill ≥ 5 in NAND (B2's 3 does not carry over); c5 consistent everywhere.
+
+### NAND inverter case with a 4th key (data/nand/inverter/) — no proof; deaths alone cannot work
+The two-conduit argument (if R = {c, d}, every member depends on t only through c, d) gives NO contradiction for any
+number of keys: on {t=1, mo=0} only d = 0 is required. Explicit 4-key 1-bit sorter families (ce2.py, ce3.py) with
+exactly 3 deaths (mo, c, d) exist; their total M drop is still ≥ 6 (merges). Consumer analysis: first reader g of
+{mo,c,d}: dies unless g = NAND(c or d, y) with y t-free, which becomes ¬y — a merge iff ¬y is already a member.
+Conclusion: the per-bit step needs a merge-forcing (or global accounting) argument; k2 lead's data: M drop ≥ 5 always.
+Adaptive-key framework added (Nand/AdaptKey.lean).
