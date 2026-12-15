@@ -1,0 +1,44 @@
+construction n w size | 2*size(n/2,w-1)+4(n/2)(w+b-2) | slack
+mux 4 3 100 | 56 | 44
+mux 4 4 128 | 76 | 52
+mux 4 6 184 | 116 | 68
+mux 8 3 456 | 208 | 248
+mux 8 4 576 | 280 | 296
+mux 8 6 816 | 424 | 392
+mux 16 3 1936 | 832 | 1104
+mux 16 4 2432 | 1104 | 1328
+mux 16 6 3424 | 1648 | 1776
+ranknet 4 3 125 | 50 | 75
+ranknet 4 4 145 | 66 | 79
+ranknet 4 6 185 | 98 | 87
+ranknet 8 3 627 | 274 | 353
+ranknet 8 4 703 | 330 | 373
+ranknet 8 6 855 | 442 | 413
+ranknet 16 3 2583 | 1262 | 1321
+ranknet 16 4 2835 | 1446 | 1389
+ranknet 16 6 3339 | 1814 | 1525
+sorter 4 3 105 | 50 | 55
+sorter 4 4 145 | 74 | 71
+sorter 4 6 225 | 122 | 103
+sorter 8 3 399 | 194 | 205
+sorter 8 4 551 | 290 | 261
+sorter 8 6 855 | 482 | 373
+sorter 16 3 1323 | 654 | 669
+sorter 16 4 1827 | 990 | 837
+sorter 16 6 2835 | 1662 | 1173
+
+size/(n*w*log2 n) (Batcher-based; w = 2*log2 n and w=64):
+ranknet 4 comparators 5 ratio [4.53, 2.63]
+ranknet 8 comparators 19 ratio [5.94, 3.43]
+ranknet 16 comparators 63 ratio [7.51, 4.38]
+ranknet 32 comparators 191 ratio [9.19, 5.47]
+ranknet 64 comparators 543 ratio [10.96, 6.65]
+ranknet 128 comparators 1471 ratio [12.78, 7.93]
+sorter 4 comparators 5 ratio [4.53, 4.97]
+sorter 8 comparators 19 ratio [5.94, 6.3]
+sorter 16 comparators 63 ratio [7.51, 7.83]
+sorter 32 comparators 191 ratio [9.19, 9.49]
+sorter 64 comparators 543 ratio [10.96, 11.25]
+sorter 128 comparators 1471 ratio [12.78, 13.06]
+
+Benes switch count n log n - n/2 switches x 4 gates/bit => 4*(log2 n - 1/2) per key bit; mux: n^2 per bit.
