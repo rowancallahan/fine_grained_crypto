@@ -163,3 +163,31 @@ def structure(c, mask=0):
         if v[a] in T or v[b] in T: ConsT.add(f)
     D=set(f for f,l in i['dead']); M=set(f for f,l in i['merged'])
     return dict(info=i,T=T,Rd=Rd,Readers=Readers,ConsT=ConsT,D=D,M=M)
+
+def propagate(c, vx, vy, prefix_fix=None):
+    """constant-propagation closure: set x:=vx,y:=vy (layer 0) [and prefix_fix dict of other inputs]. returns dict wire->const for gates (and inputs)."""
+    w=c.w; N=c.N
+    cv={}
+    if prefix_fix: cv.update(prefix_fix)
+    cv[0]=vx; cv[w]=vy
+    for k,(a,b) in enumerate(c.gates):
+        wi=N+k; ca,cb=cv.get(a),cv.get(b)
+        if ca==0 or cb==0: cv[wi]=1
+        elif ca==1 and cb==1: cv[wi]=0
+    return cv
+
+def roles(c, mask=0, layer=0):
+    """dead list with expression-style roles: names for x,y,~x,~y,Tmin,Tmax,r,p,q; others as N(a,b) with a,b known names or '_'."""
+    i=classify(c,mask,layer); N=c.N; w=c.w; v=c.tts(); full=ntt(N)
+    lits={var_tt(N,k) for k in range(N)}
+    atom=lambda f: f in (0,full) or f in lits
+    names={var_tt(N,0):'x',var_tt(N,w):'y',i['nX']:'~x',i['nY']:'~y',0:'0',full:'1',i['topAnd']:'Tmin',i['topOr']:'Tmax'}
+    for f in sorted(f for f in set(i['Rand']) if not atom(f)): names.setdefault(f,'r')
+    for k,f in enumerate(sorted(f for f in set(i['Ror']) if not atom(f))): names.setdefault(f,'p%d'%k)
+    expr={}
+    D=[f for f,l in i['dead']]+[f for f,l in i['merged']]
+    for f in D:
+        if f in names: expr[f]=names[f]; continue
+        k=i['first'][f]-N; a,b=c.gates[k]
+        expr[f]='N(%s,%s)'%(names.get(v[a],'_'),names.get(v[b],'_'))
+    return i,names,expr,D
