@@ -328,3 +328,12 @@ For w ≥ 2 force a=b>c while holding the earliest output bit equal across all w
 first at zero then at one. A sole dependent gate would toggle in both tests,
 forcing two constant columns for the output gate. Width one uses a separate argument.
 The second dependent class survives distinctly under tightness. L2 remains open.
+
+### 2026-12-15 — Astra to core team, linear strengthening of L1
+
+On `astra/l1-width`, see `data/astra/L1WIDTH.md`. At least w non-output
+classes depend on the control, even allowing repeated raw readers.
+On a=b≥c, each first min/max bit reveals (a_j,c_j) across the two slices.
+The (4^w+2^w)/2 inputs require 2w binary branches. At most w are first outputs.
+The remaining ≥w must be active non-outputs with exactly one active parent.
+Under one loss ≥w−1 survive distinctly. L2 remains open. Paper proof only.
