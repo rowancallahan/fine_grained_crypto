@@ -219,4 +219,89 @@ theorem nf_perbit_three {m : ℕ} {x : Fin m} {S : Finset (BF m)} (hS : NSL S) {
   have := NF_image_add (fix0 x) (fix0_atom x) hDS hD
   omega
 
+/-- **Extra death.** If all members of a set `T` agree at `z0` and `fix0 x z0`, but some wire
+other than `x` does not, some dying member lies outside `T`. -/
+theorem extra_death {m : ℕ} {x : Fin m} {S T : Finset (BF m)} (hS : NSL S) {z0 : Fin m → Bool}
+    (hk : ∀ k ∈ T, k z0 = k (fix0 x z0)) {f : BF m} (hfW : IsWire S f)
+    (hfx : f ≠ (fun z => z x)) (hfne : f z0 ≠ f (fix0 x z0)) :
+    ∃ d ∈ S, Dies x d ∧ d ∉ T := by
+  by_contra hno; push Not at hno
+  rcases hfW with (⟨b, rfl⟩ | ⟨i, rfl⟩) | hf
+  · exact hfne rfl
+  · have hi : i ≠ x := fun h => hfx (by subst h; rfl)
+    exact hfne (fix0_ne hi z0).symm
+  rcases agree hS hno f hf with h | h
+  · exact hfne (hk f h)
+  · exact hfne (h z0 hk)
+
+/-- **Four deaths unless the output gate is an inverter.** If `mo` is not `¬t` for a member `t`,
+then `mo`, both inputs of its gate and one more member die. -/
+theorem four_or_inverter {m : ℕ} {x : Fin m} {S : Finset (BF m)} (hS : NSL S) {mo : BF m}
+    (hm : mo ∈ S) (hmx : ∀ z, mo z = true → z x = true) (hmna : ¬Atom mo)
+    (hsens : ∃ z0, z0 x = true ∧ mo z0 = false ∧
+      ∃ f, IsWire S f ∧ f ≠ (fun z => z x) ∧ f z0 ≠ f (fix0 x z0)) :
+    (∃ D ⊆ S, 4 ≤ D.card ∧ ∀ d ∈ D, Dies x d) ∨ ∃ t ∈ S, ∀ z, mo z = !(t z) := by
+  have hm0 : ∀ z, mo (fix0 x z) = false := by
+    intro z; by_contra h
+    have := hmx _ (by simpa using h); simp [fix0] at this
+  obtain ⟨z0, hz0x, hz0m, f, hfW, hfx, hfne⟩ := hsens
+  obtain ⟨u, v, hu, hv, hmuv⟩ := nsl_mem hS hm
+  have huv1 : ∀ z, u (fix0 x z) = true ∧ v (fix0 x z) = true := fun z => by
+    have := congrFun hmuv (fix0 x z); rw [hm0] at this
+    revert this; cases u (fix0 x z) <;> cases v (fix0 x z) <;> simp
+  -- a wire whose negation is `mo` is a member
+  have hneg : ∀ t, IsWire S t → (∀ z, mo z = !(t z)) → t ∈ S := by
+    intro t ht hmt
+    refine ht.resolve_left ?_
+    rintro (⟨b, rfl⟩ | ⟨i, rfl⟩)
+    · exact hmna (Or.inl ⟨!b, funext fun z => by simp [hmt z]⟩)
+    · have := hmt (fun _ => false); rw [← fix0_zero x, hm0] at this
+      simp [fix0_zero] at this
+  have hat1 : ∀ w : BF m, Atom w → (∀ z, w (fix0 x z) = true) → w = fun _ => true := by
+    rintro w (⟨b, rfl⟩ | ⟨i, rfl⟩) h
+    · have := h (fun _ => false); simp at this; subst this; rfl
+    · exact (lit_not_one x i h).elim
+  by_cases hua : Atom u
+  · have := hat1 u hua (fun z => (huv1 z).1); subst this
+    exact Or.inr ⟨v, hneg v hv (fun z => by rw [hmuv]; simp), fun z => by rw [hmuv]; simp⟩
+  by_cases hva : Atom v
+  · have := hat1 v hva (fun z => (huv1 z).2); subst this
+    exact Or.inr ⟨u, hneg u hu (fun z => by rw [hmuv]; simp), fun z => by rw [hmuv]; simp⟩
+  by_cases huv : u = v
+  · subst huv
+    exact Or.inr ⟨u, hneg u hu (fun z => by rw [hmuv]; simp), fun z => by rw [hmuv]; simp⟩
+  left
+  have huS : u ∈ S := hu.resolve_left hua
+  have hvS : v ∈ S := hv.resolve_left hva
+  have hne : ∀ w : BF m, (∀ z, w (fix0 x z) = true) → mo ≠ w := fun w hw h => by
+    have := hm0 (fun _ => false); rw [h, hw] at this; simp at this
+  have hz0uv : u z0 = true ∧ v z0 = true := by
+    have := congrFun hmuv z0; rw [hz0m] at this
+    revert this; cases u z0 <;> cases v z0 <;> simp
+  set T : Finset (BF m) := {mo, u, v} with hT
+  have hk : ∀ k ∈ T, k z0 = k (fix0 x z0) := by
+    intro k hk; simp only [hT, Finset.mem_insert, Finset.mem_singleton] at hk
+    rcases hk with rfl | rfl | rfl
+    · rw [hz0m, hm0]
+    · rw [hz0uv.1, (huv1 z0).1]
+    · rw [hz0uv.2, (huv1 z0).2]
+  obtain ⟨d, hdS, hdD, hdT⟩ := extra_death hS hk hfW hfx hfne
+  have hT3 : T.card = 3 := by
+    rw [hT, Finset.card_insert_of_notMem (by simp [hne u (fun z => (huv1 z).1),
+        hne v (fun z => (huv1 z).2)]),
+      Finset.card_insert_of_notMem (by simp [huv]), Finset.card_singleton]
+  refine ⟨insert d T, ?_, ?_, ?_⟩
+  · intro g hg; rcases Finset.mem_insert.1 hg with rfl | hg
+    · exact hdS
+    · simp only [hT, Finset.mem_insert, Finset.mem_singleton] at hg
+      rcases hg with rfl | rfl | rfl <;> assumption
+  · rw [Finset.card_insert_of_notMem hdT, hT3]
+  · intro g hg; rcases Finset.mem_insert.1 hg with rfl | hg
+    · exact hdD
+    · simp only [hT, Finset.mem_insert, Finset.mem_singleton] at hg
+      rcases hg with rfl | rfl | rfl
+      · exact ⟨hmna, Or.inl ⟨false, funext fun z => hm0 z⟩⟩
+      · exact ⟨hua, Or.inl ⟨true, funext fun z => (huv1 z).1⟩⟩
+      · exact ⟨hva, Or.inl ⟨true, funext fun z => (huv1 z).2⟩⟩
+
 end SortVsCheck.Nand.PerBit
