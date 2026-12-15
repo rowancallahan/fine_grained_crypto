@@ -25,7 +25,7 @@ namespace SortVsCheck
 open Cslib.Circuits
 open scoped Classical
 
-/-- **OPEN (adaptive thin-masked).**  In the situation of `ThinMaskedOpen3` (kill `≥ 3` at top `i`),
+/-- **FALSE AS STATED (adaptive thin-masked):** the H3 mux lift `data/isomask_h3/lift_3_3_1_i0.json` (i = 0, c = 0) has no admissible choice satisfying any of the three alternatives (checked in `data/cell33/H3CHECK.md`); it has a single top kill 657, so a `NoKill4` hypothesis (`Cell33ThinFix.lean`) would exclude it. Was: OPEN.  In the situation of `ThinMaskedOpen3` (kill `≥ 3` at top `i`),
 some admissible gate `g` of `S2 = S | top_i := 0` (with its `t`, `t'`) has `|KSet| ≥ 4`, or
 `S2 | t := 0` unmasked at `t'`, or a `TwoKill` at `t'`. -/
 def ThinMaskedAdapt : Prop :=
