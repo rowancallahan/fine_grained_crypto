@@ -224,6 +224,144 @@ theorem caseAB (hH : HSmall T) (hno : ∀ s ∈ T.Tt, ¬AO T s) {o : ℕ} (ho : 
       intro z; rw [heq]; simp only [and_comm]
     · exact ⟨c, ju, jv, hne, good_of_const T ho hju hcu hRu, good_of_const T ho hjv hcv hRv⟩
 
+/-- No top output is `k ⊕ [s ⊕ e = x0 ∧ t ⊕ e' = y0]` with `e, e'` given by one function
+independent of `s, t` (point-indicator exclusion). -/
+theorem indicator_contra {o : ℕ} (ho : FirstX T o) {s t : Fin m} (hs : s ∈ T.Tt) (ht : t ∈ T.Tt)
+    (hst : s ≠ t) {E : BF m} (hEs : IndepOf s E) (hEt : IndepOf t E) {b1 b2 x0 y0 k : Bool}
+    (heq : ∀ z, T.g o z =
+      xor k (decide (xor (z s) (xor b1 (E z)) = x0 ∧ xor (z t) (xor b2 (E z)) = y0))) : False := by
+  obtain ⟨w, hw, hws, hwt⟩ := third_top T hs ht
+  have hTt := tt_eq T.hT hs ht hw hst (Ne.symm hws) (Ne.symm hwt)
+  obtain ⟨k', hk', hko⟩ := isXf_thr ho.2.1
+  let zb : Bool → Fin m → Bool := fun β => upd w β (fun _ => false)
+  have key : ∀ β a a', decide (k' ≤ a.toNat + a'.toNat + β.toNat) =
+      xor k (decide (xor a (xor b1 (E (zb β))) = x0 ∧ xor a' (xor b2 (E (zb β))) = y0)) := by
+    intro β a a'
+    have h1 := heq (upd s a (upd t a' (zb β)))
+    rw [hko, hTt, thrOn_three hst (Ne.symm hws) (Ne.symm hwt)] at h1
+    simp only [zb, upd_same, upd_ne (Ne.symm hst), upd_ne hws, upd_ne hwt, upd_ne hst] at h1
+    rw [hEs, hEt] at h1
+    exact h1
+  have k00 := key false false false
+  have k01 := key false false true
+  have k10 := key false true false
+  have k11 := key false true true
+  have l00 := key true false false
+  have l01 := key true false true
+  have l10 := key true true false
+  have l11 := key true true true
+  revert k00 k01 k10 k11 l00 l01 l10 l11
+  generalize E (zb false) = e0
+  generalize E (zb true) = e1
+  rcases hk' with rfl | rfl | rfl <;>
+    cases e0 <;> cases e1 <;> cases b1 <;> cases b2 <;> cases x0 <;> cases y0 <;> cases k <;> simp
+
+/-- **Case (C)**: both inputs singleton readers, `q < p`. -/
+theorem caseC (hH : HSmall T) {o : ℕ} (ho : FirstX T o)
+    {c : Bool} {p q : ℕ} {x0 y0 k : Bool} (hp : p < o) (hqp : q < p)
+    (hcp : ConstOn T.Tt c (T.g p)) (hcq : ConstOn T.Tt c (T.g q)) (hRp : IsR T p)
+    (hRq : IsR T q) (heq : ∀ z, T.g o z = xor k (decide (T.g p z = x0 ∧ T.g q z = y0))) :
+    TwoExtra T := by
+  obtain ⟨s, hs, hsing⟩ := hRp
+  obtain ⟨t, ht, htsing⟩ := hRq
+  have hst : s ≠ t := by
+    rintro rfl
+    have := hsing.2 q (rd_of_firstDep T.toCx htsing.1)
+    omega
+  have hq : q < o := lt_trans hqp hp
+  obtain ⟨js, hjs, bs, hgp, hcs, hjsI⟩ := mask_of T hH c hs hsing hcp
+  obtain ⟨jt, hjt, bt, hgq, hct, hjtI⟩ := mask_of T hH c ht htsing hcq
+  have hjtS : IndepOf s (T.g jt) := indep_before T hsing (by omega)
+  have hqS : IndepOf s (T.g q) := indep_before T hsing hqp
+  have hjtn : jt < T.n := lt_trans (lt_trans hjt hq) ho.1
+  have hjsn : js < T.n := lt_trans (lt_trans hjs hp) ho.1
+  -- a reader among the masks reads the third top
+  have third : ∀ j u, Sing T u j → j < p → j ≠ q → u ∈ T.Tt → u ≠ s ∧ u ≠ t := by
+    intro j u hu hjp hjq _
+    refine ⟨?_, ?_⟩
+    · rintro rfl
+      have := hsing.2 j (rd_of_firstDep T.toCx hu.1)
+      omega
+    · rintro rfl
+      exact hjq (htsing.2 j (rd_of_firstDep T.toCx hu.1))
+  by_cases hjsq : js = q
+  · -- case 2: impossible
+    exfalso
+    have hgp' : ∀ z, T.g p z = xor (z s) (xor bs (T.g q z)) := by rw [← hjsq]; exact hgp
+    have heq' : ∀ z, T.g o z = xor k (decide (xor (z s) (xor bs (T.g q z)) = x0 ∧
+        T.g q z = y0)) := by
+      intro z; rw [heq, hgp']
+    have hG := G_form T ho hs hqS heq'
+    exact G_B5 T ho hs hqS hG t ht (indep_of_xor_form hjtI hgq)
+  have hjsnq : js ≠ q := hjsq
+  have hjtp : jt ≠ q := by omega
+  by_cases hRs : IsR T js
+  · obtain ⟨u, hu, husing⟩ := hRs
+    obtain ⟨hus, hut⟩ := third js u husing hjs hjsnq hu
+    by_cases hRt : IsR T jt
+    · -- case 5: both masks read the third top, so they coincide
+      obtain ⟨u', hu', hu'sing⟩ := hRt
+      obtain ⟨hu's, hu't⟩ := third jt u' hu'sing (by omega) hjtp hu'
+      have huu : u' = u := by
+        have hTt := tt_eq T.hT hs ht hu hst (Ne.symm hus) (Ne.symm hut)
+        rw [hTt] at hu'
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hu'
+        rcases hu' with h | h | h
+        · exact absurd h hu's
+        · exact absurd h hu't
+        · exact h
+      subst huu
+      have hjj : jt = js := husing.2 jt (rd_of_firstDep T.toCx hu'sing.1)
+      subst hjj
+      exfalso
+      refine indicator_contra T ho hs ht hst hjsI hjtI (b1 := bs) (b2 := bt) (x0 := x0) (y0 := y0)
+        (k := k) ?_
+      intro z; rw [heq, hgp, hgq]
+    · -- case 3
+      obtain ⟨j', hj', hcj', hRj', hXj'⟩ := lemmaU T hH c js ⟨u, hu, husing⟩ hcs
+      by_cases hj't : j' = jt
+      · exfalso
+        subst hj't
+        have hTt := tt_eq T.hT hs ht hu hst (Ne.symm hus) (Ne.symm hut)
+        apply T.nt j' hjtn
+        refine triv_of_topfree T (fun x hx => ?_) hct
+        rw [hTt] at hx
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+        rcases hx with rfl | rfl | rfl
+        · exact hjtS
+        · exact hjtI
+        · exact indep_before T husing hj'
+      · exact ⟨c, j', jt, hj't, ⟨lt_trans hj' hjsn, nn_const T hcj', hXj', hRj'⟩,
+          good_of_const T ho (lt_trans hjt hq) hct hRt⟩
+  · by_cases hRt : IsR T jt
+    · -- case 4
+      obtain ⟨u, hu, husing⟩ := hRt
+      obtain ⟨hus, hut⟩ := third jt u husing (by omega) hjtp hu
+      obtain ⟨j', hj', hcj', hRj', hXj'⟩ := lemmaU T hH c jt ⟨u, hu, husing⟩ hct
+      by_cases hj's : j' = js
+      · exfalso
+        subst hj's
+        have hTt := tt_eq T.hT hs ht hu hst (Ne.symm hus) (Ne.symm hut)
+        apply T.nt j' hjsn
+        refine triv_of_topfree T (fun x hx => ?_) hcs
+        rw [hTt] at hx
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+        rcases hx with rfl | rfl | rfl
+        · exact hjsI
+        · exact indep_before T htsing (lt_trans hj' hjt)
+        · exact indep_before T husing hj'
+      · exact ⟨c, js, j', Ne.symm hj's, good_of_const T ho (lt_trans hjs hp) hcs hRs,
+          ⟨lt_trans hj' hjtn, nn_const T hcj', hXj', hRj'⟩⟩
+    · -- case 1
+      by_cases hjj : js = jt
+      · exfalso
+        subst hjj
+        refine indicator_contra T ho hs ht hst hjsI hjtI (b1 := bs) (b2 := bt) (x0 := x0)
+          (y0 := y0) (k := k) ?_
+        intro z; rw [heq, hgp, hgq]
+      · exact ⟨c, js, jt, hjj, good_of_const T ho (lt_trans hjs hp) hcs hRs,
+          good_of_const T ho (lt_trans hjt hq) hct hRt⟩
+
 end
 
 end Theta
