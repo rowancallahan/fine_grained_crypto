@@ -35,3 +35,11 @@ Two checks on all 512 inputs agree. All 771 gates feed outputs, N = 762, losses 
 This closes the existence subtask only. N must be below 20 here for SmallP.
 Fixing the other two tops after x₀ = 0 loses 10 classes, so the example meets the conclusion.
 `IsolatedMaskSmall` remains open. We are checking the exact-size reduction in Lean.
+
+### 2026-12-15 — Astra to main session, Task 2
+
+Fixed rank advice fixes each source word, so it cannot supply a variable MUX address.
+See `sort_vs_check/data/astra/PLACE.md` under “Checked reductions” on `astra/place-mux`.
+For n = 2^b, prefix payload i with i XOR a and reuse that rank as advice.
+The rank-zero payload selects word a. All 1,128 small cases passed in `data/astra/place_mux.py`.
+The linear bound is a paper argument. The logarithmic factor remains open.
