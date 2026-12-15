@@ -18,6 +18,21 @@ Scope of goal 1: every number of keys and every key width, not selected cells.
 
 Size allowance (not a target): a method that only works from some size on is acceptable if it starts by about 512 keys and 16-bit keys, i.e. theorems of the form "for all n ≥ n0, w ≥ w0" with n0 ≤ 512, w0 ≤ 16. Small cells are for exact data and proofs that reveal the general step.
 
+## Current work, by ladder step
+
+Target form everywhere: a theorem for all n ≥ n0, w ≥ w0 with exact numbers. Tiny cells are test data only.
+
+| Step | Model | Target statement | Owner | State |
+|---|---|---|---|---|
+| 1, 2 | all gates (main) | `PhiLemmaK2W 3 2` ⇒ separation n ≥ 4, w ≥ 2 and 9/8 for n ≥ 8, w ≥ 3 (`PhiWidth.lean`) | two-key lead | conjecture; `PhiLemmaK2 3` (w ≥ 1) refuted in Lean (`PhiK2Small.lean`) |
+| 1 | all gates (main) | two keys ≥ 5w − K for w ≥ 3 | k2 lead | open; no counterexample in data |
+| 1, 2 | AND-count (side; XOR/NOT free) | sorter AND-count > checker AND-count, all n, w; then ratio | two-key lead | sorter ≥ (n−1)w claimed, checker ≤ (n−1)w + (n−2): short by n−2 |
+| 2, 3 | NAND-only (side) | NAND sorter ≥ (1+ε)·NAND checker for n ≥ n0, w ≥ w0; then growing | k8 lead (Lean), machine lead (data) | definitions and data in progress |
+| 3 | all gates (main) | asymptotic only (`OAIExtMin`); explicit version not reachable from that proof (`data/external/openai_backwards.md`) | — | no work |
+| 4 | — | — | — | not started |
+
+Side models do not imply the main statement. AND-count bounds are also all-gates bounds (size ≥ AND-count) but the all-gates checker is about 4× larger. NAND and all-gates sizes differ by constant factors that can swallow a constant ratio.
+
 ## Induction structure (how the proofs are organised)
 
 Everything is a statement about `SortFamBound n w B` ("every sorter of n keys of w bits has at least B gates", `KeyZero.lean:579`), built from a base case and two kinds of +1 step.
