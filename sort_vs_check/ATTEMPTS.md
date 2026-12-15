@@ -413,3 +413,8 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   closure of non-extreme outputs; k-independent). Open: DICH (kill + private-cone deaths ≥ 4w − K for some key/value). Lean:
   KeyStepSem → KeyStepLin; KeyStepLog / KeyStepAmortised with ratio conditionals (KeyStepLog.lean). TS-A (layer) does not
   transfer to keys: a key fixing only makes the two extreme ranks constant, both at their absorbing value.
+
+### Isolation adversary (ISO_ADV.md) — ordinary-N IsolationStep 4 4 10 refuted on masked families
+Masked families (verify_sl.py-checked) cap max-over-fixings ordinary isolation kill at ~2w+2n−2
+((3,3)9, (3,5)11, (4,3)12, (2,6)14) < 4w+4n−10. kill'_dce on the same families stays 92–126.
+Any a ≥ 4 isolation step must use kill' or Φ, not raw N.
