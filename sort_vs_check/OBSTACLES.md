@@ -7,6 +7,40 @@ words what it is, lists every place it has stopped us, and says what would get p
 one of these, add one line under "Where it has stopped us" with the file that records the attempt.
 If it is new, add a new numbered section. Do not write up the same obstacle again elsewhere.
 
+## The crux
+
+**One sentence.** We cannot limit how many necessary jobs a single gate does.
+
+Every proved bound here works by charging each gate to one job (one input bit, one comparison, one
+bit position). Every failed route fails at the moment a gate might be doing two jobs at once, and
+we have no argument that it cannot.
+
+**How the numbered obstacles are the same thing.**
+
+| Obstacle | Its relation to the crux |
+|---|---|
+| O1 gate sharing | The crux stated directly: jobs cannot be added up. |
+| O2 XOR masking | The smallest concrete instance: one gate g = t ⊕ P carries an input bit *and* other work. |
+| O3 per-bit counting | The method that assumes one job per gate; it is correct but can only ever count one. |
+| O4 holding is free | The intuition "store, then move" assumes the stored order is paid for again per bit: that is O1a. |
+| O5 no comparisons inside | The intuition "three comparisons" assumes they are done separately: that is O1b. |
+| O6 self-similar tight case | What a circuit looks like when the double-duty gate is used at every level. |
+
+O7, O8 and O9 are practical limits (Lean effort, search size, explicit constants), not the crux.
+
+**Smallest open statement that is exactly the crux.** Three keys, two top bits fixed to zero: the
+remaining circuit still needs 2 more classes than a sorter of keys one bit shorter
+(`MuxLowerOpen`, stated in `ASTRA_CHANNEL.md`; its smallest case is `Four8`, true by search). In
+words: the gate that merges the third key's top bit with the others cannot also be one of the
+gates sorting the lower bits. Proving this at every width would be the first no-double-duty
+theorem here, and the same idea is what the product bound needs at scale.
+
+**Test for a new idea.** Before spending time on a route, ask: at which step does it need "these
+two pieces of work use different gates"? If the answer is "nowhere", it will give at most a
+constant per bit (O3). If the answer is a step with no proof, it is the crux again.
+
+---
+
 Sizes used below: checker ≈ 4·n·w gates, sorter proved ≈ 2·n·w + n (B2, all gates count).
 Three keys: checker 8w − 5, sorter proved 7w − 1.
 
