@@ -286,7 +286,7 @@ theorem nand_step_kill {n w : ℕ} (hn : 2 ≤ n)
 
 /-! ### Per-bit kill in the `BitBound` framework -/
 
-theorem nandBitKill_three : NandBitKill (fun _ _ => 3) 0 := by
+theorem nandBitKill_three_M : NandBitKill (fun _ _ => 3) 0 := by
   intro n w j B hn _ hj h S F hF hS hW
   have h1 := h S F hF hS hW
   have hs := nand_step_kill hn hF hS hW (j := j) hj
@@ -316,7 +316,7 @@ theorem nandFamBound_succ_of_bitKill {c : ℕ → ℕ → ℕ} {w0 : ℕ} (hk : 
 /-- **One more key costs `3 * w` more NAND functions** (`n ≥ 2`). -/
 theorem nandKeyStep {n w B : ℕ} (hn : 2 ≤ n) (hB : NandFamBound n w B) :
     NandFamBound (n + 1) w (B + 3 * w) := by
-  have := nandFamBound_succ_of_bitKill nandBitKill_three hn (Nat.zero_le w) hB
+  have := nandFamBound_succ_of_bitKill nandBitKill_three_M hn (Nat.zero_le w) hB
   simpa [Finset.sum_const, mul_comm] using this
 
 theorem nandFamBound_iter_three {w : ℕ} (hw : 1 ≤ w) :
@@ -330,7 +330,7 @@ theorem nandFamBound_iter_three {w : ℕ} (hw : 1 ≤ w) :
 
 /-- **Unconditional.** Every NAND sorter on `n ≥ 2` keys of `w ≥ 1` bits has at least
 `5w - 1 + 3w(n-2)` gates, i.e. `3nw ≤ size + w + 1`. -/
-theorem nand_sorter_perbit {n w : ℕ} (hn : 2 ≤ n) (hw : 1 ≤ w)
+theorem nand_sorter_perbit_M {n w : ℕ} (hn : 2 ≤ n) (hw : 1 ≤ w)
     (C : Circuit nandSig (n * w) (n * w)) (hC : Sorts nandI C) :
     3 * n * w ≤ C.size + w + 1 := by
   obtain ⟨k, rfl⟩ : ∃ k, n = 2 + k := ⟨n - 2, by omega⟩
