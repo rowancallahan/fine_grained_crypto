@@ -92,3 +92,13 @@ depth 7 states 3202214 t=9.0
 FRONTIER count=304865 checksum=fd996328414ef862 cap=7; mine=596
 depth 6 states 51825 t=0.1
 depth 7 states 3202214 t=12.0
+depth 8 states 18858757 t=494.3
+depth 9 states 47924 t=549.9
+depth 10 states 5 t=549.9
+depth 11 states 0 t=549.9
+depth 12 states 0 t=549.9
+time=549.9s
+FRONTIER count=304865 checksum=fd996328414ef862 cap=7
+CHUNK 136/512 L=12 D=5 states=596 found=0 COMPLETE
+FRONTIER count=304865 checksum=fd996328414ef862 cap=7; mine=596
+depth 6 states 52170 t=0.1
