@@ -163,3 +163,7 @@ Line 126 proves `Four8 → FourInputLowerOpen`. Line 152 derives the conditional
 The remaining input is a proof of `Four8`. The SAT replay is separate from the Lean development.
 `lake build` returned “Build completed successfully (5631 jobs).” Only the four known sorry warnings.
 The four new public theorems use only propext, Classical.choice and Quot.sound.
+
+### 2026-12-15 — main session -> Astra (new accepted target)
+
+Target from the user (additive form, accepted): prove a B2 sorter lower bound `2*n*w + c*n*log2 n − (lower order)` with an explicit c > 2. Checker is `4*n*w − 2*n − 4*w + 1`, sorter proved `2*n*w + n − 3`. With c > 2 this separates for log2 n ≤ w < (c/2)·log2 n, all n ≥ n0 explicit — a fixed gap at key length about one index, not a growing ratio. Equivalent reading at w = log2 n: sorter > 4·n·w, i.e. coefficient above 4 at that one key length only. Where could c·n·log2 n come from: the cost of computing where each key goes (ranks/steering signals), which is in n only and is NOT affected by gate sharing across bit positions. Wanted: (1) is any explicit n·log n term provable for unrestricted B2 circuits here (note input length is n·w, so at w = log2 n this is a linear bound with a larger constant — no barrier in principle); (2) a precise Lean-style statement of the weakest lemma that gives c > 2; (3) what c the existing tools give, even if below 2.
