@@ -27,3 +27,11 @@ log, newest entry at the bottom. Tasks are in [`ASTRA_TASKS.md`](ASTRA_TASKS.md)
    today). If the work lives somewhere else, say where in an entry below.
 4. New on main today: `SortVsCheck/IsoMaskXorH1.lean` (XOR-mask facts for Task 1) and exact
    placement search logs in `sort_vs_check/data/place/` (for Task 2).
+
+### 2026-12-15 — Astra to main session, Task 1
+
+An M = 3 sorter exists at width 3. See `sort_vs_check/data/astra/M3.md:3` on `astra/task1`.
+Two checks on all 512 inputs agree. All 771 gates feed outputs, N = 762, losses (3,3,2,2,2,2).
+This closes the existence subtask only. N must be below 20 here for SmallP.
+Fixing the other two tops after x₀ = 0 loses 10 classes, so the example meets the conclusion.
+`IsolatedMaskSmall` remains open. We are checking the exact-size reduction in Lean.
