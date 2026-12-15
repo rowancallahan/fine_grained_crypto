@@ -589,3 +589,10 @@ Old = nothing for w >= log2 n beyond 2nw+n-3. New = OPEN Prop `LongKeySortBound 
 Chosen κ = 2, n0 = 4: consistent with every stored upper bound (min over cells with w >= ⌊log2 n⌋ of best size/(n w ⌊log2 n⌋) is 2.8125 at (4,2); data/external/long_key_regime.md).
 PROVED (conditional on the Prop): `longKey_ratio` (ratio >= κ log2 n / 4), `longKey_ratio_unbounded`, `Nand.longKey_ratio_nand` (5 instead of 4). Axioms: propext, Classical.choice, Quot.sound.
 Not refuted, not proved; OAIExt (w^eta growth) neither proves nor contradicts it.
+
+### NAND pair-restriction accounting (Nand/PairSplit.lean, data/nand/pairsplit_out.txt) — cannot beat the checker
+PROVED: `nfb_step`, `twoKeyNFB_all`, `nand_sorter_two_both`: two-key NAND sorter families have ≥ 3w members depending on BOTH keys
+(outputs x∧y, x∨y and a non-constant input of the AND output gate per peeled layer).
+FAILED: disjointness of both-key sets across adjacent pairs is false in every measured circuit (outputs are shared:
+key i's output is max of pair (i−1,i) and min of (i,i+1)); forced counts give ≈ 4w per key < checker 5w.
+Data: optimal two-key sorters have far more both-key members than forced (w=2: 12–13 of 13), but only 3w is provable.
