@@ -504,6 +504,60 @@ theorem jobNoOverlap_trivial (L4 L5 : ℕ → ℕ) : JobNoOverlapOpen L4 L5 L4 :
   omega
 
 
+/-! ### (1) Sharing cap needed -/
+
+/-- Parametric no-overlap statement: every three-key `B₂` sorter of width `w ≥ 1` has
+`size + σ w ≥ L4 w + L5 w` (the lower bounds `L4`, `L5` are baked into the bound, not assumed). -/
+def JobNoOverlapParam (L4 L5 σ : ℕ → ℕ) : Prop :=
+  ∀ w, 1 ≤ w → ∀ S : Circuit (fullSignature 2 Bool) (3 * w) (3 * w), Sorts B2 S →
+    L4 w + L5 w ≤ S.size + σ w
+
+/-- The parametric form gives the existing open Prop. -/
+theorem jobNoOverlapOpen_of_param {L4 L5 σ : ℕ → ℕ} (h : JobNoOverlapParam L4 L5 σ) :
+    JobNoOverlapOpen L4 L5 σ := by
+  intro w hw _ _ S hS
+  have := h w hw S hS
+  omega
+
+/-- The existing open Prop plus the two lower bounds gives the parametric form. -/
+theorem jobNoOverlapParam_of_open {L4 L5 σ : ℕ → ℕ} (h : JobNoOverlapOpen L4 L5 σ)
+    (h4 : OrderCodeLowerOpen L4) (h5 : Place3LowerOpen L5) : JobNoOverlapParam L4 L5 σ := by
+  intro w hw S hS
+  have := h w hw (fun C hC => h4 w C hC) (fun C hC => h5 w C hC) S hS
+  omega
+
+/-- **Sharing cap needed.**  If every sorter has `size + σ ≥ L4 + L5` and
+`8w - 4 + σ w ≤ L4 w + L5 w`, then the `8w - 5` checker is strictly smaller than every sorter. -/
+theorem strictSeparation_of_sharing {L4 L5 σ : ℕ → ℕ} (h : JobNoOverlapParam L4 L5 σ)
+    {w : ℕ} (hw : 1 ≤ w) (hcap : 8 * w - 4 + σ w ≤ L4 w + L5 w) : StrictSeparation 3 w := by
+  obtain ⟨K, hK, hs⟩ := job3_upper hw
+  refine ⟨K, hK, fun S hS => ?_⟩
+  have := h w hw S hS
+  omega
+
+/-- Corollary at the believed values `L4 = 12w - 9`, `L5 = 12w - 2`: any `σ w < 16w - 6` separates. -/
+theorem separation_of_sharing_cap {σ : ℕ → ℕ}
+    (h4 : OrderCodeLowerOpen (fun w => 12 * w - 9)) (h5 : Place3LowerOpen (fun w => 12 * w - 2))
+    (hno : JobNoOverlapOpen (fun w => 12 * w - 9) (fun w => 12 * w - 2) σ)
+    {w : ℕ} (hw : 1 ≤ w) (hσ : σ w < 16 * w - 6) : StrictSeparation 3 w :=
+  strictSeparation_of_sharing (jobNoOverlapParam_of_open hno h4 h5) hw (by omega)
+
+/-- Converse (arithmetic): a sorter of size `≤ U w` forces `σ w ≥ L4 w + L5 w - U w`. -/
+theorem sharing_ge_of_sorter {L4 L5 σ : ℕ → ℕ} (h : JobNoOverlapParam L4 L5 σ) {w U : ℕ}
+    (hw : 1 ≤ w) (S : Circuit (fullSignature 2 Bool) (3 * w) (3 * w)) (hS : Sorts B2 S)
+    (hU : S.size ≤ U) : L4 w + L5 w ≤ U + σ w := by
+  have := h w hw S hS
+  omega
+
+/-- With `L4 = 12w - 9`, `L5 = 12w - 2` and a sorter of size `≤ 21w - 12`, any valid `σ` has
+`σ w ≥ 3w + 1`. -/
+theorem sharing_ge_three_w_add_one {σ : ℕ → ℕ}
+    (h : JobNoOverlapParam (fun w => 12 * w - 9) (fun w => 12 * w - 2) σ) {w : ℕ} (hw : 1 ≤ w)
+    (S : Circuit (fullSignature 2 Bool) (3 * w) (3 * w)) (hS : Sorts B2 S)
+    (hU : S.size ≤ 21 * w - 12) : 3 * w + 1 ≤ σ w := by
+  have := sharing_ge_of_sorter h hw S hS hU
+  omega
+
 end JobCosts
 
 #print axioms JobCosts.eq_exact
@@ -515,5 +569,8 @@ end JobCosts
 #print axioms JobCosts.job3_upper
 #print axioms JobCosts.job2_u2_lower
 #print axioms JobCosts.orderCodeLower_essential
+#print axioms JobCosts.strictSeparation_of_sharing
+#print axioms JobCosts.separation_of_sharing_cap
+#print axioms JobCosts.sharing_ge_three_w_add_one
 
 end SortVsCheck

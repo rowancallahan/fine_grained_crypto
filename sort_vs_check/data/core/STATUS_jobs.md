@@ -5,3 +5,8 @@
 3. Measured sharing (cone cut at the order-type wires): 50-gate w=3 sorter has order part 28, move part 33, shared 11 (= 3w+2); the 27-gate w=2 optimum shares 3 of 27; the 72-gate w=4 circuits share 28 (index held late), so sharing is not a fixed 3w+c.
 4. Proved here (Lean, no sorry/axiom): `eq_size_ge`, `eq_upper`, `eq_exact` (J1 exact 2w-1); `order_size_ge_essential` (any k-wire order-type code: 3w <= size + k, so 3w-3 for 3 wires); `order3_to_cmp` (E3 order type contains a comparator, same size); `min_size_ge` ((n-1)w); `jobNoOverlap_trivial`; plus aliases for J2, J3, J5, J7.
 5. Open (named Props): `OrderCodeLowerOpen L` (beyond 3w-3), `Place3LowerOpen L` (nothing proved for PLACE(3,w) in Lean), `MedianLowerOpen L` (2w by input support, not formalised), `JobNoOverlapOpen L4 L5 sigma`; SAT: ORDER3(w=2) in [9,15], min3/med3(w=2) >= 8 (timeouts at s=8 are unknown, not bounds).
+
+## (1) Sharing cap needed
+
+- Lean (`JobCosts.lean`, no sorry/axiom): `JobNoOverlapParam L4 L5 σ` (every B2 3-key sorter: `L4+L5 ≤ size+σ`), `jobNoOverlapOpen_of_param`, `jobNoOverlapParam_of_open`, `strictSeparation_of_sharing` (param + `8w-4+σ ≤ L4+L5` ⇒ `StrictSeparation 3 w`, via `job3_upper` `8w-5`), `separation_of_sharing_cap` (L4=12w-9, L5=12w-2: any `σ w < 16w-6` separates), `sharing_ge_of_sorter`, `sharing_ge_three_w_add_one` (sorter ≤ 21w-12 forces `σ ≥ 3w+1`).
+- Margin: separation needs only `σ < 16w-6`, while measured sharing is `3w..7w` (3w+1 forced by constructions, 3w+2 at w=3, 28 at w=4), so a large slack of roughly `9w` remains for the open L4/L5 bounds.
