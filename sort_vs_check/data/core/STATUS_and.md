@@ -63,3 +63,47 @@ Status: reduced (two named Props + forced AND shape), not proved, not refuted.
 - (later) Coordinator: check + formalise the outside helper's optimality reuse lemma (ACTIVELINEAR.md, last section: in a
   minimum SORT(3,w) family ≤ 3 non-output classes are private to the MSB outputs) and combine with
   twoTopZeroW_and_structure. Helper started (CoreReuse.lean planned).
+
+## Reuse condition check and combination (2026-12-15, helper "reuse")
+
+### 1. Check of "A necessary reuse condition for any optimal zero sorter" (data/astra/ACTIVELINEAR.md, last section)
+Verdict: CORRECT, with one wording point. The claim holds in the N-class sense (classes up to complement, trivial ones free):
+if S is SL, contains the sorter outputs, and has least N among such families, then the non-output classes that no lower output
+reaches (backward trace stopping at the three MSB outputs) number at most 3.
+- Clean definition. SL families are sets, so "use" is relative to a derivation. Version used: P is MSB-private in S if P has no
+  output and (S \ P) \ M is a straight-line family over M as free wires (`SLo M`), M = the three MSB output functions. Every derivation
+  of S yields such a P (the unmarked set), and a P of this kind lets the lower outputs and all their parents be derived without P.
+- Replacement. Tops A,B,C; the MSB outputs are exactly min = (A&B)&C, med = (A&B)|((A|B)&C), max = (A|B)|C (from the rank lemma
+  IsSort.top). The six gates P=A&B, Z=A|B, P&C, Z|C, Z&C, P|(Z&C) read only atoms, so are SL; the rest is replayed over them
+  (`SLo` makes the replay valid; parents of marked gates are marked or MSB outputs). New non-output classes: P, Z, Z&C only, so
+  N(S') <= N(S \ P) + 3 and minimality gives N(S) <= N(S \ P) + 3. MSB outputs that are atoms cost nothing (trivial).
+- Wording point: the bound is on N-classes (up to complement); as a count of members of P it holds when the classes of P do not
+  occur in S \ P (`reuse_classes`). A family with redundant complement duplicates can have |P| > 3 members.
+- Data test (script not kept; uses data/cell33/m3lib.py): backward trace stopping at the MSB output ids, count of unmarked
+  nontrivial classes not equal to any marked/output class, and an explicit replay with the six gates checked to reproduce all
+  nine outputs. Replay valid on all 59 circuits in m3/ plus circuits/, machine_sort_3_{2,3}, hls_3_3_all_s25 (0 failures).
+  Near-optimal circuits: machine_sort_3_2 (27 gates) 0, machine_sort_3_3 (54) 0, hls_3_2_top_s3 (29) 0, hls_3_3_all_s25 (53) 0,
+  hls_3_3_top_s10 (54) 1; all <= 3. The 772-gate m3/ext and hunt circuits have 72-219 private classes, consistent with being far
+  from minimum (they are padded).
+
+### 2. Lean (SortVsCheck/CoreReuse.lean, imported in SortVsCheck.lean; no sorry, axioms propext/choice/Quot.sound only)
+- l.35 `SLo B S`: straight-line over extra free wires B. l.43 `sl_union_of_slo`: SL T, B subset T, SLo B R gives SL (T union R).
+- l.138 `msb_eq`: MSB outputs of a 3-key sorter are gMin, gMed, gMax of the tops. `sl_thr6`: the six gates are SL.
+- l.187 `reuse_replace`: hW, P without outputs, SLo (msbSet F) ((S \ P) \ msbSet F) gives SL S' with all outputs wires and
+  N S' <= N (S \ P) + 3.
+- l.238 `reuse_bound`: minimum N family, then N S <= N (S \ P) + 3 for every MSB-private P.
+- l.251 `reuse_classes`: if P is in S and its nontrivial classes avoid those of S \ P, P has at most 3 nontrivial classes.
+- l.284 `tight_residual_minimum`: in the tight case N(twoTopZeroW S i j) = B+1, the all-tops-zero image `residualFamily S` (a family
+  for the (w+1)-bit sorter lowSort F) has N = B and is minimum among SL families containing the sorter outputs, so `reuse_bound`
+  applies to it.
+- l.334 `TightAndPrivateForced w` (named Prop): in the tight AND-masked configuration some MSB-private P in the residual family has
+  N(V \ P) + 4 <= N V. l.347 `andTightImpossible_of_forced`: TightAndPrivateForced w gives AndTightImpossible w.
+
+### 3. Combination outcome: NOT closed
+`AndTightImpossible w` for w >= W0 is reduced to the named Prop `TightAndPrivateForced w` and not proved. The residual is a
+minimum family, so it can have at most 3 MSB-private classes; what would be needed is >= 4 classes of U = T|t':=0 forced private to
+one bit level. The AND structure does not force any: g = gamma xor (not t' and (beta xor h)) and every t'-dependent class is
+read through g, but the partner h is >= [k-low < max of the others] on the zero slice, so its cone contains classes at every bit
+level and feeds g, hence the lower t'-dependent outputs; it is not private to the MSB level. Nothing else in the tight shape is
+confined to one level (no other gate reads t' directly, and g|0 merges with h). So the reuse bound supplies the right
+budget (3) but the forcing statement is exactly the missing content.

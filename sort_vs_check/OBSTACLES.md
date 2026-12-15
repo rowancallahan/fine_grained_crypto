@@ -89,6 +89,7 @@ costs the sum, because one gate may serve several jobs.
 - Position counting F_p (alive under rho_p, trivial under later rho_q): disjoint by construction but the strict version is empty beyond p=0 (routing slice shared across positions, 100% in measured circuits); lower bound per position needs a direct sum — `data/core/STATUS_multibit.md`.
 - Cut bound stacked on NAND per-bit deaths: cut gates are the same gates the death count already counts (0 extra in 309/309) — `data/external/cut_stack.md`.
 - Spread/clamp residual for long keys: residual is a small circuit (≤ 1.8·nw), so residual size cannot add a growing term — `data/external/longkey_5_8.md`.
+- MSB-private reuse (at most 3 classes serve only the MSB outputs, `SortVsCheck/CoreReuse.lean`) gives no contradiction in the tight AND case: the forced partner h of the mask has a cone through every bit level and feeds all t'-dependent outputs, so no class is forced private to one level — `data/core/STATUS_and.md`.
 
 **What would get past it.** A measure that charges a gate to one job only (a potential function or
 weighted count), or a restriction that keeps one job costly while making the others free without
