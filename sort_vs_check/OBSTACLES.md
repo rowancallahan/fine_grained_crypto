@@ -86,6 +86,7 @@ costs the sum, because one gate may serve several jobs.
 - Sum bound 2nw + c·n·log₂ n: moving and ranking cannot be added (form d) — two-key lead report
   2026-12-15, recorded in `ATTEMPTS.md`.
 - Selector with shared address: `MuxSharedOpen` in `SortVsCheck/MuxBound.lean`.
+- Position counting F_p (alive under rho_p, trivial under later rho_q): disjoint by construction but the strict version is empty beyond p=0 (routing slice shared across positions, 100% in measured circuits); lower bound per position needs a direct sum — `data/core/STATUS_multibit.md`.
 - Cut bound stacked on NAND per-bit deaths: cut gates are the same gates the death count already counts (0 extra in 309/309) — `data/external/cut_stack.md`.
 - Spread/clamp residual for long keys: residual is a small circuit (≤ 1.8·nw), so residual size cannot add a growing term — `data/external/longkey_5_8.md`.
 
@@ -108,6 +109,7 @@ not kill g, it only renames it. So "fix a bit, count what dies" under-counts.
   `data/isomask_h3/`).
 - Sum bound: ranking can be computed inside gates that also carry low bits and cancel later.
 - NAND model coefficient 4: the missing fourth death per bit.
+- Four8, all 474 optima: kills + (projection - 6) = 2 via a second reader or an XOR-masked helper alive at both t=0 and t=1 (g7 = g4 xor g6); no kill count sees the 8th class — `data/core/four8_mask.py`.
 - Deciding-positions adversary (three keys): under the identification restriction b0 := a0 a masked reader b0 ⊕ ρ survives, so the dead count is unproved — `data/external/comparisons/adversary_pq.md`, referee `adversary_pq_referee.md`.
 - Two keys with advice: `Place2LowerOpen` (4w − 2) needs a fourth class per bit pair; proved 3(w − 1) — `SortVsCheck/Place2.lean`.
 - B2 comparator slope 3 (`CmpLowerOpen (3w−c)`): top bit read only through g = t⊕h; Paul's substitution kills 2 but leaves a non-comparator (y∧R ≤ T ≤ y∨R) — `data/compare/elim_notes.md` (machine lead).
@@ -124,12 +126,14 @@ never give a factor that grows with n.
 **Where it has stopped us.**
 - Sorter coefficient: 2 per bit general, 7 per bit at three keys; need 4 and 8.
 - Any growing ratio: this method cannot produce log n at all.
+- Nested restriction families (zero or identify bits < p) give F_p = the per-layer drop, i.e. this obstacle again; non-nested D1 only adds shared slices — `data/core/STATUS_multibit.md`.
 - Bit slices: sorting n single bits costs only about n gates, so slices give linear bounds.
 - Reweighting gates (inverters cheaper, classes up to negation) does not help: the provable per-bit drop is 1 + 2α against checker 4–5 per key-bit at every α — `data/external/weighted_mu.md`.
 - Comparator width step 4 via the two-key sorter proof: 3 of its 4 kills per bit are charged to output wires; a 1-output comparator keeps only 2 — `data/compare/step_notes.md` (machine lead).
 
 **What would get past it.** A method that is not one-bit-at-a-time: restrictions of many bits at
 once with a structured residual (as in `SortVsCheck/PlaceMux.lean`), or a genuinely global argument.
+- Multi-bit steps (`SortVsCheck/MultiStep.lean`, `data/core/STATUS_multibit.md`): a k-step needs g >= 8k exactly (net deficit must stay below the base margin 1). Zeroing the top two bits of two keys leaves a width-3 residual of exact minimum 9 = SORT(3,1) + 3 (SAT), not 6 + 4, so 4 fixings at 3 kills give 21 < 22; needs `TwoStepOpen` (= `WidthStep2 3 16`, via loss >= 13 and residual +3). Same crux as O1/O2.
 - k8 (NAND per-bit key step): proved 3 atom deaths/bit (4 in the non-inverter case, PerBit4); data ≥ 5; Φ rank-loss lemma refuted at K=3 (PhiK2Small); RANKS4/RANKID: three rank outputs force drop ≥ 5 only up to K = 12–13 (search, not proof).
 
 ## O4. Holding information is free
