@@ -62,3 +62,11 @@ No DRAT/LRAT certificates are saved yet; python-sat's CaDiCaL binding does not e
 - Also fixing A2=C2=0 (2 first-reader kills) leaves R6 on (y, B1, B2, a, b, c), 7 nontrivial outputs, which needs N ≥ 19. R6 is Five with control B1∨B2 plus high outputs y&Bi, ¬y&Bi, so it probably costs well under 19; this route is likely dead.
 - SAT runs, all inconclusive: `resid_sat.py 4 0.0=0,1.0=0,0.1=0,0.2=0,2.1=0,2.2=0 G` at G=16 and G=18 both timed out after 3000 s. `five_sat.py 13 qr` (exact minimum of Five) timed out after 7000 s.
 - Candidate general lemma: "two control bits whose zero restriction leaves a 3-key sort of width w add ≥ 7 classes". It holds at w=1 by SAT (Five13). This is a form of MuxLowerOpen; it is not proved.
+
+### Upper bounds for R8/R6 (does an R8 below 21 exist?)
+`restrict_count.py` takes a known sorter circuit, restricts it, and counts the classes in the output cone:
+- Five (width 3, A=C=0) from sort_3_3 (51 gates): 19 classes; Astra's hand construction has 15.
+- R8 from sort_3_4 (72 gates): 40 classes.
+- R6 from sort_3_4: 24 classes.
+
+Key point: setting y = B1 = 0 turns R8 into SORT(3,2), so min N(R8) ≥ min N(SORT(3,2)), whose proved lower bound is 14. An R8 below 21 therefore needs a 3×2-sorter family below 21. The best known 3×2 sorter circuit has 27 gates (`data/machine/circuits/sort_3_2.json`). So every natural construction lands at ≥ 27. The route is neither refuted nor confirmed: the true SORT(3,2) minimum lies in [14, 27]. SAT for SORT(3,2) at 20 and 23 gates: see `sort32_*.log`.

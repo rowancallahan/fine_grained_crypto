@@ -47,6 +47,12 @@ words: the gate that merges the third key's top bit with the others cannot also 
 gates sorting the lower bits. Proving this at every width would be the first no-double-duty
 theorem here, and the same idea is what the product bound needs at scale.
 
+**Observed pattern (machine lead, `data/chain27/WIDTHS.md`).** After fixing A = C = 0, the two
+remaining controls (y, B) add exactly **+7** over the 3-key sort of the lower bits: Five13 =
+SORT(3,1) 6 + 7 (SAT). The width-4 case needed for (3,6) is the same statement one width up: R8 ≥
+SORT(3,2) 14 + 7 = 21. Candidate lemma: "two controls whose zero restriction leaves a 3-key sort of
+width w add ≥ 7 classes, for every w" (a form of `MuxLowerOpen`; unproved).
+
 **Test for a new idea.** Before spending time on a route, ask: at which step does it need "these
 two pieces of work use different gates"? If the answer is "nowhere", it will give at most a
 constant per bit (O3). If the answer is a step with no proof, it is the crux again.
@@ -192,6 +198,7 @@ certificate; otherwise list the fact as open.
 - Three keys of 4 bits with 24–27 classes: best known family has 75.
 - ROUTE(3) between 9 and 12; PLACE(3,2) ≥ 10 with 10 timing out; CMP(4) at 12 gates.
 - No sorter with loss exactly 3 at small size found or excluded by search.
+- (3,6) via the width-4 residual: needs R8 (8 inputs) ≥ 21 or R6 (6 inputs) ≥ 19; 21 gates on 8 inputs is beyond SAT (Five at 12 gates on 5 inputs took 3.8 CPU-h). R6 at 16 and 18 timed out (3000 s). Upper bounds: known circuits restricted give R8 ≤ 40, R6 ≤ 24; R8 ⊇ SORT(3,2) whose best known circuit is 27 — `data/chain27/WIDTHS.md` (machine lead).
 
 **What would get past it.** Structure first (as Astra's exact-size reduction did), search second.
 - k8: exact-model SAT (RANKID.md) finds no feasible family below K = 11–12, so drop ≤ 4 UNSAT is vacuous there; w = 2 whole-key and pair-of-keys searches stuck at n = 1 (HYPMIN_W2/PAIR); N = 27 at W = 4 far below best known 75.
