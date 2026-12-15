@@ -175,11 +175,14 @@ theorem claimB8_kill {w : ℕ} {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w
 `S2` that is not symmetric in `(x, y)`, reads `t ∈ {x, y}` (`t'` the other) and collapses under
 `t := c` for both `c` (as `first_bad` provides).  If `KSet S2 x y g` has exactly three classes and
 `S2 | t := 0` is masked at `t'` with constant `false`, then fixing `x` and `y` too costs five
-classes.  (The case `top_i := 1` is the dual.)  Not proved. -/
+classes.  Hypothesis: the single fixing `top_i := 0` kills `≥ 3` (without it the statement is
+false: blockzero masked sorters `sorter_3_3_1/2` violate it, found by the two-key lead).  (The
+case `top_i := 1` is the dual.)  Not proved. -/
 def ThinMaskedOpen3 : Prop :=
   ∀ (w : ℕ) (F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool)
     (S : Finset (BF (3 * (w + 2)))), IsSort F → SL S → (∀ p, IsWire S (fun z => F z p)) →
     ∀ (i a b : Fin 3), a ≠ b → i ≠ a → i ≠ b →
+    N (S.image (precomp (upd (pos i 0) false))) + 3 ≤ N S →
     ∀ (S2 : Finset (BF (3 * (w + 2)))), S2 = S.image (precomp (upd (pos i 0) false)) →
     ∀ (g : BF (3 * (w + 2))) (t t' : Fin (3 * (w + 2))), g ∈ S2 → ¬Triv g →
       ¬Sym2 (pos a 0) (pos b 0) g →
@@ -251,7 +254,7 @@ theorem five_of_three (H : ThinMaskedOpen3) {w : ℕ}
     {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
     (hF : IsSort F) {S : Finset (BF (3 * (w + 2)))} (hS : SL S)
     (hW : ∀ p, IsWire S (fun z => F z p)) {i a b : Fin 3} (hab : a ≠ b) (hia : i ≠ a)
-    (hib : i ≠ b) :
+    (hib : i ≠ b) (hk : N (S.image (precomp (upd (pos i 0) false))) + 3 ≤ N S) :
     N (((S.image (precomp (upd (pos i 0) false))).image (precomp (upd (pos a 0) false))).image
         (precomp (upd (pos b 0) false))) + 5 ≤ N (S.image (precomp (upd (pos i 0) false))) := by
   have hR := univ_erase_pair i a b hab hia hib
@@ -264,7 +267,7 @@ theorem five_of_three (H : ThinMaskedOpen3) {w : ℕ}
   · exact last_two5 hS2 hxy hm hM hx hy hg hgT hgP hrel (hgc false) (Or.inl hK)
   · by_cases hMk : Mask.Masked t' false
         ((S.image (precomp (upd (pos i 0) false))).image (precomp (upd t false)))
-    · exact H w F S hF hS hW i a b hab hia hib _ rfl g t t' hg hgT hgP hrel hgc (by omega) hMk
+    · exact H w F S hF hS hW i a b hab hia hib hk _ rfl g t t' hg hgT hgP hrel hgc (by omega) hMk
     · exact last_two5 hS2 hxy hm hM hx hy hg hgT hgP hrel (hgc false) (Or.inr hMk)
 
 /-- Peel of cost `8` from a single-fixing kill `≥ 3` at `c = 0`. -/
@@ -282,7 +285,7 @@ theorem peel_eight_zero (H : ThinMaskedOpen3) {w : ℕ}
   have hib : i ≠ b := fun h => by
     have : b ∈ (Finset.univ : Finset (Fin 3)).erase i := by rw [hR]; simp
     exact (Finset.mem_erase.1 this).1 h.symm
-  exact peel_three_of_two hF hS hW hR hk (five_of_three H hF hS hW hab hia hib)
+  exact peel_three_of_two hF hS hW hR hk (five_of_three H hF hS hW hab hia hib hk)
 
 /-- **Item 1.**  Conditional on `ThinMaskedOpen3`, a single-fixing kill `≥ 3` (any top, any
 constant) gives a peel of cost `8` (`3 + 5`; `c = 1` by duality). -/
