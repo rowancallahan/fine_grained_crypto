@@ -87,3 +87,31 @@ Alternatives if L8 stalls: the masks themselves: r_s in C(c) forces v_s in C(c) 
     ./run_eight_ls.sh                              # local search, full menu (4 jobs, ~8 min) -> eight_ls.out, hls_*_all_*.json
     python3 eight_r1.py > eight_r1.out             # R1 transfer test; also: python3 eight_r1.py thin_new/*.json
     python3 eight_r2.py > eight_r2.out             # R2 pigeonhole/Ends test; thin_new/ = 43 masked builds from hunt_masked.py top 3 3 {8,16,30}
+
+## 6. k2 lead, 2026-12-15: closing L8 in THETA0 when the first output o* is AND/OR-type (PAPER, not in Lean)
+Notation as in PROOF.md. E(c) = members outside X ∪ R that are non-new under Z(0,c). theta0 gives |E(c)| ≥ 1 for some c; L8 needs |E(c)| ≥ 2 for some c.
+o* = first member of X, AND/OR-type, with inputs p ≠ q, both earlier than o* (so not in X), both in C(c*) (Lemma O).
+- (A) p, q ∉ R: E(c*) ⊇ {p, q}. Done.
+- (B) p ∈ R, q ∉ R. Lemma U on p gives e ∈ C(c*) \ (X ∪ R). If e ≠ q, done.
+  If e = q, the Lemma-U chain from p ends at q.
+  - Chain of length ≥ 2 (p = r_s, v_s = r_{s2}, …, ending at q) is impossible.
+    q is earlier than every reader in the chain (B1), so q is independent of those tops (B2). Hence o* = [s ⊕ s2 (⊕ s3) = α]·[q = β] up to polarity is invariant under flipping all chain tops together.
+    But A3, M3, O3 all change under flipping two (or three) tops together at a suitable point: A3 at 11·1 vs 00·1, M3 at 11 vs 00, O3 at 00·0 vs 11·0.
+  - Chain of length 1 (v_s = q): o* = [s = α']·[q = β] up to polarity. So o* ∈ {A3, O3} and q = ±AND2 or ±OR2 of the other two tops (PROOF.md section 5).
+    Then q ∉ R (S3), and q is constant on Q_0 and on Q_1 with different values. So q ∈ E(c) for BOTH c.
+    Apply Lemma O to q (no top-literal input):
+    - AND/OR-type gate: some side c' has two inputs of q in C(c'). Each is either outside R (an element of E(c') earlier than q) or in R (Lemma U gives an element of E(c') earlier than that reader, hence earlier than q). So E(c') ⊇ {q, element earlier than q}: |E(c')| ≥ 2.
+    - XOR-type gate: the later input u is non-new for both c and earlier than q.
+      u ∉ R: if u = r_t then t ⊕ q would be independent of t, but t ⊕ AND2(t, t') = t ∧ ¬t' depends on t (likewise for OR2, and t = s is excluded because q is independent of s).
+      So E(c) ⊇ {q, u} for both c.
+    This replaces the "3(b) descent" of section 3 by one step: q itself lies in E(c) for both c, so only ONE further element is needed, on q's side.
+- (C) p, q ∈ R (p = r_s, q = r_t). Lemma U ends e_p, e_q ∈ E(c*). If e_p ≠ e_q, done.
+  If e_p = e_q = e: e is earlier than both readers, so it is independent of s and t, and depends only on the third top s3 and lows.
+  In the direct shape (v_s = v_t = e, or v_s = r_t, v_t = e): o* (or ¬o*) restricted to a fixed value of e is a product of a literal in s and a literal in t.
+  This contradicts A3 (≡ 0 at s3 = 0), O3 (≡ 1 at s3 = 1) and M3 (s ∧ t at s3 = 0 but s ∨ t at s3 = 1, so no single polarity works).
+  The remaining chain shapes (through r_{s3}) reduce the same way to "o* invariant under flipping two tops", which is impossible as in (B).
+Status: (A), (B) and (C) together close L8 in THETA0 for AND/OR-type o*, on paper. Remaining open:
+- (O2a) THETA0 with XOR-type o*;
+- (O2b) THETA1;
+- (O1) thin masked.
+Not checked by a second reader and not in Lean. The case (C) chain enumeration is the least careful part.
