@@ -310,6 +310,29 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
 - Why: w = 2 is now proved for all n (CheckerTwo), so the one `sorry` covered cells that are no longer open. The overall claim is
   unchanged; only the open part is stated precisely. `strictSeparation_all` moved after CheckerTwo for imports.
 
+## Two keys: base case and 5-kill status (lead/two-key, 2026-12-14, later)
+
+- PROVED: `widthStep_two_four` (WidthStep 2 4), `sortFamBound_two` (4w−1), TwoKeyFive: `step5_of_K4`, `step5_of_unmasked`;
+  CONDITIONAL on open `TwoKeyThinMaskedOpen`: `widthStep_two_five_of_open`, `sortFamBound_two_5w` (5w−3).
+  `TwoKeyThinMaskedOpen` ⇔ "every sort(2,w+2) family loses ≥ 5 classes under Z(0,false)" (paper).
+- sort(2,2) base: `Sort22b` conditional on a finite search; native_decide-checked for 8 (not a kernel proof); C++ mirror for 9.
+  Kernel route for 8 (structural, 4 rigidity searches of ~10.8k nodes) estimated 500+ lines, minutes of kernel time: not done.
+  Kernel ~1e4 loop iterations/s, ~10 KB per iteration (OOM at ~13 GB): exhaustive 4-variable searches beyond ~1e5 steps are out.
+- H1 (thin top: step 1 alone kills ≥ 4) REFUTED by SAT at 2-bit keys (doubly-masked families, s = 10–12); totals there 6–7.
+- SORT(2,3) exact: SAT 2-min calls unknown for s = 11..17; cube-and-conquer at s = 13: 244k cubes × 50–100+ s ≈ 100+ CPU-days (stopped;
+  tender/twokey-sat23). k8 lead: no class family ≤ 10 for two 3-bit keys (search), 13 extrapolates to ~2 CPU-years.
+- Two-key checker in the XOR-free basis U2: ≥ 3w − 1 proved (`checker_size_ge_u2`); XOR reader is the B2 obstruction.
+
+## Two 2-bit keys: TwoKeyN 2 8 kernel-checked (Tiny/Sort22c.lean)
+
+- `sort22_N8 : TwoKeyN 2 8`, `two_key_lower_bound_4w` (4w gates, w >= 2). Standard axioms; no native_decide. Build of the file ~100 s, ~4 GB.
+- Route: first_bad gives g, t in {a0,b0}; `stepAc` (stepA for either constant c) gives N(S|c) <= 4 for c = 0,1.
+  `rigid`: any SL family of t-independent functions with <= 4 classes containing the restricted min1,max1 has all classes in a 9-class list
+  (4 kernel searches, `rigXY`). `code_ok`: every code of the cover list restricts (trivially or) into that list. `badc_le`: with N(S|c) >= 4 and a
+  cover list of <= 7 codes, at most one of the 5 non-base codes dies per c (`bud`). `gsearch` (generic pruned gate-list search with soundness
+  `gsearch_sound`) then has 22 nodes for the whole family (`main0`, `main2`).
+- Why not 9: needs rigidity for <= 5-class families (436k nodes and 59-class lists per (variable, constant), ~12 min kernel each, 4 cases) plus a
+  budget-2 main search (~3k nodes in C++). Not built.
 ## PARKED: average-case one-bit sorting (data/avg/, 2026-12-14; stopped by owner: worst case only)
 
 - MaxSAT tables (`data/avg/maxsat.py`, `table45.txt`; 2-min cap) give the best number of inputs a size-s circuit handles correctly.
@@ -364,3 +387,57 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
 - sort(2,w) UPPER bounds (data/experiments/sort2_upper.md, verified on all inputs): ≤ min(8w−7, 7w−3): 2, 9, 17, 25, 32, 39, 46, 53
   for w = 1..8 (LSB-first carry block, 7 gates per middle bit; 4–6 gates UNSAT for that block). sort(2,3) ∈ [11,17].
   So the key-zeroing route to (3,8) (needs a two-key family bound 44) is NOT refuted by the known upper bound 53.
+- GF(2) degree of sorter outputs (data/degree/deg.py, numeric): max output degree = (n−1)w + 1 for all (n,w) with n ≤ 4,
+  nw ≤ 12 tested (min/max rows: n, 2n−1, 3n−2, …; for n=3 the median row is 2,3,4,…). Gives only A ≥ (n−1)w AND-type gates
+  (Schnorr). With an (unproved) typed elimination step 3X+2A ≥ 6nw this yields ≈ (7n−1)w/3: 6.67w at n=3 (53 < 60 at w=8),
+  9w at n=4 (72 < 90) — cannot separate (3,8)/(4,8); fallback only.
+- DOUBLING (data/doubling/README.md, numeric): the family form "N(S) ≥ N(S|low=0) + N(S|high=c) + 3(n−1)" is REFUTED as a
+  general family inequality: padded families give D = N − N(L0) − N(Hc) ≤ 0 (down to −7 at (2,4); 0 at (3,2)) because junk
+  classes non-trivial under both restrictions are counted once in N and twice on the right. In all 165 optimal (2,2) circuits
+  no class is non-trivial under both restrictions. Against minima, no circuit found below 2·SORT(n,w)+3(n−1) (smallest N:
+  (2,4) 24 vs 21, (3,2) 30 vs 18, (3,4) 73 vs ≥66, (4,2) 50 vs 29), but that form is not inductive over families.
+  Verdict: the adaptive single-layer step (WidthStep) is the more provable formulation; doubling follows from it (Lift.lean).
+- LAYER MENU (adaptive WidthStep target, data/layermenu/README.md, numeric; menu = Z(j,c), EQ(j), valid D-items, all
+  brute-force checked to leave an exact width-w sorter): min over tested families of the MAX kill: (3,2) 18 (local search,
+  N=30), (3,3) 21, (4,2) 35, (4,3) 35 vs 4(n−1) = 8, 8, 12, 12. Natural networks kill exactly 7 per comparator at their best
+  item; redundant gates never help; masked builders with per-item loss accounting FAIL at every cap 0..64 (8 seeds each), and
+  without accounting are destroyed by layer zeroing (max-kill 299–483). Exact SAT (data/layermenu/sat) undecided at (3,2).
+  So the data support WidthStep 3 8 and 4 12 with large slack; NO proof idea yet beyond the touch lemma (readers of layer-j
+  variables and column-j outputs die under Z(j,c)), which alone gives only ~2n.
+- Note (coordinator/owner framing): split patterns (top layer fixed to m zeros, n−m ones) leave two independent sorters; with
+  linear per-key/per-layer bounds the recursion alone still gives c·n·w, so an n·log n-type gain must come from elsewhere.
+## Two keys: base case and 5-kill status (lead/two-key, 2026-12-14, later)
+
+## sort(2,2) >= 9 by the Sort22c route: measured, not built (data/twokey22/k8.cpp, rig5.cpp, rfU.py)
+
+## Two 2-bit keys: TwoKeyN 2 8 kernel-checked (Tiny/Sort22c.lean)
+
+- `sort22_N8 : TwoKeyN 2 8`, `two_key_lower_bound_4w` (4w gates, w >= 2). Standard axioms; no native_decide. Build of the file ~100 s, ~4 GB.
+- Route: first_bad gives g, t in {a0,b0}; `stepAc` (stepA for either constant c) gives N(S|c) <= 4 for c = 0,1.
+  `rigid`: any SL family of t-independent functions with <= 4 classes containing the restricted min1,max1 has all classes in a 9-class list
+  (4 kernel searches, `rigXY`). `code_ok`: every code of the cover list restricts (trivially or) into that list. `badc_le`: with N(S|c) >= 4 and a
+  cover list of <= 7 codes, at most one of the 5 non-base codes dies per c (`bud`). `gsearch` (generic pruned gate-list search with soundness
+  `gsearch_sound`) then has 22 nodes for the whole family (`main0`, `main2`).
+- Why not 9: needs rigidity for <= 5-class families (436k nodes and 59-class lists per (variable, constant), ~12 min kernel each, 4 cases) plus a
+  budget-2 main search (~3k nodes in C++). Not built.
+- EXHAUSTIVE class-family search for (3,3) (data/fam14/, C++, search-checked, NOT a proof): validated (2 keys × 2 bits: none
+  ≤ 8, a 9-class family found). Three 2-bit keys: no family ≤ 11 classes (2728 CPU-s); two 3-bit keys: none ≤ 10 (432 CPU-s).
+  Growth ≈ 60–80× per budget unit ⇒ budget 13 (needed for SortFamBound 3 2 14 / 2 3 14) costs ~0.5–3 CPU-years. DEAD without
+  a stronger sound prune ("every non-output class must be used" is not a sound cheap count). (3,3) switched to a hand proof.
+- K = 8 gives N(S|c) <= 5. Case N(S|c) = 4: fine (budget 2 dead gates per constant, 9-class lists: ~5.1k leaf nodes in C++).
+- Case N(S|c) = 5 (the `|KSet| = 3` thin-top case): a 5-class restricted family may be a 4-class cover plus ANY extra gate, so rigidity is weak:
+  class lists have 59 codes, rigidity search itself is 436k nodes per (variable, constant), and the main search has 1.4M (no exception) to 2.6M
+  (one extra class per constant) leaf nodes. Kernel cost ~1e6 nodes ~ hours and tens of GB; key-swap / complement symmetry only cuts the
+  rigidity searches, not the main search. Not built.
+
+## (3,3) SEPARATED — PROVED (Cell33L7.lean, Cell33Theta*.lean; standard axioms; 2026-12-15)
+
+- `strictSeparation_three_three : StrictSeparation 3 3` (checker 19, every sorter family ≥ 20).
+- `widthStep_three_seven : WidthStep 3 7`: for three keys, fixing the top layer to 0 or 1 (best of the two) kills ≥ 7 classes
+  at every width ≥ 2. Hence N(3,w) ≥ 7w − 1 for all w ≥ 1 (base 6). Against the checker 8w − 5: separates at w = 3 only
+  (w = 4 ties 27 = 27; loses beyond). Per-bit 7 = 2n + 1 vs checker slope 8 = 4(n−1).
+- Proof (data/cell33/PROOF.md, independently reviewed): Claim B (a top whose single fixing kills ≥ 3, + `last_two` 4) or THETA
+  (each top read by one XOR gate or exactly {AND3, OR3}; no gate reads two tops; the 7th death from the first top output's gate,
+  with an unmasking recursion). c = 1 via a proved duality f ↦ ¬f∘¬.
+- Open toward all widths: an 8th kill per layer (checker slope). PROOF.md §11: TwoKeyFive's 5-kill step would give 3 + 5 = 8,
+  conditional on the analogue of TwoKeyThinMaskedOpen. §12: the mechanism scales as 2n + 1 vs 4(n−1), so it is a base-cell tool.

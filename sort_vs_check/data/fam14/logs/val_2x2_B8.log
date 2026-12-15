@@ -1,0 +1,2 @@
+n=2 w=2 B=8 nsym=4
+RESULT n=2 w=2 B=8 nodes=2319848 found=0 best=-1 splitcount=0 time=4.55s
