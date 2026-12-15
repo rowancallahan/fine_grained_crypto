@@ -553,3 +553,10 @@ transfer `exists_b2_of_nand` (B2 size ≤ NAND size), `exists_nand_of_b2` (NAND 
 `b2_sorter_lower_of_nand` (NAND sorter ≥ L ⇒ 5·B2 sorter ≥ L), `nand_sorter_lower_of_b2` (B2 lower bounds transfer unchanged);
 `exists_checker_nand` (Checker.lean:133): NAND checker ≤ (n−1)(5w−3) + 2(n−2).
 Consequence: a NAND ratio > 1 implies only B2 ratio > 1/5 — nothing for the main statement beyond constants.
+
+## `PhiLemmaK2W 3 2` refuted numerically (not in Lean); candidate is now `PhiLemmaK2W 3 3`
+
+- Two-key lead, `data/twokey/theory/phik2_adv.md` (branch lead/two-key): a counting sorter at (3,2), 33 gates, has max over key and side of rlSide = 4 < 4w−3 = 5. Same at (5,2).
+- The counting family grows like 2^(w+1), so it only wins at w ≤ 2. Best found at 3 keys: 0, 4, 9 for w = 1, 2, 3 (need 1, 5, 9).
+- `PhiLemmaK2W 3 3` (w ≥ 3) is consistent with data, zero slack at (3,3), weak search; hybrid gadgets untested.
+- Consequence if `PhiLemmaK2W 3 3` held: `strictSeparation_of_phiW` for n ≥ 4, w ≥ 3; `sorter_ratio_of_phiW` 9/8 for n ≥ 8, w ≥ 3.
