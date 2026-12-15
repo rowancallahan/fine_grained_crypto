@@ -636,3 +636,12 @@ Selectors: plentiful (21–47) but few die (10/12/9/12 < 5w−1 at w=3); max inj
 Two partners: true implication is one-way (death in S|ρ ⇒ death in two-key world); k-dependent members mostly SURVIVE
 (worst pair: 0 die; two partners at n=4: 1–4 die vs 9/14). Empirical (unproved): dying ⊆ ∪_{i,σ} A_{i,σ}.
 MAX (data/max/MAX.md): not a separation route; key-fix kills in optimal MAX circuits 0–3.
+
+## PARKED: NAND two-key step 6 (2026-12-15)
+- Data (data/nand2/kill6_*, 893 verified NAND sorters): min top-layer kill 7 (w=2), 9 (w=3,4), 10 (w=5); interior ≥ 11;
+  NAND sorter(2,2) = 13 (SAT, 12 UNSAT). SAT "≤ 5 deaths" at w=2: UNSAT for 13, 14 gates.
+- Candidate 6th deaths under the 00 peel: a further direct reader of x/y; a reader of T_min/T_max; a complementary-pair gate
+  NAND(u, NAND(u,d)) with d → 1. Every collected circuit has one.
+- Hard case (no proof): x, y read only by NAND(x,y), ¬x, ¬y; T's unread; order information only through readers of ¬x, ¬y,
+  which become inverters under 00. The 11 peel kills them but has no clean general count in NAND (no complement duality).
+- Parked by coordinator in favour of separation everywhere (NAND n = 3 → 2 step: target sorter(3,w) ≥ 10w − 2).

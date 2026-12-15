@@ -58,13 +58,20 @@ sys.path.insert(0,S)
 for f in glob.glob(P+'nand2/kill6_sat_*.jsonl'):
     for l in open(f):
         d=json.loads(l); add(Circ(d['w'],d['gates'],d['outs']),'sat_w%d_m%d'%(d['w'],d['mask']),d['mask'])
+for l in open(P+'nand2/kill6_constr.jsonl'):
+    d=json.loads(l); add(Circ(d['w'],d['gates'],d['outs']),d['srcs'][0])
+sys.path.insert(0,S+'/k8')
+import constructions as K8
+for w in (2,3,4,5):
+    c,outs=K8.sorter_net(2,w); add(Circ(w,[tuple(g) for g in c.g],outs),'k8constr_w%d'%w)
 base=[r for r in found.values() if r['mask']==0]
 # masked variants of everything verified (plain order)
 for r in base:
     c=Circ(r['w'],r['gates'],r['outs'])
+    if r['w']>3: continue
     for m in range(1,1<<r['w']): add(masked(c,m),'xormask_of_'+r['srcs'][0],m)
 with open(P+'nand2/kill6_circuits.jsonl','w') as fo:
     for r in found.values(): fo.write(json.dumps(r)+'\n')
 print(stats)
 from collections import Counter
-print(Counter((r['w'],r['mask'],r['size']) for r in found.values()))
+C=Counter((r['w'],r['mask']==0) for r in found.values()); print(sorted(C.items())); print(sorted(Counter((r['w'],r['size']) for r in found.values() if r['mask']==0 and r['w']<=3).items()))
