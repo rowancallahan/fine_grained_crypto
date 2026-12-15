@@ -106,3 +106,4 @@ public import SortVsCheck.Cell43
 public import SortVsCheck.CompareProps
 public import SortVsCheck.WeakNoShare
 public import SortVsCheck.Place
+public import SortVsCheck.MuxBound
