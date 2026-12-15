@@ -1,0 +1,10 @@
+== xor gates 57 IsSort (all 64 inputs): True kf.sort_ok: True
+  instance i=0 t=var2 t'=var4  kill_i=16  |KSet|=3  mask=['xor']  TwoKill=False  step1+step2 kill=29  N(S3)=13  dependent classes=7
+  instance i=1 t=var0 t'=var4  kill_i=15  |KSet|=3  mask=['xor']  TwoKill=False  step1+step2 kill=30  N(S3)=13  dependent classes=7
+  independent (thinmask.py): instances 2 [(0, 2, 28, 1, 29, False, ['xor']), (1, 0, 29, 1, 30, False, ['xor'])]
+  N(S)=57 N(S2)=41 N(S3)=13
+== and gates 53 IsSort (all 64 inputs): True kf.sort_ok: True
+  instance i=0 t=var2 t'=var4  kill_i=16  |KSet|=3  mask=['and']  TwoKill=False  step1+step2 kill=29  N(S3)=9  dependent classes=6
+  instance i=1 t=var0 t'=var4  kill_i=15  |KSet|=3  mask=['and']  TwoKill=False  step1+step2 kill=30  N(S3)=9  dependent classes=6
+  independent (thinmask.py): instances 2 [(0, 2, 28, 1, 29, False, ['and']), (1, 0, 29, 1, 30, False, ['and'])]
+  N(S)=53 N(S2)=37 N(S3)=9
