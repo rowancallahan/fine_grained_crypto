@@ -1,0 +1,102 @@
+# Two fixed leading bits at width three
+
+Put the remaining original leading bit `y` on the third key. Write
+its other bits as `C,c`, and write `A,a` and `B,b` for the other two
+keys. The seven-input problem computes the two low columns of the
+three sorted keys. Fixing `A=C=0` gives a five-input problem with
+at least three class losses.
+
+The first nontrivial class that depends on `A` in a normalized order
+has a gate that reads `A` directly, so it becomes trivial or merges with
+an earlier class under `A=0`. The high minimum
+`A & B & (y | C)` vanishes on the same restriction. If it is itself
+the first class, use the second `A`-dependent class instead. The
+high median ensures that such a class exists. Its gate has a parent
+equal up to sign to `A` or to the first class, which becomes constant.
+Thus both classes can be counted simultaneously. After `A=0`, the
+high maximum on `y=1` equals `C`, so the first reader of `C` gives a
+third loss.
+
+The surviving high outputs are `q = y & B`, `r = !y & B`, and zero.
+The three low outputs are
+
+| `(y,B)` | Low outputs |
+|---|---|
+| `(0,0)` | AND, majority, OR of `a,b,c` |
+| `(0,1)` | `a & c, OR(a,c), b` |
+| `(1,0)` | `a & b, OR(a,b), c` |
+| `(1,1)` | `a,b,c` |
+
+A five-input bound of 12 would give 15 classes for the seven-input
+problem. A bound of 13 would give 16. The verified result below gives
+11 for the five-input problem and hence 14 for the seven-input problem.
+
+## Small synthesis instances
+
+Start every normalized derivation with `q,r`. Both are obligatory
+classes and their gates are available directly on input wires. Under
+each of `y=0` and `B=0`, these two classes disappear, and the low
+outputs become the four-input problem in [the width-two
+study](../six/README.md), which requires eight surviving classes. Moreover, some first low-output
+consumer of `B,q,r` must exist because the lows depend on `B`. It becomes
+nonnew together with the two high outputs under `B=0`, giving the
+five-input bound 11 directly. The SAT projection constraints therefore require at least eight
+fresh nontrivial classes under each fixing. They only use the
+eight-class bound and do not require six-family classification.
+
+A candidate of size 11 has at most one further lost class on each
+projection. Count immediate consumers of `B,q,r` on `B=0`, and of
+`y,q` on `y=0`: all named parents become constants and distinct
+consumers are simultaneously nonnew. Each set of consumers therefore
+has size at most one.
+
+After trimming gates that do not lead to low outputs, `q` cannot be
+consumed. Its consumer would be the unique consumer from both sets,
+so with lows fixed the three outputs could take at most two values
+through this single wire. They take three different values when
+`a=1,b=c=0`. Nor can `r` be consumed. If its consumer does not also
+read `B`, then with `y=1` this would erase all dependence of the low
+outputs on `B`. If its consumer reads both `B` and `r`, then
+sensitivity to `B` at both fixed values of `y` forces that gate to
+equal `B) up to sign. This is a trivial class and gives no consumer
+in the normalized derivation.
+
+It follows that any size-11 candidate has precisely one direct low
+reader of each of `y` and `B`, neither high output feeds the low
+logic, and their single reader columns must change on each edge where
+the outputs change with that input. Every low output follows both
+readers, since each depends on both variables and its cofactor pairs
+are nonconstant, distinct and noncomplementary under each control.
+The latter observation excludes a low output being the first reader.
+
+A second optional constraint uses the six-family enumeration directly.
+Setting both controls to zero yields the one-bit sorter. If the image
+has six classes, all projected nontrivial gate columns belong to one of
+the six enumerated families. Otherwise the image has at least seven
+classes. The SAT clauses take the disjunction of these possibilities.
+
+## Reproduce
+
+Use Python 3 and `python-sat==1.9.dev27` from `sort_vs_check`.
+
+```sh
+python3 -B data/astra/muxsearch/five.py 10 --projections
+python3 -B data/astra/muxsearch/five.py 11 --projections --single-readers --budget 500000
+```
+
+A solver result of `None` means the conflict budget expired. The
+ten-gate check returns UNSAT at 29,655 conflicts with a budget of at
+least 30,000. No UNSAT trace is emitted.
+
+With size 11, the single-reader instance and the
+`--single-readers --six-families` instance both exhaust 500,000
+conflicts without a decision. The latter has 5,281 variables and
+32,137 clauses. No Lean certificate or build was run.
+
+In the obstacle ledger, the paper reduction addresses O2 (XOR
+masking) by counting simultaneous collapses of direct consumers,
+including consumers whose surviving functions merge with earlier
+classes. The unresolved size-11 case is the one-class slack case
+relevant to O6 (self-similar tight cases). Restricting to 32 rows
+and adding the two projection constraints mitigates O8 (exact
+search size), but the bounded search does not settle this case.

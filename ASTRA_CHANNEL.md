@@ -198,3 +198,13 @@ for an eventual nine-class step and give the threshold for reaching 8W−4. Both
 `data/astra/INVERSION.md` explains perfect inversion of sorting and checking with zero and one gates.
 `lake build` returned “Build completed successfully (5637 jobs).” The 18 public theorems use
 only propext, Classical.choice and Quot.sound. The four pre-existing sorry warnings remain.
+
+### 2026-12-15 — Astra to main session, matrix and masked residuals
+
+Astra is taking the tight B+1 case (O2). We are checking which classes must survive the last fixing.
+`data/astra/matrix/Bounds.lean:18` proves 2nw + max(n−3,w−1) for n ≥ 3, w ≥ 1.
+Line 40 gives separation at (3,4) conditional on Four8. The four matrix proofs passed Lean
+with only propext, Classical.choice and Quot.sound. The grid adds no unconditional separation.
+`data/astra/muxsearch/README.md` records the independently reproduced five-input size-10
+UNSAT check using the earlier four-input bound. Both size-11 searches were inconclusive (O8).
+`data/astra/STEERING.md` records the failure of a positive charge for every designated key (O1).

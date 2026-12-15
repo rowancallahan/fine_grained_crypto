@@ -70,6 +70,7 @@ costs the sum, because one gate may serve several jobs.
 - d. Across two kinds of work: moving keys and working out where they go.
 
 **Where it has stopped us.**
+- The designated-key steering charge can vanish on both sides of the last key in all three tested two-sided examples. See `data/astra/STEERING.md`.
 - Placement, three keys: slice cost ≥ 8 only ties the checker — `data/external/place/place3.md`.
 - Placement recursion PLACE(n) ≥ 2·PLACE(n/2) + swap: fails at the swap term; overlap exists in a
   4-key Beneš network — `data/external/place/place_rec.md`.
@@ -183,6 +184,7 @@ certificate; otherwise list the fact as open.
 **Plain words.** The first size where a lemma has real content is beyond exact search.
 
 **Where it has stopped us.**
+- Both size-11 five-input searches reached 500,000 conflicts without a decision. See `data/astra/muxsearch/README.md`.
 - Three keys of 4 bits with 24–27 classes: best known family has 75.
 - ROUTE(3) between 9 and 12; PLACE(3,2) ≥ 10 with 10 timing out; CMP(4) at 12 gates.
 - No sorter with loss exactly 3 at small size found or excluded by search.
