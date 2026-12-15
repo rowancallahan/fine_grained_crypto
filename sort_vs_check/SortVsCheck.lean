@@ -90,3 +90,4 @@ public import SortVsCheck.Nand.Width
 public import SortVsCheck.LongKey
 public import SortVsCheck.Max
 public import SortVsCheck.Nand.KeyKill
+public import SortVsCheck.Nand.Cell48
