@@ -1,0 +1,8 @@
+PLACE(3,2) E1 s=9 solver=maplechrono: UNSAT (23.7s)
+PLACE(3,2) E1 s=9 solver=glucose4: UNSAT (93.3s)
+PLACE(3,2) E3 s=9 solver=maplechrono: UNSAT (65.7s)
+PLACE(3,2) E2 s=9 solver=maplechrono: UNSAT (110.0s)
+PLACE(3,2) E1 s=10 solver=maplechrono: TIMEOUT (120.1s)
+PLACE(3,2) E1 s=10 solver=glucose4: TIMEOUT (120.2s)
+PLACE(3,2) E1 s=10 solver=maplechrono: TIMEOUT (120.1s)
+PLACE(3,2) E3 s=10 solver=maplechrono: TIMEOUT (120.2s)
