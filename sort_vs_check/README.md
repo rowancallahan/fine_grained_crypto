@@ -17,6 +17,32 @@ Scope of goal 1: every number of keys and every key width, not selected cells.
 
 Size allowance (not a target): a method that only works from some size on is acceptable if it starts by about 512 keys and 16-bit keys, i.e. theorems of the form "for all n ≥ n0, w ≥ w0" with n0 ≤ 512, w0 ≤ 16. Small cells are for exact data and proofs that reveal the general step.
 
+## Induction structure (how the proofs are organised)
+
+Everything is a statement about `SortFamBound n w B` ("every sorter of n keys of w bits has at least B gates", `KeyZero.lean:579`), built from a base case and two kinds of +1 step.
+
+| Piece | Statement | Status | Where |
+|---|---|---|---|
+| Base | `SortFamBound 2 2 8` (kernel-checked) | proved | `TwoKeyBase8.lean:15` |
+| Width step w → w+1 | `WidthStep n c`: one more bit costs ≥ c gates | definition | `Lift.lean:19` |
+| | `WidthStep 2 4` | proved | `TwoKeyWidth.lean:33` |
+| | `WidthStep 3 7` | proved | `Cell33Theta.lean:163` |
+| | `WidthStep n (2n)`, n ≥ 2 | proved | `Cell33.lean:20` |
+| | `WidthStep 2 5`, `WidthStep 3 8` | conditional on open Props | `TwoKeyAdaptive.lean:182`, `Cell33Eight.lean:356` |
+| Key step n → n+1 | one more key costs ≥ 2w gates | proved | `KeyZero.lean:584` (`sortFamBound_succ`) |
+| | `KeyStepStrong c`, `KeyStepLin a K w0 n0`: one more key costs ≥ c(w), ≥ a·w − K | open Props | `KeyStep.lean:19, 72` |
+| Step ⇒ bound | iterate a width step / key step | proved | `Lift.lean:23`, `KeyStep.lean:22, 75` |
+| Bound ⇒ separation | compare with the checker | proved | `KeyZeroSep.lean:36`, `Lift.lean:38` |
+| Step ⇒ ratio | `KeyStepLin 5 8 16 3` ⇒ sorter ≥ 17/16 checker for n ≥ 12, w ≥ 16 | proved (conditional) | `KeyStep.lean:104` |
+
+What each goal needs, in step form (checker costs 4(n−1) per bit and 4w−2 per key):
+
+- Goal 1: width step ≥ 4(n−1), or key step ≥ 4w−2.
+- Goal 2: key step ≥ a·w − K with a > 4 (ratio a/4).
+- Goals 3–4: a key step that grows with n, e.g. a·w·log₂ n − K, which sums to about a·n·w·log₂ n and gives ratio (a/4)·log₂ n minus lower-order terms. Not yet stated in Lean.
+
+Longer-term use: the lemmas behind each proved step (readers die, contraction, forced outputs, masking dichotomy) are the toolkit; the plan is to later design a function on which these same tools give a faster-growing gap.
+
 ## Spec (small; nothing else belongs here)
 
 | File | Content |
