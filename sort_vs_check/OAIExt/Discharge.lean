@@ -24,7 +24,7 @@ def wireIdx {N s : ℕ} : Wire N s → Fin (N + s)
 /-- Translate one CSLib gate (arity 2 function, or constant). -/
 def lineB {N s : ℕ} : (op : (fullSignature 2 Bool).Op) →
     (Fin ((fullSignature 2 Bool).Arity op) → Wire N s) → BLine (N + s)
-  | .fn f, ws => .fn (fun a b => f ![a, b]) (wireIdx (ws 0)) (wireIdx (ws 1))
+  | .fn f, ws => .fn (fun a b => f ![a, b]) (wireIdx (ws (0 : Fin 2))) (wireIdx (ws (1 : Fin 2)))
   | .con c, _ => .con c
 
 def progB {N : ℕ} : {s : ℕ} → Program (fullSignature 2 Bool) N s → BProg N s
@@ -40,10 +40,10 @@ theorem lineB_eval {N s : ℕ} (op : (fullSignature 2 Bool).Op)
   cases op with
   | con c => rfl
   | fn f =>
-    show f ![v (wireIdx (ws 0)), v (wireIdx (ws 1))] = f _
+    show f ![v (wireIdx (ws (0 : Fin 2))), v (wireIdx (ws (1 : Fin 2)))] = f _
     congr 1
     funext i
-    fin_cases i <;> simp [hv]
+    fin_cases i <;> exact hv _
 
 theorem progB_eval {N : ℕ} (x : Fin N → Bool) : ∀ {s : ℕ} (p : Program (fullSignature 2 Bool) N s)
     (w : Wire N s), (progB p).eval x (wireIdx w) = p.trace fullInterpretation x w := by
@@ -63,19 +63,19 @@ theorem progB_eval {N : ℕ} (x : Fin N → Bool) : ∀ {s : ℕ} (p : Program (
     cases w with
     | input i =>
       have : wireIdx (Wire.input i : Wire N (s + 1)) = Fin.castSucc (wireIdx (Wire.input i)) := by
-        simp [wireIdx, Fin.ext_iff]
+        simp [wireIdx]; exact Fin.ext rfl
       simp only [progB, BProg.eval, this, Fin.snoc_castSucc]
       simpa using ih (.input i)
     | gate j =>
       cases j using Fin.lastCases with
       | last =>
         have : wireIdx (Wire.gate (Fin.last s) : Wire N (s + 1)) = Fin.last (N + s) := by
-          simp [wireIdx, Fin.ext_iff]
-        simp only [progB, BProg.eval, this, Fin.snoc_last, hl]
+          simp [wireIdx]
+        simp only [progB, BProg.eval, this, hl]
         simp [Program.trace]
       | cast j =>
         have : wireIdx (Wire.gate j.castSucc : Wire N (s + 1)) = Fin.castSucc (wireIdx (Wire.gate j)) := by
-          simp [wireIdx, Fin.ext_iff]
+          simp [wireIdx]
         simp only [progB, BProg.eval, this, Fin.snoc_castSucc]
         have := ih (.gate j)
         simpa [Program.trace] using this
