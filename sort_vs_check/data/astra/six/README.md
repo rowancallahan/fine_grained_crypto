@@ -60,3 +60,37 @@ Glucose's proof trace is replayed with MiniSat's propagation interface.
 The run verified 147,469 reverse-unit-propagation additions and the final
 conflict. Clause deletions can be ignored because every retained clause
 was justified from the original formula.
+
+## Truth table for the certificate
+
+Row index is `a + 2*b + 4*c + 8*y`. The keys are `a, b, c+2*y`.
+Read the low bit of each sorted key from smallest to largest.
+Bit 0 of each hexadecimal column is row 0. In order the columns are `0x8880`, `0xeee8`, `0xf0fe`.
+
+| Row | a | b | c | y | Low of min | Low of middle | Low of max |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| 2 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| 3 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
+| 4 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| 5 | 1 | 0 | 1 | 0 | 0 | 1 | 1 |
+| 6 | 0 | 1 | 1 | 0 | 0 | 1 | 1 |
+| 7 | 1 | 1 | 1 | 0 | 1 | 1 | 1 |
+| 8 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| 9 | 1 | 0 | 0 | 1 | 0 | 1 | 0 |
+| 10 | 0 | 1 | 0 | 1 | 0 | 1 | 0 |
+| 11 | 1 | 1 | 0 | 1 | 1 | 1 | 0 |
+| 12 | 0 | 0 | 1 | 1 | 0 | 0 | 1 |
+| 13 | 1 | 0 | 1 | 1 | 0 | 1 | 1 |
+| 14 | 0 | 1 | 1 | 1 | 0 | 1 | 1 |
+| 15 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+
+The SAT size counts binary gate slots. The UNSAT result applies to N because
+each first occurrence of a nontrivial class modulo complement needs at most
+one slot. Constants and signed literals use none. Complemented inputs and
+output normalization are absorbed in the binary operation. Both parents of
+a new class must come from distinct nonconstant classes or input variables,
+since a Boolean function of a single bit is constant or a signed copy.
+All target columns start with zero, so their normalized representatives are
+the desired outputs. A shorter program can pad with constant gates.
