@@ -11,3 +11,4 @@ slice n=2 k=2 G=8 rows=32 SAT 1.2s
  g 13 (9, 11) [0, 1, 1, 0]
  outs [12, 13, 8, 11]
 slice n=3 k=2 G=8 rows=384 UNSAT 8.9s
+slice n=3 k=2 G=9 rows=384 UNSAT 126.4s
