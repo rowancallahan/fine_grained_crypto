@@ -55,3 +55,4 @@ public import SortVsCheck.TwoKeyBase8
 public import SortVsCheck.TwoKeyCore
 public import SortVsCheck.Monotone
 public import SortVsCheck.TwoKeyAM0
+public import SortVsCheck.TwoKeyAdaptive

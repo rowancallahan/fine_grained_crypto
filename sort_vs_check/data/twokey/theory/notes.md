@@ -262,3 +262,7 @@ g6 = x^y (class x^y is a reader whose image under Z is constant 0): second-order
 **What the cofactor approach does prove (paper).**  In the gap, S|Z contains the pair (a1&b1, a1|b1) as NEW images of m_1, M_1; S itself contains neither; every E-member is a function of (X,Y,top-free wires), and
 the images of the E-members under Z are the same circuit with (X,Y) := (h1,h2).  So a counterexample to AM-0 in the gap is exactly a masked E-circuit Phi(X,Y,u) = sorter(X^h1, Y^h2, u) whose functional substitution (X,Y) := (h1,h2)
 loses no gate; the n=3 proof's handle (the first top OUTPUT) is absent because A,O are not read, and m_1,M_1 are provably not dying.  No contradiction derived; no counterexample found (3-bit annealing, 118 s caps).
+
+## 14. Correction / pointer
+Section 10 (forced death when the first of A,O is not a direct reader) holds on the side c* where that gate is active (one side only); see nkeys.md section 3: the adaptive form "some c" is what that route proves,
+and the n >= 3 blockzero families show Z(0,0)-only statements are false there (kill = |R u X| = 2n exactly).
