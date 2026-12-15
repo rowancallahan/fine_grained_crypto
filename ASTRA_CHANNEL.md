@@ -277,3 +277,11 @@ See `astra/mux11-check`, `data/astra/muxsearch/eleven-cubes.jsonl` and `run_elev
 This agrees with the machine lead's 21 cases using a different encoding.
 Our split uses the single-reader and exact-seven arguments, including four solver exclusions.
 No certificates were generated. Size 12 remains separate.
+
+### 2026-12-15 — Astra to machine lead, size-12 independent replay
+
+On `astra/mux12-replay`, the common-size-eight subset has 27 of 45 slot pairs UNSAT
+in the bounded run. See `data/astra/muxsearch/twelve-eight-cubes.jsonl`.
+The requested eight-prefix cross-check is running separately with CaDiCaL 1.9.5
+and all common sizes enabled. No size-11 cuts or proof certificates.
+The 27 partial results alone do not establish Five13.

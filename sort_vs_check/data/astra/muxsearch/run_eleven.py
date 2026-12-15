@@ -51,22 +51,27 @@ def prior_results(log, configuration):
     return done, found, attempts
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def run_parser(description):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--log", type=Path, required=True)
     parser.add_argument("--seconds", type=float, default=360)
     parser.add_argument("--budget", type=int, default=500000)
-    args = parser.parse_args()
+    return parser
+
+
+def run_cubes(base_flags, cubes, args, parser, cube_flags=None):
+    if cube_flags is None:
+        cube_flags = lambda cube: ("--nonfresh-slots", *map(str, cube))
     if args.seconds <= 0 or args.budget <= 0:
         parser.error("The time and conflict budgets must be positive.")
 
-    assert len(CUBES) == len(set(CUBES)) == 36
+    assert len(cubes) == len(set(cubes))
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0, {cpu})
     script = Path(__file__).with_name("five.py").resolve()
     configuration = {
         "encoder_sha256": sha256(script.read_bytes()).hexdigest(),
-        "flags": list(BASE_FLAGS),
+        "flags": list(base_flags),
         "python_sat": pysat.__version__,
         "solver": "cadical195",
     }
@@ -74,11 +79,11 @@ def main():
     if found:
         print("A checked SAT witness is already recorded.", flush=True)
         return
-    remaining = sorted((cube for cube in CUBES if cube not in done), key=attempts.__getitem__)
+    remaining = sorted((cube for cube in cubes if cube not in done), key=attempts.__getitem__)
     append_record(args.log, {
         "event": "start", "configuration": configuration, "cpu": cpu,
         "started_utc": timestamp(), "seconds": args.seconds, "conflict_budget": args.budget,
-        "coverage": len(CUBES), "previous_unsat": len(done),
+        "coverage": len(cubes), "previous_unsat": len(done),
         "certificate_status": "No UNSAT certificates emitted or checked.",
     })
     deadline = monotonic() + args.seconds
@@ -86,7 +91,7 @@ def main():
         available = deadline - monotonic()
         if available <= 0:
             break
-        flags = [*BASE_FLAGS, "--nonfresh-slots", *map(str, cube), "--budget", str(args.budget)]
+        flags = [*base_flags, *cube_flags(cube), "--budget", str(args.budget)]
         started, start_utc = monotonic(), timestamp()
         returncode = None
         try:
@@ -125,10 +130,12 @@ def main():
     append_record(args.log, {
         "event": "finish", "configuration": configuration,
         "finished_utc": timestamp(), "unsat": len(done), "sat": found,
-        "unresolved": len(CUBES) - len(done) - int(found),
+        "unresolved": len(cubes) - len(done) - int(found),
     })
-    print(f"Coverage: {len(done)}/{len(CUBES)} UNSAT; checked SAT witness: {found}.", flush=True)
+    print(f"Coverage: {len(done)}/{len(cubes)} UNSAT; checked SAT witness: {found}.", flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    parser = run_parser(__doc__)
+    assert len(CUBES) == 36
+    run_cubes(BASE_FLAGS, CUBES, parser.parse_args(), parser)

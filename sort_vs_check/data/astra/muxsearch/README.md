@@ -163,3 +163,29 @@ python3 -B data/astra/muxsearch/run_eleven.py \
 The runner records the exact flags, encoder digest, solver, CPU affinity, UTC start times and per-cube elapsed time in JSON Lines. It skips completed UNSAT cubes for the matching configuration, prioritizes unattempted cubes, and stops on a SAT model after the encoder's direct normalized gate and output checks. Use a different log path for a fresh replay. The recorded log SHA-256 is `40c31143a7701fc5b57c8c2f82c4c6d2897865a3d5a5a2af7884edafe7191955`.
 
 This verifies the size-11 result computationally in the exact-seven encoding. The result uses the previously checked four-input bounds, size-11 single-reader exclusions, and joint six-family incompatibility to justify completeness. No UNSAT certificates were emitted or checked, and this run gives no size-12 result.
+
+## Independent size-12 common-size-eight checkpoint
+
+Run or resume the two-nonfresh-slot cubes from `sort_vs_check`:
+
+```sh
+python3 -B data/astra/muxsearch/run_twelve.py \
+  --common-size 8 --log data/astra/muxsearch/twelve-eight-cubes.jsonl \
+  --seconds 350 --budget 500000
+```
+
+The size-12 runner reuses the single-CPU JSON Lines runner. It visits pairs in reverse lexicographic order on the first pass, based on the lower cost of later nonfresh slots in the size-11 experiment. Each invocation uses only `12 --projections --common-size 8 --nonfresh-slots I J --budget 500000`. On resume it skips matching UNSAT results and prioritizes unattempted cubes. Its configuration key distinguishes the encoder, solver, and selected common size. Select `--common-size 6` or `--common-size 7` and a corresponding log path to schedule all 210 four-slot or 120 three-slot cubes later. Coverage of the three cube generators was checked against exhaustive freshness patterns.
+
+The bounded common-size-eight checkpoint resolved 27 of 45 cubes as UNSAT. The other 18 remain open in its log, with no SAT witness or checked UNSAT certificates.
+
+## Size-12 prefix replay
+
+The independent prefix run starts one solver at a time on one CPU and covers every three-character freshness prefix. It uses `--projections --freshness-prefix` and no selected common size or size-11 cuts. Exhaustive enumeration confirmed that each of the 375 valid flag patterns belongs to exactly one prefix.
+
+```sh
+python3 -B data/astra/muxsearch/run_twelve.py \
+  --prefixes --log data/astra/muxsearch/twelve-prefixes.jsonl \
+  --seconds 14400 --budget 10000000
+```
+
+Resume from the same JSON Lines file after the existing process exits. The run does not generate proof certificates.
