@@ -52,7 +52,11 @@ def swap(f, x, y):
             bx, by = (z >> x) & 1, (z >> y) & 1
             r |= 1 << (z & ~((1 << x) | (1 << y)) | (by << x) | (bx << y))
     return r
-sym2 = lambda x, y, f: swap(f, x, y) == f
+_sc = {}
+def sym2(x, y, f):
+    k = (x, y, f)
+    if k not in _sc: _sc[k] = swap(f, x, y) == f
+    return _sc[k]
 def twovar(T, x, y):
     return {norm(f) for f in T if not triv(f) and all(indep(p, f) for p in range(m) if p not in (x, y))}
 def thru(t, g, f):                                    # exists K, f z = K (g z) (upd t false z)
@@ -85,17 +89,20 @@ for i in range(n):
     conc = N(S2) - N(img(img(S2, x, False), y, False))
     nokill4 = all(not N(img(S, pos(k, 0), cv)) + 4 <= NS for k in range(n) for cv in (False, True))
     tv = twovar(S2, x, y)
+    symh = [h for h in S2 if not triv(h) and sym2(x, y, h)]
+    mk = {}
     for t, tp in ((x, y), (y, x)):
         for g in S2:
             if triv(g) or sym2(x, y, g): continue
             ok = True
             for cv in (False, True):
                 gc = upd(g, t, cv)
-                if not (triv(gc) or any(not triv(h) and sym2(x, y, h) and norm(upd(h, t, cv)) == norm(gc) for h in S2)):
+                if not (triv(gc) or norm(gc) in {norm(upd(h, t, cv)) for h in symh}):
                     ok = False; break
             if not ok: continue
             if len(tv | {norm(g)}) != 3: continue
-            if not masked(tp, False, img(S2, t, False)): continue
+            if t not in mk: mk[t] = masked(tp, False, img(S2, t, False))
+            if not mk[t]: continue
             found += 1
             print(f'hyps hold: i={i} t={t} kill_i={NS - N(S2)} conclusion kill={conc} NoKill4={nokill4}',
                   'COUNTEREXAMPLE' if conc < 5 else '')
