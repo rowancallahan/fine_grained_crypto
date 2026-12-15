@@ -1,0 +1,7 @@
+min pair nofan n=2 K=6 d<=3:UNSAT(0s) d<=4:UNSAT(0s)
+min pair nofan n=2 K=7 d<=3:UNSAT(0s) d<=4:UNSAT(0s)
+min pair nofan n=2 K=8 d<=3:UNSAT(0s) d<=4:UNSAT(0s)
+min pair nofan n=2 K=9 d<=3:UNSAT(0s) d<=4:UNSAT(0s)
+min pair nofan n=2 K=10 d<=3:UNSAT(0s) d<=4:UNSAT(0s)
+min pair nofan n=2 K=11 d<=3:UNSAT(0s) d<=4:UNSAT(0s)
+min pair nofan n=2 K=12 d<=3:UNSAT(0s) d<=4:UNSAT(0s)
