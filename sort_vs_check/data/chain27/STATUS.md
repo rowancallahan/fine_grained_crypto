@@ -48,3 +48,31 @@ Setup:
 - (L1) is a statement about one wire's fan-out structure and looks provable by the kill lemmas already in Lean (first reader + `Mask.drop_one`). (L2) is the crux in another form; my data supports it but does not prove it.
 
 Next: check (L1) at width 3 (the Five residual) on circuits sampled at size 13–14, and try to state (L1) in Lean on SL families.
+
+### 2026-12-15 ~21:40 — the wasted class in the one-loss case (wasted*.py)
+Setup:
+- Four8, V1: inputs t, a, b, c; a is the singled low; pair keys b, c.
+- The six optimal SORT(3,1) class families were recomputed by enumerating all 6-gate circuits (6 families, matching Chain27Four's `Flist`).
+- Rows are 4a+2b+c, so a column string lists the values on rows 0–7.
+
+**Critical one-loss case.** k0 = 1 and |S0| = 7 occurs only at N = 8; at N ≥ 9, one loss already means |S0| ≥ 8. Here, every family in the data (464 optimal circuits, plus every N=8 family met while sampling 9- and 10-gate circuits, about 8,700) satisfies:
+- S0 contains a **merge class**: op(a, p) with p ∈ {b∧c, b∨c, b⊕c}, other than the outputs and p itself, lying in **no optimal SORT(3,1) family**. These are the classes comparing the singled key with the pair.
+- In the 464 optimal circuits, S0 is one of:
+  - (optimal family) ∪ {¬a∧(b∨c)}: 312 circuits;
+  - (optimal family) ∪ {a⊕(b∨c)}: 28;
+  - (optimal family) ∪ {a∧¬b∧¬c}: 16;
+  - a 7-family containing no optimal family, of the form {AND3, MAJ, OR3, b∧c, b∨c, ¬a∧(b⊕c), ¬a∧(b∨c)}: 104 (4 more use the ⊕/XOR3 variants).
+
+So "8 = 7 + 1" reads as follows: the t=0 image wastes exactly one class, the merge comparison of a against the pair.
+
+**Tested stronger form, which FAILS:** "the t=0 image of the second dependent non-output (Astra's L1 class) is the wasted class".
+- In 52 of 464 optimal circuits, the only dependent non-reader non-output maps INTO an optimal family. There, the wasted merge class is t-free: it comes from A, not from D.
+- It also fails in some sampled N = 9 and 10 families (those have slack, so this is harmless there).
+
+So the waste does not always sit on L1's class. It sits on a merge class, which may be t-free.
+
+**Precise conjecture (WASTE), the form the width step needs, stated against OPT:**
+- Hypotheses: an SL family S computes the single-control projection (zero slice sort(a,b,c); one slice min/max(a,b), c; any low width), and t := 0 loses exactly one class.
+- Conclusion: the t=0 image S0 contains a class lying in no optimal zero-slice sorter family. Hence |S0| ≥ OPT + 1, and N(S) ≥ OPT + 2.
+
+At Four8, WASTE is equivalent to `four8` and holds. The data identify the wasted class as a merge comparison of the singled key with the pair's outputs, from D (412 of 464) or from A (52 of 464). Not tested at Five: SAT at 13 did not find a circuit within 7000 s, so there are no Five circuits to enumerate.
