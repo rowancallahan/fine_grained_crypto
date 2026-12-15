@@ -5,3 +5,5 @@ n=2 w=3 jobs=minw inputs=6 rows=64 nontrivial target classes=3
  G=6 UNSAT 1.2s
  G=7 UNSAT 7.7s
  G=8 UNSAT 106.7s
+ G=9 TIMEOUT 900.0s
+RESULT unknown >= 9
