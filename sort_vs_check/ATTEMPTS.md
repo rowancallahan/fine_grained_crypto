@@ -730,3 +730,13 @@ SAT (dropsat.py) for a drop<=3 4-key 1-bit family is out of reach (K=25 weak bou
   `8w-4`), not `WidthStep 3 8` for every base bound `B`. It is all the separation results use.
 - Docstrings of `ThinMaskedOpen3` and of every theorem taking it (Cell33Eight, Cell33EightRest,
   KeyStep) now say FALSE / vacuous.
+
+## 2026-12-15 — Additive target 2nw + c·n·log2 n (user proposal), not reached
+
+Target: sorter ≥ 2nw + c·n·log2 n with explicit c > 2, which separates for log2 n ≤ w < (c/2)·log2 n.
+Result (two-key lead, argued from existing results): no n·log n term is provable now, even c < 2.
+Sorting n bits is Θ(n), so slices are linear; steering signals are not forced; moving and ranking
+cannot be added because one restriction cannot keep both costly, and XOR masking hides ranking in
+data gates. At w ≈ log2 n the target equals "more than 4 gates per key bit", the same hurdle as the
+main row. Also recorded: the user's width/information framing (n·log n order bits × w) reduces to
+the no-sharing claim. See `OBSTACLES.md` O1d, O2, O3, O4.

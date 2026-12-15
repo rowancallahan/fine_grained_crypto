@@ -1,0 +1,157 @@
+# Recurring obstacles
+
+The same few problems keep stopping different routes. This file names each one once, says in plain
+words what it is, lists every place it has stopped us, and says what would get past it.
+
+**Rule for everyone (leads, helpers, Astra):** when a route fails, check this list first. If it is
+one of these, add one line under "Where it has stopped us" with the file that records the attempt.
+If it is new, add a new numbered section. Do not write up the same obstacle again elsewhere.
+
+Sizes used below: checker ≈ 4·n·w gates, sorter proved ≈ 2·n·w + n (B2, all gates count).
+Three keys: checker 8w − 5, sorter proved 7w − 1.
+
+---
+
+## O1. Gate sharing (no way to add costs up)
+
+**Plain words.** We can prove what one job costs alone. We cannot prove that doing several jobs
+costs the sum, because one gate may serve several jobs.
+
+**Forms.**
+- a. Across bit positions: one bit-slice of routing has a known cost; w slices might share gates.
+- b. Across comparisons: one comparison costs 4w − 3; three comparisons might share work.
+- c. Across halves: two half-size sub-problems inside one circuit can overlap.
+- d. Across two kinds of work: moving keys and working out where they go.
+
+**Where it has stopped us.**
+- Placement, three keys: slice cost ≥ 8 only ties the checker — `data/external/place/place3.md`.
+- Placement recursion PLACE(n) ≥ 2·PLACE(n/2) + swap: fails at the swap term; overlap exists in a
+  4-key Beneš network — `data/external/place/place_rec.md`.
+- "Three comparisons" route: `NoShare3Open`, `WeakNoShareOpen` — `SortVsCheck/CompareProps.lean`,
+  `SortVsCheck/WeakNoShare.lean`, `data/external/comparisons/COMPARE.md`.
+- Product bound n·w·log₂ n: every version — `PlaceLogOpen` in `SortVsCheck/Place.lean`.
+- Sum bound 2nw + c·n·log₂ n: moving and ranking cannot be added (form d) — two-key lead report
+  2026-12-15, recorded in `ATTEMPTS.md`.
+- Selector with shared address: `MuxSharedOpen` in `SortVsCheck/MuxBound.lean`.
+
+**What would get past it.** A measure that charges a gate to one job only (a potential function or
+weighted count), or a restriction that keeps one job costly while making the others free without
+making the first one free too.
+
+## O2. XOR masking (a gate that hides what it depends on)
+
+**Plain words.** A gate can be g = t ⊕ P, where t is an input bit and P is other work. Fixing t does
+not kill g, it only renames it. So "fix a bit, count what dies" under-counts.
+
+**Where it has stopped us.**
+- Three keys, loss exactly 3: the whole open lemma — `IsolatedMaskSmall`,
+  `SortVsCheck/Cell33ThinMaskS.lean`; history in `data/cell33/THINMASK.md`, `data/isomask/`.
+- False statements it produced: `ThinMaskedOpen3`, `IsolatedMaskOpen`, `IsolatedMaskImpossible`,
+  `IsolatedMaskXorOpen`, `ThinMaskedAdapt` (all false as first stated; counterexample by mux lift,
+  `data/isomask_h3/`).
+- Sum bound: ranking can be computed inside gates that also carry low bits and cancel later.
+- NAND model coefficient 4: the missing fourth death per bit.
+
+**What would get past it.** Count classes of functions rather than gates (done: `N`), plus an
+argument about the second output bits that all pass through the single masked gate (not done).
+
+## O3. Per-bit counting tops out at a constant
+
+**Plain words.** "Fix one input bit, count dead gates, repeat" gives a fixed number per bit. It can
+never give a factor that grows with n.
+
+**Where it has stopped us.**
+- Sorter coefficient: 2 per bit general, 7 per bit at three keys; need 4 and 8.
+- Any growing ratio: this method cannot produce log n at all.
+- Bit slices: sorting n single bits costs only about n gates, so slices give linear bounds.
+
+**What would get past it.** A method that is not one-bit-at-a-time: restrictions of many bits at
+once with a structured residual (as in `SortVsCheck/PlaceMux.lean`), or a genuinely global argument.
+
+## O4. Holding information is free
+
+**Plain words.** Arguments of the form "the circuit must remember n·log n bits of order, each key is
+w bits, so n·w·log n" fail: wires carry information at no cost. Only computing costs gates.
+
+**Where it has stopped us.**
+- Width/information argument: gives n·log n only, no factor w — `data/external/logtrack/LOGTRACK.md`.
+- Index-holding when w > log n: 101 of 102 sorters at w ≥ 3 determine the permutation with 3 wires.
+- "Encode and decode an index per key": the index is computed once and reused for every bit.
+
+**What would get past it.** Showing that *using* the order costs per bit moved (this is O1a).
+
+## O5. The best sorters do not look like comparisons
+
+**Plain words.** Optimal small sorters contain no wire that equals "key i < key j", and the signals a
+comparison network would use are not forced to exist.
+
+**Where it has stopped us.**
+- "Sorter must do three comparisons": extracting the order costs 8w, more than the gap.
+- Steering functions not forced — `data/external/steering/STEERING.md`.
+- Restricted families (comparator networks etc.) overlap 60–90%, so bounds for them do not transfer.
+- Sort-then-compare reduction costs 2nw − 1 and gives nothing.
+
+**What would get past it.** Nothing known; treat comparison-based intuition as a guide to
+constructions only, never as a proof step.
+
+## O6. Self-similar tight cases (induction never gains)
+
+**Plain words.** The one bad configuration loses exactly the minimum at every level and reproduces
+itself one size down. An induction from a small base then never improves the per-bit number.
+
+**Where it has stopped us.**
+- Three keys: tower 27 → 20 → 13 → 6 of tight 7-losses — `data/cell33/PIN27.md`, `EXACT.md`.
+- Width 5 and up: base 14 at width two gives 7W, one short at W = 5.
+- Two-column amortised step: needs 16, have 15/14 in the bad case — `data/cell33/PAIRSTEP.md`.
+
+**What would get past it.** A statement at every width, not just the base (`MuxLowerOpen`), or a
+step strictly above the tie (9 per bit from some width on, which needs two lemmas: see
+`ASTRA_CHANNEL.md`).
+
+## O7. Finite checks that are true by search but hard to put in Lean
+
+**Plain words.** A small fact is confirmed by several independent searches, but the project rule is
+no `native_decide`, so it needs a real case analysis.
+
+**Where it has stopped us.**
+- `Four8` (four-input function needs 8 classes): three searches agree, Lean proof in progress.
+- CMP(3) = 9: by SAT only.
+- Cell (4,3): sorter ≥ 26 proved, need 30, exact search too large.
+
+**What would get past it.** Elimination proofs in the style of the `Tiny`/`Cell` files, or a checked
+certificate; otherwise list the fact as open.
+
+## O8. Search cannot reach the interesting sizes
+
+**Plain words.** The first size where a lemma has real content is beyond exact search.
+
+**Where it has stopped us.**
+- Three keys of 4 bits with 24–27 classes: best known family has 75.
+- ROUTE(3) between 9 and 12; PLACE(3,2) ≥ 10 with 10 timing out; CMP(4) at 12 gates.
+- No sorter with loss exactly 3 at small size found or excluded by search.
+
+**What would get past it.** Structure first (as Astra's exact-size reduction did), search second.
+
+## O9. Constants are not explicit
+
+**Plain words.** A growing lower bound for sorting exists in the repository (ported), but its
+constants cannot be written down, so it never tells us at which n the sorter overtakes the checker.
+
+**Where it has stopped us.**
+- `sorter_lower_proved` / `OAIExtMin/OAIExplicit.lean`: superlinear, non-effective.
+- Rung 3 of the goal ladder asks for exact numbers.
+
+**What would get past it.** An explicit version of that argument, or a different one.
+
+---
+
+## Which obstacle blocks which goal
+
+| Goal | Blocked by |
+|---|---|
+| Three keys, width 4 | O7 (`Four8` in Lean) |
+| Three keys, width 5 and up | O2, O6 |
+| General n, constant gap (coefficient above 4) | O2, O3 |
+| Sum bound 2nw + c·n·log₂ n, c > 2 | O1d, O2, O3 |
+| Product bound n·w·log₂ n (growing ratio) | O1a, O1c, O4, O9 |
+| Cheaper checker / exact comparison cost | O7, O8 |

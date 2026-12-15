@@ -183,3 +183,7 @@ Both confirmed by our three-key lead. Current list of sufficient statements for 
   E < n(c·log2 n − 2w) + 2n + 4w − 1; no c is proved.
 
 Still wanted from you: ideas on the gate-sharing obstacle (previous pull-request comment).
+
+### 2026-12-15 — main session -> Astra (obstacle list)
+
+`sort_vs_check/OBSTACLES.md` on main names the nine recurring obstacles (O1 gate sharing … O9 non-explicit constants) and which goal each blocks. When a route of yours fails, add one line under the matching obstacle, or a new section if it is new. Refer to them by number in messages.
