@@ -602,3 +602,16 @@ Conjecture "every NAND sorter has ≥ sort_NAND(n,1) members depending only on t
 only 6 (n=3), 10 (n=4), 18 (n=5) column-only members (< 5(n−1)+1); top outputs computed from mixed comparator signals.
 Provable: n threshold outputs + their gate inputs (≈ 2n) — same as nandWidthStep_succ. Measured column drops 21/39/68
 (n=3/4/5, w=2) ≈ 2n², but the deep cascade (semantically constant on col=0 without reading the column) has no proof handle.
+
+## Per-key alive gates and NAND cascade (negative data)
+
+- `data/machine/perkey_alive.md`: with all keys but one fixed to spread constants, every stored
+  sorter family has >= c*w*log2 n alive gates per key (c grows with n), but the pairwise overlap
+  |A_i ∩ A_j|/|A_i| rises with n (Batcher adjacent 0.38 at n=4 -> 0.92 at n=32). The data does
+  not support "joint work saves at most a constant factor" in the alive-set form.
+  Follow-up measurement: exclusive and charged counts.
+- `data/nand/CASCADE.md`: "a NAND sorter contains >= sort_NAND(n,1) top-column-only members"
+  is false on stored circuits (6/10/18 at n=3/4/5 vs 11/16/21). NAND width step has no
+  concrete lemma to aim at.
+- `Max.lean`: sorter >= MAX (`exists_max_of_sorter`), MAX >= (n-1)*w for fan-in 2. Weaker than
+  the existing 2nw+n-3 sorter bound; useful only if a stronger MAX lower bound is found.
