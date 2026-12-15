@@ -40,3 +40,11 @@ Bit-by-bit with atom deaths alone gives 3 per bit (3w per key), which is tight. 
 - Pool minima per position (NF drop): w=3: 5,8,7; w=4: 5,7,8,7; w=5: 5,7,7,8,7. The first bit is the weak one.
   Atom deaths alone: min 4 (w ≤ 2), 5 at j=0 for w ≥ 3.
 - w=2 compensation: after the 4-drop at bit 0, bit 1 gives 5 atom deaths + 1 merge (g9 ~ g14).
+
+## Adaptive key choice (adaptkey.py, 3-key plain pool, key := 0 bit by bit)
+- If each family picks the key to zero, the minimum over bits of atom deaths for the best key is ≥ 5 in every pool circuit.
+  - w=1: 18275 circuits, min 5.
+  - w=2: 3642 circuits, min 5.
+  - w=3: 2827 circuits, min 5.
+- With a fixed key the minimum is 3. So the tight cases are key-specific, and a "best key" argument is a candidate route to 5 per bit (atom deaths only).
+- Lean would need a key-permutation invariance lemma for NandFamBound / BitBound.
