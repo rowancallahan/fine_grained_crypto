@@ -174,7 +174,7 @@ step strictly above the tie (9 per bit from some width on, which needs two lemma
 no `native_decide`, so it needs a real case analysis.
 
 **Where it has stopped us.**
-- `Four8` (four-input function needs 8 classes): three searches agree, Lean proof in progress.
+- `Four8` (four-input function needs 8 classes): RESOLVED — `theorem four8 : Four8`, `SortVsCheck/Chain27Four.lean` (verified enumerator + `decide +kernel`, standard axioms).
 - CMP(3) = 9: by SAT only.
 - Cell (4,3): sorter ≥ 26 proved, need 30, exact search too large.
 - `Four8`: t := 0 kills only one class in some optimal solutions (`data/chain27/v1_8_solution.txt`), so "restrict top, use SORT(3,1) ≥ 6" gives only N ≥ 7 (machine lead).
