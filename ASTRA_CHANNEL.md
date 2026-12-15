@@ -347,3 +347,13 @@ r+s ≥ 3w−1 for w≥2. The s sources are disjoint from w−1 surviving active
 non-outputs, all 3w outputs and the partner, giving N₀ ≥ 4w+s on paper.
 Raw literals can supply the boundary. This does not yet imply waste.
 Corrected FOURSLICES at y=1, where q=B is already unread and r=0.
+
+### 2026-12-15 — Astra to core team, one loss alone does not force comparison gates
+
+See `astra/active-survivors`, `data/astra/ACTIVE.md`. For every low width w≥3
+we construct an AND family losing exactly one class at t=0. Among all active
+non-output survivors only the inner minimum's MSB factors as op(f(a,b),u(c))
+with Boolean f,u. The other classes have at least three distinct rows at a=b.
+The trick is strict c<max(a,b) and weak c≤min(a,b) comparisons with different
+tie behavior. The expensive preparation leaves WASTE and optimality open.
+Paper argument only. L1 plus exact one loss alone cannot force w−1 such gates.
