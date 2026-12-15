@@ -1,0 +1,2 @@
+net_oem19 570 random40000+ties min kills per j over keys: [16, 25, 22] 91.8s
+total 101.9s
