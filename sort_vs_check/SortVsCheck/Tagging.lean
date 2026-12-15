@@ -166,20 +166,20 @@ theorem perm_wire {n w t : ℕ} {F : (Fin (n * (w + t)) → Bool) → Fin (n * (
 
 theorem NF_le_of_image {n m : ℕ} (e : (Fin n → Bool) → (Fin m → Bool))
     (he : ∀ p, Atom (fun y => e y p)) (S : Finset (BF m)) :
-    Nand.NF (S.image (precomp e)) ≤ Nand.NF S := by
-  have := Nand.NF_image_add e he (D := ∅) (Finset.empty_subset S) (by simp)
+    Nand.TwoKey.NF (S.image (precomp e)) ≤ Nand.TwoKey.NF S := by
+  have := Nand.TwoKey.NF_image_add e he (D := ∅) (Finset.empty_subset S) (by simp)
   simpa using this
 
 /-- NAND: the same, with the NAND count `NF`. -/
 theorem perm_wire_nand {n w t : ℕ}
     {F : (Fin (n * (w + t)) → Bool) → Fin (n * (w + t)) → Bool}
-    (τ : Fin n → Fin t → Bool) {S : Finset (BF (n * (w + t)))} (hS : Nand.NSL S)
+    (τ : Fin n → Fin t → Bool) {S : Finset (BF (n * (w + t)))} (hS : Nand.TwoKey.NSL S)
     (hW : ∀ q, IsWire S (fun z => F z q)) :
-    Nand.NSL (S.image (precomp (tagIn τ))) ∧
+    Nand.TwoKey.NSL (S.image (precomp (tagIn τ))) ∧
     (∀ (p : Fin n) (c : Fin t), IsWire (S.image (precomp (tagIn τ)))
       (fun x => F (tagIn τ x) (pos p (Fin.natAdd w c)))) ∧
-    Nand.NF (S.image (precomp (tagIn τ))) ≤ Nand.NF S :=
-  ⟨Nand.nsl_cmp _ (tagIn_atom τ) hS, fun _ _ => isWire_cmp _ (tagIn_atom τ) (hW _),
+    Nand.TwoKey.NF (S.image (precomp (tagIn τ))) ≤ Nand.TwoKey.NF S :=
+  ⟨Nand.TwoKey.nsl_cmp _ (tagIn_atom τ) hS, fun _ _ => isWire_cmp _ (tagIn_atom τ) (hW _),
     NF_le_of_image _ (tagIn_atom τ) S⟩
 
 end Tagging
