@@ -43,3 +43,24 @@ Same statement for any carry chain: adders (full-adder chain), counters, any fin
 1. Lean: `ChainAdditive g` as a named Prop; prove CA(majority) -> `TwoKeyCheckerTarget`, CA(pair) -> `TwoCmpNoShareStrongOpen 0`, CA(three-key level) -> `MuxLowerOpen`.
 2. Solver: look for counterexamples on tiny gadgets, to find the right hypothesis on g.
 3. Literature: exact complexity of comparison/addition in B2; composition lower bounds for size.
+
+## The lemma in pieces (2026-12-15, later)
+
+Split by how many gates per input bit each piece needs. Gate elimination today gives about 1 (essential variables), 2 in special cases.
+
+| Piece | Statement | Needs (gates per input bit) | Status |
+|---|---|---|---|
+| A0 | one comparison >= 4w-3 without XOR gates (U2 basis) | 2 | textbook exercise (Wegener Ch. 5 Ex. 14 per LITERATURE.md 1.1); not yet in Lean |
+| A | one comparison >= 4w-3 in B2 (`TwoKeyCheckerTarget`) | 2 | OPEN. Textbook gives only 2w-1 in B2. Exact at w = 1, 2 (Lean), 3 (solver) |
+| A' | k disjoint comparisons >= k(4w-3) - ck (`CmpDirectSumOpen`) | 2 | OPEN; follows from any proof of A that is a per-variable elimination |
+| B | shared key: {[a<=b],[b<=c]} >= 8w-6; three-key checker >= 8w-5 | 2.67 | OPEN; needs the shared key's bits to cost 4 each |
+| C | three-key sorter level > 8 (`MuxLowerOpen`) | 2.67 (have 2.33) | OPEN; AND half reduced to `TightAndPrivateForced`, XOR half open |
+| D | n-key level > 4n-4 | > 4 | OPEN; above all known explicit bounds (about 3.1) |
+| E | growth in n | superlinear gadget bound | OPEN (`M5GrowthOpen`) |
+
+Why plain Schnorr (2n-3 for functions where every pair of variables has >= 3 subfunctions) does not give A:
+the property is not preserved under restriction. After a_i and a_j are fixed to 1 at the two top free levels,
+the pair (b_i, b_j) has only 2 subfunctions (the function is an AND in those bits), and the circuit chooses which pair the top gate reads.
+(My own check, not verified by a lead.)
+
+Order of attack: A0 (should be routine) -> A (the smallest real instance) -> B -> C. D and E are out of reach of current methods.
