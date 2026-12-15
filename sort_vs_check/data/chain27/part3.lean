@@ -1,0 +1,536 @@
+import SortVsCheck.Cell33FourBridge
+
+namespace SortVsCheck
+namespace Chain27
+
+def memN (x : Nat) : List Nat → Bool
+  | [] => false
+  | y :: l => Nat.beq x y || memN x l
+
+def nrm (M x : Nat) : Nat := bif Nat.beq (x % 2) 1 then x ^^^ M else x
+
+def gen (M u v : Nat) : List Nat :=
+  [nrm M (u &&& v), nrm M (u &&& (v ^^^ M)), nrm M ((u ^^^ M) &&& v),
+   nrm M ((u ^^^ M) &&& (v ^^^ M)), nrm M (u ^^^ v)]
+
+def addGens (M : Nat) (ok : Nat → Bool) (c : Nat) (blocked : List Nat) : List Nat → List Nat → List Nat
+  | [], acc => acc
+  | b :: bs, acc =>
+    addGens M ok c blocked bs
+      ((gen M c b).foldl
+        (fun a g => bif Nat.beq g 0 || memN g blocked || memN g a || !(ok g) then a else g :: a) acc)
+
+def initC (M : Nat) (ok : Nat → Bool) (V : List Nat) : List Nat → List Nat
+  | [] => []
+  | v :: vs => addGens M ok v V V (initC M ok V vs)
+
+def kids (M : Nat) (ok : Nat → Bool) (V L X : List Nat) :
+    List Nat → List Nat → List (List Nat × List Nat × List Nat)
+  | [], _ => []
+  | c :: rest, before =>
+    bif memN c L || memN c before then kids M ok V L X rest before
+    else (c :: L, addGens M ok c (before ++ X ++ (c :: L) ++ V) (c :: V ++ L) rest, before ++ X) ::
+      kids M ok V L X rest (c :: before)
+
+def enum (M : Nat) (ok : Nat → Bool) (V : List Nat) (chk : Nat → List Nat → Option Bool) :
+    Nat → List Nat → List Nat → List Nat → Bool
+  | f, L, C, X =>
+    match chk f L with
+    | some b => b
+    | none =>
+      match f with
+      | 0 => true
+      | f + 1 => (kids M ok V L X C []).all (fun s => enum M ok V chk f s.1 s.2.1 s.2.2)
+
+/-- number of demands `y ∈ D` not met by an element of `L` under `φ` -/
+def missD (φ : Nat → Nat) (D L : List Nat) : Nat :=
+  (D.filter (fun y => !(L.any (fun x => Nat.beq (φ x) y)))).length
+
+def subsetB : List Nat → List Nat → Bool
+  | [], _ => true
+  | x :: l, F => memN x F && subsetB l F
+
+def anyF : List (List Nat) → List Nat → Bool
+  | [], _ => false
+  | F :: Fs, L => (subsetB L F && subsetB F L) || anyF Fs L
+
+def V3 : List Nat := [170, 204, 240]
+def tgt3 : List Nat := [128, 232, 254]
+def Flist : List (List Nat) :=
+  [[128, 168, 192, 232, 252, 254], [128, 136, 224, 232, 238, 254], [128, 136, 232, 238, 248, 254],
+   [128, 160, 200, 232, 250, 254], [128, 192, 232, 234, 252, 254], [128, 160, 232, 236, 250, 254]]
+
+def chk3 (f : Nat) (L : List Nat) : Option Bool :=
+  bif Nat.beq (missD id tgt3 L) 0 then
+    some (Nat.beq L.length 6 && anyF Flist L)
+  else bif Nat.blt f (missD id tgt3 L) then some true else none
+
+def V4 : List Nat := [43690, 52428, 61680, 65280]
+def O4 : List Nat := [34944, 61160, 61694]
+def img (x : Nat) : Nat := nrm 255 (x &&& 255)
+def triv3 : List Nat := 0 :: V3
+
+def allowed (F : List Nat) (x : Nat) : Bool := memN (img x) F || memN (img x) triv3
+
+def allB (p : Nat → Bool) : List Nat → Bool
+  | [] => true
+  | x :: l => p x && allB p l
+
+def chk4 (F : List Nat) (f : Nat) (L : List Nat) : Option Bool :=
+  bif !(allB (allowed F) L) then some true
+  else bif Nat.blt f (missD id O4 L) then some true
+  else bif Nat.blt f (missD img F L) then some true
+  else bif Nat.beq (missD id O4 L) 0 && Nat.beq (missD img F L) 0 then some false
+  else none
+
+/-! ### Soundness of the enumeration -/
+
+theorem memN_iff {x : Nat} {l : List Nat} : memN x l = true ↔ x ∈ l := by
+  induction l with
+  | nil => simp [memN]
+  | cons y l ih =>
+    simp only [memN, Bool.or_eq_true, ih, List.mem_cons]
+    constructor
+    · rintro (h | h)
+      · exact Or.inl (Nat.eq_of_beq_eq_true h)
+      · exact Or.inr h
+    · rintro (rfl | h)
+      · exact Or.inl (Nat.beq_refl _)
+      · exact Or.inr h
+
+theorem beq_false_of_ne {a b : Nat} (h : a ≠ b) : Nat.beq a b = false :=
+  Bool.eq_false_iff.2 fun hh => h (Nat.eq_of_beq_eq_true hh)
+
+theorem memN_false_of {x : Nat} {l : List Nat} (h : x ∉ l) : memN x l = false :=
+  Bool.eq_false_iff.2 fun hh => h (memN_iff.1 hh)
+
+theorem gen_comm {M u v e : Nat} (h : e ∈ gen M u v) : e ∈ gen M v u := by
+  simp only [gen, List.mem_cons, List.not_mem_nil, or_false] at h ⊢
+  rw [Nat.and_comm v u, Nat.and_comm v (u ^^^ M), Nat.and_comm (v ^^^ M) u,
+    Nat.and_comm (v ^^^ M) (u ^^^ M), Nat.xor_comm v u]
+  tauto
+
+theorem mem_foldl_init {ok : Nat → Bool} {blocked : List Nat} (l : List Nat) (acc : List Nat) {e : Nat}
+    (h : e ∈ acc) :
+    e ∈ l.foldl (fun a g => bif Nat.beq g 0 || memN g blocked || memN g a || !(ok g) then a else g :: a) acc := by
+  induction l generalizing acc with
+  | nil => exact h
+  | cons g l ih =>
+    simp only [List.foldl_cons]
+    apply ih
+    cases hh : (Nat.beq g 0 || memN g blocked || memN g acc || !(ok g)) <;> simp [hh, h]
+
+theorem mem_foldl_of {ok : Nat → Bool} {blocked : List Nat} (l : List Nat) (acc : List Nat) {e : Nat}
+    (hl : e ∈ l) (h0 : e ≠ 0) (hb : e ∉ blocked) (hk : ok e = true) :
+    e ∈ l.foldl (fun a g => bif Nat.beq g 0 || memN g blocked || memN g a || !(ok g) then a else g :: a) acc := by
+  induction l generalizing acc with
+  | nil => simp at hl
+  | cons g l ih =>
+    simp only [List.foldl_cons]
+    rcases List.mem_cons.1 hl with rfl | hl'
+    · by_cases hm : e ∈ acc
+      · exact mem_foldl_init l _ (by
+          cases hh : (Nat.beq e 0 || memN e blocked || memN e acc || !(ok e)) <;> simp [hh, hm])
+      · apply mem_foldl_init
+        have : (Nat.beq e 0 || memN e blocked || memN e acc || !(ok e)) = false := by
+          rw [beq_false_of_ne h0, memN_false_of hb, memN_false_of hm, hk]; rfl
+        simp [this]
+    · exact ih _ hl'
+
+theorem mem_addGens_acc {M : Nat} {ok : Nat → Bool} {c : Nat} {blocked : List Nat} {e : Nat} :
+    ∀ (bs acc : List Nat), e ∈ acc → e ∈ addGens M ok c blocked bs acc := by
+  intro bs
+  induction bs with
+  | nil => intro acc h; exact h
+  | cons b bs ih => intro acc h; exact ih _ (mem_foldl_init _ _ h)
+
+theorem mem_addGens_of {M : Nat} {ok : Nat → Bool} {c : Nat} {blocked : List Nat} {e : Nat}
+    (h0 : e ≠ 0) (hb : e ∉ blocked) (hk : ok e = true) :
+    ∀ (bs acc : List Nat), (∃ b ∈ bs, e ∈ gen M c b) → e ∈ addGens M ok c blocked bs acc := by
+  intro bs
+  induction bs with
+  | nil => intro acc ⟨b, hb', _⟩; simp at hb'
+  | cons b bs ih =>
+    intro acc ⟨b', hb', he⟩
+    rcases List.mem_cons.1 hb' with rfl | hb''
+    · exact mem_addGens_acc bs _ (mem_foldl_of _ _ he h0 hb hk)
+    · exact ih _ ⟨b', hb'', he⟩
+
+/-- A table that can be added next. -/
+def Cand (M : Nat) (V L : List Nat) (e : Nat) : Prop :=
+  e ≠ 0 ∧ e ∉ V ∧ e ∉ L ∧ ∃ u ∈ V ++ L, ∃ v ∈ V ++ L, e ∈ gen M u v
+
+inductive GoodT (M : Nat) (V : List Nat) : List Nat → Prop
+  | nil : GoodT M V []
+  | cons {L : List Nat} {e : Nat} : GoodT M V L → Cand M V L e → GoodT M V (e :: L)
+
+theorem GoodT.nodup {M : Nat} {V : List Nat} {T : List Nat} (h : GoodT M V T) : T.Nodup := by
+  induction h with
+  | nil => exact List.nodup_nil
+  | cons _ hc ih => exact List.nodup_cons.2 ⟨hc.2.2.1, ih⟩
+
+theorem cand_mono {M : Nat} {V L1 L2 : List Nat} {e : Nat} (h : ∀ y ∈ L1, y ∈ L2) (hn : e ∉ L2)
+    (hc : Cand M V L1 e) : Cand M V L2 e := by
+  obtain ⟨h0, hV, _, u, hu, v, hv, he⟩ := hc
+  have key : ∀ w ∈ V ++ L1, w ∈ V ++ L2 := by
+    intro w hw
+    rcases List.mem_append.1 hw with hw | hw
+    · exact List.mem_append.2 (Or.inl hw)
+    · exact List.mem_append.2 (Or.inr (h w hw))
+  exact ⟨h0, hV, hn, u, key u hu, v, key v hv, he⟩
+
+theorem exists_oldest {M : Nat} {V : List Nat} {L T : List Nat} (hT : GoodT M V T)
+    (hx : ∃ x ∈ T, x ∉ L) : ∃ e ∈ T, e ∉ L ∧ Cand M V L e := by
+  induction hT with
+  | nil => obtain ⟨x, hx, _⟩ := hx; simp at hx
+  | @cons T' e hT' hc ih =>
+    by_cases h' : ∃ y ∈ T', y ∉ L
+    · obtain ⟨e', he', hn, hc'⟩ := ih h'
+      exact ⟨e', List.mem_cons_of_mem _ he', hn, hc'⟩
+    · push Not at h'
+      obtain ⟨x, hx, hxL⟩ := hx
+      have hxe : x = e := by
+        rcases List.mem_cons.1 hx with h | h
+        · exact h
+        · exact absurd (h' x h) hxL
+      subst hxe
+      exact ⟨x, List.mem_cons_self, hxL, cand_mono h' hxL hc⟩
+
+theorem missD_le (φ : Nat → Nat) (D L T : List Nat) (hD : D.Nodup) (hL : L.Nodup) (hT : T.Nodup)
+    (hLT : ∀ x ∈ L, x ∈ T) (hcov : ∀ y ∈ D, ∃ x ∈ T, φ x = y) :
+    missD φ D L + L.length ≤ T.length := by
+  classical
+  unfold missD
+  set Dm := D.filter (fun y => !(L.any (fun x => Nat.beq (φ x) y))) with hDm
+  have hDmn : Dm.Nodup := hD.filter _
+  have hsurj : Set.SurjOn φ ((T.toFinset \ L.toFinset : Finset Nat) : Set Nat)
+      (Dm.toFinset : Set Nat) := by
+    intro y hy
+    simp only [Finset.mem_coe, List.mem_toFinset, hDm, List.mem_filter, Bool.not_eq_true',
+      List.any_eq_false] at hy
+    obtain ⟨hyD, hyL⟩ := hy
+    obtain ⟨x, hxT, hxy⟩ := hcov y hyD
+    refine ⟨x, ?_, hxy⟩
+    simp only [Finset.coe_sdiff, Set.mem_sdiff, Finset.mem_coe, List.mem_toFinset]
+    refine ⟨hxT, fun hxL => ?_⟩
+    have := hyL x hxL
+    simp [hxy] at this
+  have h1 := Finset.card_le_card_of_surjOn φ hsurj
+  have h2 : (T.toFinset \ L.toFinset).card = T.length - L.length := by
+    rw [Finset.card_sdiff_of_subset (fun x hx => by
+      simp only [List.mem_toFinset] at hx ⊢; exact hLT x hx),
+      List.toFinset_card_of_nodup hT, List.toFinset_card_of_nodup hL]
+  rw [List.toFinset_card_of_nodup hDmn] at h1
+  have h3 : L.length ≤ T.length := (List.Nodup.subperm hL hLT).length_le
+  omega
+
+theorem sub_of_len {L T : List Nat} (hL : L.Nodup) (hT : T.Nodup) (hLT : ∀ x ∈ L, x ∈ T)
+    (hle : T.length ≤ L.length) : ∀ x ∈ T, x ∈ L := by
+  classical
+  have hs : L.toFinset ⊆ T.toFinset := fun x hx => by
+    simp only [List.mem_toFinset] at hx ⊢; exact hLT x hx
+  have := Finset.eq_of_subset_of_card_le hs (by
+    rw [List.toFinset_card_of_nodup hL, List.toFinset_card_of_nodup hT]; exact hle)
+  intro x hx
+  have : x ∈ L.toFinset := by rw [this]; simpa using hx
+  simpa using this
+
+
+theorem mem_initC {M : Nat} {ok : Nat → Bool} {V : List Nat} {e : Nat} (h0 : e ≠ 0) (hV : e ∉ V)
+    (hk : ok e = true) :
+    ∀ Vs : List Nat, ∀ u ∈ Vs, ∀ v ∈ V, e ∈ gen M u v → e ∈ initC M ok V Vs := by
+  intro Vs
+  induction Vs with
+  | nil => intro u hu; simp at hu
+  | cons w Vs ih =>
+    intro u hu v hv he
+    simp only [initC]
+    rcases List.mem_cons.1 hu with rfl | hu'
+    · exact mem_addGens_of h0 hV hk _ _ ⟨v, hv, he⟩
+    · exact mem_addGens_acc _ _ (ih u hu' v hv he)
+
+theorem kids_sound (M : Nat) (ok : Nat → Bool) (V : List Nat) (Viol : List Nat → Prop)
+    (f : Nat)
+    (E : List Nat → List Nat → List Nat → Bool)
+    (hE : ∀ L' C' X', E L' C' X' = true → L'.Nodup → ∀ T, GoodT M V T → Viol T →
+      (∀ x ∈ L', x ∈ T) → (∀ x ∈ X', x ∉ T) →
+      (∀ e, Cand M V L' e → e ∉ X' → ok e = true → e ∈ C') → T.length ≤ L'.length + f → False)
+    (L X C : List Nat) (hL : L.Nodup) (T : List Nat) (hv : Viol T)
+    (hLT : ∀ x ∈ L, x ∈ T) (hXT : ∀ x ∈ X, x ∉ T)
+    (hC : ∀ e, Cand M V L e → e ∉ X → ok e = true → e ∈ C)
+    (hlen : T.length ≤ L.length + (f + 1)) (hT : GoodT M V T) :
+    ∀ (rest before : List Nat), (∀ s ∈ kids M ok V L X rest before, E s.1 s.2.1 s.2.2 = true) →
+      (∀ e ∈ C, e ∈ rest ∨ e ∈ before ∨ e ∈ L) → (∀ x ∈ before, x ∉ T ∧ x ∉ L) →
+      (∃ c ∈ rest, c ∈ T ∧ c ∉ L) → False := by
+  intro rest
+  induction rest with
+  | nil => intro before _ _ _ ⟨c, hc, _⟩; simp at hc
+  | cons c0 rest ih =>
+    intro before hk hpart hbef ⟨c, hc, hcT, hcL⟩
+    simp only [kids] at hk
+    by_cases hskip : (memN c0 L || memN c0 before) = true
+    · simp only [hskip, Bool.cond_true] at hk
+      have hc0 : c0 ∈ L ∨ c0 ∈ before := by
+        simpa [memN_iff] using hskip
+      refine ih before hk ?_ hbef ?_
+      · intro e he
+        rcases hpart e he with h | h | h
+        · rcases List.mem_cons.1 h with rfl | h
+          · rcases hc0 with h | h
+            · exact Or.inr (Or.inr h)
+            · exact Or.inr (Or.inl h)
+          · exact Or.inl h
+        · exact Or.inr (Or.inl h)
+        · exact Or.inr (Or.inr h)
+      · refine ⟨c, ?_, hcT, hcL⟩
+        rcases List.mem_cons.1 hc with rfl | h
+        · rcases hc0 with h | h
+          · exact absurd h hcL
+          · exact absurd hcT (hbef _ h).1
+        · exact h
+    · have hnot : (memN c0 L || memN c0 before) = false := by simpa using hskip
+      simp only [hnot, Bool.cond_false] at hk
+      have hc0L : c0 ∉ L := by
+        intro h
+        simp [memN_iff.2 h] at hnot
+      have hc0b : c0 ∉ before := by
+        intro h
+        simp [memN_iff.2 h] at hnot
+      by_cases hc0T : c0 ∈ T
+      · -- the chosen child
+        refine hE _ _ _ (hk _ List.mem_cons_self) (List.nodup_cons.2 ⟨hc0L, hL⟩) T hT hv ?_ ?_ ?_ ?_
+        · intro x hx
+          rcases List.mem_cons.1 hx with rfl | hx
+          · exact hc0T
+          · exact hLT x hx
+        · intro x hx
+          rcases List.mem_append.1 hx with hx | hx
+          · exact (hbef x hx).1
+          · exact hXT x hx
+        · intro e hce heX hek
+          obtain ⟨h0, hV, hnL, u, hu, v, hv', he⟩ := hce
+          have hnb : e ∉ before := fun h => heX (List.mem_append.2 (Or.inl h))
+          have hnX : e ∉ X := fun h => heX (List.mem_append.2 (Or.inr h))
+          have hne : e ≠ c0 := fun h => hnL (h ▸ List.mem_cons_self)
+          have hnL' : e ∉ L := fun h => hnL (List.mem_cons_of_mem _ h)
+          by_cases hcase : u = c0 ∨ v = c0
+          · refine mem_addGens_of h0 ?_ hek _ _ ?_
+            · intro hb
+              simp only [List.mem_append] at hb
+              rcases hb with ((hb | hb) | hb) | hb
+              · exact hnb hb
+              · exact hnX hb
+              · exact hnL hb
+              · exact hV hb
+            · have hmem : ∀ w ∈ V ++ c0 :: L, w ∈ c0 :: V ++ L := by
+                intro w hw
+                simp only [List.mem_append, List.mem_cons] at hw ⊢
+                tauto
+              rcases hcase with rfl | rfl
+              · exact ⟨v, hmem v hv', he⟩
+              · exact ⟨u, hmem u hu, gen_comm he⟩
+          · push Not at hcase
+            have hu' : u ∈ V ++ L := by
+              simp only [List.mem_append, List.mem_cons] at hu ⊢
+              rcases hu with h | h | h
+              · exact Or.inl h
+              · exact absurd h hcase.1
+              · exact Or.inr h
+            have hv'' : v ∈ V ++ L := by
+              simp only [List.mem_append, List.mem_cons] at hv' ⊢
+              rcases hv' with h | h | h
+              · exact Or.inl h
+              · exact absurd h hcase.2
+              · exact Or.inr h
+            have hcL' : Cand M V L e := ⟨h0, hV, hnL', u, hu', v, hv'', he⟩
+            have heC := hC e hcL' hnX hek
+            rcases hpart e heC with h | h | h
+            · rcases List.mem_cons.1 h with h | h
+              · exact absurd h hne
+              · exact mem_addGens_acc _ _ h
+            · exact absurd h hnb
+            · exact absurd h hnL'
+        · simp only [List.length_cons]; omega
+      · have hc0T' : c0 ∉ T := hc0T
+        refine ih (c0 :: before) (fun s hs => hk s (List.mem_cons_of_mem _ hs)) ?_ ?_ ?_
+        · intro e he
+          rcases hpart e he with h | h | h
+          · rcases List.mem_cons.1 h with rfl | h
+            · exact Or.inr (Or.inl List.mem_cons_self)
+            · exact Or.inl h
+          · exact Or.inr (Or.inl (List.mem_cons_of_mem _ h))
+          · exact Or.inr (Or.inr h)
+        · intro x hx
+          rcases List.mem_cons.1 hx with rfl | hx
+          · exact ⟨hc0T', hc0L⟩
+          · exact hbef x hx
+        · refine ⟨c, ?_, hcT, hcL⟩
+          rcases List.mem_cons.1 hc with rfl | h
+          · exact absurd hcT hc0T'
+          · exact h
+
+theorem enum_sound (M : Nat) (ok : Nat → Bool) (V : List Nat) (chk : Nat → List Nat → Option Bool)
+    (Viol : List Nat → Prop)
+    (hok : ∀ T, Viol T → ∀ x ∈ T, ok x = true)
+    (H1 : ∀ f L, chk f L = some true → L.Nodup → ∀ T, GoodT M V T → Viol T →
+      (∀ x ∈ L, x ∈ T) → T.length ≤ L.length + f → False)
+    (H3 : ∀ f L, chk f L = none → ∀ T, GoodT M V T → Viol T →
+      (∀ x ∈ T, x ∈ L) → (∀ x ∈ L, x ∈ T) → False)
+    (H2 : ∀ L, chk 0 L ≠ none) :
+    ∀ f L C X, enum M ok V chk f L C X = true → L.Nodup →
+      ∀ T, GoodT M V T → Viol T → (∀ x ∈ L, x ∈ T) → (∀ x ∈ X, x ∉ T) →
+        (∀ e, Cand M V L e → e ∉ X → ok e = true → e ∈ C) → T.length ≤ L.length + f → False := by
+  intro f
+  induction f with
+  | zero =>
+    intro L C X h hL T hT hv hLT hXT hC hlen
+    simp only [enum] at h
+    cases hc : chk 0 L with
+    | none => exact absurd hc (H2 L)
+    | some b =>
+      rw [hc] at h
+      cases b
+      · simp at h
+      · exact H1 0 L hc hL T hT hv hLT hlen
+  | succ f ih =>
+    intro L C X h hL T hT hv hLT hXT hC hlen
+    simp only [enum] at h
+    cases hc : chk (f + 1) L with
+    | some b =>
+      rw [hc] at h
+      cases b
+      · simp at h
+      · exact H1 (f + 1) L hc hL T hT hv hLT hlen
+    | none =>
+      rw [hc] at h
+      by_cases hsub : ∀ x ∈ T, x ∈ L
+      · exact H3 (f + 1) L hc T hT hv hsub hLT
+      · push Not at hsub
+        obtain ⟨e, heT, heL, hce⟩ := exists_oldest hT hsub
+        have heX : e ∉ X := fun hh => hXT e hh heT
+        have heC := hC e hce heX (hok T hv e heT)
+        refine kids_sound M ok V Viol f (fun L' C' X' => enum M ok V chk f L' C' X')
+          (fun L' C' X' h' => ih L' C' X' h') L X C hL T hv hLT hXT hC hlen hT C [] ?_ ?_ ?_ ?_
+        · intro s hs
+          simpa using (List.all_eq_true.1 h) s hs
+        · intro e' he'
+          exact Or.inl he'
+        · intro x hx; simp at hx
+        · exact ⟨e, heC, heT, heL⟩
+
+
+/-! ### Counting helpers -/
+
+theorem subsetB_iff {l F : List Nat} : subsetB l F = true ↔ ∀ x ∈ l, x ∈ F := by
+  induction l with
+  | nil => simp [subsetB]
+  | cons x l ih =>
+    simp only [subsetB, Bool.and_eq_true, memN_iff, ih, List.mem_cons, forall_eq_or_imp]
+
+theorem anyF_iff {Fs : List (List Nat)} {L : List Nat} :
+    anyF Fs L = true ↔ ∃ F ∈ Fs, (∀ x ∈ L, x ∈ F) ∧ ∀ y ∈ F, y ∈ L := by
+  induction Fs with
+  | nil => simp [anyF]
+  | cons F Fs ih =>
+    simp only [anyF, Bool.or_eq_true, Bool.and_eq_true, subsetB_iff, ih, List.mem_cons]
+    constructor
+    · rintro (h | ⟨F', hF', h'⟩)
+      · exact ⟨F, Or.inl rfl, h⟩
+      · exact ⟨F', Or.inr hF', h'⟩
+    · rintro ⟨F', rfl | hF', h'⟩
+      · exact Or.inl h'
+      · exact Or.inr ⟨F', hF', h'⟩
+
+theorem allB_iff {p : Nat → Bool} {l : List Nat} : allB p l = true ↔ ∀ x ∈ l, p x = true := by
+  induction l with
+  | nil => simp [allB]
+  | cons x l ih => simp only [allB, Bool.and_eq_true, ih, List.mem_cons, forall_eq_or_imp]
+
+theorem missD_eq_zero_iff (φ : Nat → Nat) (D L : List Nat) :
+    missD φ D L = 0 ↔ ∀ y ∈ D, ∃ x ∈ L, φ x = y := by
+  unfold missD
+  rw [List.length_eq_zero_iff, List.filter_eq_nil_iff]
+  refine forall_congr' fun y => forall_congr' fun _ => ?_
+  simp only [Bool.not_eq_true', List.any_eq_false, not_not, Bool.not_eq_false, List.any_eq_true]
+  simp only [Nat.beq_eq]
+  constructor
+  · intro h
+    by_contra hc
+    exact h fun x hx hxy => hc ⟨x, hx, hxy⟩
+  · rintro ⟨x, hx, hxy⟩ h
+    exact h x hx hxy
+
+/-! ### The three-variable classification -/
+
+def okT (_ : Nat) : Bool := true
+
+def Viol3 (T : List Nat) : Prop :=
+  T.length ≤ 6 ∧ (∀ x ∈ tgt3, x ∈ T) ∧
+    ¬ ∃ F ∈ Flist, (∀ x ∈ T, x ∈ F) ∧ ∀ y ∈ F, y ∈ T
+
+theorem tgt3_nodup : tgt3.Nodup := by decide
+
+theorem chk3_H1 : ∀ f L, chk3 f L = some true → L.Nodup → ∀ T, GoodT 255 V3 T → Viol3 T →
+    (∀ x ∈ L, x ∈ T) → T.length ≤ L.length + f → False := by
+  intro f L h hL T hT hv hLT hlen
+  unfold chk3 at h
+  by_cases h0 : missD id tgt3 L = 0
+  · have hb : Nat.beq (missD id tgt3 L) 0 = true := by rw [h0]; rfl
+    rw [hb] at h
+    simp only [Bool.cond_true, Option.some.injEq, Bool.and_eq_true] at h
+    obtain ⟨h6, hF⟩ := h
+    have h6' : L.length = 6 := Nat.eq_of_beq_eq_true h6
+    obtain ⟨F, hFl, hLF, hFL⟩ := anyF_iff.1 hF
+    have hTL := sub_of_len hL hT.nodup hLT (by have := hv.1; omega)
+    exact hv.2.2 ⟨F, hFl, fun x hx => hLF x (hTL x hx), fun y hy => hLT y (hFL y hy)⟩
+  · have hb : Nat.beq (missD id tgt3 L) 0 = false := beq_false_of_ne h0
+    rw [hb] at h
+    simp only [Bool.cond_false] at h
+    by_cases h1 : Nat.blt f (missD id tgt3 L) = true
+    · have h1' : f < missD id tgt3 L := Nat.blt_eq ▸ h1
+      have := missD_le id tgt3 L T tgt3_nodup hL hT.nodup hLT
+        (fun y hy => ⟨y, hv.2.1 y hy, rfl⟩)
+      omega
+    · have h1' : Nat.blt f (missD id tgt3 L) = false := by
+        cases hh : Nat.blt f (missD id tgt3 L)
+        · rfl
+        · exact absurd hh h1
+      rw [h1'] at h
+      simp at h
+
+theorem chk3_H3 : ∀ f L, chk3 f L = none → ∀ T, GoodT 255 V3 T → Viol3 T →
+    (∀ x ∈ T, x ∈ L) → (∀ x ∈ L, x ∈ T) → False := by
+  intro f L h T hT hv hTL hLT
+  have h0 : missD id tgt3 L = 0 :=
+    (missD_eq_zero_iff _ _ _).2 (fun y hy => ⟨y, hTL y (hv.2.1 y hy), rfl⟩)
+  unfold chk3 at h
+  have hb : Nat.beq (missD id tgt3 L) 0 = true := by rw [h0]; rfl
+  rw [hb] at h
+  simp at h
+
+theorem chk3_H2 : ∀ L, chk3 0 L ≠ none := by
+  intro L h
+  unfold chk3 at h
+  by_cases h0 : missD id tgt3 L = 0
+  · have hb : Nat.beq (missD id tgt3 L) 0 = true := by rw [h0]; rfl
+    rw [hb] at h; simp at h
+  · have hb : Nat.beq (missD id tgt3 L) 0 = false := beq_false_of_ne h0
+    have h1 : Nat.blt 0 (missD id tgt3 L) = true := by
+      rw [Nat.blt_eq]; omega
+    rw [hb, h1] at h; simp at h
+
+theorem classify3 (T : List Nat) (hT : GoodT 255 V3 T) (hlen : T.length ≤ 6)
+    (ht : ∀ x ∈ tgt3, x ∈ T)
+    (hsearch : enum 255 okT V3 chk3 6 [] (initC 255 okT V3 V3) [] = true) :
+    ∃ F ∈ Flist, (∀ x ∈ T, x ∈ F) ∧ ∀ y ∈ F, y ∈ T := by
+  by_contra hcon
+  refine enum_sound 255 okT V3 chk3 Viol3 (fun _ _ _ _ => rfl) chk3_H1 chk3_H3 chk3_H2 6 []
+    (initC 255 okT V3 V3) [] hsearch List.nodup_nil T hT ⟨hlen, ht, hcon⟩ (by simp) (by simp)
+    ?_ (by simpa using hlen)
+  intro e hce _ _
+  obtain ⟨h0, hV, _, u, hu, v, hv, he⟩ := hce
+  simp only [List.append_nil] at hu hv
+  exact mem_initC h0 hV rfl V3 u hu v hv he
+
+end Chain27
+end SortVsCheck

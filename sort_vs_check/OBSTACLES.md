@@ -104,6 +104,7 @@ not kill g, it only renames it. So "fix a bit, count what dies" under-counts.
 - NAND model coefficient 4: the missing fourth death per bit.
 - Deciding-positions adversary (three keys): under the identification restriction b0 := a0 a masked reader b0 ⊕ ρ survives, so the dead count is unproved — `data/external/comparisons/adversary_pq.md`, referee `adversary_pq_referee.md`.
 - Two keys with advice: `Place2LowerOpen` (4w − 2) needs a fourth class per bit pair; proved 3(w − 1) — `SortVsCheck/Place2.lean`.
+- B2 comparator slope 3 (`CmpLowerOpen (3w−c)`): top bit read only through g = t⊕h; Paul's substitution kills 2 but leaves a non-comparator (y∧R ≤ T ≤ y∨R) — `data/compare/elim_notes.md` (machine lead).
 
 **What would get past it.** Count classes of functions rather than gates (done: `N`), plus an
 argument about the second output bits that all pass through the single masked gate (not done).
@@ -119,6 +120,7 @@ never give a factor that grows with n.
 - Any growing ratio: this method cannot produce log n at all.
 - Bit slices: sorting n single bits costs only about n gates, so slices give linear bounds.
 - Reweighting gates (inverters cheaper, classes up to negation) does not help: the provable per-bit drop is 1 + 2α against checker 4–5 per key-bit at every α — `data/external/weighted_mu.md`.
+- Comparator width step 4 via the two-key sorter proof: 3 of its 4 kills per bit are charged to output wires; a 1-output comparator keeps only 2 — `data/compare/step_notes.md` (machine lead).
 
 **What would get past it.** A method that is not one-bit-at-a-time: restrictions of many bits at
 once with a structured residual (as in `SortVsCheck/PlaceMux.lean`), or a genuinely global argument.
@@ -175,6 +177,7 @@ no `native_decide`, so it needs a real case analysis.
 - `Four8` (four-input function needs 8 classes): three searches agree, Lean proof in progress.
 - CMP(3) = 9: by SAT only.
 - Cell (4,3): sorter ≥ 26 proved, need 30, exact search too large.
+- `Four8`: t := 0 kills only one class in some optimal solutions (`data/chain27/v1_8_solution.txt`), so "restrict top, use SORT(3,1) ≥ 6" gives only N ≥ 7 (machine lead).
 
 **What would get past it.** Elimination proofs in the style of the `Tiny`/`Cell` files, or a checked
 certificate; otherwise list the fact as open.
