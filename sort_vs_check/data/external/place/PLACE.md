@@ -63,3 +63,44 @@ Is an index-holding dichotomy provable? **Not as stated (argued).** A true state
 
 ## Files
 `place.py` (problem builder + exact SAT), `route.py` (promise-free per-slice), `construct.py` (explicit PLACE(2,w), PLACE(3,w), verified), `index_hold.py` (section 5), `circuits/` (SAT-found minimal circuits), `logs/`, `index_hold_*.json`.
+
+## 6. Growth in n (per-bit-slice routing cost)
+Scripts: `slice.py` (exact SAT for the one-bit slice, E1 ranks, modes `free` / `cons`), `benes.py` (Waksman-style network, brute-force rearrangeability check for n<=8, cost table, comparator-network check for the consistent slice). Logs `logs/sl_*.log`. 2-minute cap per SAT call; TIMEOUT = unknown.
+
+**Which slice is relevant.** PLACE(n,w), w>=2, is a stack of w one-bit slices sharing the advice. For a slice at bit j, keys that already differ in the higher bits are in a fixed relative order, but their bit j is arbitrary: this part is the promise-free routing slice (`free`: any data bits, advice any permutation, 4 at n=2, >=9 at n=3). Keys whose higher bits tie are ordered by bit j (then index): within each tie group the data are nondecreasing in pi-order. If ALL higher bits tie (e.g. the top slice) the data must be nondecreasing in pi-order (`cons`) and the slice is sorting n bits, i.e. a function of the popcount that does not need the advice (2 gates per comparator of a bit-sorting network). So `cons` is the top-bit/all-tied slice and is cheap; `free` is the slice at lower bits when the prefixes are distinct, which is what grows the cost: PLACE's per-bit cost is governed by `free` (a general promise row mixes tie groups, between the two).
+
+| n | `free` slice (promise-free in data, advice = permutation) | `cons` slice (data sorted in pi-order) | Waksman net (4/switch) | one-hot AND-XOR n(2n-1) | binary mux tree 3n(n-1) |
+|---|---|---|---|---|---|
+| 2 | **4 exact** | **2 exact** (UNSAT 1) | 4 (1 sw) | 6 | 6 |
+| 3 | **>=9 (UNSAT 8; 9,10,11 TIMEOUT with cadical, glucose4, maplechrono at 120 s each), <=12** | **6 exact** (UNSAT 5) | 12 (3 sw) | 15 | 18 |
+| 4 | >=9 (UNSAT 8, 46 s; s=9 TIMEOUT), <=20 | >=9 (UNSAT 8, 104 s; s=9 TIMEOUT), <=10 (5-comparator net) | 20 (5 sw) | 28 | 36 |
+| 5 | not run (SAT infeasible at this size), <=32 | <=18 (9 comparators, verified) | 32 (8 sw) | 45 | 60 |
+| 6 | <=44 | <=24 (12 comparators, optimal count) | 44 (11 sw) | 66 | 90 |
+| 7 | <=56 | <=32 (16) | 56 (14 sw) | 91 | 126 |
+| 8 | <=68 | <=38 (19) | 68 (17 sw) | 120 | 168 |
+
+n=3 tightening: the answer to "9, 10, 11, or 12?" is unchanged, **9 <= ROUTE(3) <= 12**, unknown in between at the 2-minute cap (three solvers). I did not find an 11-gate circuit and could not refute one. n=4 lower bound is only 9, vacuous against the per-key ratio (4 per key at n=4 would be 16).
+
+Network facts (**proved**, verified): the recursion W(n) = W(ceil(n/2)) + W(floor(n/2)) + n - 1 (Waksman: last output switch omitted for even n) realises all n! permutations for n = 2..8 (brute force over all switch settings; `benes.py`); W = 1, 3, 5, 8, 11, 14, 17. A conditional swap costs 4 gates per bit (d = a^b, t = s&d, a^t, b^t), so a slice is <= 4 W(n). The control (switch bits from the ranks) is computed once and is **not** included: it is amortised over w and is a function of the advice only (the looping algorithm; cost not quantified here, polynomial in n, independent of w).
+
+Per-key, per-bit cost (slice cost / n), with log2 n for comparison:
+
+| n | log2 n | Waksman slice/n (amortised, control excluded) | exact/LB per key (`free`) | one-hot slice/n | ratio Waksman/log2 n |
+|---|---|---|---|---|---|
+| 2 | 1.00 | 2.00 | 2.00 (exact) | 3.0 | 2.00 |
+| 3 | 1.58 | 4.00 | >=3.00 | 5.0 | 2.52 |
+| 4 | 2.00 | 5.00 | >=2.25 | 7.0 | 2.50 |
+| 5 | 2.32 | 6.40 | n/a | 9.0 | 2.76 |
+| 6 | 2.58 | 7.33 | n/a | 11.0 | 2.84 |
+| 7 | 2.81 | 8.00 | n/a | 13.0 | 2.85 |
+| 8 | 3.00 | 8.50 | n/a | 15.0 | 2.83 |
+
+The Waksman per-key cost 4 W(n)/n = 4(log2 n - 1 + 1/n)-ish grows like 4 log2 n - O(1), with ratio to log2 n around 2.5-2.9 (tending to 4); one-hot and mux-tree are linear in n per key (2n-1 and 3(n-1)) and lose to the network from n=4. No SAT-found circuit beat these (SAT found none for the free slice above n=3, where it reproduces 4 at n=2). The amortised and per-slice numbers coincide up to the one-time control, since each slice is independent given the control wires; "amortised" means w -> infinity with the control term dropped.
+
+**Lower bounds per slice (what is provable).**
+- **proved**: slice >= n (every output is a distinct non-input gate, since out_r = x_{order[r]} varies with the advice). Exact data: 4 (n=2), >=9 (n=3), >=9 (n=4): SAT bounds are weak beyond n=3 because the encoding does not scale (a timeout at s=9 for n=3).
+- **argued, not proved**: >= 2n-ish by gate elimination: every data bit must reach all n outputs under different advice, so it needs fan-out >= 2 or a multiplexer-like structure; standard multiplexer proofs give constants 2-3 per data bit, linear, not n log n. The data point 9 = 3n at n=3 and 4 = 2n at n=2 is consistent with c per key of 2 to 3 for small n.
+- **open**: an n log n per slice (or per w-slice amortised) lower bound for permutation routing by general B2 circuits is not known to me; the Omega(n log n) results (Pippenger-Yao shifting graphs, Beneš rearrangeability counts) are for switching networks where gates only copy/select, not B2 gates, and no such bound is derived here. Counting does not apply directly: for a FIXED advice the circuit degenerates into wires (cost 0), so the bound must come from the circuit being universal over the n! advice values, and a counting argument gives only log2(n!) ~ n log n advice bits to be read, i.e. >= n log n / 2 gates reading them (each gate reads <= 2 inputs) once, which is a bound on the CONTROL, shared by all w slices, and is not a per-slice bound. Hence the amortised per-bit-per-key lower bound is only a constant (about 2-3), while the upper bound grows like log n.
+- Consistent-data slice (`cons`): <= 2 C(n) per slice with C(n) the optimal comparator count (1, 3, 5, 9, 12, 16, 19), which is ~ n log n comparators for the AKS-type asymptotics in theory and 2 C(n)/n = 1, 2, 2.5, 3.6, 4, 4.6, 4.75 per key in practice; exact 2 and 6 at n=2,3. This is cheaper than the free slice (4, >=9) and independent of the advice, so it is not the slice that drives PLACE's slope. In a real PLACE row both kinds occur in the same slice (tie groups), and the sound promise-free upper bound for the slice is the free one.
+
+**Verdict: unknown (between flat and log n).** Upper bound: per key per bit cost grows like 4 log2 n (Waksman, ratio to log2 n about 2.5-2.9 for n = 3..8, with the n^2 decoder+mux constructions strictly worse, linear in n per key). Lower bound: only a constant per key (>= ~2-3 argued, 9/3 = 3 at n=3), and no growth in n can be proved or seen in SAT data at n <= 4 (3 at n=3 versus >=2.25 at n=4, bounds too weak to distinguish). It does not grow like n per key: the Waksman construction caps it at O(log n). Whether the true amortised cost is Theta(log n) (a routing lower bound for B2 circuits that is stronger than anything known) or O(1) (a cheap routing circuit with shared control; none found, SAT shows none at n<=3 below 9 per slice, i.e. 3 per key at n=3 versus 2 per key at n=2) remains open.
