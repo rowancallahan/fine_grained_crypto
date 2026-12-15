@@ -130,6 +130,7 @@ never give a factor that grows with n.
 
 **What would get past it.** A method that is not one-bit-at-a-time: restrictions of many bits at
 once with a structured residual (as in `SortVsCheck/PlaceMux.lean`), or a genuinely global argument.
+- Multi-bit steps (`SortVsCheck/MultiStep.lean`, `data/core/STATUS_multibit.md`): a k-step needs g >= 8k exactly (net deficit must stay below the base margin 1). Zeroing the top two bits of two keys leaves a width-3 residual of exact minimum 9 = SORT(3,1) + 3 (SAT), not 6 + 4, so 4 fixings at 3 kills give 21 < 22; needs `TwoStepOpen` (= `WidthStep2 3 16`, via loss >= 13 and residual +3). Same crux as O1/O2.
 - k8 (NAND per-bit key step): proved 3 atom deaths/bit (4 in the non-inverter case, PerBit4); data ≥ 5; Φ rank-loss lemma refuted at K=3 (PhiK2Small); RANKS4/RANKID: three rank outputs force drop ≥ 5 only up to K = 12–13 (search, not proof).
 
 ## O4. Holding information is free
