@@ -1,9 +1,4 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.State
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Guard
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Prefix
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Projection
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Radius
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Checks
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Sweep
 
 /-!
@@ -17,8 +12,7 @@ dictionary at the opposite end.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
 
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
 namespace Window
@@ -46,16 +40,10 @@ theorem Agree.reroot {V W X : Type} {d h e ℓ n m : ℕ} {α : Env V X d h e �
 end Window
 
 namespace State
-open Window
-open Navigation.Emission
+open Window Navigation.Emission
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k : ℕ}
-variable {B' : ℝ}
-variable (u : State S P a h z Δ D k B')
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k : ℕ} {B' : ℝ}
+  (u : State S P a h z Δ D k B')
 
 abbrev endAt (t : u.g.Supply u.m P u.i) (s : Bool) :=
   cond s (u.g.contact u.m u.col t).2 (u.g.contact u.m u.col t).1
@@ -69,9 +57,7 @@ private theorem in_window (t : u.g.Supply u.m P u.i) (s : Bool) (he : u.endAt t 
   rw [he] at hw
   rcases t with ⟨t, j, i⟩ | ⟨t, i⟩ <;> exact hw
 
-variable {u}
-variable {v : State S P a h z Δ D k B'}
-variable {n : ℕ}
+variable {u} {v : State S P a h z Δ D k B'} {n : ℕ}
 
 private theorem Same.matched (e : u.Same v n) (hn : 4 ≤ n)
     (s : u.g.Supply u.m P u.i) (b : Bool) (hs : u.endAt s b = u.v) :
@@ -134,29 +120,19 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
 
-open Coloring
-open Packing
-open History
-open History.Subround
+open Coloring Packing History History.Subround
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k : ℕ}
-variable {B' : ℝ}
-variable (u : State S P a h z Δ D k B')
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k : ℕ} {B' : ℝ}
+  (u : State S P a h z Δ D k B')
 
 abbrev Faces := Face u.g u.m P u.i u.p.toPresentation
 abbrev faceName := Navigation.faceKey P u.H u.g u.m u.i u.p.toPresentation u.q
 abbrev faceWidth := visibleWidth u.g u.m P u.i u.p.toPresentation z
 abbrev localFaces := Visible u.g u.m P u.H.units u.i u.p.toPresentation u.v
 
-variable {m' d' a' e' ℓ n' l s : ℕ}
-variable {Y : Format}
-variable {M : Menu F l s ℓ}
-variable {unpack : Y.obj → (History.code n' e' l s ℓ).obj}
+variable {m' d' a' e' ℓ n' l s : ℕ} {Y : Format} {M : Menu F l s ℓ}
+    {unpack : Y.obj → (History.code n' e' l s ℓ).obj}
 
 abbrev Assignment (hle : Δ ≤ D) (Z : Scheme F) :=
   Allocation P u.H u.g u.m u.i u.p.toPresentation (u.G.project a u.ha Δ D hle) Z
@@ -167,21 +143,15 @@ variable {hle : Δ ≤ D}
 def Ranked {Z : Scheme F} (A : u.Assignment hle Z) : Prop :=
   ∀ w t, (A.seat w t).val = Navigation.index (u.recenter w).lists.2.2 (u.faceName t.val)
 
-variable {u}
-variable {v : State S P a h z Δ D k B'}
-variable {n : ℕ}
-variable (e : u.Same v n)
-variable (hn : 8 ≤ n)
-variable (α : u.Assignment hle (Post.scheme m' d' a' e' Y M unpack))
-variable (β : v.Assignment hle (Post.scheme m' d' a' e' Y M unpack))
-variable (sizeA : u.Faces → B ℓ)
-variable (sizeB : v.Faces → B ℓ)
-variable (hsize : ∀ i j, u.faceWidth i = v.faceWidth j → sizeA i = sizeB j)
-variable (hindex : ∀ (x : Site (u.G.V × Cell a) (h - a)) (y : Site (v.G.V × Cell a) (h - a)),
+variable {u} {v : State S P a h z Δ D k B'} {n : ℕ}
+  (e : u.Same v n) (hn : 8 ≤ n) (α : u.Assignment hle (Post.scheme m' d' a' e' Y M unpack))
+  (β : v.Assignment hle (Post.scheme m' d' a' e' Y M unpack))
+  (sizeA : u.Faces → B ℓ) (sizeB : v.Faces → B ℓ)
+  (hsize : ∀ i j, u.faceWidth i = v.faceWidth j → sizeA i = sizeB j)
+  (hindex : ∀ (x : Site (u.G.V × Cell a) (h - a)) (y : Site (v.G.V × Cell a) (h - a)),
     Window.Related u.env v.env 4 x.1 y.1 → intervalCode _ x.2 = intervalCode _ y.2 →
     α.index (u.v.1.1, u.v.2) (x.1.1, x.2) = β.index (v.v.1.1, v.v.2) (y.1.1, y.2))
-variable (ha : u.Ranked α)
-variable (hb : v.Ranked β)
+  (ha : u.Ranked α) (hb : v.Ranked β)
 
 include ha hb in
 private theorem seats {x : Site (u.G.V × Cell a) (h - a)} {y : Site (v.G.V × Cell a) (h - a)}
@@ -209,12 +179,7 @@ theorem match_seat (i : u.localFaces) :
   obtain ⟨j, hj⟩ := (face_mem v _).mp hm
   exact ⟨j, hj.symm, seats α β ha hb (x := u.v) (y := v.v) hl i j hj.symm⟩
 
-include e
-include hn
-include hsize
-include hindex
-include ha
-include hb
+include e hn hsize hindex ha hb
 
 theorem Same.header {i : u.localFaces} {j : v.localFaces}
     (he : u.faceName i.val = v.faceName j.val) : α.header sizeA i.val = β.header sizeB j.val := by
@@ -266,18 +231,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Coloring
-open Packing
-open History.Subround
+open Coloring Packing History.Subround
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k : ℕ}
-variable {B' : ℝ}
-variable (u : State S P a h z Δ D k B')
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k : ℕ} {B' : ℝ}
+    (u : State S P a h z Δ D k B')
 
 def atomMap (j : u.H.Atom u.g u.m) (hj : u.H.anchor u.g u.m u.col j = u.v) :
     AtomMap u.g u.m P u.H.units u.hz u.i u.p.toPresentation u.v (History.kind S P z u.hz (u.kind j)) j :=
@@ -297,18 +255,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Coloring
-open Packing
-open History.Subround
+open Coloring Packing History.Subround
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k e l s d : ℕ}
-variable {B' : ℝ}
-variable (u : State S P a h z Δ D k B')
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F}
+  {a h z Δ D k e l s d : ℕ} {B' : ℝ} (u : State S P a h z Δ D k B')
 
 structure Room (e : ℕ) : Prop where
   budget : Navigation.Budget P u.H Δ k B' e
@@ -327,8 +278,7 @@ theorem hiddenSize_spec (old new : B d) (len : B d → ℕ)
   · exact hn
 
 namespace Room
-variable {u}
-variable (R : u.Room e)
+variable {u} (R : u.Room e)
 
 include R in
 theorem recenter (x : Site (u.G.V × Cell a) (h - a)) : (u.recenter x).Room e :=
@@ -356,18 +306,10 @@ number of hosts, the occurrence, and the local packet choices.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-open Coloring
-open Packing
-open History
-open History.Subround
+open Coloring Packing History History.Subround
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {z : ℕ}
-variable {hz : 0 < z}
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {z : ℕ} {hz : 0 < z}
 
 namespace History
 
@@ -394,12 +336,8 @@ end Book
 end History
 
 namespace State
-variable {a h Δ D k e m' d' h' : ℕ}
-variable {B' : ℝ}
-variable {hle : Δ ≤ D}
-variable (u : State S P a h z Δ D k B')
-variable (b : Book S P z hz)
-variable (r : u.Room e)
+variable {a h Δ D k e m' d' h' : ℕ} {B' : ℝ} {hle : Δ ≤ D}
+    (u : State S P a h z Δ D k B') (b : Book S P z hz) (r : u.Room e)
 
 abbrev codeAt := u.packedCode r b.names b.index (b.put (P.b * z)) (b.put z)
 
@@ -417,7 +355,7 @@ def payload (cap : ℕ) (v : Site u.H.V (h - a)) : B cap :=
   (u.recenter v).data b (r.recenter v) cap
 
 variable (cap : ℕ)
-variable (A : Allocation P u.H u.g u.m u.i u.p.toPresentation (u.G.project a u.ha Δ D hle)
+    (A : Allocation P u.H u.g u.m u.i u.p.toPresentation (u.G.project a u.ha Δ D hle)
       (b.scheme m' d' h' e cap))
 
 def localRecord : (Post.record d' e b.d (.addr cap)).obj :=
@@ -442,16 +380,10 @@ idle length cost at most three further entries.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Book
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable (S : Scheme F)
-variable (P : Gadget F)
-variable (z : ℕ)
-variable (hz : 0 < z)
+variable {F : Type} [Field F] (S : Scheme F) (P : Gadget F) (z : ℕ) (hz : 0 < z)
 
 abbrev spanBits := S.e + 2 + Nat.clog 2 (P.b + 1)
 
@@ -510,8 +442,7 @@ private theorem exists_lengths (W : Finset ℕ) :
     exact e.injective.extend_apply _ _ a
   exact ⟨(put, len), h0, hu _ (by simp [U]), hu _ (by simp [U]), fun j hj => hu j (by simp [U, hj])⟩
 
-variable (ord : B S.ℓ ≃ B S.ℓ)
-variable (W : Finset ℕ)
+variable (ord : B S.ℓ ≃ B S.ℓ) (W : Finset ℕ)
 
 def make : Book S P z hz where
   ord := ord
@@ -536,8 +467,7 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
 private theorem pair_eq {m n : ℕ} {A : Type} (h : m = n)
@@ -546,13 +476,8 @@ private theorem pair_eq {m n : ℕ} {A : Type} (h : m = n)
   rw [eq_of_heq e]
   exact ⟨rfl, rfl⟩
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k n : ℕ}
-variable {B' : ℝ}
-variable {u v : State S P a h z Δ D k B'}
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k n : ℕ} {B' : ℝ}
+    {u v : State S P a h z Δ D k B'}
 
 theorem Same.atom_slot (e : u.Same v n) (hn : 4 ≤ n)
     {i : u.H.Atom u.g u.m} {j : v.H.Atom v.g v.m}
@@ -596,11 +521,7 @@ The padding conventions agree also on unused keys and empty spans.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Coloring
-open Packing
-open History.Subround
-open Navigation
-open Finset
+open Coloring Packing History.Subround Navigation Finset
 open scoped Classical
 
 private theorem compact_extend {A T K Z : Type} [Fintype A] [Fintype T] [Encodable K] {e : ℕ}
@@ -638,13 +559,8 @@ private theorem extend_slot {F L X Y Z : Type} {s : ℕ} (a : L → History.Atom
     · simpa only [dite_eq_right hb] using he
   simpa only [Function.extend_apply' _ _ _ h] using he
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k n e l s d : ℕ}
-variable {B' : ℝ}
-variable {u v : State S P a h z Δ D k B'}
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F}
+  {a h z Δ D k n e l s d : ℕ} {B' : ℝ} {u v : State S P a h z Δ D k B'}
 
 private theorem compact_val {A K : Type} [Fintype A] [Encodable K]
     (f : A ↪ K) (h : Fintype.card A ≤ 2 ^ e) (x : A) :
@@ -713,20 +629,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Coloring
-open Packing
-open History
+open Coloring Packing History
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k : ℕ}
-variable {B' : ℝ}
-variable {u v : State S P a h z Δ D k B'}
-variable {m' d' h' e n : ℕ}
-variable {hz : 0 < z}
-variable {hle : Δ ≤ D}
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k : ℕ} {B' : ℝ}
+    {u v : State S P a h z Δ D k B'} {m' d' h' e n : ℕ} {hz : 0 < z} {hle : Δ ≤ D}
 
 theorem Same.localRecord (same : u.Same v n) (hn : 8 ≤ n) (b : Book S P z hz)
     (ru : u.Room e) (rv : v.Room e) (cap : ℕ)
@@ -747,29 +653,15 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Coloring
-open Packing
-open History
-open History.Subround
+open Coloring Packing History History.Subround
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k : ℕ}
-variable {B' : ℝ}
-variable {hz : 0 < z}
-variable {e m' d' h' : ℕ}
-variable (u : State S P a h z Δ D k B')
-variable (b : Book S P z hz)
-variable (r : u.Room e)
-variable (cap : ℕ)
-variable (hle : Δ ≤ D)
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k : ℕ} {B' : ℝ}
+  {hz : 0 < z} {e m' d' h' : ℕ}
+  (u : State S P a h z Δ D k B') (b : Book S P z hz) (r : u.Room e) (cap : ℕ)
+  (hle : Δ ≤ D)
 
-variable {hle}
-variable (A : u.Assignment hle (b.scheme m' d' h' e cap))
-variable (nav : B m' → B d' → B m')
+variable {hle} (A : u.Assignment hle (b.scheme m' d' h' e cap)) (nav : B m' → B d' → B m')
 
 abbrev output := Post.write b.menu (Dense.unpack (m := e) cap) nav (u.records b r cap A)
 
@@ -787,8 +679,7 @@ private theorem offsets {e : ℕ} (w : B e → ℕ) {x y : B e} (he : x = y)
 
 namespace Ready
 
-variable {u b r cap A nav}
-variable (H : Ready u b r cap A nav)
+variable {u b r cap A nav} (H : Ready u b r cap A nav)
 
 include H in
 theorem emitted : A.Emitted (u.sizes b) nav (u.records b r cap A) := by
@@ -873,11 +764,7 @@ open scoped Classical
 
 namespace Packing.HostNet
 
-variable {F T : Type}
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u : ℕ}
-variable (G : HostNet F L h u)
+variable {F T : Type} {x y : Wire} {L : Fringe x y T} {h u : ℕ} (G : HostNet F L h u)
 
 theorem active_floor (he : ∀ t, u ≤ G.tetherLoad (G.far t)) (w : G.V × Cell h)
     (hp : 0 < G.tetherLoad w + degree G.pair w * u) : u ≤ G.footprint w := by
@@ -916,24 +803,15 @@ theorem arity_active [Fintype T] (v : G.diagram.V) (hv : 0 < G.diagram.arity v) 
 end Packing.HostNet
 
 namespace Assembly.State
-open Coloring
-open History
+open Coloring History
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k : ℕ}
-variable {B' : ℝ}
-variable (u : State S P a h z Δ D k B')
-variable (o : B S.ℓ ≃ B S.ℓ)
-variable (unit cost : ℕ)
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k : ℕ} {B' : ℝ}
+  (u : State S P a h z Δ D k B') (o : B S.ℓ ≃ B S.ℓ) (unit cost : ℕ)
 
 def Charged := ∀ w : u.G.V × Cell h, 0 < u.G.tetherLoad w + degree u.G.pair w * (P.b * z) →
   Dense.used (o ((u.r (u.p.host w.1)).2 (u.p.block w.2))).val * unit ≤ cost * u.G.footprint w
 
-variable {o unit cost}
-variable (hc : Δ ≤ D)
+variable {o unit cost} (hc : Δ ≤ D)
 
 local notation "pr" => u.G.project a u.ha Δ D hc
 local notation "Q" => HostNet.contracted pr u.g u.m u.hz hc u.i

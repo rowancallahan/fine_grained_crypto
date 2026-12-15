@@ -2,12 +2,8 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.EquivFin
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Pieces
 import Mathlib.Logic.Equiv.Fin.Basic
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Plan
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Dictionary
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.PortRelay
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Boundary
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Exterior.Supply
 
 /-!
@@ -22,9 +18,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Exterior
 open Finset
 open scoped Classical
 
-variable {S I : Type}
-variable [Fintype S]
-variable [DecidableEq I]
+variable {S I : Type} [Fintype S] [DecidableEq I]
 
 /-- A genuine stack and its padding copy occupy distinct slots. -/
 structure Grouping (holder : S → I) (C Q : Type) [Fintype Q] where
@@ -145,12 +139,8 @@ namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Exterior
 open Finset
 open scoped Classical
 
-variable {J S : Type}
-variable [Fintype J]
-variable [Fintype S]
-variable {H m d : ℕ}
-variable (loc : J → S → Fin H × Fin m)
-variable (χ : Fin H → J → Fin d)
+variable {J S : Type} [Fintype J] [Fintype S] {H m d : ℕ}
+  (loc : J → S → Fin H × Fin m) (χ : Fin H → J → Fin d)
 
 private def position (x : J × S) := (loc x.1 x.2, χ (loc x.1 x.2).1 x.1)
 
@@ -304,15 +294,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Exterior
-open Finset
-open PackRows
+open Finset PackRows
 open scoped Classical
 
-variable {J S C : Type}
-variable [Fintype J]
-variable [Fintype S]
-variable [Fintype C]
-variable {H m d b q u v K : ℕ}
+variable {J S C : Type} [Fintype J] [Fintype S] [Fintype C] {H m d b q u v K : ℕ}
 
 private theorem split (n q b : ℕ) (hq : 0 < q) (k : Fin b) :
     (n * b + k.val) / (q * b) = n / q ∧ (n * b + k.val) % (q * b) = n % q * b + k.val := by
@@ -356,9 +341,7 @@ private theorem aligned (holder : S → Fin H) (ordinal : S → ℕ)
       change (rank _ _).val / q = (rank _ _).val / q
       simpa only [hr] using ho
 
-variable (loc : J → S → Fin H × Fin m)
-variable (χ : Fin H → J → Fin d)
-variable {d' : ℕ}
+variable (loc : J → S → Fin H × Fin m) (χ : Fin H → J → Fin d) {d' : ℕ}
 
 /-- For the prescribed port order, all active exterior rows pair
 one-to-one with their inside rows. The within-row offset is unchanged. -/
@@ -448,9 +431,7 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Finset
-open Packing
-open PackRows
+open Finset Packing PackRows
 open scoped Classical
 
 namespace Exterior
@@ -470,14 +451,9 @@ theorem arity {J S : Type} [Fintype J] [Fintype S] {H m d : ℕ}
 end Exterior
 namespace Stack.Holders
 
-variable {F : Type}
-variable {x y : Wire}
-variable {h u a z K H m : ℕ}
-variable {G : Diagram F x y}
-variable {Q : HostNet F (fringe (copies x (2 ^ h * u)) (copies y (2 ^ h * u))) a z}
-variable (p : Holders G Q K)
-variable (f : Q.V ↪ Fin H)
-variable (g : Cell a ↪ Fin m)
+variable {F : Type} {x y : Wire} {h u a z K H m : ℕ} {G : Diagram F x y}
+  {Q : HostNet F (fringe (copies x (2 ^ h * u)) (copies y (2 ^ h * u))) a z}
+  (p : Holders G Q K) (f : Q.V ↪ Fin H) (g : Cell a ↪ Fin m)
 
 def loc (i : Outer x y) (t : Cell h) := (f (p.core i t), g (p.block t))
 
@@ -502,13 +478,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Assembly
-open Packing
+open Assembly Packing
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {h z c a K : ℕ}
+variable {F : Type} [Field F] {x y : Wire} {h z c a K : ℕ}
 
 namespace Stack
 
@@ -522,9 +494,7 @@ end Stack
 
 namespace Exterior
 
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {D : Diagram F x y}
+variable {S : Scheme F} {r : S.format.obj} {D : Diagram F x y}
 
 theorem boundary_owner (p : S.Presentation r D) (i : Stack.Outer x y) :
     (p.boundary i).val.1.1 = p.vertex (portEnd D i) := by
@@ -537,8 +507,7 @@ theorem boundary_owner (p : S.Presentation r D) (i : Stack.Outer x y) :
   | inr i => exact H (.inr (.inl i))
 
 variable {Q : HostNet F (Stack.fringe (copies x (2 ^ h * (c * z))) (copies y (2 ^ h * (c * z)))) a z}
-variable (p : S.Posting r Q)
-variable (L : Stack.Holders D Q K)
+  (p : S.Posting r Q) (L : Stack.Holders D Q K)
 
 abbrev ports := (Stack.strips h c z x y).trans p.toPresentation.boundary
 
@@ -590,9 +559,7 @@ structure Descriptor (J S I Q : Type) [Fintype I] (n : ℕ) where
   addr_eq : ∀ i q j s, owner i = some j ∧ addr i q = some s ↔ place (j, s) = (i, q)
   bound : ∀ j, count owner j ≤ n
 
-variable {J S I Q : Type}
-variable [Fintype I]
-variable {n : ℕ}
+variable {J S I Q : Type} [Fintype I] {n : ℕ}
 
 namespace Descriptor
 variable (D : Descriptor J S I Q n)
@@ -600,9 +567,7 @@ variable (D : Descriptor J S I Q n)
 theorem cover (j : J) (s : S) : ∃! a : I × Q, D.owner a.1 = some j ∧ D.addr a.1 a.2 = some s :=
   ⟨D.place (j, s), (D.addr_eq _ _ _ _).mpr rfl, fun _ h => ((D.addr_eq _ _ _ _).mp h).symm⟩
 
-variable {X N K P : Type}
-variable (B : Input X I J S Q N K P)
-variable (x : X → Bool)
+variable {X N K P : Type} (B : Input X I J S Q N K P) (x : X → Bool)
 
 theorem valid (name : ∀ i, (B.header i).read x = (D.owner i).map B.names)
     (addr : ∀ i j, D.owner i = some j → ∀ q, decode (fun k => B.payload x i (q, .inl k)) =
@@ -667,11 +632,8 @@ private theorem descriptor [Fintype S] (loc : J × S ↪ I × Q)
     obtain ⟨s, hs⟩ := (ho i j).mp (mem_filter.mp hi).2
     exact mem_image.mpr ⟨s, mem_univ _, hs⟩
 
-variable [Fintype J]
-variable [Fintype S]
-variable {H m d b q u v K d' : ℕ}
-variable (loc : J → S → Fin H × Fin m)
-variable (χ : Fin H → J → Fin d)
+variable [Fintype J] [Fintype S] {H m d b q u v K d' : ℕ}
+  (loc : J → S → Fin H × Fin m) (χ : Fin H → J → Fin d)
 
 /-- Construct a descriptor for the rows that actually carry exterior
 stacks. The output agreement is stated at every finest bundle. -/

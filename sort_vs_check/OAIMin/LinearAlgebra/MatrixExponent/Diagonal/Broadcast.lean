@@ -1,14 +1,9 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Data.Nat.Log
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Replay
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.TemplateSize
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Fixing
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Bounds
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Input
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Array
+import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Replay
+import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Bounds
 import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Seats
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Present
 import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Reduction
 
 section
@@ -229,12 +224,8 @@ relevant positions, shared across all processors.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
 
-variable {F : Type}
-variable [Field F]
-variable {n h d r N l b : ℕ}
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
-variable (R : A.Report r d)
+variable {F : Type} [Field F] {n h d r N l b : ℕ}
+  (A : Expansion F n h) (hn : 2 ≤ n) (R : A.Report r d)
 
 theorem Expansion.owner_coordinate (u : Worker r) :
     ∃ (i : Fin n) (g : Fin r), ∀ z, A.owner hn N R z = u → z i = g := by
@@ -315,12 +306,8 @@ private def binary (n : ℕ) : Fin n ↪ (Fin (Nat.clog 2 n) → Bool) where
         (Nat.pow_le_pow_right (by decide) (le_of_not_gt hi))
       rw [Nat.testBit_lt_two_pow (x.isLt.trans_le hm), Nat.testBit_lt_two_pow (y.isLt.trans_le hm)]
 
-variable {F : Type}
-variable [Field F]
-variable {n h : ℕ}
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
-variable (N r d : ℕ)
+variable {F : Type} [Field F] {n h : ℕ} (A : Expansion F n h)
+  (hn : 2 ≤ n) (N r d : ℕ)
 
 private abbrev Count (n r d : ℕ) := Fintype.card (Packet n r d) + 1
 
@@ -352,7 +339,7 @@ private theorem fields_injective : Function.Injective (A.fields hn N r d) := by
       exact (binary (Count n r d)).injective (funext fun i => congrFun he (.inr (.inr (z, i))))
 
 variable (b : ℕ)
-variable (hb : Nat.clog 2 n + r ^ 3 * Fintype.card A.I *
+  (hb : Nat.clog 2 n + r ^ 3 * Fintype.card A.I *
     Nat.clog 2 (Fintype.card (Packet n r d) + 1) + 1 ≤ b)
 
 def reportPort : A.Cell r d ↪ Fin b := by
@@ -412,13 +399,9 @@ end OAI.LinearAlgebra.MatrixExponent.Diagonal.Expansion
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Scheme
 
-variable {F : Type}
-variable [Field F]
-variable {N l b n h d B r : ℕ}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable {G : MachineDiagram F N l b d}
-variable (S : Scheme A hn G r B)
+variable {F : Type} [Field F] {N l b n h d B r : ℕ}
+  {A : Expansion F n h} {hn : 2 ≤ n} {G : MachineDiagram F N l b d}
+  (S : Scheme A hn G r B)
 
 /-- Specialize the public encoding to the batch dimensions of this scheme. -/
 abbrev encodeReport
@@ -436,9 +419,7 @@ section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
 
 open Machine
-variable {F : Type}
-variable [Field F]
-variable {N l b n h d B r C D : ℕ}
+variable {F : Type} [Field F] {N l b n h d B r C D : ℕ}
 
 /-- The colors can be chosen by `exterior` before the diagram is known.
 The two density bounds concern a single copy of the diagram. -/
@@ -485,17 +466,10 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Scheme
 
-open Classical
-open Machine
-variable {F : Type}
-variable [Field F]
-variable {N l b n h d B r : ℕ}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable {G : MachineDiagram F N l b d}
-variable (S : Scheme A hn G r B)
-variable (pad : Val (tape N l b))
-variable (U : Val (tape N l b) → Val .unit → F)
+open Classical Machine
+variable {F : Type} [Field F] {N l b n h d B r : ℕ} {A : Expansion F n h}
+  {hn : 2 ≤ n} {G : MachineDiagram F N l b d} (S : Scheme A hn G r B)
+  (pad : Val (tape N l b)) (U : Val (tape N l b) → Val .unit → F)
 
 /-- Each processor has a literal programming the unit branch and
 the explicit local evaluation of the replacement graph. -/
@@ -533,9 +507,7 @@ version. A fixed number of iterations then contradicts the lower bound.
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
 open Filter
 
-variable {F : Type}
-variable [Field F]
-variable {L : Set (Table F)}
+variable {F : Type} [Field F] {L : Set (Table F)}
 
 theorem join {x y : Wire} {U : Val x → Val y → F} {t d m D : ℕ}
     (h : Wide F D L (copies (copies x t) d) (copies (copies y t) d) (power (power U t) d) m) :
@@ -689,12 +661,7 @@ processor array dimensions to be fixed before choosing a diagram.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
 
-variable {F : Type}
-variable [Field F]
-variable {D : ℕ}
-variable {L : Set (Table F)}
-variable {a b : Wire}
-variable {m d : ℕ}
+variable {F : Type} [Field F] {D : ℕ} {L : Set (Table F)} {a b : Wire} {m d : ℕ}
 
 private theorem repeat_wide {k : Val a → Val b → F} (h : Wide F D L a b k m) (e : ℕ) :
     Wide F D L (copies a e) (copies b e) (power k e) (e * m) := by
@@ -702,9 +669,7 @@ private theorem repeat_wide {k : Val a → Val b → F} (h : Wide F D L a b k m)
   | zero => rw [Nat.zero_mul]; exact .empty
   | succ e ih => rw [Nat.succ_mul, Nat.add_comm (e * m) m]; exact h.par ih
 
-variable {U : Val a → Val .unit → F}
-variable (pad : Val a)
-variable (hp : U pad () = 1)
+variable {U : Val a → Val .unit → F} (pad : Val a) (hp : U pad () = 1)
 
 include hp in
 private theorem trim (hD : 3 ≤ D) {s : ℕ} (hs : s ≤ d)
@@ -785,15 +750,10 @@ depend on the diagram. This requirement is a hypothesis.
 -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
-open Filter
-open Machine
+open Filter Machine
 
-variable {F : Type}
-variable [Field F]
-variable {n h r d N l B : ℕ}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable {G : MachineDiagram F N l l d}
+variable {F : Type} [Field F] {n h r d N l B : ℕ} {A : Expansion F n h}
+  {hn : 2 ≤ n} {G : MachineDiagram F N l l d}
 
 def Scheme.compact (S : Scheme A hn G r B) (C : ℕ) :=
   Fintype.card (Position n r S.layout.d h) ≤ 13 * C * N * d ∧
@@ -889,10 +849,3 @@ theorem resists_of_programmable {L : Set (Table F)} (hU : Programmable F L) : Re
 end OAI.LinearAlgebra.MatrixExponent.Diagonal
 end
 
-section
-/-! # The remaining estimates for exact many-list hardness -/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
-
-end OAI.LinearAlgebra.MatrixExponent.Diagonal
-end

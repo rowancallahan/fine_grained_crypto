@@ -1,10 +1,10 @@
-import OAIMin.LinearAlgebra.TensorSpectrum.AdditiveCone.Interval
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.Sum
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import OAIMin.LinearAlgebra.TensorSpectrum.AdditiveCone.Interval
 
 /-!
 # Finite rational alternatives

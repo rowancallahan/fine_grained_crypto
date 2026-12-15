@@ -1,10 +1,4 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Path
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Rule
 import Mathlib.Data.Nat.Log
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Dense
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Entry
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Match.Reciprocal
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Checks
 
 /-! # Eliminating the private join variables of a routed wire -/
@@ -13,12 +7,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Packet.Rule
 
 open Classical
-variable {K S E X Y : Type}
-variable [Field K]
-variable [Fintype S]
-variable [Fintype E]
-variable [Fintype X]
-variable [Fintype Y]
+variable {K S E X Y : Type} [Field K] [Fintype S] [Fintype E] [Fintype X] [Fintype Y]
 
 /-- If nonzero contributions force a single setting of every local
 joining bit, the serial sum is the product at that setting. -/
@@ -75,11 +64,8 @@ of coefficients has a cubic description length.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 
-open Classical
-open Finset
-variable (F J : Type)
-variable [Field F]
-variable [Fintype J]
+open Classical Finset
+variable (F J : Type) [Field F] [Fintype J]
 
 abbrev Triple := Fin 3 → Option J
 abbrev Tables := Triple J → (Fin 3 → Bool) → F
@@ -150,16 +136,14 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 
 open Coloring
 open scoped Classical
-variable {F : Type}
-variable [Field F]
+variable {F : Type} [Field F]
 
 abbrev Addr (e : ℕ) := B e ⊕ B e
 abbrev Control (S : Scheme F) (e : ℕ) := Bool × B S.k × (B S.e → Addr e)
 abbrev Shape (S : Scheme F) (e : ℕ) := Fin (2 ^ e + 1) × (B e → Control S e) × Tables F (Addr e)
 abbrev Recipe (S : Scheme F) (e : ℕ) := Shape S e × (B e → B S.ℓ)
 
-variable {S : Scheme F}
-variable {e : ℕ}
+variable {S : Scheme F} {e : ℕ}
 
 def fetch {n u : ℕ} (x : B e → ℕ → Bool) (y : Fin n × Fin u → Bool) : Addr e → ℕ → Bool
   | .inl i, j => x i j
@@ -190,10 +174,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 open Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Fintype F]
-variable (S : Scheme F)
-variable (e : ℕ)
+variable {F : Type} [Fintype F] (S : Scheme F) (e : ℕ)
 
 def shapeWidth := e + 1 + 2 ^ e * (1 + S.k + 2 ^ S.e * (e + 1)) + tripleCost F (Addr e)
 def overhead := shapeWidth S e + 2 ^ e * Dense.used S.ℓ
@@ -244,9 +225,7 @@ theorem recipe_length (r : Recipe S e) :
   simpa only [recipeCode, overhead, Dense.header, B, Fintype.card_fin] using
     Dense.length (shapeCode S e r.1, r.2)
 
-variable [Field F]
-variable (o : B S.ℓ ≃ B S.ℓ)
-variable (u cap : ℕ)
+variable [Field F] (o : B S.ℓ ≃ B S.ℓ) (u cap : ℕ)
 
 def decoder (c : B cap) : (B e → ℕ → Bool) → F :=
   run o u (Function.invFun (recipeCode (S := S) (e := e)) c.val)
@@ -292,8 +271,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History
 open Coloring
 open scoped Classical
-variable {F A T : Type}
-variable {m e l s d : ℕ}
+variable {F A T : Type} {m e l s d : ℕ}
 
 namespace Dense
 
@@ -338,10 +316,7 @@ theorem unpack_encode {q : ℕ} {c : (code m e l s d).obj} (h : used (index c) �
 end Dense
 
 namespace Packed
-variable [Fintype A]
-variable (p : Packed A T e l s d)
-variable (g : A ↪ B m)
-variable (f : T ↪ B e)
+variable [Fintype A] (p : Packed A T e l s d) (g : A ↪ B m) (f : T ↪ B e)
 
 theorem index_length :
     Dense.used (Dense.index (p.encode g f)) ≤
@@ -378,10 +353,7 @@ abbrev field (d e ℓ : ℕ) : Format :=
 abbrev record (d e ℓ : ℕ) (Y : Format) : Format :=
   .pair .bit (.pair (.vec e (field d e ℓ)) Y)
 
-variable {F : Type}
-variable [Field F]
-variable {m d h e l s ℓ a : ℕ}
-variable {Y : Format}
+variable {F : Type} [Field F] {m d h e l s ℓ a : ℕ} {Y : Format}
 
 abbrev unused : (field d e ℓ).obj := (0, false, false, 0, 0)
 
@@ -479,11 +451,7 @@ theorem order_length {d e n l : ℕ} (c : (record d e n (.addr l)).obj) :
 end Post
 
 namespace Kind
-variable {F : Type}
-variable [Field F]
-variable (S : Scheme F)
-variable (P : Packing.Gadget F)
-variable (c : ℕ)
+variable {F : Type} [Field F] (S : Scheme F) (P : Packing.Gadget F) (c : ℕ)
 
 abbrev Small := B S.k ⊕ Role P ⊕ B c
 
@@ -521,16 +489,10 @@ end Kind
 
 namespace Post
 
-variable {F A T : Type}
-variable [Field F]
-variable [Fintype A]
-variable {m e d s n c : ℕ}
-variable (S : Scheme F)
-variable (P : Packing.Gadget F)
-variable (o : B S.ℓ ≃ B S.ℓ)
-variable (p : Packed A T e (S.ℓ + Kind.width S P c) s n)
-variable (g : A ↪ B m)
-variable (f : T ↪ B e)
+variable {F A T : Type} [Field F] [Fintype A]
+    {m e d s n c : ℕ} (S : Scheme F) (P : Packing.Gadget F) (o : B S.ℓ ≃ B S.ℓ)
+    (p : Packed A T e (S.ℓ + Kind.width S P c) s n)
+    (g : A ↪ B m) (f : T ↪ B e)
 
 /-- Header cost includes role names, widths and pointers. It depends
 on the previous label bound only through its logarithm. -/
@@ -575,31 +537,17 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Subround.Allocation
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h z a : ℕ}
-variable {P : Gadget F}
-variable {G : HostNet F L h (P.b * z)}
-variable {Δ D k : ℕ}
-variable {B' : ℝ}
-variable {g : Grouping G.N G.C Δ D k B' G.load}
-variable {m : Matching (g.ends G.src G.ix) (g.ends G.dst G.ix) G.ix}
-variable {i : g.Choice m P}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {p : S.Presentation r G.diagram}
-variable {q : G.Projection Δ D a}
-variable {m' d h' e ℓ n l s : ℕ}
-variable {Y : Format}
-variable {M : Menu F l s ℓ}
-variable {u : Y.obj → (code n e l s ℓ).obj}
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h z a : ℕ}
+  {P : Gadget F} {G : HostNet F L h (P.b * z)}
+  {Δ D k : ℕ} {B' : ℝ} {g : Grouping G.N G.C Δ D k B' G.load}
+  {m : Matching (g.ends G.src G.ix) (g.ends G.dst G.ix) G.ix} {i : g.Choice m P}
+  {S : Scheme F} {r : S.format.obj} {p : S.Presentation r G.diagram}
+  {q : G.Projection Δ D a}
+  {m' d h' e ℓ n l s : ℕ} {Y : Format} {M : Menu F l s ℓ}
+  {u : Y.obj → (code n e l s ℓ).obj}
 
 local notation "U" => Post.scheme m' d h' e Y M u
 local notation "Face'" => Face g m P i p
@@ -612,9 +560,8 @@ def header (A : Allocation P G g m i p q U) (size : Face' → B ℓ) : Face' →
   | .inr (b, t) =>
     (size (.inr (b, t)), t, true, A.index (Host b t) (Host b (!t)), A.unitSeat b (!t))
 
-variable {nav : B m' → B d → B m'}
-variable {R : B m' → B h' → (Post.record d e ℓ Y).obj}
-variable {size : Face g m P i p → B ℓ}
+variable {nav : B m' → B d → B m'} {R : B m' → B h' → (Post.record d e ℓ Y).obj}
+  {size : Face g m P i p → B ℓ}
 
 local notation "out" => Post.write M u nav R
 
@@ -634,8 +581,7 @@ structure Emitted (A : Allocation P G g m i p q U) (size : Face' → B ℓ) (nav
     nav (A.host v) (A.index v w) = A.host w
 
 namespace Emitted
-variable {A}
-variable (H : A.Emitted size nav R)
+variable {A} (H : A.Emitted size nav R)
 
 include H in
 theorem lengths : A.Lengths out where
@@ -715,31 +661,17 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Subround.Allocation
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h z a : ℕ}
-variable {P : Gadget F}
-variable {G : HostNet F L h (P.b * z)}
-variable {Δ D k : ℕ}
-variable {B' : ℝ}
-variable {g : Grouping G.N G.C Δ D k B' G.load}
-variable {m : Matching (g.ends G.src G.ix) (g.ends G.dst G.ix) G.ix}
-variable {i : g.Choice m P}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {p : S.Presentation r G.diagram}
-variable {q : G.Projection Δ D a}
-variable {m' d h' e ℓ n l s : ℕ}
-variable {Y : Format}
-variable {M : Menu F l s ℓ}
-variable {u : Y.obj → (code n e l s ℓ).obj}
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h z a : ℕ}
+  {P : Gadget F} {G : HostNet F L h (P.b * z)}
+  {Δ D k : ℕ} {B' : ℝ} {g : Grouping G.N G.C Δ D k B' G.load}
+  {m : Matching (g.ends G.src G.ix) (g.ends G.dst G.ix) G.ix} {i : g.Choice m P}
+  {S : Scheme F} {r : S.format.obj} {p : S.Presentation r G.diagram}
+  {q : G.Projection Δ D a}
+  {m' d h' e ℓ n l s : ℕ} {Y : Format} {M : Menu F l s ℓ}
+  {u : Y.obj → (code n e l s ℓ).obj}
 
 local notation "U" => Post.scheme m' d h' e Y M u
 local notation "Face'" => Face g m P i p
@@ -747,8 +679,7 @@ local notation "Host" => endHost (p := p) (q := q)
 
 variable (A : Allocation P G g m i p q (Post.scheme m' d h' e Y M u))
 
-variable (size : Face g m P i p → B ℓ)
-variable (data : Site G.V h → Y.obj)
+variable (size : Face g m P i p → B ℓ) (data : Site G.V h → Y.obj)
 
 def fields (v : Site G.V h) : B e → (Post.field d e ℓ).obj :=
   Function.extend (A.seat v) (fun j => A.header size j.val) (fun _ => Post.unused)

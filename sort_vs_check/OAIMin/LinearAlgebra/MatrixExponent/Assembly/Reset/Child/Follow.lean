@@ -1,20 +1,12 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Width
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Group.Model
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Frame
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Routes
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Mixer.Choice
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Mixer.Apply
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Reads
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Hop
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Group.ChildPaths
 
 /-! # Addressing the hardware attached to each parent host -/
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Child
-open Coloring
-open Packing
+open Coloring Packing
 
 abbrev Suffix (d k l : ℕ) :=
   Format.pair (.pair .bit .bit) (.vec l (.pair (.pair .bit .bit) (.pair (.addr (d + 1)) (.addr k))))
@@ -40,13 +32,9 @@ section
 /-! # Information represented by the graph header after a reset -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Child
-open Packing
-open Coloring
+open Packing Coloring
 
-variable {F T : Type}
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {a u m d : ℕ}
+variable {F T : Type} {x y : Wire} {L : Fringe x y T} {a u m d : ℕ}
 
 structure Describes (full : Bool) (G : HostNet F L a u) (host : G.V ↪ B m)
     (index : G.V → G.V → B d) (g : (Graph m d).obj) : Prop where
@@ -66,19 +54,12 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Child
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
 
-variable {F T : Type}
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {a u m d : ℕ}
-variable (full : Bool)
-variable (G : HostNet F L a u)
-variable (host : G.V ↪ B m)
-variable (index : G.V → G.V → B d)
-variable (g : (Graph m d).obj)
+variable {F T : Type} {x y : Wire} {L : Fringe x y T} {a u m d : ℕ}
+  (full : Bool) (G : HostNet F L a u) (host : G.V ↪ B m)
+  (index : G.V → G.V → B d) (g : (Graph m d).obj)
 local notation "adj" => (ite (full = true) G.N G.C)
 
 theorem describes_of_columns
@@ -148,13 +129,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {Y w : ℕ}
+variable {F : Type} [Field F] {Y w : ℕ}
 
 namespace Child
 
@@ -176,14 +154,8 @@ def code (R : Rotor F Y w) (Δ n : ℕ) : Part R Δ n ↪ B (extra R Δ n) := by
 end Child
 namespace Setup
 
-variable {S : Scheme F}
-variable {h u a Δ D : ℕ}
-variable {B' c : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable (U : Setup S h u a Δ D Y w B')
-variable (R : Rotor F Y w)
-variable (fits : U.Fits R c)
+variable {S : Scheme F} {h u a Δ D : ℕ} {B' c : ℝ} [NeZero Y] [NeZero w]
+  (U : Setup S h u a Δ D Y w B') (R : Rotor F Y w) (fits : U.Fits R c)
 
 abbrev parts : (U.graph R fits).V ≃ U.G.V × Child.Part R Δ (h - a) :=
   Schedule.splitHost R a h (terminalWidth Δ Y)
@@ -207,14 +179,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
-open Packing
-open Coloring
-open Finset
+open Packing Coloring Finset
 open scoped Classical
 
-variable {V W : Type}
-variable {C : V → Finset V}
-variable {d : ℕ}
+variable {V W : Type} {C : V → Finset V} {d : ℕ}
 
 def hops (nav : V → B d → V) (v w : V) : Finset (B d) :=
   univ.filter fun i => nav v i = w
@@ -249,20 +217,11 @@ def chart (nav : V → B d → V) (ok : ∀ v w, w ∈ C v → ∃ i, nav v i = 
 end OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Encodes
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
 
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u : ℕ}
-variable {D : Template F}
-variable {G : HostNet F L D.scheme.h u}
-variable {r : D.format.obj}
-variable (p : D.Encodes r G)
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {u : ℕ}
+  {D : Template F} {G : HostNet F L D.scheme.h u} {r : D.format.obj} (p : D.Encodes r G)
 
 theorem host_nav (v : G.V) (j : B D.scheme.d) :
     p.post.host (p.post.nav v j) = D.nav r (p.post.host v) j := by
@@ -288,24 +247,12 @@ for an unused contact.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Encodes
-open Packing
-open Coloring
-open History.Reset
-open Finset
+open Packing Coloring History.Reset Finset
 open scoped Classical
 
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u : ℕ}
-variable {D : Template F}
-variable {G : HostNet F L D.scheme.h u}
-variable {r : D.format.obj}
-variable (p : D.Encodes r G)
-variable (hu : 0 < u)
-variable (c : CoreContact G.C)
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {u : ℕ}
+  {D : Template F} {G : HostNet F L D.scheme.h u} {r : D.format.obj} (p : D.Encodes r G)
+  (hu : 0 < u) (c : CoreContact G.C)
 
 abbrev columns := hops p.post.nav c.val.1 c.val.2
 
@@ -346,16 +293,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' : ℝ}
-variable (U V : Setup S h u a Δ D Y w B')
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' : ℝ}
+  (U V : Setup S h u a Δ D Y w B')
 
 abbrev tag (v : U.G.V) (x : Cell h) := (U.r (U.post.host v)).2 (U.post.block x)
 abbrev pat (v : U.G.V) (x : Cell h) := S.decode (U.tag v x)
@@ -441,18 +383,11 @@ when they cannot affect a split at the present height.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
-open Packing
-open Coloring
-open Finset
+open Packing Coloring Finset
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' : ℝ}
-variable (U V : Setup S h u a Δ D Y w B')
-variable (full : Bool)
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' : ℝ}
+  (U V : Setup S h u a Δ D Y w B') (full : Bool)
 
 abbrev adj := if full then U.G.N else U.G.C
 
@@ -491,12 +426,8 @@ def reading {T : Template F} (U : Setup T.scheme T.scheme.h u a Δ D Y w B')
     rw [← he]
     exact p.column_total U.hu c _
 
-variable {U V full}
-variable (P : U.Reading full)
-variable (Q : V.Reading full)
-variable (σ : Cell a)
-variable (R : Relation U V)
-variable (n : ℕ)
+variable {U V full} (P : U.Reading full) (Q : V.Reading full)
+  (σ : Cell a) (R : Relation U V) (n : ℕ)
 
 structure Look : Prop where
   widen : ∀ {k j v z}, k ≤ j → R k v z → R j v z
@@ -511,11 +442,8 @@ structure Look : Prop where
   load : ∀ {v z}, R n v z → ∀ j, U.Z.group j = σ → U.G.load v j = V.G.load z j
 
 namespace Look
-variable {P Q σ R n}
-variable (p : Look P Q σ R n)
-variable {v v' : U.G.V}
-variable {z z' : V.G.V}
-variable {k : ℕ}
+variable {P Q σ R n} (p : Look P Q σ R n)
+  {v v' : U.G.V} {z z' : V.G.V} {k : ℕ}
 include p
 
 theorem group (x : Cell h) : U.Z.group x = V.Z.group x := by unfold Schedule.group; rw [p.mix]
@@ -526,12 +454,8 @@ theorem symm : Look Q P σ (flip R) n :=
    fun r => (p.base r).symm, fun r x h => (p.tag r x ((p.group x).trans h)).symm,
    fun r x h => (p.load r x ((p.group x).trans h)).symm⟩
 
-variable (hk : k < n)
-variable (hr : R k v z)
-variable (ht : R n v' z')
-include hk
-include hr
-include ht
+variable (hk : k < n) (hr : R k v z) (ht : R n v' z')
+include hk hr ht
 
 theorem reach (j : B S.d) : U.post.nav v j = v' ↔ V.post.nav z j = z' :=
   p.same (p.widen hk (p.next hr j)) ht
@@ -558,27 +482,13 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup.Look
-open Packing
-open Coloring
-open Finset
+open Packing Coloring Finset
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w k n : ℕ}
-variable {B' : ℝ}
-variable {U V : Setup S h u a Δ D Y w B'}
-variable {full : Bool}
-variable {P : U.Reading full}
-variable {Q : V.Reading full}
-variable {σ : Cell a}
-variable {R : Relation U V}
-variable (p : Look P Q σ R n)
-variable {v v' : U.G.V}
-variable {z z' : V.G.V}
-variable {c : CoreContact U.G.C}
-variable {c' : CoreContact V.G.C}
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w k n : ℕ} {B' : ℝ}
+  {U V : Setup S h u a Δ D Y w B'} {full : Bool} {P : U.Reading full} {Q : V.Reading full}
+  {σ : Cell a} {R : Relation U V} (p : Look P Q σ R n)
+  {v v' : U.G.V} {z z' : V.G.V} {c : CoreContact U.G.C} {c' : CoreContact V.G.C}
 
 include p in
 theorem amounts (hk : k < n) (hr : R k c.val.1 c'.val.1) (ht : R k c.val.2 c'.val.2) :
@@ -671,31 +581,19 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Encodes
-open Packing
-open History.Reset
+open Packing History.Reset
 open scoped Classical
 
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u : ℕ}
-variable {A : Template F}
-variable {G : HostNet F L A.scheme.h u}
-variable {r : A.format.obj}
-variable (p : A.Encodes r G)
-variable {a t Δ D Y w Z k d : ℕ}
-variable {W ε : ℝ}
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {u : ℕ}
+  {A : Template F} {G : HostNet F L A.scheme.h u} {r : A.format.obj}
+  (p : A.Encodes r G) {a t Δ D Y w Z k d : ℕ} {W ε : ℝ}
 
 def margin (Δ : ℕ) := 2 * Δ * 2 ^ (32 * Nat.clog 2 (2 * Δ))
 
 theorem margin_eq (Δ : ℕ) : (margin Δ : ℝ) = reserveCount Δ := by simp [margin, reserveCount]
 
-variable (ok : Fits (G := G) a t Δ D (margin Δ) Z k d W ε)
-variable (enough : 4 * coreBins Δ ≤ Y)
-variable (space : Y ^ 2 * w ≤ 2 ^ t)
-variable (unit : (u : ℝ) / W ≤ 1 / (2 : ℝ) ^ t)
+variable (ok : Fits (G := G) a t Δ D (margin Δ) Z k d W ε) (enough : 4 * coreBins Δ ≤ Y)
+  (space : Y ^ 2 * w ≤ 2 ^ t) (unit : (u : ℝ) / W ≤ 1 / (2 : ℝ) ^ t)
 
 def elected : Setup A.scheme A.scheme.h u a Δ D Y w W where
   T := T
@@ -736,10 +634,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Tile
 open Coloring
 open scoped Classical
-variable {F : Type}
-variable (A : Template F)
-variable (a k : ℕ)
-variable (ha : a ≤ A.scheme.h)
+variable {F : Type} (A : Template F) (a k : ℕ) (ha : a ≤ A.scheme.h)
 local notation "S" => A.scheme
 
 abbrev summary := Format.pair (.addr A.scheme.h) (.vec A.scheme.m (A.Statistics k))
@@ -783,15 +678,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable (A : Template F)
-variable {u a Δ D Y w : ℕ}
-variable {W : ℝ}
-variable (U : Setup A.scheme A.scheme.h u a Δ D Y w W)
+variable {F : Type} [Field F] (A : Template F) {u a Δ D Y w : ℕ} {W : ℝ}
+  (U : Setup A.scheme A.scheme.h u a Δ D Y w W)
 
 structure Board (k : ℕ) where
   read : U.Reading A.full
@@ -810,20 +700,10 @@ structure Board (k : ℕ) where
   park : ∀ v x, push U.G.park U.L.charge (v, x) = A.park (A.counter tape.1 (U.post.host v) (cellIndex _ x))
   past : ∀ v x, U.G.past (v, x) = A.past (A.counter tape.1 (U.post.host v) (cellIndex _ x))
 
-variable {A}
-variable {T : Type}
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {G : HostNet F L A.scheme.h u}
-variable {r : A.format.obj}
-variable (p : A.Encodes r G)
-variable {t Z k d : ℕ}
-variable {ε : ℝ}
-variable (ok : Template.Encodes.Fits (G := G) a t Δ D (Template.Encodes.margin Δ) Z k d W ε)
-variable (enough : 4 * coreBins Δ ≤ Y)
-variable (space : Y ^ 2 * w ≤ 2 ^ t)
-variable (unit : (u : ℝ) / W ≤ 1 / (2 : ℝ) ^ t)
+variable {A} {T : Type} [Fintype T] {x y : Wire} {L : Fringe x y T} {G : HostNet F L A.scheme.h u}
+  {r : A.format.obj} (p : A.Encodes r G) {t Z k d : ℕ} {ε : ℝ}
+  (ok : Template.Encodes.Fits (G := G) a t Δ D (Template.Encodes.margin Δ) Z k d W ε)
+  (enough : 4 * coreBins Δ ≤ Y) (space : Y ^ 2 * w ≤ 2 ^ t) (unit : (u : ℝ) / W ≤ 1 / (2 : ℝ) ^ t)
 
 def electedBoard : Board A (p.elected ok enough space unit) k where
   read := p.reading ok enough space unit
@@ -844,9 +724,7 @@ def electedBoard : Board A (p.elected ok enough space unit) k where
   past v x := (p.past v x).symm.trans (by rw [p.block]; rfl)
 
 namespace Board
-variable {U}
-variable (b : Board A U k)
-variable (v : U.G.V)
+variable {U} (b : Board A U k) (v : U.G.V)
 
 def node (p : List (B A.scheme.d)) := Window.visit U.post.nav v p
 
@@ -877,14 +755,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
-open Coloring
-open Packing
-open Finset
+open Coloring Packing Finset
 open scoped Classical
 
 namespace Child
-variable {m d k l : ℕ}
-variable (r : (Input m d k l).obj)
+variable {m d k l : ℕ} (r : (Input m d k l).obj)
 
 theorem follow_hop (x : B m) (p : Option (B d)) :
     follow r.1 x (BatchDescent.Trail.hop d p) = p.elim x (r.1 x) := by
@@ -904,13 +779,8 @@ theorem build_stay (x : B (m + k)) (j : B l)
 end Child
 
 namespace Board
-variable {F : Type}
-variable [Field F]
-variable {A : Template F}
-variable {u a Δ D Y w k : ℕ}
-variable {W : ℝ}
-variable {U : Setup A.scheme A.scheme.h u a Δ D Y w W}
-variable (b : Board A U k)
+variable {F : Type} [Field F] {A : Template F} {u a Δ D Y w k : ℕ} {W : ℝ}
+  {U : Setup A.scheme A.scheme.h u a Δ D Y w W} (b : Board A U k)
 
 theorem parent_hop (v z : U.G.V) (h : z ∈ insert v (U.adj A.full v)) :
     (U.chart.label v z).elim (U.post.host v) (A.nav b.tape.1 (U.post.host v)) = U.post.host z := by

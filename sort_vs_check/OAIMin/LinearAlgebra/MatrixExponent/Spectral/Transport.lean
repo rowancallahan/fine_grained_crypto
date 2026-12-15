@@ -3,9 +3,9 @@ import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Wire
 import OAIMin.LinearAlgebra.TensorSpectrum.CharacterPower
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 section
 /-!
@@ -48,9 +48,7 @@ private theorem optimal_level (q : ℕ) (r : ℝ) (hr : 0 < r) :
     apply (mul_le_mul_iff_left₀ (pow_pos hr (l - 1))).mp
     simpa only [heq, ← mul_assoc] using h
 
-variable {q : ℕ}
-variable (K : Type)
-variable [Field K]
+variable {q : ℕ} (K : Type) [Field K]
 
 private def sign (i : Fin q) (x : Finset (Fin q)) : K :=
   (-1) ^ (x.filter (· < i)).card
@@ -153,11 +151,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
 
 open Raw (port)
-variable (K : Type)
-variable [Field K]
-variable {S : Type}
-variable [Fintype S]
-variable [DecidableEq S]
+variable (K : Type) [Field K] {S : Type} [Fintype S] [DecidableEq S]
 
 theorem shared_subset {U V : Finset S} (h : U ⊆ V) (n : ℕ) :
     shared K U n ≤ shared K V n := by
@@ -235,18 +229,8 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
 open Classical
 
-variable {K S X Y I J L M : Type}
-variable [Field K]
-variable [Fintype S]
-variable [Nonempty S]
-variable [Fintype X]
-variable [Fintype Y]
-variable [Fintype I]
-variable [Fintype J]
-variable [Fintype L]
-variable [Fintype M]
-variable [DecidableEq L]
-variable [DecidableEq M]
+variable {K S X Y I J L M : Type} [Field K] [Fintype S] [Nonempty S]
+  [Fintype X] [Fintype Y] [Fintype I] [Fintype J] [Fintype L] [Fintype M] [DecidableEq L] [DecidableEq M]
 
 def array (f : (S → X) → K) : Tensor K S := ofRaw (Raw.ofTable (fun _ => X) f)
 
@@ -336,11 +320,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
 
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
-variable [DecidableEq S]
-variable [Nonempty S]
+variable {K S : Type} [Field K] [Fintype S] [DecidableEq S] [Nonempty S]
 
 omit [DecidableEq S] [Nonempty S] in
 private theorem weighted_pullback (P Q : Raw K S) (g : ∀ s, Q.leg s → P.leg s)
@@ -414,12 +394,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
 abbrev Marked (K S X : Type) (q : ℕ) := (S → X) → Fin q → Fin q → K
 abbrev Kernel (K : Type) (q H : ℕ) := Fin q → Fin q → Fin H → Fin H → K
 
-variable {K S X : Type}
-variable [Field K]
-variable [Fintype S]
-variable [DecidableEq S]
-variable [Nonempty S]
-variable [Fintype X]
+variable {K S X : Type} [Field K] [Fintype S] [DecidableEq S] [Nonempty S] [Fintype X]
 variable {q H P : ℕ}
 
 def placePair (T : Marked K S X q) (c j : S) (y : S → Slot X q) : K :=
@@ -432,8 +407,7 @@ def child (T : Marked K S X q) (U : Kernel K q H) (a b : S) :
 def productKernel (L : Fin q → Fin H → Fin P → K) (D : Fin q → Fin P → Fin H → K) :
     Kernel K q H := fun i k x y => ∑ z, L i x z * D k z y
 
-variable (T : Marked K S X q)
-variable (a b c j : S)
+variable (T : Marked K S X q) (a b c j : S)
 
 omit [DecidableEq S] in
 theorem placePair_swap :
@@ -504,10 +478,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
 
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
-variable [DecidableEq S]
+variable {K S : Type} [Field K] [Fintype S] [DecidableEq S]
 
 def dist (f : Tensor K S →+* ℝ) (a b : S) : ℝ :=
   Real.log (f (wire K a b 2)) / Real.log 2
@@ -609,13 +580,8 @@ private theorem combine {x y z a : ℝ} (h : x ≤ y + z) (hy : y ≤ E a) (hz :
   rw [Real.rpow_add_one (by norm_num), mul_two]
   exact h.trans (add_le_add hy hz)
 
-variable {S : Type}
-variable {d : S → S → ℝ}
-variable {V : (S → S → ℝ) → Prop}
-variable (H : Splitting d V)
-variable {a b c s t x : S}
-variable {f : S → S → ℝ}
-variable {p : ℝ}
+variable {S : Type} {d : S → S → ℝ} {V : (S → S → ℝ) → Prop}
+variable (H : Splitting d V) {a b c s t x : S} {f : S → S → ℝ} {p : ℝ}
 
 include H
 
@@ -763,14 +729,8 @@ gives the three inequalities needed for the halving argument.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
 
-variable {K S X : Type}
-variable [Field K]
-variable [Fintype S]
-variable [DecidableEq S]
-variable [Nonempty S]
-variable [Fintype X]
-variable (f : Tensor K S →+* ℝ)
-variable (hf : Monotone f)
+variable {K S X : Type} [Field K] [Fintype S] [DecidableEq S] [Nonempty S] [Fintype X]
+variable (f : Tensor K S →+* ℝ) (hf : Monotone f)
 
 private def family (p : S → S → ℝ) : Prop :=
   ∃ (X : Type) (_ : Fintype X) (q : ℕ) (_ : 0 < q) (T : Marked K S X q) (w : ℝ),

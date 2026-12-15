@@ -1,9 +1,5 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Control.BucketNet
-import OAIMin.LinearAlgebra.MatrixExponent.Control.Named
-import OAIMin.LinearAlgebra.MatrixExponent.Install.Products
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.AlphabetCode
 import OAIMin.LinearAlgebra.MatrixExponent.Processor.Guard
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.Labels
 
 section
 /-!
@@ -15,8 +11,7 @@ width. Doubling the array avoids truncating the extra counter bit.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.PackCode
 
-open Install
-open Control
+open Install Control
 abbrev Index (w : ℕ) := Fin (2 ^ w)
 
 def scatter (w : ℕ) (x : Index w ⊕ Index w → Bool) (i : Index w) : Bool :=
@@ -95,10 +90,8 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.PackCode
 
-open Finset
-open Diagonal.Expansion
-variable {w l : ℕ}
-variable {marks values data : Index w → Bool}
+open Finset Diagonal.Expansion
+variable {w l : ℕ} {marks values data : Index w → Bool}
 
 /-- The rank at a marked position is its index in the list of marks. -/
 theorem rank_image {f : Fin l → Index w} (hf : StrictMono f)
@@ -128,10 +121,7 @@ theorem matches_image {f : Fin l → Index w} (hf : StrictMono f)
     obtain ⟨j, rfl⟩ := (hm i).mp hi
     exact (hs j).trans (h j).symm
 
-variable {P : Type}
-variable [LinearOrder P]
-variable [Fintype P]
-variable {s : ℕ}
+variable {P : Type} [LinearOrder P] [Fintype P] {s : ℕ}
 
 /-- Absolute positions in the uncompressed array. Its first `s`
 bits are reserved for the fixed-length selector prefix. -/
@@ -216,14 +206,8 @@ namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Expansion
 open Processor.PackCode
 attribute [local instance] memberOrder
 
-variable {F : Type}
-variable [Field F]
-variable {n r d h N w : ℕ}
-variable (A : Expansion F n h)
-variable {hn : 2 ≤ n}
-variable {R : A.Report r d}
-variable {c : Class r}
-variable {marks values data : Index w → Bool}
+variable {F : Type} [Field F] {n r d h N w : ℕ} (A : Expansion F n h)
+  {hn : 2 ≤ n} {R : A.Report r d} {c : Class r} {marks values data : Index w → Bool}
 
 abbrev crossLen (z : A.Alphabet hn N R c) (p : A.Members hn R c) :=
   A.width (z.1.val p) R.1 (A.shared N R c)
@@ -268,13 +252,8 @@ padding bits carry zero weight.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.PacketKernel
 
-open Diagonal
-open Finset
-open Classical
-variable {F : Type}
-variable [Field F]
-variable {n h p w t : ℕ}
-variable (A : Expansion F n h)
+open Diagonal Finset Classical
+variable {F : Type} [Field F] {n h p w t : ℕ} (A : Expansion F n h)
 
 inductive Mode where
   | joint
@@ -406,14 +385,8 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.PacketKernel
-open Install
-open Classical
-open Diagonal
-open Finset
-variable {F : Type}
-variable [Field F]
-variable {n h p w t v : ℕ}
-variable (A : Expansion F n h)
+open Install Classical Diagonal Finset
+variable {F : Type} [Field F] {n h p w t v : ℕ} (A : Expansion F n h)
 
 private theorem register_eq {I : Type} [Fintype I] {f g : (I → Bool) → ℕ} {a b : ℕ}
     (hf : Register F v f a) (hg : Register F v g b)
@@ -503,17 +476,8 @@ constant-arity weights.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.PacketKernel
 
-open Install
-open Classical
-open Diagonal
-open Finset
-open PackCode
-variable {F : Type}
-variable [Field F]
-variable {n h p w t : ℕ}
-variable (A : Expansion F n h)
-variable (i : Fin n)
-variable (mode : Mode)
+open Install Classical Diagonal Finset PackCode
+variable {F : Type} [Field F] {n h p w t : ℕ} (A : Expansion F n h) (i : Fin n) (mode : Mode)
 
 private def requests (x : Inputs A p w t → Bool) : Index t ⊕ Index t ⊕ Index t → Bool :=
   Sum.elim (valueAt A x) (Sum.elim (fun j => mode.share && markAt A i mode x j) (compact A x))
@@ -681,15 +645,9 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.PacketKernel
 
-open Classical
-open Diagonal
-variable {F : Type}
-variable [Field F]
-variable {n h p w t r N d : ℕ}
-variable (A : Expansion F n h)
-variable {hn : 2 ≤ n}
-variable {R : A.Report r d}
-variable {c : Class r}
+open Classical Diagonal
+variable {F : Type} [Field F] {n h p w t r N d : ℕ} (A : Expansion F n h)
+  {hn : 2 ≤ n} {R : A.Report r d} {c : Class r}
 
 attribute [local instance] Expansion.memberOrder
 
@@ -753,17 +711,9 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.PacketKernel
 
-open Finset
-open Diagonal
-open Diagonal.Expansion
-open PackCode
-variable {F : Type}
-variable [Field F]
-variable {n h p w t r N d : ℕ}
-variable (A : Expansion F n h)
-variable {hn : 2 ≤ n}
-variable {R : A.Report r d}
-variable {c : Class r}
+open Finset Diagonal Diagonal.Expansion PackCode
+variable {F : Type} [Field F] {n h p w t r N d : ℕ} (A : Expansion F n h)
+  {hn : 2 ≤ n} {R : A.Report r d} {c : Class r}
 
 attribute [local instance] memberOrder
 

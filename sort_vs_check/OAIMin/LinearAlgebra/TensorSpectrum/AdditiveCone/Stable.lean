@@ -1,9 +1,8 @@
-import OAIMin.LinearAlgebra.TensorSpectrum.AdditiveCone.Integer
-import OAIMin.LinearAlgebra.TensorSpectrum.AdditiveCone.StableGroup
 import Mathlib.Algebra.BigOperators.Module
 import Mathlib.Algebra.Module.BigOperators
 import Mathlib.Algebra.Module.NatInt
 import Mathlib.Tactic.Abel
+import OAIMin.LinearAlgebra.TensorSpectrum.AdditiveCone.StableGroup
 
 /-! Integer cone certificates evaluate in the actual additive group completion.
 The resulting equality supplies a catalyst; no cancellation law for the
@@ -17,9 +16,7 @@ universe u
 
 section Evaluation
 
-variable {G : Type*}
-variable [AddCommGroup G]
-variable {n : ℕ}
+variable {G : Type*} [AddCommGroup G] {n : ℕ}
 
 def evaluate (v : Fin n → G) (z : Fin n → ℤ) : G := ∑ k, z k • v k
 
@@ -52,9 +49,7 @@ section Stable
 
 open OAI.LinearAlgebra.TensorSpectrum
 
-variable {S : Type*}
-variable [CommSemiring S]
-variable [PartialOrder S]
+variable {S : Type*} [CommSemiring S] [PartialOrder S]
 
 private theorem nsmul_le_nsmul_of_add
     (hadd : ∀ a b c : S, a ≤ b → a + c ≤ b + c)

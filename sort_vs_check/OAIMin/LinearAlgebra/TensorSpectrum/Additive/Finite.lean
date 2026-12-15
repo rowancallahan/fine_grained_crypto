@@ -1,6 +1,6 @@
-import OAIMin.LinearAlgebra.TensorSpectrum.Additive.States
 import Mathlib.Data.Finset.Union
 import Mathlib.Tactic.Positivity
+import OAIMin.LinearAlgebra.TensorSpectrum.Additive.States
 
 /-! The compactness obstruction can be restricted to finitely many coordinates,
 including the unit. Outside those coordinates, zero is a valid box coordinate.
@@ -10,9 +10,7 @@ namespace OAI.LinearAlgebra.TensorSpectrum
 
 open Set
 
-variable {S : Type*}
-variable [CommSemiring S]
-variable [PartialOrder S]
+variable {S : Type*} [CommSemiring S] [PartialOrder S]
 
 noncomputable def StateConstraint.coordinates (T : S) : StateConstraint S → Finset S := by
   classical

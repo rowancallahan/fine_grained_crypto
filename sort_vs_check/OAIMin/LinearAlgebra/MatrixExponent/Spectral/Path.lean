@@ -1,6 +1,5 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Rank
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Transport
 import Mathlib.Data.Fintype.Option
+import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Transport
 import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Rule
 
 /-!
@@ -13,9 +12,7 @@ each summand. The formula holds in all characteristics.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Raw
 
-variable {K S I : Type}
-variable [Field K]
-variable [Fintype S]
+variable {K S I : Type} [Field K] [Fintype S]
 
 abbrev Local (A B : Raw K S) := (s : S) → B.leg s → A.leg s → K
 
@@ -84,9 +81,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
 
-variable {K S E X Y : Type}
-variable [Field K]
-variable [Fintype S]
+variable {K S E X Y : Type} [Field K] [Fintype S]
 
 private theorem signals_relabel [Fintype X] [DecidableEq X] [Fintype Y] [DecidableEq Y]
     (f : S → X → X) (g : S → Y → Y) (e : X ≃ Y) (h : ∀ v x, e (f v x) = g v (e x)) :
@@ -154,11 +149,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
 
 open Classical
 
-variable {K S E I : Type}
-variable [Field K]
-variable [Fintype S]
-variable [DecidableEq S]
-variable [Fintype E]
+variable {K S E I : Type} [Field K] [Fintype S] [DecidableEq S] [Fintype E]
 
 private def expose (D : E → S × S) (v : S) (x y : E → Bool) (e : E) : Bool :=
   if (D e).1 = v then x e else if (D e).2 = v then y e else false
@@ -192,9 +183,7 @@ private theorem graph_coeff (D : E → S × S) (hd : ∀ e, (D e).1 ≠ (D e).2)
     intro eq
     exact he (by simpa [expose, mask] using (congrFun eq e).symm)
 
-variable {J : I → Type}
-variable [Fintype I]
-variable [∀ i, Fintype (J i)]
+variable {J : I → Type} [Fintype I] [∀ i, Fintype (J i)]
 
 private theorem packet_of_graph (D : E → S × S) (hd : ∀ e, (D e).1 ≠ (D e).2)
     (W : (i : I) → J i → S × S)
@@ -242,15 +231,9 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Packet
 
-open Classical
-open Finset
+open Classical Finset
 
-variable {K S E X Y : Type}
-variable [Field K]
-variable [Fintype S]
-variable [Fintype E]
-variable [Fintype X]
-variable [Fintype Y]
+variable {K S E X Y : Type} [Field K] [Fintype S] [Fintype E] [Fintype X] [Fintype Y]
 
 private def fill (b : E → S) (v : S) (x : {e // b e = v} → Bool) (e : E) :=
   if h : b e = v then x ⟨e, h⟩ else false
@@ -371,9 +354,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Packet
 
 open Classical
 
-variable {K S U E Z I : Type}
-variable {J : I → Type}
-variable [Field K]
+variable {K S U E Z I : Type} {J : I → Type} [Field K]
 
 /-- Disjoint union of two indexed families of directed edges. -/
 def together (D : E → S × S) (L : Z → U × U) : E ⊕ Z → (S ⊕ U) × (S ⊕ U)
@@ -404,12 +385,8 @@ private theorem check_prod (l : Z → U) (x u : Z → Bool) :
   rw [ite_eq_right h]
   exact Finset.prod_eq_zero (Finset.mem_univ (l e)) (ite_eq_right (fun h => he (h e rfl)))
 
-variable [Fintype S]
-variable [Fintype E]
-variable [Fintype I]
-variable [∀ i, Fintype (J i)]
-variable {D : E → S × S}
-variable {W : (i : I) → J i → S × S}
+variable [Fintype S] [Fintype E] [Fintype I] [∀ i, Fintype (J i)]
+  {D : E → S × S} {W : (i : I) → J i → S × S}
 
 def Rule.reindex (h : Rule K D W) (e : Z ≃ E) : Rule K (D ∘ e) W := by
   let f := h.entry
@@ -493,8 +470,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Packet
 
 open Classical
 
-variable {K : Type}
-variable [Field K]
+variable {K : Type} [Field K]
 
 /-- Identify sites along an arbitrary map, multiplying the tables in each fiber. -/
 def Rule.place {S U E I : Type} {J : I → Type}
@@ -520,9 +496,7 @@ def Rule.place {S U E I : Type} {J : I → Type}
     intro u _
     exact (Finset.prod_fiberwise Finset.univ g (fun v => f i v x y u)).symm
 
-variable {A : Type}
-variable {S E I : A → Type}
-variable {J : (a : A) → I a → Type}
+variable {A : Type} {S E I : A → Type} {J : (a : A) → I a → Type}
 
 /-- Demand legs keep their component labels. -/
 def parallelDemand (D : (a : A) → E a → S a × S a) (e : Sigma E) : Sigma S × Sigma S :=
@@ -539,12 +513,8 @@ private def parts (E : A → Type) : (Sigma E → Bool) ≃ ((a : A) → E a →
   left_inv _ := rfl
   right_inv _ := rfl
 
-variable [Fintype A]
-variable [DecidableEq A]
-variable [∀ a, Fintype (S a)]
-variable [∀ a, Fintype (E a)]
-variable [∀ a, Fintype (I a)]
-variable [∀ a i, Fintype (J a i)]
+variable [Fintype A] [DecidableEq A] [∀ a, Fintype (S a)] [∀ a, Fintype (E a)]
+  [∀ a, Fintype (I a)] [∀ a i, Fintype (J a i)]
 
 /-- The selector set is a Cartesian product. Assignments to different
 components remain independent even when their endpoints coincide. -/
@@ -591,16 +561,8 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Packet
 open scoped Classical
 
-variable {F S A B I : Type}
-variable [Field F]
-variable [Fintype S]
-variable [Fintype A]
-variable [Fintype B]
-variable [Fintype I]
-variable {J : I → Type}
-variable [∀ i, Fintype (J i)]
-variable {D : A → S × S}
-variable {W : (i : I) → J i → S × S}
+variable {F S A B I : Type} [Field F] [Fintype S] [Fintype A] [Fintype B] [Fintype I]
+  {J : I → Type} [∀ i, Fintype (J i)] {D : A → S × S} {W : (i : I) → J i → S × S}
 
 /-- Pin both ends of each unused demand to zero. -/
 def Rule.select (h : Rule F D W) (e : B ↪ A) : Rule F (fun a => D (e a)) W := by
@@ -716,15 +678,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Packet
-open Classical
-open Finset
+open Classical Finset
 
-variable {K S E X Y : Type}
-variable [Field K]
-variable [Fintype S]
-variable [Fintype E]
-variable [Fintype X]
-variable [Fintype Y]
+variable {K S E X Y : Type} [Field K] [Fintype S] [Fintype E] [Fintype X] [Fintype Y]
 
 /-- Independent supply bits serve the selected demands and their complement. -/
 def Rule.partition (G : E → Prop) [DecidablePred G]
@@ -773,19 +729,3 @@ end
 
 /-! # Orientation of individual wire demands -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Packet
-open scoped Classical
-
-variable {F S E I : Type}
-variable [Field F]
-variable [Fintype S]
-variable [Fintype E]
-variable [Fintype I]
-variable {J : I → Type}
-variable [∀ i, Fintype (J i)]
-variable {D : E → S × S}
-variable {W : (i : I) → J i → S × S}
-
-end OAI.LinearAlgebra.MatrixExponent.Spectral.Packet
-end

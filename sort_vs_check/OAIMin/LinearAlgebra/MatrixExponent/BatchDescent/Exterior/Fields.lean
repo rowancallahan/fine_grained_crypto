@@ -1,5 +1,3 @@
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Header
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Select
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Observed
 
 /-!
@@ -12,17 +10,10 @@ setting of the free interior wires contributes once.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.PackRows
-open Assembly
-open Coloring
-open Transcript
-open Classical
+open Assembly Coloring Transcript Classical
 
-variable {F X : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {u v K p d a : ℕ}
-variable {l : Inventory (2 ^ S.m) (2 ^ S.h) d}
+variable {F X : Type} [Field F] {S : Scheme F} {r : S.format.obj}
+    {u v K p d a : ℕ} {l : Inventory (2 ^ S.m) (2 ^ S.h) d}
 
 namespace Wires
 variable (T : Wires S u v K p a (X ⊕ Tape u v K p))
@@ -129,13 +120,10 @@ blocks. Global exterior names do not enter this computation.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Exterior
-open Packing
-open Finset
+open Packing Finset
 open scoped Classical
 
-variable (D : Dimensions)
-variable {J : Type}
-variable {H k : ℕ}
+variable (D : Dimensions) {J : Type} {H k : ℕ}
 
 def listed (l : D.Source) (c : Fin D.d) :=
   univ.filter fun s : Cell D.h => ∃ i t, l i = some (c, s, t)
@@ -159,9 +147,8 @@ def program (rows : Fin k → D.Source) (channel : Fin D.d) (ord : Fin D.v) : D.
   | .inl _ => decide (∃ i s, occupied D rows channel ord i s)
   | .inr (i, j) => encode ((readAddr D rows channel ord i).map D.cellCode) j
 
-variable (loc : J → Cell D.h → Fin H × Fin k)
-variable (χ : Fin H → J → Fin D.d)
-variable (rows : Fin H → Fin k → D.Source)
+variable (loc : J → Cell D.h → Fin H × Fin k) (χ : Fin H → J → Fin D.d)
+  (rows : Fin H → Fin k → D.Source)
 
 def Accurate : Prop := ∀ i j c s, s ∈ listed D (rows i j) c ↔ ∃ t, loc t s = (i, j) ∧ χ i t = c
 
@@ -169,11 +156,8 @@ def Separate : Prop :=
   ∀ i j a b, (loc i a).1 = (loc j b).1 → χ (loc i a).1 i = χ (loc j b).1 j → i = j
 
 namespace Accurate
-variable {D loc χ rows}
-variable (a : Accurate D loc χ rows)
-variable (sep : Separate D loc χ)
-include a
-include sep
+variable {D loc χ rows} (a : Accurate D loc χ rows) (sep : Separate D loc χ)
+include a sep
 
 theorem listed_eq (i : J) (s : Cell D.h) (t : Fin k) :
     let v := (loc i s).1
@@ -237,20 +221,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Assignment
-open Packing
-open Coloring
-open PackRows
-open Assembly
+open Packing Coloring PackRows Assembly
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {D : Dimensions}
-variable {S : Scheme F}
-variable {G : Diagram F x y}
-variable (t : Assignment D S G)
-variable (hw : t.Fits)
+variable {F : Type} [Field F] {x y : Wire} {D : Dimensions} {S : Scheme F} {G : Diagram F x y}
+  (t : Assignment D S G) (hw : t.Fits)
 
 theorem accurate {rows : B S.m → B S.h → D.Source} (h : t.Registered hw rows) :
     Exterior.Accurate D t.loc t.lane rows := by
@@ -282,20 +257,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Assignment
-open Packing
-open Coloring
-open PackRows
-open Assembly
+open Packing Coloring PackRows Assembly
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {D : Dimensions}
-variable {S : Scheme F}
-variable {G : Diagram F x y}
-variable (t : Assignment D S G)
-variable (hw : t.Fits)
+variable {F : Type} [Field F] {x y : Wire} {D : Dimensions} {S : Scheme F} {G : Diagram F x y}
+  (t : Assignment D S G) (hw : t.Fits)
 
 private theorem portrow_iff {H m d u : ℕ} {l : Inventory H m d} (s : Endpoints l) (r : PortRows l u) :
     portRow l u s = r ↔ s.1 = r.1 ∧ s.2.2.1 = r.2.1 ∧ rank l s / (2 * u) = r.2.2.val := by
@@ -327,16 +293,10 @@ theorem placed_iff (r : PortRows t.inventory D.u) (q : Fin D.q) (i : Stack.Outer
   simp only [Fin.ext_iff, col, and_assoc]
   rfl
 
-variable {rows : B S.m → B S.h → D.Source}
-variable (ok : t.Registered hw rows)
-variable (r : PortRows t.inventory D.u)
-variable (c : Fin D.d)
-variable (o : Fin D.v)
-variable (hc : r.2.1 = Fin.natAdd (2 * 2 ^ S.d) c)
-variable (hr : r.2.2.val = o.val)
-include ok
-include hc
-include hr
+variable {rows : B S.m → B S.h → D.Source} (ok : t.Registered hw rows)
+  (r : PortRows t.inventory D.u) (c : Fin D.d) (o : Fin D.v)
+  (hc : r.2.1 = Fin.natAdd (2 * 2 ^ S.d) c) (hr : r.2.2.val = o.val)
+include ok hc hr
 
 theorem occupied_iff (q : Fin D.q) (s : Cell D.h) :
     Exterior.occupied D (rows r.1) c o q s ↔
@@ -398,15 +358,9 @@ No payload bits are identified when forming the arrays.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Assembly
-open Coloring
-open PackRows
-open Classical
+open Assembly Coloring PackRows Classical
 
-variable {F X : Type}
-variable {x y : Wire}
-variable {S : Scheme F}
-variable {D : Dimensions}
+variable {F X : Type} {x y : Wire} {S : Scheme F} {D : Dimensions}
 
 abbrev Dimensions.Tape (D : Dimensions) := PackRows.Tape D.u D.v D.K D.p
 
@@ -442,10 +396,7 @@ def ext : Exterior.Input (X ⊕ D.Tape) D.Addr (Stack.Outer x y) (Packing.Cell D
     | (j, .inr p) => .inl (.inr (i, D.offset j p))
   source i s k := .inl (Q.source ((i, s), k))
 
-variable [Field F]
-variable {G : Diagram F x y}
-variable (t : Assignment D S G)
-variable (hw : t.Fits)
+variable [Field F] {G : Diagram F x y} (t : Assignment D S G) (hw : t.Fits)
 
 def Flags (hn : 2 * S.m + D.r ≤ D.a) (z : X → Bool) : Prop :=
   let L := t.layout hw
@@ -503,9 +454,7 @@ section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Dimensions
 open PackRows
 
-variable {F : Type}
-variable (D : Dimensions)
-variable (S : Assembly.Scheme F)
+variable {F : Type} (D : Dimensions) (S : Assembly.Scheme F)
 
 /-- A stack has one activity bit, its address and its payload. -/
 abbrev recordWidth := D.h + 1 + D.b * D.z
@@ -519,9 +468,7 @@ structure FitsScreen (x y : Wire) (w j cap : ℕ) : Prop where
   slots : D.K * (2 * D.v) + (wd x + wd y) * D.n ≤ 2 ^ j
   arity : 2 * 2 ^ (D.h + 2) * (D.recordWidth + 1) ≤ min cap (min (2 ^ ((Nat.clog 2 w) ^ 3)) (2 ^ (w / 2)))
 
-variable {D S}
-variable {x y : Wire}
-variable {w j cap : ℕ}
+variable {D S} {x y : Wire} {w j cap : ℕ}
 
 theorem FitsScreen.tape (f : D.FitsScreen S x y w j cap) :
     Fintype.card D.Tape ≤ 2 ^ j * w := by
@@ -559,18 +506,10 @@ Its scalar value is the ordered-span contraction named by the decisions.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Screen
-open Assembly
-open PackRows
-open Transcript
-open Classical
+open Assembly PackRows Transcript Classical
 
-variable {F X : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {S : Scheme F}
-variable {D : Dimensions}
-variable (Q : Screen D S x y X)
-variable {w j cap : ℕ}
+variable {F X : Type} [Field F] {x y : Wire} {S : Scheme F} {D : Dimensions}
+    (Q : Screen D S x y X) {w j cap : ℕ}
 
 private theorem valid {G : Diagram F x y} (t : Assignment D S G) (hw : t.Fits)
     (hn : 2 * S.m + D.r ≤ D.a) (x : X → Bool) (hx : Q.Flags t hw hn x) (y : D.Tape → Bool) :

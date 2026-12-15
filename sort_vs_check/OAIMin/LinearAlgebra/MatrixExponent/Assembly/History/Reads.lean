@@ -1,7 +1,5 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Matching
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Serial
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
 
 /-!
 # Emitting raw history keys
@@ -13,11 +11,7 @@ matched pair the two rows are in thick, thin order.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Navigation
-open Coloring
-open Packing
-open HostNet
-open History.Subround
-open Spectral.Tensor
+open Coloring Packing HostNet History.Subround Spectral.Tensor
 open scoped Classical
 
 namespace Emission
@@ -61,18 +55,10 @@ def check (tips : Bool → Tip d w h) (loop side : Bool) :
 
 end Emission
 
-variable {T F : Type}
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u d w : ℕ}
-variable {G : HostNet F L h u}
-variable (q : Navigation G d w)
-variable {Δ D k : ℕ}
-variable {B' : ℝ}
-variable (g : Grouping G.N G.C Δ D k B' G.load)
-variable (m : Matching (g.ends G.src G.ix) (g.ends G.dst G.ix) G.ix)
-variable (col : Bool)
+variable {T F : Type} [Fintype T] {x y : Wire} {L : Fringe x y T} {h u d w : ℕ}
+  {G : HostNet F L h u} (q : Navigation G d w)
+  {Δ D k : ℕ} {B' : ℝ} (g : Grouping G.N G.C Δ D k B' G.load)
+  (m : Matching (g.ends G.src G.ix) (g.ends G.dst G.ix) G.ix) (col : Bool)
 
 def stamp (v : G.V × Cell h) : Emission.Stamp d h :=
   (q.reverse (g.route m col v.1 v.2).1 v.1, cellIndex h v.2)
@@ -93,9 +79,7 @@ theorem atom_party (t : m.items) (j : Fin 6) :
   rw [he]
   rfl
 
-variable [Field F]
-variable (P : Gadget F)
-variable (i : g.Choice m P)
+variable [Field F] (P : Gadget F) (i : g.Choice m P)
 
 def eventTips : g.Supply m P i → Fin 2 → Bool → Emission.Tip d w h
   | .inl ⟨t, _, _⟩ => q.tips g m col t
@@ -128,28 +112,15 @@ theorem hidden_new (e : g.Supply m P i) (s : Bool) :
 end OAI.LinearAlgebra.MatrixExponent.Assembly.Navigation
 
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Navigation
-open Coloring
-open Packing
-open History.Subround
+open Coloring Packing History.Subround
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h z d : ℕ}
-variable (P : Gadget F)
-variable (G : HostNet F L h (P.b * z))
-variable {Δ D k : ℕ}
-variable {B' : ℝ}
-variable (g : Grouping G.N G.C Δ D k B' G.load)
-variable (m : Matching (g.ends G.src G.ix) (g.ends G.dst G.ix) G.ix)
-variable (i : g.Choice m P)
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Presentation r G.diagram)
-variable (q : Navigation G d S.e)
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h z d : ℕ}
+    (P : Gadget F) (G : HostNet F L h (P.b * z))
+    {Δ D k : ℕ} {B' : ℝ} (g : Grouping G.N G.C Δ D k B' G.load)
+    (m : Matching (g.ends G.src G.ix) (g.ends G.dst G.ix) G.ix) (i : g.Choice m P)
+    {S : Scheme F} {r : S.format.obj} (p : S.Presentation r G.diagram)
+    (q : Navigation G d S.e)
 
 theorem visible_old (e : p.BorderSpan) :
     q.faceKey P G g m i p (.inl e) =
@@ -168,26 +139,13 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme.Posting
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u h : ℕ}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {G : HostNet F L h u}
-variable (p : S.Posting r G)
-variable (hu : 0 < u)
-variable (a : ℕ)
-variable (ha : a ≤ h)
-variable {Δ D k : ℕ}
-variable {B' : ℝ}
-variable (g : Grouping (inGroup a G.N) (inGroup a G.C) Δ D k B' (G.regroup a ha).load)
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {u h : ℕ}
+  {S : Scheme F} {r : S.format.obj} {G : HostNet F L h u}
+  (p : S.Posting r G) (hu : 0 < u) (a : ℕ) (ha : a ≤ h) {Δ D k : ℕ} {B' : ℝ}
+  (g : Grouping (inGroup a G.N) (inGroup a G.C) Δ D k B' (G.regroup a ha).load)
 
 local notation "H" => G.regroup a ha
 local notation "q" => p.navigation hu a ha
@@ -228,8 +186,7 @@ theorem reverse_eq (e : (H).E) :
   rw [receiving_eq]
   rfl
 
-variable (m : Matchings a ha g)
-variable (ctl : p.Controls hu a ha g m)
+variable (m : Matchings a ha g) (ctl : p.Controls hu a ha g m)
 
 local notation "data" => p.records a ha g m.color
 
@@ -312,18 +269,14 @@ edge record. The computation uses no global edge identifier.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
 namespace Navigation.Emission
 
-variable {V : Type}
-variable {d h w ℓ : ℕ}
-variable (nav : V → B d → V)
-variable (data : V → (Match.Input d h w w ℓ).obj)
-variable (recv : V → B h → B w → Option (B d))
-variable (col : Bool)
+variable {V : Type} {d h w ℓ : ℕ}
+    (nav : V → B d → V) (data : V → (Match.Input d h w w ℓ).obj)
+    (recv : V → B h → B w → Option (B d)) (col : Bool)
 
 def stampAt (v : V) (t : B h) : Stamp d h :=
   let dst := (Match.follow nav v (Match.action col (data v) t)).1
@@ -349,25 +302,11 @@ end Navigation.Emission
 namespace Scheme.Posting
 open Navigation.Emission
 
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u h : ℕ}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {G : HostNet F L h u}
-variable (p : S.Posting r G)
-variable (hu : 0 < u)
-variable (a : ℕ)
-variable (ha : a ≤ h)
-variable {Δ D k : ℕ}
-variable {B' : ℝ}
-variable (g : Grouping (inGroup a G.N) (inGroup a G.C) Δ D k B' (G.regroup a ha).load)
-variable (m : Matchings a ha g)
-variable (ctl : p.Controls hu a ha g m)
-variable (col : Bool)
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {u h : ℕ}
+  {S : Scheme F} {r : S.format.obj} {G : HostNet F L h u}
+  (p : S.Posting r G) (hu : 0 < u) (a : ℕ) (ha : a ≤ h) {Δ D k : ℕ} {B' : ℝ}
+  (g : Grouping (inGroup a G.N) (inGroup a G.C) Δ D k B' (G.regroup a ha).load)
+  (m : Matchings a ha g) (ctl : p.Controls hu a ha g m) (col : Bool)
 
 local notation "H" => G.regroup a ha
 local notation "q" => p.navigation hu a ha
@@ -415,8 +354,7 @@ theorem tips_eq (t : m.items) :
     rfl
   · exact p.tip_eq hu a ha g m ctl col t.val b
 
-variable (P : Gadget F)
-variable (i : g.Choice m P)
+variable (P : Gadget F) (i : g.Choice m P)
 
 theorem eventTips_eq (e : g.Supply m P i) :
     (q).eventTips g m col P i e =
@@ -444,13 +382,10 @@ same coincidence pattern of visited hosts. Absolute names may differ.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Window
-open Coloring
-open Match
-open Navigation.Emission
+open Coloring Match Navigation.Emission
 open scoped Classical
 
-variable {V W X : Type}
-variable {d h e ℓ : ℕ}
+variable {V W X : Type} {d h e ℓ : ℕ}
 
 def visit (nav : V → B d → V) (root : V) (path : List (B d)) :=
   path.foldr (fun i v => nav v i) root
@@ -471,8 +406,7 @@ abbrev tips := partyTips α.nav α.data α.recv
 abbrev supplies {b : ℕ} := supplyTips (b := b) α.nav α.data α.recv
 end Env
 
-variable (α : Env V X d h e ℓ)
-variable (β : Env W X d h e ℓ)
+variable (α : Env V X d h e ℓ) (β : Env W X d h e ℓ)
 
 def Related (n : ℕ) (v : V) (w : W) : Prop :=
   ∃ path, path.length ≤ n ∧ α.node path = v ∧ β.node path = w
@@ -484,10 +418,7 @@ structure Agree (n : ℕ) : Prop where
   recv : ∀ p, p.length ≤ n → α.recv (α.node p) = β.recv (β.node p)
   extra : ∀ p, p.length ≤ n → α.extra (α.node p) = β.extra (β.node p)
 
-variable {α β}
-variable {v v' : V}
-variable {w w' : W}
-variable {n k : ℕ}
+variable {α β} {v v' : V} {w w' : W} {n k : ℕ}
 
 theorem Agree.symm (a : Agree α β n) : Agree β α n :=
   ⟨fun p q h h' => (a.same p q h h').symm, fun p h => (a.data p h).symm,
@@ -495,8 +426,7 @@ theorem Agree.symm (a : Agree α β n) : Agree β α n :=
 
 theorem related_root : Related α β 0 α.root β.root := ⟨[], le_rfl, rfl, rfl⟩
 
-variable (a : Agree α β n)
-variable (r : Related α β k v w)
+variable (a : Agree α β n) (r : Related α β k v w)
 
 theorem Related.widen (h : k ≤ n) (r : Related α β k v w) : Related α β n v w := by
   obtain ⟨p, hp, hv, hw⟩ := r
@@ -514,8 +444,7 @@ theorem Agree.equal (r : Related α β n v w) (s : Related α β n v' w') :
   obtain ⟨q, hq, rfl, rfl⟩ := s
   exact a.same p q hp hq
 
-include a
-include r
+include a r
 
 theorem Agree.records (hk : k ≤ n) :
     α.data v = β.data w ∧ α.recv v = β.recv w ∧ α.extra v = β.extra w := by
@@ -608,11 +537,9 @@ paths end at the same host.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Window
-open Coloring
-open Neighborhood
+open Coloring Neighborhood
 
-variable {m d a r : ℕ}
-variable {A : Format}
+variable {m d a r : ℕ} {A : Format}
 
 abbrev Walks (r d : ℕ) (A : Format) := Format.vec ((d + 1) * r) A
 
@@ -637,10 +564,7 @@ private theorem continuation (X : (Fmt.groups m d a A).obj) :
   simp only [announce, advance, id_eq, reads, walks, run]
   cases (path d (r + 1) k).1 <;> simp only [Option.elim_none, Option.elim_some, hk]
 
-variable {F : Type}
-variable [Field F]
-variable {u v n : ℕ}
-variable {L : Set (Table F)}
+variable {F : Type} [Field F] {u v n : ℕ} {L : Set (Table F)}
 
 private theorem advance_net :
     let Z := Walks r d A

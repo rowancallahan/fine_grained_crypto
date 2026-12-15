@@ -1,7 +1,4 @@
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Beat.HeaderCost
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Sweep
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Issue
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.TraceNet
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.SpanSupplies
 
 /-! # Preparation cost with common addresses and short per-block records -/
@@ -9,16 +6,9 @@ import OAIMin.LinearAlgebra.MatrixExponent.Assembly.SpanSupplies
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
 
-open Assembly
-open Packing
-open Phase
-open Phase.Case
-open Coloring
+open Assembly Packing Phase Phase.Case Coloring
 
-variable {F : Type}
-variable [Field F]
-variable (P : Gadget F)
-variable (d : ℕ)
+variable {F : Type} [Field F] (P : Gadget F) (d : ℕ)
 local notation "I" => Case F P.b d
 
 private theorem parcel_bound : Case.Row (fun i : I => parcel i.T i.r) := by
@@ -108,25 +98,13 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
-open Packing
-open Assembly
+open Packing Assembly
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {P : Gadget F}
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {z Δ : ℕ}
-variable {R : Budget}
-variable {w r d K : ℕ}
-variable {σ : ℝ}
-variable (h : Phase.Input S T R w r P.b (P.b * z) z d K σ)
-variable (q : (frame S T (P.b * z) Δ R).state)
-variable (s : Poll h q)
-variable (i : s.choices)
-variable (hd : 0 < Δ)
+variable {F : Type} [Field F] {x y : Wire} {P : Gadget F}
+  {S : Setup F x y} {T : Template F} {z Δ : ℕ} {R : Budget} {w r d K : ℕ} {σ : ℝ}
+  (h : Phase.Input S T R w r P.b (P.b * z) z d K σ)
+  (q : (frame S T (P.b * z) Δ R).state) (s : Poll h q) (i : s.choices) (hd : 0 < Δ)
 
 local notation "t" => ticket h q s i
 local notation "hc" => degree_le S T Δ
@@ -206,25 +184,13 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
-open Packing
-open Assembly
+open Packing Assembly
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {P : Gadget F}
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {z Δ : ℕ}
-variable {R : Budget}
-variable {w r d K : ℕ}
-variable {σ : ℝ}
-variable (h : Phase.Input S T R w r P.b (P.b * z) z d K σ)
-variable (q : (frame S T (P.b * z) Δ R).state)
-variable (s : Poll h q)
-variable (i : s.choices)
-variable (hd : 0 < Δ)
+variable {F : Type} [Field F] {x y : Wire} {P : Gadget F}
+  {S : Setup F x y} {T : Template F} {z Δ : ℕ} {R : Budget} {w r d K : ℕ} {σ : ℝ}
+  (h : Phase.Input S T R w r P.b (P.b * z) z d K σ)
+  (q : (frame S T (P.b * z) Δ R).state) (s : Poll h q) (i : s.choices) (hd : 0 < Δ)
 
 local notation "a" => (T.scheme.h - r)
 local notation "t" => ticket h q s i
@@ -310,25 +276,14 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
-open Packing
-open Assembly
-open Coloring
+open Packing Assembly Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {P : Gadget F}
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {z Δ : ℕ}
-variable {R : Budget}
-variable {w r d K : ℕ}
-variable {σ : ℝ}
-variable (h : Phase.Input S T R w r P.b (P.b * z) z d K σ)
-variable (s : ∀ q : (frame S T (P.b * z) Δ R).state, Poll h q)
-variable (hd : 0 < Δ)
-variable (hr : (Δ + 1) * 2 ≤ K)
+variable {F : Type} [Field F] {x y : Wire} {P : Gadget F}
+  {S : Setup F x y} {T : Template F} {z Δ : ℕ} {R : Budget} {w r d K : ℕ} {σ : ℝ}
+  (h : Phase.Input S T R w r P.b (P.b * z) z d K σ)
+  (s : ∀ q : (frame S T (P.b * z) Δ R).state, Poll h q)
+  (hd : 0 < Δ) (hr : (Δ + 1) * 2 ≤ K)
 
 local notation "a" => (T.scheme.h - r)
 local notation "hc" => degree_le S T Δ
@@ -396,22 +351,12 @@ exterior names. The final scalar withdrawal restores neutrality.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
-open Packing
-open Assembly
-open Coloring
+open Packing Assembly Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {P : Gadget F}
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {z Δ : ℕ}
-variable {R : Budget}
-variable {w r d K : ℕ}
-variable {σ : ℝ}
-variable (h : Phase.Input S T R w r P.b (P.b * z) z d K σ)
+variable {F : Type} [Field F] {x y : Wire} {P : Gadget F}
+  {S : Setup F x y} {T : Template F} {z Δ : ℕ} {R : Budget} {w r d K : ℕ} {σ : ℝ}
+  (h : Phase.Input S T R w r P.b (P.b * z) z d K σ)
 
 local notation "a" => (T.scheme.h - r)
 local notation "B₁" => Phase.after S T r R K P.ratio 1 σ
@@ -422,10 +367,8 @@ local notation "Z" => T.Candidate a (b P)
 def interim (Δ : ℕ) := Snapshot.restrict (fun e : Snapshot.Data S
   (next P S T z h.vpos Δ R (T.scheme.h - r)) z => Ready (Δ ^ degreePower) B₁ e.sweep)
 
-variable (hd : 3 ≤ Δ)
-variable (hr : (Δ + 1) * 2 ≤ K)
-variable (hg : gain Δ ≤ K)
-variable (ht : added P S T z h.vpos Δ R (T.scheme.h - r) ≤ (Phase.rate S T r R) ^ K)
+variable (hd : 3 ≤ Δ) (hr : (Δ + 1) * 2 ≤ K) (hg : gain Δ ≤ K)
+  (ht : added P S T z h.vpos Δ R (T.scheme.h - r) ≤ (Phase.rate S T r R) ^ K)
 
 private def assign (s : ∀ q : (X).state, Poll h q) : Selected X (interim h Δ) Z where
   choice q := (s q).choices
@@ -473,24 +416,12 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
-open Packing
-open Assembly
-open Coloring
-open Phase
+open Packing Assembly Coloring Phase
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {P : Gadget F}
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {z Δ : ℕ}
-variable {R : Budget}
-variable {w r d K : ℕ}
-variable {σ : ℝ}
-variable (h : Phase.Input S T R w r P.b (P.b * z) z d K σ)
-variable (gate : Table F)
+variable {F : Type} [Field F] {x y : Wire} {P : Gadget F}
+  {S : Setup F x y} {T : Template F} {z Δ : ℕ} {R : Budget} {w r d K : ℕ} {σ : ℝ}
+  (h : Phase.Input S T R w r P.b (P.b * z) z d K σ) (gate : Table F)
 
 local notation "a" => (T.scheme.h - r)
 local notation "Y" => next P S T z h.vpos Δ R a

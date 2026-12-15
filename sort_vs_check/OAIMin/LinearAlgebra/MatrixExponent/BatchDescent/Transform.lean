@@ -2,10 +2,9 @@ import Mathlib.Data.Nat.Log
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Dictionary
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.SortBack
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Route.Packets
 import Mathlib.GroupTheory.Perm.ViaEmbedding
+import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Dictionary
+import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Route.Packets
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Compute
 
 section
@@ -85,13 +84,9 @@ same table. Unused positions contribute the scalar one.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Label
-open Finset
-open Classical
-open Transcript
+open Finset Classical Transcript
 
-variable {F X I R : Type}
-variable [Field F]
-variable [Fintype I]
+variable {F X I R : Type} [Field F] [Fintype I]
 
 private theorem group [Fintype R] {w : ℕ} (hw : 64 ≤ w) (hI : Fintype.card I ≤ w / 4)
     (k : (I → Bool) → F) (r : R → I → X) :
@@ -122,10 +117,7 @@ private theorem group [Fintype R] {w : ℕ} (hw : 64 ≤ w) (hI : Fintype.card I
     have hn : ¬∃ j, idx j = i := by simpa using hi
     simp [g, p, Function.extend_apply' _ _ _ hn]
 
-variable [Fintype X]
-variable {A B : I → Type}
-variable [∀ i, Fintype (A i)]
-variable [∀ i, Fintype (B i)]
+variable [Fintype X] {A B : I → Type} [∀ i, Fintype (A i)] [∀ i, Fintype (B i)]
 
 /-- The arity bound for the output can be chosen independently of the
 labels. It suffices to admit all required sorting tables. -/
@@ -165,16 +157,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Label
-open Classical
-open Finset
-open Transcript
-open Install
-open Processor
+open Classical Finset Transcript Install Processor
 
-variable {F V X : Type}
-variable [Field F]
-variable [Fintype V]
-variable [Fintype X]
+variable {F V X : Type} [Field F] [Fintype V] [Fintype X]
 
 abbrev args (T : Table F) := Wire.pair T.1 T.2.1
 
@@ -199,8 +184,7 @@ theorem bend {u : ℕ} {M : Set (Table F)} (hu : 3 ≤ u) (T : Table F)
     (k x.1 y.1 * if x.2 = y.2 then 1 else 0) * if y.1 = y.2 then 1 else 0
   simp [Fintype.sum_prod_type, mul_ite]
 
-variable (T : V → Table F)
-variable (L : Finset (Table F))
+variable (T : V → Table F) (L : Finset (Table F))
 
 private def regroup : (Σ t : ↥L, {v // T v = t.val}) ≃ {v // T v ∈ L} where
   toFun x := ⟨x.2.val, x.2.property.symm ▸ x.1.property⟩
@@ -256,22 +240,12 @@ can feed a second weighted computation without a multiplicity factor.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Transcript
-open Install
-open Classical
+open Transcript Install Classical
 
-variable {F I J X Y R : Type}
-variable [Field F]
-variable [Fintype I]
-variable [Fintype J]
-variable [Fintype X]
-variable [Fintype Y]
-variable [Fintype R]
-variable {w j u m n : ℕ}
+variable {F I J X Y R : Type} [Field F] [Fintype I] [Fintype J] [Fintype X] [Fintype Y]
+    [Fintype R] {w j u m n : ℕ}
 
-variable (f : (I → Bool) → J → Bool)
-variable (input : R → I → X ⊕ Bool)
-variable (output : R × J ≃ Y)
+variable (f : (I → Bool) → J → Bool) (input : R → I → X ⊕ Bool) (output : R × J ≃ Y)
 
 def applyRows (x : X → Bool) (y : Y) : Bool :=
   let z := output.symm y
@@ -341,16 +315,10 @@ No distinctness test is needed for the inactive records.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 
-open Transcript
-open Messages
-open Install
+open Transcript Messages Install
 open scoped Classical
 
-variable (F : Type)
-variable [Field F]
-variable {X : Type}
-variable [Fintype X]
-variable {w j u H z : ℕ}
+variable (F : Type) [Field F] {X : Type} [Fintype X] {w j u H z : ℕ}
 
 def packetRows (tap : Fin (2 ^ j) → slots (Messages.row H z) → X ⊕ Bool) (x : X → Bool) :=
   List.ofFn (fun i => (bits (Messages.row H z)).symm (Sum.elim x id ∘ tap i))
@@ -442,11 +410,8 @@ structure PacketPlan (I : Type) (H : ℕ) where
   unique : ∀ i k, (head i).1 = true → head i = head k → i = k
 
 namespace PacketPlan
-variable {I : Type}
-variable {H z j : ℕ}
-variable (p : PacketPlan I H)
-variable (e : I ↪ Fin (2 ^ j))
-variable (v : I → Val (word z))
+variable {I : Type} {H z j : ℕ} (p : PacketPlan I H) (e : I ↪ Fin (2 ^ j))
+    (v : I → Val (word z))
 
 def packed : Fin (2 ^ j) → Val (row H z) :=
   Function.extend e (fun i => assemble (p.head i) (v i)) (fun _ => Lookup.zero _)
@@ -508,12 +473,10 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 
-open Transcript
-open Transcript.Messages
+open Transcript Transcript.Messages
 open scoped Classical
 
-variable {X I : Type}
-variable {H z : ℕ}
+variable {X I : Type} {H z : ℕ}
 
 private def appendTap (H : ℕ) : (z : ℕ) →
     (slots (word z) → X) → (slots (word H) → X) → slots (word (H + z)) → X
@@ -599,8 +562,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 open Classical
 
-variable {I : Type}
-variable {H : ℕ}
+variable {I : Type} {H : ℕ}
 
 theorem PacketPlan.square (a : PacketPlan I H) (i : I) : a.peer (a.peer i) = i := by
   by_cases h : (a.head i).1 = true
@@ -649,16 +611,13 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Links
 open Classical
 
-variable {A B K : Type}
-variable {H : ℕ}
+variable {A B K : Type} {H : ℕ}
 
 def flipped (x : Bool × K) := (!x.1, x.2)
 
 private theorem flip_twice (x : Bool × K) : flipped (flipped x) = x := by simp [flipped]
 
-variable (place : A → B)
-variable (key : A → Bool × K)
-variable (code : K ↪ Val (word H))
+variable (place : A → B) (key : A → Bool × K) (code : K ↪ Val (word H))
 
 def header (i : B) : Val (word (H + 2)) :=
   if h : ∃ x, place x = i then (true, (key h.choose).1, code (key h.choose).2)
@@ -729,15 +688,10 @@ constants, and all the tests share a single array of target addresses.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 
-open Assembly
-open Coloring
-open Install
-open Transcript
+open Assembly Coloring Install Transcript
 open scoped Classical
 
-variable (F : Type)
-variable [Field F]
-variable {w j u m : ℕ}
+variable (F : Type) [Field F] {w j u m : ℕ}
 
 private abbrev RowFromExchange (j m : ℕ) := Wire.pair (word j) (word m)
 

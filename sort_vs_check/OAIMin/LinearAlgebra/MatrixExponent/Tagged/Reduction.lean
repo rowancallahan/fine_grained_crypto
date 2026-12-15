@@ -1,7 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Tags
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Array
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Permute
 import OAIMin.LinearAlgebra.MatrixExponent.Tagged.ColumnNetwork
 import OAIMin.LinearAlgebra.MatrixExponent.Tagged.SortOne
 import OAIMin.LinearAlgebra.MatrixExponent.Tagged.SortBack
@@ -91,11 +88,8 @@ second list, summing over its flag gives zero in every characteristic.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Tagged
 
-variable (F : Type)
-variable [Field F]
-variable {a b : Wire}
-variable (E : Val .bit → Val a → Val b)
-variable (hE : Function.Injective (Function.uncurry E))
+variable (F : Type) [Field F] {a b : Wire} (E : Val .bit → Val a → Val b)
+  (hE : Function.Injective (Function.uncurry E))
 
 include hE in
 private theorem enc_eq (p q : Bool) (x y : Val a) :
@@ -154,10 +148,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Tagged
 
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {w t m : ℕ}
+variable {F : Type} [Field F] {a b : Wire} {w t m : ℕ}
 
 private def distinct (F : Type) [Field F] (w : ℕ) (a : Wire) (x : Val (tree w a))
     (_ : Val .unit) : F :=
@@ -209,10 +200,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Tagged
 
-variable {F : Type}
-variable [Field F]
-variable {a : Wire}
-variable {s t m : ℕ}
+variable {F : Type} [Field F] {a : Wire} {s t m : ℕ}
 
 private def repeatRow (x : Val a) : (n : ℕ) → Val (copies a n)
   | 0 => ()
@@ -258,9 +246,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Tagged
 
-variable {F : Type}
-variable [Field F]
-variable {w t m v k j : ℕ}
+variable {F : Type} [Field F] {w t m v k j : ℕ}
 
 private theorem bit_cost (h : Realizes F (w + 1) t m) :
     t * 2 ^ w * (w + 1) ≤ m := by
@@ -354,8 +340,7 @@ private theorem space {w v t : ℕ} (hw : 2 ≤ w) (ht : t < 2 ^ (v + 1)) :
     _ ≤ 2 ^ (w + v) * (100 * (w + v)) := Nat.mul_le_mul_left _ (by omega)
     _ = _ := by ring
 
-variable {F : Type}
-variable [Field F]
+variable {F : Type} [Field F]
 
 /-- The exact-network lower bound with a superpolynomial range of batch sizes. -/
 theorem manyList_full (h : Hard F) :

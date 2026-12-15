@@ -1,8 +1,5 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Physical
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.Guard
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.Capacity
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import OAIMin.LinearAlgebra.MatrixExponent.Install.ControlWeight
+import OAIMin.LinearAlgebra.MatrixExponent.Processor.Capacity
 
 /-!
 # Reading encoded symbols at a worker
@@ -16,11 +13,8 @@ other endpoint supplies the unique leg.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Links
 
-variable {R n : ℕ}
-variable {M : Type}
-variable [Fintype M]
-variable (src dst : M → Fin R)
-variable (serial : Numbering src dst)
+variable {R n : ℕ} {M : Type} [Fintype M] (src dst : M → Fin R)
+  (serial : Numbering src dst)
 
 def token (e : M) (he : src e ≠ dst e) : Virtual (count src dst) :=
   if h : src e < dst e then
@@ -60,8 +54,7 @@ private theorem at_endpoint_eq (b : Virtual q) (u : Fin R) (h : sees u b.1) :
     split_ifs <;> congr 2 <;> grind [sees]
   exact aux _ (at_endpoint b u h).choose_spec.1 (at_endpoint b u h).choose_spec.2
 
-variable (hq : ∀ u, ∑ v, count src dst u v ≤ n / 64)
-variable (hn : 64 * R ^ 2 ≤ n)
+variable (hq : ∀ u, ∑ v, count src dst u v ≤ n / 64) (hn : 64 * R ^ 2 ≤ n)
 
 def location (u : Fin R) (e : M) (he : src e ≠ dst e) (hu : src e = u ∨ dst e = u) : Fin (n / 4) :=
   address (slot (count_symm src dst) hq hn
@@ -82,13 +75,8 @@ end OAI.LinearAlgebra.MatrixExponent.Diagonal.Links
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Encoded
 open Classical
-variable {R n : ℕ}
-variable {M : Type}
-variable [Fintype M]
-variable (src dst : M → Fin R)
-variable (alph : M → Type)
-variable (w : M → ℕ)
-variable (code : ∀ e, alph e ↪ (Fin (w e) → Bool))
+variable {R n : ℕ} {M : Type} [Fintype M] (src dst : M → Fin R)
+  (alph : M → Type) (w : M → ℕ) (code : ∀ e, alph e ↪ (Fin (w e) → Bool))
 
 local notation "S" => left src dst w
 local notation "D" => right src dst w
@@ -101,9 +89,8 @@ theorem private_empty (u : Fin R) : IsEmpty (Links.Private S D u) := by
   infer_instance
 
 variable (hd : ∀ u, ∑ e ∈ Finset.univ.filter
-  (fun e => src e ≠ dst e ∧ (src e = u ∨ dst e = u)), w e ≤ n / 64)
-variable (hn : 64 * R ^ 2 ≤ n)
-variable (serial : Links.Numbering (left src dst w) (right src dst w))
+  (fun e => src e ≠ dst e ∧ (src e = u ∨ dst e = u)), w e ≤ n / 64) (hn : 64 * R ^ 2 ≤ n)
+  (serial : Links.Numbering (left src dst w) (right src dst w))
 
 include hd in
 theorem count_bound (u : Fin R) : ∑ v, Links.count S D u v ≤ n / 64 :=
@@ -119,10 +106,7 @@ def receives (u : Fin R) (t : Fin (n / 4) → Bool) (z : Local src dst alph u) :
     code e.val (z ⟨e.val, he⟩) j =
       t (location src dst w hd hn serial u ⟨e, j⟩ he)
 
-variable [DecidableEq M]
-variable [∀ e, Fintype (alph e)]
-variable {F : Type}
-variable [Field F]
+variable [DecidableEq M] [∀ e, Fintype (alph e)] {F : Type} [Field F]
 
 /-- Once relay equality and unused-wire pins have been checked,
 only the local symbols remain to be summed. -/
@@ -163,14 +147,8 @@ candidate cut needs one. The offsets resolve ties by the first index.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Expansion
 
-open Classical
-open Processor
-open Finset
-variable {F : Type}
-variable [Field F]
-variable {n h r d v : ℕ}
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
+open Classical Processor Finset
+variable {F : Type} [Field F] {n h r d v : ℕ} (A : Expansion F n h) (hn : 2 ≤ n)
 
 private theorem first_iff (s : Fin n → ℕ) (i : Fin n) :
     i = first hn s ↔ ∀ j, s i < s j + if i ≤ j then 1 else 0 := by
@@ -266,10 +244,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Expansion
 open Classical
-variable {F : Type}
-variable [Field F]
-variable {n r d h : ℕ}
-variable (A : Expansion F n h)
+variable {F : Type} [Field F] {n r d h : ℕ} (A : Expansion F n h)
 
 private theorem class_card (r : ℕ) : Fintype.card (Class r) = r ^ 3 := by simp [Class]; ring
 
@@ -468,13 +443,8 @@ The extra branch uses the all-zero broadcast.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Expansion
 
-variable {F : Type}
-variable [Field F]
-variable {n h : ℕ}
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
-variable (N r d b : ℕ)
-variable (hb : Nat.clog 2 n + r ^ 3 * Fintype.card A.I *
+variable {F : Type} [Field F] {n h : ℕ} (A : Expansion F n h) (hn : 2 ≤ n)
+  (N r d b : ℕ) (hb : Nat.clog 2 n + r ^ 3 * Fintype.card A.I *
     Nat.clog 2 (Fintype.card (Packet n r d) + 1) + 1 ≤ b)
 
 def stamp (i : Fin n) (z : Fin b → Bool) : Prop :=
@@ -515,17 +485,9 @@ end OAI.LinearAlgebra.MatrixExponent.Diagonal.Expansion
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Controller
 
 open Diagonal
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {N l d B n r h : ℕ}
-variable {P : Format N l d n r h}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable {M : Bank (Fin n)}
-variable (C : Controller P A hn M B)
-variable (i : Fin (3 * r))
-variable (c : M.Bits F → Bool)
+variable {F : Type} [Field F] [Fintype F] {N l d B n r h : ℕ}
+  {P : Format N l d n r h} {A : Expansion F n h} {hn : 2 ≤ n} {M : Bank (Fin n)}
+  (C : Controller P A hn M B) (i : Fin (3 * r)) (c : M.Bits F → Bool)
 
 theorem site_infeasible (R : P.Reports A hn B) (y : Fin (N / 4) → Bool)
     (hf : ¬ A.feasible hn R.val) : C.site i c R y = 0 := by
@@ -564,11 +526,8 @@ A separate all-zero case realizes the unit branch.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Controller
 
-open Diagonal
-open Classical
-open Install
-variable {F : Type}
-variable [Field F]
+open Diagonal Classical Install
+variable {F : Type} [Field F]
 
 private theorem pin_net {I J : Type} [Fintype I] [Fintype J] (a : J → I) :
     Weight F (fun x => if ∀ j, x (a j) = false then 1 else 0)
@@ -580,13 +539,9 @@ private theorem pin_net {I J : Type} [Fintype I] [Fintype J] (a : J → I) :
     simp only [Function.comp_apply, decide_eq_true_eq, ← Bool.not_eq_true, ← not_exists, ite_not]
   · simp; omega
 
-variable [Fintype F]
-variable {N l d B n r h g m : ℕ}
-variable {P : Format N l d n r h}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable {M : Bank (Fin n)}
-variable (C : Controller P A hn M B)
+variable [Fintype F] {N l d B n r h g m : ℕ}
+  {P : Format N l d n r h} {A : Expansion F n h} {hn : 2 ≤ n} {M : Bank (Fin n)}
+  (C : Controller P A hn M B)
 
 private abbrev Input (N l : ℕ) := Machine.Ports N l l → Bool
 private abbrev Header (n : ℕ) := Unit ⊕ Fin (Nat.clog 2 n)
@@ -753,13 +708,9 @@ the diagonal processor to a size estimate for that controller.
 -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
-open Diagonal
-open Machine
-open Filter
+open Diagonal Machine Filter
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
+variable {F : Type} [Field F] [Fintype F]
 
 /-- The controller carries out the report and wiring operations around
 a fixed-size bank of template interpreters. -/
@@ -851,12 +802,8 @@ and handles malformed broadcasts and the separate unit branch.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
 
-open Diagonal
-open Filter
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {n h : ℕ}
+open Diagonal Filter
+variable {F : Type} [Field F] [Fintype F] {n h : ℕ}
 
 private theorem packet_count (w n C h : ℕ) (hn : 2 ≤ n) (hw : 12 * C + 8 ≤ w) :
     let N := 2 ^ w

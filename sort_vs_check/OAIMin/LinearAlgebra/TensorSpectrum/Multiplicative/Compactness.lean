@@ -1,5 +1,5 @@
-import OAIMin.LinearAlgebra.TensorSpectrum.Multiplicative.Projective
 import Mathlib.Tactic.Linarith
+import OAIMin.LinearAlgebra.TensorSpectrum.Multiplicative.Projective
 
 /-!
 # Compactness for approximate projective eigenstates
@@ -13,8 +13,7 @@ namespace OAI.LinearAlgebra.TensorSpectrum
 
 open Set
 
-variable {S : Type*}
-variable [CommMonoidWithZero S]
+variable {S : Type*} [CommMonoidWithZero S]
 
 private theorem finite_positive_lower_bound (F : Finset {ε : ℝ // 0 < ε}) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ ε ∈ F, δ ≤ ε.val := by

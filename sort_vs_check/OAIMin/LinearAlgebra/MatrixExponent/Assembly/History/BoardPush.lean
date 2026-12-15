@@ -1,9 +1,3 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Reads
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Group.ChildPaths
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Compute
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Guard
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Length
 
 /-!
@@ -28,8 +22,7 @@ abbrev incoming (m d a n k : ℕ) (A : Format) :=
   Format.pair (.vec (m + (n + 1)) .bit) (.pair .bit
     (.pair (.vec m (mask d n k)) (Fmt.groups m d a (.vec (radius d) A))))
 
-variable {m d a n k : ℕ}
-variable {A : Format}
+variable {m d a n k : ℕ} {A : Format}
 
 def tile (x : (incoming m d a n k A).obj) (v : B (m + (n + 1))) (b : B a) : (word d a n k A).obj :=
   let p := Match.rowIndex m (n + 1) v
@@ -63,11 +56,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Window.Tile
 open Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {u m d a n k : ℕ}
-variable {A H : Format}
-variable {L : Set (Table F)}
+variable {F : Type} [Field F] {u m d a n k : ℕ} {A H : Format} {L : Set (Table F)}
 
 theorem project_const {f : A.obj → H.obj}
     (hf : ∀ i, (∃ j, ∀ x, H.code (f x) i = A.code x j) ∨ ∃ b, ∀ x, H.code (f x) i = b) :
@@ -135,32 +124,18 @@ def bankCost (m d a n k : ℕ) (A : Format) (v N t : ℕ) :=
   24 * (raw m d a n k A).width +
     4 * (2 ^ m * (100 + (m + 2 ^ radius d)) ^ 20 + 2 ^ (m + (n + 1)) * (100 + t) ^ 40) + 9 * readCost m d v N
 
-variable {F : Type}
-variable [Field F]
-variable {u m d a n k v N t : ℕ}
-variable {L : Set (Table F)}
-variable {A H : Format}
+variable {F : Type} [Field F] {u m d a n k v N t : ℕ} {L : Set (Table F)} {A H : Format}
 
 def fill (x : (raw m d a n k A).obj) : (incoming m d a n k A).obj :=
   bank x.1 x.2.1 x.2.2.1 x.2.2.2
 
-variable {I : Type*}
-variable (hu : 3 ≤ u)
-variable (ht : Access F u L (m + d) v N)
-variable (cap : 2 ^ a * (Walks 8 d A).width ≤ v)
-variable (hm : m + (n + 1) ≤ t)
-variable (hq : 2 ^ (radius d + (n + 1)) ≤ t)
-variable (hk : 2 ^ k ≤ t)
-variable (X : I → (raw m d a n k A).obj)
-variable (recip : ∀ i, Fmt.Reciprocal (.vec a A) (X i).2.2.2)
+variable {I : Type*} (hu : 3 ≤ u) (ht : Access F u L (m + d) v N)
+    (cap : 2 ^ a * (Walks 8 d A).width ≤ v)
+    (hm : m + (n + 1) ≤ t) (hq : 2 ^ (radius d + (n + 1)) ≤ t) (hk : 2 ^ k ≤ t)
+    (X : I → (raw m d a n k A).obj)
+    (recip : ∀ i, Fmt.Reciprocal (.vec a A) (X i).2.2.2)
 
-include hu
-include ht
-include cap
-include hm
-include hq
-include hk
-include recip
+include hu ht cap hm hq hk recip
 
 theorem bank_net :
     Computes F u L (raw m d a n k A) (incoming m d a n k A) X (fill ∘ X) (fun _ => 1)
@@ -229,9 +204,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Window
 
 open Coloring
 
-variable {V W X : Type}
-variable {A : Format}
-variable {d h e ℓ a m m' k t r : ℕ}
+variable {V W X : Type} {A : Format} {d h e ℓ a m m' k t r : ℕ}
 
 /-- The group coordinate stays fixed along each walk. The record
 decoders are common to all host names and both environments. -/
@@ -243,17 +216,10 @@ structure View (α : Env V X d h e ℓ) (loc : V ↪ B m × B a) (T : (Fmt.group
   recv : ∀ v, α.recv v = R ((T (loc v).1).2 (loc v).2)
   extra : ∀ v, α.extra v = Z ((T (loc v).1).2 (loc v).2)
 
-variable {α : Env V X d h e ℓ}
-variable {β : Env W X d h e ℓ}
-variable {loc : V ↪ B m × B a}
-variable {loc' : W ↪ B m' × B a}
-variable {T : (Fmt.groups m d a A).obj}
-variable {T' : (Fmt.groups m' d a A).obj}
-variable {D : A.obj → (Match.Input d h e e ℓ).obj}
-variable {R : A.obj → B h → B e → Option (B d)}
-variable {Z : A.obj → X}
-variable (H : View α loc T D R Z)
-variable (H' : View β loc' T' D R Z)
+variable {α : Env V X d h e ℓ} {β : Env W X d h e ℓ} {loc : V ↪ B m × B a} {loc' : W ↪ B m' × B a}
+  {T : (Fmt.groups m d a A).obj} {T' : (Fmt.groups m' d a A).obj}
+  {D : A.obj → (Match.Input d h e e ℓ).obj} {R : A.obj → B h → B e → Option (B d)} {Z : A.obj → X}
+  (H : View α loc T D R Z) (H' : View β loc' T' D R Z)
 
 include H in
 theorem View.node (p : List (B d)) :
@@ -262,14 +228,11 @@ theorem View.node (p : List (B d)) :
   | nil => rfl
   | cons j p ih => rw [show α.node (j :: p) = α.nav (α.node p) j from rfl, H.nav, ih]; rfl
 
-variable {b : (Neighborhood.Rows (m + t) k).obj}
-variable {b' : (Neighborhood.Rows (m' + t) k).obj}
-variable (hmask : Child.mask (Neighborhood.walks r (fun v => (T v).1)) b (loc α.root).1 =
+variable {b : (Neighborhood.Rows (m + t) k).obj} {b' : (Neighborhood.Rows (m' + t) k).obj}
+  (hmask : Child.mask (Neighborhood.walks r (fun v => (T v).1)) b (loc α.root).1 =
     Child.mask (Neighborhood.walks r (fun v => (T' v).1)) b' (loc' β.root).1)
 
-include H
-include H'
-include hmask
+include H H' hmask
 
 theorem View.index_agree {v v' : V} {w w' : W} (hv : Related α β r v w)
     (hv' : Related α β r v' w') (i j : B t) :
@@ -310,12 +273,9 @@ labels, with no long host name in a block record.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Window
-open Coloring
-open Packing
+open Coloring Packing
 
-variable {F : Type}
-variable (S : Scheme F)
-variable (a n b : ℕ)
+variable {F : Type} (S : Scheme F) (a n b : ℕ)
 
 abbrev Tags := Format.vec S.m (.vec a (.vec n (.addr (n + 1))))
 abbrev Fields := Format.pair S.format
@@ -360,9 +320,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Window
 open Coloring
 open scoped Classical
 
-variable {F : Type}
-variable (S : Scheme F)
-variable (a n b : ℕ)
+variable {F : Type} (S : Scheme F) (a n b : ℕ)
 
 abbrev Outgoing := Format.vec S.e (.pair .bit (.pair (.addr S.d) (.addr S.e)))
 abbrev LabelSet := Format.vec a (.vec n (.addr (n + 1)))
@@ -376,10 +334,7 @@ def collectCost (v N p : ℕ) :=
   gatherCost S.m S.d v N + 100 * ((Fields S a n b).width + (Fmt.groups S.m S.d a (Source S n b)).width)
     + 2 ^ S.m * 2 ^ a * 2 ^ n * p
 
-variable [Field F]
-variable {u v N p : ℕ}
-variable {L : Set (Table F)}
-variable {I : Type*}
+variable [Field F] {u v N p : ℕ} {L : Set (Table F)} {I : Type*}
 
 /-- The arbitrary function in the hypothesis is evaluated on one old
 pattern code, independently of the number of hosts and blocks. -/
@@ -456,20 +411,12 @@ The state supplies the chosen grouping, color and selectors.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Coloring
-open Packing
-open Window
+open Coloring Packing Window
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k b : ℕ}
-variable {B' : ℝ}
-variable (u : State S P a h z Δ D k B')
-variable (order : B a → B (h - a) → B S.h)
-variable (x : (Fields S a (h - a) b).obj)
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k b : ℕ} {B' : ℝ}
+  (u : State S P a h z Δ D k B')
+  (order : B a → B (h - a) → B S.h) (x : (Fields S a (h - a) b).obj)
 
 structure Supplied : Prop where
   old : x.1 = u.r
@@ -480,8 +427,7 @@ structure Supplied : Prop where
   color : ∀ i, x.2.2.1 i = decide (thick u.m.color ((cellIndex _).symm i))
   choice : ∀ v i, Branches.read P (x.2.2.2 (u.p.placeGroup a v, i)) = u.selector (v, i)
 
-variable {u order x}
-variable (hs : u.Supplied order x)
+variable {u order x} (hs : u.Supplied order x)
 include hs
 
 theorem Supplied.navigate (v : u.G.V) (j : B S.d) :
@@ -524,18 +470,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Coloring
-open Packing
-open Window
+open Coloring Packing Window
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k b : ℕ}
-variable {B' : ℝ}
-variable (u : State S P a h z Δ D k B')
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k b : ℕ} {B' : ℝ}
+  (u : State S P a h z Δ D k B')
 
 /-- A parent-group record may include additional counters along with
 the source packet. The last field allows the long host names to be
@@ -548,11 +487,8 @@ structure Board (d : ℕ) (A : Format) (read : A.obj → (Source S (h - a) b).ob
   view : Window.View u.env (u.p.placeGroup a) parent
     (matching S ∘ read) (receiving S ∘ read) (detail S P ∘ read)
 
-variable {u}
-variable {v : State S P a h z Δ D k B'}
-variable {d : ℕ}
-variable {A : Format}
-variable {read : A.obj → (Source S (h - a) b).obj}
+variable {u} {v : State S P a h z Δ D k B'} {d : ℕ} {A : Format}
+  {read : A.obj → (Source S (h - a) b).obj}
 
 namespace Board
 variable (p : u.Board d A read)
@@ -570,8 +506,7 @@ private theorem look_eq :
       (reads 8 p.parent (u.p.host u.v.1.1)).2 (cellIndex a u.v.1.2)) :=
   Tile.tile_at p.tape (u.p.placeGroup a u.v.1) (intervalCode _ u.v.2)
 
-variable {p}
-variable {q : v.Board d A read}
+variable {p} {q : v.Board d A read}
 
 theorem agrees (he : p.look = q.look) : u.Same v 8 ∧ u.v.1.2 = v.v.1.2 := by
   rw [look_eq, look_eq] at he
@@ -599,35 +534,20 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State.Board
-open Coloring
-open Packing
-open History
-open Window
+open Coloring Packing History Window
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k b : ℕ}
-variable {B' : ℝ}
-variable {u : State S P a h z Δ D k B'}
-variable {d : ℕ}
-variable {A : Format}
-variable {read : A.obj → (Source S (h - a) b).obj}
-variable (p : u.Board d A read)
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k b : ℕ} {B' : ℝ}
+  {u : State S P a h z Δ D k B'} {d : ℕ} {A : Format}
+  {read : A.obj → (Source S (h - a) b).obj}
+  (p : u.Board d A read)
 
 def recenter (v : Site (u.G.V × Cell a) (h - a)) : (u.recenter v).Board d A read :=
   ⟨p.parent, p.child, p.live, p.self, ⟨p.view.nav, p.view.data, p.view.recv, p.view.extra⟩⟩
 
 def Live : Prop := ∀ i, p.live i = true ↔ i ∈ Set.range (Child.host u.p.host (h - a))
 
-variable {hz : 0 < z}
-variable {e : ℕ}
-variable (M : Book S P z hz)
-variable (room : u.Room e)
-variable (cap : ℕ)
-variable (le : Δ ≤ D)
+variable {hz : 0 < z} {e : ℕ} (M : Book S P z hz) (room : u.Room e) (cap : ℕ) (le : Δ ≤ D)
 
 abbrev assign : u.Assignment le (M.scheme (S.m + ((h - a) + 1)) d a e cap) :=
   let address := Child.host u.p.host (h - a)
@@ -656,19 +576,11 @@ occurrence, counting each host once even if several walks reach it.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Coloring
-open Packing
-open Window
-open Finset
+open Coloring Packing Window Finset
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k b : ℕ}
-variable {B' : ℝ}
-variable {u v : State S P a h z Δ D k B'}
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k b : ℕ} {B' : ℝ}
+    {u v : State S P a h z Δ D k B'}
 
 theorem Same.route_iff (e : u.Same v 8) {i : u.H.V} {j : v.H.V}
     (hr : Related u.env v.env 2 i j) (t : Cell (h - a)) :
@@ -686,11 +598,8 @@ theorem Same.route_iff (e : u.Same v 8) {i : u.H.V} {j : v.H.V}
   simpa only [u.c.site.injective.eq_iff, v.c.site.injective.eq_iff] using w.identical move center
 
 namespace Board
-variable {d : ℕ}
-variable {A : Format}
-variable {read : A.obj → (Source S (h - a) b).obj}
-variable {p : u.Board d A read}
-variable {q : v.Board d A read}
+variable {d : ℕ} {A : Format} {read : A.obj → (Source S (h - a) b).obj}
+    {p : u.Board d A read} {q : v.Board d A read}
 
 /-- Agreement preserves the complete parent record, including any counters
 in addition to the fields consumed by the history decoder. -/
@@ -757,33 +666,16 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State.Board
-open Coloring
-open Packing
-open History
-open Window
+open Coloring Packing History Window
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k b : ℕ}
-variable {B' : ℝ}
-variable {d : ℕ}
-variable {A : Format}
-variable {read : A.obj → (Source S (h - a) b).obj}
-variable {hz : 0 < z}
-variable {e : ℕ}
-variable (M : Book S P z hz)
-variable (cap : ℕ)
-variable (le : Δ ≤ D)
-variable {I : Type*}
-variable (U : I → State S P a h z Δ D k B')
-variable (board : ∀ i, (U i).Board d A read)
-variable (room : ∀ i, (U i).Room e)
-variable {Y : Type}
-variable (blank : Y)
-variable (post : I → B (S.m + ((h - a) + 1)) → B a → (Post.record d e M.d (.addr cap)).obj → Y)
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k b : ℕ} {B' : ℝ}
+  {d : ℕ} {A : Format} {read : A.obj → (Source S (h - a) b).obj}
+  {hz : 0 < z} {e : ℕ} (M : Book S P z hz) (cap : ℕ) (le : Δ ≤ D)
+  {I : Type*} (U : I → State S P a h z Δ D k B')
+  (board : ∀ i, (U i).Board d A read) (room : ∀ i, (U i).Room e)
+  {Y : Type} (blank : Y)
+  (post : I → B (S.m + ((h - a) + 1)) → B a → (Post.record d e M.d (.addr cap)).obj → Y)
 
 theorem print_table (live : ∀ i, (board i).Live)
     (agree : ∀ i j t u, ((board i).recenter t).look = ((board j).recenter u).look →
@@ -831,38 +723,21 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State.Board
-open Coloring
-open Packing
-open History
-open Window
+open Coloring Packing History Window
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k b : ℕ}
-variable {B' : ℝ}
-variable {u : State S P a h z Δ D k B'}
-variable {d : ℕ}
-variable {A : Format}
-variable {read : A.obj → (Source S (h - a) b).obj}
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k b : ℕ} {B' : ℝ}
+  {u : State S P a h z Δ D k B'} {d : ℕ} {A : Format}
+  {read : A.obj → (Source S (h - a) b).obj}
 
 def raw (p : u.Board d A read) : (Tile.raw S.m S.d a (h - a) d A).obj :=
   (p.live, u.col, p.child, p.parent)
 
-variable {hz : 0 < z}
-variable {e : ℕ}
-variable (M : Book S P z hz)
-variable (cap : ℕ)
-variable (le : Δ ≤ D)
-variable {I : Type*}
-variable (U : I → State S P a h z Δ D k B')
-variable (board : ∀ i, (U i).Board d A read)
-variable (room : ∀ i, (U i).Room e)
-variable (Y : Format)
-variable (blank : Y.obj)
-variable (post : I → B (S.m + ((h - a) + 1)) → B a → (Post.record d e M.d (.addr cap)).obj → Y.obj)
+variable {hz : 0 < z} {e : ℕ} (M : Book S P z hz) (cap : ℕ) (le : Δ ≤ D)
+    {I : Type*} (U : I → State S P a h z Δ D k B')
+    (board : ∀ i, (U i).Board d A read) (room : ∀ i, (U i).Room e)
+    (Y : Format) (blank : Y.obj)
+    (post : I → B (S.m + ((h - a) + 1)) → B a → (Post.record d e M.d (.addr cap)).obj → Y.obj)
 
 /-- The table is fixed for the entire family, before choosing the
 routing bound or admissible dictionary. -/

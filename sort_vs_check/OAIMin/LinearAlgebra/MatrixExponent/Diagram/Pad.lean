@@ -1,33 +1,14 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Basic
 import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Input
 import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Seats
 import OAIMin.LinearAlgebra.MatrixExponent.Tagged.ColumnNetwork
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Replacement
-
-section
-/-! # Removing scalar stations from a diagram -/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Diagram
-
-variable {F : Type}
-variable {a b : Wire}
-variable (G : Diagram F a b)
-
-end OAI.LinearAlgebra.MatrixExponent.Diagram
-end
 
 /-! # Independent copies of a directed network -/
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagram
-open Classical
-open Diagonal
+open Classical Diagonal
 
-variable {F I : Type}
-variable {n : ℕ}
-variable {a b : Wire}
-variable (G : Diagram F a b)
-variable (c : I ≃ Fin n)
+variable {F I : Type} {n : ℕ} {a b : Wire} (G : Diagram F a b) (c : I ≃ Fin n)
 
 private def collect (Z : G.V → Type) : (Σ q : I × G.V, Z q.2) ≃ I × (Σ v, Z v) where
   toFun q := (q.1.1, ⟨q.1.2, q.2⟩)
@@ -111,17 +92,14 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent
 
-variable {F : Type}
-variable [Field F]
+variable {F : Type} [Field F]
 
 def DWide (F : Type) [Field F] (u : ℕ) (L : Set (Table F))
     (a b : Wire) (f : Val a → Val b) (m : ℕ) : Prop :=
   ∃ s ≤ m, Wide F u L a b (fun x y => if f x = y then 1 else 0) s
 
 namespace DWide
-variable {u m n : ℕ}
-variable {L : Set (Table F)}
-variable {a b c d : Wire}
+variable {u m n : ℕ} {L : Set (Table F)} {a b c d : Wire}
 variable {f : Val a → Val b}
 
 theorem mono (h : DWide F u L a b f m) (hv : m ≤ n) : DWide F u L a b f n :=
@@ -185,9 +163,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Diagram
 open Finset
 open scoped Classical
 
-variable {F : Type}
-variable {a b : Wire}
-variable (G : Diagram F a b)
+variable {F : Type} {a b : Wire} (G : Diagram F a b)
 
 def padWidth (R n : ℕ) : ℕ := n + if R ∣ n then 0 else R - n % R
 

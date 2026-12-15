@@ -1,23 +1,12 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Install.Weight
-import OAIMin.LinearAlgebra.MatrixExponent.Network
-import OAIMin.LinearAlgebra.MatrixExponent.Radix.WideTag
-import OAIMin.LinearAlgebra.MatrixExponent.Lookup.Defs
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Array
-import OAIMin.LinearAlgebra.MatrixExponent.Network.Dense
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.SortBack
 
 section
 /-! # Products of local weights on named bit indices -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Install.Weight
 
-variable {F I J A : Type}
-variable [Field F]
-variable [Fintype I]
-variable [Fintype J]
-variable [Fintype A]
-variable {m n : ℕ}
-variable {f : (I → Bool) → F}
+variable {F I J A : Type} [Field F] [Fintype I] [Fintype J] [Fintype A]
+  {m n : ℕ} {f : (I → Bool) → F}
 
 theorem dense (F I : Type) [Field F] [Fintype I] (f : (I → Bool) → F) :
     Weight F f (8 * 2 ^ Fintype.card I) := by
@@ -92,23 +81,6 @@ end
 
 section
 /-!
-# Peeling sparse sets
-
-Every reached target accounts for two links when links from retiring
-sources are counted twice. This remains valid for parallel links.
-Expansion therefore guarantees that at least a third of the sources retire.
--/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Install
-
-variable {n : ℕ}
-variable {g : Graph n}
-
-end OAI.LinearAlgebra.MatrixExponent.Install
-end
-
-section
-/-!
 # Deterministic sparse assignment
 
 Only the activity bits and the six selected-link bits at each candidate
@@ -124,12 +96,8 @@ variable {n : ℕ}
 def active (x : Status n → Bool) : Finset (Candidate n) :=
   Finset.univ.filter (fun i => x (i, none))
 
-variable {g : Graph n}
-variable {S : Finset (Candidate n)}
-variable {mask : Candidate n → Bool}
-variable {x : Status n → Bool}
-variable {i j : Candidate n}
-variable {k l : Fin 6}
+variable {g : Graph n} {S : Finset (Candidate n)} {mask : Candidate n → Bool}
+variable {x : Status n → Bool} {i j : Candidate n} {k l : Fin 6}
 
 @[simp] theorem mem_active : i ∈ active x ↔ x (i, none) = true := by simp [active]
 
@@ -149,18 +117,14 @@ namespace OAI.LinearAlgebra.MatrixExponent.Install
 abbrev Bus (I J : Type) := I ⊕ (I × J)
 abbrev Records (I J : Type) := Bus I J → Bool
 
-variable {I K L J : Type}
-variable [Fintype I]
-variable [Fintype K]
-variable [Fintype L]
+variable {I K L J : Type} [Fintype I] [Fintype K] [Fintype L]
 
 def marked (x : Records I J) : Finset I := Finset.univ.filter (fun i => x (.inl i))
 
 @[simp] theorem mem_marked {x : Records I J} {i : I} :
     i ∈ marked x ↔ x (.inl i) = true := by simp [marked]
 
-variable {n : ℕ}
-variable (g : Graph n)
+variable {n : ℕ} (g : Graph n)
 
 def into (i : Fin n) : Finset (Link n) :=
   (Finset.univ ×ˢ Finset.univ).filter (fun e => g e.1 e.2 = i)
@@ -171,68 +135,3 @@ def into (i : Fin n) : Finset (Link n) :=
 end OAI.LinearAlgebra.MatrixExponent.Install
 end
 
-section
-/-!
-# Oriented pairs of records
-
-Both ends of a transport carry its identifier and its data. Flipping
-the orientation bit must send each marked record to another marked
-record. Unambiguous identifiers make the matching unique.
--/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Install
-
-variable {I J K : Type}
-
-variable [Fintype I]
-variable [Fintype K]
-
-namespace Carries
-
-variable {x : Records I J}
-variable {y : Records K J}
-
-end Carries
-end OAI.LinearAlgebra.MatrixExponent.Install
-end
-
-section
-/-!
-# Hiding the tags
-
-For lists of distinct payloads, a proposed permutation has exactly one
-valid assignment of positional tags. Summing over those tags therefore
-works even over a field of positive characteristic.
--/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Install
-open Tagged
-
-variable {F : Type}
-variable [Field F]
-variable {a : Wire}
-variable {w : ℕ}
-
-end OAI.LinearAlgebra.MatrixExponent.Install
-end
-
-section
-/-!
-# Checking opposite ends of transports
-
-Compare the list of active records with the same list after reversing
-orientation. Unmarked slots receive separate addresses. This keeps all
-records distinct, so hiding positional tags introduces no multiplicities.
--/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Install
-
-variable {F J : Type}
-variable [Field F]
-variable [DecidableEq J]
-variable {w u N : ℕ}
-
-variable [Fintype J]
-
-end OAI.LinearAlgebra.MatrixExponent.Install
-end

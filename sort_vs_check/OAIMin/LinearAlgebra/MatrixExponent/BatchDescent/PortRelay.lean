@@ -1,18 +1,12 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Add
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Array
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Transform
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Header
 import OAIMin.LinearAlgebra.MatrixExponent.Install.SumOut
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Pieces
 
 section
 /-! # Exclusive prefix sums of modular addresses -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 
-open Coloring
-open Control
+open Coloring Control
 
 private def step (a : ℕ) (x : Val (.pair (word a) (word a))) :=
   (index a).symm (index a x.1 + index a x.2)
@@ -107,10 +101,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 
-variable {F A : Type}
-variable {S : Assembly.Scheme F}
-variable {r : S.format.obj}
-variable {z : ℕ}
+variable {F A : Type} {S : Assembly.Scheme F} {r : S.format.obj} {z : ℕ}
 
 /-- Each unit is one aligned interval of an exterior span. -/
 def Strips (e : A × Fin z ≃ S.exposed r) : Prop :=
@@ -142,10 +133,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 
-open Coloring
-open Control
-open Transcript
-open Install
+open Coloring Control Transcript Install
 
 private def extend (a : ℕ) : (b : ℕ) → Val (word b) → Val (word (a + b))
   | 0, _ => Lookup.bits a 0
@@ -160,8 +148,7 @@ private theorem value_extend (a b : ℕ) (x : Val (word b)) :
     rw [ih]
     rfl
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 private theorem extend_net (a b : ℕ) : DNet F (word b) (word (a + b)) (extend a b) (a + b) := by
   induction b with
@@ -200,11 +187,7 @@ theorem offsets_val {r j : ℕ} (hr : r ≤ j) (h : ℕ) (x : B h → B r) (i : 
     (offsets hr h x i).val = ∑ k ∈ Finset.univ.filter (· < i), (x k).val :=
   val_sum _ (fun k => Fin.castLE (Nat.pow_le_pow_right (by decide : 0 < 2) hr) (x k)) hi
 
-variable {F}
-variable {X Y : Type}
-variable [Fintype Y]
-variable {u m n : ℕ}
-variable {L : Set (Table F)}
+variable {F} {X Y : Type} [Fintype Y] {u m n : ℕ} {L : Set (Table F)}
 
 theorem precompute (hu : 3 ≤ u) {f : (X → Bool) → Y → Bool} {k : (Y → Bool) → F}
     (hf : BNet F f m) (hk : WideWeight F u L k n) : WideWeight F u L (k ∘ f) (4 * m + n) := by
@@ -229,18 +212,10 @@ bin. Lengths need not be divisible by the slice count.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Transcript
-open Classical
+open Transcript Classical
 
-variable {F G R L D X T P : Type}
-variable [Field F]
-variable [Fintype G]
-variable [Fintype R]
-variable [Fintype L]
-variable [Fintype D]
-variable [Fintype X]
-variable [Fintype T]
-variable [Fintype P]
+variable {F G R L D X T P : Type} [Field F] [Fintype G] [Fintype R] [Fintype L]
+    [Fintype D] [Fintype X] [Fintype T] [Fintype P]
 
 def relay (read : (D → Bool) → R → Option R) (ctrl : G → D → X ⊕ Bool)
     (src : G → R → L → X ⊕ Bool) (x : X → Bool) (g : G) (i : R) (k : L) : Bool :=
@@ -306,11 +281,8 @@ without changing the within-unit index.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 
-variable {F A : Type}
-variable {S : Assembly.Scheme F}
-variable {r : S.format.obj}
-variable {z : ℕ}
-variable (hu : ∀ i j, Parts.Uniform (pattern S r i j) z)
+variable {F A : Type} {S : Assembly.Scheme F} {r : S.format.obj} {z : ℕ}
+    (hu : ∀ i j, Parts.Uniform (pattern S r i j) z)
 
 def toOuter (x : outer S r z) (t : Fin z) : S.exposed r :=
   ⟨join S r z hu (x.val, t), x.property⟩
@@ -368,18 +340,9 @@ the blank positions. Arithmetic cannot wrap at a valid destination.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Coloring
-open Control
-open Transcript
-open Install
-open Classical
+open Coloring Control Transcript Install Classical
 
-variable {F X D T : Type}
-variable [Field F]
-variable [Fintype X]
-variable [Fintype D]
-variable [Fintype T]
-variable {w j h u r : ℕ}
+variable {F X D T : Type} [Field F] [Fintype X] [Fintype D] [Fintype T] {w j h u r : ℕ}
 
 /-- A named array of binary addresses of width `j` bits. -/
 abbrev Addresses (I : Type) [Fintype I] (j : ℕ) : Format :=
@@ -497,9 +460,7 @@ section
 /-! # Binary addresses of consecutive port headers -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.PackRows
-open Coloring
-open Install
-open Control
+open Coloring Install Control
 
 private def clearLow (a : ℕ) : (r : ℕ) → Val (word (a + r)) → Val (word (a + r))
   | 0, x => x
@@ -519,8 +480,7 @@ private theorem clear_val (a r : ℕ) (x : Val (word (a + r))) :
     rw [ih]
     ring
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 private theorem clear_net (a r : ℕ) :
     DNet F (word (a + r)) (word (a + r)) (clearLow a r) (a + r) := by
@@ -597,12 +557,9 @@ modular wraparound in both address calculations.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.PackRows
 
-open Coloring
-open Transcript
-open Classical
+open Coloring Transcript Classical
 
-variable {X D L : Type}
-variable {h j w u r K m d cap : ℕ}
+variable {X D L : Type} {h j w u r K m d cap : ℕ}
 
 private def addressName {v : ℕ} (hk : K * v ≤ 2 ^ j) : Fin K × Fin v ↪ B j :=
   finProdFinEquiv.toEmbedding.trans (Fin.castLEEmb hk)
@@ -623,10 +580,7 @@ private theorem length_bounds (l : Inventory (2 ^ h) m d) (hs : ∀ i, size (l i
     simp only [he]
     rfl
 
-variable (F : Type)
-variable [Field F]
-variable [Fintype X]
-variable [Fintype D]
+variable (F : Type) [Field F] [Fintype X] [Fintype D]
 
 theorem anchor_scatter (len : (D → Bool) → ℕ) (src : B h → D → X ⊕ Bool)
     (dst : Anchor (2 ^ r) K → D → X ⊕ Bool) (used : Anchor (2 ^ r) K → X ⊕ Bool)
@@ -705,15 +659,9 @@ so summing over this intermediate tape has multiplicity one.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.PackRows
-open Classical
-open Transcript
-open Coloring
+open Classical Transcript Coloring
 
-variable {F X Y : Type}
-variable [Field F]
-variable [Fintype X]
-variable [Fintype Y]
-variable {m n cap : ℕ}
+variable {F X Y : Type} [Field F] [Fintype X] [Fintype Y] {m n cap : ℕ}
 
 /-- Hide a witness tape that is uniquely determined on valid inputs. -/
 theorem hide_unique {G : Set (Table F)} (hu : 3 ≤ cap) {f k : (X ⊕ Y → Bool) → F}
@@ -731,8 +679,7 @@ theorem hide_unique {G : Set (Table F)} (hu : 3 ≤ cap) {f k : (X ⊕ Y → Boo
   intro x y h
   simp [weightedSum, jobs, h, ite_mul]
 
-variable {Z D L T P : Type}
-variable {h r K d u j w : ℕ}
+variable {Z D L T P : Type} {h r K d u j w : ℕ}
 abbrev RelayRead (L : Type) (r : ℕ) := (L → Bool) → Fin (2 * 2 ^ r) → Option (Fin (2 * 2 ^ r))
 
 def delivered (e : B h × Fin d ↪ Address (2 ^ r) K)

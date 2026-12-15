@@ -13,9 +13,7 @@ namespace OAI.LinearAlgebra.TensorSpectrum
 
 open Set
 
-variable {S : Type*}
-variable [CommSemiring S]
-variable [PartialOrder S]
+variable {S : Type*} [CommSemiring S] [PartialOrder S]
 
 theorem state_one_le {T : S} {k : ℕ} {f : S → ℝ}
     (hf : f ∈ stateSet T k) (hunit : ∀ z : S, z ≠ 0 → 1 ≤ z)

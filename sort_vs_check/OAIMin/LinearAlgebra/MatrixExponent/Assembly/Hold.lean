@@ -1,12 +1,4 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Select
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Add
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.VectorSort
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Serial
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Matching
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Match.Reciprocal
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Compute
 
 section
 /-!
@@ -51,12 +43,8 @@ open Coloring
 open scoped Classical
 
 universe v
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {X Y : Snapshot.{v} F x y}
-variable {u s : ℕ}
-variable {L : Set (Table F)}
+variable {F : Type} [Field F] {x y : Wire}
+  {X Y : Snapshot.{v} F x y} {u s : ℕ} {L : Set (Table F)}
 
 def Snapshot.hold (X : Snapshot.{v} F x y) (D : Format) (f : Val x → Val y → D.obj) :
     Snapshot.{v} F x y where
@@ -123,37 +111,12 @@ theorem Transforms.public_end (h : Transforms F u L X Y s) {m : ℕ} (hu : 3 ≤
 end OAI.LinearAlgebra.MatrixExponent.Assembly
 end
 
-section
-/-! Parallel binary search on a vector of sorted addresses. -/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Intervals
-open Coloring
-noncomputable section
-variable (F : Type)
-variable [Field F]
-variable {h k t : ℕ}
-
-end
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Intervals
-end
-
 /-!
 # Computing the status masks for a frozen core
 
 Read the status of each neighbor once, then duplicate the short
 mask at each block. The label serialization only permutes bits.
 -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme
-open Coloring
-
-variable {F : Type}
-variable [Field F]
-variable (S : Scheme F)
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme
-end
 
 /-!
 # Deterministic grouping and coloring
@@ -165,14 +128,10 @@ host positions have score zero.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-open Packing
-open Coloring
-open Finset
+open Packing Coloring Finset
 open scoped Classical
 
-variable {X : Type}
-variable [Fintype X]
-variable {b k d : ℕ}
+variable {X : Type} [Fintype X] {b k d : ℕ}
 
 def ballots (f : X ↪ B b) (s : B k → X → B d) (i : B k) (j : B b) :=
   Function.extend f (s i) (fun _ => 0) j
@@ -190,22 +149,10 @@ def colorIndex (k : ℕ) : B (k + 1) ≃ Color k :=
 
 namespace Scheme.Posting
 
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u h : ℕ}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {G : HostNet F L h u}
-variable (p : S.Posting r G)
-variable (hu : 0 < u)
-variable (a : ℕ)
-variable (ha : a ≤ h)
-variable {Δ D k : ℕ}
-variable {B' : ℝ}
-variable (g : Grouping (inGroup a G.N) (inGroup a G.C) Δ D k B' (G.regroup a ha).load)
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {u h : ℕ}
+  {S : Scheme F} {r : S.format.obj} {G : HostNet F L h u}
+  (p : S.Posting r G) (hu : 0 < u) (a : ℕ) (ha : a ≤ h) {Δ D k : ℕ} {B' : ℝ}
+  (g : Grouping (inGroup a G.N) (inGroup a G.C) Δ D k B' (G.regroup a ha).load)
 
 def colorScore (c : B (h - a + 1)) (v : G.V × Cell a) : B (h - a + S.e + 1) :=
   let row := Match.rows (p.records a ha g (colorIndex _ c) v)
@@ -243,33 +190,7 @@ end
 
 /-! The bucket ordinal is the occurrence rank in the vector of dyadic levels. -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.PackRank
-
-open Coloring
-variable {h k V l : ℕ}
-
-def code (x : B k) : B k :=
-  ⟨Nat.clog 2 x.val, (Nat.clog_le_of_le_pow x.isLt.le).trans_lt Nat.lt_two_pow_self⟩
-
-def assign (x : B h → B k) (i : B h) := (code (x i), groupRank (code ∘ x) i)
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.PackRank
-end
-
 /-! Near-linear circuit for assigning the ordered slots of a payload bank. -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.PackRank
-open Coloring
-
-variable {k : ℕ}
-
-variable (F : Type)
-variable [Field F]
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.PackRank
-end
 
 /-!
 # Distributing host records to dyadic slots
@@ -279,43 +200,7 @@ come first, in increasing input order. Replace all inactive rows
 by the padding value and retain the physical bucket's prefix.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Redistribute
-
-open Coloring
-open Transcript
-
-variable {m w V k : ℕ}
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Redistribute
-end
-
 /-! Only the address metadata passes through comparison sorting. -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Redistribute
-open Coloring
-open scoped Classical
-
-variable (F : Type)
-variable [Field F]
-variable {m w : ℕ}
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Redistribute
-end
 
 /-! Each level uses a single controlled exchange of whole records. -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Redistribute
-open Coloring
-open Transcript
-open scoped Classical
-
-variable {F : Type}
-variable [Field F]
-variable {m w V k u v c : ℕ}
-variable {L : Set (Table F)}
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Redistribute
-end

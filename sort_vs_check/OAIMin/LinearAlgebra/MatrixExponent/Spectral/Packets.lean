@@ -11,8 +11,7 @@ a summand, a permitted pair receives a whole number of width-`z` bundles.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
 
-variable (K : Type)
-variable [Field K]
+variable (K : Type) [Field K]
 
 private theorem expand_profile {S I J : Type} [Fintype S] [DecidableEq S] [Nonempty S]
     [Fintype I] [Fintype J] (A : I → S × S) (hA : ∀ i, (A i).1 ≠ (A i).2)

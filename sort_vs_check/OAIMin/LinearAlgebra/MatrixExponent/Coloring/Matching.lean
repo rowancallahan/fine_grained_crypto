@@ -1,4 +1,3 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Shift
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Logic.Equiv.Fin.Basic
 
@@ -19,9 +18,6 @@ variable {h k : ℕ}
 def halves (h : ℕ) : Fin (2 ^ h) ⊕ Fin (2 ^ h) ≃ Fin (2 ^ (h + 1)) :=
   finSumFinEquiv.trans (finCongr (by rw [pow_succ, mul_two]))
 
-variable {S : Finset (Fin (2 ^ k))}
-variable {d : ℕ}
-variable {L R : Fin (2 ^ h) → Fin (2 ^ k)}
-variable {x : Fin (2 ^ h) → Bool}
+variable {S : Finset (Fin (2 ^ k))} {d : ℕ} {L R : Fin (2 ^ h) → Fin (2 ^ k)} {x : Fin (2 ^ h) → Bool}
 
 end OAI.LinearAlgebra.MatrixExponent.Coloring

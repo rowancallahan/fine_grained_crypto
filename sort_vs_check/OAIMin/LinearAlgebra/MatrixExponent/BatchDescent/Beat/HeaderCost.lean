@@ -1,32 +1,13 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Issue
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Sweep
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Length
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Phase.ResetRate
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Sweep
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.TraceNet
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.One
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Network
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Transform
 
 /-! # A common description for all branches of one wire-saving step -/
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
-open Packing
-open Assembly
-open Assembly.History
+open Packing Assembly Assembly.History
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable (P : Gadget F)
-variable (S : Setup F x y)
-variable (T : Template F)
-variable (z : ℕ)
-variable (hz : 0 < z)
-variable (Δ : ℕ)
-variable (R : Budget)
-variable (a : ℕ)
+variable {F : Type} [Field F] {x y : Wire} (P : Gadget F)
+  (S : Setup F x y) (T : Template F) (z : ℕ) (hz : 0 < z) (Δ : ℕ) (R : Budget) (a : ℕ)
 
 def k := Nat.clog 2 (256 * (coreBins Δ + 1))
 def b := Nat.clog 2 (Fintype.card (Branches.Tag P))
@@ -63,20 +44,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
-open Packing
-open Assembly
-open Coloring
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable (P : Gadget F)
-variable (S : Setup F x y)
-variable (T : Template F)
-variable (z : ℕ)
-variable (hz : 0 < z)
-variable (Δ : ℕ)
-variable (R : Budget)
-variable (r : ℕ)
+open Packing Assembly Coloring
+variable {F : Type} [Field F] {x y : Wire} (P : Gadget F)
+  (S : Setup F x y) (T : Template F) (z : ℕ) (hz : 0 < z) (Δ : ℕ) (R : Budget) (r : ℕ)
 
 local notation "a" => (T.scheme.h - r)
 local notation "n" => (T.scheme.h - a)
@@ -126,21 +96,13 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
-open Assembly
-open Packing
-open Phase
-open Phase.Case
+open Assembly Packing Phase Phase.Case
 
-variable {F : Type}
-variable [Field F]
-variable (b d : ℕ)
-variable {j v : Case F b d → ℕ}
-variable (hj : Short (fun i => 2 ^ (j i)))
-variable (hv : Case.Row v)
+variable {F : Type} [Field F] (b d : ℕ)
+  {j v : Case F b d → ℕ} (hj : Short (fun i => 2 ^ (j i))) (hv : Case.Row v)
 local notation "I" => Case F b d
 
-include hj
-include hv
+include hj hv
 
 private theorem packet_bound : Cost (fun i : I => 2 ^ (i.m + j i) * (i.m + j i + v i + 1)) :=
   Row.expand (((Long.row (hosts.add hj.long.of_exp)).add hv).add (long_const 1).row) hj
@@ -166,21 +128,12 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
-open Packing
-open Assembly
+open Packing Assembly
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {P : Gadget F}
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {z Δ : ℕ}
-variable {R : Budget}
-variable {w r d K : ℕ}
-variable {σ : ℝ}
-variable (h : Phase.Input S T R w r P.b (P.b * z) z d K σ)
+variable {F : Type} [Field F] {x y : Wire} {P : Gadget F}
+  {S : Setup F x y} {T : Template F} {z Δ : ℕ} {R : Budget} {w r d K : ℕ} {σ : ℝ}
+  (h : Phase.Input S T R w r P.b (P.b * z) z d K σ)
 
 local notation "a" => (T.scheme.h - r)
 local notation "C" => degreeBound S T Δ
@@ -258,22 +211,12 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
-open Packing
-open Assembly
-open Coloring
+open Packing Assembly Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {P : Gadget F}
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {z Δ : ℕ}
-variable {R : Budget}
-variable {w r d K : ℕ}
-variable {σ : ℝ}
-variable (h : Phase.Input S T R w r P.b (P.b * z) z d K σ)
+variable {F : Type} [Field F] {x y : Wire} {P : Gadget F}
+  {S : Setup F x y} {T : Template F} {z Δ : ℕ} {R : Budget} {w r d K : ℕ} {σ : ℝ}
+  (h : Phase.Input S T R w r P.b (P.b * z) z d K σ)
 
 local notation "a" => (T.scheme.h - r)
 local notation "C" => degreeBound S T Δ
@@ -296,9 +239,7 @@ theorem three : 3 ≤ scale h Δ := (Nat.le_add_right ..).trans (Nat.le_add_righ
 theorem fits : arity P S T z h.vpos Δ R r ≤ scale h Δ :=
   (Nat.le_add_left ..).trans (Nat.le_add_right ..)
 
-variable (gate : Table F)
-variable (hk : 2 ^ (k Δ) ≤ K)
-variable (hd : d + 1 ≤ K)
+variable (gate : Table F) (hk : 2 ^ (k Δ) ≤ K) (hd : d + 1 ≤ K)
 
 include hk hd in
 theorem access (v : ℕ) : Access F (scale h Δ) (allowed h Δ gate) j v (accessCost j v) ∧
@@ -362,18 +303,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
-open Assembly
-open History
-open Packing
-open Phase
-open Phase.Case
-open Coloring
+open Assembly History Packing Phase Phase.Case Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable (P : Gadget F)
-variable (Δ d : ℕ)
+variable {F : Type} [Field F] (P : Gadget F) (Δ d : ℕ)
 local notation "I" => Case F P.b d
 
 private theorem log_bound (x y z : ℕ) (h : z ≤ (x + 1) * (1 + y)) :
@@ -459,18 +392,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
-open Assembly
-open History
-open Packing
-open Phase
-open Phase.Case
-open Coloring
-open Window
+open Assembly History Packing Phase Phase.Case Coloring Window
 
-variable {F : Type}
-variable [Field F]
-variable (P : Gadget F)
-variable (Δ d : ℕ)
+variable {F : Type} [Field F] (P : Gadget F) (Δ d : ℕ)
 local notation "I" => Case F P.b d
 
 theorem child_factor : Short (fun i : I => 2 ^ (i.n + 1)) :=
@@ -551,13 +475,8 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
-open Packing
-open Phase
-open Phase.Case
-variable {F : Type}
-variable [Field F]
-variable (P : Gadget F)
-variable (Δ d : ℕ)
+open Packing Phase Phase.Case
+variable {F : Type} [Field F] (P : Gadget F) (Δ d : ℕ)
 local notation "I" => Case F P.b d
 
 theorem child_bound : Child (fun i : I => next P i.S i.T i.v i.h.vpos Δ i.R i.a)
@@ -574,16 +493,9 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
 
-open Assembly
-open Packing
-open Phase
-open Phase.Case
-open Coloring
+open Assembly Packing Phase Phase.Case Coloring
 
-variable {F : Type}
-variable [Field F]
-variable (P : Gadget F)
-variable (d : ℕ)
+variable {F : Type} [Field F] (P : Gadget F) (d : ℕ)
 local notation "I" => Case F P.b d
 
 theorem path_factor : Short (fun i : I => 2 ^ ((i.T.scheme.d + 1) * i.n)) := by
@@ -635,18 +547,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
-open Assembly
-open History
-open Packing
-open Phase
-open Phase.Case
-open Coloring
-open Window
+open Assembly History Packing Phase Phase.Case Coloring Window
 
-variable {F : Type}
-variable [Field F]
-variable (P : Gadget F)
-variable (Δ d : ℕ)
+variable {F : Type} [Field F] (P : Gadget F) (Δ d : ℕ)
 local notation "I" => Case F P.b d
 
 theorem size_bound : Long (fun i : I => i.T.size i.a) :=
@@ -719,17 +622,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
-open Assembly
-open Packing
-open Phase
-open Phase.Case
-open Coloring
-open Window
+open Assembly Packing Phase Phase.Case Coloring Window
 
-variable {F : Type}
-variable [Field F]
-variable (P : Gadget F)
-variable (Δ d : ℕ)
+variable {F : Type} [Field F] (P : Gadget F) (Δ d : ℕ)
 local notation "I" => Case F P.b d
 
 private abbrev slot (i : I) := i.T.degree i.a Δ (degreeBound i.S i.T Δ)
@@ -789,16 +684,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
-open Assembly
-open Packing
-open Phase
-open Phase.Case
-open Coloring
+open Assembly Packing Phase Phase.Case Coloring
 
-variable {F : Type}
-variable [Field F]
-variable (P : Gadget F)
-variable (Δ d : ℕ)
+variable {F : Type} [Field F] (P : Gadget F) (Δ d : ℕ)
 local notation "I" => Case F P.b d
 
 theorem groupInput_bound : Cost (fun i : I => (i.T.groupInput i.a).width) := by
@@ -901,13 +789,8 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat
-open Packing
-open Phase
-open Phase.Case
-variable {F : Type}
-variable [Field F]
-variable (P : Gadget F)
-variable (Δ d : ℕ)
+open Packing Phase Phase.Case
+variable {F : Type} [Field F] (P : Gadget F) (Δ d : ℕ)
 local notation "I" => Case F P.b d
 
 theorem input_bound : Cost (fun i : I => (In P i.S i.T i.r).width) :=

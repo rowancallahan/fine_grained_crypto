@@ -58,11 +58,7 @@ def Cheap (F : Type) [Field F] (h k : ℕ) (A D : Format) (f : A.obj → D.obj) 
 
 namespace Circuit
 
-variable {F : Type}
-variable [Field F]
-variable {A D E G : Format}
-variable {m n h : ℕ}
-variable {f : A.obj → D.obj}
+variable {F : Type} [Field F] {A D E G : Format} {m n h : ℕ} {f : A.obj → D.obj}
 
 theorem mono (hf : Circuit F A D f m) (h : m ≤ n) : Circuit F A D f n :=
   BNet.mono hf h

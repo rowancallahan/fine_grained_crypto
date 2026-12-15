@@ -10,8 +10,7 @@ multiply a contraction by an unwanted power of two.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History
-open Classical
-open Coloring
+open Classical Coloring
 
 structure Packed (A T : Type) (e l s d : ℕ) where
   tag : A → B l
@@ -19,11 +18,8 @@ structure Packed (A T : Type) (e l s d : ℕ) where
   ptr : A → B s → (B e ⊕ T) × B d
 
 namespace Packed
-variable {A T F : Type}
-variable {m e l s d : ℕ}
-variable (p : Packed A T e l s d)
-variable (g : A ↪ B m)
-variable (f : T ↪ B e)
+variable {A T F : Type} {m e l s d : ℕ}
+  (p : Packed A T e l s d) (g : A ↪ B m) (f : T ↪ B e)
 
 def link (r : (B e ⊕ T) × B d) : (pointer e d).obj :=
   (r.1.isRight, Sum.elim id f r.1, r.2)
@@ -54,8 +50,7 @@ def atoms : A ≃ Menu.Atom (p.encode g f) := Equiv.ofBijective
     Menu.ref (p.encode g f) (p.atoms g f i) j = link f (p.ptr i j) :=
   congrArg (fun a => a.2.2 j) (p.store g f i)
 
-variable (M : Menu F l s d)
-variable (w : B e → ℕ)
+variable (M : Menu F l s d) (w : B e → ℕ)
 
 abbrev Inner := Σ t : T, Fin (M.length (p.width t))
 
@@ -108,8 +103,7 @@ theorem resolve_eq (h₀ : M.length 0 = 0) (r : (B e ⊕ T) × B d)
       (p.resolve M w r i).map id (p.inner g f M h₀) := by
   rcases r with ⟨b|t, x⟩ <;> rfl
 
-variable [Fintype A]
-variable [Fintype T]
+variable [Fintype A] [Fintype T]
 
 def history (h : p.Fits M w) : History F (Positions w) where
   A := A
@@ -186,16 +180,14 @@ span widths and the function of their bits.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History
-open Coloring
-open Classical
+open Coloring Classical
 
 structure Atom (F : Type) where
   Span : Type
   width : Span → ℕ
   weight : ((j : Span) → Fin (width j) → Bool) → F
 
-variable {F : Type}
-variable {s l d : ℕ}
+variable {F : Type} {s l d : ℕ}
 
 structure Entry (F : Type) (s : ℕ) where
   width : B s → ℕ
@@ -210,12 +202,8 @@ def Entry.eval (e : Entry F s) (x : B s → ℕ → Bool) := e.weight fun j => x
 theorem Atom.eval_pack (a : Atom F) (index : a.Span ↪ B s) (x : B s → ℕ → Bool) :
     (a.pack index).eval x = a.weight (fun j t => x (index j) t.val) := rfl
 
-variable {L : Type}
-variable [Field F]
-variable (a : L → Atom F)
-variable (names : L ↪ B l)
-variable (index : ∀ i, (a i).Span ↪ B s)
-variable (len : B d → ℕ)
+variable {L : Type} [Field F] (a : L → Atom F)
+    (names : L ↪ B l) (index : ∀ i, (a i).Span ↪ B s) (len : B d → ℕ)
 
 private def entries := Function.extend names (fun i => (a i).pack (index i))
   (fun _ => (⟨fun _ => 0, fun _ => 1⟩ : Entry F s))

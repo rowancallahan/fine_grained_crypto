@@ -2,12 +2,8 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
-import OAIMin.LinearAlgebra.MatrixExponent.Spectrum.Comparison
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Rank
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Positivity
-import OAIMin.LinearAlgebra.MatrixExponent.Prices.Space
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Place
 import Mathlib.Tactic.Ring
 import Mathlib.Data.Fintype.Sigma
 import Mathlib.Data.Fintype.Perm
@@ -27,11 +23,10 @@ import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Nat.Log
 import Mathlib.Logic.Equiv.Fintype
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Semiring
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.RingTheory.Jacobson.Ring
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Transport
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import OAIMin.LinearAlgebra.MatrixExponent.Prices.Space
 
 /-!
 # Local substitutions including selector cost
@@ -48,10 +43,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Routing
 open Spectral
 open scoped NNReal
 
-variable {K S I J : Type}
-variable [Field K]
-variable [Fintype S]
-variable [Nonempty S]
+variable {K S I J : Type} [Field K] [Fintype S] [Nonempty S]
 
 /-- A direct sum of words in supplies restricts to a block of demands.
 A selector chooses a summand. Its transmission costs at most `H` per bit. -/
@@ -85,20 +77,16 @@ persist on an open neighborhood of the original price vector.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Routing
 
-open Spectral
-open Set
+open Spectral Set
 
-variable {K S I : Type}
-variable [Field K]
-variable [Fintype S]
+variable {K S I : Type} [Field K] [Fintype S]
 
 structure Proposal (T : I → Tensor K S) (H : ℝ) where
   demand : Finset I
   posted : I → ℝ
   move : Replacement (∏ i ∈ demand, T i) T posted (∑ i ∈ demand, posted i) H
 
-variable {T : I → Tensor K S}
-variable {H : ℝ}
+variable {T : I → Tensor K S} {H : ℝ}
 
 namespace Proposal
 
@@ -110,8 +98,7 @@ def Works (q : Proposal T H) (δ : ℝ) (p : I → ℝ) : Prop :=
 
 end Proposal
 
-variable [Nonempty S]
-variable [Nonempty I]
+variable [Nonempty S] [Nonempty I]
 
 end OAI.LinearAlgebra.MatrixExponent.Routing
 end
@@ -126,14 +113,9 @@ On the compact remainder the finite menu gives a uniform improvement.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Routing
 
-open Spectral
-open Set
+open Spectral Set
 
-variable {K S I : Type}
-variable [Field K]
-variable [Fintype S]
-variable [Nonempty S]
-variable [Fintype I]
+variable {K S I : Type} [Field K] [Fintype S] [Nonempty S] [Fintype I]
 
 def NearPrices (T : I → Tensor K S) (s : Finset I) (ρ : ℝ) (p : I → ℝ) : Prop :=
   ∃ P, (P = 0 ∨ ∃ D, P ∈ Tensor.ordinary K S D) ∧
@@ -161,82 +143,14 @@ def histograms (A : Type) [Fintype A] (m : ℕ) : Finset (A → ℕ) := by
   classical
   exact (Fintype.piFinset (fun _ : A => range (m + 1))).filter (fun t => ∑ i, t i = m)
 
-variable {K S I : Type}
-variable [Field K]
-variable [Fintype S]
-variable [Nonempty S]
+variable {K S I : Type} [Field K] [Fintype S] [Nonempty S]
 
-namespace Proposal
-
-variable {T : I → Tensor K S}
-variable {H : ℝ}
-variable [DecidableEq I]
-variable (q : Proposal T H)
-
-variable [Fintype I]
-
-end Proposal
 end OAI.LinearAlgebra.MatrixExponent.Routing
 end
 
 /-! # An inventory change with an outcome-dependent supply -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Routing
-
-namespace Intervention
-
-variable {I E : Type}
-open Spectral
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
-variable [Fintype I]
-variable [Fintype E]
-
-end Intervention
-end OAI.LinearAlgebra.MatrixExponent.Routing
-end
-
 /-! # Posting a batch of local orders to a shared inventory -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Routing
-
-open Spectral
-open Finset
-
-variable {I E J : Type}
-variable [Fintype I]
-variable [Fintype E]
-variable [Fintype J]
-
-namespace Intervention
-
-end Intervention
-
-namespace Stock
-
-end Stock
-
-namespace Proposal
-
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
-variable {T : J → Tensor K S}
-variable {H : ℝ}
-variable [DecidableEq I]
-variable [DecidableEq E]
-variable [DecidableEq J]
-variable (q : Proposal T H)
-variable (g : J → I ⊕ E)
-variable (u : Finset J)
-variable (m : ℕ)
-
-end Proposal
-end OAI.LinearAlgebra.MatrixExponent.Routing
-end
 
 /-!
 # Simultaneous inventory changes
@@ -244,21 +158,6 @@ end
 Bounded overlap suffices. A smaller batch per center allows all
 selected centers to act simultaneously, without choosing a packing.
 -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Routing.Intervention
-
-open Stock
-open Spectral
-open Finset
-
-variable {I E J : Type}
-variable [Fintype I]
-variable [Fintype E]
-variable [Fintype J]
-variable [DecidableEq J]
-end OAI.LinearAlgebra.MatrixExponent.Routing.Intervention
-end
 
 /-!
 # Paying for an inventory protocol
@@ -269,20 +168,3 @@ inventory. Only interventions create branches. The initial account and
 the saving per intervention give a uniform depth bound.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Routing
-
-open Finset
-open Stock
-
-variable {I E : Type}
-variable [Fintype I]
-variable [Fintype E]
-
-variable [DecidableEq I]
-variable {a : I → ℝ}
-variable {μ C : ℝ}
-variable (L : Finset I)
-
-end OAI.LinearAlgebra.MatrixExponent.Routing
-end

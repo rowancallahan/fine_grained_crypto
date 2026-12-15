@@ -1,5 +1,4 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Group.Model
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Reads
 
 /-! # Local adjacency from slot equality masks and edge flags -/
@@ -17,8 +16,7 @@ def adjacency (x : (Checks q d).obj) (i k : B q) : Bool × Bool :=
   (decide (∃ j, x.1 i j k = true ∧ (x.2 i j).1 = true),
    decide (∃ j, x.1 i j k = true ∧ (x.2 i j).2 = true))
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 private theorem any_flags (hd : 2 ^ d ≤ t) :
     Cheap F 0 t (Flags d) .bit
@@ -78,13 +76,10 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Child
 
-open Coloring
-open Install
-open Packing
+open Coloring Install Packing
 open scoped Classical
 
-variable {m d a h b q t : ℕ}
-variable {V : Type}
+variable {m d a h b q t : ℕ} {V : Type}
 
 /-- Select a graph mask and suppress every slot of an idle parent. -/
 def fromGroup (X : (Group.Input m d a h b).obj) (core : Bool) : (Input m d).obj :=
@@ -128,8 +123,7 @@ private theorem mask_depends (core : Bool) :
     exact (congrFun (T.code.apply_symm_apply x) pin).trans
       ((he pin (by simp)).trans (congrFun (T.code.apply_symm_apply y) pin).symm)
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 theorem fromGroup_circuit (core : Bool) :
     Circuit F (Group.Input m d a h b) (Input m d) (fun X => fromGroup X core)
@@ -203,8 +197,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Child
 
 open Coloring hiding Rows
-open Install
-open Neighborhood
+open Install Neighborhood
 open scoped Classical
 variable {m e q k t : ℕ}
 
@@ -295,8 +288,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Child
 open Coloring hiding Rows
-open Neighborhood
-open Window
+open Neighborhood Window
 
 variable {d r : ℕ}
 
@@ -324,20 +316,11 @@ theorem visit_slot (p : List (B d)) (hp : p.length ≤ r) :
   obtain ⟨j, hj⟩ := path_surjective d r u
   exact ⟨j, fun m g x => by rw [walks, hj, hu]⟩
 
-variable {m m' e k : ℕ}
-variable {g : (Rows m d).obj}
-variable {g' : (Rows m' d).obj}
-variable {a : (Rows (m + e) k).obj}
-variable {a' : (Rows (m' + e) k).obj}
-variable {x : B m}
-variable {x' : B m'}
-variable (he : mask (walks r g) a x = mask (walks r g') a' x')
-variable {p q : List (B d)}
-variable (hp : p.length ≤ r)
-variable (hq : q.length ≤ r)
-include he
-include hp
-include hq
+variable {m m' e k : ℕ} {g : (Rows m d).obj} {g' : (Rows m' d).obj}
+  {a : (Rows (m + e) k).obj} {a' : (Rows (m' + e) k).obj} {x : B m} {x' : B m'}
+  (he : mask (walks r g) a x = mask (walks r g') a' x')
+  {p q : List (B d)} (hp : p.length ≤ r) (hq : q.length ≤ r)
+include he hp hq
 
 theorem index_agree (v w : B e) :
     index a ((Match.rowIndex m e).symm (visit g x p, v)) ((Match.rowIndex m e).symm (visit g x q, w)) =
@@ -372,9 +355,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Group
 open Coloring
 
-variable {F : Type}
-variable [Field F]
-variable {m d a h b : ℕ}
+variable {F : Type} [Field F] {m d a h b : ℕ}
 local notation "Q" => ((d + 1) * h)
 local notation "X₀" => Input m d a h b
 local notation "Y₀" => Patches m d a h b
@@ -497,8 +478,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Group
 
-open Coloring
-open Packing
+open Coloring Packing
 variable {m d a h b : ℕ}
 
 def labels (Δ D : ℕ) (f : B b → ℝ) (x : (Input m d a h b).obj) :=

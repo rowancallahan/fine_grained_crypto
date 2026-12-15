@@ -1,30 +1,17 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.HostReset
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Checks
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Restore.Rate
 
 /-! # Exposed spans after a host reset -/
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u a : ℕ}
-variable {G : HostNet F L h u}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Posting r G)
-variable {B' W : ℝ}
-variable {Hcap D : ℕ}
-variable (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h u a : ℕ}
+  {G : HostNet F L h u} {S : Scheme F} {r : S.format.obj} (p : S.Posting r G)
+  {B' W : ℝ} {Hcap D : ℕ}
+  (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
 
 abbrev Face := p.toPresentation.BorderSpan ⊕ (q.Survivors × Bool)
 
@@ -85,24 +72,14 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u a : ℕ}
-variable {G : HostNet F L h u}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Posting r G)
-variable {B' W : ℝ}
-variable {Hcap D : ℕ}
-variable (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
-variable (U : Scheme F)
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h u a : ℕ}
+  {G : HostNet F L h u} {S : Scheme F} {r : S.format.obj} (p : S.Posting r G)
+  {B' W : ℝ} {Hcap D : ℕ}
+  (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
+  (U : Scheme F)
 
 structure Allocation where
   host : q.vertex ↪ B U.m
@@ -111,8 +88,7 @@ structure Allocation where
   seat : ∀ v, Visible p q v ↪ B U.e
 
 namespace Allocation
-variable {p q U}
-variable (A : Allocation p q U)
+variable {p q U} (A : Allocation p q U)
 
 def vertex : Cell a × q.vertex ↪ U.Vtx where
   toFun v := (A.host v.2, A.block v.1, 0)
@@ -141,8 +117,7 @@ structure Lengths (out : U.format.obj) : Prop where
   used : ∀ j, U.width out (A.span j) = visibleWidth p q j
   idle : ∀ t ∉ Set.range A.span, U.width out t = 0
 
-variable {out : U.format.obj}
-variable (l : A.Lengths out)
+variable {out : U.format.obj} (l : A.Lengths out)
 
 include l in
 theorem length_at (v : Cell a × q.vertex) (j : Visible p q v) :
@@ -192,27 +167,14 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Allocation
 
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u a : ℕ}
-variable {G : HostNet F L h u}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {p : S.Posting r G}
-variable {B' W : ℝ}
-variable {Hcap D : ℕ}
-variable {q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D}
-variable {U : Scheme F}
-variable (A : Allocation p q U)
-variable {out : U.format.obj}
-variable (l : A.Lengths out)
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h u a : ℕ}
+  {G : HostNet F L h u} {S : Scheme F} {r : S.format.obj} {p : S.Posting r G}
+  {B' W : ℝ} {Hcap D : ℕ}
+  {q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D}
+  {U : Scheme F} (A : Allocation p q U) {out : U.format.obj} (l : A.Lengths out)
 
 abbrev unitSeat (e : q.Survivors) (t : Bool) := A.slot (.inr (e, t))
 
@@ -373,16 +335,9 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 open Packing
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u a : ℕ}
-variable {G : HostNet F L h u}
-variable {B' W : ℝ}
-variable {Hcap D : ℕ}
-variable (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h u a : ℕ}
+  {G : HostNet F L h u} {B' W : ℝ} {Hcap D : ℕ}
+  (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
 
 abbrev raw := (q.rule.bundle u).reindex G.units.bits
 abbrev before := G.diagram.expanded (raw q) ()
@@ -483,20 +438,11 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 open Packing
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u a : ℕ}
-variable {G : HostNet F L h u}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Posting r G)
-variable {B' W : ℝ}
-variable {Hcap D : ℕ}
-variable (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
-variable (v : Cell a × q.vertex)
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h u a : ℕ}
+  {G : HostNet F L h u} {S : Scheme F} {r : S.format.obj} (p : S.Posting r G)
+  {B' W : ℝ} {Hcap D : ℕ}
+  (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
+  (v : Cell a × q.vertex)
 
 abbrev Port := Visible p q v ⊕ Hidden q v
 
@@ -600,25 +546,14 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 
-open Coloring
-open Packing
-open Scheme
+open Coloring Packing Scheme
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u a : ℕ}
-variable {G : HostNet F L h u}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Posting r G)
-variable {B' W : ℝ}
-variable {Hcap D : ℕ}
-variable (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
-variable (v : Cell a × q.vertex)
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h u a : ℕ}
+  {G : HostNet F L h u} {S : Scheme F} {r : S.format.obj} (p : S.Posting r G)
+  {B' W : ℝ} {Hcap D : ℕ}
+  (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
+  (v : Cell a × q.vertex)
 
 abbrev Live := {w : G.diagram.V // 0 < G.diagram.arity w ∧ q.owner (G.units.place w) = v}
 
@@ -630,8 +565,7 @@ structure AtomMap (m : Atom F) (w : (before q).V) where
     m.weight (fun j t => b (bit p q v (slot j t.pos) (t.cast (size _ _).symm))) =
       factor (cluster q) w b
 
-variable (w : G.diagram.V)
-variable (hw : q.owner (G.units.place w) = v)
+variable (w : G.diagram.V) (hw : q.owner (G.units.place w) = v)
 
 omit [Fintype T] in
 private theorem span_end (j : S.Span) (hj : 0 < S.width r j) (hp : S.peer r j ≠ none) :
@@ -656,8 +590,7 @@ private theorem station_location {j : B S.e} {e : G.E} {t : Bool} (he : p.span e
   rw [h] at hw
   exact hw
 
-variable (j : B S.e)
-variable (hj : 0 < S.width r (p.vertex w, j))
+variable (j : B S.e) (hj : 0 < S.width r (p.vertex w, j))
 
 inductive Origin : Port p q v → Prop
   | outside (f : p.toPresentation.BorderSpan) (hq : f.val = (w, j)) (he) :
@@ -738,24 +671,14 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u a : ℕ}
-variable {G : HostNet F L h u}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Posting r G)
-variable {B' W : ℝ}
-variable {Hcap D : ℕ}
-variable (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
-variable (v : Cell a × q.vertex)
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h u a : ℕ}
+  {G : HostNet F L h u} {S : Scheme F} {r : S.format.obj} (p : S.Posting r G)
+  {B' W : ℝ} {Hcap D : ℕ}
+  (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
+  (v : Cell a × q.vertex)
 
 abbrev Exposed := Σ j : Visible p q v, Fin (visibleWidth p q j.val)
 abbrev Inner := Hidden q v × Fin u
@@ -796,24 +719,14 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u a : ℕ}
-variable {G : HostNet F L h u}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Posting r G)
-variable {B' W : ℝ}
-variable {Hcap D : ℕ}
-variable (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
-variable (v : Cell a × q.vertex)
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h u a : ℕ}
+  {G : HostNet F L h u} {S : Scheme F} {r : S.format.obj} (p : S.Posting r G)
+  {B' W : ℝ} {Hcap D : ℕ}
+  (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
+  (v : Cell a × q.vertex)
 
 private theorem created_eq (w : Bit (cluster q) → Bool) :
     created p q v (fun i t => w (bit p q v i t)) = factor (cluster q) (.inr v) w := by
@@ -914,13 +827,3 @@ end
 
 /-! # Scalar withdrawal and composition of restoration budgets -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Restore.Measure
-open Coloring
-open BatchDescent.Phase
-
-variable (i : Measure)
-variable (a b : Wire)
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Restore.Measure
-end

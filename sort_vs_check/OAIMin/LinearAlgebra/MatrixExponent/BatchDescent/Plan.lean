@@ -1,9 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Data.Nat.Log
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Pieces
 import Mathlib.Algebra.BigOperators.Fin
+import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Pieces
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Boundary
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Dictionary
 
 section
 /-!
@@ -93,9 +92,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.PackRows
 
-variable {H m d e : ℕ}
-variable (l : Inventory H m d)
-variable (r : Inventory H m e)
+variable {H m d e : ℕ} (l : Inventory H m d) (r : Inventory H m e)
 
 def append : Inventory H m (d + e) := fun i j => Fin.append (l i j) (r i j)
 
@@ -188,10 +185,7 @@ structure Channels (E : Type) (H m d : ℕ) where
 namespace Channels
 
 open Finset
-variable {E : Type}
-variable [Fintype E]
-variable {H m d : ℕ}
-variable (A : Channels E H m d)
+variable {E : Type} [Fintype E] {H m d : ℕ} (A : Channels E H m d)
 
 def position (x : E × Bool) := (A.host x.2 x.1, A.block x.1, A.lane x.2 x.1)
 
@@ -285,9 +279,7 @@ theorem rank_eq (i : E) (b : Bool) :
     simp only [port, inventory_at]
   simp only [rank, point_val, he, prior_at]
 
-variable {u v K d' : ℕ}
-variable {r : Inventory H m d'}
-variable (L : Layout (append A.inventory r) u v K)
+variable {u v K d' : ℕ} {r : Inventory H m d'} (L : Layout (append A.inventory r) u v K)
 
 noncomputable def loc (i : E) (b : Bool) := L.portSlots (extendL A.inventory r (A.point (i, b)))
 
@@ -316,10 +308,7 @@ namespace OAI.LinearAlgebra.MatrixExponent
 
 namespace BatchDescent.PackRows.Channels
 
-variable {E : Type}
-variable [Fintype E]
-variable {H m d : ℕ}
-variable (A : Channels E H m d)
+variable {E : Type} [Fintype E] {H m d : ℕ} (A : Channels E H m d)
 
 theorem total_eq : ∑ i, total (A.inventory i) = 2 * Fintype.card E := by
   have he := Fintype.card_congr A.point
@@ -345,21 +334,12 @@ theorem arity_eq (i : Fin H) (j : Fin m) :
 end BatchDescent.PackRows.Channels
 
 namespace Assembly.Scheme.Posting
-open BatchDescent.PackRows
-open Packing
-open Coloring
+open BatchDescent.PackRows Packing Coloring
 open scoped Classical
 
-variable {F T : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h z : ℕ}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {G : HostNet F L h z}
-variable (p : S.Posting r G)
-variable (hz : 0 < z)
+variable {F T : Type} [Field F] {x y : Wire} {L : Fringe x y T} {h z : ℕ}
+    {S : Scheme F} {r : S.format.obj} {G : HostNet F L h z}
+    (p : S.Posting r G) (hz : 0 < z)
 
 include hz in
 theorem neighbor (i : G.E) (b : Bool) :
@@ -426,16 +406,12 @@ ordinals can thus be computed without looking at other host positions.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-open Coloring
-open BatchDescent.PackRows
-open Packing
+open Coloring BatchDescent.PackRows Packing
 open scoped Classical
 
 namespace Pattern
 
-variable {F : Type}
-variable {d k e : ℕ}
-variable (p : Pattern F d k e)
+variable {F : Type} {d k e : ℕ} (p : Pattern F d k e)
 
 /-- The oriented lane and source stub of a positive internal span. -/
 def inner (i : B e) : Option (Fin (2 * 2 ^ d) × B e) :=
@@ -454,16 +430,9 @@ end Pattern
 
 namespace Scheme.Posting
 
-variable {F T : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h z : ℕ}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {G : HostNet F L h z}
-variable (p : S.Posting r G)
-variable (hz : 0 < z)
+variable {F T : Type} [Field F] {x y : Wire} {L : Fringe x y T} {h z : ℕ}
+    {S : Scheme F} {r : S.format.obj} {G : HostNet F L h z}
+    (p : S.Posting r G) (hz : 0 < z)
 
 include hz in
 theorem inner_spec (i : G.E) (t : Bool) :
@@ -562,17 +531,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Pieces
-open Assembly
-open Coloring
-open PackRows
-open Classical
+open Assembly Coloring PackRows Classical
 
-variable {F : Type}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {d u v K p : ℕ}
-variable {l : Inventory (2 ^ S.m) (2 ^ S.h) d}
-variable (B : Pieces S r l v p)
+variable {F : Type} {S : Scheme F} {r : S.format.obj} {d u v K p : ℕ}
+  {l : Inventory (2 ^ S.m) (2 ^ S.h) d} (B : Pieces S r l v p)
 
 def equiv : units S r (bundleSize v p) ≃ Endpoints l :=
   Equiv.sigmaCongrRight fun i => Equiv.sigmaCongrRight (B.locate i)
@@ -649,12 +611,9 @@ to avoid introducing multiplicities when summing over private wires.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.PackRows
-open Classical
-open Transcript
+open Classical Transcript
 
-variable {H m d u v K : ℕ}
-variable {l : Inventory H m d}
-variable {P X : Type}
+variable {H m d u v K : ℕ} {l : Inventory H m d} {P X : Type}
 
 def Layout.Padded (L : Layout l u v K) (x : Address v K × Fin (2 * u) → Payload v P → Bool) : Prop :=
   ∀ i ∉ Set.range L.portSlots, ∀ t, x i t = false
@@ -674,10 +633,8 @@ private abbrev Pins (v u : ℕ) (P : Type) := Route v u ⊕ (Fin (2 * u) × Payl
 private def ok (x : Pins v u P → Bool) : Prop :=
   ∀ s, (¬∃ j : Socket v u, x (.inl (j, j.1, s)) = true) → ∀ t, x (.inr (s, t)) = false
 
-variable (F : Type)
-variable [Field F]
-variable (control : Fin K → Route v u → X ⊕ Bool)
-variable (port : Fin K → Socket v u → Payload v P → X ⊕ Bool)
+variable (F : Type) [Field F] (control : Fin K → Route v u → X ⊕ Bool)
+    (port : Fin K → Socket v u → Payload v P → X ⊕ Bool)
 
 private def tap (r : Address v K) : Pins v u P → X ⊕ Bool
   | .inl j => control r.1 (j.1, r.2, j.2.2)
@@ -723,11 +680,9 @@ address length available for a bundle.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Packing
-open Filter
+open Packing Filter
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 structure Recipe where
   b : ℕ
@@ -738,8 +693,7 @@ structure Recipe where
   beats : ∀ j : ℕ, 0 < j → Reduction F 8 3 (b ^ j) (n * j) (e ^ j) (H ^ j) ((1 / 2) ^ j) C
 
 namespace Recipe
-variable {F}
-variable (P : Recipe F)
+variable {F} (P : Recipe F)
 
 theorem b_pos : 0 < P.b := by simpa using (P.beats 1 Nat.one_pos).unit
 def group (j : ℕ) := (P.H + 5) * j

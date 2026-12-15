@@ -1,70 +1,8 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Vector
 import Mathlib.Data.Fintype.EquivFin
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Select
 import Mathlib.Data.Fintype.Option
-import OAIMin.LinearAlgebra.MatrixExponent.Control.BucketNet
-import OAIMin.LinearAlgebra.MatrixExponent.Radix.WideTag
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Array
+import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Select
 
 /-! # Navigation on a symmetric host -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-open Coloring
-open scoped Classical
-
-/-- Unused entries point to their own host. Flags distinguish padding
-from actual self contacts. -/
-structure Directory {V : Type} (N : V → Finset V) (m : ℕ) (d : ℕ := 3) where
-  host : V ↪ B m
-  nav : B m → B d → B m
-  index : V → V → B d
-  nav_link : ∀ v u, u ∈ N v → nav (host v) (index v u) = host u
-  reciprocal : ∀ i j, nav i j ≠ i → ∃! k, nav (nav i j) k = i
-  closed : ∀ v j, nav (host v) j ∈ Set.range host
-  flags : B m → B d → Bool
-  marks : ∀ v u, u ∈ N v ↔ ∃ k, nav (host v) k = host u ∧ flags (host v) k = true
-
-def Directory.numbered {V : Type} (N : V → Finset V) {m d : ℕ}
-    (hs : ∀ v u, u ∈ N v → v ∈ N u) (host : V ↪ B m)
-    (link : ∀ v, ↥(N v) ↪ B d) : Directory N m d := by
-  let index (v u : V) := if h : u ∈ N v then link v ⟨u, h⟩ else 0
-  let edge i j u := ∃ v, host v = i ∧ u ∈ N v ∧ index v u = j
-  let nav i j := if h : ∃ u, edge i j u then host h.choose else i
-  have found {i j} (h : ∃ u, edge i j u) : ∃ u, edge i j u ∧ nav i j = host u :=
-    ⟨h.choose, h.choose_spec, dite_eq_left h⟩
-  have moving {i j} (h : nav i j ≠ i) : ∃ u, edge i j u ∧ nav i j = host u :=
-    found (by by_contra hn; exact h (dite_eq_right hn))
-  have follow v u (h : u ∈ N v) : nav (host v) (index v u) = host u := by
-    obtain ⟨w, ⟨v', hv, hw, he⟩, hn⟩ := found (i := host v) (j := index v u) ⟨u, v, rfl, h, rfl⟩
-    have := host.injective hv
-    subst v'
-    simp only [index, dite_eq_left hw, dite_eq_left h] at he
-    have : w = u := congrArg Subtype.val ((link v).injective he)
-    rwa [this] at hn
-  refine ⟨host, nav, index, follow, ?_, ?_, fun i j => decide (∃ u, edge i j u), ?_⟩
-  · intro i j h
-    obtain ⟨u, ⟨v, hv, hu, _⟩, hn⟩ := moving h
-    refine ⟨index u v, by rw [hn]; exact (follow _ _ (hs _ _ hu)).trans hv, ?_⟩
-    intro k hk
-    obtain ⟨w, ⟨z, hz, _, he⟩, hw⟩ := moving (show nav (nav i j) k ≠ nav i j by rw [hk]; exact h.symm)
-    rw [host.injective (hz.trans hn), host.injective (hw.symm.trans (hk.trans hv.symm))] at he
-    exact he.symm
-  · intro v j
-    by_cases h : nav (host v) j = host v
-    · exact ⟨v, h.symm⟩
-    obtain ⟨u, _, hu⟩ := moving h
-    exact ⟨u, hu.symm⟩
-  · intro v u
-    constructor
-    · intro h
-      exact ⟨index v u, follow _ _ h, decide_eq_true ⟨u, v, rfl, h, rfl⟩⟩
-    · rintro ⟨j, hn, hf⟩
-      obtain ⟨w, ⟨z, hz, hw, _⟩, he⟩ := found (of_decide_eq_true hf)
-      rwa [host.injective hz, host.injective (he.symm.trans hn)] at hw
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly
-end
 
 /-!
 # Parallel networks on dependent families
@@ -79,8 +17,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly
 open Coloring
 open scoped Classical
 
-variable {I : Type}
-variable [Fintype I]
+variable {I : Type} [Fintype I]
 
 abbrev Fmt.pi (A : I → Format) : Format :=
   ⟨∀ i, (A i).obj, Σ i, (A i).pins,
@@ -90,10 +27,7 @@ abbrev Fmt.pi (A : I → Format) : Format :=
 @[simp] theorem Fmt.width_pi (A : I → Format) :
     (Fmt.pi A).width = ∑ i, (A i).width := Fintype.card_sigma
 
-variable {F : Type}
-variable [Field F]
-variable {u : ℕ}
-variable {L : Set (Table F)}
+variable {F : Type} [Field F] {u : ℕ} {L : Set (Table F)}
 
 theorem Kernel.renamePins {A B C D : Format} {f : A.obj → B.obj → F}
     {g : C.obj → D.obj → F} {n : ℕ} (h : Kernel F u L A B f n)
@@ -161,11 +95,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
 open Coloring
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable {A B C D : Format}
-variable {u m n : ℕ}
-variable {L : Set (Table F)}
+variable {F : Type} [Field F] {A B C D : Format} {u m n : ℕ} {L : Set (Table F)}
 
 def Action (F : Type) [Field F] (u : ℕ) (L : Set (Table F))
     (A B : Format) (f : A.obj → B.obj) (w : A.obj → F) (m : ℕ) : Prop :=
@@ -187,8 +117,7 @@ theorem Kernel.vec {t : ℕ} (f : Coloring.B t → A.obj → B.obj → F)
   exact hs.renamePins (Equiv.sigmaEquivProd _ _) (Equiv.sigmaEquivProd _ _) fun _ _ => rfl
 
 namespace Action
-variable {f : A.obj → B.obj}
-variable {w : A.obj → F}
+variable {f : A.obj → B.obj} {w : A.obj → F}
 
 theorem of_map (h : Map F u L A B f m) : Action F u L A B f (fun _ => 1) m := h
 
@@ -251,12 +180,8 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly
 open Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {u m n : ℕ}
-variable {L : Set (Table F)}
-variable {I J : Type*}
-variable {A B C D : Format}
+variable {F : Type} [Field F] {u m n : ℕ} {L : Set (Table F)} {I J : Type*}
+  {A B C D : Format}
 
 def Computes (F : Type) [Field F] (u : ℕ) (L : Set (Table F))
     (A B : Format) (x : I → A.obj) (y : I → B.obj) (w : I → F) (m : ℕ) : Prop :=
@@ -264,10 +189,8 @@ def Computes (F : Type) [Field F] (u : ℕ) (L : Set (Table F))
 
 namespace Computes
 
-variable {x : I → A.obj}
-variable {y : I → B.obj}
-variable {z : I → C.obj}
-variable {w v : I → F}
+variable {x : I → A.obj} {y : I → B.obj} {z : I → C.obj}
+  {w v : I → F}
 
 theorem restrict (h : Computes F u L A B x y w m) (j : J → I) :
     Computes F u L A B (x ∘ j) (y ∘ j) (w ∘ j) m :=
@@ -331,13 +254,10 @@ reconciles the two orders without any gates.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
 
-open Coloring
-open Install
+open Coloring Install
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {j v m : ℕ}
+variable {F : Type} [Field F] {j v m : ℕ}
 
 theorem labeled_perm {A D : Type} (name : B j ≃ A) (a : B j → A)
     (x y : B j → D) :
@@ -380,15 +300,10 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
 
-open Coloring
-open Install
+open Coloring Install
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {j v m u : ℕ}
-variable {L : Set (Table F)}
-variable (A : Format)
+variable {F : Type} [Field F] {j v m u : ℕ} {L : Set (Table F)} (A : Format)
 
 abbrev exchangeIn (j : ℕ) := (Perm j).pair (.vec j A)
 abbrev exchangeOut (j : ℕ) := Format.vec j A
@@ -418,10 +333,7 @@ def Access (F : Type) [Field F] (u : ℕ) (L : Set (Table F)) (j v n : ℕ) : Pr
   ∀ A : Format, A.width ≤ v →
     Kernel F u L (exchangeIn A j) (exchangeOut A j) (exchange A F) (4 * n + 1000 * 2 ^ j * (j + v + 1))
 
-variable {F : Type}
-variable [Field F]
-variable {u j v n : ℕ}
-variable {L : Set (Table F)}
+variable {F : Type} [Field F] {u j v n : ℕ} {L : Set (Table F)}
 
 theorem Access.widen {u' : ℕ} {L' : Set (Table F)} (h : Access F u L j v n)
     (hu : u ≤ u') (hL : L ⊆ L') : Access F u' L' j v n :=

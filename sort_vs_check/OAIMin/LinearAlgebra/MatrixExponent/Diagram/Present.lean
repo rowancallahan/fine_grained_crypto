@@ -12,8 +12,7 @@ edge bundle on each side. One trace now sums over all edge assignments.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagram
 
-variable {V : Type}
-variable (T : V → Wire)
+variable {V : Type} (T : V → Wire)
 
 /-- A bundle containing exactly the argument positions indexed by `s`. -/
 private structure Bundle (s : Finset V) where
@@ -30,8 +29,7 @@ private def empty : Bundle T ∅ where
   inj i := i.elim
   image i := by simp
 
-variable {T}
-variable {s : Finset V}
+variable {T} {s : Finset V}
 
 private def cons [DecidableEq V] (v : V) (hv : v ∉ s) (b : Bundle T s) :
     Bundle T (insert v s) where
@@ -64,9 +62,7 @@ private noncomputable def equiv [Fintype V] (b : Bundle T Finset.univ) :
 
 end Bundle
 
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
+variable {F : Type} [Field F] {a b : Wire}
 
 theorem realize
     (N : (a b : Wire) → (Val a → Val b → F) → ℕ → Prop)
@@ -129,10 +125,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagram
 
-variable {F : Type}
-variable {a b c d : Wire}
-variable (G : Diagram F a b)
-variable (H : Diagram F c d)
+variable {F : Type} {a b c d : Wire} (G : Diagram F a b) (H : Diagram F c d)
 
 abbrev par : Diagram F (.pair a c) (.pair b d) where
   V := G.V ⊕ H.V
@@ -194,8 +187,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagram
 
-variable {F : Type}
-variable {a b c d : Wire}
+variable {F : Type} {a b c d : Wire}
 
 abbrev close (G : Diagram F (.pair a c) (.pair b c)) : Diagram F a b where
   V := G.V
@@ -268,8 +260,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagram
 
-variable {F : Type}
-variable {a b : Wire}
+variable {F : Type} {a b : Wire}
 
 abbrev empty (F : Type) : Diagram F .unit .unit where
   V := Empty
@@ -309,10 +300,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent
 
-variable {F : Type}
-variable [Field F]
-variable {a b c d : Wire}
-variable {m n : ℕ}
+variable {F : Type} [Field F] {a b c d : Wire} {m n : ℕ}
 
 private def Presents (P : Table F → Prop) (price : Table F → ℕ)
     (a b : Wire) (k : Val a → Val b → F) (m : ℕ) : Prop :=
@@ -320,9 +308,7 @@ private def Presents (P : Table F → Prop) (price : Table F → ℕ)
 
 namespace Presents
 
-variable {P : Table F → Prop}
-variable {price : Table F → ℕ}
-variable {k : Val a → Val b → F}
+variable {P : Table F → Prop} {price : Table F → ℕ} {k : Val a → Val b → F}
 
 private theorem empty : Presents P price .unit .unit (fun _ _ => 1) 0 :=
   ⟨.empty F, funext fun x => funext (Diagram.eval_empty x), fun v => v.elim, by simp⟩

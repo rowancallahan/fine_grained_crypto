@@ -128,9 +128,7 @@ needs only a circuit description for this table.
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
 
 open Install
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
+variable {F : Type} [Field F] {a b : Wire}
 
 def arity (T : Table F) : ℕ := wd T.1 + wd T.2.1
 
@@ -184,11 +182,8 @@ of the register. Comparisons below require explicit no-overflow bounds.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
 
-open Install
-open Coloring
-variable {F I J : Type}
-variable [Field F]
-variable {w m n : ℕ}
+open Install Coloring
+variable {F I J : Type} [Field F] {w m n : ℕ}
 
 def digits (w k : ℕ) : slots (word w) → Bool := (Control.decode w).symm (Fin.ofNat (2 ^ w) k)
 
@@ -281,10 +276,7 @@ section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
 
 open Finset
-variable {J : Type}
-variable [Fintype J]
-variable [LinearOrder J]
-variable (w : J → ℕ)
+variable {J : Type} [Fintype J] [LinearOrder J] (w : J → ℕ)
 
 /-- Zero-based start position in the concatenation. -/
 def start (j : J) := ∑ i ∈ univ.filter (fun i => i < j), w i

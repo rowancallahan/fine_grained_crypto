@@ -1,4 +1,3 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.Labels
 import OAIMin.LinearAlgebra.MatrixExponent.Processor.DispatchSize
 import OAIMin.LinearAlgebra.MatrixExponent.Processor.Vector.Cases
 
@@ -8,9 +7,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
 
 open Diagonal
-variable {R : ℕ}
-variable {E J : Type}
-variable {src dst : E → Fin R}
+variable {R : ℕ} {E J : Type} {src dst : E → Fin R}
 
 /-- The bits with any one key have identical endpoints. -/
 structure Channels (src dst : E → Fin R) (J : Type) where
@@ -23,10 +20,7 @@ structure Channels (src dst : E → Fin R) (J : Type) where
 
 namespace Channels
 
-variable [Fintype E]
-variable [Fintype J]
-variable [LinearOrder J]
-variable (c : Channels src dst J)
+variable [Fintype E] [Fintype J] [LinearOrder J] (c : Channels src dst J)
 
 def widthAt (u v : Fin R) (j : J) : ℕ :=
   if c.left j = u ∧ c.right j = v ∨ c.left j = v ∧ c.right j = u then c.width j else 0
@@ -107,10 +101,8 @@ the processor count identifies the relay. -/
 def wireAddress (R N u k base : ℕ) :=
   2 * base + 2 * (k / R) + (if u < k % R then 0 else 1) + (N / (4 * R)) * ((u + k % R) % R)
 
-variable {q : Fin R → Fin R → ℕ}
-variable (hs : ∀ u v, q u v = q v u)
-variable (hq : ∀ u, ∑ v, q u v ≤ N / 64)
-variable (hn : 64 * R ^ 2 ≤ N)
+variable {q : Fin R → Fin R → ℕ} (hs : ∀ u v, q u v = q v u)
+  (hq : ∀ u, ∑ v, q u v ≤ N / 64) (hn : 64 * R ^ 2 ≤ N)
 
 theorem address_leg (l : Leg q) :
     (address (slot hs hq hn l)).val =
@@ -129,16 +121,10 @@ theorem address_leg (l : Leg q) :
 end OAI.LinearAlgebra.MatrixExponent.Diagonal.Links
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Vector.packed
-open Coloring
-open Diagonal.Links
+open Coloring Diagonal.Links
 
-variable {F S : Type}
-variable [Field F]
-variable {w : ℕ}
-variable {U : Coloring.Format}
-variable {inp : S → U.obj}
-variable {u k b : Array S w}
-variable {R N c : ℕ}
+variable {F S : Type} [Field F] {w : ℕ} {U : Coloring.Format}
+  {inp : S → U.obj} {u k b : Array S w} {R N c : ℕ}
 
 theorem wire_address (hR : 0 < R) (hR' : 2 * R ≤ 2 ^ w)
     (hu : packed F inp u c) (hk : packed F inp k c) (hb : packed F inp b c)
@@ -176,8 +162,7 @@ are rejected by the final index check.
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Links
 
 open Finset
-variable {R N : ℕ}
-variable (q : Fin R → Fin R → ℕ)
+variable {R N : ℕ} (q : Fin R → Fin R → ℕ)
 
 theorem skip_step (u : Fin R) {a b : Fin R} (hab : a < b) :
     skip q u a + (q u a / R + 1) ≤ skip q u b := by
@@ -233,10 +218,8 @@ def index (p : Slot R N) : ℕ :=
 def active (p : Slot R N) : Prop :=
   sender p ≠ mate q p ∧ index q p < q (sender p) (mate q p)
 
-variable {q}
-variable (hs : ∀ u v, q u v = q v u)
-variable (hq : ∀ u, ∑ v, q u v ≤ N / 64)
-variable (hn : 64 * R ^ 2 ≤ N)
+variable {q} (hs : ∀ u v, q u v = q v u) (hq : ∀ u, ∑ v, q u v ≤ N / 64)
+  (hn : 64 * R ^ 2 ≤ N)
 
 include hs in
 private theorem key (l : Leg q) : l.2.val ≠ other l ∧ l.1.2.val < q l.2.val (other l) := by
@@ -402,13 +385,8 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Vector.packed
 
-open Coloring
-open Diagonal.Links
-variable {F S : Type}
-variable [Field F]
-variable {w R : ℕ}
-variable {U : Coloring.Format}
-variable {inp : S → U.obj}
+open Coloring Diagonal.Links
+variable {F S : Type} [Field F] {w R : ℕ} {U : Coloring.Format} {inp : S → U.obj}
 
 private def state (inp : S → U.obj) (x : Array S w) (s : S) : (U.pair (Perm w)).obj :=
   (inp s, fun i => Fin.ofNat (2 ^ w) (x s i))
@@ -467,10 +445,7 @@ private theorem current (x : Array S w) {c : ℕ} (hi : U.width ≤ 2 ^ w * (100
     packed F (state inp x) x (c + 5) :=
   ⟨_, (Cheap.id F (state_width hi)).snd.mono (by omega), fun _ _ => rfl⟩
 
-variable [NeZero R]
-variable {a b : S → B w → Fin R}
-variable {q : S → Fin R → Fin R → ℕ}
-variable {c : ℕ}
+variable [NeZero R] {a b : S → B w → Fin R} {q : S → Fin R → Fin R → ℕ} {c : ℕ}
 
 theorem entry (hw : R ^ 2 ≤ 2 ^ w) (hq : packed F inp (matrix w q) c)
     (ha : packed F inp (fun s i => (a s i).val) c)
@@ -553,8 +528,7 @@ section
 /-! # Reading a link when a worker is itself the intermediate processor -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Links
-variable {R N : ℕ}
-variable {q : Fin R → Fin R → ℕ}
+variable {R N : ℕ} {q : Fin R → Fin R → ℕ}
 
 def endAddress (R N u a b k x y : ℕ) :=
   let left := wireAddress R N a k x
@@ -588,15 +562,9 @@ theorem endpoint_address (hs : ∀ u v, q u v = q v u)
 end OAI.LinearAlgebra.MatrixExponent.Diagonal.Links
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Vector.packed
-open Coloring
-open Diagonal.Links
-variable {F S : Type}
-variable [Field F]
-variable {w : ℕ}
-variable {U : Coloring.Format}
-variable {inp : S → U.obj}
-variable {f g u a b k x y : Array S w}
-variable {R N c d e t : ℕ}
+open Coloring Diagonal.Links
+variable {F S : Type} [Field F] {w : ℕ} {U : Coloring.Format}
+  {inp : S → U.obj} {f g u a b k x y : Array S w} {R N c d e t : ℕ}
 
 theorem choose_eq (hf : packed F inp f c) (hg : packed F inp g d)
     (hx : packed F inp x e) (hy : packed F inp y t) (hf' : fits f) (hg' : fits g) :
@@ -632,8 +600,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Links
 
-variable {R N : ℕ}
-variable {q : Fin R → Fin R → ℕ}
+variable {R N : ℕ} {q : Fin R → Fin R → ℕ}
 
 theorem skip_lt_of_load (hq : ∀ u, ∑ v, q u v ≤ N / 64) (hn : 64 * R ^ 2 ≤ N) (u v : Fin R) :
     skip q u v < N := by
@@ -657,13 +624,8 @@ end OAI.LinearAlgebra.MatrixExponent.Diagonal.Links
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Vector.packed
 
-open Coloring
-open Diagonal.Links
-variable {F S : Type}
-variable [Field F]
-variable {w R N c : ℕ}
-variable {U : Coloring.Format}
-variable {inp : S → U.obj}
+open Coloring Diagonal.Links
+variable {F S : Type} [Field F] {w R N c : ℕ} {U : Coloring.Format} {inp : S → U.obj}
 
 /-- Subtract ordered operands by modular addition. -/
 theorem sub {f g : Array S w} {m n : ℕ}
@@ -679,9 +641,7 @@ theorem sub {f g : Array S w} {m n : ℕ}
   have := hfit s i
   rw [show f s i + (2 ^ w - g s i) = f s i - g s i + 2 ^ w by omega, Nat.add_mod_right]
 
-variable [NeZero R]
-variable {q : S → Fin R → Fin R → ℕ}
-variable {p : S → B w → Slot R N}
+variable [NeZero R] {q : S → Fin R → Fin R → ℕ} {p : S → B w → Slot R N}
 
 /-- Compute the partner, index, length and peer address for each lane.
 A peer address is used only when the partner leg exists. -/
@@ -730,14 +690,9 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Vector.packed
 
-open Coloring
-open Diagonal.Links
+open Coloring Diagonal.Links
 
-variable {F S : Type}
-variable [Field F]
-variable {w R N c : ℕ}
-variable {U : Coloring.Format}
-variable {inp : S → U.obj}
+variable {F S : Type} [Field F] {w R N c : ℕ} {U : Coloring.Format} {inp : S → U.obj}
 
 /-- Repeated lanes are harmless in a conjunction. Assign the diagonal
 of the processor-pair matrix to any existing link at the processor. -/
@@ -836,12 +791,8 @@ private theorem symmetric (q : Fin R → Fin R → ℕ) (u a b : Fin R) (k : ℕ
 
 namespace Channels
 
-variable {E J : Type}
-variable {src dst : E → Fin R}
-variable [Fintype E]
-variable [Fintype J]
-variable [LinearOrder J]
-variable (c : Channels src dst J)
+variable {E J : Type} {src dst : E → Fin R} [Fintype E] [Fintype J] [LinearOrder J]
+  (c : Channels src dst J)
 
 omit [Fintype E] [Fintype J] [LinearOrder J] in
 theorem widthAt_symm (u v : Fin R) : c.widthAt u v = c.widthAt v u := by
@@ -876,15 +827,9 @@ end Channels
 namespace Vector.packed
 
 open Coloring
-variable {F S : Type}
-variable [Field F]
-variable {w c : ℕ}
-variable {U : Coloring.Format}
-variable [NeZero R]
-variable {inp : S → U.obj}
-variable {q : S → Fin R → Fin R → ℕ}
-variable {u a b : S → B w → Fin R}
-variable {k x : Array S w}
+variable {F S : Type} [Field F] {w c : ℕ} {U : Coloring.Format} [NeZero R]
+  {inp : S → U.obj} {q : S → Fin R → Fin R → ℕ} {u a b : S → B w → Fin R}
+  {k x : Array S w}
 
 theorem read_channel (hr : 2 ≤ R) (hw : R ^ 2 ≤ 2 ^ w)
     (hs : packed F inp (matrix w (fun s => Links.skip (q s))) c)
@@ -912,15 +857,9 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Vector
 
-open Install
-open Diagonal.Links
-variable {F S I : Type}
-variable [Field F]
-variable [Fintype I]
-variable {R w c : ℕ}
-variable [NeZero R]
-variable {inp : S → I → Bool}
-variable {q : S → Fin R → Fin R → ℕ}
+open Install Diagonal.Links
+variable {F S I : Type} [Field F] [Fintype I] {R w c : ℕ} [NeZero R]
+  {inp : S → I → Bool} {q : S → Fin R → Fin R → ℕ}
 
 private theorem size_bound (hw : R ^ 5 ≤ 2 ^ w) (hi : Fintype.card I ≤ 2 ^ w * (100 + w) ^ c) :
     Fintype.card I + 4 * 2 ^ w * w + Fintype.card (Pair R) * w +

@@ -1,6 +1,6 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Wide
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.RingTheory.Finiteness.Defs
+import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Wide
 
 /-!
 # The two compression scales

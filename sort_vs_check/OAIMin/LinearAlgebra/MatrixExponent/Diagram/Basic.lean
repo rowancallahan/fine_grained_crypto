@@ -23,9 +23,7 @@ structure Diagram (F : Type) (a b : Wire) where
 attribute [instance] Diagram.fv Diagram.fe
 
 namespace Diagram
-variable {F : Type}
-variable {a b : Wire}
-variable (G : Diagram F a b)
+variable {F : Type} {a b : Wire} (G : Diagram F a b)
 
 def arity (v : G.V) : ℕ := wd (G.table v).1 + wd (G.table v).2.1
 def cost : ℕ := ∑ v, (1 + G.arity v)

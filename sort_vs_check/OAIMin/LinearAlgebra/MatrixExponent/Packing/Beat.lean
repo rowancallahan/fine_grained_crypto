@@ -1,8 +1,7 @@
+import Mathlib.Data.Nat.Log
 import OAIMin.LinearAlgebra.MatrixExponent.Packing.FieldLift
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.TetherHost
 import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Hard
 import OAIMin.LinearAlgebra.MatrixExponent.Radix.WideTag
-import Mathlib.Data.Nat.Log
 
 /-! # Quantitative reduction bounds for one subround and one reset -/
 
@@ -10,8 +9,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open HostNet
 
-variable {F : Type}
-variable [Field F]
+variable {F : Type} [Field F]
 
 def Gadget.ratio (P : Gadget F) : ℝ := 1 - 1 / (8 * (P.b : ℝ))
 
@@ -289,8 +287,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open HostNet
 
-variable {F : Type}
-variable [Field F]
+variable {F : Type} [Field F]
 
 namespace Reduction
 

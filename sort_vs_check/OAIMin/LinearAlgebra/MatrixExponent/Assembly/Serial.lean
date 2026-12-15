@@ -19,44 +19,14 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly
 open Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {d k e : ℕ}
-
-def Pattern.cut (p : Pattern F d k e) (live : Bool) (nbr : B d → Bool) : Pattern F d k e :=
-  if live then { p with peer := fun v i => (p.peer v i).filter (fun j => nbr j.1) }
-  else ⟨fun _ _ => 0, fun _ _ => false, fun _ _ => none, fun _ _ => 1⟩
+variable {F : Type} [Field F] {d k e : ℕ}
 
 namespace Scheme
 variable (S : Scheme F)
 
-abbrev cutCode := Format.pair (.addr S.ℓ) (.pair .bit (.vec S.d .bit))
-
-abbrev cut : Scheme F :=
-  { S with ℓ := S.cutCode.width,
-           decode := fun c => let v := S.cutCode.serial.symm c
-             (S.decode v.1).cut v.2.1 v.2.2 }
-
-variable (r : S.format.obj)
-variable (live : B S.m → Bool)
-
-def remove : S.cut.format.obj :=
-  fun v => ((r v).1, fun i => S.cutCode.serial ((r v).2 i, live v, live ∘ (r v).1))
+variable (r : S.format.obj) (live : B S.m → Bool)
 
 local notation "cutR" => S.remove r live
-
-theorem pattern_cut (v : S.Vtx) :
-    S.cut.pattern cutR v = (S.pattern r v).cut (live v.1) (live ∘ (r v.1).1) := by
-  simp only [pattern, remove, cut, Equiv.symm_apply_apply]
-
-theorem table_removed (v : S.Vtx) (h : live v.1 ≠ true) (x : S.cut.LocalPin cutR v → Bool) :
-    S.cut.table cutR v x = 1 := by
-  have he := S.pattern_cut r live v
-  rw [Pattern.cut, ite_eq_right h] at he
-  have hh (q : Pattern F S.d S.k S.e)
-      (hq : q = ⟨fun _ _ => 0, fun _ _ => false, fun _ _ => none, fun _ _ => 1⟩)
-      (x : ∀ i, Fin (q.width v.2.2 i) → Bool) : q.value v.2.2 x = 1 := by cases hq; rfl
-  exact hh _ he _
 
 end Scheme
 end OAI.LinearAlgebra.MatrixExponent.Assembly
@@ -68,8 +38,7 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme.Presentation
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
 variable {F : Type}
@@ -79,13 +48,8 @@ variable {r : S.format.obj}
 variable {x y : Wire}
 variable {G : Diagram F x y}
 variable (p : S.Presentation r G)
-variable (Z : Freeze G)
 variable (live : B S.m → Bool)
-variable (hl : ∀ v, live (p.vertex v).1 = true ↔ ¬Z.frozen v)
-
 local notation "R" => S.remove r live
-
-local notation "q" => p.seats Z live hl
 
 end OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme.Presentation
 end
@@ -96,8 +60,7 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme.Presentation
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
 variable {F V : Type}
@@ -108,22 +71,10 @@ variable {r : S.format.obj}
 variable {x y : Wire}
 variable {G : Diagram F x y}
 variable (p : S.Presentation r G)
-variable (Z : Freeze G)
 variable (live : B S.m → Bool)
-variable (hl : ∀ v, live (p.vertex v).1 = true ↔ ¬Z.frozen v)
 variable {u h : ℕ}
 variable (hd : p.Directed)
-variable (hw : ∀ e : Z.Internal, S.width r (p.wirePin e.val false).1 = u)
-variable (H : Z.Frame V h)
 variable (hu : 0 < u)
-variable (L : Fringe Z.x Z.y Z.Fixed)
-variable (hL : L.tensor = Z.border.tensor)
-
-local notation "q" => p.freeze Z live hl
-local notation "dir" => p.freeze_directed Z live hl hd
-local notation "size" => p.freeze_uniform Z live hl hw
-
-local notation "Q" => p.coreHost Z live hl hd hw H hu L hL
 local notation "R" => S.remove r live
 
 end OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme.Presentation
@@ -131,38 +82,16 @@ end
 
 /-! # Looking up short movement records at the other end of each stub -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Match
-open Coloring
-
-variable {d h e k ℓ t : ℕ}
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Match
-end
-
 /-! # Selecting six party addresses from the two paired endpoint records -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Match
-open Coloring
-open scoped Classical
-
-variable {d h e k ℓ : ℕ}
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Match
-end
 
 /-! # Lexicographic rank of a span at a host -/
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme
-open Coloring
-open Finset
+open Coloring Finset
 open scoped Classical
 
-variable {F : Type}
-variable (S : Scheme F)
-variable {l : ℕ}
+variable {F : Type} (S : Scheme F) {l : ℕ}
 
 def row (hl : S.k + S.e ≤ l) (t : S.Span) : B (S.h + l) :=
   (Match.rowIndex S.h l).symm (t.1.2.1, ((Match.rowIndex S.k S.e).symm
@@ -184,10 +113,7 @@ def spanItem (v : B S.m) (j : B (S.h + (S.k + S.e))) : S.Span :=
 
 variable (r : S.format.obj)
 
-variable {S r}
-variable [Field F]
-variable {a b : Wire}
-variable {G : Diagram F a b}
+variable {S r} [Field F] {a b : Wire} {G : Diagram F a b}
 
 end OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme
 end
@@ -200,27 +126,6 @@ needed by the next step, and a dyadic bank for the actual payload.
 At initialization the records are constants and each position of the
 bank reads at most one exterior bit.
 -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-open Coloring
-open scoped Classical
-
-universe v
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {I : Type v}
-
-namespace Encoding
-
-variable {G : I → Diagram F x y}
-variable (E : Encoding G)
-
-end Encoding
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly
-end
 
 /-!
 # Grouped announcements
@@ -235,12 +140,8 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly
 open Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {u v n m d a s t : ℕ}
-variable {L : Set (Table F)}
-variable {I : Type*}
-variable {A H O : Format}
+variable {F : Type} [Field F] {u v n m d a s t : ℕ} {L : Set (Table F)}
+  {I : Type*} {A H O : Format}
 
 abbrev Fmt.groups (m d a : ℕ) (A : Format) := Fmt.bank m d (.vec a A)
 
@@ -295,9 +196,5 @@ theorem computes_announce (hu : 3 ≤ u) (ht : Access F u L (m + d) v n)
   ring_nf
   omega
 
-namespace Match
-variable {h e k ℓ : ℕ}
-
-end Match
 end OAI.LinearAlgebra.MatrixExponent.Assembly
 end

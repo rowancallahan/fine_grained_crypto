@@ -1,8 +1,4 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Processor.Skip
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.DispatchSize
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.Labels
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.Guard
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.Capacity
 
 /-!
 # Numbering encoded records
@@ -15,13 +11,8 @@ public report, but are shared by all rows with a given key.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
 
-open Diagonal
-open Classical
-open Finset
-variable {R : ℕ}
-variable {E J : Type}
-variable {src dst : E → Fin R}
-variable {size : E → ℕ}
+open Diagonal Classical Finset
+variable {R : ℕ} {E J : Type} {src dst : E → Fin R} {size : E → ℕ}
 
 structure Records (E J : Type) where
   length : J → ℕ
@@ -57,8 +48,7 @@ structure Routing (src dst : E → Fin R) (size : E → ℕ) where
   atSize : ∀ e, bits (p.key e) = size e
 
 namespace Routing
-variable {p}
-variable (s : p.Routing src dst size)
+variable {p} (s : p.Routing src dst size)
 
 def width (j : J) := if s.fromKey j = s.toKey j then 0 else p.length j * s.bits j
 
@@ -90,8 +80,7 @@ private theorem label_injective : Function.Injective s.label := by
   subst f
   rw [show i = j from Fin.ext hj]
 
-variable [Fintype E]
-variable [Fintype J]
+variable [Fintype E] [Fintype J]
 
 private theorem same_count :
     Fintype.card (Encoded.Bits src dst size) = Fintype.card (Σ j, Fin (s.width j)) := by
@@ -130,14 +119,8 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Expansion
-open Classical
-open Processor
-open Install
-open Finset
-variable {F : Type}
-variable [Field F]
-variable {n h r d : ℕ}
-variable (A : Expansion F n h)
+open Classical Processor Install Finset
+variable {F : Type} [Field F] {n h r d : ℕ} (A : Expansion F n h)
 
 def chargeBits (i : Fin n) (z : A.I) := A.cross z i + Nat.clog 2 (Fintype.card A.I)
 
@@ -210,9 +193,7 @@ processor. Slot rows use the packet repetition and bit index.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
 
-open Diagonal
-open Spectral
-open Classical
+open Diagonal Spectral Classical
 namespace Records
 
 variable {A B I J : Type}
@@ -241,9 +222,7 @@ end Records
 abbrev Name (n r : ℕ) := ((Fin (3 * r) × Label n r) ⊕ Label n r) ⊕
   (Template n r × Cube n × Bool) ⊕ Class r
 
-variable {F : Type}
-variable [Field F]
-variable {N l n r h t : ℕ}
+variable {F : Type} [Field F] {N l n r h t : ℕ}
 
 private def slotRows : Position n r t h × Bool ≃ (Template n r × Cube n × Bool) × Fin (t * h) where
   toFun a := ((a.1.1.1, a.1.2.1, a.2), finProdFinEquiv (a.1.1.2, a.1.2.2))
@@ -294,13 +273,8 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
 
-open Install
-open Diagonal
-open Spectral
-variable {n r : ℕ}
-variable (hn : 2 ≤ n)
-variable (i : Fin n)
-variable (mask : Fin r → Bool)
+open Install Diagonal Spectral
+variable {n r : ℕ} (hn : 2 ≤ n) (i : Fin n) (mask : Fin r → Bool)
 
 private def home (z : Label n r) : Worker r :=
   if mask (z i) then .station (z (other hn i)) else .home (z i)
@@ -336,11 +310,7 @@ theorem endpoint_net (F : Type) [Field F] (k : Name n r) (f : Worker r × Worker
     fun _ => ⟨S, hS, fun x y he => congrArg f (h x y he)⟩
   simpa [localCost] using hd.bnet F
 
-variable {F : Type}
-variable [Field F]
-variable {h d : ℕ}
-variable (A : Expansion F n h)
-variable (N : ℕ)
+variable {F : Type} [Field F] {h d : ℕ} (A : Expansion F n h) (N : ℕ)
 
 theorem pairOf_report (R : A.Report r d) (j : Name n r) :
     pairOf hn R.1 (A.groupFlags N R.1 (A.countBits R)) j =
@@ -363,16 +333,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
-open Classical
-open Diagonal
-open Install
+open Classical Diagonal Install
 
-variable {F : Type}
-variable [Field F]
-variable {N l n h r d : ℕ}
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
-variable (fa : Machine.Ports N l l → Label n r)
+variable {F : Type} [Field F] {N l n h r d : ℕ}
+  (A : Expansion F n h) (hn : 2 ≤ n) (fa : Machine.Ports N l l → Label n r)
 
 private def selectLink (u v : Fin (3 * r)) (e : Worker r × Worker r) :=
   let a := Worker.index r e.1
@@ -411,9 +375,7 @@ theorem bandwidth_eq (p : Name n r) (R : A.Report r d) (u v : Fin (3 * r)) :
     if a = u ∧ b = v ∨ a = v ∧ b = u then (if a = b then 0 else W) else 0
   by_cases he : a = b <;> simp [he]
 
-variable {A hn fa}
-variable {v w : ℕ}
-variable {i : Fin n}
+variable {A hn fa} {v w : ℕ} {i : Fin n}
 
 theorem bandwidth_net
     (hg : BNet F (A.groupFlags (r := r) (d := d) N i) v) (p : Name n r) (x y : Fin (3 * r)) :
@@ -435,18 +397,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
-open Classical
-open Diagonal
-open Install
-open Finset
+open Classical Diagonal Install Finset
 
-variable {F : Type}
-variable [Field F]
-variable {N l n h r d : ℕ}
-variable [ord : LinearOrder (Name n r)]
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
-variable (fa : Machine.Ports N l l → Label n r)
+variable {F : Type} [Field F] {N l n h r d : ℕ} [ord : LinearOrder (Name n r)]
+  (A : Expansion F n h) (hn : 2 ≤ n) (fa : Machine.Ports N l l → Label n r)
 
 abbrev Query (n r : ℕ) := Fin (3 * r) × Fin (3 * r) × Option (Name n r)
 
@@ -471,9 +425,7 @@ def addressCost (A : Expansion F n h) (r d w v : ℕ) :=
     (2 * Fintype.card (A.CountBit r d) + (1 + Fintype.card (Name n r)) *
       (v + r + 60000 * (1 + Fintype.card (A.CountBit r d)) * (1 + w)))
 
-variable {A hn fa}
-variable {v w : ℕ}
-variable {i : Fin n}
+variable {A hn fa} {v w : ℕ} {i : Fin n}
 
 theorem addresses_net (hg : BNet F (A.groupFlags (r := r) (d := d) N i) v) :
     BNet F (addresses (d := d) A hn fa w i) (addressCost A r d w v) := by
@@ -504,13 +456,9 @@ section
 /-! # Uniform size bounds for all pair lengths and channel offsets -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
-open Diagonal
-open Install
+open Diagonal Install
 
-variable {F : Type}
-variable [Field F]
-variable {N l n h r d w : ℕ}
-variable (A : Expansion F n h)
+variable {F : Type} [Field F] {N l n h r d w : ℕ} (A : Expansion F n h)
 
 private theorem address_bound (hn : 2 ≤ n) (hw : 100000000 ≤ w)
     (hr : 0 < r) (hc : 2 ^ n ≤ w) (hI : Fintype.card A.I ≤ w)

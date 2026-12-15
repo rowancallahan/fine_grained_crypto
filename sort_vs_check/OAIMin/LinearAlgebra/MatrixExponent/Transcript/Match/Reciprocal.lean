@@ -1,7 +1,5 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Match.Runs
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.VectorSort
 import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Add
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Suffix
 
 section
 /-! # Sorting the two sides of a matching by source, then item or bin -/
@@ -64,9 +62,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Coloring
 
-variable (F : Type)
-variable [Field F]
-variable {h k t : ℕ}
+variable (F : Type) [Field F] {h k t : ℕ}
 
 abbrev Column (h k : ℕ) := Format.vec h (.addr k)
 
@@ -136,8 +132,7 @@ section
 /-! # First, last and other occurrences of a key -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Coloring
-variable {h k : ℕ}
-variable (f : B h → B k)
+variable {h k : ℕ} (f : B h → B k)
 
 def groupFirst := order f ∘ leader (f ∘ order f) ∘ (order f).symm
 
@@ -189,8 +184,7 @@ theorem lastRank_val (i : B h) : (lastRank f i).val + 1 = Control.histogram f (f
   simp only [S, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_erase]
   exact ⟨fun h => ⟨h.2.ne, h.1⟩, fun h => ⟨h.2, (hr j h.2).lt_of_ne h.1⟩⟩
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 theorem cheap_first (h k : ℕ) :
     Cheap F h (h + k) (Column h k) (Perm h) groupFirst 103 := by
@@ -230,8 +224,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Coloring
 
-variable {h k : ℕ}
-variable (A : Format)
+variable {h k : ℕ} (A : Format)
 
 private def layout : slots (word A.width) ≃ A.pins :=
   @Fintype.equivOfCardEq _ _ (slotsFintype _) A.finite
@@ -306,8 +299,7 @@ then tests that a thin item lies entirely in one thick bin.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Coloring.Rows
 
-variable {h k : ℕ}
-variable (x : Rows h k)
+variable {h k : ℕ} (x : Rows h k)
 
 abbrev ColorKey (k : ℕ) := Format.pair .bit (.pair .bit (.addr k))
 abbrev RankKey (h k : ℕ) := Format.pair .bit (.pair (.addr k) (.addr h))
@@ -367,23 +359,6 @@ theorem mask_iff (i : B h) : x.mask i = true ↔ x.passes x.friend i := by
 end OAI.LinearAlgebra.MatrixExponent.Coloring.Rows
 end
 
-section
-/-!
-# Bounded-fan-in costs for ordered matching
-
-Use two rank comparisons per row. The costs depend polynomially on
-the address and label widths and linearly on the padded array length.
-They do not depend on the number of distinct keys or the item size.
--/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Coloring.Rows
-variable (F : Type)
-variable [Field F]
-variable (h k : ℕ)
-
-end OAI.LinearAlgebra.MatrixExponent.Coloring.Rows
-end
-
 /-! # Returning the matching mask and mate addresses in the original order -/
 
 noncomputable section
@@ -406,17 +381,11 @@ pointer gives a distinct thick mate, with common destination for the item.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Coloring.Rows
-open Packing
-open Finset
+open Packing Finset
 open scoped Classical
 
-variable {E P : Type}
-variable {r h k : ℕ}
-variable {src dst : E → P}
-variable {ix : E → Cell r}
-variable (x : P → Rows h k)
-variable (pos : E → B h)
-variable {tag : P → B k}
+variable {E P : Type} {r h k : ℕ} {src dst : E → P} {ix : E → Cell r}
+  (x : P → Rows h k) (pos : E → B h) {tag : P → B k}
 
 /-- Both the mask and the mate address are specified, for every unit. -/
 private structure SortedControls (m : Matching src dst ix) : Prop where
@@ -589,8 +558,7 @@ up the mask at that address therefore identifies all used thick units.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Coloring.Rows
 
-variable {h k : ℕ}
-variable (x : Rows h k)
+variable {h k : ℕ} (x : Rows h k)
 
 private theorem equal_of_rankKey {i j : B h}
     (eq : x.rankKey i = x.rankKey j) (he : x.thick i = x.thick j) : i = j := by
@@ -630,14 +598,9 @@ theorem control_source (i : B h) :
   have h := And.intro ha (Prod.mk.inj hs).1
   simpa only [control, y, gather, active, src, Function.comp_apply, Equiv.apply_symm_apply] using h
 
-variable {E P : Type}
-variable {r : ℕ}
-variable {src dst : E → P}
-variable {ix : E → Packing.Cell r}
-variable {rows : P → Rows h k}
-variable {pos : E → B h}
-variable {m : Packing.Matching src dst ix}
-variable (ctl : Controls rows pos m)
+variable {E P : Type} {r : ℕ} {src dst : E → P} {ix : E → Packing.Cell r}
+  {rows : P → Rows h k} {pos : E → B h} {m : Packing.Matching src dst ix}
+  (ctl : Controls rows pos m)
 
 include ctl
 

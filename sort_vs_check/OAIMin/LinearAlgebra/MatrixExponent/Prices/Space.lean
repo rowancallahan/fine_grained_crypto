@@ -1,6 +1,3 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Transport
-import OAIMin.LinearAlgebra.MatrixExponent.Spectrum.Comparison
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Place
 import Mathlib.Algebra.Order.BigOperators.Expect
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Topology.MetricSpace.IsometricSMul
@@ -8,9 +5,7 @@ import Mathlib.Topology.MetricSpace.Completion
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Tactic.Ring
-import OAIMin.LinearAlgebra.MatrixExponent.Prices.Padding
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import OAIMin.LinearAlgebra.TensorSpectrum.Multiplicative.Character
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Rank
 
@@ -27,9 +22,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
 open Set
 open scoped NNReal
 
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
+variable {K S : Type} [Field K] [Fintype S]
 
 def values (d : ℝ) (f : Tensor K S →+* ℝ) (A : Tensor K S) : ℝ :=
   d * (Real.log (f A) / Real.log 2)
@@ -43,46 +36,7 @@ variable [Nonempty S]
 end OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
 end
 
-section
-/-!
-# Compatible realizations of a finite price placement
-
-A witness on the enlarged marking can have a different scale. Its
-scale bound comes from the diameter and the number of names.
--/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Routing
-open Spectral
-
-variable {K S T : Type}
-variable [Field K]
-variable [Fintype S]
-variable [DecidableEq S]
-variable [Nonempty S]
-variable {Y : Type*}
-variable [MetricSpace Y]
-
-end OAI.LinearAlgebra.MatrixExponent.Routing
-end
-
 /-! # Preservation of shared labels and wire distances under extension -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
-
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
-variable [DecidableEq S]
-variable [Nonempty S]
-variable (U : Type)
-variable [Fintype U]
-variable [DecidableEq U]
-
-variable {U}
-
-end OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
-end
 
 /-!
 # Simultaneous geodesic placement
@@ -92,15 +46,3 @@ One extension interpolates these evaluations from above. The triangle
 inequality forces equality on each of the prescribed endpoint distances.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
-
-variable {K S U : Type}
-variable [Field K]
-variable [Fintype S]
-variable [DecidableEq S]
-variable [Fintype U]
-variable [DecidableEq U]
-
-end OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
-end

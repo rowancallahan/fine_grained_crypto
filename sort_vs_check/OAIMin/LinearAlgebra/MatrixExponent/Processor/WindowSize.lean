@@ -1,17 +1,11 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Processor.Handle
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.DispatchSize
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Broadcast
 
 section
 /-! # Finite size estimates before the working width is chosen -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
-open Diagonal
-open Controller
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {N l d B n r h C : ℕ}
+open Diagonal Controller
+variable {F : Type} [Field F] [Fintype F] {N l d B n r h C : ℕ}
 
 theorem Bank.data_le_budget (M : Bank (Fin n)) (F : Type) [Field F] [Fintype F] :
     Fintype.card M.Data ≤ M.budget F := by
@@ -107,13 +101,8 @@ per worker, before any diagram is chosen.
 -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
-open Diagonal
-open Controller
-open Filter
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {N l d B n r h C Q w W : ℕ}
+open Diagonal Controller Filter
+variable {F : Type} [Field F] [Fintype F] {N l d B n r h C Q w W : ℕ}
 
 private theorem rough_keys (hn : 2 ≤ n) (hr : 1 ≤ r) (hp : r ^ (16 * n) ≤ N) :
     3 * r * Fintype.card (Name n r) ≤ 9 * (6 + 2 * 2 ^ n) * N ∧

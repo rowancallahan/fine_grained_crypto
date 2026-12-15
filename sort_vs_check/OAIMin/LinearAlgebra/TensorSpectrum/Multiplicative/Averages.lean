@@ -1,9 +1,9 @@
-import OAIMin.LinearAlgebra.TensorSpectrum.Multiplicative.Projective
-import OAIMin.LinearAlgebra.TensorSpectrum.Multiplicative.Growth
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import OAIMin.LinearAlgebra.TensorSpectrum.Multiplicative.Projective
+import OAIMin.LinearAlgebra.TensorSpectrum.Multiplicative.Growth
 
 /-!
 # Positive weighted averages of a projective orbit
@@ -20,8 +20,7 @@ namespace OAI.LinearAlgebra.TensorSpectrum
 open scoped BigOperators
 open Set
 
-variable {S : Type*}
-variable [CommMonoidWithZero S]
+variable {S : Type*} [CommMonoidWithZero S]
 
 /-- Iteration of the normalized multiplication map, starting at `f₀`. -/
 def projectiveOrbit (z : S) (f₀ : S → ℝ) : ℕ → S → ℝ

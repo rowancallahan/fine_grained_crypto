@@ -1,28 +1,8 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.VectorSort
 import Mathlib.Order.Preorder.Finite
-
-section
-/-!
-# Halving integral edge multiplicities
-
-Split the edges of odd multiplicity at both sets of vertices. Keeping
-the colour with fewer odd dummy edges halves every vertex degree and
-at least halves the total number of dummy edges.
--/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Coloring
-
-variable {h k : ℕ}
-
-variable {f g : Fin (2 ^ h) → Fin (2 ^ k)}
-variable {δ : Fin (2 ^ h) → Bool}
-variable {m : Fin (2 ^ h) → ℕ}
-
-end OAI.LinearAlgebra.MatrixExponent.Coloring
-end
+import OAIMin.LinearAlgebra.MatrixExponent.Coloring.VectorSort
 
 section
 /-! # Incrementing and shifting little-endian addresses -/
@@ -42,8 +22,7 @@ private theorem extend_value (n : ℕ) (x : Val (word n)) :
     rw [ih]
     rfl
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 private theorem extend_net (n : ℕ) : DNet F (word n) (word (n + 1)) (extend n) (n + 1) := by
   induction n with

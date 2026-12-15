@@ -1,17 +1,12 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Replacement
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Replacement
 
 section
 /-! # Subdivision preserves the contraction in every characteristic -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagram
 
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable (G : Diagram F a b)
-variable (x : Val a)
-variable (y : Val b)
+variable {F : Type} [Field F] {a b : Wire} (G : Diagram F a b) (x : Val a) (y : Val b)
 
 private def inflate (s : G.E → Bool) : G.End → Bool :=
   Sum.elim (Sum.elim (bits a x) s) (Sum.elim (bits b y) s)
@@ -72,16 +67,3 @@ end
 
 /-! # Contracting a self-loop inside its station's table -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Diagram
-open Finset
-open scoped Classical
-
-variable {F : Type}
-variable {a b : Wire}
-variable (G : Diagram F a b)
-
-variable [Field F]
-
-end OAI.LinearAlgebra.MatrixExponent.Diagram
-end

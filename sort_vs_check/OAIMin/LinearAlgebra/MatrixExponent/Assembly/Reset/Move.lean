@@ -1,9 +1,5 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Prefix
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.TetherHost
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Path
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Repost
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Dense
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Frame
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Hop
 
 section
@@ -12,16 +8,10 @@ section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing.Rotor
 open Spectral.Packet
 
-variable {F A : Type}
-variable [Field F]
-variable [Fintype A]
-variable {Y w n : ℕ}
-variable (R : Rotor F Y w)
-variable (p q : A → Fin Y)
-variable (σ : Fin n → Equiv.Perm (Fin Y))
-variable (lane : A → Fin n × Fin w)
-variable (inj : Function.Injective (fun a => (p a, lane a)))
-variable (route : ∀ a, σ (lane a).1 (p a) = q a)
+variable {F A : Type} [Field F] [Fintype A] {Y w n : ℕ}
+  (R : Rotor F Y w) (p q : A → Fin Y) (σ : Fin n → Equiv.Perm (Fin Y))
+  (lane : A → Fin n × Fin w) (inj : Function.Injective (fun a => (p a, lane a)))
+  (route : ∀ a, σ (lane a).1 (p a) = q a)
 
 theorem treeRule_entry (b : Bool) (v : R.Hardware) (x y : A → Bool) (u : PathEdge w A → Bool) :
     (R.treeRule p lane b).entry () v x y u =
@@ -58,11 +48,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Packet.Rule
 open scoped Classical
-variable {F S A B E : Type}
-variable [Field F]
-variable [Fintype S]
-variable [Fintype A]
-variable [Fintype B]
+variable {F S A B E : Type} [Field F] [Fintype S] [Fintype A] [Fintype B]
 
 def fill (i : A → E) (x : A → Bool) (a : E) :=
   if ha : ∃ b, i b = a then x ha.choose else false
@@ -114,25 +100,15 @@ end OAI.LinearAlgebra.MatrixExponent.Spectral.Packet.Rule
 namespace OAI.LinearAlgebra.MatrixExponent.Packing.Rotor
 open Spectral.Packet
 open scoped Classical
-variable {F A B : Type}
-variable [Field F]
-variable [Fintype A]
-variable [Fintype B]
-variable {Y w n : ℕ}
-variable (R : Rotor F Y w)
+variable {F A B : Type} [Field F] [Fintype A] [Fintype B] {Y w n : ℕ} (R : Rotor F Y w)
 
 private def plug (p : A → Fin Y) (lane : A → Fin n × Fin w) (a : A) : Σ _ : Fin n, Fin Y × Fin w :=
   ⟨(lane a).1, p a, (lane a).2⟩
 
-variable (p q : A → Fin Y)
-variable (p' q' : B → Fin Y)
-variable (σ : Fin n → Equiv.Perm (Fin Y))
-variable (l : A → Fin n × Fin w)
-variable (l' : B → Fin n × Fin w)
-variable (hi : Function.Injective (fun a => (p a, l a)))
-variable (hr : ∀ a, σ (l a).1 (p a) = q a)
-variable (hi' : Function.Injective (fun a => (p' a, l' a)))
-variable (hr' : ∀ a, σ (l' a).1 (p' a) = q' a)
+variable (p q : A → Fin Y) (p' q' : B → Fin Y) (σ : Fin n → Equiv.Perm (Fin Y))
+  (l : A → Fin n × Fin w) (l' : B → Fin n × Fin w)
+  (hi : Function.Injective (fun a => (p a, l a))) (hr : ∀ a, σ (l a).1 (p a) = q a)
+  (hi' : Function.Injective (fun a => (p' a, l' a))) (hr' : ∀ a, σ (l' a).1 (p' a) = q' a)
 
 theorem layer_map (e : A ≃ B) (hp : ∀ a, p a = p' (e a)) (hl : ∀ a, l a = l' (e a))
     (v : R.Hardware) (x y : A → Bool) (x' y' : B → Bool) (z : R.LayerEdge n → Bool)
@@ -216,27 +192,14 @@ theorem select_entry_equiv {K S A B E : Type} [Field K] [Fintype S] [Fintype A] 
 end OAI.LinearAlgebra.MatrixExponent.Spectral.Packet.Rule
 
 namespace OAI.LinearAlgebra.MatrixExponent.Packing.Delivery
-open Spectral.Packet
-open Finset
+open Spectral.Packet Finset
 open scoped Classical
 
-variable {P U X W F : Type}
-variable [Fintype P]
-variable [Field F]
-variable [Fintype X]
-variable [Fintype U]
-variable {leaf : P → X}
-variable {point : U → Bool → P}
-variable {good : U → Prop}
-variable {edge : U → W}
-variable {outLeaf : W → Bool → X}
-variable {cap : W → ℝ}
-variable {Y w : ℕ}
-variable {out : ∀ x, Port outLeaf cap Y x ↪ Fin Y}
-variable {l : P → ℝ}
-variable {u : ℝ}
-variable (d : Delivery leaf point good edge outLeaf cap Y w out l u)
-variable (R : Rotor F Y w)
+variable {P U X W F : Type} [Fintype P] [Field F] [Fintype X] [Fintype U]
+  {leaf : P → X} {point : U → Bool → P} {good : U → Prop}
+  {edge : U → W} {outLeaf : W → Bool → X} {cap : W → ℝ} {Y w : ℕ}
+  {out : ∀ x, Port outLeaf cap Y x ↪ Fin Y} {l : P → ℝ} {u : ℝ}
+  (d : Delivery leaf point good edge outLeaf cap Y w out l u) (R : Rotor F Y w)
 
 theorem deploy_entry (v : X) (t : R.Hardware) (x y : {e // good e} → Bool) (z : d.Wires R → Bool) :
     (d.deployRule R).entry () (v, t) x y z =
@@ -256,16 +219,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Packet.Rule
-open Assembly.History.Reset
-open Classical
+open Assembly.History.Reset Classical
 
-variable {F S E U : Type}
-variable [Field F]
-variable [Fintype S]
-variable [Fintype E]
-variable [Fintype U]
-variable {D : E → S × S}
-variable {W : U → S × S}
+variable {F S E U : Type} [Field F] [Fintype S] [Fintype E] [Fintype U]
+  {D : E → S × S} {W : U → S × S}
 
 /-- Every way of plugging named bits or zero into this site gives
 a product of trivalent factors. -/
@@ -355,14 +312,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing.Rotor
-open Assembly.History.Reset
-open Spectral.Packet
-open Classical
-variable {F A : Type}
-variable [Field F]
-variable [Fintype A]
-variable {Y w n : ℕ}
-variable (R : Rotor F Y w)
+open Assembly.History.Reset Spectral.Packet Classical
+variable {F A : Type} [Field F] [Fintype A] {Y w n : ℕ}
+  (R : Rotor F Y w)
 
 theorem packet_simple (σ : Equiv.Perm (Fin Y)) : (R.packet σ).rule.Simple := by
   intro J _ v x y z
@@ -382,11 +334,9 @@ theorem packet_simple (σ : Equiv.Perm (Fin Y)) : (R.packet σ).rule.Simple := b
     · exact he ⟨.inr (.inl e), h⟩
     · exact he ⟨.inr (.inr e), h⟩
 
-variable (p q : A → Fin Y)
-variable (σ : Fin n → Equiv.Perm (Fin Y))
-variable (lane : A → Fin n × Fin w)
-variable (inj : Function.Injective (fun a => (p a, lane a)))
-variable (route : ∀ a, σ (lane a).1 (p a) = q a)
+variable (p q : A → Fin Y) (σ : Fin n → Equiv.Perm (Fin Y))
+  (lane : A → Fin n × Fin w) (inj : Function.Injective (fun a => (p a, lane a)))
+  (route : ∀ a, σ (lane a).1 (p a) = q a)
 
 theorem layer_simple : (R.layerRule p q σ lane inj route).Simple := by
   unfold layerRule
@@ -420,25 +370,14 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 
-open Coloring
-open Packing
-open Finset
+open Coloring Packing Finset
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u a : ℕ}
-variable {G : HostNet F L h u}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Posting r G)
-variable {B' W : ℝ}
-variable {Hcap D : ℕ}
-variable (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
-variable (v : Cell a × q.vertex)
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h u a : ℕ}
+  {G : HostNet F L h u} {S : Scheme F} {r : S.format.obj} (p : S.Posting r G)
+  {B' W : ℝ} {Hcap D : ℕ}
+  (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
+  (v : Cell a × q.vertex)
 
 theorem loaded_bound : push q.owner (Function.uncurry G.load) v ≤ 89 * B' :=
   (le_add_of_nonneg_right (by positivity)).trans (q.load v)
@@ -566,27 +505,15 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u a : ℕ}
-variable {G : HostNet F L h u}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Posting r G)
-variable {B' W : ℝ}
-variable {Hcap D : ℕ}
-variable (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
-variable (v : Cell a × q.vertex)
-variable {e : ℕ}
-variable (slot : Port p q v → Addr e)
-variable (o : B S.ℓ ≃ B S.ℓ)
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h u a : ℕ}
+  {G : HostNet F L h u} {S : Scheme F} {r : S.format.obj} (p : S.Posting r G)
+  {B' W : ℝ} {Hcap D : ℕ}
+  (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
+  (v : Cell a × q.vertex) {e : ℕ}
+  (slot : Port p q v → Addr e) (o : B S.ℓ ≃ B S.ℓ)
 
 def access (g : Addr e → ℕ → Bool) : Tape p q v := fun i j => g (slot i) j.val
 
@@ -675,27 +602,15 @@ part of a recipe.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u a : ℕ}
-variable {G : HostNet F L h u}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Posting r G)
-variable {B' W : ℝ}
-variable {Hcap D : ℕ}
-variable (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
-variable (v : Cell a × q.vertex)
-variable {e : ℕ}
-variable (seat : Visible p q v ↪ B e)
-variable (o : B S.ℓ ≃ B S.ℓ)
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h u a : ℕ}
+  {G : HostNet F L h u} {S : Scheme F} {r : S.format.obj} (p : S.Posting r G)
+  {B' W : ℝ} {Hcap D : ℕ}
+  (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
+  (v : Cell a × q.vertex) {e : ℕ}
+  (seat : Visible p q v ↪ B e) (o : B S.ℓ ≃ B S.ℓ)
 
 theorem describe (hs : q.rule.Simple)
     (hn : ∀ w, G.diagram.arity w = 0 → ∀ z, Transcript.sample (G.diagram.table w) z = 1)
@@ -736,23 +651,13 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u a : ℕ}
-variable {G : HostNet F L h u}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Posting r G)
-variable {B' W : ℝ}
-variable {Hcap D : ℕ}
-variable (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h u a : ℕ}
+  {G : HostNet F L h u} {S : Scheme F} {r : S.format.obj} (p : S.Posting r G)
+  {B' W : ℝ} {Hcap D : ℕ}
+  (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
 
 open BatchDescent.Trail
 
@@ -761,10 +666,7 @@ def facePointer : Face p q → Option (B 0 × Stub S)
   | .inr _ => none
 
 namespace Allocation
-variable {p q}
-variable {U : Scheme F}
-variable (A : Allocation p q U)
-variable (parent : B U.m → B S.m)
+variable {p q} {U : Scheme F} (A : Allocation p q U) (parent : B U.m → B S.m)
 
 /-- A reset never imports an exterior span from a neighbor of the
 parent host. All the predecessor pointers therefore have hop zero. -/

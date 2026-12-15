@@ -1,13 +1,6 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Lookup.Defs
-import OAIMin.LinearAlgebra.MatrixExponent.Lookup.Counter
-import OAIMin.LinearAlgebra.MatrixExponent.CompareExchange
-import OAIMin.LinearAlgebra.MatrixExponent.AdjacentDuplicates
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Permute
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Array
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.SortOne
-import OAIMin.LinearAlgebra.MatrixExponent.BitonicMerge
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Tags
 import Mathlib.Data.Finset.Sort
+import OAIMin.LinearAlgebra.MatrixExponent.Lookup.Counter
+import OAIMin.LinearAlgebra.MatrixExponent.Tagged.SortOne
 
 section
 /-! # Grouping the queries gives a sorted permutation of the input rows -/
@@ -95,8 +88,7 @@ networks along those wires avoids copying either block of rows.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Lookup
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 theorem const_net (a : Wire) (x : Val a) : DNet F .unit a (fun _ => x) (wd a) := by
   induction a with

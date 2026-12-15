@@ -1,10 +1,5 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Dense
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Match.Reciprocal
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Projection
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Boundary
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Suffix
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.FieldLift
 
 /-!
 # Local movement of thin occurrences
@@ -18,11 +13,9 @@ the thick mate. The row contraction leaves all occurrences in place.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Match
 
-open Coloring
-open Packing
+open Coloring Packing
 
-variable {d h e k ℓ : ℕ}
-variable (x : (Input d h e k ℓ).obj)
+variable {d h e k ℓ : ℕ} (x : (Input d h e k ℓ).obj)
 
 def motion (b : B h) : Bool × B (Labels h ℓ d).width :=
   let y := rows x
@@ -35,19 +28,13 @@ private theorem mask_active {h k : ℕ} (x : Rows h k) {i : B h} (hi : x.control
   simpa only [Rows.gather, Rows.active, Function.comp_apply, Equiv.apply_symm_apply] using this.1.1
 
 namespace Stubs
-variable {P V E : Type}
-variable {r : ℕ}
-variable {src dst : E → P}
-variable {ix : E → Cell r}
-variable {owner : P → V}
-variable (f : Stubs src dst ix owner d h e ℓ)
-variable (data : V → (Input d h e k ℓ).obj)
-variable (m : Matching src dst ix)
-variable (enc : f.Records data m.color)
-variable (ctl : Rows.Controls (fun p => rows (data (owner p))) f.pos m)
+variable {P V E : Type} {r : ℕ} {src dst : E → P} {ix : E → Cell r} {owner : P → V}
+  (f : Stubs src dst ix owner d h e ℓ)
+  (data : V → (Input d h e k ℓ).obj) (m : Matching src dst ix)
+  (enc : f.Records data m.color)
+  (ctl : Rows.Controls (fun p => rows (data (owner p))) f.pos m)
 
-include enc
-include ctl
+include enc ctl
 
 /-- The read address is the neighbor slot and colony key of the
 specific thick mate. Inactive rows need no dummy destination. -/
@@ -106,8 +93,7 @@ most two local hops away. All six gadget parties use these same addresses.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Match
-open Coloring
-open Packing
+open Coloring Packing
 variable {d h e k ℓ : ℕ}
 
 abbrev Move (d ℓ : ℕ) := Format.pair .bit (.pair (.addr ℓ) (.addr d))
@@ -120,28 +106,20 @@ def step (col : Bool) (own : B ℓ) (q : Bool × B (Labels h ℓ d).width) : (Mo
 def action (col : Bool) (x : (Input d h e k ℓ).obj) (b : B h) :=
   step (h := h) col (x.2.1 b).1 (motion x b)
 
-variable {V : Type}
-variable (nav : V → B d → V)
+variable {V : Type} (nav : V → B d → V)
 
 def follow (v : V) (a : (Move d ℓ).obj) : V × B ℓ :=
   (if a.1 then nav v a.2.2 else v, a.2.1)
 
 namespace Stubs
-variable {P E : Type}
-variable {r : ℕ}
-variable {src dst : E → P}
-variable {ix : E → Cell r}
-variable {owner : P → V}
-variable (f : Stubs src dst ix owner d h e ℓ)
-variable (data : V → (Input d h e k ℓ).obj)
-variable (m : Matching src dst ix)
-variable (enc : f.Records data m.color)
-variable (ctl : Rows.Controls (fun p => rows (data (owner p))) f.pos m)
-variable (contacts : ∀ i, nav (owner (src i)) (f.near i) = owner (dst i))
+variable {P E : Type} {r : ℕ} {src dst : E → P} {ix : E → Cell r} {owner : P → V}
+  (f : Stubs src dst ix owner d h e ℓ)
+  (data : V → (Input d h e k ℓ).obj) (m : Matching src dst ix)
+  (enc : f.Records data m.color)
+  (ctl : Rows.Controls (fun p => rows (data (owner p))) f.pos m)
+  (contacts : ∀ i, nav (owner (src i)) (f.near i) = owner (dst i))
 
-include enc
-include ctl
-include contacts
+include enc ctl contacts
 
 theorem action_spec (p : P) (b : Cell r) (col : Bool)
     (own : ((data (owner p)).2.1 (f.block b)).1 = f.tag p) :
@@ -181,27 +159,13 @@ end
 
 /-! # Computing the local movement record without long addresses -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Match
-open Coloring
-
-variable (F : Type)
-variable [Field F]
-variable {d h e k ℓ t : ℕ}
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Match
-end
-
 /-! # Recovering the physical replacement endpoints from local records -/
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Match
-open Coloring
-open Packing
-variable {d h e k ℓ : ℕ}
-variable {V : Type}
-variable (nav : V → B d → V)
-variable (data : V → (Input d h e k ℓ).obj)
+open Coloring Packing
+variable {d h e k ℓ : ℕ} {V : Type}
+  (nav : V → B d → V) (data : V → (Input d h e k ℓ).obj)
 
 def localEnds (col : Bool) (v : V) :=
   ends (data v) (action col (data v)) (fun j => action col (data (nav v j)))
@@ -210,15 +174,9 @@ def localParties (col : Bool) (v : V) (i : B (h + e)) :=
   let f := localEnds nav data col v
   parties col (f ((rows (data v)).control.2 i)) (f i)
 
-variable [Fintype V]
-variable {E : Type}
-variable {N C : V → Finset V}
-variable {Δ D u r : ℕ}
-variable {L : ℝ}
-variable {l : V → Cell r → ℝ}
-variable (g : Grouping N C Δ D u L l)
-variable {src dst : E → V}
-variable {ix : E → Cell r}
+variable [Fintype V] {E : Type} {N C : V → Finset V} {Δ D u r : ℕ}
+  {L : ℝ} {l : V → Cell r → ℝ} (g : Grouping N C Δ D u L l)
+  {src dst : E → V} {ix : E → Cell r}
 
 /-- The encoded site name stores a host position and a local interval key. -/
 structure Chart (m : Matching (g.ends src ix) (g.ends dst ix) ix) where
@@ -232,9 +190,8 @@ structure Chart (m : Matching (g.ends src ix) (g.ends dst ix) ix) where
 
 namespace Chart
 
-variable {g nav data}
-variable {m : Matching (g.ends src ix) (g.ends dst ix) ix}
-variable (p : Chart nav data g m)
+variable {g nav data} {m : Matching (g.ends src ix) (g.ends dst ix) ix}
+  (p : Chart nav data g m)
 
 theorem moved (col : Bool) (v : V) (j : Cell r) :
     follow nav v (action col (data v) (p.stubs.block j)) = p.site (g.route m col v j) := by
@@ -295,12 +252,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {V : Type}
-variable {h : ℕ}
+variable {V : Type} {h : ℕ}
 
 def cellIndex (h : ℕ) : Cell h ≃ B h := Fintype.equivOfCardEq (by simp [Cell])
 
@@ -315,16 +270,9 @@ def siteCode (V : Type) (h : ℕ) : Site V h ↪ V × B (h + 1) :=
 
 namespace Scheme.Posting
 
-variable {F T : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u : ℕ}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {G : HostNet F L h u}
-variable (p : S.Posting r G)
-variable (hu : 0 < u)
+variable {F T : Type} [Field F] {x y : Wire} {L : Fringe x y T} {u : ℕ}
+  {S : Scheme F} {r : S.format.obj} {G : HostNet F L h u}
+  (p : S.Posting r G) (hu : 0 < u)
 
 /-- Follow a short neighbor index, defaulting to home for an empty seat. -/
 def nav (v : G.V) (i : B S.d) : G.V :=
@@ -337,12 +285,9 @@ theorem nav_target (i : G.E) : p.nav (G.src i) (p.index (G.src i) (G.dst i)) = G
   rw [nav, dite_eq_left h]
   exact p.host.injective (h.choose_spec.trans (p.target hu i))
 
-variable (a : ℕ)
-variable (ha : a ≤ h)
-variable {Δ D k : ℕ}
-variable {B' : ℝ}
-variable {l : G.V × Cell a → Cell (h - a) → ℝ}
-variable (g : Grouping (inGroup a G.N) (inGroup a G.C) Δ D k B' l)
+variable (a : ℕ) (ha : a ≤ h) {Δ D k : ℕ} {B' : ℝ}
+  {l : G.V × Cell a → Cell (h - a) → ℝ}
+  (g : Grouping (inGroup a G.N) (inGroup a G.C) Δ D k B' l)
 
 abbrev gSrc := g.ends (G.regroup a ha).src (G.regroup a ha).ix
 abbrev gDst := g.ends (G.regroup a ha).dst (G.regroup a ha).ix
@@ -386,12 +331,10 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
 
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F : Type}
-variable {d k e : ℕ}
+variable {F : Type} {d k e : ℕ}
 
 def Pattern.outgoing (P : Pattern F d k e) (j : B e) : Bool × B d × B e :=
   let q := P.peer 0 j
@@ -400,16 +343,9 @@ def Pattern.outgoing (P : Pattern F d k e) (j : B e) : Bool × B d × B e :=
 
 namespace Scheme.Posting
 
-variable [Field F]
-variable {T : Type}
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u h : ℕ}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {G : HostNet F L h u}
-variable (p : S.Posting r G)
-variable (hu : 0 < u)
+variable [Field F] {T : Type} {x y : Wire} {L : Fringe x y T} {u h : ℕ}
+  {S : Scheme F} {r : S.format.obj} {G : HostNet F L h u}
+  (p : S.Posting r G) (hu : 0 < u)
 
 def localStub (v : G.V) (t : Cell h) :=
   (S.decode ((r (p.host v)).2 (p.block t))).outgoing
@@ -430,12 +366,9 @@ theorem local_slot (i : G.E) :
     some (p.index (G.src i) (G.dst i), 0, p.stub i true) at ht
   simp [localStub, Pattern.outgoing, ht]
 
-variable (a : ℕ)
-variable (ha : a ≤ h)
-variable {Δ D j : ℕ}
-variable {B' : ℝ}
-variable {l : G.V × Cell a → Cell (h - a) → ℝ}
-variable (g : Grouping (inGroup a G.N) (inGroup a G.C) Δ D j B' l)
+variable (a : ℕ) (ha : a ≤ h) {Δ D j : ℕ} {B' : ℝ}
+  {l : G.V × Cell a → Cell (h - a) → ℝ}
+  (g : Grouping (inGroup a G.N) (inGroup a G.C) Δ D j B' l)
 
 def label (v : G.V × Cell a) (i : Cell (h - a)) := intervalCode _ (g.here v i).2
 
@@ -499,24 +432,16 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Match.Chart
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {d h e k ℓ : ℕ}
-variable {V E : Type}
-variable [Fintype V]
-variable {nav : V → B d → V}
-variable {data : V → (Input d h e k ℓ).obj}
-variable {N C : V → Finset V}
-variable {Δ D u r : ℕ}
-variable {L : ℝ}
-variable {l : V → Cell r → ℝ}
-variable {g : Grouping N C Δ D u L l}
-variable {src dst : E → V}
-variable {ix : E → Cell r}
-variable {m : Matching (g.ends src ix) (g.ends dst ix) ix}
-variable (p : Chart nav data g m)
+variable {d h e k ℓ : ℕ} {V E : Type} [Fintype V]
+  {nav : V → B d → V} {data : V → (Input d h e k ℓ).obj}
+  {N C : V → Finset V} {Δ D u r : ℕ}
+  {L : ℝ} {l : V → Cell r → ℝ} {g : Grouping N C Δ D u L l}
+  {src dst : E → V} {ix : E → Cell r}
+  {m : Matching (g.ends src ix) (g.ends dst ix) ix}
+  (p : Chart nav data g m)
 
 def row : E ↪ V × B (h + e) where
   toFun i := (src i, p.stubs.pos i)
@@ -576,18 +501,14 @@ pair from an untouched unit. Test for loops after reading the addresses.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Match
-open Coloring
-open Packing
-open Spectral.Tensor
+open Coloring Packing Spectral.Tensor
 open scoped Classical
 
 abbrev Kind (b : ℕ) := (Fin 8 × Fin (4 * b)) ⊕ Fin b
 abbrev Candidate (V : Type) (n b : ℕ) := (V × B n) × Kind b
 
-variable {V : Type}
-variable {d h e k ℓ b : ℕ}
-variable (nav : V → B d → V)
-variable (data : V → (Input d h e k ℓ).obj)
+variable {V : Type} {d h e k ℓ b : ℕ}
+  (nav : V → B d → V) (data : V → (Input d h e k ℓ).obj)
 
 def untouched (j : V × B (h + e)) :=
   let x := rows (data j.1)
@@ -605,19 +526,11 @@ def paths (col : Bool) (q : Candidate V (h + e) b) : (Path d ℓ).obj × (Path d
   | .inr _ => localEnds nav data col v i
 
 namespace Chart
-variable {nav data}
-variable {E F : Type}
-variable [Field F]
-variable [Fintype V]
-variable {N C : V → Finset V}
-variable {Δ D u r : ℕ}
-variable {L : ℝ}
-variable {l : V → Cell r → ℝ}
-variable {g : Grouping N C Δ D u L l}
-variable {src dst : E → V}
-variable {ix : E → Cell r}
-variable {m : Matching (g.ends src ix) (g.ends dst ix) ix}
-variable (p : Chart nav data g m)
+variable {nav data} {E F : Type} [Field F] [Fintype V] {N C : V → Finset V} {Δ D u r : ℕ}
+  {L : ℝ} {l : V → Cell r → ℝ} {g : Grouping N C Δ D u L l}
+  {src dst : E → V} {ix : E → Cell r}
+  {m : Matching (g.ends src ix) (g.ends dst ix) ix}
+  (p : Chart nav data g m)
 
 private theorem paired (i : E) : i ∈ Set.range m.pairEdge ↔
     (m.plan (g.ends src ix i) (ix i)).isSome ∨ ∃ t, m.mate t = i := by
@@ -650,8 +563,7 @@ theorem untouched_iff (j : V × B (h + e)) :
   · rintro ⟨i, rfl⟩
     exact (onRow _).mpr i.property
 
-variable (P : Gadget F)
-variable (i : g.Choice m P)
+variable (P : Gadget F) (i : g.Choice m P)
 
 private theorem profile_le (t : m.items) (j : Fin 8) : g.profile m i t j ≤ 4 * P.b :=
   (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ j)).trans (P.cost _ (i t).2.property).le
@@ -673,7 +585,7 @@ def event : g.Supply m P i ↪ Candidate V (h + e) P.b where
       exact congrArg Sum.inr (Prod.ext (Subtype.ext (p.row.injective hr)) (Sum.inr.inj hw))
 
 variable (shape : V × B (h + e) → Fin 8 → ℕ)
-variable (code : ∀ t, shape (p.marked t) = g.profile m i t)
+  (code : ∀ t, shape (p.marked t) = g.profile m i t)
 
 include code in
 theorem enabled_iff (q : Candidate V (h + e) P.b) :
@@ -713,27 +625,13 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme.Posting
-open Finset
-open Coloring
-open Packing
+open Finset Coloring Packing
 open scoped Classical
 
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u h : ℕ}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {G : HostNet F L h u}
-variable (p : S.Posting r G)
-variable (hu : 0 < u)
-variable (a : ℕ)
-variable (ha : a ≤ h)
-variable {Δ D k : ℕ}
-variable {B' : ℝ}
-variable (g : Grouping (inGroup a G.N) (inGroup a G.C) Δ D k B' (G.regroup a ha).load)
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {u h : ℕ}
+  {S : Scheme F} {r : S.format.obj} {G : HostNet F L h u}
+  (p : S.Posting r G) (hu : 0 < u) (a : ℕ) (ha : a ≤ h) {Δ D k : ℕ} {B' : ℝ}
+  (g : Grouping (inGroup a G.N) (inGroup a G.C) Δ D k B' (G.regroup a ha).load)
 
 abbrev rowData (c : Color (h - a)) (q : g.Colony) := Match.rows (p.records a ha g c q.1)
 

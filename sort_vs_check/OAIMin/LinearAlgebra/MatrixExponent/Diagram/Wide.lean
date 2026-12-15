@@ -1,5 +1,4 @@
 import OAIMin.LinearAlgebra.MatrixExponent.FunctionNetwork
-import OAIMin.LinearAlgebra.MatrixExponent.Network
 
 section
 /-!
@@ -38,9 +37,7 @@ theorem eq_unitCopies (d : ℕ) (x : Val (copies .unit d)) : x = unitCopies d :=
   | zero => rfl
   | succ d ih => exact Prod.ext rfl (ih x.2)
 
-variable {F : Type}
-variable [Field F]
-variable {a b c d : Wire}
+variable {F : Type} [Field F] {a b c d : Wire}
 
 /-- Transport a network along permutations in the forward direction. -/
 theorem Net.rewire {k : Val a → Val b → F} {l : Val c → Val d → F}
@@ -186,12 +183,8 @@ tracks allowed labels. Joins and reordering expose no new positions.
 namespace OAI.LinearAlgebra.MatrixExponent
 
 section
-variable {F K : Type}
-variable [Field F]
-variable [Field K]
-variable {a b : Wire}
-variable {k : Val a → Val b → F}
-variable {m : ℕ}
+variable {F K : Type} [Field F] [Field K] {a b : Wire}
+variable {k : Val a → Val b → F} {m : ℕ}
 
 theorem Rewire.width {f : Val a → Val b} (h : Rewire a b f) : wd a = wd b := by
   induction h <;> simp_all only [wd] <;> omega
@@ -217,11 +210,7 @@ inductive Wide (K : Type) [Field K] (u : ℕ) (labels : Set (Table K)) :
   | post {a b c f k m} : Wide K u labels a b k m → Rewire c b f →
       Wide K u labels a c (fun x y => k x (f y)) m
 
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {k : Val a → Val b → F}
-variable {m : ℕ}
+variable {F : Type} [Field F] {a b : Wire} {k : Val a → Val b → F} {m : ℕ}
 
 theorem Wide.width {u : ℕ} {L : Set (Table F)} (h : Wide F u L a b k m) :
     wd a + wd b ≤ m := by

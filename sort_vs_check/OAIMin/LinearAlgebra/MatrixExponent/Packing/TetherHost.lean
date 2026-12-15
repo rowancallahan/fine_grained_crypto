@@ -3,11 +3,7 @@ import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fintype.Sum
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Reservations
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Rule
 import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Present
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Replacement
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Path
 import OAIMin.LinearAlgebra.MatrixExponent.Packing.Delivery
 
 section
@@ -119,8 +115,7 @@ structure Switch (X : Type) (w : ℕ) where
   sym : ∀ x y, y ∈ near x → x ∈ near y
   pin : ∀ x, ↥(near x) ↪ Fin w
 
-variable {X : Type}
-variable {w : ℕ}
+variable {X : Type} {w : ℕ}
 
 def owner : Hub X w → X := Sum.elim id Prod.fst
 
@@ -131,8 +126,7 @@ def switch (N : X → Finset X) (sym : ∀ x y, y ∈ N x → x ∈ N y)
   pin x := Classical.choice (Function.Embedding.nonempty_of_card_le (by simpa using deg x))
 
 namespace Switch
-variable [Fintype X]
-variable (sw : Switch X w)
+variable [Fintype X] (sw : Switch X w)
 
 private def links (x : X) (p : Tree.Node w) : Finset (X × Tree.Node w) :=
   univ.filter fun q => ∃ h : q.1 ∈ sw.near x,
@@ -213,97 +207,6 @@ Give each parked frozen member a private splitting tree. Its leaves
 are outlets. The outlets and the old core use a common contact switch.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Packing.Tether
-open Finset
-open scoped Classical
-
-abbrev End (V : Type) (r s : ℕ) := V ⊕ ((V × Fin r) × Tree.Node s)
-abbrev Host (V : Type) (r s w : ℕ) := Detour.Hub (End V r s) w
-
-variable {V : Type}
-variable {r s w : ℕ}
-
-def core (v : V) : Host V r s w := .inl (.inl v)
-def member (x : V × Fin r) : Host V r s w := .inl (.inr (x, Tree.root s))
-
-def near (N : V → Finset V) (r s : ℕ) : End V r s → Finset (End V r s)
-  | .inl v => ((N v ×ˢ univ) ×ˢ univ).image Sum.inr
-  | .inr p => (N p.1.1).image Sum.inl
-
-theorem near_symm (N : V → Finset V) (hn : ∀ v u, u ∈ N v → v ∈ N u)
-    (v u : End V r s) (h : u ∈ near N r s v) : v ∈ near N r s u := by
-  rcases v with v | ⟨⟨v, i⟩, j⟩ <;> rcases u with u | ⟨⟨u, k⟩, l⟩ <;>
-    simp [near] at h ⊢ <;> exact hn _ _ h
-
-def width (D r s : ℕ) := D * (r + 1) * 2 ^ (Nat.clog 2 s + 1)
-
-theorem near_card (N : V → Finset V) (D : ℕ) (hd : ∀ v, (N v).card ≤ D) (v : End V r s) :
-    (near N r s v).card ≤ width D r s := by
-  cases v with
-  | inl v =>
-    refine card_image_le.trans ?_
-    simp only [card_product, card_univ, Fintype.card_fin, width]
-    exact Nat.mul_le_mul_right _ (Nat.mul_le_mul (hd v) (Nat.le_succ r))
-  | inr v =>
-    refine card_image_le.trans ((hd v.1.1).trans ?_)
-    exact (Nat.le_mul_of_pos_right _ (Nat.succ_pos _)).trans
-      (Nat.le_mul_of_pos_right _ (Nat.pow_pos (by decide)))
-
-private def branches (C : V → Finset V) : End V r s → Finset (End V r s)
-  | .inl v => (C v).image Sum.inl
-  | .inr (x, p) => (Tree.adj p).image fun q => .inr (x, q)
-
-private theorem branches_symm (C : V → Finset V) (hs : ∀ v u, u ∈ C v → v ∈ C u)
-    (v u : End V r s) (he : u ∈ branches C v) : v ∈ branches C u := by
-  rcases v with v | ⟨x, p⟩
-  · obtain ⟨u, hu, rfl⟩ := mem_image.mp he
-    exact mem_image_of_mem _ (hs _ _ hu)
-  · obtain ⟨q, hq, rfl⟩ := mem_image.mp he
-    exact mem_image_of_mem _ (Tree.adj_symm hq)
-
-variable [Fintype V]
-variable (sw : Detour.Switch (End V r s) w)
-variable (C : V → Finset V)
-
-def adj (z : Host V r s w) : Finset (Host V r s w) :=
-  sw.adj z ∪ match z with
-    | .inl x => (branches C x).image Sum.inl
-    | .inr _ => ∅
-
-theorem adj_symm (hs : ∀ v u, u ∈ C v → v ∈ C u) (z z' : Host V r s w)
-    (h : z' ∈ adj sw C z) : z ∈ adj sw C z' := by
-  rcases mem_union.mp h with h | h
-  · exact mem_union_left _ (sw.adj_symm _ _ h)
-  cases z with
-  | inr _ => simp at h
-  | inl x =>
-    obtain ⟨y, hy, rfl⟩ := mem_image.mp h
-    exact mem_union_right _ (mem_image_of_mem _ (branches_symm C hs _ _ hy))
-
-theorem adj_degree (hC : ∀ v, (C v).card ≤ 3) (z : Host V r s w) :
-    (adj sw C z).card ≤ 4 := by
-  cases z with
-  | inr v =>
-    simpa only [adj, union_empty] using (sw.adj_degree (.inr v)).trans (by decide : 3 ≤ 4)
-  | inl x =>
-    have h : (branches C x).card ≤ 3 := by
-      rcases x with v | ⟨u, p⟩
-      · exact card_image_le.trans (hC v)
-      · have := Tree.degree p
-        exact card_image_le.trans (by omega)
-    exact (card_union_le _ _).trans (Nat.add_le_add (by simp) (card_image_le.trans h))
-
-theorem core_adj {v u : V} (hu : u ∈ C v) : core u ∈ adj sw C (core v) :=
-  mem_union_right _ (mem_image_of_mem _ (mem_image_of_mem _ hu))
-
-theorem branch_adj (x : V × Fin r) {p q : Tree.Node s} (hq : q ∈ Tree.adj p) :
-    Sum.inl (.inr (x, q)) ∈ adj sw C (.inl (.inr (x, p))) :=
-  mem_union_right _ (mem_image_of_mem _ (mem_image_of_mem _ hq))
-
-end OAI.LinearAlgebra.MatrixExponent.Packing.Tether
-end
-
 /-! # One programmable trivalent permutation network -/
 
 noncomputable section
@@ -329,10 +232,7 @@ structure Rotor (F : Type) [Field F] (Y w : ℕ) where
 attribute [instance] Rotor.fv Rotor.fe
 
 namespace Rotor
-variable {F : Type}
-variable [Field F]
-variable {Y w : ℕ}
-variable (R : Rotor F Y w)
+variable {F : Type} [Field F] {Y w : ℕ} (R : Rotor F Y w)
 
 def port (side : Bool) (i : Fin Y) (j : Fin w) : R.V := R.pos (.inl (side, i, j))
 
@@ -396,10 +296,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing.Rotor
 open Spectral
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {Y w n : ℕ}
-variable (R : Rotor F Y w)
+variable {F : Type} [Field F] {Y w n : ℕ} (R : Rotor F Y w)
 
 abbrev Hardware := R.V ⊕ (Bool × Fin Y × Tree.Node w)
 
@@ -413,8 +310,7 @@ def walk (t : Bool) (i : Fin Y) (j : Fin w) : ℕ → R.Hardware
 @[simp] theorem walk_top (t : Bool) (i : Fin Y) (j : Fin w) :
     R.walk t i j (Nat.clog 2 w + 1) = R.root t i := by simp [walk, root]
 
-variable {A : Type}
-variable [Fintype A]
+variable {A : Type} [Fintype A]
 
 abbrev PathEdge (w : ℕ) (A : Type) := Fin (Nat.clog 2 w + 1) × A
 abbrev LayerEdge (n : ℕ) := Σ _ : Fin n, R.E
@@ -484,10 +380,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing.Rotor
 open Finset
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {Y w n : ℕ}
-variable (R : Rotor F Y w)
+variable {F : Type} [Field F] {Y w n : ℕ} (R : Rotor F Y w)
 
 private def opposite : RotorEnd Y w R.E → R.Hardware
   | .inl (t, i, j) => .inr (t, i, Tree.tip j)
@@ -543,9 +436,7 @@ theorem support_degree (v : R.Hardware) :
     have := Tree.degree p
     omega
 
-variable {A : Type}
-variable (p q : A → Fin Y)
-variable (lane : A → Fin n × Fin w)
+variable {A : Type} (p q : A → Fin Y) (lane : A → Fin n × Fin w)
 
 private theorem path_mem (t : Bool) (e : PathEdge w A) :
     (R.pathEdge t p lane e).2 ∈ R.support (R.pathEdge t p lane e).1 := by
@@ -579,21 +470,11 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing.Delivery
 open Spectral
 open scoped Classical
 
-variable {P U X W F : Type}
-variable [Fintype P]
-variable [Field F]
-variable {leaf : P → X}
-variable {point : U → Bool → P}
-variable {good : U → Prop}
-variable {edge : U → W}
-variable {outLeaf : W → Bool → X}
-variable {cap : W → ℝ}
-variable {Y w : ℕ}
-variable {out : ∀ x, Port outLeaf cap Y x ↪ Fin Y}
-variable {l : P → ℝ}
-variable {u : ℝ}
-variable (d : Delivery leaf point good edge outLeaf cap Y w out l u)
-variable (R : Rotor F Y w)
+variable {P U X W F : Type} [Fintype P] [Field F]
+  {leaf : P → X} {point : U → Bool → P} {good : U → Prop}
+  {edge : U → W} {outLeaf : W → Bool → X} {cap : W → ℝ} {Y w : ℕ}
+  {out : ∀ x, Port outLeaf cap Y x ↪ Fin Y} {l : P → ℝ} {u : ℝ}
+  (d : Delivery leaf point good edge outLeaf cap Y w out l u) (R : Rotor F Y w)
 
 def source (q : {i // good i}) (t : Bool) : X × R.Hardware :=
   (leaf (point q.val t), R.root false (d.terminal (point q.val t)))
@@ -624,8 +505,7 @@ theorem same_group {I : Type} (g : X → I)
   | inl _ => rfl
   | inr q => exact h q.val q.property
 
-variable [Fintype X]
-variable [Fintype U]
+variable [Fintype X] [Fintype U]
 
 /-- The direct wire joins matching reserved outputs. Its internal bit
 is summed exactly once, leaving equality on the two input terminals. -/
@@ -651,10 +531,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {Z F : Type}
-variable [Field F]
-variable {Y w : ℕ}
-variable (R : Rotor F Y w)
+variable {Z F : Type} [Field F] {Y w : ℕ} (R : Rotor F Y w)
 
 namespace Rotor
 
@@ -698,18 +575,11 @@ theorem net_degree (p : Z × Fin Y → Z × Fin Y) (v : Z × R.Hardware) :
 
 end Rotor
 
-variable {P U X W : Type}
-variable [Fintype P]
-variable {leaf : P → X}
-variable {point : U → Bool → P}
-variable {good : U → Prop}
-variable {edge : U → W}
-variable {outLeaf : W → Bool → X}
-variable {cap : W → ℝ}
-variable {out : ∀ x, Port outLeaf cap Y x ↪ Fin Y}
-variable {l : P → ℝ}
-variable {u : ℝ}
-variable (d : Delivery leaf point good edge outLeaf cap Y w out l u)
+variable {P U X W : Type} [Fintype P]
+  {leaf : P → X} {point : U → Bool → P} {good : U → Prop}
+  {edge : U → W} {outLeaf : W → Bool → X} {cap : W → ℝ}
+  {out : ∀ x, Port outLeaf cap Y x ↪ Fin Y} {l : P → ℝ} {u : ℝ}
+  (d : Delivery leaf point good edge outLeaf cap Y w out l u)
 
 /-- Project the absolute group coordinates onto common hardware slots. -/
 theorem Delivery.supply_mem (g : X → Z) (p : Z × Fin Y → Z × Fin Y)
@@ -739,10 +609,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing.Rotor
 open Finset
 open scoped Classical
 
-variable {F X : Type}
-variable [Field F]
-variable {Y w L : ℕ}
-variable (R : Rotor F Y w)
+variable {F X : Type} [Field F] {Y w L : ℕ} (R : Rotor F Y w)
 
 abbrev Host (X : Type) (L : ℕ) := (X × R.Hardware) ⊕ ((X × Fin Y) × Tree.Node L)
 
@@ -761,9 +628,7 @@ theorem hub_injective : Function.Injective (R.hub (X := X) (L := L)) := by
   · cases he
   · exact congrArg Sum.inr (Sum.inr.inj he)
 
-variable [Fintype X]
-variable (sw : Detour.Switch (X × Fin Y) L)
-variable (mate : X × Fin Y → X × Fin Y)
+variable [Fintype X] (sw : Detour.Switch (X × Fin Y) L) (mate : X × Fin Y → X × Fin Y)
 
 def links : R.Host X L → Finset (R.Host X L)
   | .inl v => (R.net mate v).image Sum.inl ∪
@@ -854,22 +719,11 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing.Delivery
 open Finset
 open scoped Classical
 
-variable {P U X W F : Type}
-variable [Fintype P]
-variable [Fintype U]
-variable [Field F]
-variable {leaf : P → X}
-variable {point : U → Bool → P}
-variable {good : U → Prop}
-variable {edge : U → W}
-variable {outLeaf : W → Bool → X}
-variable {cap : W → ℝ}
-variable {Y w : ℕ}
-variable {out : ∀ x, Port outLeaf cap Y x ↪ Fin Y}
-variable {l : P → ℝ}
-variable {u : ℝ}
-variable (d : Delivery leaf point good edge outLeaf cap Y w out l u)
-variable (R : Rotor F Y w)
+variable {P U X W F : Type} [Fintype P] [Fintype U] [Field F]
+  {leaf : P → X} {point : U → Bool → P} {good : U → Prop}
+  {edge : U → W} {outLeaf : W → Bool → X} {cap : W → ℝ} {Y w : ℕ}
+  {out : ∀ x, Port outLeaf cap Y x ↪ Fin Y} {l : P → ℝ} {u : ℝ}
+  (d : Delivery leaf point good edge outLeaf cap Y w out l u) (R : Rotor F Y w)
 
 theorem card_ends (x : X) : Fintype.card (GoodEnd leaf point good x) ≤ d.layers x * Y * w := by
   simpa [mul_assoc, mul_left_comm] using Fintype.card_le_of_injective _ (d.input x)

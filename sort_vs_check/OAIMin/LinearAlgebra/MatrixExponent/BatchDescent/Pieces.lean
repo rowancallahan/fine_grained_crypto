@@ -1,5 +1,5 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Routing.Control.Keys
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import OAIMin.LinearAlgebra.MatrixExponent.Routing.Control.Keys
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Transform
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
 
@@ -211,13 +211,8 @@ private def stack (e : Blocks (counts l u) ↪ Address v K)
   ((Function.Embedding.refl _).sigmaMap f).trans
     ((Equiv.sigmaProdDistrib _ _).symm.toEmbedding.trans (e.prodMap (.refl _)))
 
-variable (l : Inventory H m d)
-variable (u v K : ℕ)
-variable (hu : 0 < u)
-variable (hv : 0 < v)
-variable (ha : ∀ i j, arity (l i) j ≤ u)
-variable (hs : ∀ i, size (l i) u ≤ v)
-variable (hk : bins l u v ≤ K)
+variable (l : Inventory H m d) (u v K : ℕ) (hu : 0 < u) (hv : 0 < v)
+  (ha : ∀ i j, arity (l i) j ≤ u) (hs : ∀ i, size (l i) u ≤ v) (hk : bins l u v ≤ K)
 
 noncomputable def make : Layout l u v K := by
   let e : Blocks (counts l u) ↪ Address v K :=
@@ -251,11 +246,8 @@ theorem size_lower (l : Lengths m d) (u : ℕ) : d + 2 ≤ size l u := by
   unfold size
   omega
 
-variable (l : Inventory H m d)
-variable (u v K : ℕ)
-variable (hv : 0 < v)
-variable (hs : ∀ i, size (l i) u ≤ v)
-variable (hk : bins l u v ≤ K)
+variable (l : Inventory H m d) (u v K : ℕ)
+  (hv : 0 < v) (hs : ∀ i, size (l i) u ≤ v) (hk : bins l u v ≤ K)
 
 /-- A header for the entire position fits in the first half of its bin. -/
 def anchor : Fin H ↪ Anchor v K where
@@ -295,8 +287,7 @@ The same list of sources determines the rearrangement in each slice.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Transcript
-open Classical
+open Transcript Classical
 
 abbrev Piece (R P : Type) := R × P
 abbrev Row (R S P : Type) := S × Piece R P
@@ -320,20 +311,14 @@ def data (x : X → Bool) (g : G) (r : R) (i : Row R S P) : Bool :=
   (B.move (Sum.elim x id ∘ B.control g) (r, i.1)).elim false
     (fun v => Sum.elim x id (B.port g v i.2))
 
-variable [Field F]
-variable [Fintype G]
-variable [Fintype R]
+variable [Field F] [Fintype G] [Fintype R]
 
 def value (x : X → Bool) : F :=
   ∏ i : G × R, B.scalar (Sum.elim x id ∘ B.format i) (B.data x i.1 i.2)
 
 private abbrev Stage (G R S P : Type) := (G × R) × Slice R S P
 
-variable [Fintype S]
-variable [Fintype P]
-variable [Fintype A]
-variable [Fintype D]
-variable [Fintype X]
+variable [Fintype S] [Fintype P] [Fintype A] [Fintype D] [Fintype X]
 
 /-- All slices are checked in one batch. The second batch multiplies the
 entries for the resulting rows, with no restriction on the entries. -/
@@ -416,9 +401,7 @@ theorem width_tag (m ℓ u : ℕ) : Fintype.card (Tag m ℓ u) = m * (1 + ℓ + 
   simp only [Tag, Fintype.card_sum, Fintype.card_prod, Fintype.card_unit, Fintype.card_fin]
   ring
 
-variable {H m d u v K ℓ : ℕ}
-variable {l : Inventory H m d}
-variable {F P X : Type}
+variable {H m d u v K ℓ : ℕ} {l : Inventory H m d} {F P X : Type}
 
 abbrev Index (l : Inventory H m d) (u : ℕ) := ∀ i j, Blocks (l i j) ↪ Fin u
 abbrev Label (H m ℓ : ℕ) := Fin H → Fin m → Fin ℓ → Bool
@@ -506,11 +489,9 @@ private theorem format_args (ix : Index l u) (f : Label H m ℓ) (i : Fin H) (j 
   · rintro ⟨k, hk, hb⟩
     exact ⟨_, ⟨i, k, rfl, hk, rfl⟩, (hy k t).trans hb⟩
 
-variable [Field F]
-variable {k : Entry F P ℓ u v}
-variable {control : Fin K → Route v u → X ⊕ Bool}
-variable {format : Address v K → Tag m ℓ u → X ⊕ Bool}
-variable {port : Fin K → Socket v u → Payload v P → X ⊕ Bool}
+variable [Field F] {k : Entry F P ℓ u v}
+  {control : Fin K → Route v u → X ⊕ Bool} {format : Address v K → Tag m ℓ u → X ⊕ Bool}
+  {port : Fin K → Socket v u → Payload v P → X ⊕ Bool}
 
 private theorem data_eq (x : X → Bool) (hm : ∀ g, Sum.elim x id ∘ control g = L.moves g)
     (s : Endpoints l) (t : Payload v P) :
@@ -570,17 +551,12 @@ It is independent of the rest of the host and of the row allocation.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 
-open Assembly
-open Coloring
-open PackRows
-open Classical
+open Assembly Coloring PackRows Classical
 
-variable {F : Type}
-variable {d k e u v p : ℕ}
+variable {F : Type} {d k e u v p : ℕ}
 
 namespace Parts
-variable (A : Pattern F d k e)
-variable (z : ℕ)
+variable (A : Pattern F d k e) (z : ℕ)
 
 abbrev Span := B k × B e
 abbrev Pin := Σ i : Span (k := k) (e := e), Fin (A.width i.1 i.2)
@@ -601,8 +577,7 @@ def value [Field F] (data : Pin A → Bool) : F :=
 
 end Parts
 
-variable (S : Scheme F)
-variable (r : S.format.obj)
+variable (S : Scheme F) (r : S.format.obj)
 
 abbrev pattern (i : B S.m) (j : B S.h) := S.decode ((r i).2 j)
 abbrev units (z : ℕ) := Σ i : B S.m, Σ j : B S.h, Parts.Unit (pattern S r i j) z
@@ -659,13 +634,11 @@ abbrev BinKey (v : ℕ) (D : Type) := Fin v × Option D
 abbrev BinOut (v u m ℓ : ℕ) (Z : Type) :=
   Route v u ⊕ (Fin (2 * v) × (Tag m ℓ u ⊕ Fin (2 * v) ⊕ Z))
 
-variable {D Z : Type}
-variable {H m d ℓ v : ℕ}
+variable {D Z : Type} {H m d ℓ v : ℕ}
 
 namespace Descriptor
 
-variable (u : ℕ)
-variable (l : Lengths m d)
+variable (u : ℕ) (l : Lengths m d)
 
 def tableRow (b : Fin v) (j : Fin m) := b.val + start (arity l) j / u
 def tableCol (j : Fin m) (p : Fin d) (r : ℕ) := start (arity l) j % u + (start (l j) p + r)
@@ -726,21 +699,12 @@ namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.PackRows
 open Descriptor
 open scoped Classical
 
-variable {H m d ℓ u v K : ℕ}
-variable {D Z : Type}
-variable {code : (D → Bool) → Descriptor m d ℓ}
-variable {l : Inventory H m d}
-variable {hv : 0 < v}
-variable {hs : ∀ i, size (l i) u ≤ v}
-variable {hk : bins l u v ≤ K}
-variable {ix : Index l u}
-variable {f : Label H m ℓ}
-variable {src : Fin H → D → Bool}
-variable {inp : Fin K → BinKey v D → Bool}
-variable (data : BinData code l u v K hv hs hk ix f src inp)
-variable (flags : (D → Bool) → Fin d → Fin v → Z → Bool)
-variable (hu : 0 < u)
-variable (ha : ∀ i j, arity (l i) j ≤ u)
+variable {H m d ℓ u v K : ℕ} {D Z : Type}
+  {code : (D → Bool) → Descriptor m d ℓ} {l : Inventory H m d}
+  {hv : 0 < v} {hs : ∀ i, size (l i) u ≤ v} {hk : bins l u v ≤ K}
+  {ix : Index l u} {f : Label H m ℓ} {src : Fin H → D → Bool} {inp : Fin K → BinKey v D → Bool}
+  (data : BinData code l u v K hv hs hk ix f src inp)
+  (flags : (D → Bool) → Fin d → Fin v → Z → Bool) (hu : 0 < u) (ha : ∀ i j, arity (l i) j ≤ u)
 
 local notation "anc" => anchor l u v K hv hs hk
 local notation "packed" => make l u v K hu hv ha hs hk

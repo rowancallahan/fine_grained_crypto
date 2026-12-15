@@ -1,7 +1,7 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Semiring
 import Mathlib.Logic.Equiv.Prod
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Logic.Equiv.Fin.Basic
+import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Semiring
 import OAIMin.LinearAlgebra.MatrixExponent.Prices.Padding
 
 /-!
@@ -11,11 +11,7 @@ import OAIMin.LinearAlgebra.MatrixExponent.Prices.Padding
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Raw
 
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
-variable (U : Type)
-variable [Fintype U]
+variable {K S : Type} [Field K] [Fintype S] (U : Type) [Fintype U]
 
 /-- The new sites have one trivial coordinate. -/
 def pad (A : Raw K S) : Raw K (S ⊕ U) where
@@ -24,8 +20,7 @@ def pad (A : Raw K S) : Raw K (S ⊕ U) where
   term := A.term
   factor i := Sum.rec (A.factor i) fun _ _ => 1
 
-variable {U}
-variable [Nonempty S]
+variable {U} [Nonempty S]
 
 abbrev Covectors (A : Raw K (S ⊕ U)) := ∀ u, A.leg (.inr u) → K
 
@@ -118,11 +113,7 @@ For sums, one can erase the summand label at every new site.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Raw
 
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
-variable (U : Type)
-variable [Fintype U]
+variable {K S : Type} [Field K] [Fintype S] (U : Type) [Fintype U]
 
 theorem pad_zero : pad U (0 : Raw K S) ≈ 0 := by
   constructor <;>
@@ -177,9 +168,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Raw
 
-variable (K S : Type)
-variable [Field K]
-variable [Fintype S]
+variable (K S : Type) [Field K] [Fintype S]
 
 /-- One copy of the scalar unit for each possible value of a common label. -/
 def diag (X : Type) [Fintype X] [DecidableEq X] : Raw K S :=
@@ -235,17 +224,6 @@ sites. This slice of the target diagonal is the identity matrix. The
 restriction factors the slice through the source label space.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Raw
-
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
-variable [Nontrivial S]
-
-end OAI.LinearAlgebra.MatrixExponent.Spectral.Raw
-end
-
 section
 /-!
 # Closing sums and products
@@ -256,11 +234,7 @@ product with a padded tensor only the other tensor is contracted.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Raw
 
-variable {K S U : Type}
-variable [Field K]
-variable [Fintype S]
-variable [Fintype U]
-variable [Nonempty S]
+variable {K S U : Type} [Field K] [Fintype S] [Fintype U] [Nonempty S]
 
 theorem close_add (A B : Raw K (S ⊕ U)) (v : (A + B).Covectors) :
     (A + B).close v ≈ A.close (fun u x => v u (.inl x)) + B.close (fun u x => v u (.inr x)) := by
@@ -312,9 +286,7 @@ Reflection of the natural order requires at least two sites.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
 
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
+variable {K S : Type} [Field K] [Fintype S]
 
 theorem diag_fin (n : ℕ) : ofRaw (Raw.diag K S (Fin n)) = n := by
   induction n with
@@ -374,12 +346,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
 
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
-variable [Nonempty S]
-variable (U : Type)
-variable [Fintype U]
+variable {K S : Type} [Field K] [Fintype S] [Nonempty S] (U : Type) [Fintype U]
 
 def pad : Tensor K S → Tensor K (S ⊕ U) :=
   Quotient.map (Raw.pad U) fun _ _ h =>

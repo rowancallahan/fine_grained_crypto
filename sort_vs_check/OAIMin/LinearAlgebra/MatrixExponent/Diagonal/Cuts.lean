@@ -7,7 +7,6 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Data.Fintype.BigOperators
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Replacement
 import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Place
 import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Normalize
 
@@ -22,10 +21,7 @@ At each vertex some color makes the total cross term nonpositive.
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
 
 open Finset
-variable {X Z I : Type*}
-variable [Fintype Z]
-variable [Nonempty Z]
-variable [DecidableEq Z]
+variable {X Z I : Type*} [Fintype Z] [Nonempty Z] [DecidableEq Z]
 
 private noncomputable def dev (s : Finset X) (f : X → Z) (w : X → ℝ) (z : Z) : ℝ :=
   ∑ x ∈ s, ((if f x = z then w x else 0) - w x / Fintype.card Z)
@@ -109,12 +105,7 @@ loads is at most the maximum degree times the number of edges.
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
 
 open Finset
-variable {V E Z : Type*}
-variable [Fintype V]
-variable [Fintype E]
-variable [Fintype Z]
-variable [DecidableEq V]
-variable [DecidableEq Z]
+variable {V E Z : Type*} [Fintype V] [Fintype E] [Fintype Z] [DecidableEq V] [DecidableEq Z]
 
 private def load (src : E → V) (col : E → Z) (y : Z) (v : V) : ℝ :=
   Fintype.card {e // src e = v ∧ col e = y}
@@ -214,11 +205,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
 
-variable {A B Z : Type}
-variable [Fintype A]
-variable [Fintype B]
-variable [Fintype Z]
-variable [DecidableEq Z]
+variable {A B Z : Type} [Fintype A] [Fintype B] [Fintype Z] [DecidableEq Z]
 
 /-- Count sites carrying the specified label. -/
 def multiplicity (f : A → Z) (z : Z) := Fintype.card {a // f a = z}
@@ -367,15 +354,8 @@ This avoids any independence assumption about repeated edges or loops.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
 
-variable {F : Type}
-variable {a b : Wire}
-variable (G : Diagram F a b)
-variable {Z : Type}
-variable [Fintype Z]
-variable [DecidableEq Z]
-variable [Nonempty Z]
-variable (fa : slots a → Z)
-variable (fb : slots b → Z)
+variable {F : Type} {a b : Wire} (G : Diagram F a b) {Z : Type}
+  [Fintype Z] [DecidableEq Z] [Nonempty Z] (fa : slots a → Z) (fb : slots b → Z)
 
 omit [Fintype Z] [Nonempty Z] in
 private theorem count_ends (fe : G.E → Z) (z : Z) :
@@ -441,11 +421,7 @@ section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
 
 open Spectral
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable (G : Diagram F a b)
-variable {n r h : ℕ}
+variable {F : Type} [Field F] {a b : Wire} (G : Diagram F a b) {n r h : ℕ}
 
 /-- Each wire of the normalized diagram occupies its own directed
 position. The orientation convention is independent of the local tables. -/
@@ -521,11 +497,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
 
 open Spectral
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {G : Diagram F a b}
-variable {n r h : ℕ}
+variable {F : Type} [Field F] {a b : Wire} {G : Diagram F a b} {n r h : ℕ}
 
 namespace Layout
 
@@ -565,18 +537,13 @@ section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
 
 open Spectral
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {G : Diagram F a b}
-variable {n r h : ℕ}
+variable {F : Type} [Field F] {a b : Wire} {G : Diagram F a b} {n r h : ℕ}
 
 /-- A template meets at most two groups at a fixed coordinate. -/
 def group (p : Template n r) (i : Fin n) (s : Bool) : Fin r :=
   if s then p.2 i else p.1 i
 
-variable {P : Type}
-variable [Fintype P]
+variable {P : Type} [Fintype P]
 
 /-- The cut may depend on the complete selector tuple. The cost is
 bounded uniformly over all such tuples. -/
@@ -614,10 +581,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Expansion
 
-variable {F : Type}
-variable [Field F]
-variable {n h : ℕ}
-variable (A : Expansion F n h)
+variable {F : Type} [Field F] {n h : ℕ} (A : Expansion F n h)
 
 def width (s : A.I) (i : Fin n) (b : Bool) : ℕ :=
   if b then A.cross s i else 0
@@ -641,8 +605,7 @@ variable {P : Type}
 abbrev Wires (s : P → A.I) (i : Fin n) (b : P → Bool) :=
   (p : P) → Fin (A.width (s p) i (b p)) → Bool
 
-variable [Fintype P]
-variable [DecidableEq P]
+variable [Fintype P] [DecidableEq P]
 
 theorem sum_wires (x y : P → Block n h) (s : P → A.I) (i : Fin n) (b : P → Bool) :
     (∑ z : A.Wires s i b, ∏ p, A.value (s p) i (x p) (y p) (b p) (z p)) =

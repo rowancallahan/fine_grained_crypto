@@ -1,6 +1,4 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Follow
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.VectorSort
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Raw.Local
 
 /-!
@@ -13,8 +11,7 @@ parallel. The cost per child is linear in the parent address width.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Child
-open Coloring
-open Install
+open Coloring Install
 open scoped Classical
 
 /-- Test a disjunction of conjunctions, each test depending on at
@@ -153,22 +150,12 @@ enter this comparison.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
-open Packing
-open Coloring
-open Finset
+open Packing Coloring Finset
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' : ℝ}
-variable {U V : Setup S h u a Δ D Y w B'}
-variable {full : Bool}
-variable (P : U.Reading full)
-variable (Q : V.Reading full)
-variable (R : Relation U V)
-variable (n : ℕ)
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' : ℝ}
+    {U V : Setup S h u a Δ D Y w B'} {full : Bool}
+    (P : U.Reading full) (Q : V.Reading full) (R : Relation U V) (n : ℕ)
 
 structure Preview : Prop where
   widen : ∀ {k j v z}, k ≤ j → R k v z → R j v z
@@ -186,10 +173,7 @@ theorem Look.preview {σ : Cell a} (p : Look P Q σ R n) : Preview P Q R n :=
 
 namespace Preview
 
-variable (p : Preview P Q R n)
-variable {v v' : U.G.V}
-variable {z z' : V.G.V}
-variable {k : ℕ}
+variable (p : Preview P Q R n) {v v' : U.G.V} {z z' : V.G.V} {k : ℕ}
 include p
 
 theorem symm : Preview Q P (flip R) n :=
@@ -197,12 +181,8 @@ theorem symm : Preview Q P (flip R) n :=
    p.margin.symm, fun r => (p.flags r).symm, fun r => (p.counts r).symm, fun r => (p.base r).symm⟩
 
 section
-variable (hk : k < n)
-variable (hr : R k v z)
-variable (ht : R n v' z')
-include hk
-include hr
-include ht
+variable (hk : k < n) (hr : R k v z) (ht : R n v' z')
+include hk hr ht
 
 theorem reach (j : B S.d) : U.post.nav v j = v' ↔ V.post.nav z j = z' :=
   p.same (p.widen hk (p.next hr j)) ht
@@ -283,12 +263,8 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
 open Packing
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' : ℝ}
-variable (U : Setup S h u a Δ D Y w B')
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' : ℝ}
+  (U : Setup S h u a Δ D Y w B')
 
 private abbrev Contact := Link (relBase a U.Z.base) (unitEnds (C := U.G.C))
 private abbrev Place (e : U.Contact) := Fin ⌈U.Z.capacity e.1 * Y / 8⌉₊
@@ -337,16 +313,8 @@ theorem peer_host (v : U.G.V) (d : Schedule.Address (h - a)) (i : Fin Y) :
   · rw [peer_unused U _ he]
     exact Finset.mem_insert_self _ _
 
-variable {U}
-variable {V : Setup S h u a Δ D Y w B'}
-variable {full : Bool}
-variable {P : U.Reading full}
-variable {Q : V.Reading full}
-variable {R : Relation U V}
-variable {n k : ℕ}
-variable (p : Preview P Q R n)
-variable {v : U.G.V}
-variable {z : V.G.V}
+variable {U} {V : Setup S h u a Δ D Y w B'} {full : Bool} {P : U.Reading full} {Q : V.Reading full}
+    {R : Relation U V} {n k : ℕ} (p : Preview P Q R n) {v : U.G.V} {z : V.G.V}
 
 include p in
 private theorem Preview.slot_eq (hk : k + 1 < n) {e : U.Contact} {f : V.Contact}
@@ -408,20 +376,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
-open Packing
-open Coloring
-open Finset
+open Packing Coloring Finset
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' c : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable (U : Setup S h u a Δ D Y w B')
-variable (R : Rotor F Y w)
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ}
+  {B' c : ℝ} [NeZero Y] [NeZero w] (U : Setup S h u a Δ D Y w B') (R : Rotor F Y w)
 
 local notation "L" => terminalWidth Δ Y
 local notation "SiteAddr" => Schedule.Address (h - a)
@@ -447,9 +406,7 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
-open Packing
-open Coloring
-open Finset
+open Packing Coloring Finset
 open scoped Classical
 
 private theorem detour_cases {X : Type} [Fintype X] {l : ℕ} (sw : Detour.Switch X l)
@@ -468,22 +425,14 @@ private theorem detour_cases {X : Type} [Fintype X] {l : ℕ} (sw : Detour.Switc
     obtain ⟨he, hp, ht⟩ := (mem_filter.mp ht).2
     exact .inr (.inr ⟨y, he, hp.symm, congrArg (fun i => Sum.inr (y, i)) ht.symm⟩)
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' c : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable (U : Setup S h u a Δ D Y w B')
-variable (R : Rotor F Y w)
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ}
+  {B' c : ℝ} [NeZero Y] [NeZero w] (U : Setup S h u a Δ D Y w B') (R : Rotor F Y w)
 
 local notation "L" => terminalWidth Δ Y
 local notation "SiteAddr" => Schedule.Address (h - a)
 local notation "Part" => Child.Part R Δ (h - a)
 
-variable (fits : U.Fits R c)
-variable (mode : Bool)
+variable (fits : U.Fits R c) (mode : Bool)
 local notation "parts" => (Setup.parts U R fits)
 local notation "links" => (Rotor.links R (switch U) (Packing.peer (plugs U)))
 
@@ -572,29 +521,16 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
-open Packing
-open Coloring
-open Finset
+open Packing Coloring Finset
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' : ℝ}
-variable {U V : Setup S h u a Δ D Y w B'}
-variable {full : Bool}
-variable {P : U.Reading full}
-variable {Q : V.Reading full}
-variable {T : Relation U V}
-variable {k n : ℕ}
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ}
+    {B' : ℝ} {U V : Setup S h u a Δ D Y w B'} {full : Bool}
+    {P : U.Reading full} {Q : V.Reading full} {T : Relation U V} {k n : ℕ}
 
 namespace Preview
-variable (p : Preview P Q T n)
-variable {x x' : U.G.V}
-variable {y y' : V.G.V}
-variable {s t : Schedule.Address (h - a)}
-variable {i j : Fin Y}
+variable (p : Preview P Q T n) {x x' : U.G.V} {y y' : V.G.V}
+    {s t : Schedule.Address (h - a)} {i j : Fin Y}
 include p
 
 private theorem move_terminal {C : U.G.V → Finset U.G.V} {C' : V.G.V → Finset V.G.V}
@@ -655,20 +591,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
-open Packing
-open Coloring
-open Finset
+open Packing Coloring Finset
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' c : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable (U : Setup S h u a Δ D Y w B')
-variable (R : Rotor F Y w)
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ}
+  {B' c : ℝ} [NeZero Y] [NeZero w] (U : Setup S h u a Δ D Y w B') (R : Rotor F Y w)
 
 local notation "Part" => Child.Part R Δ (h - a)
 
@@ -696,13 +623,8 @@ theorem parent_mem (fits : U.Fits R c) (full : Bool) {x y : (U.graph R fits).V}
     (U.parts R fits y).1 ∈ insert (U.parts R fits x).1 (U.adj full (U.parts R fits x).1) :=
   part_parent U R full (part_link U R fits full he)
 
-variable {U}
-variable {V : Setup S h u a Δ D Y w B'}
-variable {full : Bool}
-variable {k n : ℕ}
-variable {P : U.Reading full}
-variable {Q : V.Reading full}
-variable {T : Relation U V}
+variable {U} {V : Setup S h u a Δ D Y w B'} {full : Bool} {k n : ℕ}
+    {P : U.Reading full} {Q : V.Reading full} {T : Relation U V}
 
 theorem Preview.adjacent (p : Preview P Q T n) (R : Rotor F Y w) (fu : U.Fits R c) (fv : V.Fits R c)
     (mode : Bool) (hm : mode = true → full = true) {x x' : (U.graph R fu).V} {y : (V.graph R fv).V}
@@ -731,21 +653,11 @@ The resulting order needs no ambient host names.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
-open Coloring
-open Packing
-open Finset
+open Coloring Packing Finset
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' c : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable (U : Setup S h u a Δ D Y w B')
-variable (R : Rotor F Y w)
-variable (fits : U.Fits R c)
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' c : ℝ}
+  [NeZero Y] [NeZero w] (U : Setup S h u a Δ D Y w B') (R : Rotor F Y w) (fits : U.Fits R c)
 
 
 private def coord (x y : (U.graph R fits).V) :=
@@ -819,31 +731,16 @@ theorem index_inj (full : Bool) (P : U.Reading full) (x : (U.graph R fits).V) :
 
 namespace Preview
 
-variable {U}
-variable {V : Setup S h u a Δ D Y w B'}
-variable {full : Bool}
-variable {n k : ℕ}
-variable {P : U.Reading full}
-variable {Q : V.Reading full}
-variable {T : Relation U V}
-variable (p : Preview P Q T n)
-variable (R : Rotor F Y w)
-variable (fu : U.Fits R c)
-variable (fv : V.Fits R c)
-variable {x x' : (U.graph R fu).V}
-variable {y y' : (V.graph R fv).V}
-variable (hk : k + 4 ≤ n)
-variable (hr : T k (U.parts R fu x).1 (V.parts R fv y).1)
-variable (he : (U.parts R fu x).2 = (V.parts R fv y).2)
-variable (hr' : T n (U.parts R fu x').1 (V.parts R fv y').1)
-variable (he' : (U.parts R fu x').2 = (V.parts R fv y').2)
+variable {U} {V : Setup S h u a Δ D Y w B'} {full : Bool} {n k : ℕ}
+    {P : U.Reading full} {Q : V.Reading full} {T : Relation U V} (p : Preview P Q T n)
+    (R : Rotor F Y w) (fu : U.Fits R c) (fv : V.Fits R c)
+    {x x' : (U.graph R fu).V} {y y' : (V.graph R fv).V}
+    (hk : k + 4 ≤ n) (hr : T k (U.parts R fu x).1 (V.parts R fv y).1)
+    (he : (U.parts R fu x).2 = (V.parts R fv y).2)
+    (hr' : T n (U.parts R fu x').1 (V.parts R fv y').1)
+    (he' : (U.parts R fu x').2 = (V.parts R fv y').2)
 
-include p
-include hk
-include hr
-include he
-include hr'
-include he'
+include p hk hr he hr' he'
 
 private theorem neighbor_forward (mode : Bool) (hm : mode = true → full = true)
     (hx : x' ∈ U.neighbors R fu mode x) : y' ∈ V.neighbors R fv mode y := by
@@ -889,8 +786,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Tile
 open Coloring
-variable {F : Type}
-variable (A D : Template F)
+variable {F : Type} (A D : Template F)
 
 abbrev graph := Format.pair (Neighborhood.Rows D.scheme.m D.scheme.d)
   (.vec D.scheme.m (.pair (.pair .bit .bit) (Group.Flags D.scheme.d)))
@@ -930,10 +826,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Tile
 open Coloring
-variable {F : Type}
-variable (A : Template F)
-variable (a k : ℕ)
-variable (ha : a ≤ A.scheme.h)
+variable {F : Type} (A : Template F) (a k : ℕ) (ha : a ≤ A.scheme.h)
 local notation "G" => Mixing.Groups A.scheme.h a (data A) A.scheme.m
 local notation "D" => Format.pair (Format.addr A.scheme.h) (Mixing.Data A.scheme.h (data A) A.scheme.m)
 local notation "R" => pair A k

@@ -1,6 +1,4 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Routes
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Prefix
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Repost
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Move
 
 /-! # Consistency of the reserved slot of a matched good unit -/
@@ -8,21 +6,11 @@ import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Move
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
 
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' : ℝ}
-variable {U V : Setup S h u a Δ D Y w B'}
-variable {σ : Cell a}
-variable {v : U.G.V}
-variable {z : V.G.V}
-variable {t : Bool}
-variable {e : U.G.E}
-variable {f : V.G.E}
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' : ℝ}
+  {U V : Setup S h u a Δ D Y w B'} {σ : Cell a} {v : U.G.V} {z : V.G.V}
+  {t : Bool} {e : U.G.E} {f : V.G.E}
 
 private theorem addr_aux {i j : ℕ} (hi : i ≤ h) (hj : j ≤ h) (p q : Cell h) (he : i = j) (hp : p = q) :
     (⟨i, ancestor hi p⟩ : Chart.Address) = ⟨j, ancestor hj q⟩ := by cases he; cases hp; rfl
@@ -72,8 +60,7 @@ private theorem Agree.link_maps (c : Agree U V σ v z) (r : Related U V v z t e 
     · rw [← c.address r' hroot hroot', ← c.address r he hf, hl]
   exact ⟨⟨⟨j, hj⟩, heq⟩, r'.name false⟩
 
-variable [NeZero Y]
-variable [NeZero w]
+variable [NeZero Y] [NeZero w]
 
 theorem Agree.slot (c : Agree U V σ v z) (r : Related U V v z t e f)
     (he : Scheme.side U.G e t = v) (hf : Scheme.side V.G f t = z)
@@ -100,9 +87,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 
 open Coloring
-variable {F : Type}
-variable [Field F]
-variable {m d h e ℓ cap : ℕ}
+variable {F : Type} [Field F] {m d h e ℓ cap : ℕ}
 
 /-- Outside the stated span length the decoder sees zeros. -/
 def totalize (w : B e → ℕ) (x : Positions w → Bool) (s : B e) (i : ℕ) :=
@@ -119,8 +104,7 @@ def pattern (len : B ℓ → ℕ) (decode : B cap → (B e → ℕ → Bool) →
 abbrev scheme (m d h e ℓ cap : ℕ) (len : B ℓ → ℕ) (decode : B cap → (B e → ℕ → Bool) → F) : Scheme F :=
   ⟨m, d, h, 0, e, Post.width d e ℓ cap, pattern len decode ∘ (Post.record d e ℓ (.addr cap)).serial.symm⟩
 
-variable (len : B ℓ → ℕ)
-variable (decode : B cap → (B e → ℕ → Bool) → F)
+variable (len : B ℓ → ℕ) (decode : B cap → (B e → ℕ → Bool) → F)
 local notation "U" => scheme m d h e ℓ cap len decode
 
 theorem table_eq (out : (U).format.obj) (v : (U).Vtx) (r : (Post.record d e ℓ (.addr cap)).obj)
@@ -142,13 +126,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F : Type}
-variable (S : Scheme F)
-variable (u e cap : ℕ)
+variable {F : Type} (S : Scheme F) (u e cap : ℕ)
 
 structure Book (S : Scheme F) (u e cap : ℕ) where
   ord : B S.ℓ ≃ B S.ℓ
@@ -183,8 +164,7 @@ private theorem dictionary (W : Finset ℕ) :
     exact k.injective.extend_apply _ _ a
   exact ⟨(put, len), hz, hl _ (by simp [U]), fun j hj => hl j (by simp [U, hj])⟩
 
-variable (ord : B S.ℓ ≃ B S.ℓ)
-variable (W : Finset ℕ)
+variable (ord : B S.ℓ ≃ B S.ℓ) (W : Finset ℕ)
 
 def make : Book S u e cap where
   ord := ord
@@ -199,25 +179,15 @@ theorem represent {j : ℕ} (hj : j ∈ W) :
     b.len (b.put j) = j :=
   (dictionary u W).choose_spec.2.2 _ hj
 
-variable {S u e cap}
-variable [Field F]
-variable [Fintype F]
-variable (b : Book S u e cap)
+variable {S u e cap} [Field F] [Fintype F] (b : Book S u e cap)
 
 abbrev scheme (m' d' h' : ℕ) :=
   Reset.scheme m' d' h' e b.d cap b.len (decoder b.ord u cap)
 
-variable {T : Type}
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h a : ℕ}
-variable {G : HostNet F L h u}
-variable {r : S.format.obj}
-variable (p : S.Posting r G)
-variable {B' W' : ℝ}
-variable {Hcap D : ℕ}
-variable (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W' Hcap D)
+variable {T : Type} [Fintype T] {x y : Wire} {L : Fringe x y T} {h a : ℕ}
+  {G : HostNet F L h u} {r : S.format.obj} (p : S.Posting r G)
+  {B' W' : ℝ} {Hcap D : ℕ}
+  (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W' Hcap D)
 
 def size : Face p q → B b.d := b.put ∘ visibleWidth p q
 
@@ -233,17 +203,10 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
 
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' : ℝ}
-variable (U : Setup S h u a Δ D Y w B')
-variable (v : U.G.V)
-variable (x : Schedule.Address h)
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' : ℝ}
+  (U : Setup S h u a Δ D Y w B') (v : U.G.V) (x : Schedule.Address h)
 
 abbrev Occ := Dispatch.Base U.Z.leaf (v, x)
 abbrev End := GoodEnd U.Z.leaf (demands U.G).point U.Z.good (v, x)
@@ -255,8 +218,7 @@ theorem end_group (q : U.End v x) :
     U.Z.group (U.G.ix q.val.1.val) = Site.group a (v, x) :=
   (U.Z.group_end ..).symm.trans (congrArg (Site.group a) q.2)
 
-variable [NeZero Y]
-variable [NeZero w]
+variable [NeZero Y] [NeZero w]
 
 def data : Dispatch.Site (U.Occ v x) (U.End v x) Y :=
   Dispatch.site U.delivery (occName (G := U.G)) (endName U.post) (v, x)
@@ -272,12 +234,8 @@ private theorem port_key (q : U.End v x) :
   rw [← U.ends]
   rfl
 
-variable {U v x}
-variable {V : Setup S h u a Δ D Y w B'}
-variable {σ : Cell a}
-variable {z : V.G.V}
-variable (c : Agree U V σ v z)
-variable (hx : Site.group a (v, x) = σ)
+variable {U v x} {V : Setup S h u a Δ D Y w B'} {σ : Cell a} {z : V.G.V}
+  (c : Agree U V σ v z) (hx : Site.group a (v, x) = σ)
 
 include c hx in
 theorem Agree.output {q : U.End v x} {q' : V.End z x}
@@ -409,16 +367,9 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
 
 open Packing
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' c : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable (U : Setup S h u a Δ D Y w B')
-variable (R : Rotor F Y w)
-variable (fit : U.Fits R c)
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' c : ℝ}
+  [NeZero Y] [NeZero w] (U : Setup S h u a Δ D Y w B') (R : Rotor F Y w)
+  (fit : U.Fits R c)
 
 abbrev Raw := U.Z.Wires (L := terminalWidth Δ Y) U.delivery R
 abbrev Coord (R : Rotor F Y w) (h a Δ : ℕ) := R.Host (Schedule.Address (h - a)) (terminalWidth Δ Y)
@@ -495,25 +446,17 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
 
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' c : ℝ}
-variable (U : Setup S h u a Δ D Y w B')
-variable (R : Rotor F Y w)
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' c : ℝ}
+  (U : Setup S h u a Δ D Y w B') (R : Rotor F Y w)
 
 theorem end_inj_at {e f : U.G.E} {t : Bool} (hz : Scheme.side U.G e t = Scheme.side U.G f t)
     (hk : endName U.post e t = endName U.post f t) : e = f := by
   obtain ⟨hi, hj⟩ := Prod.mk.inj (Encodable.encode_injective hk)
   exact U.post.stub_unique U.hu _ _ t hz ((cellIndex h).injective hi) (Prod.mk.inj hj).1
 
-variable [NeZero Y]
-variable [NeZero w]
-variable (fit : U.Fits R c)
+variable [NeZero Y] [NeZero w] (fit : U.Fits R c)
 
 private def category : RawId R h → Option (Schedule.Address h) ⊕ Unit
   | .path x .. | .layer x .. => .inl (some x)
@@ -564,17 +507,9 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
 
 open Packing
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' : ℝ}
-variable {U V : Setup S h u a Δ D Y w B'}
-variable {Q : Relation U V}
-variable {σ : Cell a}
-variable {k n : ℕ}
-variable {e : U.G.E}
-variable {f : V.G.E}
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' : ℝ}
+  {U V : Setup S h u a Δ D Y w B'} {Q : Relation U V} {σ : Cell a} {k n : ℕ}
+  {e : U.G.E} {f : V.G.E}
 
 structure UnitPair (Q : Relation U V) (σ : Cell a) (k : ℕ) (e : U.G.E) (f : V.G.E) : Prop where
   ix : U.G.ix e = V.G.ix f
@@ -601,9 +536,7 @@ theorem point_eq (U : Setup S h u a Δ D Y w B') (e : U.G.E) (t : Bool) :
   Prod.ext (point_side ..) rfl
 
 namespace UnitPair
-variable (r : UnitPair Q σ k e f)
-variable (p : Region U V σ Q n)
-variable (hk : k + (h - a) + 2 ≤ n)
+variable (r : UnitPair Q σ k e f) (p : Region U V σ Q n) (hk : k + (h - a) + 2 ≤ n)
 
 include p r in
 theorem group' : V.Z.group (V.G.ix f) = σ := by rw [← r.ix, ← p.fwd.group, r.group]
@@ -623,8 +556,7 @@ theorem leaf (b : Bool) :
   rw [point_eq, point_eq, ← r.ix]
   exact p.toSurvey.leaf (by omega) (r.hosts b) r.group
 
-variable [NeZero Y]
-variable [NeZero w]
+variable [NeZero Y] [NeZero w]
 
 include p hk r in
 theorem terminal (b : Bool) :
@@ -639,8 +571,7 @@ theorem drop (b : Bool) : (U.endTerm e b).1.2 = (V.endTerm f b).1.2 :=
 
 end UnitPair
 
-variable [NeZero Y]
-variable [NeZero w]
+variable [NeZero Y] [NeZero w]
 
 theorem endTerm_host (U : Setup S h u a Δ D Y w B') (e : U.G.E) (b : Bool) :
     (U.endTerm e b).1.1 = Scheme.side U.G e b := point_side e b
@@ -677,18 +608,9 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
 
 open Packing
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable {U V : Setup S h u a Δ D Y w B'}
-variable {σ : Cell a}
-variable {v : U.G.V}
-variable {z : V.G.V}
-variable {x : Schedule.Address h}
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' : ℝ}
+  [NeZero Y] [NeZero w] {U V : Setup S h u a Δ D Y w B'} {σ : Cell a}
+  {v : U.G.V} {z : V.G.V} {x : Schedule.Address h}
 
 theorem Agree.input (c : Agree U V σ v z) (hx : Site.group a (v, x) = σ)
     {q : U.End v x} {q' : V.End z x} (hi : U.G.ix q.val.1.val = V.G.ix q'.val.1.val) :
@@ -734,17 +656,9 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
 
 open Packing
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' : ℝ}
-variable {U V : Setup S h u a Δ D Y w B'}
-variable {Q : Relation U V}
-variable {σ : Cell a}
-variable {k n : ℕ}
-variable {e : U.G.E}
-variable {f : V.G.E}
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' : ℝ}
+  {U V : Setup S h u a Δ D Y w B'} {Q : Relation U V} {σ : Cell a} {k n : ℕ}
+  {e : U.G.E} {f : V.G.E}
 
 theorem Region.neighbors (p : Region U V σ Q n) (hk : k < n)
     {v : U.G.V} {z : V.G.V} (hr : Q k v z) : U.chart.Maps V.chart v z := by
@@ -768,11 +682,8 @@ theorem Region.pins_eq (p : Region U V σ Q n) (hk : k < n)
   exact U.chart.treePin_eq V.chart (p.neighbors hk hx) (p.symm.neighbors hk hx)
     U.hΔ U.deg V.deg _ _ _ _ (Prod.ext (p.labels hk hx hy) h₂)
 
-variable [NeZero Y]
-variable [NeZero w]
-variable (r : UnitPair Q σ k e f)
-variable (p : Region U V σ Q n)
-variable (hk : k + (h - a) + 2 ≤ n)
+variable [NeZero Y] [NeZero w] (r : UnitPair Q σ k e f) (p : Region U V σ Q n)
+  (hk : k + (h - a) + 2 ≤ n)
 
 include r p hk in
 theorem UnitPair.tip (t : Bool) : tipKey (U.endTerm e t) = tipKey (V.endTerm f t) :=
@@ -825,17 +736,9 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
 open Packing
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' c : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable (U V : Setup S h u a Δ D Y w B')
-variable (R : Rotor F Y w)
-variable (fit : U.Fits R c)
-variable (fit' : V.Fits R c)
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' c : ℝ}
+  [NeZero Y] [NeZero w] (U V : Setup S h u a Δ D Y w B') (R : Rotor F Y w)
+  (fit : U.Fits R c) (fit' : V.Fits R c)
 
 abbrev Value := (U.G.E × Bool) ⊕ U.Raw R → Bool
 
@@ -861,13 +764,8 @@ structure Alignment (σ : Cell a) (v : U.G.V) (z : V.G.V) (loc : Coord R h a Δ)
   wire : ∀ i j t, U.rawPlace R fit i t = (σ, v, loc) → V.rawPlace R fit' j t = (σ, z, loc) →
     U.rawKey R i t = V.rawKey R j t → x (.inr i) = y (.inr j)
 
-variable {R fit fit'}
-variable {σ : Cell a}
-variable {v : U.G.V}
-variable {z : V.G.V}
-variable {loc : Coord R h a Δ}
-variable {x : U.Value R}
-variable {y : V.Value R}
+variable {R fit fit'} {σ : Cell a} {v : U.G.V} {z : V.G.V} {loc : Coord R h a Δ}
+  {x : U.Value R} {y : V.Value R}
 
 theorem Alignment.symm (e : Alignment R fit fit' σ v z loc x y) :
     Alignment R fit' fit σ z v loc y x :=
@@ -890,12 +788,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Packet.Rule
 open scoped Classical
 open Finset
 
-variable {F S E T : Type}
-variable [Field F]
-variable [Fintype S]
-variable [Fintype E]
-variable [Fintype T]
-variable {n : ℕ}
+variable {F S E T : Type} [Field F] [Fintype S] [Fintype E] [Fintype T] {n : ℕ}
 
 def through (x y : E → Bool) (z : Fin n × E → Bool) (i : Fin (n + 1)) (e : E) : Prop :=
   Fin.cons (α := fun _ => E → Bool) x (Function.curry z) i e =
@@ -915,24 +808,11 @@ theorem path_place (D : ℕ → E → S) (g : S → T) (v : T)
 end OAI.LinearAlgebra.MatrixExponent.Spectral.Packet.Rule
 
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
-open Packing
-open Spectral.Packet
-open Finset
+open Packing Spectral.Packet Finset
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' c : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable (U : Setup S h u a Δ D Y w B')
-variable (R : Rotor F Y w)
-variable (fit : U.Fits R c)
-variable (σ : Cell a)
-variable (v : U.G.V)
-variable (loc : Coord R h a Δ)
-variable (x : U.Value R)
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' c : ℝ}
+  [NeZero Y] [NeZero w] (U : Setup S h u a Δ D Y w B') (R : Rotor F Y w) (fit : U.Fits R c)
+  (σ : Cell a) (v : U.G.V) (loc : Coord R h a Δ) (x : U.Value R)
 
 local notation "L" => terminalWidth Δ Y
 

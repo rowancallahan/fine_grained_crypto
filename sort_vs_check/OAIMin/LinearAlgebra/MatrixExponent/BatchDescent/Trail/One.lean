@@ -1,4 +1,3 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Hop
 
 /-!
@@ -10,13 +9,10 @@ of the hop bank contains the record at the static parent itself.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
-open Assembly
-open Coloring
+open Assembly Coloring
 open scoped Classical
 
-variable {F : Type}
-variable {S U : Scheme F}
-variable {h d e : ℕ}
+variable {F : Type} {S U : Scheme F} {h d e : ℕ}
 
 abbrev source (S : Scheme F) (h d e : ℕ) := S.format.pair (format S h d e)
 abbrev bank (S : Scheme F) (h d e : ℕ) := Fmt.bank S.m S.d (rowFormat S h d e)
@@ -33,10 +29,7 @@ def gatherBound (S U : Scheme F) (h d e v n : ℕ) :=
   gatherCost S.m S.d v n + 64 * ((source S h d e).width + (bank S h d e).width +
     (mail S h d e).width + (receipts S U (S.d + 1) h d e).width)
 
-variable [Field F]
-variable {I : Type*}
-variable {u v n : ℕ}
-variable {L : Set (Table F)}
+variable [Field F] {I : Type*} {u v n : ℕ} {L : Set (Table F)}
 
 private theorem rebank_net :
     Circuit F (source S h d e) (bank S h d e) rebank
@@ -102,24 +95,15 @@ Only the ordinary transition supplies a weight.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
-open Assembly
-open Coloring
+open Assembly Coloring
 
-variable {F : Type}
-variable {S U : Scheme F}
-variable {k h d e : ℕ}
+variable {F : Type} {S U : Scheme F} {k h d e : ℕ}
 
 def carryCost (S U : Scheme F) (k h d d' e : ℕ) (A T : Format) :=
   20 * A.width + 16 * (T.width + (feed S U k h d e).width) + 4 * cost S U k h d d' e
 
-variable [Field F]
-variable {I : Type*}
-variable {u m n : ℕ}
-variable {L : Set (Table F)}
-variable {A T : Format}
-variable {x : I → A.obj}
-variable {y : I → T.obj}
-variable {w : I → F}
+variable [Field F] {I : Type*} {u m n : ℕ} {L : Set (Table F)}
+  {A T : Format} {x : I → A.obj} {y : I → T.obj} {w : I → F}
 
 theorem carry (hu : 3 ≤ u) (d' : ℕ) (M : I → Move S U k) (a : I → Record S h d e)
     (commands : Computes F u L A (.pair T (controls S U k))
@@ -165,20 +149,3 @@ end
 
 /-! # A reset gathers origin marks only at the static parent -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
-open Assembly
-open Coloring
-variable {F : Type}
-variable [Field F]
-variable {S U : Scheme F}
-variable {I : Type*}
-variable {h d d' e u m : ℕ}
-variable {L : Set (Table F)}
-variable {A T : Format}
-variable {x : I → A.obj}
-variable {y : I → T.obj}
-variable {w : I → F}
-
-end OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
-end

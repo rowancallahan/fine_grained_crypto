@@ -1,4 +1,3 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.LocalReceive
 import OAIMin.LinearAlgebra.MatrixExponent.Processor.PinIndexRead
 
 /-!
@@ -11,16 +10,9 @@ of a slot, its repetition number and bit index, are unchanged.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.SlotKey
 
-open Diagonal
-open Controller
-variable {F : Type}
-variable [Field F]
-variable {N l d B n r h : ℕ}
-variable {P : Format N l d n r h}
-variable {A : Expansion F n h}
-variable {M : Bank (Fin n)}
-variable {hn : 2 ≤ n}
-variable {i : Fin n}
+open Diagonal Controller
+variable {F : Type} [Field F] {N l d B n r h : ℕ}
+  {P : Format N l d n r h} {A : Expansion F n h} {M : Bank (Fin n)} {hn : 2 ≤ n} {i : Fin n}
 
 abbrev Domain (n r t h : ℕ) := Fin (count n r) × Fin t × Fin h
 
@@ -76,19 +68,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Controller
-open Classical
-open Diagonal
-open OAI.LinearAlgebra.MatrixExponent.Processor.Vector
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {N l n d r h B w : ℕ}
-variable {P : Format N l d n r h}
-variable {M : Bank (Fin n)}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable (C : Controller P A hn M B)
-variable {i : Fin n}
+open Classical Diagonal OAI.LinearAlgebra.MatrixExponent.Processor.Vector
+variable {F : Type} [Field F] [Fintype F] {N l n d r h B w : ℕ}
+  {P : Format N l d n r h} {M : Bank (Fin n)} {A : Expansion F n h}
+  {hn : 2 ≤ n} (C : Controller P A hn M B) {i : Fin n}
 
 local notation "X" => Invocation (P := P) (A := A) (hn := hn) (M := M) (B := B) i
 
@@ -97,8 +80,7 @@ private def onLink (u x y : Worker r) := if x ≠ y ∧ (x = u ∨ y = u) then 1
 private def gate (s : X) (c : Class r) :=
   onLink (workerAt s) (A.src hn N s.report.val (.inr c)) (A.dst hn N s.report.val (.inr c))
 
-variable [LinearOrder (Name n r)]
-variable [NeZero (N / 4)]
+variable [LinearOrder (Name n r)] [NeZero (N / 4)]
 
 private theorem stream_eq (hw : N ≤ 2 ^ w) (s : X) (c : Class r) (j : ℕ) :
     (C.numberInOrder.physicalBit s (.inr (.inr c)) j).toNat =

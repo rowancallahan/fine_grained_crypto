@@ -1,45 +1,17 @@
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Restore.Elect
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Ports.Correspondence
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Attachment.WriteNet
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Sweep
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Hop
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Described
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Ports.Eval
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Compute
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Restore.Carry
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Transform
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Beat.HeaderCost
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Follow
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Sweep
 
 /-! # Load, width and table budgets of the elected reset -/
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Assembly
-open Packing
-open Coloring
+open Assembly Packing Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {Y l : ℕ}
-variable [NeZero Y]
-variable [NeZero l]
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {u Δ t : ℕ}
-variable {R : Budget}
-variable {w r d K : ℕ}
-variable {σ κ : ℝ}
-variable (h : Phase.Input S T R w r 1 u u d K σ)
-variable (s : Slice Δ Y l t)
-variable (hk : 2 ^ t ≤ K)
-variable (q : (frame S T u Δ R).state)
-variable (P : Rotor F Y l)
-variable (hc : 1 ≤ κ)
-variable (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
+variable {F : Type} [Field F] {x y : Wire} {Y l : ℕ} [NeZero Y] [NeZero l]
+  {S : Setup F x y} {T : Template F} {u Δ t : ℕ} {R : Budget} {w r d K : ℕ} {σ κ : ℝ}
+  (h : Phase.Input S T R w r 1 u u d K σ)
+  (s : Slice Δ Y l t) (hk : 2 ^ t ≤ K) (q : (frame S T u Δ R).state)
+  (P : Rotor F Y l) (hc : 1 ≤ κ) (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
 
 local notation "a" => (T.scheme.h - r)
 local notation "U" => (poll h s hk q)
@@ -130,31 +102,14 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Assembly
-open Packing
-open Coloring
+open Assembly Packing Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {x y : Wire}
-variable {Y l : ℕ}
-variable [NeZero Y]
-variable [NeZero l]
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {u Δ t : ℕ}
-variable {R : Budget}
-variable {w r d K : ℕ}
-variable {σ κ : ℝ}
-variable (h : Phase.Input S T R w r 1 u u d K σ)
-variable (s : Slice Δ Y l t)
-variable (hk : 2 ^ t ≤ K)
-variable (q : (frame S T u Δ R).state)
-variable (P : Rotor F Y l)
-variable (hc : 1 ≤ κ)
-variable (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
+variable {F : Type} [Field F] [Fintype F] {x y : Wire} {Y l : ℕ} [NeZero Y] [NeZero l]
+  {S : Setup F x y} {T : Template F} {u Δ t : ℕ} {R : Budget} {w r d K : ℕ} {σ κ : ℝ}
+  (h : Phase.Input S T R w r 1 u u d K σ)
+  (s : Slice Δ Y l t) (hk : 2 ^ t ≤ K) (q : (frame S T u Δ R).state)
+  (P : Rotor F Y l) (hc : 1 ≤ κ) (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
 
 omit [Fintype F] in
 private theorem swept (M : Snapshot.Data S T u) (B : Budget) {D c : ℕ} (ht : c ≤ B.tag)
@@ -187,9 +142,8 @@ structure Print where
 
 namespace Print
 
-variable {h s hk q P hc cost}
-variable (m : Print h s hk q P hc cost)
-variable (hr : resetPositions P Δ + 1 ≤ K)
+variable {h s hk q P hc cost} (m : Print h s hk q P hc cost)
+  (hr : resetPositions P Δ + 1 ≤ K)
 
 def result : Snapshot.Data S N u where
   rows := m.rows
@@ -228,31 +182,14 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Assembly
-open Packing
-open Coloring
+open Assembly Packing Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {x y : Wire}
-variable {Y l : ℕ}
-variable [NeZero Y]
-variable [NeZero l]
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {u Δ t : ℕ}
-variable {R : Budget}
-variable {w r d K : ℕ}
-variable {σ κ : ℝ}
-variable (h : Phase.Input S T R w r 1 u u d K σ)
-variable (s : Slice Δ Y l t)
-variable (hk : 2 ^ t ≤ K)
-variable (q : (frame S T u Δ R).state)
-variable (P : Rotor F Y l)
-variable (hc : 1 ≤ κ)
-variable (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
+variable {F : Type} [Field F] [Fintype F] {x y : Wire} {Y l : ℕ} [NeZero Y] [NeZero l]
+  {S : Setup F x y} {T : Template F} {u Δ t : ℕ} {R : Budget} {w r d K : ℕ} {σ κ : ℝ}
+  (h : Phase.Input S T R w r 1 u u d K σ)
+  (s : Slice Δ Y l t) (hk : 2 ^ t ≤ K) (q : (frame S T u Δ R).state)
+  (P : Rotor F Y l) (hc : 1 ≤ κ) (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
 
 local notation "a" => (T.scheme.h - r)
 local notation "U" => (poll h s hk q)
@@ -291,19 +228,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Assembly
-open Coloring
+open Assembly Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {S : Setup F x y}
-variable {T N : Template F}
-variable {u Δ : ℕ}
-variable {R R' : Budget}
-variable {L : Set (Table F)}
-variable {k size : ℕ}
+variable {F : Type} [Field F] {x y : Wire} {S : Setup F x y} {T N : Template F}
+  {u Δ : ℕ} {R R' : Budget} {L : Set (Table F)} {k size : ℕ}
 local notation "X" => frame S T u Δ R
 
 private theorem transfer (f : (X).state → Snapshot.Data S N u)
@@ -328,30 +257,14 @@ private theorem transfer (f : (X).state → Snapshot.Data S N u)
 end OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Assembly
-open Packing
-open Coloring
+open Assembly Packing Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {x y : Wire}
-variable {Y l : ℕ}
-variable [NeZero Y]
-variable [NeZero l]
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {u Δ t : ℕ}
-variable {R : Budget}
-variable {w r d K : ℕ}
-variable {σ κ : ℝ}
-variable (h : Phase.Input S T R w r 1 u u d K σ)
-variable (s : Slice Δ Y l t)
-variable (hk : 2 ^ t ≤ K)
-variable (P : Rotor F Y l)
-variable (hc : 1 ≤ κ)
-variable (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
+variable {F : Type} [Field F] [Fintype F] {x y : Wire} {Y l : ℕ} [NeZero Y] [NeZero l]
+  {S : Setup F x y} {T : Template F} {u Δ t : ℕ} {R : Budget} {w r d K : ℕ} {σ κ : ℝ}
+  (h : Phase.Input S T R w r 1 u u d K σ)
+  (s : Slice Δ Y l t) (hk : 2 ^ t ≤ K)
+  (P : Rotor F Y l) (hc : 1 ≤ κ) (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
 
 local notation "N" => (next P S T u Δ t R (T.scheme.h - r))
 
@@ -367,9 +280,7 @@ structure Writer (few arity size : ℕ) where
     (fun i => i.val.code) (fun i => ((emit i).rows, (emit i).move.update S.d i.val.trail)) (fun _ => 1) size
 
 namespace Writer
-variable {h s hk P hc cost}
-variable {few arity size : ℕ}
-variable (z : Writer h s hk P hc cost few arity size)
+variable {h s hk P hc cost} {few arity size : ℕ} (z : Writer h s hk P hc cost few arity size)
 
 local notation "R'" => Phase.after S T r R K (2 * resetWidth κ l) (2 * resetWidth κ l) σ
 
@@ -404,36 +315,18 @@ allowance. The constants in the resource bounds can depend on both.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Assembly
-open Packing
-open Phase
-open Phase.Case
-open Coloring
+open Assembly Packing Phase Phase.Case Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {u d : ℕ}
-variable {R : Budget}
-variable {w r K : ℕ}
-variable {σ : ℝ}
+variable {F : Type} [Field F] {x y : Wire} {S : Setup F x y} {T : Template F}
+  {u d : ℕ} {R : Budget} {w r K : ℕ} {σ : ℝ}
 
 abbrev sample (h : Input S T R w r 1 u u d K σ) : Case F 1 d :=
   ⟨x, y, S, T, R, w, r, u, u, K, σ, h⟩
 
-variable [Fintype F]
-variable {Y l : ℕ}
-variable [NeZero Y]
-variable [NeZero l]
-variable {Δ t : ℕ}
-variable (P : Rotor F Y l)
-variable (s : Slice Δ Y l t)
-variable {κ : ℝ}
-variable (hc : 1 ≤ κ)
-variable (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
+variable [Fintype F] {Y l : ℕ} [NeZero Y] [NeZero l] {Δ t : ℕ}
+  (P : Rotor F Y l) (s : Slice Δ Y l t) {κ : ℝ}
+  (hc : 1 ≤ κ) (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
 
 local notation "I" => Case F 1 d
 
@@ -495,31 +388,14 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Assembly
-open Packing
-open Coloring
+open Assembly Packing Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {x y : Wire}
-variable {Y l : ℕ}
-variable [NeZero Y]
-variable [NeZero l]
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {u Δ t : ℕ}
-variable {R : Budget}
-variable {w r d K : ℕ}
-variable {σ κ : ℝ}
-variable (h : Phase.Input S T R w r 1 u u d K σ)
-variable (s : Slice Δ Y l t)
-variable (hk : 2 ^ t ≤ K)
-variable (q : (frame S T u Δ R).state)
-variable (P : Rotor F Y l)
-variable (hc : 1 ≤ κ)
-variable (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
+variable {F : Type} [Field F] [Fintype F] {x y : Wire} {Y l : ℕ} [NeZero Y] [NeZero l]
+  {S : Setup F x y} {T : Template F} {u Δ t : ℕ} {R : Budget} {w r d K : ℕ} {σ κ : ℝ}
+  (h : Phase.Input S T R w r 1 u u d K σ)
+  (s : Slice Δ Y l t) (hk : 2 ^ t ≤ K) (q : (frame S T u Δ R).state)
+  (P : Rotor F Y l) (hc : 1 ≤ κ) (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
 
 local notation "a" => (T.scheme.h - r)
 local notation "N" => (next P S T u Δ t R a)
@@ -564,30 +440,14 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Assembly
-open Packing
-open Coloring
+open Assembly Packing Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {x y : Wire}
-variable {Y l : ℕ}
-variable [NeZero Y]
-variable [NeZero l]
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {u Δ t : ℕ}
-variable {R : Budget}
-variable {w r d K : ℕ}
-variable {σ κ : ℝ}
-variable (h : Phase.Input S T R w r 1 u u d K σ)
-variable (s : Slice Δ Y l t)
-variable (hk : 2 ^ t ≤ K)
-variable (P : Rotor F Y l)
-variable (hc : 1 ≤ κ)
-variable (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
+variable {F : Type} [Field F] [Fintype F] {x y : Wire} {Y l : ℕ} [NeZero Y] [NeZero l]
+  {S : Setup F x y} {T : Template F} {u Δ t : ℕ} {R : Budget} {w r d K : ℕ} {σ κ : ℝ}
+  (h : Phase.Input S T R w r 1 u u d K σ)
+  (s : Slice Δ Y l t) (hk : 2 ^ t ≤ K)
+  (P : Rotor F Y l) (hc : 1 ≤ κ) (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
 
 open History.Reset
 local notation "a" => (T.scheme.h - r)
@@ -618,30 +478,14 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Assembly
-open Packing
-open Coloring
+open Assembly Packing Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {x y : Wire}
-variable {Y l : ℕ}
-variable [NeZero Y]
-variable [NeZero l]
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {u Δ t : ℕ}
-variable {R : Budget}
-variable {w r d K : ℕ}
-variable {σ κ : ℝ}
-variable (h : Phase.Input S T R w r 1 u u d K σ)
-variable (s : Slice Δ Y l t)
-variable (hk : 2 ^ t ≤ K)
-variable (P : Rotor F Y l)
-variable (hc : 1 ≤ κ)
-variable (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
+variable {F : Type} [Field F] [Fintype F] {x y : Wire} {Y l : ℕ} [NeZero Y] [NeZero l]
+  {S : Setup F x y} {T : Template F} {u Δ t : ℕ} {R : Budget} {w r d K : ℕ} {σ κ : ℝ}
+  (h : Phase.Input S T R w r 1 u u d K σ)
+  (s : Slice Δ Y l t) (hk : 2 ^ t ≤ K)
+  (P : Rotor F Y l) (hc : 1 ≤ κ) (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
 
 open History.Reset
 
@@ -672,30 +516,14 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Assembly
-open Packing
-open Coloring
+open Assembly Packing Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {x y : Wire}
-variable {Y l : ℕ}
-variable [NeZero Y]
-variable [NeZero l]
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {u Δ t : ℕ}
-variable {R : Budget}
-variable {w r d K : ℕ}
-variable {σ κ : ℝ}
-variable (h : Phase.Input S T R w r 1 u u d K σ)
-variable (s : Slice Δ Y l t)
-variable (hk : 2 ^ t ≤ K)
-variable (P : Rotor F Y l)
-variable (hc : 1 ≤ κ)
-variable (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
+variable {F : Type} [Field F] [Fintype F] {x y : Wire} {Y l : ℕ} [NeZero Y] [NeZero l]
+  {S : Setup F x y} {T : Template F} {u Δ t : ℕ} {R : Budget} {w r d K : ℕ} {σ κ : ℝ}
+  (h : Phase.Input S T R w r 1 u u d K σ)
+  (s : Slice Δ Y l t) (hk : 2 ^ t ≤ K)
+  (P : Rotor F Y l) (hc : 1 ≤ κ) (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
 
 open History.Reset
 local notation "a" => (T.scheme.h - r)
@@ -782,13 +610,8 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Assembly
-open Packing
-open Phase
-open Phase.Case
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
+open Assembly Packing Phase Phase.Case
+variable {F : Type} [Field F] [Fintype F]
 
 theorem phase_of_local {Y l Δ t d : ℕ} [NeZero Y] [NeZero l] (P : Rotor F Y l)
     (s : Slice Δ Y l t) {κ : ℝ} (hc : 1 ≤ κ) (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
@@ -819,30 +642,14 @@ branch of the phase with the same cost bounds.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Assembly
-open Packing
-open Coloring
+open Assembly Packing Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {x y : Wire}
-variable {Y l : ℕ}
-variable [NeZero Y]
-variable [NeZero l]
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {u Δ t : ℕ}
-variable {R : Budget}
-variable {w r d K : ℕ}
-variable {σ κ : ℝ}
-variable (h : Phase.Input S T R w r 1 u u d K σ)
-variable (s : Slice Δ Y l t)
-variable (hk : 2 ^ t ≤ K)
-variable (P : Rotor F Y l)
-variable (hc : 1 ≤ κ)
-variable (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
+variable {F : Type} [Field F] [Fintype F] {x y : Wire} {Y l : ℕ} [NeZero Y] [NeZero l]
+  {S : Setup F x y} {T : Template F} {u Δ t : ℕ} {R : Budget} {w r d K : ℕ} {σ κ : ℝ}
+  (h : Phase.Input S T R w r 1 u u d K σ)
+  (s : Slice Δ Y l t) (hk : 2 ^ t ≤ K)
+  (P : Rotor F Y l) (hc : 1 ≤ κ) (cost : (Fintype.card P.E : ℝ) ≤ κ * Y * l)
 
 theorem choose_layout : Nonempty (LocalPrint h s hk P hc cost) := by
   have enough (i : (frame S T u Δ R).state) : (poll h s hk i).Room P (fits h s hk i P hc cost)
@@ -855,8 +662,7 @@ theorem choose_layout : Nonempty (LocalPrint h s hk P hc cost) := by
 end OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Restore
-open Packing
+open Restore Packing
 
 theorem resetRule (F : Type) [Field F] [Fintype F] : ResetRule F := by
   intro y w Δ P κ hw hΔ hy hc hcost

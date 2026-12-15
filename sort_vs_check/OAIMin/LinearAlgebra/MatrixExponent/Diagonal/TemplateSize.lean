@@ -1,4 +1,3 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Replacement
 import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.AlphabetCode
 
 section
@@ -6,13 +5,8 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagram
 
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable (G : Diagram F a b)
-variable {x x' : Val a}
-variable {y y' : Val b}
-variable {s s' : G.End → Bool}
+variable {F : Type} [Field F] {a b : Wire} (G : Diagram F a b)
+  {x x' : Val a} {y y' : Val b} {s s' : G.End → Bool}
 
 theorem station_local (v : G.V) (hs : ∀ e, G.station e = v → s e = s' e) :
     G.normalized.vertex x y s (.inl v) = G.normalized.vertex x' y' s' (.inl v) := by
@@ -45,13 +39,8 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Expansion
 
 open Spectral
-variable {F : Type}
-variable [Field F]
-variable {n h d r : ℕ}
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
-variable (N : ℕ)
-variable (R : A.Report r d)
+variable {F : Type} [Field F] {n h d r : ℕ} (A : Expansion F n h)
+  (hn : 2 ≤ n) (N : ℕ) (R : A.Report r d)
 
 abbrev Edge (n r d h : ℕ) := (Position n r d h × Bool) ⊕ Class r
 
@@ -103,14 +92,9 @@ uniform in each coordinate, so the same estimate covers padding pins.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
 
-open Finset
-open Spectral
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {G : Diagram F a b}
-variable {n r d h M : ℕ}
-variable (L : Layout G n r h)
+open Finset Spectral
+variable {F : Type} [Field F] {a b : Wire} {G : Diagram F a b}
+  {n r d h M : ℕ} (L : Layout G n r h)
 
 theorem project_bound {V : Type} [Fintype V] (f : V → Label n r)
     (hv : ∀ z, multiplicity f z * r ^ n ≤ M)

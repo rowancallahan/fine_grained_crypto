@@ -1,5 +1,5 @@
-import OAIMin.LinearAlgebra.MatrixExponent.FunctionNetwork
 import Mathlib.Data.Prod.Lex
+import OAIMin.LinearAlgebra.MatrixExponent.FunctionNetwork
 
 /-!
 # A linear-size compare-and-exchange network on words
@@ -25,8 +25,7 @@ private theorem word_lt_succ (n : ℕ) (x y : Val (word (n + 1))) :
     @LT.lt _ (wordOrder (n + 1)).toLT x y ↔ x.1 < y.1 ∨ x.1 = y.1 ∧ x.2 < y.2 := by
   exact Prod.Lex.toLex_lt_toLex (x := x) (y := y)
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 private abbrev two := Wire.pair .bit .bit
 

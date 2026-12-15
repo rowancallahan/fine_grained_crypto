@@ -1,4 +1,3 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.ResetLocation
 import OAIMin.LinearAlgebra.MatrixExponent.Packing.HostReset
 
 /-!
@@ -11,14 +10,10 @@ height can be omitted even when other neighbors can cause splits.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
-open Packing
-open Finset
+open Packing Finset
 open scoped Classical
 
-variable {h a : ℕ}
-variable (ha : a ≤ h)
-variable (π : Equiv.Perm (Cell h))
-variable (s : Cell a)
+variable {h a : ℕ} (ha : a ≤ h) (π : Equiv.Perm (Cell h)) (s : Cell a)
 
 def InGroup (x : Cell h) : Prop := ancestor ha (π x) = s
 
@@ -34,13 +29,8 @@ theorem load_eq {l m : Cell h → ℝ} (hl : ∀ x, InGroup ha π s x → l x = 
     · rfl
   · rfl
 
-variable {V W : Type}
-variable {N : V → Finset V}
-variable {N' : W → Finset W}
-variable {d : V → V → ℕ}
-variable {d' : W → W → ℕ}
-variable {l : V → Cell h → ℝ}
-variable {l' : W → Cell h → ℝ}
+variable {V W : Type} {N : V → Finset V} {N' : W → Finset W}
+  {d : V → V → ℕ} {d' : W → W → ℕ} {l : V → Cell h → ℝ} {l' : W → Cell h → ℝ}
 
 abbrev High (l : V → Cell h → ℝ) (π : Equiv.Perm (Cell h)) (v : V) (i : ℕ) (z : Cell i) :=
   2 < load (l v) π i z
@@ -62,8 +52,7 @@ structure Forward (R : ℕ → V → W → Prop) (N : V → Finset V) (N' : W �
   edges : ∀ k v w, R k v w → k < h - a → ∀ t ∈ N v, 2 * d v t < h - a →
     0 < d v t ∧ ∃ t' ∈ N' w, d v t = d' w t' ∧ R (k + 1) t t'
 
-variable {π s ha}
-variable {R : ℕ → V → W → Prop}
+variable {π s ha} {R : ℕ → V → W → Prop}
 
 private theorem move {v w : W} {i k : ℕ} (he : w ∈ N' v) (hk : k = d' v w)
     (j : Cell (i + 2 * k)) (hg : Spread N' d' (High l' π) w _ j) :
@@ -89,10 +78,7 @@ theorem Forward.spread (hf : Forward ha π s R N N' d d' l l') {v : V} {i : ℕ}
     obtain ⟨hd, u, hu, heq, hR⟩ := hf.edges k v w hr (by omega) t he (by omega)
     exact move hu heq z (ih hR (by omega) hz)
 
-variable {v : V}
-variable {w : W}
-variable {base : V → ℕ}
-variable {base' : W → ℕ}
+variable {v : V} {w : W} {base : V → ℕ} {base' : W → ℕ}
 
 theorem split_eq {R' : ℕ → W → V → Prop}
     (hf : Forward ha π s R N N' (fun x y => 8 * d x y) (fun x y => 8 * d' x y) l l')
@@ -129,12 +115,10 @@ position, whether or not it is a neighbor.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 
-open Finset
-open Packing
+open Finset Packing
 open scoped Classical
 
-variable {V W A A' K : Type}
-variable {b d h Y : ℕ}
+variable {V W A A' K : Type} {b d h Y : ℕ}
 
 private def numbering (s : Finset K) (x : K) : ℕ :=
   if hx : x ∈ s then (Fintype.equivFin ↥s ⟨x, hx⟩).val else 0
@@ -173,17 +157,12 @@ structure Chart (C : V → Finset V) (d : ℕ) where
   inj : ∀ v, Set.InjOn (label v) (↑(insert v (C v)))
 
 namespace Chart
-variable {C : V → Finset V}
-variable {D : W → Finset W}
-variable (s : Chart C d)
-variable (t : Chart D d)
+variable {C : V → Finset V} {D : W → Finset W} (s : Chart C d) (t : Chart D d)
 
 def Maps (v : V) (w : W) : Prop :=
   ∀ x ∈ C v, ∃ y ∈ D w, s.label v x = t.label w y
 
-variable [Fintype V]
-variable [Fintype W]
-variable {Δ : ℕ}
+variable [Fintype V] [Fintype W] {Δ : ℕ}
 
 theorem near_host {x y : Site V h} (he : y ∈ near C Δ x) : y.1 ∈ insert x.1 (C x.1) := by
   rcases (mem_near ..).mp he with rfl | he
@@ -233,9 +212,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Child
 open Packing
-variable {F : Type}
-variable [Field F]
-variable {Y l : ℕ}
+variable {F : Type} [Field F] {Y l : ℕ}
 
 noncomputable def extra (P : Rotor F Y l) (Δ n : ℕ) := n + Nat.clog 2 (resetPositions P Δ)
 
@@ -248,14 +225,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Chart
-open Packing
-open Finset
+open Packing Finset
 open scoped Classical
 
-variable {V W : Type}
-variable {C : V → Finset V}
-variable {D : W → Finset W}
-variable {h Y d : ℕ}
+variable {V W : Type} {C : V → Finset V} {D : W → Finset W} {h Y d : ℕ}
 
 theorem partner_mem (sym : ∀ v w, w ∈ C v → v ∈ C w) (q : CoreContact C) (t : Bool) :
     unitEnds q (!t) ∈ C (unitEnds q t) := by
@@ -277,11 +250,8 @@ def address {base : V → ℕ} (z : Link base (unitEnds (C := C))) : Address := 
 theorem address_inj {base : V → ℕ} {p q : Link base (unitEnds (C := C))}
     (he : p.1 = q.1) (hz : address p = address q) : p = q := Sigma.ext he (Sigma.mk.inj hz).2
 
-variable (s : Chart C d)
-variable (sym : ∀ v w, w ∈ C v → v ∈ C w)
-variable {base : V → ℕ}
-variable (hb : ∀ v, base v ≤ h)
-variable (cap : CoreContact C → ℝ)
+variable (s : Chart C d) (sym : ∀ v w, w ∈ C v → v ∈ C w) {base : V → ℕ}
+    (hb : ∀ v, base v ≤ h) (cap : CoreContact C → ℝ)
 
 abbrev Ports (Y : ℕ) (x : Site V h) := Slots base unitEnds hb cap Y x
 
@@ -306,11 +276,8 @@ def plugs [Fintype V] (bound : ∀ x, Nonempty (Ports hb cap Y x ↪ Fin Y)) (x 
     Ports hb cap Y x ↪ Fin Y :=
   rank (s.plugKey sym hb cap x) (by simpa using Fintype.card_le_of_embedding (bound x).some)
 
-variable (s' : Chart D d)
-variable (sym' : ∀ v w, w ∈ D v → v ∈ D w)
-variable {base' : W → ℕ}
-variable (hb' : ∀ v, base' v ≤ h)
-variable (cap' : CoreContact D → ℝ)
+variable (s' : Chart D d) (sym' : ∀ v w, w ∈ D v → v ∈ D w) {base' : W → ℕ}
+    (hb' : ∀ v, base' v ≤ h) (cap' : CoreContact D → ℝ)
 
 def Matches (base : V → ℕ) (base' : W → ℕ) (q : CoreContact C) (r : CoreContact D) :=
   ∀ b, base (unitEnds q b) = base' (unitEnds r b)
@@ -377,10 +344,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 open Packing
 open scoped Classical
 
-variable {h a : ℕ}
-variable {ha : a ≤ h}
-variable {s : Cell a}
-variable {π : Equiv.Perm (Cell h)}
+variable {h a : ℕ} {ha : a ≤ h} {s : Cell a} {π : Equiv.Perm (Cell h)}
 
 private def overfull (π : Equiv.Perm (Cell h)) (x : Cell h) {i k : ℕ} (hi : i ≤ h)
     (hk : i ≤ k) (cap : ℝ) (m : Cell h → ℝ) : Prop :=
@@ -401,22 +365,11 @@ private theorem overfull_eq {x : Cell h} (hx : InGroup ha π s x)
     rw [load_eq ha π s hw (hm.trans hk) hs]
   · simp [hz]
 
-variable {V W A A' : Type}
-variable {N : V → Finset V}
-variable {N' : W → Finset W}
-variable {d : V → V → ℕ}
-variable {d' : W → W → ℕ}
-variable {l : V → Cell h → ℝ}
-variable {l' : W → Cell h → ℝ}
-variable {v : V}
-variable {w : W}
-variable {base : V → ℕ}
-variable {base' : W → ℕ}
-variable {ends : A → Bool → V}
-variable {ends' : A' → Bool → W}
-variable {y : A → Cell h → ℝ}
-variable {y' : A' → Cell h → ℝ}
-variable {g g' : ℝ}
+variable {V W A A' : Type} {N : V → Finset V} {N' : W → Finset W}
+  {d : V → V → ℕ} {d' : W → W → ℕ} {l : V → Cell h → ℝ} {l' : W → Cell h → ℝ}
+  {v : V} {w : W} {base : V → ℕ} {base' : W → ℕ}
+  {ends : A → Bool → V} {ends' : A' → Bool → W}
+  {y : A → Cell h → ℝ} {y' : A' → Cell h → ℝ} {g g' : ℝ}
 
 private def pressure (N : V → Finset V) (d : V → V → ℕ) (l : V → Cell h → ℝ)
     (π : Equiv.Perm (Cell h)) (v : V) {i : ℕ} (hi : i ≤ h) (x : Cell h) : Prop :=

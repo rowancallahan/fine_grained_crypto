@@ -1,10 +1,4 @@
-import OAIMin.LinearAlgebra.MatrixExponent.CompareExchange
 import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Input
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Physical
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Basic
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Cuts
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.AlphabetCode
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.TemplateSize
 import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Fixing
 
 /-!
@@ -42,10 +36,7 @@ def inputs (x : Val (tape N l b)) (ξ : Fin R → Fin l → Bool) (z : Fin b →
     (y : Links.Slot R N → Bool) (j : Fin B) : Val (copies (tape N l b) d) :=
   bundle _ d (fun i => padded x ξ z y (finProdFinEquiv (j, i)))
 
-variable {F : Type}
-variable [Field F]
-variable (U : Val (tape N l b) → Val .unit → F)
-variable (ξ : Fin R → Fin l → Bool)
+variable {F : Type} [Field F] (U : Val (tape N l b) → Val .unit → F) (ξ : Fin R → Fin l → Bool)
 
 def scalar : F :=
   ∑ z : Fin b → Bool, ∑ y : Links.Slot R N → Bool, ∏ u, U (feed (ξ u) z (Links.view u y)) ()
@@ -88,13 +79,8 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Machine
 
-open Finset
-open Classical
-variable {F : Type}
-variable [Field F]
-variable {N R b : ℕ}
-variable {Q : Type}
-variable [Fintype Q]
+open Finset Classical
+variable {F : Type} [Field F] {N R b : ℕ} {Q : Type} [Fintype Q]
 
 private theorem view_zero (u : Fin R) :
     Links.view u (fun _ : Links.Slot R N => false) = fun _ => false := by
@@ -145,17 +131,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
-open Finset
-open Classical
+open Finset Classical
 
-variable {P C I F : Type}
-variable [Fintype P]
-variable [Fintype C]
-variable [Fintype I]
-variable [Field F]
-variable [DecidableEq P]
-variable [DecidableEq C]
-variable [DecidableEq I]
+variable {P C I F : Type} [Fintype P] [Fintype C] [Fintype I] [Field F]
+  [DecidableEq P] [DecidableEq C] [DecidableEq I]
 
 omit [Fintype C] [Fintype I] [DecidableEq P] in
 theorem count_in_class (key : P → C) (s : P → I) (c : C) (i : I) :
@@ -212,14 +191,9 @@ side equality in the sum over all selectors forces the same padding.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Layout
 
-open Classical
-open Finset
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {G : Diagram F a b}
-variable {n r h B : ℕ}
-variable (L : Layout G n r h)
+open Classical Finset
+variable {F : Type} [Field F] {a b : Wire} {G : Diagram F a b}
+  {n r h B : ℕ} (L : Layout G n r h)
 
 abbrev Slots (B : ℕ) := Packet n r (B * L.d) → Block n h
 
@@ -307,15 +281,9 @@ reports for which a class has no possible selector contribute zero.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Expansion
 
-open Finset
-open Classical
-variable {F : Type}
-variable [Field F]
-variable {n h d r : ℕ}
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
-variable (N : ℕ)
-variable (R : A.Report r d)
+open Finset Classical
+variable {F : Type} [Field F] {n h d r : ℕ} (A : Expansion F n h)
+  (hn : 2 ≤ n) (N : ℕ) (R : A.Report r d)
 
 def classFactor (x y : Packet n r d → Block n h) (c : Class r)
     (z : A.Alphabet hn N R c) : F :=
@@ -380,12 +348,8 @@ homes coincide their factors are multiplied at the same worker.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Expansion
 
-open Finset
-open Spectral
-variable {F : Type}
-variable [Field F]
-variable {n h d r : ℕ}
-variable (A : Expansion F n h)
+open Finset Spectral
+variable {F : Type} [Field F] {n h d r : ℕ} (A : Expansion F n h)
 
 def piece (s : A.I) (i : Fin n) (x y : Block n h) (b : Bool) :
     (l : Bool) → (Fin (A.width s i l) → Bool) → F
@@ -411,9 +375,7 @@ theorem piece_local (s : A.I) (i : Fin n) (x x' y y' : Block n h)
   · exact A.depends s i b x x' y y' z (fun p h => hx p (fun _ => h))
       (fun p h => hy p (fun _ => h))
 
-variable (hn : 2 ≤ n)
-variable (N : ℕ)
-variable (R : A.Report r d)
+variable (hn : 2 ≤ n) (N : ℕ) (R : A.Report r d)
 
 def worker (c : Class r) (b : Bool) :=
   if b then A.dst hn N R (.inr c) else A.src hn N R (.inr c)
@@ -491,15 +453,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Layout
-open Finset
-open Classical
+open Finset Classical
 
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {G : Diagram F a b}
-variable {n r h B : ℕ}
-variable (L : Layout G n r h)
+variable {F : Type} [Field F] {a b : Wire} {G : Diagram F a b}
+  {n r h B : ℕ} (L : Layout G n r h)
 
 private abbrev Atom (B : ℕ) := (Fin B × G.normalized.V) ⊕ Position n r (B * L.d) h
 
@@ -531,10 +488,7 @@ theorem endpoint_true (j : Fin B) (e : G.End) :
     Expansion.endpoint (L.pos j e) true = L.color (.inr (G.junction e)) :=
   congrArg Prod.snd (L.follows e)
 
-variable (A : Expansion F n h)
-variable {hn : 2 ≤ n}
-variable {N : ℕ}
-variable {R : A.Report r (B * L.d)}
+variable (A : Expansion F n h) {hn : 2 ≤ n} {N : ℕ} {R : A.Report r (B * L.d)}
 
 def base (x : Fin B → Val a) (y : Fin B → Val b) (s : A.Assignment hn N R) (u : Worker r) : F :=
   ∏ q : L.Atom B, if A.owner hn N R (L.loc q) = u then
@@ -586,17 +540,12 @@ Any additional filter accepting every honest report preserves the sum.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
-open Finset
-open Classical
+open Finset Classical
 
-variable {F : Type}
-variable [Field F]
-variable {n h d r : ℕ}
+variable {F : Type} [Field F] {n h d r : ℕ}
 
 namespace Expansion
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
-variable (N : ℕ)
+variable (A : Expansion F n h) (hn : 2 ≤ n) (N : ℕ)
 
 abbrev Accepted (ok : A.Report r d → Prop) := {R // A.valid hn R ∧ ok R}
 
@@ -629,14 +578,8 @@ end Expansion
 
 namespace Layout
 
-variable {a b : Wire}
-variable {G : Diagram F a b}
-variable {B : ℕ}
-variable (L : Layout G n r h)
-variable (A : Expansion F n h)
-variable {hn : 2 ≤ n}
-variable {N : ℕ}
-variable {R : A.Report r (B * L.d)}
+variable {a b : Wire} {G : Diagram F a b} {B : ℕ} (L : Layout G n r h)
+  (A : Expansion F n h) {hn : 2 ≤ n} {N : ℕ} {R : A.Report r (B * L.d)}
 
 def localWeight (x : Fin B → Val a) (y : Fin B → Val b) (u : Worker r)
     (s : A.Assignment hn N R) : F := L.base A x y s u * A.factor s u
@@ -687,21 +630,11 @@ bandwidth. The other half can carry arbitrary additional bits.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Expansion
 
-open Classical
-open Finset
-variable {F : Type}
-variable [Field F]
-variable {n h d r : ℕ}
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
-variable (N : ℕ)
-variable (R : A.Report r d)
-variable (idx : Worker r ≃ Fin (3 * r))
-variable (hb : A.budget hn N R)
-variable (hN : 64 * (3 * r) ^ 2 ≤ N)
-variable {T : Type}
-variable [Fintype T]
-variable (s t : T → Worker r)
+open Classical Finset
+variable {F : Type} [Field F] {n h d r : ℕ} (A : Expansion F n h)
+  (hn : 2 ≤ n) (N : ℕ) (R : A.Report r d) (idx : Worker r ≃ Fin (3 * r))
+  (hb : A.budget hn N R) (hN : 64 * (3 * r) ^ 2 ≤ N) {T : Type} [Fintype T]
+  (s t : T → Worker r)
 
 def extraSrc := idx ∘ Sum.elim s (A.src hn N R)
 def extraDst := idx ∘ Sum.elim t (A.dst hn N R)
@@ -736,8 +669,7 @@ abbrev ExtraSerial :=
   Links.Numbering (Encoded.left (A.extraSrc hn N R idx s) (A.extraDst hn N R idx t) (A.extraSize R))
     (Encoded.right (A.extraSrc hn N R idx s) (A.extraDst hn N R idx t) (A.extraSize R))
 
-variable [DecidableEq T]
-variable (g : Worker r → (T → Bool) → A.Assignment hn N R → F)
+variable [DecidableEq T] (g : Worker r → (T → Bool) → A.Assignment hn N R → F)
 
 private def joint (i : Fin (3 * r)) (x : (e : T ⊕ Edge n r d h) → A.ExtraSymbol hn N R e) : F :=
   g (idx.symm i) (fun e => x (.inl e)) (fun e => x (.inr e))
@@ -790,8 +722,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Pin
 
 open Machine
-variable {N l b r B d : ℕ}
-variable (pad : Val (tape N l b))
+variable {N l b r B d : ℕ} (pad : Val (tape N l b))
 
 def input (y : Pin N l b r → Bool) (j : Fin B) : Val (copies (tape N l b) d) :=
   inputs pad (literal y) (broadcast y) (link y) j
@@ -836,11 +767,8 @@ is known. Extra copies may be fed an accepting constant input.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
 
-open Classical
-open Machine
-variable {F : Type}
-variable [Field F]
-variable {N l b n h d B r : ℕ}
+open Classical Machine
+variable {F : Type} [Field F] {N l b n h d B r : ℕ}
 
 abbrev MachineDiagram (F : Type) (N l b d : ℕ) :=
   Diagram F (copies (tape N l b) d) (copies .unit d)
@@ -858,10 +786,8 @@ structure Scheme (A : Expansion F n h) (hn : 2 ≤ n) (G : MachineDiagram F N l 
 
 namespace Scheme
 
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable {G : MachineDiagram F N l b d}
-variable (S : Scheme A hn G r B)
+variable {A : Expansion F n h} {hn : 2 ≤ n} {G : MachineDiagram F N l b d}
+  (S : Scheme A hn G r B)
 
 abbrev Report := A.Accepted (r := r) (d := B * S.layout.d) hn (A.budget hn N)
 
@@ -870,8 +796,7 @@ def toSite (R : S.Report) := A.owner hn N R.1 ∘ S.colors
 abbrev Serial (R : S.Report) :=
   A.ExtraSerial hn N R.1 (Worker.index r) (Pin.src (S.toSite R)) (Pin.dst (S.toSite R))
 
-variable (pad : Val (tape N l b))
-variable (R : S.Report)
+variable (pad : Val (tape N l b)) (R : S.Report)
 
 /-- The supplied literal at a site is used only there. Other literal
 bits are transmitted as part of the virtual assignment. -/
@@ -914,18 +839,10 @@ At run time each processor sees only its own string.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Scheme
 
-open Finset
-open Classical
-open Machine
-variable {F : Type}
-variable [Field F]
-variable {N l b n h d B r : ℕ}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable {G : MachineDiagram F N l b d}
-variable (S : Scheme A hn G r B)
-variable (pad : Val (tape N l b))
-variable (ξ : Fin (3 * r) → Fin l → Bool)
+open Finset Classical Machine
+variable {F : Type} [Field F] {N l b n h d B r : ℕ} {A : Expansion F n h}
+  {hn : 2 ≤ n} {G : MachineDiagram F N l b d} (S : Scheme A hn G r B)
+  (pad : Val (tape N l b)) (ξ : Fin (3 * r) → Fin l → Bool)
 
 private theorem route (R : S.Report) (serial : S.Serial R) :
     (∑ y, ∑ a : A.Assignment hn N R.1, ∏ u, S.joint pad R (ξ (Worker.index r u)) u y a) =

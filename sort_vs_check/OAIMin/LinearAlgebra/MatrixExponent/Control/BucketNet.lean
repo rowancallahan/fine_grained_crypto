@@ -2,9 +2,7 @@ import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Fin.Basic
 import OAIMin.LinearAlgebra.MatrixExponent.Lookup.Scan
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Array
 import OAIMin.LinearAlgebra.MatrixExponent.Install.Weight
-import OAIMin.LinearAlgebra.MatrixExponent.Control.Address
 
 section
 /-! # Occurrence ranks in a finite sequence -/
@@ -12,9 +10,7 @@ section
 namespace OAI.LinearAlgebra.MatrixExponent.Control
 open Finset
 
-variable {n : ℕ}
-variable {A : Type}
-variable [DecidableEq A]
+variable {n : ℕ} {A : Type} [DecidableEq A]
 
 /-- Count occurrences at earlier positions, or in the whole sequence for `none`. -/
 def histogram (x : Fin n → A) (z : A) (j : Option (Fin n)) : ℕ :=
@@ -222,15 +218,3 @@ theorem prefix_bnet (F : Type) [Field F] (h : ℕ) :
 end OAI.LinearAlgebra.MatrixExponent.Control
 end
 
-section
-/-!
-# Selecting positions by occurrence rank
-
-Dividing a little-endian count by a power of two discards leading wires.
-A comparison with a constant selects the required bucket.
--/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Control
-
-end OAI.LinearAlgebra.MatrixExponent.Control
-end

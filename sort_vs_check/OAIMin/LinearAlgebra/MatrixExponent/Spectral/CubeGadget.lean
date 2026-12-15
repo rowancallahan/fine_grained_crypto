@@ -1,7 +1,6 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Transport
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import OAIMin.LinearAlgebra.MatrixExponent.Spectrum.Gadget
 import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Place
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 section
 /-! # A strict comparison at six sites -/
@@ -11,8 +10,7 @@ open scoped NNReal
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
 
-variable (K : Type)
-variable [Field K]
+variable (K : Type) [Field K]
 
 /-- The sites are A, B, C, D, M, N in that order. -/
 def sixPair : Fin 8 → Fin 6 × Fin 6 :=
@@ -129,10 +127,7 @@ private theorem remove_factor {x y C : ℝ} (hy : 0 < y)
   rw [div_pow] at hz
   exact not_lt_of_ge (h z hz') ((lt_div_iff₀ (pow_pos hy z)).mp ((le_max_left C 1).trans_lt hz))
 
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
-variable [DecidableEq S]
+variable {K S : Type} [Field K] [Fintype S] [DecidableEq S]
 
 private theorem placed_bound
     {b C : ℕ} {H : Finset (Fin 8 → ℕ)} (hbudget : ∀ h ∈ H, ∑ i, h i < 4 * b)
@@ -298,8 +293,7 @@ the dimension and number of pairs, can be made arbitrarily small.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
 
-variable (K : Type)
-variable [Field K]
+variable (K : Type) [Field K]
 
 def cubeDemand (n : ℕ) : Tensor K (Cube n) :=
   ∏ x, wire K x (Cube.flip Finset.univ x) 2

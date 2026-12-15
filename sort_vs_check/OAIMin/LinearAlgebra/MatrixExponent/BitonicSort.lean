@@ -14,8 +14,7 @@ theorem flatten_reverseTree {a : Wire} (w : ℕ) (x : Val (tree w a)) :
   | zero => rfl
   | succ w ih => simp only [reverseTree, flatten, List.reverse_append, ih]
 
-variable {a : Wire}
-variable [LinearOrder (Val a)]
+variable {a : Wire} [LinearOrder (Val a)]
 
 /-- Compare opposite entries, putting the smaller one in the left subtree. -/
 def splitTree : (w : ℕ) → Val (tree (w + 1) a) → Val (tree (w + 1) a)

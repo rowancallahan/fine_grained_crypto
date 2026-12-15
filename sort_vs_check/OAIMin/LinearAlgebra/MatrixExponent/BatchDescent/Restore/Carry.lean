@@ -1,10 +1,5 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Follow
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Phase.ResetRate
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Restore.Elect
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Attachment.WriteNet
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Beat.HeaderCost
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Sweep
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Headers
 
 /-!
 # Carrying exterior marks through a reset
@@ -15,24 +10,16 @@ the records required by the reset pointers.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Assembly
-open Coloring
+open Assembly Coloring
 
-variable {F : Type}
-variable {x y : Wire}
-variable (S : Setup F x y)
-variable (T N : Template F)
+variable {F : Type} {x y : Wire} (S : Setup F x y) (T N : Template F)
 
 private abbrev mail := Trail.receipts T.scheme N.scheme 0 S.h S.d S.e
 
 def applyCost := 8 * (S.format T).width + 8 * T.format.width + 8 * (mail S T N).width +
   Trail.carryCost T.scheme N.scheme 0 S.h S.d S.d S.e (S.format T) N.format
 
-variable [Field F]
-variable {S T N}
-variable {I : Type*}
-variable {v u size : ℕ}
-variable {L : Set (Table F)}
+variable [Field F] {S T N} {I : Type*} {v u size : ℕ} {L : Set (Table F)}
 
 private theorem copy_net (parent : B N.scheme.m → B T.scheme.m) :
     Circuit F (S.format T) (mail S T N) (fun x j _ => x.2.row (parent j))
@@ -82,17 +69,8 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
 
-open Packing
-open Assembly
-open Assembly.History
-open Phase
-open Phase.Case
-open Coloring
-variable {F : Type}
-variable [Field F]
-variable {Y l : ℕ}
-variable (P : Rotor F Y l)
-variable (Δ t d : ℕ)
+open Packing Assembly Assembly.History Phase Phase.Case Coloring
+variable {F : Type} [Field F] {Y l : ℕ} (P : Rotor F Y l) (Δ t d : ℕ)
 local notation "I" => Case F 1 d
 
 theorem spans_bound : Base (fun i : I => 2 ^ e t i.R) :=
@@ -153,18 +131,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Packing
-open Assembly
-open Assembly.History.Reset
-open Phase
-open Phase.Case
-open Coloring
+open Packing Assembly Assembly.History.Reset Phase Phase.Case Coloring
 
-variable {F : Type}
-variable [Field F]
-variable {Y l : ℕ}
-variable (P : Rotor F Y l)
-variable (Δ t d : ℕ)
+variable {F : Type} [Field F] {Y l : ℕ} (P : Rotor F Y l) (Δ t d : ℕ)
 local notation "I" => Case F 1 d
 
 abbrev keyBits (i : I) := Nat.clog 2 (i.height + 1)
@@ -233,14 +202,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Assembly
-open Phase
-open Phase.Case
-open Coloring
+open Assembly Phase Phase.Case Coloring
 
-variable {F : Type}
-variable [Field F]
-variable (Δ d : ℕ)
+variable {F : Type} [Field F] (Δ d : ℕ)
 local notation "I" => Case F 1 d
 local notation "K" => keyBits d
 
@@ -271,18 +235,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Packing
-open Assembly
-open Assembly.History.Reset
-open Phase
-open Phase.Case
-open Coloring
+open Packing Assembly Assembly.History.Reset Phase Phase.Case Coloring
 
-variable {F : Type}
-variable [Field F]
-variable {Y l : ℕ}
-variable (P : Rotor F Y l)
-variable (Δ t d : ℕ)
+variable {F : Type} [Field F] {Y l : ℕ} (P : Rotor F Y l) (Δ t d : ℕ)
 local notation "I" => Case F 1 d
 local notation "keys" => keyBits d
 local notation "walk" => depth d
@@ -360,15 +315,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Assembly
-open Phase
-open Phase.Case
-open Coloring
-open Template
+open Assembly Phase Phase.Case Coloring Template
 
-variable {F : Type}
-variable [Field F]
-variable (Δ t d : ℕ)
+variable {F : Type} [Field F] (Δ t d : ℕ)
 local notation "I" => Case F 1 d
 local notation "K" => keyBits d
 private abbrev digits (Δ d : ℕ) (i : Case F 1 d) := indices i.S i.r i.R Δ
@@ -500,12 +449,7 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Packing
-open Assembly
-open Assembly.History.Reset
-open Phase
-open Phase.Case
-open Coloring
+open Packing Assembly Assembly.History.Reset Phase Phase.Case Coloring
 
 variable {F : Type}
 
@@ -517,11 +461,7 @@ private theorem graph_le (D : Template F) : (Tile.graph D).width ≤ D.format.wi
   ring_nf
   omega
 
-variable [Field F]
-variable [Fintype F]
-variable {Y l : ℕ}
-variable (P : Rotor F Y l)
-variable (Δ t d : ℕ)
+variable [Field F] [Fintype F] {Y l : ℕ} (P : Rotor F Y l) (Δ t d : ℕ)
 local notation "I" => Case F 1 d
 local notation "keys" => keyBits d
 local notation "walk" => depth d
@@ -551,19 +491,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Packing
-open Assembly
-open Assembly.History.Reset
-open Phase
-open Phase.Case
-open Coloring
+open Packing Assembly Assembly.History.Reset Phase Phase.Case Coloring
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {Y l : ℕ}
-variable (P : Rotor F Y l)
-variable (Δ t d : ℕ)
+variable {F : Type} [Field F] [Fintype F] {Y l : ℕ} (P : Rotor F Y l) (Δ t d : ℕ)
 local notation "I" => Case F 1 d
 local notation "keys" => keyBits d
 local notation "walk" => depth d

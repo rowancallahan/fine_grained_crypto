@@ -43,10 +43,7 @@ def DNet (F : Type) [Field F] (a b : Wire) (f : Val a → Val b) (m : ℕ) : Pro
 
 namespace DNet
 
-variable {F : Type}
-variable [Field F]
-variable {m n : ℕ}
-variable {f : Val a → Val b}
+variable {F : Type} [Field F] {m n : ℕ} {f : Val a → Val b}
 
 theorem mono (h : DNet F a b f m) (hm : m ≤ n) : DNet F a b f n := by
   obtain ⟨v, hv, h⟩ := h

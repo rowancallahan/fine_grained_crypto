@@ -1,7 +1,3 @@
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Pieces
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.PortRelay
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Header
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Dictionary
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Exterior.Strips
 
 /-! # Checking short bin controls while hiding the unique anchor tape -/
@@ -9,12 +5,9 @@ import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Exterior.Strips
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.PackRows
 
-open Classical
-open Coloring
-open Transcript
+open Classical Coloring Transcript
 
-variable {H v K m d ℓ u : ℕ}
-variable {D Z X : Type}
+variable {H v K m d ℓ u : ℕ} {D Z X : Type}
 
 def anchored (e : Fin H ↪ Anchor v K) (src : Fin H → D → Bool)
     (i : Fin K) (p : BinKey v D) : Bool :=
@@ -30,10 +23,7 @@ theorem BinData.anchored {code : (D → Bool) → Descriptor m d ℓ} {l : Inven
   ⟨fun _ _ => decide_eq_true_iff,
     fun i k => (anchor l u v K hv hs hk).injective.extend_apply (fun j => src j k) (fun _ => false) i, hlen, hf, hi⟩
 
-variable [Fintype X]
-variable [Fintype D]
-variable [Fintype Z]
-variable {w j h r cap : ℕ}
+variable [Fintype X] [Fintype D] [Fintype Z] {w j h r cap : ℕ}
 
 /-- The public input determines every anchor bit. Summing over that
 intermediate tape therefore preserves the scalar weight. -/
@@ -113,10 +103,7 @@ bit needs only the activity flag and one bit of the short or long record.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.PackRows.Channels
-open Classical
-open Coloring
-open Install
-open Transcript
+open Classical Coloring Install Transcript
 
 variable {h r n : ℕ}
 
@@ -203,13 +190,8 @@ private theorem merge_bit (i : Short n) :
       simp only [merge, he, ite_apply, Sum.elim_inr, write, hk, Option.elim_some]
       cases j <;> simp_all
 
-variable {F I X : Type}
-variable [Field F]
-variable [Fintype I]
-variable [Fintype X]
-variable (lg : I → Long h → X ⊕ Bool)
-variable (sm : I → Short r → X ⊕ Bool)
-variable (out : I → Short n → X ⊕ Bool)
+variable {F I X : Type} [Field F] [Fintype I] [Fintype X]
+    (lg : I → Long h → X ⊕ Bool) (sm : I → Short r → X ⊕ Bool) (out : I → Short n → X ⊕ Bool)
 
 def written (x : X → Bool) : Prop :=
   ∀ i, Sum.elim x id ∘ out i = merge hn (Sum.elim x id ∘ lg i) (Sum.elim x id ∘ sm i)
@@ -254,12 +236,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.PackRows
-open Classical
-open Transcript
-open Coloring
+open Classical Transcript Coloring
 
-variable {X Y D L T P : Type}
-variable {h r K d u j w m n cap : ℕ}
+variable {X Y D L T P : Type} {h r K d u j w m n cap : ℕ}
 
 def readIndex (r : ℕ) : RelayRead (Fin (2 * 2 ^ r) × Fin (2 * 2 ^ r)) r :=
   fun c i => if he : ∃ j, c (i, j) = true then some he.choose else none
@@ -338,10 +317,7 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Packing
-open PackRows
-open Coloring
-open Assembly
+open Packing PackRows Coloring Assembly
 
 structure Dimensions where
   /-- Logarithm of the original number of stacks. -/
@@ -372,9 +348,7 @@ structure Dimensions where
   ppos : 0 < p
 
 namespace Dimensions
-variable (D : Dimensions)
-variable {F : Type}
-variable (S : Scheme F)
+variable (D : Dimensions) {F : Type} (S : Scheme F)
 
 abbrev v := 2 ^ D.r
 abbrev z := bundleSize D.v D.p
@@ -417,14 +391,9 @@ short record. Long exterior names are shared by a host's blocks.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 
-open Assembly
-open Coloring
-open PackRows
-open Classical
+open Assembly Coloring PackRows Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
+variable {F : Type} [Field F] {x y : Wire}
 
 abbrev Dimensions.copies (D : Dimensions) := 2 ^ D.h * (D.b * D.z)
 
@@ -442,10 +411,7 @@ structure Assignment (D : Dimensions) (S : Scheme F) (G : Diagram F x y) where
   strips : Strips (Exterior.ports post)
 
 namespace Assignment
-variable {D : Dimensions}
-variable {S : Scheme F}
-variable {G : Diagram F x y}
-variable (t : Assignment D S G)
+variable {D : Dimensions} {S : Scheme F} {G : Diagram F x y} (t : Assignment D S G)
 
 abbrev inner := t.post.channels D.zpos
 abbrev loc := t.holders.loc t.post.host t.post.block
@@ -518,14 +484,9 @@ are functional, including every unused bit.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Dimensions
-open PackRows
-open Coloring
-open Assembly
-open Classical
+open PackRows Coloring Assembly Classical
 
-variable {F Z X : Type}
-variable (D : Dimensions)
-variable (S : Scheme F)
+variable {F Z X : Type} (D : Dimensions) (S : Scheme F)
 
 abbrev Description (Z : Type) := (Z → Bool) → Descriptor (2 ^ S.h) (D.PortCount S) S.ℓ
 abbrev Extras (Z : Type) := (Z → Bool) → Fin D.d → Fin D.v → D.ExteriorBits → Bool
@@ -594,15 +555,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Dimensions
-open PackRows
-open Coloring
-open Assembly
-open Classical
-open Transcript
+open PackRows Coloring Assembly Classical Transcript
 
-variable {F Z X : Type}
-variable (D : Dimensions)
-variable (S : Scheme F)
+variable {F Z X : Type} (D : Dimensions) (S : Scheme F)
 
 private def hostTap (ts : S.format.pins → X ⊕ Bool) (a : D.Group S) : Channels.Long S.m → X ⊕ Bool :=
   let own := Sum.inr ∘ (Format.addr S.m).code a.1
@@ -662,17 +617,10 @@ private theorem tape_ok {A B C Y Z : Type} (b : A → B → Bool)
   · rintro rfl
     exact ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
 
-variable [Field F]
-variable [Fintype X]
-variable [Fintype Z]
-variable {w j cap t p : ℕ}
-variable (h : D.FitsControls S Z w j cap t p)
-variable (ts : S.format.pins → X ⊕ Bool)
-variable (ext : B S.m → Fin D.d → D.Names → X ⊕ Bool)
-variable (sd : B S.m → Z → X ⊕ Bool)
-variable (dst : D.Decisions S → X ⊕ Bool)
-variable (code : D.Description S Z)
-variable (user : D.Extras Z)
+variable [Field F] [Fintype X] [Fintype Z] {w j cap t p : ℕ} (h : D.FitsControls S Z w j cap t p)
+    (ts : S.format.pins → X ⊕ Bool) (ext : B S.m → Fin D.d → D.Names → X ⊕ Bool)
+    (sd : B S.m → Z → X ⊕ Bool) (dst : D.Decisions S → X ⊕ Bool)
+    (code : D.Description S Z) (user : D.Extras Z)
 
 theorem controls_net :
     ∃ f : (X → Bool) → F, WideWeight F cap (SortTables F w) f (10 ^ 16 * (Fintype.card X + 2 ^ j * (1 + w))) ∧
@@ -729,20 +677,12 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.PackRows
 
-variable {Z A : Type}
-variable {H u K m d ℓ r : ℕ}
-variable {code : (Z → Bool) → Descriptor m d ℓ}
-variable {l : Inventory H m d}
-variable {hs : ∀ i, size (l i) u ≤ 2 ^ r}
-variable {hk : bins l u (2 ^ r) ≤ K}
-variable {ix : Index l u}
-variable {f : Label H m ℓ}
-variable {src : Fin H → Z → Bool}
-variable {inp : Fin K → BinKey (2 ^ r) Z → Bool}
-variable (b : BinData code l u (2 ^ r) K (Nat.two_pow_pos _) hs hk ix f src inp)
-variable (flags : (Z → Bool) → Fin d → Fin (2 ^ r) → A → Bool)
-variable (hu : 0 < u)
-variable (ha : ∀ i j, arity (l i) j ≤ u)
+variable {Z A : Type} {H u K m d ℓ r : ℕ} {code : (Z → Bool) → Descriptor m d ℓ}
+    {l : Inventory H m d} {hs : ∀ i, size (l i) u ≤ 2 ^ r} {hk : bins l u (2 ^ r) ≤ K}
+    {ix : Index l u} {f : Label H m ℓ} {src : Fin H → Z → Bool}
+    {inp : Fin K → BinKey (2 ^ r) Z → Bool} (b : BinData code l u (2 ^ r) K (Nat.two_pow_pos _) hs hk ix f src inp)
+    (flags : (Z → Bool) → Fin d → Fin (2 ^ r) → A → Bool)
+    (hu : 0 < u) (ha : ∀ i j, arity (l i) j ≤ u)
 
 local notation "arr" => make l u (2 ^ r) K hu (Nat.two_pow_pos r) ha hs hk
 local notation "anc" => portAnchor l u (2 ^ r) K (Nat.two_pow_pos r) hs hk
@@ -796,27 +736,16 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Assembly
-open PackRows
-open Coloring
-open Classical
+open Assembly PackRows Coloring Classical
 
 namespace Dimensions
 
-variable {F Z Y : Type}
-variable {D : Dimensions}
-variable {S : Scheme F}
-variable {l : D.Counts S}
-variable {hs : ∀ i, size (l i) D.u ≤ D.v}
-variable {hk : bins l D.u D.v ≤ D.K}
-variable {code : D.Description S Z}
-variable {ix : Index l D.u}
-variable {f : PackRows.Label (2 ^ S.m) (2 ^ S.h) S.ℓ}
-variable {sd : B S.m → Z → Bool}
-variable {inp : Fin D.K → BinKey D.v Z → Bool}
-variable (data : BinData code l D.u D.v D.K (Nat.two_pow_pos _) hs hk ix f sd inp)
-variable (user : D.Extras Z)
-variable (ha : ∀ i j, arity (l i) j ≤ D.u)
+variable {F Z Y : Type} {D : Dimensions} {S : Scheme F}
+    {l : D.Counts S} {hs : ∀ i, size (l i) D.u ≤ D.v} {hk : bins l D.u D.v ≤ D.K}
+    {code : D.Description S Z} {ix : Index l D.u} {f : PackRows.Label (2 ^ S.m) (2 ^ S.h) S.ℓ}
+    {sd : B S.m → Z → Bool} {inp : Fin D.K → BinKey D.v Z → Bool}
+    (data : BinData code l D.u D.v D.K (Nat.two_pow_pos _) hs hk ix f sd inp)
+    (user : D.Extras Z) (ha : ∀ i j, arity (l i) j ≤ D.u)
 
 local notation "out" => (fun g => binFunction D.u code (D.flags S code user) (inp g))
 local notation "arr" => make l D.u D.v D.K D.upos (Nat.two_pow_pos _) ha hs hk
@@ -845,18 +774,9 @@ end Dimensions
 
 namespace Assignment
 
-variable {F Z : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {S : Scheme F}
-variable {D : Dimensions}
-variable {G : Diagram F x y}
-variable (t : Assignment D S G)
-variable (hw : t.Fits)
-variable (hc : D.CodeFits S)
-variable (user : D.Extras Z)
-variable (sd : B S.m → Z → Bool)
-variable (ext : B S.m → Fin D.d → D.Names → Bool)
+variable {F Z : Type} [Field F] {x y : Wire} {S : Scheme F} {D : Dimensions} {G : Diagram F x y}
+    (t : Assignment D S G) (hw : t.Fits) (hc : D.CodeFits S) (user : D.Extras Z) (sd : B S.m → Z → Bool)
+    (ext : B S.m → Fin D.d → D.Names → Bool)
 
 structure Observed (v : D.Decisions S → Bool) : Prop where
   moves : ∀ i b, v (.inl (i, .inl b)) = (t.layout hw).moves i b

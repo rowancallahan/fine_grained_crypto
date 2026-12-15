@@ -1,10 +1,9 @@
-import OAIMin.LinearAlgebra.MatrixExponent.AdjacentDuplicates
 import Mathlib.Data.Prod.Lex
-import OAIMin.LinearAlgebra.MatrixExponent.BitonicMerge
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Permute
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Wide
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Logic.Equiv.Fin.Basic
+import OAIMin.LinearAlgebra.MatrixExponent.AdjacentDuplicates
+import OAIMin.LinearAlgebra.MatrixExponent.BitonicMerge
+import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Permute
 import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Substitute
 import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Tags
 import OAIMin.LinearAlgebra.MatrixExponent.CompareExchange
@@ -19,10 +18,7 @@ it is sorted. A join compares just the two adjacent endpoints.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Tagged
 
-variable {F : Type}
-variable [Field F]
-variable {a : Wire}
-variable [LinearOrder (Val a)]
+variable {F : Type} [Field F] {a : Wire} [LinearOrder (Val a)]
 
 private abbrev Frame (a : Wire) := Wire.pair (.pair a a) .bit
 
@@ -56,8 +52,7 @@ private theorem frame_correct (w : ℕ) (x : Val (tree w a)) :
       · exact ⟨(bl l z h).1, ((bl l z h).2.trans q).trans (br r _ h₃).2⟩
       · exact ⟨((bl l _ h₂).1.trans q).trans (br r z h).1, (br r z h).2⟩
 
-variable {k : ℕ}
-variable (p : DNet F (.pair a a) .bit (fun x => decide (x.1 < x.2)) k)
+variable {k : ℕ} (p : DNet F (.pair a a) .bit (fun x => decide (x.1 < x.2)) k)
 
 include p in
 private theorem join_net : DNet F (.pair (Frame a) (Frame a)) (Frame a) join (2 * wd a + k + 2) := by
@@ -131,9 +126,7 @@ structure Layout (a b : Wire) (I : Type) where
 
 namespace Layout
 
-variable {a b c : Wire}
-variable {I J : Type}
-variable {m n : ℕ}
+variable {a b c : Wire} {I J : Type} {m n : ℕ}
 
 def read (L : Layout a b I) (x : Val b) (i : I) : Val a :=
   (bits a).symm (fun k => bits b x (L.positions (i, k)))
@@ -241,9 +234,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Tagged
 
-variable {F : Type}
-variable [Field F]
-variable {a b c d : Wire}
+variable {F : Type} [Field F] {a b c d : Wire}
 
 /-- Batch size counts vertices only. Powers have disjoint exterior bits. -/
 def Batch (k : Val a → Val b → F) (t m : ℕ) : Prop :=
@@ -251,8 +242,7 @@ def Batch (k : Val a → Val b → F) (t m : ℕ) : Prop :=
 
 namespace Batch
 
-variable {k : Val a → Val b → F}
-variable {m n t : ℕ}
+variable {k : Val a → Val b → F} {m n t : ℕ}
 
 theorem mono (h : Batch k t m) (hm : m ≤ n) : Batch k t n := by
   obtain ⟨v, hv, h⟩ := h
@@ -302,10 +292,7 @@ its flag. Its position tag still distinguishes it from every other dummy.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Tagged
 
-variable {F : Type}
-variable [Field F]
-variable {a b c : Wire}
-variable {m : ℕ}
+variable {F : Type} [Field F] {a b c : Wire} {m : ℕ}
 
 theorem literal_net (F : Type) [Field F] (a : Wire) (x : Val a) :
     DNet F .unit a (fun _ => x) (wd a) := by
@@ -347,8 +334,7 @@ theorem sign_net (F : Type) [Field F] (w : ℕ) :
     rw [pow_succ, mul_two]
     exact (ih.par ih).pre (.unit' _)
 
-variable {w : ℕ}
-variable (E : Val .bit → Val (row w a) → Val b)
+variable {w : ℕ} (E : Val .bit → Val (row w a) → Val b)
 
 private theorem test_net (h : Rewire (.pair .bit (row w a)) b (Function.uncurry E)) :
     DNet F (.pair (tree w .bit) (inputs w a)) (tree (w + 1) b)
@@ -400,10 +386,7 @@ some payloads coincide.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Tagged
 
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {t m w k : ℕ}
+variable {F : Type} [Field F] {a b : Wire} {t m w k : ℕ}
 
 private theorem cup (b : Wire) :
     Net F .unit (.pair b b) (fun _ y => if y.1 = y.2 then 1 else 0) (wd b) := by
@@ -615,9 +598,7 @@ private theorem perm_slices {ι α β : Type} (A B : List (ι × α × β))
     exact h ▸ hy
   exact (hb.subperm sub).perm_of_length_le (by simpa using hl.length_eq.ge)
 
-variable (F : Type)
-variable [Field F]
-variable (w : ℕ)
+variable (F : Type) [Field F] (w : ℕ)
 
 theorem tag_project (f : Val a → Val b) (hf : Function.Injective f)
     (x : Val (inputs w a)) (u : Val .unit) :

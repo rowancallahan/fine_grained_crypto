@@ -1,28 +1,13 @@
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Dictionary
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Matching
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Boundary
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.TraceNet
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Phase.ResetRate
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Sweep
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Restore.Elect
 
 /-! # Short neighbor and port indices for the initial host -/
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Stack
-open Coloring
-open Assembly
-open Packing
-open Finset
+open Coloring Assembly Packing Finset
 open scoped Classical
 
-variable {F : Type}
-variable {x y : Wire}
-variable (G : Diagram F x y)
-variable (m : ℕ)
+variable {F : Type} {x y : Wire} (G : Diagram F x y) (m : ℕ)
 
 structure Addresses where
   host : G.V × Bool ↪ B m
@@ -41,8 +26,7 @@ theorem addresses (ht : G.Trivalent) (hm : 2 * Fintype.card G.V ≤ 2 ^ m) :
   exact ⟨⟨host, fun v => (link v).some, fun v => (localPort v).some⟩⟩
 
 namespace Addresses
-variable {G m}
-variable (A : Addresses G m)
+variable {G m} (A : Addresses G m)
 
 /-- Padding names the host itself. The mask separates padding from
 true self contacts. Initially the full and core lists coincide. -/
@@ -141,20 +125,13 @@ the stack. The label length depends only on the ground field.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Stack
-open Coloring
-open Assembly
-open Packing
-open Transcript
+open Coloring Assembly Packing Transcript
 open scoped Classical
 
 abbrev PortInfo := Bool × Option (B 3 × B 0 × B 2)
 abbrev Atom (F : Type) := (B 2 → Option PortInfo) × ((B 2 → Bool) → F)
 
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {m h u : ℕ}
-variable {G : Diagram F a b}
+variable {F : Type} [Field F] {a b : Wire} {m h u : ℕ} {G : Diagram F a b}
 
 def width (u : ℕ) (i : Option PortInfo) := if i.isSome then u else 0
 
@@ -215,8 +192,7 @@ theorem scalar (v : G.V) : (A.atom (A.host (v, false))).2 =
 
 end Addresses
 
-variable (F)
-variable [Fintype F]
+variable (F) [Fintype F]
 
 def length := Nat.clog 2 (Nat.card (Atom F))
 
@@ -234,8 +210,7 @@ abbrev scheme (m h u : ℕ) : Scheme F where
   ℓ := length F
   decode := Function.extend (label F) (pattern u) (fun _ => pattern u (fun _ => none, fun _ => 1))
 
-variable {F}
-variable (A : Addresses G m)
+variable {F} (A : Addresses G m)
 
 def records (h u : ℕ) : (scheme F m h u).format.obj :=
   fun i => (A.nav i, fun _ => (label F) (A.atom i))
@@ -254,18 +229,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Stack.Addresses
-open Coloring
-open Assembly
-open Packing
+open Coloring Assembly Packing
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {a b : Wire}
-variable {m h u : ℕ}
-variable {G : Diagram F a b}
-variable (A : Addresses G m)
+variable {F : Type} [Field F] [Fintype F] {a b : Wire} {m h u : ℕ} {G : Diagram F a b}
+  (A : Addresses G m)
 
 local notation "S" => scheme F m h u
 local notation "R" => records A h u
@@ -355,19 +323,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Stack.Addresses
-open Assembly
-open Packing
-open Coloring
-open Transcript
+open Assembly Packing Coloring Transcript
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {a b : Wire}
-variable {m h u n : ℕ}
-variable {G : Diagram F a b}
-variable (A : Addresses G m)
+variable {F : Type} [Field F] [Fintype F] {a b : Wire} {m h u n : ℕ} {G : Diagram F a b}
+  (A : Addresses G m)
 
 local notation "S" => scheme F m h u
 local notation "R" => records A h u
@@ -442,19 +402,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Stack.Addresses
-open Assembly
-open Coloring
-open Packing
+open Assembly Coloring Packing
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {x y : Wire}
-variable {m h u n : ℕ}
-variable {G : Diagram F x y}
-variable (A : Addresses G m)
-variable (c : Cell h × Fin u ≃ Fin n)
+variable {F : Type} [Field F] [Fintype F] {x y : Wire} {m h u n : ℕ} {G : Diagram F x y}
+  (A : Addresses G m) (c : Cell h × Fin u ≃ Fin n)
 
 local notation "S" => scheme F m h u
 local notation "R" => records A h u
@@ -534,17 +486,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Stack
-open Assembly
-open Coloring
-open Packing
-open Finset
+open Assembly Coloring Packing Finset
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {h u m : ℕ}
-variable {G : Diagram F x y}
+variable {F : Type} [Field F] {x y : Wire} {h u m : ℕ} {G : Diagram F x y}
 
 theorem parked (v : G.V) (t : Bool) (z : Cell h) :
     push (start G h u).park (fun _ => 1) ((v, t), z) =
@@ -576,8 +521,7 @@ theorem load_initial (v : G.V) (t : Bool) (z : Cell h) (k l : ℕ) :
   cases t <;> simp [ite_and, mul_comm]
 
 namespace Addresses
-variable [Fintype F]
-variable (A : Addresses G m)
+variable [Fintype F] (A : Addresses G m)
 local notation "S" => scheme F m h u
 local notation "R" => records A h u
 
@@ -623,17 +567,12 @@ stack width, the number of stations and the replication factor.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Stack
-open Assembly
-open Coloring
-open Packing
-open Finset
+open Assembly Coloring Packing Finset
 open scoped Classical
 
 private def counterCode : Bool × Fin 4 ≃ B 3 := Fintype.equivOfCardEq (by simp)
 
-variable (F : Type)
-variable [Field F]
-variable [Fintype F]
+variable (F : Type) [Field F] [Fintype F]
 
 abbrev template (m h u : ℕ) : Template F where
   scheme := scheme F m h u
@@ -645,12 +584,7 @@ abbrev template (m h u : ℕ) : Template F where
   full := false
 
 namespace Addresses
-variable {F}
-variable {a b : Wire}
-variable {h u m : ℕ}
-variable {G : Diagram F a b}
-variable (A : Addresses G m)
-variable (ht : G.Trivalent)
+variable {F} {a b : Wire} {h u m : ℕ} {G : Diagram F a b} (A : Addresses G m) (ht : G.Trivalent)
 
 omit [Field F] [Fintype F] in
 private theorem exterior_le (v : G.V) : exterior G id v ≤ G.arity v := by
@@ -741,16 +675,10 @@ coefficients of isolated scalar stations before the first phase.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Stack
-open Assembly
-open Coloring
-open Packing
-open Finset
+open Assembly Coloring Packing Finset
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable (S : Setup F x y)
+variable {F : Type} [Field F] {x y : Wire} (S : Setup F x y)
 
 private theorem incidence (v : S.G.V) (t : Bool) (b : Cell S.h) :
     S.first.tetherLoad ((v, t), b) + degree S.first.pair ((v, t), b) * S.U =
@@ -772,8 +700,7 @@ private theorem first_tracks : S.first.Tracks S.first 1 := by
     exact mem_singleton.mpr (h'.symm.trans h)
   exact ⟨he, by simpa using he⟩
 
-variable [Fintype F]
-variable (w M : ℕ)
+variable [Fintype F] (w M : ℕ)
 
 abbrev initialTemplate := template F (max w (Nat.clog 2 (2 * M))) S.h S.U
 
@@ -848,13 +775,9 @@ section
 /-! # Cost and control limits for the initial frame -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Stack
-open Assembly
-open Coloring
+open Assembly Coloring
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {x y : Wire}
+variable {F : Type} [Field F] [Fintype F] {x y : Wire}
 
 omit [Field F] [Fintype F] in
 private theorem sweep_cost (S : Setup F x y) (T : Template F) (hc : 1 ≤ T.count) :

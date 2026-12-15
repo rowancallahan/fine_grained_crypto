@@ -1,7 +1,4 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Packing.BadBases
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Reservations
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Delivery
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Suffix
 
 /-!
 # Selecting bases and a common mixer
@@ -96,13 +93,9 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {V : Type}
-variable {h k : ℕ}
-variable (E : V → Finset V)
-variable (d : V → V → ℕ)
-variable (base : V → ℕ)
-variable (l : V → Cell h → ℝ)
-variable (π : Equiv.Perm (Cell h))
+variable {V : Type} {h k : ℕ}
+variable (E : V → Finset V) (d : V → V → ℕ) (base : V → ℕ)
+variable (l : V → Cell h → ℝ) (π : Equiv.Perm (Cell h))
 
 def ResetSplit (v : V) (i : ℕ) (z : Cell i) : Prop :=
   i < base v ∨ Spread E (fun v u => 8 * d v u) (fun v i z => 2 < load (l v) π i z) v i z
@@ -177,9 +170,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {V : Type}
-variable [Fintype V]
-variable {h k : ℕ}
+variable {V : Type} [Fintype V] {h k : ℕ}
 
 /-- At depth `i`, at most `2 ^ s` destination parts meet a given
 source part if they all have depth at most `i + s`. -/
@@ -335,8 +326,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {V A U : Type}
-variable {h : ℕ}
+variable {V A U : Type} {h : ℕ}
 
 structure Demands (V A U : Type) (h : ℕ) where
   ends : A → Bool → V
@@ -398,9 +388,7 @@ theorem sum_incident [Fintype A] (u : ℝ) (v : V) :
   rw [sum_comm (s := (univ : Finset (Cell h)))]
   simp only [sum_ite_irrel, sum_const_zero]
 
-variable (base : V → ℕ)
-variable (hb : ∀ v, base v ≤ h)
-variable (π : Equiv.Perm (Cell h))
+variable (base : V → ℕ) (hb : ∀ v, base v ≤ h) (π : Equiv.Perm (Cell h))
 
 omit [Fintype U] in
 include hb in
@@ -433,10 +421,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {V A U : Type}
-variable {h a k : ℕ}
-variable [Fintype V]
-variable [Fintype U]
+variable {V A U : Type} {h a k : ℕ} [Fintype V] [Fintype U]
 
 structure Schedule (T : Demands V A U h) (E : V → Finset V) (d : V → V → ℕ)
     (a k : ℕ) (l : V → Cell h → ℝ) (u g ε : ℝ) where
@@ -457,12 +442,8 @@ structure Schedule (T : Demands V A U h) (E : V → Finset V) (d : V → V → �
 
 namespace Schedule
 
-variable {T : Demands V A U h}
-variable {E : V → Finset V}
-variable {d : V → V → ℕ}
-variable {l : V → Cell h → ℝ}
-variable {u g ε : ℝ}
-variable (Z : Schedule T E d a k l u g ε)
+variable {T : Demands V A U h} {E : V → Finset V} {d : V → V → ℕ}
+variable {l : V → Cell h → ℝ} {u g ε : ℝ} (Z : Schedule T E d a k l u g ε)
 
 theorem depth (v : V) : Z.base v ≤ h := (Z.hi v).trans (Nat.sub_le _ _)
 
@@ -560,16 +541,9 @@ open scoped Classical
 
 namespace Schedule
 
-variable {V A U : Type}
-variable [Fintype V]
-variable [Fintype U]
-variable {h a k : ℕ}
-variable {T : Demands V A U h}
-variable {E : V → Finset V}
-variable {d : V → V → ℕ}
-variable {l : V → Cell h → ℝ}
-variable {u g ε : ℝ}
-variable (Z : Schedule T E d a k l u g ε)
+variable {V A U : Type} [Fintype V] [Fintype U] {h a k : ℕ}
+variable {T : Demands V A U h} {E : V → Finset V} {d : V → V → ℕ}
+variable {l : V → Cell h → ℝ} {u g ε : ℝ} (Z : Schedule T E d a k l u g ε)
 
 abbrev Plugs (Y : ℕ) :=
   ∀ x, Slots (relBase a Z.base) T.ends (relHi a Z.depth) Z.capacity Y x ↪ Fin Y
@@ -653,8 +627,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {V U : Type}
-variable {h : ℕ}
+variable {V U : Type} {h : ℕ}
 
 abbrev CoreContact (C : V → Finset V) := {p : V × V // p.2 ∈ C p.1}
 
@@ -774,8 +747,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {V : Type}
-variable {h : ℕ}
+variable {V : Type} {h : ℕ}
 
 def Site.group (a : ℕ) (p : Site V h) : Cell a :=
   if ha : a ≤ p.depth then ancestor ha p.2.2 else 0
@@ -784,15 +756,9 @@ theorem Site.group_drop {a : ℕ} {p q : Site V h} (hp : a ≤ p.depth) (hq : a 
     (e : p.group a = q.group a) (d : p.drop a = q.drop a) : p = q := by
   exact Site.drop_injective a hp hq (by simpa [Site.group, hp, hq] using e) d
 
-variable [Fintype V]
-variable {A U : Type}
-variable [Fintype U]
-variable {a k : ℕ}
-variable {T : Demands V A U h}
-variable {N : V → Finset V}
-variable {d : V → V → ℕ}
-variable {l : V → Cell h → ℝ}
-variable {u g ε : ℝ}
+variable [Fintype V] {A U : Type} [Fintype U] {a k : ℕ}
+variable {T : Demands V A U h} {N : V → Finset V} {d : V → V → ℕ}
+variable {l : V → Cell h → ℝ} {u g ε : ℝ}
 
 namespace Schedule
 variable (Z : Schedule T N d a k l u g ε)

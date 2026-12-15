@@ -1,6 +1,4 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Occupancy
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Reservations
 import OAIMin.LinearAlgebra.MatrixExponent.Packing.Delivery
 
 section
@@ -24,9 +22,7 @@ inductive Spread (E : V → Finset V) (d : V → V → ℕ) (M : V → (i : ℕ)
       Spread E d M u (i + 2 * d v u) z →
       Spread E d M v i (ancestor (Nat.le_add_right i _) z)
 
-variable {E : V → Finset V}
-variable {d : V → V → ℕ}
-variable {M : V → (i : ℕ) → Cell i → Prop}
+variable {E : V → Finset V} {d : V → V → ℕ} {M : V → (i : ℕ) → Cell i → Prop}
 
 theorem Spread.depth {v i z h} (hz : Spread E d M v i z)
     (bound : ∀ v i z, M v i z → i < h) : i < h := by
@@ -295,8 +291,7 @@ private theorem edge_shift (f : ℕ → ℝ) (n a b d : ℕ)
       (fun j => mul_nonneg (by unfold weight; positivity) (hf _))
       (fun j hj => by rw [hz (b + j) (by omega), mul_zero])) (by positivity)
 
-variable {V : Type}
-variable [Fintype V]
+variable {V : Type} [Fintype V]
 
 private theorem incoming (E : V → Finset V) (d : V → V → ℕ)
     (budget : ∀ u, ∑ v, (if u ∈ E v then 1 / (2 : ℝ) ^ (d v u) else 0) ≤ 1 / 2)
@@ -541,12 +536,8 @@ theorem menu_samples (h : ℕ) : ∃ (P : Type) (_ : Fintype P) (_ : Nonempty P)
     (f : P → Fin (2 ^ h)), Mixes (fun p => (menu h (f p)).toEquiv) :=
   (menu_exists h).choose_spec
 
-variable {V : Type}
-variable {h : ℕ}
-variable (E : V → Finset V)
-variable (d : V → V → ℕ)
-variable (l : V → Cell h → ℝ)
-variable (p : Fin (2 ^ h))
+variable {V : Type} {h : ℕ} (E : V → Finset V) (d : V → V → ℕ)
+  (l : V → Cell h → ℝ) (p : Fin (2 ^ h))
 
 def marks := Spread E d (fun v => heavy (l v) (menu h p).toEquiv)
 
@@ -627,18 +618,10 @@ private theorem charge {X Y : Type} [Fintype X] [Fintype Y]
       dsimp only [hit]
       linarith
 
-variable {V A : Type}
-variable [Fintype V]
-variable [Fintype A]
-variable {h k : ℕ}
-variable (E : V → Finset V)
-variable (d : V → V → ℕ)
-variable (base : V → ℕ)
-variable (q : A → ℕ)
+variable {V A : Type} [Fintype V] [Fintype A] {h k : ℕ}
+variable (E : V → Finset V) (d : V → V → ℕ) (base : V → ℕ) (q : A → ℕ)
 variable (endpt : (Σ c, Cell (q c)) → Bool → Σ v, Cell (base v))
-variable (l : V → Cell h → ℝ)
-variable (y : A → Cell h → ℝ)
-variable (g : ℝ)
+variable (l : V → Cell h → ℝ) (y : A → Cell h → ℝ) (g : ℝ)
 variable (π : Equiv.Perm (Cell h))
 
 /-- A split propagated from a cell of load greater than two, or an
@@ -781,9 +764,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {V : Type}
-variable [Fintype V]
-variable {h k : ℕ}
+variable {V : Type} [Fintype V] {h k : ℕ}
 
 /-- The count is bounded across all vertices. Each label has exactly the
 indicated prefix as its fiber, with bounded load and length at least `2 ^ k`.

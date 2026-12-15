@@ -34,12 +34,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Packet
 open Classical
 
-variable {S E I : Type}
-variable {J : I → Type}
-variable [Fintype S]
-variable [Fintype E]
-variable [Fintype I]
-variable [∀ i, Fintype (J i)]
+variable {S E I : Type} {J : I → Type} [Fintype S] [Fintype E] [Fintype I] [∀ i, Fintype (J i)]
 
 structure Rule (K : Type) [Field K] (D : E → S × S) (W : (i : I) → J i → S × S) where
   entry : (i : I) → S → (E → Bool) → (E → Bool) → (J i → Bool) → K
@@ -50,10 +45,7 @@ structure Rule (K : Type) [Field K] (D : E → S × S) (W : (i : I) → J i → 
     entry i v x y u = entry i v x' y' u'
   eval : ∀ x y, (if x = y then (1 : K) else 0) = ∑ i, ∑ u, ∏ v, entry i v x y u
 
-variable {K : Type}
-variable [Field K]
-variable {D : E → S × S}
-variable {W : (i : I) → J i → S × S}
+variable {K : Type} [Field K] {D : E → S × S} {W : (i : I) → J i → S × S}
 
 def rule (p : Packet K D W) : Rule K D W := ⟨p.choose, p.choose_spec.1, p.choose_spec.2⟩
 

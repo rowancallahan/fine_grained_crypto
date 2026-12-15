@@ -28,9 +28,7 @@ attribute [instance] Raw.fleg Raw.fterm
 
 namespace Raw
 
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
+variable {K S : Type} [Field K] [Fintype S]
 
 def coeff (A : Raw K S) (x : ∀ s, A.leg s) : K :=
   ∑ i : A.term, ∏ s, A.factor i s (x s)
@@ -129,10 +127,7 @@ correspondence between the decompositions.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Raw
 
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
-variable {A B C D : Raw K S}
+variable {K S : Type} [Field K] [Fintype S] {A B C D : Raw K S}
 
 theorem coeff_mul (A B : Raw K S) (x : ∀ s, (A * B).leg s) :
     (A * B).coeff x = A.coeff (fun s => (x s).1) * B.coeff (fun s => (x s).2) := by
@@ -212,10 +207,7 @@ the same sum or product equivalence.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Raw
 
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
-variable (A B C : Raw K S)
+variable {K S : Type} [Field K] [Fintype S] (A B C : Raw K S)
 
 theorem comm_add : A + B ≈ B + A := by
   refine relabel (Equiv.sumComm _ _) (fun _ => Equiv.sumComm _ _) ?_
@@ -277,9 +269,7 @@ def Tensor (K S : Type) [Field K] [Fintype S] :=
 
 namespace Tensor
 
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
+variable {K S : Type} [Field K] [Fintype S]
 
 def ofRaw (A : Raw K S) : Tensor K S := Quotient.mk _ A
 
@@ -358,10 +348,7 @@ It suffices to put the weight at one site.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Raw
 
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
-variable [Nonempty S]
+variable {K S : Type} [Field K] [Fintype S] [Nonempty S]
 
 open Classical in
 private def selector {X : S → Type} (x : ∀ s, X s) (a : K) (s : S) (y : X s) : K :=
@@ -377,8 +364,7 @@ private theorem prod_selector {X : S → Type} (x y : ∀ s, X s) (a : K) :
     obtain ⟨s, hs⟩ := Function.ne_iff.mp h
     exact Finset.prod_eq_zero (Finset.mem_univ s) (ite_eq_right hs)
 
-variable (X : S → Type)
-variable [∀ s, Fintype (X s)]
+variable (X : S → Type) [∀ s, Fintype (X s)]
 
 /-- Coordinate expansion of any finite array as a sum of pure tensors. -/
 def ofTable (f : (∀ s, X s) → K) : Raw K S := by

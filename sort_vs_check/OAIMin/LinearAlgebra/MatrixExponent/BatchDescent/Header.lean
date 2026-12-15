@@ -1,5 +1,4 @@
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Plan
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Transform
 
 /-!
 # Splitting posted diagrams into ordered pieces
@@ -14,10 +13,7 @@ namespace OAI.LinearAlgebra.MatrixExponent
 namespace BatchDescent
 open Assembly
 
-variable {F : Type}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {z : ℕ}
+variable {F : Type} {S : Scheme F} {r : S.format.obj} {z : ℕ}
 
 def unitSpan (t : units S r z) : S.Span := ((t.1, t.2.1, t.2.2.1.1), t.2.2.1.2)
 
@@ -36,22 +32,11 @@ theorem unit_ext {a b : units S r z} (h : unitSpan a = unitSpan b)
 end BatchDescent
 
 namespace Assembly.Scheme.Posting
-open BatchDescent
-open BatchDescent.PackRows
-open Packing
-open Coloring
+open BatchDescent BatchDescent.PackRows Packing Coloring
 open scoped Classical
 
-variable {F T : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h z : ℕ}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {G : HostNet F L h z}
-variable (p : S.Posting r G)
-variable (hz : 0 < z)
+variable {F T : Type} [Field F] {x y : Wire} {L : Fringe x y T} {h z : ℕ}
+    {S : Scheme F} {r : S.format.obj} {G : HostNet F L h z} (p : S.Posting r G) (hz : 0 < z)
 
 def unitOf (i : G.E) (b : Bool) : units S r z :=
   ⟨p.host (side G i b), p.block (G.ix i), (0, p.stub i b), ⟨0, by
@@ -168,14 +153,12 @@ private theorem localize {I J : Type} {U V : I → J → Type}
       exact ⟨x, by simpa [hg] using he⟩
   exact ⟨Equiv.ofBijective g bij, hg⟩
 
-variable {v q d : ℕ}
-variable {G' : HostNet F L h (bundleSize v q)}
-variable (p : S.Posting r G')
-variable (hz : 0 < bundleSize v q)
-variable (hm : ∀ a, S.peer r a = none → bundleSize v q ∣ S.width r a)
-variable {l : Inventory (2 ^ S.m) (2 ^ S.h) d}
-variable (ex : outer S r (bundleSize v q) ≃ Endpoints l)
-variable (hx : ∀ j, (ex j).1 = j.val.1 ∧ (ex j).2.1 = j.val.2.1)
+variable {v q d : ℕ} {G' : HostNet F L h (bundleSize v q)}
+  (p : S.Posting r G') (hz : 0 < bundleSize v q)
+  (hm : ∀ a, S.peer r a = none → bundleSize v q ∣ S.width r a)
+  {l : Inventory (2 ^ S.m) (2 ^ S.h) d}
+  (ex : outer S r (bundleSize v q) ≃ Endpoints l)
+  (hx : ∀ j, (ex j).1 = j.val.1 ∧ (ex j).2.1 = j.val.2.1)
 
 include hm hx in
 private theorem exists_pieces :
@@ -230,13 +213,10 @@ the flags as well as the transmitted payloads.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 
-open Transcript
-open Messages
-open Install
+open Transcript Messages Install
 open scoped Classical
 
-variable {F X I J D : Type}
-variable {A j z w u : ℕ}
+variable {F X I J D : Type} {A j z w u : ℕ}
 
 private theorem pairing (name : J ↪ Val (word A)) (e : I ↪ J) (r : I ⊕ J ↪ Fin (2 ^ j))
     (v : Fin (2 ^ j) → Val (row A z)) (active : J → Bool)
@@ -321,10 +301,7 @@ private theorem pairing (name : J ↪ Val (word A)) (e : I ↪ J) (r : I ⊕ J �
     rw [List.map_ofFn, he]
     exact Equiv.Perm.ofFn_comp_perm _ _
 
-variable [Field F]
-variable [Fintype X]
-variable [Fintype J]
-variable [Fintype D]
+variable [Field F] [Fintype X] [Fintype J] [Fintype D]
 
 private def blank (used : J → X ⊕ Bool) (dst : J → D → X ⊕ Bool) (x : X → Bool) :=
   ∀ v k, Sum.elim x id (used v) ≠ true → Sum.elim x id (dst v k) = false
@@ -479,13 +456,9 @@ namespace OAI.LinearAlgebra.MatrixExponent
 
 namespace BatchDescent.PackRows.Channels
 
-variable {E : Type}
-variable [Fintype E]
-variable {H m d d' u v K n : ℕ}
-variable (A : Channels E H m d)
-variable {r : Inventory H m d'}
-variable (L : Layout (append A.inventory r) u v K)
-variable (hs : ∀ i, size (append A.inventory r i) u ≤ v)
+variable {E : Type} [Fintype E] {H m d d' u v K n : ℕ}
+    (A : Channels E H m d) {r : Inventory H m d'}
+    (L : Layout (append A.inventory r) u v K) (hs : ∀ i, size (append A.inventory r i) u ≤ v)
 
 include hs in
 private theorem number_lt (i : E) : rank A.inventory (A.point (i, false)) / (2 * u) < v := by
@@ -540,28 +513,18 @@ private theorem plan :
 
 end BatchDescent.PackRows.Channels
 namespace Assembly.Scheme.Posting
-open BatchDescent
-open BatchDescent.PackRows
-open Packing
-open Coloring
+open BatchDescent BatchDescent.PackRows Packing Coloring
 
-variable {F T : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {e : Fringe x y T}
-variable {h q v u K d n : ℕ}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {G : HostNet F e h (bundleSize v q)}
-variable (p : S.Posting r G)
-variable (hz : 0 < bundleSize v q)
-variable (hm : ∀ a, S.peer r a = none → bundleSize v q ∣ S.width r a)
-variable {l : Inventory (2 ^ S.m) (2 ^ S.h) d}
-variable (ex : outer S r (bundleSize v q) ≃ Endpoints l)
-variable (hx : ∀ j, (ex j).1 = j.val.1 ∧ (ex j).2.1 = j.val.2.1)
-variable (L : PackRows.Layout (append (p.channels hz).inventory l) u v K)
-variable (hs : ∀ i, size (append (p.channels hz).inventory l i) u ≤ v)
-variable (code : (Fin (2 ^ S.m) × Fin (2 ^ S.m) × Fin v) ↪ Val (word n))
+variable {F T : Type} [Field F] {x y : Wire} {e : Fringe x y T} {h q v u K d n : ℕ}
+    {S : Scheme F} {r : S.format.obj} {G : HostNet F e h (bundleSize v q)}
+    (p : S.Posting r G) (hz : 0 < bundleSize v q)
+    (hm : ∀ a, S.peer r a = none → bundleSize v q ∣ S.width r a)
+    {l : Inventory (2 ^ S.m) (2 ^ S.h) d}
+    (ex : outer S r (bundleSize v q) ≃ Endpoints l)
+    (hx : ∀ j, (ex j).1 = j.val.1 ∧ (ex j).2.1 = j.val.2.1)
+    (L : PackRows.Layout (append (p.channels hz).inventory l) u v K)
+    (hs : ∀ i, size (append (p.channels hz).inventory l i) u ≤ v)
+    (code : (Fin (2 ^ S.m) × Fin (2 ^ S.m) × Fin v) ↪ Val (word n))
 
 theorem core_plan :
     let B := p.pieces hz hm ex hx
@@ -632,9 +595,7 @@ its direction and ordinal. No payload bits enter these decisions.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.PackRows.Channels
 
-variable {E : Type}
-variable [Fintype E]
-variable {H m d e u v K n : ℕ}
+variable {E : Type} [Fintype E] {H m d e u v K n : ℕ}
 
 def decodeLane (j : Fin (2 * d)) : Bool × Fin d :=
   Prod.map finTwoEquiv id (finProdFinEquiv.symm j)
@@ -657,11 +618,9 @@ def fill (code : (Fin H × Fin H × Fin v) ↪ Val (word n)) (names : Fin H × F
   | some (b, k) => (true, b, code (names.1, names.2, k))
   | none => (false, false, Lookup.zero n)
 
-variable (A : Channels E H m (2 * d))
-variable {x : Inventory H m e}
-variable (L : Layout (append A.inventory x) u v K)
-variable (hs : ∀ i, size (append A.inventory x i) u ≤ v)
-variable (code : (Fin H × Fin H × Fin v) ↪ Val (word n))
+variable (A : Channels E H m (2 * d)) {x : Inventory H m e}
+    (L : Layout (append A.inventory x) u v K) (hs : ∀ i, size (append A.inventory x i) u ≤ v)
+    (code : (Fin H × Fin H × Fin v) ↪ Val (word n))
 
 def Names (neighbor : Fin H → Fin d → Fin H) : Prop :=
   ∀ i b, (decodeLane (A.lane b i)).1 = b ∧
@@ -745,21 +704,10 @@ theorem header_absent (i : Address v K) (h : i ∉ Set.range L.portLoc) :
 end OAI.LinearAlgebra.MatrixExponent.BatchDescent.PackRows.Channels
 
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme.Posting
-open BatchDescent
-open BatchDescent.PackRows
-open Packing
-open Coloring
+open BatchDescent BatchDescent.PackRows Packing Coloring
 
-variable {F T : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {f : Fringe x y T}
-variable {h z : ℕ}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {G : HostNet F f h z}
-variable (p : S.Posting r G)
-variable (hz : 0 < z)
+variable {F T : Type} [Field F] {x y : Wire} {f : Fringe x y T} {h z : ℕ}
+    {S : Scheme F} {r : S.format.obj} {G : HostNet F f h z} (p : S.Posting r G) (hz : 0 < z)
 
 theorem names : (p.channels hz).Names (fun i => (r i).1) := by
   intro i b
@@ -789,19 +737,13 @@ A single tensor works for every layout described on that tape.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.PackRows
-open Assembly
-open Coloring
-open Transcript
-open Classical
+open Assembly Coloring Transcript Classical
 
 abbrev Body (u v p : ℕ) := Row (Fin (2 * v)) (Fin (2 * u)) (Fin p)
 abbrev Tape (u v K p : ℕ) := Address v K × Body u v p
 
-variable {F X : Type}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {u v K p d a : ℕ}
-variable {l : Inventory (2 ^ S.m) (2 ^ S.h) d}
+variable {F X : Type} {S : Scheme F} {r : S.format.obj}
+    {u v K p d a : ℕ} {l : Inventory (2 ^ S.m) (2 ^ S.h) d}
 
 theorem pad_iff (A : Pieces S r l v p) (L : PackRows.Layout l u v K)
     (y : Tape u v K p → Bool) :

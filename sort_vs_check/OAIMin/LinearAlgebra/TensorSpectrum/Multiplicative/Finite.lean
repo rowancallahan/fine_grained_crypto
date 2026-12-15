@@ -12,8 +12,7 @@ namespace OAI.LinearAlgebra.TensorSpectrum
 
 open Set
 
-variable {S : Type*}
-variable [CommMonoidWithZero S]
+variable {S : Type*} [CommMonoidWithZero S]
 
 theorem finite_common_points_of_slice_fixedPoints
     (K : Set (S → ℝ)) (hK : K.Nonempty) (hcompact : IsCompact K)

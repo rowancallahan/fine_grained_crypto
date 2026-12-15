@@ -9,13 +9,10 @@ repeated identifiers, so compare the complete records as multisets.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Exterior
-open Finset
-open Transcript
+open Finset Transcript
 open scoped Classical
 
-variable {A I J : Type}
-variable [Fintype I]
-variable [Fintype J]
+variable {A I J : Type} [Fintype I] [Fintype J]
 
 def count (x : I → Option A) (a : A) : ℕ := ∑ i, if x i = some a then 1 else 0
 
@@ -74,8 +71,7 @@ private theorem pair_iff {h n : ℕ} (rec : Fin n → Val (Messages.row h 0))
   simp only [Prod.mk.injEq, true_and, and_false, false_and, Bool.true_eq_false,
     Bool.false_eq_true, ite_false, sum_const_zero, zero_add, add_zero, hf]
 
-variable {X : Type}
-variable [Fintype X]
+variable {X : Type} [Fintype X]
 
 /-- Each row has one activity bit followed by an arbitrary set of
 named data bits. Taps may specify constants. -/
@@ -155,9 +151,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Exterior
 open Finset
 open scoped Classical
 
-variable {I J A B : Type}
-variable [Fintype I]
-variable [Fintype J]
+variable {I J A B : Type} [Fintype I] [Fintype J]
 
 theorem match_map (f : I → Option A) (g : J → Option A) (e : A ↪ B) :
     Match (fun i => (f i).map e) (fun j => (g j).map e) ↔ Match f g := by
@@ -283,12 +277,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Exterior
-open Finset
-open Transcript
+open Finset Transcript
 open scoped Classical
 
-variable {F X Y B I J : Type}
-variable [Field F]
+variable {F X Y B I J : Type} [Field F]
 
 def encode (s : Option (B → Bool)) : Option B → Bool
   | none => s.isSome
@@ -352,10 +344,7 @@ theorem all_flags [Fintype I] (p : I → Prop) [DecidablePred p] :
     obtain ⟨i, hi⟩ := not_forall.mp h
     exact prod_eq_zero (mem_univ i) (ite_eq_right hi)
 
-variable [Fintype X]
-variable [Fintype B]
-variable [LinearOrder (Option (B → Bool))]
-variable [Fintype J]
+variable [Fintype X] [Fintype B] [LinearOrder (Option (B → Bool))] [Fintype J]
 
 /-- Verify canonical order and inactive padding by overlapping pairs of
 rows. The dictionary needs no name bits. -/
@@ -395,9 +384,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Exterior
 open Finset
 open scoped Classical
 
-variable {I J S Q A B : Type}
-variable [Fintype I]
-variable [Fintype J]
+variable {I J S Q A B : Type} [Fintype I] [Fintype J]
 
 private theorem sum_active [Fintype A] (x : I → Option A) (f : Option A → ℕ) (hf : f none = 0) :
     (∑ i, f (x i)) = ∑ a, count x a * f (some a) := by
@@ -456,12 +443,7 @@ def concat {K P : Type} (code : A ↪ (K → Bool)) : A × (P → Bool) ↪ (K �
   toFun x := Sum.elim (code x.1) x.2
   inj' _ _ h := Prod.ext (code.injective (congrArg (· ∘ Sum.inl) h)) (congrArg (· ∘ Sum.inr) h)
 
-variable {K P : Type}
-variable [Fintype S]
-variable [Fintype Q]
-variable [Fintype K]
-variable [Fintype P]
-variable {n : ℕ}
+variable {K P : Type} [Fintype S] [Fintype Q] [Fintype K] [Fintype P] {n : ℕ}
 
 /-- Input locations are known only through the descriptors on the
 active internal rows. No addresses of padding stacks are required. -/
@@ -522,14 +504,12 @@ structure Input (X I J S Q N K P : Type) where
   source : J → S → P → X
 
 namespace Input
-variable {X I J S Q N K P : Type}
-variable (A : Input X I J S Q N K P)
+variable {X I J S Q N K P : Type} (A : Input X I J S Q N K P)
 
 
 def payload (x : X → Bool) (i : I) := Sum.elim x id ∘ A.body i
 
-variable [Fintype I]
-variable {n : ℕ}
+variable [Fintype I] {n : ℕ}
 
 structure Valid (n : ℕ) (x : X → Bool) (f : I → Option J) (id : I → Q → Option S) : Prop where
   names : ∀ i, (A.header i).read x = (f i).map A.names
@@ -542,15 +522,8 @@ def Supplied (x : X → Bool) (f : I → Option J) (id : I → Q → Option S) :
   ∀ i j q s, f i = some j → id i q = some s →
     (fun p => A.payload x i (q, .inr p)) = x ∘ A.source j s
 
-variable [Fintype J]
-variable [Fintype Q]
-variable [Fintype N]
-variable [Fintype K]
-variable [Fintype P]
-variable [Fintype X]
-variable {F : Type}
-variable [Field F]
-variable {j w u : ℕ}
+variable [Fintype J] [Fintype Q] [Fintype N] [Fintype K] [Fintype P] [Fintype X]
+  {F : Type} [Field F] {j w u : ℕ}
 
 local notation "Z" => Store J n (Body Q K P)
 local notation "B" => N ⊕ Body Q K P
@@ -614,17 +587,9 @@ namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Exterior.Input
 open Transcript
 open scoped Classical
 
-variable {X I J S Q N K P : Type}
-variable [Fintype X]
-variable [Fintype J]
-variable [Fintype S]
-variable [Fintype Q]
-variable [Fintype K]
-variable [Fintype P]
-variable (A : Input X I J S Q N K P)
-variable {F : Type}
-variable [Field F]
-variable {w h u n : ℕ}
+variable {X I J S Q N K P : Type} [Fintype X] [Fintype J] [Fintype S]
+  [Fintype Q] [Fintype K] [Fintype P] (A : Input X I J S Q N K P)
+  {F : Type} [Field F] {w h u n : ℕ}
 
 local notation "Z" => Store J n (Body Q K P)
 local notation "B" => Body Q K P
@@ -722,15 +687,10 @@ exterior name to compare each complete stack.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Exterior.Input
-open Transcript
-open Finset
+open Transcript Finset
 open scoped Classical
 
-variable {X Z F : Type}
-variable [Field F]
-variable [Fintype X]
-variable [Fintype Z]
-variable {w u : ℕ}
+variable {X Z F : Type} [Field F] [Fintype X] [Fintype Z] {w u : ℕ}
 
 private theorem combine {a b c : (X ⊕ Z → Bool) → F} {p q r : ℕ} (hu : 3 ≤ u)
     (ha : WideWeight F u (Allowed F w) a p)
@@ -752,16 +712,9 @@ private theorem combine {a b c : (X ⊕ Z → Bool) → F} {p q r : ℕ} (hu : 3
     simp [weightedSum, Fin.prod_univ_three, f]
   · simp [Fin.sum_univ_three, t]
 
-variable {I J S Q N K P : Type}
-variable [Fintype I]
-variable [Fintype J]
-variable [Fintype S]
-variable [Fintype Q]
-variable [Fintype N]
-variable [Fintype K]
-variable [Fintype P]
-variable (A : Input X I J S Q N K P)
-variable {h j n : ℕ}
+variable {I J S Q N K P : Type} [Fintype I] [Fintype J] [Fintype S]
+  [Fintype Q] [Fintype N] [Fintype K] [Fintype P]
+  (A : Input X I J S Q N K P) {h j n : ℕ}
 
 local notation "B" => Body Q K P
 local notation "Tape" => Store J n B

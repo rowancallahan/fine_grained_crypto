@@ -1,7 +1,5 @@
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Compilation
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Encoded
 import OAIMin.LinearAlgebra.MatrixExponent.Processor.Resistance
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Reduction
 
 /-!
 # Exact many-list hardness over finite fields

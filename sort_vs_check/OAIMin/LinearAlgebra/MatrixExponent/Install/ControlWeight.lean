@@ -13,11 +13,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Install.Weight
 
 open Classical
 
-variable {K R I : Type}
-variable [Field K]
-variable [Fintype R]
-variable [Fintype I]
-variable {m : ℕ}
+variable {K R I : Type} [Field K] [Fintype R] [Fintype I] {m : ℕ}
 
 def switchCost (r : ℕ) : ℕ := r + 1 + 2 ^ r * (14 * (r + 1) + localCost (r + 1) + 8 * 2 ^ r + 1)
 

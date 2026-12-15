@@ -1,15 +1,11 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Array
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Permute
 
 section
 /-! # Checking wider payloads against the same tags -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Tagged
 
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {w t m : ℕ}
+variable {F : Type} [Field F] {a b : Wire} {w t m : ℕ}
 
 private theorem project_net {f : Val a → Val b} (h : DNet F a b f m) (w : ℕ) :
     DNet F (inputs w a) (inputs w b) (project w f) (2 ^ w * (w + 2 * m)) := by
@@ -71,10 +67,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Tagged
 
-variable {F : Type}
-variable [Field F]
-variable {a : Wire}
-variable {w m k : ℕ}
+variable {F : Type} [Field F] {a : Wire} {w m k : ℕ}
 
 /-- A verifier for logarithmic-width payloads can sort records up to four
 times as wide. The comparison cost is charged separately. -/

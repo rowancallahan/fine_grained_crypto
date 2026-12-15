@@ -1,9 +1,6 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Batcher
-import OAIMin.LinearAlgebra.MatrixExponent.BitonicMerge
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Array
 import OAIMin.LinearAlgebra.MatrixExponent.Control.Address
 import OAIMin.LinearAlgebra.MatrixExponent.Lookup.Scan
-import OAIMin.LinearAlgebra.MatrixExponent.Network.Dense
 import OAIMin.LinearAlgebra.MatrixExponent.Install.Weight
 
 section
@@ -62,9 +59,7 @@ private theorem agree_iff {h : ℕ} (xs : List (Val (entry h))) (hs : xs.Pairwis
   · intro ht
     exact hs.imp_of_mem fun hi hj h => (both _ _ h).mpr (ht _ hi _ hj)
 
-variable (F : Type)
-variable [Field F]
-variable (h : ℕ)
+variable (F : Type) [Field F] (h : ℕ)
 
 private theorem compare_net : DNet F (.pair (entry h) (entry h)) .bit
     (fun x => decide (x.1 < x.2)) (250 * (h + 1)) := by

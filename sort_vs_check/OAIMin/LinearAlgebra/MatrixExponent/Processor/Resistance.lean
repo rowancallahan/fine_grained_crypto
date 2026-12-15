@@ -1,6 +1,4 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.Handle
 import OAIMin.LinearAlgebra.MatrixExponent.Processor.WindowSize
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Broadcast
 
 /-!
 # Diagonal resistance over a finite field
@@ -12,12 +10,9 @@ sites. The controller and its size bound require no complexity assumptions.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
 
-open Diagonal
-open Filter
+open Diagonal Filter
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
+variable {F : Type} [Field F] [Fintype F]
 
 private theorem fit_window {N w W Q s : ℕ} (hs : W ≤ 2 * w) (hb : 2 ^ W ≤ N * w ^ (Q + 10))
     (hw : 200 ≤ w) : 2 ^ W * (100 + W) ^ (Q + s) ≤ N * w ^ ((Q + 10) + 2 * (Q + s)) := by

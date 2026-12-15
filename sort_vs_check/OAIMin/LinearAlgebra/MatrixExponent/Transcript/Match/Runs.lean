@@ -1,6 +1,4 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Vector
 import OAIMin.LinearAlgebra.MatrixExponent.Control.BucketNet
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Suffix
 import OAIMin.LinearAlgebra.MatrixExponent.Packing.Budget
 import OAIMin.LinearAlgebra.MatrixExponent.Coloring.VectorSort
 
@@ -15,8 +13,7 @@ abbrev Rows (h k : ℕ) :=
   (B h → Bool) × (B h → Bool) × (B h → B k) × (B h → B k) × (B h → B k)
 
 namespace Rows
-variable {h k : ℕ}
-variable (x : Rows h k)
+variable {h k : ℕ} (x : Rows h k)
 
 abbrev active := x.1
 abbrev thick := x.2.1
@@ -83,13 +80,10 @@ section
 /-! # Counting eligible rows by source -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Coloring.Rows
-open Finset
-open Control
+open Finset Control
 open scoped Classical
 
-variable {h k : ℕ}
-variable (x : Rows h k)
-variable {friend : B h → B h}
+variable {h k : ℕ} (x : Rows h k) {friend : B h → B h}
 
 /-- Within each source the eligible thin rows are in bijection with
 the ranks attained by both thin and thick rows. -/
@@ -132,8 +126,7 @@ section
 namespace OAI.LinearAlgebra.MatrixExponent.Coloring.Rows
 open Packing
 
-variable {E P : Type}
-variable {r h k : ℕ}
+variable {E P : Type} {r h k : ℕ}
 
 /-- Tags need only distinguish items and destinations within the colony.
 Other source tags may use the same array. -/
@@ -148,14 +141,8 @@ structure Represents (x : Rows h k) (src dst : E → P) (ix : E → Cell r)
   item : ∀ e f, src e = p → src f = p → (x.item (pos e) = x.item (pos f) ↔ ix e = ix f)
 
 namespace Represents
-variable {x : Rows h k}
-variable {src dst : E → P}
-variable {ix : E → Cell r}
-variable {c : Color r}
-variable {p : P}
-variable {pos : E → B h}
-variable {tag : B k}
-variable (z : x.Represents src dst ix c p pos tag)
+variable {x : Rows h k} {src dst : E → P} {ix : E → Cell r} {c : Color r}
+  {p : P} {pos : E → B h} {tag : B k} (z : x.Represents src dst ix c p pos tag)
 
 include z
 
@@ -177,9 +164,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Coloring.Rows
 open Finset
 open scoped Classical
 
-variable {h k : ℕ}
-variable (x : Rows h k)
-variable {friend : B h → B h}
+variable {h k : ℕ} (x : Rows h k) {friend : B h → B h}
 
 /-- Within each thin source run, the eligible positions form a prefix,
 and their friends occur in order in the thick source run. -/
@@ -297,21 +282,12 @@ section
 /-! # Transferring the array matching bound to one source colony -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Coloring.Rows.Represents
-open Finset
-open Packing
+open Finset Packing
 open scoped Classical
 
-variable {E P : Type}
-variable [Fintype E]
-variable {r h k : ℕ}
-variable {src dst : E → P}
-variable {ix : E → Cell r}
-variable {c : Color r}
-variable {p : P}
-variable {pos : E → B h}
-variable {x : Rows h k}
-variable {tag : B k}
-variable (z : x.Represents src dst ix c p pos tag)
+variable {E P : Type} [Fintype E] {r h k : ℕ} {src dst : E → P}
+  {ix : E → Cell r} {c : Color r} {p : P} {pos : E → B h} {x : Rows h k}
+  {tag : B k} (z : x.Represents src dst ix c p pos tag)
 
 include z
 

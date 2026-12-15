@@ -3,12 +3,11 @@ import Mathlib.Combinatorics.Hall.Finite
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Suffix
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.CubeGadget
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Packets
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Frame
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.Order.Floor.Semiring
+import OAIMin.LinearAlgebra.MatrixExponent.Packing.Suffix
+import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Packets
+import OAIMin.LinearAlgebra.MatrixExponent.Packing.Frame
 
 /-!
 # Placing bundles on permutation layers
@@ -23,8 +22,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {X : Type}
-variable [Fintype X]
+variable {X : Type} [Fintype X]
 
 private theorem saturated (a : X → X → ℕ) (n : ℕ) (hn : 0 < n)
     (cols : ∀ j, ∑ i, a i j ≤ n) (s t : Finset X)
@@ -150,8 +148,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {X : Type}
-variable (N : X → Finset X)
+variable {X : Type} (N : X → Finset X)
 
 def cube (p : X) : Finset X :=
   (N p).biUnion fun q => (N q).biUnion N
@@ -181,23 +178,14 @@ theorem cube_card {D : ℕ} (bound : ∀ p, (N p).card ≤ D) (p : X) :
   simpa [cube, pow_succ, mul_assoc] using step _ _ (step N D bound) p
 
 namespace Grouping
-variable {V E : Type}
-variable [Fintype V]
-variable {N C : V → Finset V}
-variable {Δ D h k : ℕ}
-variable {B : ℝ}
-variable {l : V → Cell h → ℝ}
-variable (g : Grouping N C Δ D k B l)
-variable {src dst : E → V}
-variable {ix : E → Cell h}
-variable (m : Matching (g.ends src ix) (g.ends dst ix) ix)
-variable (cs : ∀ v w, w ∈ C v → v ∈ C w)
-variable (sub : ∀ v, C v ⊆ N v)
-variable (hedge : ∀ e, dst e ∈ C (src e))
+variable {V E : Type} [Fintype V] {N C : V → Finset V} {Δ D h k : ℕ}
+  {B : ℝ} {l : V → Cell h → ℝ} (g : Grouping N C Δ D k B l)
+  {src dst : E → V} {ix : E → Cell h}
+  (m : Matching (g.ends src ix) (g.ends dst ix) ix)
+  (cs : ∀ v w, w ∈ C v → v ∈ C w) (sub : ∀ v, C v ⊆ N v)
+  (hedge : ∀ e, dst e ∈ C (src e))
 
-include cs
-include sub
-include hedge
+include cs sub hedge
 
 theorem contact_core (col : Bool) {v w : V} (hw : w ∈ C v) (x : Cell h) :
     g.route m col w x ∈ cube (near C Δ) (g.route m col v x) :=
@@ -222,16 +210,10 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing.Grouping
 
 open Spectral.Tensor
 
-variable {V E : Type}
-variable [Fintype V]
-variable {N C : V → Finset V}
-variable {Δ D h k : ℕ}
-variable {B : ℝ}
-variable {l : V → Cell h → ℝ}
-variable (g : Grouping N C Δ D k B l)
-variable {src dst : E → V}
-variable {ix : E → Cell h}
-variable (m : Matching (g.ends src ix) (g.ends dst ix) ix)
+variable {V E : Type} [Fintype V] {N C : V → Finset V} {Δ D h k : ℕ}
+  {B : ℝ} {l : V → Cell h → ℝ} (g : Grouping N C Δ D k B l)
+  {src dst : E → V} {ix : E → Cell h}
+  (m : Matching (g.ends src ix) (g.ends dst ix) ix)
 
 /-- The last two parties charge their incidences to the indicated old endpoint. -/
 def rep (col : Bool) (e : m.items) : Fin 6 → V × Cell h :=
@@ -321,17 +303,13 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing
-open Finset
-open Spectral.Tensor
+open Finset Spectral.Tensor
 open scoped Classical
 
-variable {V E P : Type}
-variable {h : ℕ}
-variable {ix : E → Cell h}
+variable {V E P : Type} {h : ℕ} {ix : E → Cell h}
 
 namespace Matching
-variable {src dst : E → P}
-variable (m : Matching src dst ix)
+variable {src dst : E → P} (m : Matching src dst ix)
 
 def pairEdge : m.items × Fin 2 ↪ E where
   toFun p := if p.2 = 0 then m.mate p.1 else p.1.val
@@ -365,14 +343,9 @@ end Matching
 
 namespace Grouping
 
-variable [Fintype V]
-variable {N C : V → Finset V}
-variable {Δ D k : ℕ}
-variable {B : ℝ}
-variable {l : V → Cell h → ℝ}
-variable (g : Grouping N C Δ D k B l)
-variable {src dst : E → V}
-variable (m : Matching (g.ends src ix) (g.ends dst ix) ix)
+variable [Fintype V] {N C : V → Finset V} {Δ D k : ℕ}
+  {B : ℝ} {l : V → Cell h → ℝ} (g : Grouping N C Δ D k B l)
+  {src dst : E → V} (m : Matching (g.ends src ix) (g.ends dst ix) ix)
 
 theorem rep_demand (col : Bool) (e : m.items) (j : Fin 2) :
     Prod.map (g.rep m col e) (g.rep m col e) (sixDemandPair j) =
@@ -380,8 +353,7 @@ theorem rep_demand (col : Bool) (e : m.items) (j : Fin 2) :
        (dst (m.pairEdge (e, j)), ix (m.pairEdge (e, j)))) := by
   fin_cases j <;> rfl
 
-variable {b : ℕ}
-variable {f : m.items → Fin 8 → ℕ}
+variable {b : ℕ} {f : m.items → Fin 8 → ℕ}
 
 /-- Endpoints before removing loops. A replacement edge has width
 one `b`-th of an original unit. -/
@@ -407,8 +379,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {V : Type}
-variable {h : ℕ}
+variable {V : Type} {h : ℕ}
 
 def inGroup (a : ℕ) (N : V → Finset V) (p : V × Cell a) := N p.1 ×ˢ {p.2}
 
@@ -434,13 +405,8 @@ def splitAddr (V : Type) (a : ℕ) (ha : a ≤ h) :
 
 namespace HostNet
 
-variable {F T : Type}
-variable {x y : Wire}
-variable {u : ℕ}
-variable {L : Fringe x y T}
-variable (G : HostNet F L h u)
-variable (a : ℕ)
-variable (ha : a ≤ h)
+variable {F T : Type} {x y : Wire} {u : ℕ} {L : Fringe x y T}
+  (G : HostNet F L h u) (a : ℕ) (ha : a ≤ h)
 
 def regroup : HostNet F L (h - a) u where
   diagram := G.diagram
@@ -522,8 +488,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {V : Type}
-variable {a h : ℕ}
+variable {V : Type} {a h : ℕ}
 
 def splitSite : Site (V × Cell a) h ≃ Site V h × Cell a where
   toFun p := ((p.1.1, p.2), p.1.2)
@@ -558,10 +523,7 @@ theorem cube_near_card (N : V → Finset V) (D : ℕ) (hD : 0 < D)
 
 namespace HostNet
 
-variable {F T : Type}
-variable {x y : Wire}
-variable {u : ℕ}
-variable {L : Fringe x y T}
+variable {F T : Type} {x y : Wire} {u : ℕ} {L : Fringe x y T}
 
 /-- Separate group labels from the slots of the common host. -/
 structure Projection (G : HostNet F L h u) (Δ D a : ℕ) where
@@ -611,10 +573,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing.HostNet
 
 open Finset
 
-variable {F T : Type}
-variable {x y : Wire}
-variable {h u a z b w : ℕ}
-variable {L : Fringe x y T}
+variable {F T : Type} {x y : Wire} {h u a z b w : ℕ} {L : Fringe x y T}
 
 def seats (G : HostNet F L h u) := Fintype.card G.V * 2 ^ h
 
@@ -627,16 +586,13 @@ theorem seats_le (G : HostNet F L h u) (Q : HostNet F L a z)
   rw [← he]
   ring
 
-variable [Field F]
-variable {G : HostNet F L h u}
+variable [Field F] {G : HostNet F L h u}
 
 def Expands (G : HostNet F L h u) (n : ℕ) (P : HostNet F L a z → Prop) : Prop :=
   ∃ (I : Type) (_ : Fintype I) (q : I → HostNet F L a z), Fintype.card I ≤ 2 ^ n ∧
     (∀ x y, ∑ i, (q i).diagram.eval x y = G.diagram.eval x y) ∧ ∀ i, G.Preserves (q i) ∧ P (q i)
 
-variable {P P' : HostNet F L a z → Prop}
-variable {Q : HostNet F L b w → Prop}
-variable {n m : ℕ}
+variable {P P' : HostNet F L a z → Prop} {Q : HostNet F L b w → Prop} {n m : ℕ}
 
 theorem Expands.single (q : HostNet F L a z) (he : ∀ x y, q.diagram.eval x y = G.diagram.eval x y)
     (hp : G.Preserves q) (hq : P q) : G.Expands n P :=
@@ -689,13 +645,8 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing.HostNet
 open Finset
 open scoped Classical
 
-variable {F T : Type}
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h a b u z w : ℕ}
-variable (G : HostNet F L h u)
-variable (Q : HostNet F L a z)
-variable (R : HostNet F L b w)
+variable {F T : Type} {x y : Wire} {L : Fringe x y T} {h a b u z w : ℕ}
+  (G : HostNet F L h u) (Q : HostNet F L a z) (R : HostNet F L b w)
 
 def tip (t : slots x ⊕ slots y) := (G.units.place (portEnd G.diagram t)).1
 
@@ -721,8 +672,7 @@ private theorem chain {K K' : ℕ} (hg : ∀ p, (G.reach Q p).card ≤ K)
 def Tracks (K : ℕ) : Prop :=
   (∀ v, (Q.reach G v).card ≤ K) ∧ (∀ v, (G.reach Q v).card ≤ K * 2 ^ (h - a))
 
-variable {G Q R}
-variable {K H : ℕ}
+variable {G Q R} {K H : ℕ}
 
 theorem Tracks.mono (p : G.Tracks Q K) (h : K ≤ H) : G.Tracks Q H :=
   ⟨fun v => (p.1 v).trans h, fun v => (p.2 v).trans (Nat.mul_le_mul_right _ h)⟩
@@ -794,10 +744,7 @@ structure Reduction (F : Type) [Field F] (Δ Δ' b n e K : ℕ) (ρ C : ℝ) : P
 
 namespace Reduction
 
-variable {F : Type}
-variable [Field F]
-variable {Δ Δ' Δ'' b b' n n' e e' K K' : ℕ}
-variable {ρ ρ' C C' : ℝ}
+variable {F : Type} [Field F] {Δ Δ' Δ'' b b' n n' e e' K K' : ℕ} {ρ ρ' C C' : ℝ}
 
 def fee (K : ℕ) (ρ C : ℝ) := K + K * K + ⌈ρ + C + 1⌉₊
 

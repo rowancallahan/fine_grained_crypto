@@ -1,7 +1,4 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.LocalReceive
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.TemplateSize
 import OAIMin.LinearAlgebra.MatrixExponent.Processor.LocalBank
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.Vector.Cases
 
 /-!
 # A compact index for the old processor inputs
@@ -87,10 +84,8 @@ theorem prior_spec {p : Machine.Ports N l l} {j : Fin (3 * r)} {q : Pin N l l r}
     obtain ⟨hp, hj⟩ := physical_spec he
     simp [Pin.position, old, hp, hj]
 
-variable (fa : Machine.Ports N l l → Label n r)
-variable (hfa : ∀ z, multiplicity fa z * r ^ n ≤ 4 * N)
-variable (i : Fin n)
-variable (g : Fin r)
+variable (fa : Machine.Ports N l l → Label n r) (hfa : ∀ z, multiplicity fa z * r ^ n ≤ 4 * N)
+  (i : Fin n) (g : Fin r)
 
 abbrev Selected := {p // fa p i = g}
 
@@ -120,17 +115,10 @@ theorem index_readPort (p : Selected fa i g) (j : Fin (4 * N / r))
   change (Fintype.equivFin _ p).val = j.val
   rw [← h, Equiv.apply_symm_apply]
 
-open Controller
-open Classical
-variable {F : Type}
-variable [Field F]
-variable {d h B : ℕ}
-variable {i}
-variable {P : Format N l d n r h}
-variable {M : Bank (Fin n)}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable (hf : ∀ z, multiplicity P.colors z * r ^ n ≤ 4 * N)
+open Controller Classical
+variable {F : Type} [Field F] {d h B : ℕ} {i}
+  {P : Format N l d n r h} {M : Bank (Fin n)} {A : Expansion F n h} {hn : 2 ≤ n}
+  (hf : ∀ z, multiplicity P.colors z * r ^ n ≤ 4 * N)
 
 variable (s : Invocation (P := P) (A := A) (hn := hn) (M := M) (B := B) i)
 
@@ -238,17 +226,10 @@ section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Controller
 
 open Diagonal
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {N l n d r h B w : ℕ}
-variable {P : Format N l d n r h}
-variable {M : Bank (Fin n)}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable (C : Controller P A hn M B)
-variable [LinearOrder (Name n r)]
-variable {i : Fin n}
+variable {F : Type} [Field F] [Fintype F] {N l n d r h B w : ℕ}
+  {P : Format N l d n r h} {M : Bank (Fin n)} {A : Expansion F n h}
+  {hn : 2 ≤ n} (C : Controller P A hn M B) [LinearOrder (Name n r)]
+  {i : Fin n}
 
 local notation "X" => Invocation (P := P) (A := A) (hn := hn) (M := M) (B := B) i
 
@@ -306,9 +287,7 @@ the proposed lower processor index are needed.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.PinIndex
 
-open Controller
-open Diagonal
-open Classical
+open Controller Diagonal Classical
 variable {N l r n : ℕ}
 
 inductive Kind (r : ℕ) where
@@ -371,15 +350,9 @@ theorem mode_spec (p : Option (Machine.Ports N l l)) (j : Fin (3 * r)) :
       split <;> rfl
     · rfl
 
-variable {F : Type}
-variable [Field F]
-variable {d h B w : ℕ}
-variable {i : Fin n}
-variable {P : Format N l d n r h}
-variable {M : Bank (Fin n)}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable (s : Invocation (P := P) (A := A) (hn := hn) (M := M) (B := B) i)
+variable {F : Type} [Field F] {d h B w : ℕ} {i : Fin n}
+  {P : Format N l d n r h} {M : Bank (Fin n)} {A : Expansion F n h} {hn : 2 ≤ n}
+  (s : Invocation (P := P) (A := A) (hn := hn) (M := M) (B := B) i)
 
 def shared (e : Domain N l r) := (decode s e).any (fun q => decide (source s (.inl q) ≠ target s (.inl q)))
 
@@ -472,9 +445,7 @@ theorem activity_eq (e : Domain N l r) :
         simp [decode, h, tag, activity, own, state]
         grind
 
-variable [Fintype F]
-variable [LinearOrder (Name n r)]
-variable (C : Controller P A hn M B)
+variable [Fintype F] [LinearOrder (Name n r)] (C : Controller P A hn M B)
 
 def expected (C : Controller P A hn M B)
     (s : Invocation (P := P) (A := A) (hn := hn) (M := M) (B := B) i) (e : Domain N l r) := (decode s e).any fun q => C.numberInOrder.physicalBit s (.inl q) 0
@@ -513,21 +484,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Controller
-open Diagonal
-open Classical
-open OAI.LinearAlgebra.MatrixExponent.Processor.Vector
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {N l d B n r h w : ℕ}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable {P : Format N l d n r h}
-variable {M : Bank (Fin n)}
-variable (C : Controller P A hn M B)
-variable {i : Fin n}
-variable (hw : Limits A N r (B * P.count) w)
-variable (hi : Fintype.card (Machine.Ports N l l) ≤ 2 ^ w)
+open Diagonal Classical OAI.LinearAlgebra.MatrixExponent.Processor.Vector
+variable {F : Type} [Field F] [Fintype F] {N l d B n r h w : ℕ}
+  {A : Expansion F n h} {hn : 2 ≤ n} {P : Format N l d n r h} {M : Bank (Fin n)}
+  (C : Controller P A hn M B) {i : Fin n} (hw : Limits A N r (B * P.count) w)
+  (hi : Fintype.card (Machine.Ports N l l) ≤ 2 ^ w)
 
 include hi hw in
 theorem workerTable {J : Type} [Fintype J] (col : Coloring.B w → J)
@@ -581,24 +542,12 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.PinIndex
 
-open Controller
-open Diagonal
-open Classical
-open OAI.LinearAlgebra.MatrixExponent.Processor.Vector
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {N l d B n r h w : ℕ}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable {P : Format N l d n r h}
-variable {M : Bank (Fin n)}
-variable (C : Controller P A hn M B)
-variable {i : Fin n}
-variable (hw : Limits A N r (B * P.count) w)
-variable (hi : Fintype.card (Machine.Ports N l l) ≤ 2 ^ w)
-variable (hb : 100 * N ≤ 2 ^ w)
-variable (cell : Coloring.B w → Domain N l r)
+open Controller Diagonal Classical OAI.LinearAlgebra.MatrixExponent.Processor.Vector
+variable {F : Type} [Field F] [Fintype F] {N l d B n r h w : ℕ}
+  {A : Expansion F n h} {hn : 2 ≤ n} {P : Format N l d n r h} {M : Bank (Fin n)}
+  (C : Controller P A hn M B) {i : Fin n} (hw : Limits A N r (B * P.count) w)
+  (hi : Fintype.card (Machine.Ports N l l) ≤ 2 ^ w) (hb : 100 * N ≤ 2 ^ w)
+  (cell : Coloring.B w → Domain N l r)
 
 local notation "X" => Invocation (P := P) (A := A) (hn := hn) (M := M) (B := B) i
 
@@ -702,19 +651,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Controller
-open Classical
-open Diagonal
-open OAI.LinearAlgebra.MatrixExponent.Processor.Vector
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {N l n d r h B w : ℕ}
-variable {P : Format N l d n r h}
-variable {M : Bank (Fin n)}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable (C : Controller P A hn M B)
-variable {i : Fin n}
+open Classical Diagonal OAI.LinearAlgebra.MatrixExponent.Processor.Vector
+variable {F : Type} [Field F] [Fintype F] {N l n d r h B w : ℕ}
+  {P : Format N l d n r h} {M : Bank (Fin n)} {A : Expansion F n h}
+  {hn : 2 ≤ n} (C : Controller P A hn M B) {i : Fin n}
 
 local notation "X" => Invocation (P := P) (A := A) (hn := hn) (M := M) (B := B) i
 
@@ -729,11 +669,9 @@ theorem spot_fit (hw : Limits A N r (B * P.count) w) :
     _ ≤ (3 * r) ^ 3 := by ring_nf; omega
     _ ≤ _ := (Nat.pow_le_pow_right this (by decide)).trans hw.pairs
 
-variable [LinearOrder (Name n r)]
-variable (hw : Limits A N r (B * P.count) w)
-variable (hi : Fintype.card (Machine.Ports N l l) ≤ 2 ^ w)
-variable (idx : Name n r ↪ Coloring.B w)
-variable (a : Coloring.B w → PacketKernel.Spot r)
+variable [LinearOrder (Name n r)] (hw : Limits A N r (B * P.count) w)
+  (hi : Fintype.card (Machine.Ports N l l) ≤ 2 ^ w)
+  (idx : Name n r ↪ Coloring.B w) (a : Coloring.B w → PacketKernel.Spot r)
 
 omit [LinearOrder (Name n r)] in
 include hi hw in
@@ -812,27 +750,17 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Controller
-open Classical
-open Diagonal
-open OAI.LinearAlgebra.MatrixExponent.Processor.Vector
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {N l n d r h B w : ℕ}
-variable {P : Format N l d n r h}
-variable {M : Bank (Fin n)}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable (C : Controller P A hn M B)
-variable {i : Fin n}
+open Classical Diagonal OAI.LinearAlgebra.MatrixExponent.Processor.Vector
+variable {F : Type} [Field F] [Fintype F] {N l n d r h B w : ℕ}
+  {P : Format N l d n r h} {M : Bank (Fin n)} {A : Expansion F n h}
+  {hn : 2 ≤ n} (C : Controller P A hn M B) {i : Fin n}
 
 local notation "X" => Invocation (P := P) (A := A) (hn := hn) (M := M) (B := B) i
 
 private theorem class_card : Fintype.card (Class r) = r ^ 3 := by simp [Class]; ring
 
-variable (hw : Limits A N r (B * P.count) w)
-variable (hi : Fintype.card (Machine.Ports N l l) ≤ 2 ^ w)
-variable (a : Coloring.B w → PacketKernel.Spot r)
+variable (hw : Limits A N r (B * P.count) w) (hi : Fintype.card (Machine.Ports N l l) ≤ 2 ^ w)
+  (a : Coloring.B w → PacketKernel.Spot r)
 
 include hw hi in
 theorem packed_counts_frame (hc : 9 * Fintype.card (A.CountBit r (B * P.count)) ≤ 2 ^ w)
@@ -914,19 +842,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Controller
-open Classical
-open Diagonal
-open OAI.LinearAlgebra.MatrixExponent.Processor.Vector
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {N l d B n r h w c : ℕ}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable {P : Format N l d n r h}
-variable {M : Bank (Fin n)}
-variable (C : Controller P A hn M B)
-variable {i : Fin n}
+open Classical Diagonal OAI.LinearAlgebra.MatrixExponent.Processor.Vector
+variable {F : Type} [Field F] [Fintype F] {N l d B n r h w c : ℕ}
+  {A : Expansion F n h} {hn : 2 ≤ n} {P : Format N l d n r h} {M : Bank (Fin n)}
+  (C : Controller P A hn M B) {i : Fin n}
 
 local notation "X" => Invocation (P := P) (A := A) (hn := hn) (M := M) (B := B) i
 

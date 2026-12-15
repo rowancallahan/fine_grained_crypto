@@ -1,23 +1,104 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Ports.Eval
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Attachment.Factor
+import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Attachment.Frame
+import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Boundary
+import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Hop
+import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Volumes
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.FreezeInput.Retain
+import OAIMin.LinearAlgebra.MatrixExponent.Coloring.VectorSort
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
+import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Serial
+import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
+import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Hold
+import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Sweep
+import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Compute
+import Mathlib.GroupTheory.Perm.ViaEmbedding
+import OAIMin.LinearAlgebra.MatrixExponent.Tagged.SortBack
+import OAIMin.LinearAlgebra.MatrixExponent.Install.Weight
+import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Route.Restore
+import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Route.Choices
+import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Vector
+import Mathlib.Data.Fin.VecNotation
+import OAIMin.LinearAlgebra.MatrixExponent.Install.Products
+import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Seats
+import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Route.Packets
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import OAIMin.LinearAlgebra.MatrixExponent.Shaving.Defs
+import OAIMin.LinearAlgebra.MatrixExponent.Control.BucketNet
+import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Add
+import Mathlib.Algebra.Group.Fin.Basic
+import OAIMin.LinearAlgebra.MatrixExponent.Routing.Control.Keys
+import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Match.Reciprocal
+import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Pad
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Algebra.Polynomial.Taylor
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.RingTheory.PowerSeries.Expand
+import Mathlib.Tactic.Ring
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Choose.Vandermonde
+import Mathlib.Algebra.Field.Basic
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.Algebra.Polynomial.Reverse
+import Mathlib.Data.List.Sort
+import Mathlib.Data.Prod.Lex
+import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Semiring
+import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Rank
+import Mathlib.RingTheory.Jacobson.Ring
+import OAIMin.LinearAlgebra.MatrixExponent.Spectrum.Comparison
+import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Place
+import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Transport
+import Mathlib.Algebra.Order.BigOperators.Group.List
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.BigOperators.Group.List.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Data.Finset.Sort
+import Mathlib.Tactic.NormNum
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Topology.MetricSpace.IsometricSMul
+import Mathlib.Topology.MetricSpace.Completion
+import Mathlib.Algebra.Module.Basic
+import Mathlib.Algebra.Polynomial.AlgebraMap
+import Mathlib.Algebra.Polynomial.Expand
+import Mathlib.RingTheory.AdjoinRoot
+import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Path
+import Mathlib.Data.Fin.Tuple.Basic
+import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Replacement
+import OAIMin.LinearAlgebra.MatrixExponent.Prices.Space
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.BoardPush
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Attachment.ShortNet
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Sweep
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.SpanTiles
-import OAIMin.LinearAlgebra.MatrixExponent.Rounds.Contraction.Shipment
+import OAIMin.LinearAlgebra.MatrixExponent.Rounds.Contraction.Access
+import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Compact
+import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Reads
+import Mathlib.Data.Nat.Log
+import Mathlib.FieldTheory.Finite.Extension
+import OAIMin.LinearAlgebra.MatrixExponent.Packing.Beat
+import OAIMin.LinearAlgebra.MatrixExponent.Rounds.Bins
+import Mathlib.Algebra.Order.Floor.Semiring
+import OAIMin.LinearAlgebra.MatrixExponent.Packing.RestoreCost
+import OAIMin.LinearAlgebra.MatrixExponent.Packing.TetherHost
+import Mathlib.Analysis.SpecificLimits.Normed
+import OAIMin.LinearAlgebra.MatrixExponent.Packing.Frame
+import OAIMin.LinearAlgebra.MatrixExponent.Packing.Projection
+import OAIMin.LinearAlgebra.MatrixExponent.Assembly.SpanSupplies
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Select
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.SortBack
 import Mathlib.Order.Interval.Finset.Fin
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Compute
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Hold
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Shipment.Bound
-import OAIMin.LinearAlgebra.MatrixExponent.Routing.Control.Keys
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Sweep
+import OAIMin.LinearAlgebra.MatrixExponent.Packing.FieldLift
+import OAIMin.LinearAlgebra.MatrixExponent.Packing.Suffix
+import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Present
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Issue
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.TraceNet
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Headers
@@ -34,36 +115,20 @@ The ownership test suppresses duplicates at all other children.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
 
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {A : Template F}
-variable {u a Δ D Y w : ℕ}
-variable {W c : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable (T : Attachment A)
-variable (U : Setup A.scheme A.scheme.h u a Δ D Y w W)
-variable {R : Rotor F Y w}
-variable {fit : U.Fits R c}
-variable {e cap t d : ℕ}
-variable {b : Book A.scheme u e cap}
+variable {F : Type} [Field F] [Fintype F] {A : Template F} {u a Δ D Y w : ℕ} {W c : ℝ}
+  [NeZero Y] [NeZero w] (T : Attachment A) (U : Setup A.scheme A.scheme.h u a Δ D Y w W)
+  {R : Rotor F Y w} {fit : U.Fits R c} {e cap t d : ℕ} {b : Book A.scheme u e cap}
 
 local notation "n" => A.scheme.h - a
 local notation "k" => A.scheme.h - a + T.k
 
-variable {U}
-variable (M : Template.Meter)
-variable (L : U.Layout R fit b (A.scheme.m + t) d)
+variable {U} (M : Template.Meter) (L : U.Layout R fit b (A.scheme.m + t) d)
 local notation "Out" => A.resetTarget b M (A.scheme.m + t) d a
 local notation "P" => U.result R fit
 
-variable {L}
-variable {locate : Coord R A.scheme.h a Δ ↪ B t}
-variable (pl : Placed A L locate)
+variable {L} {locate : Coord R A.scheme.h a Δ ↪ B t} (pl : Placed A L locate)
 
 end OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
 end
@@ -72,29 +137,14 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
-open Packing
-open Coloring
-open BatchDescent.Trail
+open Packing Coloring BatchDescent.Trail
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {A : Template F}
-variable {u a Δ D Y w : ℕ}
-variable {B' c : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable {U V : Setup A.scheme A.scheme.h u a Δ D Y w B'}
-variable {R : Rotor F Y w}
-variable {fit : U.Fits R c}
-variable {fit' : V.Fits R c}
-variable {e cap mx dx : ℕ}
-variable {b : Book A.scheme u e cap}
-variable (M : Template.Meter)
-variable (L : U.Layout R fit b mx dx)
-variable (g : (Child.Graph mx dx).obj)
-variable (parent : B mx → B A.scheme.m)
+variable {F : Type} [Field F] [Fintype F] {A : Template F} {u a Δ D Y w : ℕ} {B' c : ℝ}
+  [NeZero Y] [NeZero w] {U V : Setup A.scheme A.scheme.h u a Δ D Y w B'} {R : Rotor F Y w}
+  {fit : U.Fits R c} {fit' : V.Fits R c} {e cap mx dx : ℕ} {b : Book A.scheme u e cap}
+  (M : Template.Meter) (L : U.Layout R fit b mx dx) (g : (Child.Graph mx dx).obj)
+  (parent : B mx → B A.scheme.m)
 local notation "E" => (A.resetTarget b M mx dx a)
 
 def emitted : (Tile.whole A E).obj := (printed M L g, (L.move parent).commands)
@@ -129,8 +179,7 @@ theorem emitted_at (blk : L.block = (cellIndex a).toEmbedding) (v : U.At R fit) 
   rw [blk]
   exact counter_at M L g v.2 v.1
 
-variable (L' : V.Layout R fit' b mx dx)
-variable (g' : (Child.Graph mx dx).obj)
+variable (L' : V.Layout R fit' b mx dx) (g' : (Child.Graph mx dx).obj)
 
 theorem volume_eq (H : b.Ready L g.1) (H' : b.Ready L' g'.1)
     (v : U.At R fit) (z : V.At R fit')
@@ -152,8 +201,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
 
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
 variable {F : Type}
 variable [Field F]
@@ -172,8 +220,6 @@ variable {b : Book A.scheme u e cap}
 variable (M : Template.Meter)
 variable (L : U.Layout R fit b (A.scheme.m + t) d)
 variable (g : (Child.Graph (A.scheme.m + t) d).obj)
-variable (old : T.format.obj)
-
 local notation "Out" => A.resetTarget b M (A.scheme.m + t) d a
 
 end OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
@@ -188,22 +234,12 @@ a hardware suffix. Unused columns return to the current host.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
-open Coloring
-open Packing
-open Finset
+open Coloring Packing Finset
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {u h a Δ D Y w : ℕ}
-variable {W cost : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable (U : Setup S h u a Δ D Y w W)
-variable (R : Rotor F Y w)
-variable (fit : U.Fits R cost)
-variable (full : Bool)
+variable {F : Type} [Field F] {S : Scheme F} {u h a Δ D Y w : ℕ} {W cost : ℝ}
+  [NeZero Y] [NeZero w] (U : Setup S h u a Δ D Y w W) (R : Rotor F Y w)
+  (fit : U.Fits R cost) (full : Bool)
 local notation "t" => (Child.extra R Δ (h - a))
 local notation "d" => (Child.width D Y full)
 local notation "V" => HostNet.V (U.graph R fit)
@@ -254,22 +290,12 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
-open Packing
-open Coloring
-open Finset
+open Packing Coloring Finset
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {A : Template F}
-variable {u a Δ D Y w k : ℕ}
-variable {W cost : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable (U : Setup A.scheme A.scheme.h u a Δ D Y w W)
-variable (R : Rotor F Y w)
-variable (fit : U.Fits R cost)
-variable (b : Board A U k)
+variable {F : Type} [Field F] {A : Template F} {u a Δ D Y w k : ℕ} {W cost : ℝ}
+  [NeZero Y] [NeZero w] (U : Setup A.scheme A.scheme.h u a Δ D Y w W)
+  (R : Rotor F Y w) (fit : U.Fits R cost) (b : Board A U k)
 
 local notation "t" => (Child.extra R Δ (A.scheme.h - a))
 local notation "d" => (Child.width D Y A.full)
@@ -325,37 +351,17 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup.Preview
-open Coloring
-open Packing
-open Finset
+open Coloring Packing Finset
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {u h a Δ D Y w : ℕ}
-variable {W cost : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable {U V : Setup S h u a Δ D Y w W}
-variable {full : Bool}
-variable {n k : ℕ}
-variable {P : U.Reading full}
-variable {Q : V.Reading full}
-variable {T : Relation U V}
-variable (p : Preview P Q T n)
-variable (R : Rotor F Y w)
-variable (fu : U.Fits R cost)
-variable (fv : V.Fits R cost)
-variable {x x' : (U.graph R fu).V}
-variable {y y' : (V.graph R fv).V}
-variable (hk : k + 4 ≤ n)
-variable (hr : T k (U.parts R fu x).1 (V.parts R fv y).1)
-variable (he : (U.parts R fu x).2 = (V.parts R fv y).2)
+variable {F : Type} [Field F] {S : Scheme F} {u h a Δ D Y w : ℕ} {W cost : ℝ}
+  [NeZero Y] [NeZero w] {U V : Setup S h u a Δ D Y w W} {full : Bool} {n k : ℕ}
+  {P : U.Reading full} {Q : V.Reading full} {T : Relation U V}
+  (p : Preview P Q T n) (R : Rotor F Y w) (fu : U.Fits R cost) (fv : V.Fits R cost)
+  {x x' : (U.graph R fu).V} {y y' : (V.graph R fv).V} (hk : k + 4 ≤ n)
+  (hr : T k (U.parts R fu x).1 (V.parts R fv y).1)
+  (he : (U.parts R fu x).2 = (V.parts R fv y).2)
 
-include p
-include hk
-include hr
-include he
+include p hk hr he
 private theorem used_eq (i : B (Child.width D Y full))
     (hx : ∃ v ∈ U.neighbors R fu full x, U.index R fu full x v = i) :
     (U.liveSuffix R fu full x).2 i = (V.liveSuffix R fv full y).2 i := by
@@ -387,20 +393,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Board
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable {A : Template F}
-variable {u a Δ D Y w k n : ℕ}
-variable {W : ℝ}
-variable {U V : Setup A.scheme A.scheme.h u a Δ D Y w W}
-variable (b : Board A U k)
-variable (c : Board A V k)
-variable (v : U.G.V)
-variable (z : V.G.V)
-variable (σ : Cell a)
+variable {F : Type} [Field F] {A : Template F} {u a Δ D Y w k n : ℕ} {W : ℝ}
+  {U V : Setup A.scheme A.scheme.h u a Δ D Y w W}
+  (b : Board A U k) (c : Board A V k) (v : U.G.V) (z : V.G.V) (σ : Cell a)
 
 def path : U.Relation V := fun n i j =>
   ∃ p : List (B A.scheme.d), p.length ≤ n ∧ node v p = i ∧ node z p = j
@@ -423,9 +420,7 @@ theorem sample {t : ℕ} (i j : B t)
   exact ⟨he.2.1.1, he.2.2.1, he.2.2.2⟩
 
 namespace Sample
-variable (e : Sample b c v z σ n)
-variable {i i' : U.G.V}
-variable {j j' : V.G.V}
+variable (e : Sample b c v z σ n) {i i' : U.G.V} {j j' : V.G.V}
 include e
 
 theorem mix : U.Z.π = V.Z.π := by rw [b.mix, c.mix, e.mixer]
@@ -489,29 +484,15 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Board
-open Packing
-open Coloring
-open Setup
+open Packing Coloring Setup
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {A : Template F}
-variable {u a Δ D Y w k n : ℕ}
-variable {W cost : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable {U V : Setup A.scheme A.scheme.h u a Δ D Y w W}
-variable {b : Board A U k}
-variable {c : Board A V k}
-variable {R : Rotor F Y w}
-variable {fit : U.Fits R cost}
-variable {fit' : V.Fits R cost}
-variable {e cap t d : ℕ}
-variable {B' : Book A.scheme u e cap}
-variable {L : U.Layout R fit B' (A.scheme.m + t) d}
-variable {L' : V.Layout R fit' B' (A.scheme.m + t) d}
-variable {locate : Coord R A.scheme.h a Δ ↪ B t}
+variable {F : Type} [Field F] [Fintype F] {A : Template F} {u a Δ D Y w k n : ℕ} {W cost : ℝ}
+  [NeZero Y] [NeZero w] {U V : Setup A.scheme A.scheme.h u a Δ D Y w W}
+  {b : Board A U k} {c : Board A V k}
+  {R : Rotor F Y w} {fit : U.Fits R cost} {fit' : V.Fits R cost}
+  {e cap t d : ℕ} {B' : Book A.scheme u e cap}
+  {L : U.Layout R fit B' (A.scheme.m + t) d} {L' : V.Layout R fit' B' (A.scheme.m + t) d}
+  {locate : Coord R A.scheme.h a Δ ↪ B t}
 
 theorem matched (hL : Placed A L locate) (hL' : Placed A L' locate)
     {v z : B (A.scheme.m + t)} {i j : B a}
@@ -540,47 +521,6 @@ end
 
 /-! # The frozen-seat pointers depend only on the local sample -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
-
-open Setup
-open Coloring
-open Packing
-open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {A : Template F}
-variable {u a Δ D Y w k n : ℕ}
-variable {W cost : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable {U V : Setup A.scheme A.scheme.h u a Δ D Y w W}
-variable {b : Board A U k}
-variable {c : Board A V k}
-variable {R : Rotor F Y w}
-variable {fit : U.Fits R cost}
-variable {fit' : V.Fits R cost}
-variable {e cap t d : ℕ}
-variable {B' : Book A.scheme u e cap}
-variable {L : U.Layout R fit B' (A.scheme.m + t) d}
-variable {L' : V.Layout R fit' B' (A.scheme.m + t) d}
-variable {locate : Coord R A.scheme.h a Δ ↪ B t}
-
-variable (T : Attachment A)
-variable (M : Template.Meter)
-variable (hL : Placed A L locate)
-variable (hL' : Placed A L' locate)
-variable (hn : A.scheme.h - a + 2 < n)
-variable (hD : 0 < D)
-variable (delayed : A.full = false → A.scheme.h - a ≤ 32 * Nat.clog 2 (2 * D))
-variable {v z : B (A.scheme.m + t)}
-variable {i j : B a}
-variable (he : Tile.look A a k U.groups n t b.tape v i = Tile.look A a k V.groups n t c.tape z j)
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
-end
-
 /-! # Local determination of the charge and history carried through a reset -/
 
 noncomputable section
@@ -588,25 +528,13 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 open Packing
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {u a Δ D Y w : ℕ}
-variable {W cost : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
+variable {F : Type} [Field F] {u a Δ D Y w : ℕ} {W cost : ℝ} [NeZero Y] [NeZero w]
 
 namespace Setup
 
-variable {S : Scheme F}
-variable {h : ℕ}
-variable {U V : Setup S h u a Δ D Y w W}
-variable {R : Rotor F Y w}
-variable {fit : U.Fits R cost}
-variable {fit' : V.Fits R cost}
-variable {v : U.G.V}
-variable {z : V.G.V}
-variable {σ : Cell a}
-variable {loc : Coord R h a Δ}
+variable {S : Scheme F} {h : ℕ} {U V : Setup S h u a Δ D Y w W} {R : Rotor F Y w}
+  {fit : U.Fits R cost} {fit' : V.Fits R cost} {v : U.G.V} {z : V.G.V}
+  {σ : Cell a} {loc : Coord R h a Δ}
 
 private theorem local_sum (x : U.G.V × Cell h → ℝ) :
     push (Prod.swap ∘ (U.result R fit).owner) x (U.station R fit σ v loc).swap =
@@ -647,14 +575,8 @@ end Setup
 
 namespace Board
 
-variable {A : Template F}
-variable {U V : Setup A.scheme A.scheme.h u a Δ D Y w W}
-variable {k n : ℕ}
-variable {b : Board A U k}
-variable {c : Board A V k}
-variable {v : U.G.V}
-variable {z : V.G.V}
-variable {σ : Cell a}
+variable {A : Template F} {U V : Setup A.scheme A.scheme.h u a Δ D Y w W}
+  {k n : ℕ} {b : Board A U k} {c : Board A V k} {v : U.G.V} {z : V.G.V} {σ : Cell a}
 
 /-- Equal records give the same past, parked charge and internal volume.
 Once the new arities match, all three arguments of the meter agree. -/
@@ -695,45 +617,18 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Board
-open Packing
-open Coloring
-open Setup
+open Packing Coloring Setup
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {A : Template F}
-variable {u a Δ D Y w k n : ℕ}
-variable {W cost : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable {U V : Setup A.scheme A.scheme.h u a Δ D Y w W}
-variable {b : Board A U k}
-variable {c : Board A V k}
-variable {v : U.G.V}
-variable {z : V.G.V}
-variable {σ : Cell a}
-variable (p : Sample b c v z σ n)
-variable (hn : A.scheme.h - a + 8 ≤ n)
-variable (hD : 0 < D)
-variable (delayed : A.full = false → A.scheme.h - a ≤ 32 * Nat.clog 2 (2 * D))
-variable {R : Rotor F Y w}
-variable {fit : U.Fits R cost}
-variable {fit' : V.Fits R cost}
-variable {e cap m d : ℕ}
-variable {B' : Book A.scheme u e cap}
-variable {L : U.Layout R fit B' m d}
-variable {L' : V.Layout R fit' B' m d}
-variable (ha : Ranked L)
-variable (hb : Ranked L')
-variable (hi : IndexAgrees L L' (path v z) σ v z)
-include p
-include hn
-include hD
-include delayed
-include ha
-include hb
-include hi
+variable {F : Type} [Field F] [Fintype F] {A : Template F} {u a Δ D Y w k n : ℕ} {W cost : ℝ}
+  [NeZero Y] [NeZero w] {U V : Setup A.scheme A.scheme.h u a Δ D Y w W}
+  {b : Board A U k} {c : Board A V k} {v : U.G.V} {z : V.G.V} {σ : Cell a}
+  (p : Sample b c v z σ n) (hn : A.scheme.h - a + 8 ≤ n)
+  (hD : 0 < D) (delayed : A.full = false → A.scheme.h - a ≤ 32 * Nat.clog 2 (2 * D))
+  {R : Rotor F Y w} {fit : U.Fits R cost} {fit' : V.Fits R cost}
+  {e cap m d : ℕ} {B' : Book A.scheme u e cap}
+  {L : U.Layout R fit B' m d} {L' : V.Layout R fit' B' m d}
+  (ha : Ranked L) (hb : Ranked L') (hi : IndexAgrees L L' (path v z) σ v z)
+include p hn hD delayed ha hb hi
 
 theorem Sample.corresponds : Corresponds L L' (path v z) σ v z (n - 1) := by
   refine ⟨p.look.region (by omega) hD delayed, by omega, start _ _, ?_, ?_, ha, hb, hi⟩
@@ -742,12 +637,11 @@ theorem Sample.corresponds : Corresponds L L' (path v z) σ v z (n - 1) := by
     rw [b.block, c.block]
 
 variable (hu : ∀ t, U.G.diagram.arity t = 0 → ∀ x, Transcript.sample (U.G.diagram.table t) x = 1)
-variable (hv : ∀ t, V.G.diagram.arity t = 0 → ∀ x, Transcript.sample (V.G.diagram.table t) x = 1)
-variable (loc : Coord R A.scheme.h a Δ)
+  (hv : ∀ t, V.G.diagram.arity t = 0 → ∀ x, Transcript.sample (V.G.diagram.table t) x = 1)
+  (loc : Coord R A.scheme.h a Δ)
 local notation "x" => U.station R fit σ v loc
 local notation "y" => V.station R fit' σ z loc
-include hu
-include hv
+include hu hv
 
 theorem Sample.payload : B'.data L x = B'.data L' y := by
   have h := p.corresponds hn hD delayed ha hb hi
@@ -756,18 +650,12 @@ theorem Sample.payload : B'.data L x = B'.data L' y := by
   exact h.region.eval (k := 0) (by omega) h.root h.at_root hu hv (L.seat x) (L'.seat y) w w
     (fun i j he t => congrArg (fun s => w s t) (h.seat he))
 
-variable (M : Template.Meter)
-variable {g g' : (Child.Graph m d).obj}
-variable (hs : B'.Ready L g.1)
-variable (ht : B'.Ready L' g'.1)
-variable (blk : L.block = (cellIndex a).toEmbedding)
-variable (blk' : L'.block = (cellIndex a).toEmbedding)
-variable (parent : B m → B A.scheme.m)
+variable (M : Template.Meter) {g g' : (Child.Graph m d).obj}
+  (hs : B'.Ready L g.1) (ht : B'.Ready L' g'.1)
+  (blk : L.block = (cellIndex a).toEmbedding) (blk' : L'.block = (cellIndex a).toEmbedding)
+  (parent : B m → B A.scheme.m)
 local notation "E" => A.resetTarget B' M m d a
-include hs
-include ht
-include blk
-include blk'
+include hs ht blk blk'
 
 theorem Sample.cell :
     Tile.part A E (emitted M L g parent) (L.host (x).2) (cellIndex a σ) =

@@ -1,13 +1,10 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Semiring
-import OAIMin.LinearAlgebra.MatrixExponent.Valued.Restriction
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Transport
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Basic.Real.Basic
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Rank
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Wire
+import OAIMin.LinearAlgebra.MatrixExponent.Valued.Restriction
+import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Transport
 
 /-!
 # Grouping local coordinates by a map of sites
@@ -19,12 +16,7 @@ The ordinary restriction statements specialize to the full field.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Raw
 
-variable {K S T : Type}
-variable [Field K]
-variable [Fintype S]
-variable [Fintype T]
-variable [DecidableEq S]
-variable [DecidableEq T]
+variable {K S T : Type} [Field K] [Fintype S] [Fintype T] [DecidableEq S] [DecidableEq T]
 
 abbrev Fiber (f : T → S) (s : S) := {t // f t = s}
 
@@ -171,12 +163,7 @@ end OAI.LinearAlgebra.MatrixExponent.Spectral.Raw
 
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
 
-variable {K S T : Type}
-variable [Field K]
-variable [Fintype S]
-variable [Fintype T]
-variable [DecidableEq S]
-variable [DecidableEq T]
+variable {K S T : Type} [Field K] [Fintype S] [Fintype T] [DecidableEq S] [DecidableEq T]
 
 def group (f : T → S) (hf : Function.Surjective f) : Tensor K T →+* Tensor K S where
   toFun := Quotient.map (Raw.group f) fun _ _ h => ⟨h.1.group f, h.2.group f⟩
@@ -226,8 +213,7 @@ private theorem sum_flip (J : Finset (Fin n)) (f : Cube n → ℝ) :
     ∑ x, f (flip J x) = ∑ x, f x :=
   Equiv.sum_comp (⟨flip J, flip J, flip_flip J, flip_flip J⟩ : Equiv.Perm (Cube n)) f
 
-variable (d : Cube n → Cube n → ℝ)
-variable {κ : ℝ}
+variable (d : Cube n → Cube n → ℝ) {κ : ℝ}
 variable (hs : ∀ a b c e, (d a c) ^ 2 + (d b e) ^ 2 ≤
   κ * ((d a b) ^ 2 + (d b c) ^ 2 + (d c e) ^ 2 + (d e a) ^ 2))
 
@@ -281,13 +267,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral.Tensor
 
-variable (K : Type)
-variable [Field K]
-variable {S I : Type}
-variable [Fintype S]
-variable [DecidableEq S]
-variable [Nonempty S]
-variable [Fintype I]
+variable (K : Type) [Field K] {S I : Type} [Fintype S] [DecidableEq S] [Nonempty S] [Fintype I]
 
 theorem connected (A B : I → S)
     (h : ∀ U : Finset S, U.Nonempty → U ≠ Finset.univ → ∃ i, A i ∈ U ∧ B i ∉ U) :
@@ -351,12 +331,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral
 
-variable {K S T : Type}
-variable [Field K]
-variable [Fintype S]
-variable [Fintype T]
-variable [DecidableEq S]
-variable [DecidableEq T]
+variable {K S T : Type} [Field K] [Fintype S] [Fintype T] [DecidableEq S] [DecidableEq T]
 
 namespace Raw
 
@@ -407,9 +382,6 @@ theorem group_shared (f : T → S) (U : Finset T) (n : ℕ) :
 
 end Raw
 
-namespace Tensor
-
-end Tensor
 end OAI.LinearAlgebra.MatrixExponent.Spectral
 end
 
@@ -423,14 +395,8 @@ and functorial. Additivity is only used for surjective site maps.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral
 
-variable {K S T R : Type}
-variable [Field K]
-variable [Fintype S]
-variable [Fintype T]
-variable [Fintype R]
-variable [DecidableEq S]
-variable [DecidableEq T]
-variable [DecidableEq R]
+variable {K S T R : Type} [Field K] [Fintype S] [Fintype T] [Fintype R]
+  [DecidableEq S] [DecidableEq T] [DecidableEq R]
 
 namespace Raw
 

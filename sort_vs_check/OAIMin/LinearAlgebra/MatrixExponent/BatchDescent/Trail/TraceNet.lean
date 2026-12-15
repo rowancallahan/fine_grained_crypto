@@ -1,7 +1,3 @@
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Hop
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Length
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Observed
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Encoded
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Issue
 
@@ -15,14 +11,9 @@ All names can therefore be installed as fixed initial data.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
-open Assembly
-open Coloring
-open Packing
-open Classical
+open Assembly Coloring Packing Classical
 
-variable {F : Type}
-variable {x y : Wire}
-variable {a u d e m : ℕ}
+variable {F : Type} {x y : Wire} {a u d e m : ℕ}
 
 private theorem channel_names (G : Diagram F x y) (hG : G.Trivalent) (host : G.V ↪ B m) (hd : 3 ≤ d) :
     ∃ f : Stack.Outer x y ↪ B m × Fin d, ∀ i, (f i).1 = host (portEnd G i) := by
@@ -42,10 +33,8 @@ private theorem channel_names (G : Diagram F x y) (hG : G.Trivalent) (host : G.V
   change host (G.portEquiv.symm (boundaryEnd G i)).1 = _
   rw [← G.station_port, Equiv.apply_symm_apply, station_boundary]
 
-variable [Field F]
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {H : Diagram F (copies x (2 ^ a * u)) (copies y (2 ^ a * u))}
+variable [Field F] {S : Scheme F} {r : S.format.obj}
+    {H : Diagram F (copies x (2 ^ a * u)) (copies y (2 ^ a * u))}
 
 theorem initial (G : Diagram F x y) (hG : G.Trivalent) (p : S.Presentation r H)
     (host : G.V ↪ B S.m) (hu : 0 < u) (hd : 3 ≤ d)
@@ -88,21 +77,11 @@ half for the parent itself. An internal or absent span has no pointer.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Coloring
-open Packing
-open History
-open BatchDescent
+open Coloring Packing History BatchDescent
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k : ℕ}
-variable {B' : ℝ}
-variable (u : State S P a h z Δ D k B')
-variable {hle : Δ ≤ D}
-variable {Z : Scheme F}
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k : ℕ} {B' : ℝ}
+    (u : State S P a h z Δ D k B') {hle : Δ ≤ D} {Z : Scheme F}
 
 private def encodePointer (t : Option (B S.d) × B S.h × B S.e) : B (S.d + 1) × Trail.Stub S :=
   (Trail.hop S.d t.1, t.2.1, 0, t.2.2)
@@ -118,13 +97,9 @@ def pointerList (α : u.Assignment hle Z) (w : Site (u.G.V × Cell a) (h - a)) :
 def localPointers (α : u.Assignment hle Z) : (Format.vec Z.e (Trail.pointer S (S.d + 1))).obj :=
   Trail.point S ∘ u.pointerList α u.v
 
-variable {u}
-variable {v : State S P a h z Δ D k B'}
-variable {n : ℕ}
-variable {m' d' a' e' ℓ n' l s : ℕ}
-variable {Y : Format}
-variable {M : Menu F l s ℓ}
-variable {unpack : Y.obj → (History.code n' e' l s ℓ).obj}
+variable {u} {v : State S P a h z Δ D k B'} {n : ℕ}
+  {m' d' a' e' ℓ n' l s : ℕ} {Y : Format} {M : Menu F l s ℓ}
+  {unpack : Y.obj → (History.code n' e' l s ℓ).obj}
 
 private theorem pointer_same {i : u.localFaces} {j : v.localFaces}
     (hg : u.v.1.2 = v.v.1.2) (hk : u.p.block = v.p.block)
@@ -164,24 +139,12 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
 
-open Coloring
-open Packing
-open History
-open History.Subround
-open BatchDescent
+open Coloring Packing History History.Subround BatchDescent
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k : ℕ}
-variable {B' : ℝ}
-variable (u : State S P a h z Δ D k B')
-variable {hle : Δ ≤ D}
-variable {Z : Scheme F}
-variable (α : u.Assignment hle Z)
-variable (parent : B Z.m → B S.m)
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k : ℕ} {B' : ℝ}
+    (u : State S P a h z Δ D k B') {hle : Δ ≤ D} {Z : Scheme F}
+    (α : u.Assignment hle Z) (parent : B Z.m → B S.m)
 
 def subround : Trail.Move S Z (S.d + 1) where
   nav := Trail.subroundNav (U := Z) parent u.r
@@ -293,24 +256,13 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
-open Assembly
-open Coloring
-open Packing
-open Classical
+open Assembly Coloring Packing Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {D : Dimensions}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {a K : ℕ}
-variable {G : Diagram F x y}
-variable {Q : HostNet F (Stack.fringe (copies x D.copies) (copies y D.copies)) a D.z}
-variable {p : S.Posting r Q}
-variable {name : Stack.Outer x y ↪ (Fin D.e → Bool)}
-variable {rec : Record S D.h D.d D.e}
-variable {lane : B S.m → Stack.Outer x y → Fin D.d}
+variable {F : Type} [Field F] {x y : Wire} {D : Dimensions} {S : Scheme F}
+  {r : S.format.obj} {a K : ℕ} {G : Diagram F x y}
+  {Q : HostNet F (Stack.fringe (copies x D.copies) (copies y D.copies)) a D.z}
+  {p : S.Posting r Q} {name : Stack.Outer x y ↪ (Fin D.e → Bool)}
+  {rec : Record S D.h D.d D.e} {lane : B S.m → Stack.Outer x y → Fin D.d}
 
 theorem Marked.strips (h : Marked p.toPresentation name rec lane) : Strips (Exterior.ports p) := by
   rintro ⟨⟨i, s⟩, j⟩
@@ -349,22 +301,12 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
-open Assembly
-open Coloring
-open Packing
-open Classical
-open Finset
+open Assembly Coloring Packing Classical Finset
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {h u a z K k : ℕ}
-variable {G : Diagram F x y}
-variable {Q : HostNet F (Stack.fringe (copies x (2 ^ h * u)) (copies y (2 ^ h * u))) a z}
-variable (p : S.Posting r Q)
-variable (L : Stack.Holders G Q K)
+variable {F : Type} [Field F] {x y : Wire} {S : Scheme F} {r : S.format.obj}
+  {h u a z K k : ℕ} {G : Diagram F x y}
+  {Q : HostNet F (Stack.fringe (copies x (2 ^ h * u)) (copies y (2 ^ h * u))) a z}
+  (p : S.Posting r Q) (L : Stack.Holders G Q K)
 
 theorem owners (i : Stack.Outer x y) (s : Cell h) (t : Fin u) :
     (p.toPresentation.boundary (Stack.bit h u x y ((s, t), i))).val.1.1.1 = p.host (L.core i s) := by
@@ -399,17 +341,9 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
 
-open Assembly
-open Coloring
-open Classical
-variable {F : Type}
-variable [Field F]
-variable {D : Dimensions}
-variable {S : Scheme F}
-variable {x y : Wire}
-variable {G : Diagram F x y}
-variable (t : Assignment D S G)
-variable (hw : t.Fits)
+open Assembly Coloring Classical
+variable {F : Type} [Field F] {D : Dimensions} {S : Scheme F} {x y : Wire}
+  {G : Diagram F x y} (t : Assignment D S G) (hw : t.Fits)
 
 private def unitAt (a : Stack.Outer x y) (s : Packing.Cell D.h) (b : Fin D.b) :=
   t.pieces.equiv.symm (t.endpoint a s b)
@@ -437,9 +371,8 @@ private theorem unitAt_surj (q : units S t.rows D.z) (he : S.peer t.rows (unitSp
   rw [unitAt_pin] at hh
   exact ⟨j, s, b, congrArg Prod.fst ((join S t.rows D.z t.pieces.uniform).injective hh)⟩
 
-variable (name : Stack.Outer x y ↪ (D.Names → Bool))
-variable (data : Record S D.h D.d D.e)
-variable (ht : Marked t.post.toPresentation name data t.lane)
+variable (name : Stack.Outer x y ↪ (D.Names → Bool)) (data : Record S D.h D.d D.e)
+  (ht : Marked t.post.toPresentation name data t.lane)
 
 include ht in
 private theorem unitAt_mark (a : Stack.Outer x y) (s : Packing.Cell D.h) (b : Fin D.b) :
@@ -571,39 +504,21 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
-open History
-open State.Board
-open BatchDescent
+open Coloring Packing History State.Board BatchDescent
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable (D : Template F)
-variable (a : ℕ)
+variable {F : Type} [Field F] (D : Template F) (a : ℕ)
 
 def parent (x : B (D.size a)) := (Match.rowIndex D.scheme.m (D.scheme.h - a + 1) x).1
 
 abbrev Pointers (e : ℕ) := Format.vec 0 (.vec e (Trail.pointer D.scheme (D.scheme.d + 1)))
 
 namespace Branch
-variable {D a}
-variable {P : Gadget F}
-variable {ha : a ≤ D.scheme.h}
-variable {b k : ℕ}
-variable {cost : ℝ}
-variable {Δ C z : ℕ}
-variable {σ : ℝ}
-variable {hu : 0 < P.b * z}
-variable {hz : 0 < z}
-variable {e : ℕ}
-variable (t : D.Branch P a ha b k cost Δ C z σ hu)
-variable (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b)
-variable (hc : Δ ≤ C)
-variable (M : Book D.scheme P z hz)
-variable (room : (t.state hb).Room e)
-variable (cap : ℕ)
+variable {D a} {P : Gadget F} {ha : a ≤ D.scheme.h}
+    {b k : ℕ} {cost : ℝ} {Δ C z : ℕ} {σ : ℝ} {hu : 0 < P.b * z} {hz : 0 < z} {e : ℕ}
+    (t : D.Branch P a ha b k cost Δ C z σ hu)
+    (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b) (hc : Δ ≤ C)
+    (M : Book D.scheme P z hz) (room : (t.state hb).Room e) (cap : ℕ)
 
 abbrev move := (t.state hb).subround (t.assign hb hc M room cap) (D.parent a)
 
@@ -624,10 +539,8 @@ theorem commands_vacant (i : B (D.size a)) (j : B a) (hi : D.childLive a t.r i =
   exact (t.state hb).subround_vacant (t.assign hb hc M room cap) (D.parent a) (i, j, 0)
     (fun h => Bool.noConfusion (hi.symm.trans (hv.mpr h)))
 
-variable {t hb hc M cap}
-variable {s : D.Branch P a ha b k cost Δ C z σ hu}
-variable {rs : (s.state hb).Room e}
-variable {rt : (t.state hb).Room e}
+variable {t hb hc M cap} {s : D.Branch P a ha b k cost Δ C z σ hu}
+    {rs : (s.state hb).Room e} {rt : (t.state hb).Room e}
 
 theorem commands_eq (hs : s.Ready hb hc M rs cap) (ht : t.Ready hb hc M rt cap)
     {v : Site (s.G.V × Cell a) (D.scheme.h - a)} {w : Site (t.G.V × Cell a) (D.scheme.h - a)}
@@ -653,34 +566,15 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
-open History
-open Window
-open BatchDescent
+open Coloring Packing History Window BatchDescent
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable (D : Template F)
-variable {P : Gadget F}
-variable {a : ℕ}
-variable {ha : a ≤ D.scheme.h}
-variable {b k : ℕ}
-variable {cost : ℝ}
-variable {Δ C z : ℕ}
-variable {σ : ℝ}
-variable {hu : 0 < P.b * z}
-variable {hz : 0 < z}
-variable {e : ℕ}
-variable (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b)
-variable (hc : Δ ≤ C)
-variable (M : Book D.scheme P z hz)
-variable (cap : ℕ)
-variable (K : Meter)
-variable {I : Type*}
-variable (t : I → D.Branch P a ha b k cost Δ C z σ hu)
-variable (room : ∀ i, ((t i).state hb).Room e)
+variable {F : Type} [Field F] (D : Template F) {P : Gadget F} {a : ℕ} {ha : a ≤ D.scheme.h}
+    {b k : ℕ} {cost : ℝ} {Δ C z : ℕ} {σ : ℝ} {hu : 0 < P.b * z} {hz : 0 < z} {e : ℕ}
+    (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b) (hc : Δ ≤ C)
+    (M : Book D.scheme P z hz) (cap : ℕ) (K : Meter) {I : Type*}
+    (t : I → D.Branch P a ha b k cost Δ C z σ hu)
+    (room : ∀ i, ((t i).state hb).Room e)
 
 local notation "Y" => D.after a Δ C M e cap K
 local notation "W" => D.Pointers e

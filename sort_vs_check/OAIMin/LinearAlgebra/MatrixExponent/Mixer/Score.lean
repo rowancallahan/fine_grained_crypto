@@ -1,4 +1,3 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Occupancy
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
 import OAIMin.LinearAlgebra.MatrixExponent.Packing.BadBases
@@ -14,12 +13,9 @@ use commutative ring operations, including in characteristic two.
 -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Mixer
-open Packing
-open Finset
+open Packing Finset
 
-variable {K : Type}
-variable [CommRing K]
-variable {h : ℕ}
+variable {K : Type} [CommRing K] {h : ℕ}
 
 def slice (i : ZMod 2) (f : Cell (h + 1) → K) (x : Cell h) := f (Fin.cons i x)
 
@@ -135,15 +131,13 @@ and contacts are formed from their autocorrelations.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Mixer
-open Packing
-open Finset
+open Packing Finset
 open scoped Classical
 
 abbrev Perm (h : ℕ) := Cell h ≃ₗ[ZMod 2] Cell h
 abbrev Coeff (h : ℕ) := Fin (h + 1) → Cell h → ℝ
 
-variable {h : ℕ}
-variable (p : Perm h)
+variable {h : ℕ} (p : Perm h)
 
 def eval : Coeff h →ₗ[ℝ] ℝ where
   toFun f := ∑ i : Fin (h + 1), ∑ z, if ancestor i.is_le (p z) = 0 then f i z else 0
@@ -197,14 +191,8 @@ private theorem estimate_diff (q : Perm h) (l : Cell h → ℝ) (k b j : ℕ) :
     ring
   · simp [load, hi]
 
-variable {V A : Type}
-variable [Fintype V]
-variable [Fintype A]
-variable (base : V → ℕ)
-variable (depth : A → ℕ)
-variable (l : V → Cell h → ℝ)
-variable (y : A → Cell h → ℝ)
-variable (g : ℝ)
+variable {V A : Type} [Fintype V] [Fintype A]
+  (base : V → ℕ) (depth : A → ℕ) (l : V → Cell h → ℝ) (y : A → Cell h → ℝ) (g : ℝ)
 
 def coefficients : Coeff h :=
   3 • (∑ v, ∑ j ∈ range (h + 1), (2 * resetWeight j) • atDepth (l v) (base v + j)) +
@@ -283,10 +271,7 @@ private theorem read_both (g : Val (.pair a a) → Val (.pair a a)) (h : ℕ)
   | zero => rfl
   | succ h ih => simp only [read, both]; split_ifs <;> exact ih _ _
 
-variable {K F : Type}
-variable [CommRing K]
-variable [Field F]
-variable (e : Val a ≃ K)
+variable {K F : Type} [CommRing K] [Field F] (e : Val a ≃ K)
 
 def step (p : Val (.pair a a)) : Val (.pair a a) :=
   (e.symm (e p.1 + e p.2), e.symm (e p.1 - e p.2))
@@ -323,8 +308,7 @@ theorem view_correlation (h : ℕ) (x : Val (tree h a)) :
     simp [view, read_rows, square]
   rw [correlation, view_butterfly, sq, view_butterfly, autocorrelation]
 
-variable {u m : ℕ}
-variable {L : Set (Table F)}
+variable {u m : ℕ} {L : Set (Table F)}
 
 private theorem net_rows {s : Val a → Val a} (hs : DWide F u L a a s m) (h : ℕ) :
     DWide F u L (tree h a) (tree h a) (rows s h) (2 ^ h * m) := by
@@ -394,8 +378,7 @@ recovered even though some intermediate operations may wrap.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Mixer
 
-open Packing
-open Finset
+open Packing Finset
 
 def wordCode (n : ℕ) : Val (word n) ≃ ZMod (2 ^ n) :=
   Fintype.equivOfCardEq (by

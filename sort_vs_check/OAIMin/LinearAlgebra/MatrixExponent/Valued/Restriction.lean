@@ -1,5 +1,5 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Semiring
 import Mathlib.Algebra.Ring.Subring.Basic
+import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Semiring
 
 /-!
 # Restrictions with entries in a subring
@@ -12,10 +12,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Valued
 open Spectral
 
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
-variable (O : Subring K)
+variable {K S : Type} [Field K] [Fintype S] (O : Subring K)
 variable {A B C D : Raw K S}
 
 def Restricts (A B : Raw K S) : Prop :=

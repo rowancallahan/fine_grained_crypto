@@ -1,10 +1,4 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Add
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Shift
 import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Matching
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.VectorSort
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Compute
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.FieldLift
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Select
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
 import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Route.Packets
 
@@ -12,8 +6,7 @@ section
 /-! # An exact binary reduction with one additional carry bit per level -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-open Coloring
-open Finset
+open Coloring Finset
 
 def total (h k : ℕ) (x : B h → B k) : B (k + h) :=
   ⟨∑ i, (x i).val, by
@@ -23,8 +16,7 @@ def total (h k : ℕ) (x : B h → B k) : B (k + h) :=
 private def plus (k : ℕ) (x : B k × B k) : B (k + 1) :=
   ⟨x.1.val + x.2.val, by have := x.1.isLt; have := x.2.isLt; rw [pow_succ]; omega⟩
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 private theorem plus_net (k : ℕ) :
     Circuit F (.pair (.addr k) (.addr k)) (.addr (k + 1)) (plus k) (20000 * (k + 2)) := by
@@ -91,8 +83,7 @@ Sort with a deterministic tie break by candidate number.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-open Coloring
-open Finset
+open Coloring Finset
 open scoped Classical
 
 variable {h k d : ℕ}
@@ -126,8 +117,7 @@ theorem elect_max (x : B k → B h → B d) (j : B k) :
   rw [show rankAt _ y = j from (permutation y _).apply_symm_apply j] at hx
   exact hx
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 private theorem cheap_rankAt (k d : ℕ) (i : B k) :
     Cheap F k (k + d) (.vec k (.addr d)) (.addr k) (rankAt i) 42 := by
@@ -176,15 +166,9 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly
 open Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {I : Type*}
-variable {A D : Format}
-variable {u m d h : ℕ}
-variable {L : Set (Table F)}
+variable {F : Type} [Field F] {I : Type*} {A D : Format} {u m d h : ℕ} {L : Set (Table F)}
 
-variable (f : A.obj → D.obj)
-variable (g : A.obj → F)
+variable (f : A.obj → D.obj) (g : A.obj → F)
 
 def Fmt.update (x : (Fmt.rows m d h A).obj) : (Fmt.rows m d h D).obj :=
   fun i => ((x i).1, fun j => f ((x i).2 j))
@@ -221,15 +205,13 @@ only on the size of the profile dictionary.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Side
 
-open Coloring
-open Finset
+open Coloring Finset
 open scoped Classical
 
 abbrev Entry (a : ℕ) := Format.pair .bit (.addr a)
 abbrev Input (n a : ℕ) := Format.vec n (Entry a)
 
-variable {a n t : ℕ}
-variable (profile : B a → Fin 8 → ℕ)
+variable {a n t : ℕ} (profile : B a → Fin 8 → ℕ)
 
 def value (col : Bool) (q : (Entry a).obj) :=
   if q.1 then Packing.profileScore col (profile q.2) else 0
@@ -325,17 +307,11 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Side
 
 open Coloring
 
-abbrev Tagged (d h e k ℓ a : ℕ) := Format.pair (Match.Input d h e k ℓ) (.vec (h + e) (.addr a))
-
 variable {m d h e k ℓ n a t : ℕ}
 
 def clean (x : (Entry a).obj) : (Entry a).obj := (x.1, if x.1 then x.2 else 0)
 
-def collect (x : (Tagged d h e k ℓ a).obj) : (Input (h + e) a).obj :=
-  fun i => clean ((Match.rows x.1).control.1 i, x.2 i)
-
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 end OAI.LinearAlgebra.MatrixExponent.Assembly.Side
 end
@@ -363,8 +339,7 @@ theorem pick_marked (x : B e → Bool) (h : ∃ i, x i = true) : x (pick x) = tr
   cases h : x (σ 0) <;> simp [h] at he ⊢
   exact absurd he (by decide)
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 noncomputable def sampleRow (x : B (h + e) → Bool) (i : B h) :=
   (rowIndex h e).symm (i, pick (fun j => x ((rowIndex h e).symm (i, j))))
@@ -386,9 +361,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Match
 
-open Coloring
-open Control
-open Transcript.Messages
+open Coloring Control Transcript.Messages
 
 private theorem append_value (a b : ℕ) (x : Val (word a)) (y : Val (word b)) :
     Lookup.value (a + b) (appendWord a b y x) = Lookup.value b y + 2 ^ b * Lookup.value a x := by
@@ -436,9 +409,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
 open Coloring
 
-variable (F : Type)
-variable [Field F]
-variable {m d q t : ℕ}
+variable (F : Type) [Field F] {m d q t : ℕ}
 
 theorem width (hm : m ≤ t) (hd : 2 ^ d ≤ t) :
     (Rows m d).width ≤ 2 ^ m * (100 + t) ^ 2 := by
@@ -543,13 +514,8 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
 open Coloring
 
-variable {F : Type}
-variable [Field F]
-variable {I : Type*}
-variable {A : Format}
-variable {u m d h v n : ℕ}
-variable {L : Set (Table F)}
-variable (r : ℕ)
+variable {F : Type} [Field F] {I : Type*} {A : Format} {u m d h v n : ℕ}
+  {L : Set (Table F)} (r : ℕ)
 
 local notation "q" => ((d + 1) * r)
 local notation "Data" => (Format.vec h A)
@@ -583,8 +549,7 @@ def maskRows (u : B m → B q → B m) (g : B m → B d → B m) (x : B m)
 
 def mask (r : ℕ) (g : B m → B d → B m) := maskRows (expand r g) g
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 theorem cheap_maskRows (hm : m ≤ t) (hq : 2 ^ q ≤ t) (hd : 2 ^ d ≤ t) :
     Cheap F m t (.pair (Rows m q) (Rows m d)) (Mask m q d)
@@ -644,17 +609,3 @@ are temporary; only the output records and original host graph
 are carried across the stage boundary.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-open Coloring
-open scoped Classical
-
-variable {F : Type}
-variable [Field F]
-variable {I : Type*}
-variable {A C D : Format}
-variable {m d h u r t v n v' n' : ℕ}
-variable {L : Set (Table F)}
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly
-end

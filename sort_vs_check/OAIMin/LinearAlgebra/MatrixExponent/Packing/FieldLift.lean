@@ -1,10 +1,3 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.ResetLocation
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Suffix
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Occupancy
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Projection
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Path
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Frame
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Replacement
 import OAIMin.LinearAlgebra.MatrixExponent.Packing.HostReset
 
 /-!
@@ -19,23 +12,15 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {V : Type}
-variable [Fintype V]
-variable {h : ℕ}
+variable {V : Type} [Fintype V] {h : ℕ}
 
 namespace Grouping
-variable {N C : V → Finset V}
-variable {Δ D k : ℕ}
-variable {B : ℝ}
-variable {l : V → Cell h → ℝ}
-variable (g : Grouping N C Δ D k B l)
+variable {N C : V → Finset V} {Δ D k : ℕ} {B : ℝ} {l : V → Cell h → ℝ}
+  (g : Grouping N C Δ D k B l)
 
 local instance : DecidableEq g.Colony := Classical.typeDecidableEq _
 
-variable {E : Type}
-variable [Fintype E]
-variable (src dst : E → V)
-variable (ix : E → Cell h)
+variable {E : Type} [Fintype E] (src dst : E → V) (ix : E → Cell h)
 
 theorem outgoing (u : ℝ) (hu : 0 ≤ u)
     (hs : ∀ v x, u * (univ.filter fun e => src e = v ∧ ix e = x).card ≤ l v x)
@@ -116,26 +101,19 @@ disjoint sets of original wires.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing
-open Finset
-open Spectral.Tensor
+open Finset Spectral.Tensor
 open scoped Classical
 
-variable {V E : Type}
-variable [Fintype E]
+variable {V E : Type} [Fintype E]
 
 private def weight (v x : V) : ℕ := if x = v then 1 else 0
 
 namespace Grouping
 
-variable [Fintype V]
-variable {N C : V → Finset V}
-variable {Δ D h k : ℕ}
-variable {B : ℝ}
-variable {l : V → Cell h → ℝ}
-variable (g : Grouping N C Δ D k B l)
-variable {src dst : E → V}
-variable {ix : E → Cell h}
-variable (m : Matching (g.ends src ix) (g.ends dst ix) ix)
+variable [Fintype V] {N C : V → Finset V} {Δ D h k : ℕ}
+  {B : ℝ} {l : V → Cell h → ℝ} (g : Grouping N C Δ D k B l)
+  {src dst : E → V} {ix : E → Cell h}
+  (m : Matching (g.ends src ix) (g.ends dst ix) ix)
 
 def oldContact (col : Bool) (e : E) :=
   (g.route m col (src e) (ix e), g.route m col (dst e) (ix e))
@@ -256,17 +234,10 @@ private theorem side_bound {I : Type} [Fintype I] (f : I → Fin 8 → ℕ) :
 
 namespace Grouping
 
-variable {V E : Type}
-variable [Fintype V]
-variable [Fintype E]
-variable {N C : V → Finset V}
-variable {Δ D h k : ℕ}
-variable {B : ℝ}
-variable {l : V → Cell h → ℝ}
-variable (g : Grouping N C Δ D k B l)
-variable {src dst : E → V}
-variable {ix : E → Cell h}
-variable (m : Matching (g.ends src ix) (g.ends dst ix) ix)
+variable {V E : Type} [Fintype V] [Fintype E] {N C : V → Finset V} {Δ D h k : ℕ}
+  {B : ℝ} {l : V → Cell h → ℝ} (g : Grouping N C Δ D k B l)
+  {src dst : E → V} {ix : E → Cell h}
+  (m : Matching (g.ends src ix) (g.ends dst ix) ix)
 
 theorem cross_side (b : ℕ) (f : m.items → Fin 8 → ℕ) (hf : ∀ e, ∑ j, f e j < 4 * b) :
     2 * Fintype.card {e : m.replaced b f //
@@ -319,21 +290,12 @@ row or column contractions can be made after expanding this identity.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing
-open Spectral
-open Spectral.Tensor
-open Classical
+open Spectral Spectral.Tensor Classical
 
-variable {V E : Type}
-variable [Fintype V]
-variable [Fintype E]
-variable {N C : V → Finset V}
-variable {Δ D h k : ℕ}
-variable {B : ℝ}
-variable {l : V → Cell h → ℝ}
-variable (g : Grouping N C Δ D k B l)
-variable {src dst : E → V}
-variable {ix : E → Cell h}
-variable (m : Matching (g.ends src ix) (g.ends dst ix) ix)
+variable {V E : Type} [Fintype V] [Fintype E] {N C : V → Finset V} {Δ D h k : ℕ}
+  {B : ℝ} {l : V → Cell h → ℝ} (g : Grouping N C Δ D k B l)
+  {src dst : E → V} {ix : E → Cell h}
+  (m : Matching (g.ends src ix) (g.ends dst ix) ix)
 
 namespace Grouping
 
@@ -416,8 +378,7 @@ exactly `z` bits and the sum of the diagrams is the unmodified tensor.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing
-open Spectral
-open Classical
+open Spectral Classical
 
 /-- Fixed independently of the subdivision width. -/
 structure Gadget (F : Type) [Field F] where
@@ -434,22 +395,11 @@ theorem gadget_exists (F : Type) [Field F] : Nonempty (Gadget F) :=
   let ⟨b, c, H, hb, hc, h⟩ := Tensor.six_packets F
   ⟨⟨b, c, H, hb, hc, h⟩⟩
 
-variable {F V E : Type}
-variable [Field F]
-variable [Fintype V]
-variable [Fintype E]
-variable {a b : Wire}
-variable {N C : V → Finset V}
-variable {Δ D h k : ℕ}
-variable {B : ℝ}
-variable {l : V → Cell h → ℝ}
-variable (g : Grouping N C Δ D k B l)
-variable {src dst : E → V}
-variable {ix : E → Cell h}
-variable (m : Matching (g.ends src ix) (g.ends dst ix) ix)
-variable (P : Gadget F)
-variable (G : Diagram F a b)
-variable (z : ℕ)
+variable {F V E : Type} [Field F] [Fintype V] [Fintype E] {a b : Wire}
+  {N C : V → Finset V} {Δ D h k : ℕ} {B : ℝ} {l : V → Cell h → ℝ}
+  (g : Grouping N C Δ D k B l) {src dst : E → V} {ix : E → Cell h}
+  (m : Matching (g.ends src ix) (g.ends dst ix) ix)
+  (P : Gadget F) (G : Diagram F a b) (z : ℕ)
 
 namespace Grouping
 
@@ -468,8 +418,7 @@ def ends' (i : g.Choice m P) (e : g.Survivors m P i) : Site V h × Site V h :=
   g.contact m (g.layout m P i) e.1
 
 variable {G z}
-variable (s : Bundles G src dst ix (P.b * z))
-variable (hz : 0 < z)
+variable (s : Bundles G src dst ix (P.b * z)) (hz : 0 < z)
 
 def assign (i : g.Choice m P) (v : G.V) :=
   g.route m (g.layout m P i) (s.place v).1 (s.place v).2
@@ -604,21 +553,11 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing.HostNet
 open Finset
 open scoped Classical
 
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h a z Δ D k : ℕ}
-variable {B : ℝ}
-variable {P : Gadget F}
-variable {G : HostNet F L h (P.b * z)}
-variable (s : G.Projection Δ D a)
-variable (g : Grouping G.N G.C Δ D k B G.load)
-variable (m : Matching (g.ends G.src G.ix) (g.ends G.dst G.ix) G.ix)
-variable (hz : 0 < z)
-variable (hle : Δ ≤ D)
-variable (i : g.Choice m P)
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T}
+  {h a z Δ D k : ℕ} {B : ℝ} {P : Gadget F} {G : HostNet F L h (P.b * z)}
+  (s : G.Projection Δ D a) (g : Grouping G.N G.C Δ D k B G.load)
+  (m : Matching (g.ends G.src G.ix) (g.ends G.dst G.ix) G.ix)
+  (hz : 0 < z) (hle : Δ ≤ D) (i : g.Choice m P)
 
 private theorem keep (col : Bool) (v : G.V) (t : Cell h) :
     s.frozen (s.place (g.route m col v t)).1 ↔ G.frozen v := by
@@ -766,12 +705,8 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing.HostNet
 open Finset
 open scoped Classical
 
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u z : ℕ}
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T}
+  {h u z : ℕ}
 
 omit [Field F] in
 theorem outgoing (G : HostNet F L h u) (v : G.V) (i : Cell h) :
@@ -895,8 +830,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open HostNet
 
-variable {F : Type}
-variable [Field F]
+variable {F : Type} [Field F]
 
 /-- Extend the local factors of a packet along a field homomorphism.
 The supply graph and selector set are unchanged. -/

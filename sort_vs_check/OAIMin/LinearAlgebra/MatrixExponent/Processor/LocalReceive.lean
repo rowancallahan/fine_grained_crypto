@@ -1,27 +1,14 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Processor.PacketNet
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.Guard
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Replay
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.Skip
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.Vector.Cases
 import OAIMin.LinearAlgebra.MatrixExponent.Processor.AddressSize
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.DispatchSize
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.TemplateSize
 
 /-! # Exact semantics of the worker's packet kernel -/
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.PacketKernel
 
-open Diagonal
-open Classical
-open Finset
-variable {F : Type}
-variable [Field F]
-variable {n h p w t r N d : ℕ}
-variable (A : Expansion F n h)
-variable {hn : 2 ≤ n}
-variable {R : A.Report r d}
-variable {c : Class r}
+open Diagonal Classical Finset
+variable {F : Type} [Field F] {n h p w t r N d : ℕ} (A : Expansion F n h)
+  {hn : 2 ≤ n} {R : A.Report r d} {c : Class r}
 
 def agrees (e : MemberOrder A hn R c p) (mode : Mode) (x : Inputs A p w t → Bool)
     (z : A.Alphabet hn N R c) : Prop :=
@@ -90,16 +77,9 @@ fixed-width encoding in the private positions.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.PacketKernel
 
-open Diagonal
-open Classical
-open Install
-variable {F : Type}
-variable [Field F]
-variable {n h r d N p w t : ℕ}
-variable (A : Expansion F n h)
-variable {hn : 2 ≤ n}
-variable {R : A.Report r d}
-variable {c : Class r}
+open Diagonal Classical Install
+variable {F : Type} [Field F] {n h r d N p w t : ℕ} (A : Expansion F n h)
+  {hn : 2 ≤ n} {R : A.Report r d} {c : Class r}
 
 abbrev Given (p w t : ℕ) :=
   (Fin p × Bool × Spectral.Cube n × Fin h) ⊕ (A.I × Fin w) ⊕ PackCode.Index t
@@ -179,17 +159,9 @@ the remaining rows of the fixed layout may be filled with zeros.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.PacketKernel
 
-open Finset
-open Diagonal
-open Classical
-variable {F : Type}
-variable [Field F]
-variable {n h r d p w t : ℕ}
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
-variable (N : ℕ)
-variable (R : A.Report r d)
-variable (u : Worker r)
+open Finset Diagonal Classical
+variable {F : Type} [Field F] {n h r d p w t : ℕ} (A : Expansion F n h)
+  (hn : 2 ≤ n) (N : ℕ) (R : A.Report r d) (u : Worker r)
 
 abbrev Incident :=
   {c : Class r // A.src hn N R (.inr c) = u ∨ A.dst hn N R (.inr c) = u}
@@ -316,13 +288,8 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Vector.packed
 
-open Coloring
-open Diagonal.Links
-variable {F S I : Type}
-variable [Field F]
-variable [Fintype I]
-variable {w R N c : ℕ}
-variable {inp : S → I → Bool}
+open Coloring Diagonal.Links
+variable {F S I : Type} [Field F] [Fintype I] {w R N c : ℕ} {inp : S → I → Bool}
 
 private def test (u low sender relay mate idx limit here there : ℕ) :=
   let off := if u = low then (if here = 0 then 1 else 0) else 1
@@ -429,18 +396,10 @@ of the report.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
 
-open Classical
-open Diagonal
-open Install
-open Coloring
-variable {F S I : Type}
-variable [Field F]
-variable [Fintype I]
-variable {N l n h r d w : ℕ}
-variable [LinearOrder (Name n r)]
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
-variable (fa : Machine.Ports N l l → Label n r)
+open Classical Diagonal Install Coloring
+variable {F S I : Type} [Field F] [Fintype I] {N l n h r d w : ℕ}
+  [LinearOrder (Name n r)] (A : Expansion F n h) (hn : 2 ≤ n)
+  (fa : Machine.Ports N l l → Label n r)
 
 /-- Bounds with slack so all addresses in the table fit in a register. -/
 structure Limits (A : Expansion F n h) (N r d w : ℕ) : Prop where
@@ -480,12 +439,8 @@ theorem packed_lengths (hw : Limits A N r d w) (hi : Fintype.card I ≤ 2 ^ w)
   rw [he, hc]
   rfl
 
-variable [Fintype F]
-variable {t B : ℕ}
-variable {P : Processor.Format N l t n r h}
-variable {M : Bank (Fin n)}
-variable {A hn}
-variable (C : Controller P A hn M B)
+variable [Fintype F] {t B : ℕ} {P : Processor.Format N l t n r h}
+  {M : Bank (Fin n)} {A hn} (C : Controller P A hn M B)
 
 namespace Controller
 
@@ -502,15 +457,10 @@ theorem pairSum (R : P.Reports A hn B) (u : Fin (3 * r)) :
   Encoded.count_bound _ _ _
     (A.extra_bound hn N R.1 (Worker.index r) R.2.2 _ _ (C.pins R.1)) u
 
-variable [NeZero (3 * r)]
-variable (hw : Limits A N r (B * P.count) w)
-variable (hi : Fintype.card I ≤ 2 ^ w)
-variable (inp : S → I → Bool)
-variable (idx : A.CountBit r (B * P.count) → I)
-variable (rep : S → P.Reports A hn B)
-variable (i : Fin n)
-variable (hc : ∀ s, (rep s).1.1 = i)
-variable (he : ∀ s, inp s ∘ idx = A.countBits (rep s).1)
+variable [NeZero (3 * r)] (hw : Limits A N r (B * P.count) w) (hi : Fintype.card I ≤ 2 ^ w)
+  (inp : S → I → Bool) (idx : A.CountBit r (B * P.count) → I)
+  (rep : S → P.Reports A hn B) (i : Fin n)
+  (hc : ∀ s, (rep s).1.1 = i) (he : ∀ s, inp s ∘ idx = A.countBits (rep s).1)
 
 omit [Fintype F] in
 include hw hi hc he in
@@ -545,18 +495,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
-open Classical
-open Diagonal
-open Install
+open Classical Diagonal Install
 
-variable {F S I : Type}
-variable [Field F]
-variable [Fintype I]
-variable {N l n h r d w : ℕ}
-variable [LinearOrder (Name n r)]
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
-variable (fa : Machine.Ports N l l → Label n r)
+variable {F S I : Type} [Field F] [Fintype I] {N l n h r d w : ℕ}
+  [LinearOrder (Name n r)] (A : Expansion F n h) (hn : 2 ≤ n)
+  (fa : Machine.Ports N l l → Label n r)
 
 include fa in
 theorem packed_observe (hw : Limits A N r d w) (hi : Fintype.card I ≤ 2 ^ w)
@@ -602,19 +545,10 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Controller
 
-open Diagonal
-open Install
-open Classical
-open OAI.LinearAlgebra.MatrixExponent.Processor.Vector
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {N l d B n r h w : ℕ}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable {P : Format N l d n r h}
-variable {M : Bank (Fin n)}
-variable (C : Controller P A hn M B)
+open Diagonal Install Classical OAI.LinearAlgebra.MatrixExponent.Processor.Vector
+variable {F : Type} [Field F] [Fintype F] {N l d B n r h w : ℕ}
+  {A : Expansion F n h} {hn : 2 ≤ n} {P : Format N l d n r h} {M : Bank (Fin n)}
+  (C : Controller P A hn M B)
 
 structure Invocation (i : Fin n) where
   site : Fin (3 * r)
@@ -661,8 +595,7 @@ omit [Fintype F] in
 theorem pairSymm (R : P.Reports A hn B) (u v : Fin (3 * r)) : pairCount R u v = pairCount R v u :=
   Links.count_symm _ _ _ _
 
-variable [NeZero (3 * r)]
-variable [LinearOrder (Name n r)]
+variable [NeZero (3 * r)] [LinearOrder (Name n r)]
 
 def relay (s : Invocation (P := P) (A := A) (hn := hn) (M := M) (B := B) i) :=
   Links.valid (pairSymm s.report) (C.pairSum s.report) C.links s.site s.physical
@@ -696,18 +629,10 @@ bits and class symbols remain independent summation variables.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Controller
 
-open Classical
-open Diagonal
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {N l n d r h B : ℕ}
-variable {P : Format N l d n r h}
-variable {M : Bank (Fin n)}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable (C : Controller P A hn M B)
-variable {i : Fin n}
+open Classical Diagonal
+variable {F : Type} [Field F] [Fintype F] {N l n d r h B : ℕ}
+  {P : Format N l d n r h} {M : Bank (Fin n)} {A : Expansion F n h}
+  {hn : 2 ≤ n} (C : Controller P A hn M B) {i : Fin n}
 
 local notation "X" => Invocation (P := P) (A := A) (hn := hn) (M := M) (B := B) i
 
@@ -782,10 +707,7 @@ all three roles, regardless of the heavy set.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
 
-open Diagonal
-open Spectral
-open Classical
-open Finset
+open Diagonal Spectral Classical Finset
 abbrev SlotKey (n r : ℕ) := Template n r × Cube n × Bool
 
 namespace SlotKey
@@ -797,8 +719,7 @@ def atRow (k : SlotKey n r) (i : Fin t) (j : Fin h) : Position n r t h × Bool :
 
 def label (k : SlotKey n r) := corner k.1 (if k.2.2 then Cube.flip univ k.2.1 else k.2.1)
 
-variable (hn : 2 ≤ n)
-variable (i : Fin n)
+variable (hn : 2 ≤ n) (i : Fin n)
 
 def focus (u : Worker r) (k : SlotKey n r) : Fin r :=
   match u with
@@ -846,11 +767,7 @@ def enumerate (u : Worker r) : Fin (count n r) ≃ Visible hn i u :=
     rw [Fintype.card_fin, count, ← visible_uniform hn i u]
     exact Nat.mul_div_cancel _ (Layout.symbol u).pos)
 
-variable {F : Type}
-variable [Field F]
-variable (A : Expansion F n h)
-variable (N : ℕ)
-variable (R : A.Report r t)
+variable {F : Type} [Field F] (A : Expansion F n h) (N : ℕ) (R : A.Report r t)
 
 theorem visible_src (q : Position n r t h × Bool) :
     let u := A.src hn N R (.inl q)
@@ -877,19 +794,11 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Controller
 
-open Classical
-open Diagonal
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {N l n d r h B : ℕ}
-variable {P : Format N l d n r h}
-variable {M : Bank (Fin n)}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable (C : Controller P A hn M B)
-variable {i : Fin n}
-variable (s : Invocation (P := P) (A := A) (hn := hn) (M := M) (B := B) i)
+open Classical Diagonal
+variable {F : Type} [Field F] [Fintype F] {N l n d r h B : ℕ}
+  {P : Format N l d n r h} {M : Bank (Fin n)} {A : Expansion F n h}
+  {hn : 2 ≤ n} (C : Controller P A hn M B) {i : Fin n}
+  (s : Invocation (P := P) (A := A) (hn := hn) (M := M) (B := B) i)
 
 abbrev Received (v : Local s) :=
   Encoded.receives (source s) (target s) (A.ExtraSymbol hn N s.report.1) (width s)

@@ -1,10 +1,3 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.FieldLift
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Volumes
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Frame
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Boundary
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Mixer.Choice
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.VectorSort
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Follow
 
 /-!
@@ -19,11 +12,8 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing.HostNet
 open Finset
 open scoped Classical
 
-variable {F T : Type}
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h a u z Δ D k : ℕ}
-variable (G : HostNet F L h u)
+variable {F T : Type} {x y : Wire} {L : Fringe x y T} {h a u z Δ D k : ℕ}
+  (G : HostNet F L h u)
 
 def footprint (v : G.V × Cell h) := G.past v + G.tetherLoad v + degree G.pair v * u
 
@@ -66,17 +56,10 @@ theorem regroup_park (ha : a ≤ h) (v : G.V × Cell h) :
   simp [push]
   congr! 2
 
-variable [Field F]
-variable {B : ℝ}
-variable {P : Gadget F}
-variable {H : HostNet F L h (P.b * z)}
-variable (s : H.Projection Δ D a)
-variable (g : Grouping H.N H.C Δ D k B H.load)
-variable (m : Matching (g.ends H.src H.ix) (g.ends H.dst H.ix) H.ix)
-variable (hz : 0 < z)
-variable (hle : Δ ≤ D)
-variable (i : g.Choice m P)
-variable (v : Site H.V h)
+variable [Field F] {B : ℝ} {P : Gadget F} {H : HostNet F L h (P.b * z)}
+  (s : H.Projection Δ D a) (g : Grouping H.N H.C Δ D k B H.load)
+  (m : Matching (g.ends H.src H.ix) (g.ends H.dst H.ix) H.ix)
+  (hz : 0 < z) (hle : Δ ≤ D) (i : g.Choice m P) (v : Site H.V h)
 
 local notation "Q" => contracted s g m hz hle i
 local notation "f" => Function.uncurry (g.route m (g.layout m P i))
@@ -122,102 +105,15 @@ end
 
 /-! # Splitting the recorded charge into core arity and frozen weight -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Shows
-open Coloring
-open Packing
-open Rounds
-open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {u : ℕ}
-variable {D : Template F}
-variable {r : D.format.obj}
-variable {Q : LocalTerm F x y D.scheme.h u}
-variable (s : D.Shows r Q)
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Shows
-end
-
 /-! # The core encoded by a cut presentation -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Shows
-open Coloring
-open Packing
-open Rounds
-open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {u : ℕ}
-variable {D : Template F}
-variable {r : D.format.obj}
-variable {Q : LocalTerm F x y D.scheme.h u}
-variable (s : D.Shows r Q)
-variable (hu : 0 < u)
-variable (L : Fringe Q.freeze.x Q.freeze.y Q.freeze.Fixed)
-variable (hL : L.tensor = Q.freeze.border.tensor)
-variable (hc : L.charge = fun i => Q.charge i.val)
-
-local notation "G" => Q.frame.hostOf hu L hL s.packets
-local notation "Y" => D.cut u L.scale
-local notation "t" => D.remove u L.scale r
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Shows
-end
-
 /-! # Exterior payload height of a presented board -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
-open Coloring
-open scoped Classical
-
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {D : Template F}
-variable {r : D.format.obj}
-variable {P : Rounds.Board F a b D.scheme.h}
-variable (p : D.Presents r P)
-
-include p in
-/-- A host has at most one station in each block. Index an exterior bit
-by its block and its ordinal among all ports of that station. -/
-theorem fits {t : ℕ} (bound : ∀ v, P.diagram.arity v ≤ 2 ^ t) :
-    D.scheme.Fits r.1 (2 ^ D.scheme.m + wd a + wd b) (D.scheme.h + t) := by
-  refine p.pres.fits le_rfl fun i => ?_
-  let e := Equiv.ofBijective p.pres.toSeating.atPin p.pres.toSeating.atPin_bijective
-  let locate (q : D.scheme.fiber r.1 i) := e.symm q.val.val
-  have loc (q : D.scheme.fiber r.1 i) : (p.pres.vertex (locate q).1).1 = i :=
-    (congrArg (fun z => z.1.1.1) (e.apply_symm_apply q.val.val)).trans q.property
-  let rank (v : P.diagram.V) : P.diagram.Port v ↪ B t :=
-    Classical.choice (Function.Embedding.nonempty_of_card_le
-      (by simpa [Diagram.Port, Diagram.arity] using bound v))
-  let encode (q : Σ v, P.diagram.Port v) := ((p.pres.vertex q.1).2.1, rank q.1 q.2)
-  have eq_of_code (q s : Σ v, P.diagram.Port v)
-      (he : (p.pres.vertex q.1).1 = (p.pres.vertex s.1).1) (hh : encode q = encode s) : q = s := by
-    obtain ⟨v, k⟩ := q
-    obtain ⟨w, l⟩ := s
-    have hv : v = w := p.pres.vertex.injective (Prod.ext he
-      (Prod.ext (congrArg (fun z : B D.scheme.h × B t => z.1) hh) (by rw [p.vertex, p.vertex])))
-    subst w
-    exact congrArg (Sigma.mk v) ((rank v).injective (congrArg Prod.snd hh))
-  have hinj : Function.Injective (encode ∘ locate) := fun q s h =>
-    Subtype.ext (Subtype.ext (e.symm.injective (eq_of_code _ _ ((loc q).trans (loc s).symm) h)))
-  simpa [Scheme.load, pow_add] using Fintype.card_le_of_injective _ hinj
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
-end
 
 /-! # Encoding arity, parked charge, and accumulated history in one word -/
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
 structure Meter where
@@ -228,14 +124,8 @@ structure Meter where
   encode : ℕ → ℝ → ℕ → B count
 
 namespace Meter
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u : ℕ}
-variable (M : Meter)
-variable (H : HostNet F L h u)
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h u : ℕ}
+  (M : Meter) (H : HostNet F L h u)
 
 def read (w : H.V × Cell h) :=
   M.encode (H.tetherLoad w + Packing.degree H.pair w * u) (push H.park L.charge w) (H.past w)
@@ -252,8 +142,7 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Meter
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
 private abbrev words (n : ℕ) := B n × B n × B n
@@ -274,12 +163,8 @@ def bounded (n : ℕ) (scale rate : ℝ) : Meter where
   past i := ((pack n).symm i).2.2.val
   encode a p c := pack n (word n a, word n ⌊p⌋₊, word n c)
 
-variable {F T : Type}
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u : ℕ}
-variable (G : HostNet F L h u)
+variable {F T : Type} [Fintype T] {x y : Wire} {L : Fringe x y T} {h u : ℕ}
+  (G : HostNet F L h u)
 
 theorem bounded_valid (n : ℕ) (rate : ℝ) (hr : G.rate = rate)
     (hi : ∀ v, G.footprint v < 2 ^ n)
@@ -328,26 +213,18 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent
-open Assembly
-open Coloring
+open Assembly Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
+variable {F : Type} [Field F] {x y : Wire}
 
 namespace Assembly.Template
 variable (T : Template F)
 
 abbrev sweep : Template F := { T with scheme := T.scheme.sweep }
 
-variable {T}
-variable {Z : Type}
-variable [Fintype Z]
-variable {L : Packing.Fringe x y Z}
-variable {u : ℕ}
-variable {r : T.format.obj}
-variable {G : Packing.HostNet F L T.scheme.h u}
+variable {T} {Z : Type} [Fintype Z] {L : Packing.Fringe x y Z} {u : ℕ}
+  {r : T.format.obj} {G : Packing.HostNet F L T.scheme.h u}
 
 def Encodes.sweep (e : T.Encodes r G) : T.sweep.Encodes r G.sweep :=
   { e with post := e.post.sweep }
@@ -363,11 +240,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
 open Coloring
 
-variable {F : Type}
-variable [Field F]
-variable {u m n k : ℕ}
-variable {L : Set (Table F)}
-variable {A D E : Format}
+variable {F : Type} [Field F] {u m n k : ℕ} {L : Set (Table F)} {A D E : Format}
 
 theorem Map.pair {f : A.obj → D.obj} {g : A.obj → E.obj} (hu : 3 ≤ u)
     (hf : Map F u L A D f m) (hg : Map F u L A E g n) :
@@ -389,8 +262,7 @@ theorem Map.cheap {h b d : ℕ} {f : A.obj → D.obj} (hu : 3 ≤ u) (hf : Cheap
 
 namespace Template
 
-variable (D : Template F)
-variable (k : ℕ)
+variable (D : Template F) (k : ℕ)
 abbrev Depths := Mixing.Num D.scheme.m k
 abbrev Next := Mixing.Matrix D.scheme.m D.scheme.d k
 abbrev NetworkDepths := D.format.pair (D.Depths k)
@@ -424,9 +296,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Mix
 open Coloring
-variable {F : Type}
-variable (T : Template F)
-variable (k d : ℕ)
+variable {F : Type} (T : Template F) (k d : ℕ)
 local notation "m" => T.scheme.m
 local notation "h" => T.scheme.h
 local notation "b" => T.scheme.d
@@ -478,9 +348,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Mix
 open Coloring
-variable {F : Type}
-variable (T : Template F)
-variable (k d : ℕ)
+variable {F : Type} (T : Template F) (k d : ℕ)
 local notation "m" => T.scheme.m
 local notation "h" => T.scheme.h
 local notation "b" => T.scheme.d
@@ -535,10 +403,7 @@ theorem narrow {v : Table F} (hv : v ∈ keys T k d C) :
   · simp only [Mixing.graph, lookup, wd_word, Format.width_addr]; omega
   · exact (Mixing.rowKeys_arity _ _ hv).trans (Nat.le_add_left ..)
 
-variable {u : ℕ}
-variable {L : Set (Table F)}
-variable (ha : arity T k d ≤ u)
-variable (hl : (keys T k d C : Set _) ⊆ L)
+variable {u : ℕ} {L : Set (Table F)} (ha : arity T k d ≤ u) (hl : (keys T k d C : Set _) ⊆ L)
 
 omit [Field F] in
 include ha in
@@ -559,18 +424,12 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Mix
 open Coloring
-variable {F : Type}
-variable (T : Template F)
-variable (k d : ℕ)
+variable {F : Type} (T : Template F) (k d : ℕ)
 local notation "m" => T.scheme.m
 local notation "h" => T.scheme.h
 local notation "b" => T.scheme.d
-variable [Field F]
-variable (C : Params)
-variable {u : ℕ}
-variable {L : Set (Table F)}
-variable (ha : arity T k d ≤ u)
-variable (hl : (keys T k d C : Set _) ⊆ L)
+variable [Field F] (C : Params) {u : ℕ} {L : Set (Table F)}
+  (ha : arity T k d ≤ u) (hl : (keys T k d C : Set _) ⊆ L)
 open scoped Classical
 
 def readSource : (Sources T).pins → T.format.pins
@@ -615,18 +474,12 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Mix
 open Coloring
-variable {F : Type}
-variable (T : Template F)
-variable (k d : ℕ)
+variable {F : Type} (T : Template F) (k d : ℕ)
 local notation "m" => T.scheme.m
 local notation "h" => T.scheme.h
 local notation "b" => T.scheme.d
-variable [Field F]
-variable (C : Params)
-variable {u : ℕ}
-variable {L : Set (Table F)}
-variable (ha : arity T k d ≤ u)
-variable (hl : (keys T k d C : Set _) ⊆ L)
+variable [Field F] (C : Params) {u : ℕ} {L : Set (Table F)}
+  (ha : arity T k d ≤ u) (hl : (keys T k d C : Set _) ⊆ L)
 open scoped Classical
 
 def gather (x : (Travel T k).obj) : (Windows T k).obj :=
@@ -677,18 +530,12 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Mix
 open Coloring
-variable {F : Type}
-variable (T : Template F)
-variable (k d : ℕ)
+variable {F : Type} (T : Template F) (k d : ℕ)
 local notation "m" => T.scheme.m
 local notation "h" => T.scheme.h
 local notation "b" => T.scheme.d
-variable [Field F]
-variable (C : Params)
-variable {u : ℕ}
-variable {L : Set (Table F)}
-variable (ha : arity T k d ≤ u)
-variable (hl : (keys T k d C : Set _) ⊆ L)
+variable [Field F] (C : Params) {u : ℕ} {L : Set (Table F)}
+  (ha : arity T k d ≤ u) (hl : (keys T k d C : Set _) ⊆ L)
 open scoped Classical
 
 include ha hl in
@@ -719,18 +566,12 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Mix
 open Coloring
-variable {F : Type}
-variable (T : Template F)
-variable (k d : ℕ)
+variable {F : Type} (T : Template F) (k d : ℕ)
 local notation "m" => T.scheme.m
 local notation "h" => T.scheme.h
 local notation "b" => T.scheme.d
-variable [Field F]
-variable (C : Params)
-variable {u : ℕ}
-variable {L : Set (Table F)}
-variable (ha : arity T k d ≤ u)
-variable (hl : (keys T k d C : Set _) ⊆ L)
+variable [Field F] (C : Params) {u : ℕ} {L : Set (Table F)}
+  (ha : arity T k d ≤ u) (hl : (keys T k d C : Set _) ⊆ L)
 open scoped Classical
 
 def prepare (t : ℕ) (hk : h < 2 ^ k) (r : T.format.obj) : (History.Reset.Tile.pair T k).obj :=

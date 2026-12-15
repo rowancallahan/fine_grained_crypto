@@ -1,13 +1,11 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Route.Choices
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Seats
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Logic.Relation
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Basic
 import Mathlib.Data.List.OfFn
 import Mathlib.Logic.Equiv.Fin.Basic
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Replacement
+import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Route.Choices
+import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Seats
 import OAIMin.LinearAlgebra.MatrixExponent.Packing.Frame
 
 section
@@ -48,9 +46,7 @@ def fiber {C : A → Type} (k : I → A) (S : ∀ a, Selector {i // k i = a} (C 
 
 noncomputable section
 open scoped Classical
-variable {P V k : ℕ}
-variable [Fintype I]
-variable [LinearOrder I]
+variable {P V k : ℕ} [Fintype I] [LinearOrder I]
 
 /-- A deterministic ordinal per bucket. -/
 def ranked {n : ℕ} (h : Fintype.card I ≤ n) : Selector I (Fin n) :=
@@ -89,39 +85,13 @@ end
 end OAI.LinearAlgebra.MatrixExponent.Transcript.Selector
 end
 
-section
-/-!
-# Named chains of equalities
-
-Each free bit has a distinguished root. All positions must be connected
-to their named source and no equality may connect different names.
-Redundant checks and changes of edge orientation are harmless.
--/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Transcript
-
-variable {X E T : Type}
-
-namespace Copies
-variable (C : Copies X E T)
-variable (x : X → Bool)
-
-noncomputable section
-open scoped Classical
-
-end
-end Copies
-end OAI.LinearAlgebra.MatrixExponent.Transcript
-end
-
 /-! # Transporting diagram ports on a fixed private tape -/
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Transcript
 open scoped Classical
 
-variable {F : Type}
-variable {x y : Wire}
+variable {F : Type} {x y : Wire}
 
 abbrev Boundary (x y : Wire) := Bool ⊕ (slots x ⊕ slots y)
 
@@ -146,14 +116,6 @@ theorem sample_wires (G : Diagram F x y) (v : G.V) (a : Val x) (b : Val y) (z : 
   · simp only [Function.comp_apply, wires]
     cases G.dst ⟨v, i⟩ <;> rfl
 
-namespace Route
-variable {G : Diagram F x y}
-variable {T : Type}
-variable (r : Route G T)
-
-variable [Field F]
-
-end Route
 end OAI.LinearAlgebra.MatrixExponent.Transcript
 end
 
@@ -172,38 +134,9 @@ def positions : (a : Wire) → slots a ≃ Fin (wd a)
   | .bit => (Equiv.equivPUnit.{1, 1} Unit).trans (Equiv.equivPUnit (Fin 1)).symm
   | .pair a b => ((positions a).sumCongr (positions b)).trans finSumFinEquiv
 
-variable {F : Type}
-variable {d : ℕ}
+variable {F : Type} {d : ℕ}
 
-noncomputable section
-open scoped Classical
-
-namespace Dictionary
-variable (D : Dictionary F d)
-
-end Dictionary
-end
 end OAI.LinearAlgebra.MatrixExponent.Transcript
-end
-
-section
-/-!
-# Ordered bundles at a station
-
-Positions use the left-to-right order of the incoming and then
-outgoing ports. An internal bundle occupies a contiguous interval
-at each end. Exterior positions may have arbitrary global names.
--/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Diagram
-
-open Transcript
-
-variable {F : Type}
-variable {a b : Wire}
-variable (G : Diagram F a b)
-
-end OAI.LinearAlgebra.MatrixExponent.Diagram
 end
 
 section
@@ -212,9 +145,7 @@ section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagram
 open Transcript
 
-variable {F : Type}
-variable {a b : Wire}
-variable (G : Diagram F a b)
+variable {F : Type} {a b : Wire} (G : Diagram F a b)
 
 private abbrev indexAt (v : G.V) : Ports (G.table v) ≃ Fin (G.arity v) :=
   positions (.pair (G.table v).1 (G.table v).2.1)
@@ -247,8 +178,7 @@ section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagram
 open Transcript
 
-variable {F E : Type}
-variable {a b : Wire}
+variable {F E : Type} {a b : Wire}
 
 def pickLeft : Boundary a b ⊕ E → Option (slots a)
   | .inl (.inr (.inl i)) => some i
@@ -258,8 +188,7 @@ def pickRight : Boundary a b ⊕ E → Option (slots b)
   | .inl (.inr (.inr j)) => some j
   | _ => none
 
-variable (G : Diagram F a b)
-variable (v : G.V)
+variable (G : Diagram F a b) (v : G.V)
 
 def extLeft := (List.ofFn (G.wireAt v)).filterMap pickLeft
 def extRight := (List.ofFn (G.wireAt v)).filterMap pickRight
@@ -307,17 +236,3 @@ private theorem right_spec : (G.extRight v).Nodup ∧
 end OAI.LinearAlgebra.MatrixExponent.Diagram
 end
 
-section
-/-! # Reading a table from local labels and its two exterior strings -/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Diagram
-open Transcript
-
-variable {F α : Type}
-variable {a b : Wire}
-
-variable (G : Diagram F a b)
-variable (v : G.V)
-
-end OAI.LinearAlgebra.MatrixExponent.Diagram
-end

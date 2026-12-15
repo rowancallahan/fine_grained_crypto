@@ -1,8 +1,5 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Delivery
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.ResetLocation
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Width
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.HostReset
 
 /-!
 # A reset route determined by the names at one base
@@ -16,12 +13,8 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing.Dispatch
 
 open Classical
-variable {P Q A B O : Type}
-variable [Fintype P]
-variable [Fintype Q]
-variable [Fintype A]
-variable [Fintype B]
-variable {Y w : ℕ}
+variable {P Q A B O : Type} [Fintype P] [Fintype Q] [Fintype A] [Fintype B]
+  {Y w : ℕ}
 
 structure Route (Y w : ℕ) where
   terminal : ℕ → Fin Y
@@ -45,8 +38,7 @@ structure RouteOK (D : Site P A Y) (u : ℝ) (s : Route Y w) : Prop where
   input : Function.Injective (fun a => (s.terminal (D.input a), s.lane (D.contact a)))
   output : Function.Injective (fun a => (D.output a, s.lane (D.contact a)))
 
-variable [NeZero Y]
-variable [NeZero w]
+variable [NeZero Y] [NeZero w]
 
 instance : Nonempty (Route Y w) := ⟨⟨fun _ => 0, 0, fun _ => .refl _, fun _ => (0, 0)⟩⟩
 
@@ -147,11 +139,8 @@ only on the named units of one link and that link's capacity.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing.Dispatch
 
-open Finset
-open Classical
-variable {A A' U W : Type}
-variable [Fintype A]
-variable [Fintype A']
+open Finset Classical
+variable {A A' U W : Type} [Fintype A] [Fintype A']
 
 def SlotOK (name : A → ℕ) (c : ℝ) (Y : ℕ) (u : ℝ) (slots : ℕ → ℕ) : Prop :=
   (∀ a, slots (name a) < ⌈c * Y / 8⌉₊) ∧
@@ -188,13 +177,7 @@ theorem slotCode_ok (name : A → ℕ) (hinj : Function.Injective name)
 
 abbrev LinkFiber (good : U → Prop) (edge : U → W) (i : W) := {a : {a // good a} // edge a.val = i}
 
-variable [Fintype U]
-variable (good : U → Prop)
-variable (edge : U → W)
-variable (cap : W → ℝ)
-variable (Y : ℕ)
-variable (u : ℝ)
-variable (ln : U → ℕ)
+variable [Fintype U] (good : U → Prop) (edge : U → W) (cap : W → ℝ) (Y : ℕ) (u : ℝ) (ln : U → ℕ)
 
 def slotsAt (i : W) :=
   slotCode (fun a : LinkFiber good edge i => ln a.val.val) (cap i) Y u
@@ -236,21 +219,11 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing.Dispatch
 
-open Classical
-open Finset
-variable {P U X W : Type}
-variable [Fintype P]
-variable [Fintype U]
-variable {Y w : ℕ}
-variable {leaf : P → X}
-variable {point : U → Bool → P}
-variable {good : U → Prop}
-variable {edge : U → W}
-variable {outLeaf : W → Bool → X}
-variable {cap : W → ℝ}
-variable {out : ∀ x, Port outLeaf cap Y x ↪ Fin Y}
-variable {l : P → ℝ}
-variable {u : ℝ}
+open Classical Finset
+variable {P U X W : Type} [Fintype P] [Fintype U] {Y w : ℕ}
+  {leaf : P → X} {point : U → Bool → P} {good : U → Prop}
+  {edge : U → W} {outLeaf : W → Bool → X} {cap : W → ℝ}
+  {out : ∀ x, Port outLeaf cap Y x ↪ Fin Y} {l : P → ℝ} {u : ℝ}
 
 abbrev Base (leaf : P → X) (x : X) := {p // leaf p = x}
 
@@ -267,8 +240,7 @@ def site (m : Delivery leaf point good edge outLeaf cap Y w out l u)
     (on : P → ℕ) (en : U → Bool → ℕ) (x : X) : Site (Base leaf x) (GoodEnd leaf point good x) Y :=
   siteData m.agree m.slot out l on en x
 
-variable [NeZero Y]
-variable [NeZero w]
+variable [NeZero Y] [NeZero w]
 
 def schedule (m : Delivery leaf point good edge outLeaf cap Y w out l u)
     (on : P → ℕ) (en : U → Bool → ℕ) (x : X) : Route Y w :=
@@ -369,41 +341,19 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing.Dispatch
 
 open Classical
-variable {P U X W Q V Z K : Type}
-variable [Fintype P]
-variable [Fintype Q]
-variable [Fintype U]
-variable [Fintype V]
-variable {Y w : ℕ}
-variable [NeZero Y]
-variable [NeZero w]
-variable {u : ℝ}
-variable {leaf : P → X}
-variable {point : U → Bool → P}
-variable {good : U → Prop}
-variable {edge : U → W}
-variable {outLeaf : W → Bool → X}
-variable {cap : W → ℝ}
-variable {out : ∀ x, Port outLeaf cap Y x ↪ Fin Y}
-variable {l : P → ℝ}
-variable {leaf' : Q → Z}
-variable {point' : V → Bool → Q}
-variable {good' : V → Prop}
-variable {edge' : V → K}
-variable {outLeaf' : K → Bool → Z}
-variable {cap' : K → ℝ}
-variable {out' : ∀ x, Port outLeaf' cap' Y x ↪ Fin Y}
-variable {l' : Q → ℝ}
-variable {m : Delivery leaf point good edge outLeaf cap Y w out l u}
-variable {m' : Delivery leaf' point' good' edge' outLeaf' cap' Y w out' l' u}
-variable {ln : U → ℕ}
-variable {on : P → ℕ}
-variable {en : U → Bool → ℕ}
-variable {ln' : V → ℕ}
-variable {on' : Q → ℕ}
-variable {en' : V → Bool → ℕ}
-variable (hm : Local m ln on en)
-variable (hm' : Local m' ln' on' en')
+variable {P U X W Q V Z K : Type} [Fintype P] [Fintype Q] [Fintype U] [Fintype V]
+  {Y w : ℕ} [NeZero Y] [NeZero w] {u : ℝ}
+  {leaf : P → X} {point : U → Bool → P} {good : U → Prop}
+  {edge : U → W} {outLeaf : W → Bool → X} {cap : W → ℝ}
+  {out : ∀ x, Port outLeaf cap Y x ↪ Fin Y} {l : P → ℝ}
+  {leaf' : Q → Z} {point' : V → Bool → Q} {good' : V → Prop}
+  {edge' : V → K} {outLeaf' : K → Bool → Z} {cap' : K → ℝ}
+  {out' : ∀ x, Port outLeaf' cap' Y x ↪ Fin Y} {l' : Q → ℝ}
+  {m : Delivery leaf point good edge outLeaf cap Y w out l u}
+  {m' : Delivery leaf' point' good' edge' outLeaf' cap' Y w out' l' u}
+  {ln : U → ℕ} {on : P → ℕ} {en : U → Bool → ℕ}
+  {ln' : V → ℕ} {on' : Q → ℕ} {en' : V → Bool → ℕ}
+  (hm : Local m ln on en) (hm' : Local m' ln' on' en')
 
 include hm hm' in
 theorem Local.slot_congr {i : W} {j : K} (e : LinkFiber good edge i ≃ LinkFiber good' edge' j)
@@ -413,10 +363,8 @@ theorem Local.slot_congr {i : W} {j : K} (e : LinkFiber good edge i ≃ LinkFibe
     slotCode_eq _ _ _ _ _ _ e h hc.symm
   rw [hm.slot_eq, hm'.slot_eq, a.property, (e a).property, he, h]
 
-variable {x : X}
-variable {y : Z}
-variable {e : Base leaf x ≃ Base leaf' y}
-variable {f : GoodEnd leaf point good x ≃ GoodEnd leaf' point' good' y}
+variable {x : X} {y : Z} {e : Base leaf x ≃ Base leaf' y}
+  {f : GoodEnd leaf point good x ≃ GoodEnd leaf' point' good' y}
 
 omit [Fintype U] [Fintype V] in
 theorem schedule_eq (h : Match (site m on en x) (site m' on' en' y) e f) :
@@ -448,22 +396,13 @@ the same lane at both of its endpoints.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u a k Δ D : ℕ}
-variable {G : HostNet F L h u}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Posting r G)
-variable (hu : 0 < u)
-variable {l : G.V → Cell h → ℝ}
-variable {v g ε : ℝ}
+variable {T F : Type} [Field F] {x y : Wire} {L : Fringe x y T} {h u a k Δ D : ℕ}
+  {G : HostNet F L h u} {S : Scheme F} {r : S.format.obj}
+  (p : S.Posting r G) (hu : 0 < u)
+  {l : G.V → Cell h → ℝ} {v g ε : ℝ}
 
 abbrev demands (G : HostNet F L h u) := coreDemands G.ix G.edge
 
@@ -519,8 +458,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
 
 structure Setup {F : Type} [Field F] (S : Scheme F) (h u a Δ D Y w : ℕ) (B' : ℝ) where
@@ -549,19 +487,14 @@ structure Setup {F : Type} [Field F] (S : Scheme F) (h u a Δ D Y w : ℕ) (B' :
 attribute [instance] Setup.finite
 
 namespace Setup
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' : ℝ}
-variable (U : Setup S h u a Δ D Y w B')
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' : ℝ}
+  (U : Setup S h u a Δ D Y w B')
 
 def plugs : U.Z.Plugs Y := U.chart.plugs U.G.cs (relHi a U.Z.depth) U.Z.capacity U.bound
 
 def pins (x : Site U.G.V (h - a) × Fin Y) := U.chart.treePin U.hΔ U.deg x
 
-variable [NeZero Y]
-variable [NeZero w]
+variable [NeZero Y] [NeZero w]
 
 private theorem exists_local :
     ∃ v : U.Z.Dispatch U.plugs w, Dispatch.Local v (linkName U.post) (occName (G := U.G))
@@ -598,18 +531,10 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
 
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' : ℝ}
-variable (U V : Setup S h u a Δ D Y w B')
-variable (σ : Cell a)
-variable (v : U.G.V)
-variable (z : V.G.V)
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' : ℝ}
+  (U V : Setup S h u a Δ D Y w B') (σ : Cell a) (v : U.G.V) (z : V.G.V)
 
 abbrev contact (e : U.G.E) : CoreContact U.G.C := (demands U.G).contact e
 
@@ -633,10 +558,7 @@ structure Agree : Prop where
   fwd : Maps U V σ v z
   bwd : Maps V U σ z v
 
-variable {U V σ v z}
-variable {t : Bool}
-variable {e : U.G.E}
-variable {f : V.G.E}
+variable {U V σ v z} {t : Bool} {e : U.G.E} {f : V.G.E}
 
 theorem Related.symm (r : Related U V v z t e f) : Related V U z v t f e :=
   ⟨r.ix.symm, fun b => (r.stub b).symm, r.label.symm⟩
@@ -683,17 +605,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
-open Packing
-open Coloring
+open Packing Coloring
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' : ℝ}
-variable (U : Setup S h u a Δ D Y w B')
-variable (R : Rotor F Y w)
-variable (c : ℝ)
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' : ℝ}
+  (U : Setup S h u a Δ D Y w B') (R : Rotor F Y w) (c : ℝ)
 
 structure Fits : Prop where
   upper : Δ ≤ D
@@ -702,9 +617,7 @@ structure Fits : Prop where
   cost : (Fintype.card R.E : ℝ) ≤ c * Y * w
   small : Detour.steps (terminalWidth Δ Y) * U.ε ≤ 1
 
-variable [NeZero Y]
-variable [NeZero w]
-variable {c}
+variable [NeZero Y] [NeZero w] {c}
 
 def result (fits : U.Fits R c) :
     ResetResult F a U.G.N U.G.src U.G.dst U.G.ix U.G.load u B' (resetWidth c w)
@@ -737,16 +650,11 @@ labels and unit counts are needed only inside the current group.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' : ℝ}
-variable (U V : Setup S h u a Δ D Y w B')
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' : ℝ}
+  (U V : Setup S h u a Δ D Y w B')
 
 abbrev Relation := ℕ → U.G.V → V.G.V → Prop
 
@@ -759,8 +667,7 @@ abbrev delay := resetDelay U.G.C Δ D
 include U in
 theorem groups : a ≤ h := (Nat.le_add_right _ _).trans U.Z.block
 
-variable (σ : Cell a)
-variable (R : Relation U V)
+variable (σ : Cell a) (R : Relation U V)
 
 def Siblings (k : ℕ) (v : U.G.V) (z : V.G.V) : Prop :=
   ∀ (c : CoreContact U.G.C) t, unitEnds c t = v → ∃ c' : CoreContact V.G.C,
@@ -784,10 +691,7 @@ structure Survey (n : ℕ) : Prop where
   fwd : SurveySide U V σ R n
   bwd : SurveySide V U σ (flip R) n
 
-variable {U V σ R}
-variable {n k : ℕ}
-variable {v : U.G.V}
-variable {z : V.G.V}
+variable {U V σ R} {n k : ℕ} {v : U.G.V} {z : V.G.V}
 
 theorem Survey.symm (p : Survey U V σ R n) : Survey V U σ (flip R) n := ⟨p.bwd, p.fwd⟩
 
@@ -904,19 +808,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {h u a Δ D Y w : ℕ}
-variable {B' : ℝ}
-variable (U V : Setup S h u a Δ D Y w B')
-variable (σ : Cell a)
-variable (R : Relation U V)
-variable (n : ℕ)
+variable {F : Type} [Field F] {S : Scheme F} {h u a Δ D Y w : ℕ} {B' : ℝ}
+  (U V : Setup S h u a Δ D Y w B') (σ : Cell a) (R : Relation U V) (n : ℕ)
 
 structure Region : Prop extends Survey U V σ R n where
   widen : ∀ {k j v z}, k ≤ j → R k v z → R j v z

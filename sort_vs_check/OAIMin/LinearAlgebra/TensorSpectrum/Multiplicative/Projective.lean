@@ -20,8 +20,7 @@ namespace OAI.LinearAlgebra.TensorSpectrum
 
 open Set
 
-variable {S : Type*}
-variable [CommMonoidWithZero S]
+variable {S : Type*} [CommMonoidWithZero S]
 
 /-- The normalized multiplication map from Appendix A.2. -/
 def projective (z : S) (f : S → ℝ) : S → ℝ :=

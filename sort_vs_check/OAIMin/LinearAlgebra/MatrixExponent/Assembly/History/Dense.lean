@@ -1,7 +1,5 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Replacement
 import Mathlib.Data.Nat.Log
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Match.Runs
+import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
 
 /-!
 # Decoding the weight of a contracted station
@@ -27,17 +25,12 @@ structure History (F X : Type) where
 attribute [instance] History.atoms History.internal
 
 namespace History
-variable {F X V E : Type}
-variable [Field F]
-variable [Fintype V]
-variable [Fintype E]
-variable {a b : Wire}
+variable {F X V E : Type} [Field F] [Fintype V] [Fintype E] {a b : Wire}
 
 def eval (H : History F X) (x : X → Bool) :=
   ∑ z : H.E → Bool, ∏ t, H.value t (Sum.elim x z ∘ H.read t)
 
-variable {G : Diagram F a b}
-variable (C : G.Clustering V E)
+variable {G : Diagram F a b} (C : G.Clustering V E)
 
 /-- Track a port all the way through a cluster. Both ends of a hidden
 wire give the very same address. -/
@@ -66,9 +59,7 @@ private theorem read_address (w : C.collapse.End → Bool) (z : C.Inside) (p : G
   · change Sum.elim _ _ ((C.edges.symm e).map _ _) = Sum.elim _ _ (C.edges.symm e)
     cases C.edges.symm e <;> rfl
 
-variable (H : History F X)
-variable (v : V)
-variable (out : C.collapse.Port v ≃ X)
+variable (H : History F X) (v : V) (out : C.collapse.Port v ≃ X)
 
 abbrev Bit := C.collapse.End ⊕ (Σ u, C.hidden u)
 
@@ -137,8 +128,7 @@ table can, for example, give lengths and offsets in bundle units.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History
-open Coloring
-open Classical
+open Coloring Classical
 
 abbrev Positions {e : ℕ} (w : B e → ℕ) := Σ i, Fin (w i)
 
@@ -159,11 +149,8 @@ theorem width_code (m e l s d : ℕ) :
   simp [code, pointer]
 
 namespace Menu
-variable {F : Type}
-variable {m e l s d : ℕ}
-variable (M : Menu F l s d)
-variable (w : B e → ℕ)
-variable (c : (code m e l s d).obj)
+variable {F : Type} {m e l s d : ℕ} (M : Menu F l s d)
+variable (w : B e → ℕ) (c : (code m e l s d).obj)
 
 abbrev Atom := {i : B m // (c.2 i).1 = true}
 abbrev label (i : Atom c) := (c.2 i).2.1
@@ -219,10 +206,7 @@ theorem used_le {n d : ℕ} : used n ≤ d ↔ n < 2 ^ d := by
 
 @[simp] theorem used_zero : used 0 = 0 := by simp [used]
 
-variable {I : Type}
-variable [Fintype I]
-variable [DecidableEq I]
-variable {l k : ℕ}
+variable {I : Type} [Fintype I] [DecidableEq I] {l k : ℕ}
 
 def cost (x : I → B l) := ∑ i, used (x i).val
 
@@ -292,11 +276,9 @@ local to the source host. Neither field needs global address bits.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Match
-open Coloring
-open Packing
+open Coloring Packing
 
-variable {V E P : Type}
-variable {r d h e k ℓ : ℕ}
+variable {V E P : Type} {r d h e k ℓ : ℕ}
 
 /-- Common indexing of all local arrays. Source and destination use
 the same convention for colony labels. -/
@@ -310,16 +292,13 @@ structure Stubs (src dst : E → P) (ix : E → Cell r) (owner : P → V) (d h e
   neighbor : ∀ i j, src i = src j → (near i = near j ↔ owner (dst i) = owner (dst j))
 
 namespace Stubs
-variable {src dst : E → P}
-variable {ix : E → Cell r}
-variable {owner : P → V}
-variable (f : Stubs src dst ix owner d h e ℓ)
+variable {src dst : E → P} {ix : E → Cell r} {owner : P → V}
+  (f : Stubs src dst ix owner d h e ℓ)
 
 def pos (i : E) := (rowIndex h e).symm (f.block (ix i), f.stub i)
 def key (p : P) := (Labels h ℓ d).serial (0, f.tag p, 0)
 
-variable (x : V → (Input d h e k ℓ).obj)
-variable (c : Color r)
+variable (x : V → (Input d h e k ℓ).obj) (c : Color r)
 
 /-- The active records enumerate exactly the outgoing units. Only the
 local and remote colony keys on those units must be correct. -/

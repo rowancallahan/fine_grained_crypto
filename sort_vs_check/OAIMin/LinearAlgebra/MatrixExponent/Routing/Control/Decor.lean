@@ -1,8 +1,5 @@
 import Mathlib.GroupTheory.GroupAction.Basic
 import Mathlib.Data.Fintype.Pi
-import OAIMin.LinearAlgebra.MatrixExponent.Routing.Round
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Place
-import OAIMin.LinearAlgebra.MatrixExponent.Prices.Space
 import Mathlib.Combinatorics.Hall.Finite
 import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Fintype.Perm
@@ -18,12 +15,10 @@ import Mathlib.Logic.Equiv.Prod
 import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Algebra.Group.Subgroup.Pointwise
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Semiring
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Rank
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.RingTheory.Jacobson.Ring
-import OAIMin.LinearAlgebra.MatrixExponent.Spectrum.Comparison
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Transport
+import OAIMin.LinearAlgebra.MatrixExponent.Routing.Round
+import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Place
 
 /-!
 # Finite observations of a pointed group action
@@ -33,38 +28,9 @@ center. A function of finitely many such comparisons is local. This
 property is preserved by finite tuples and by moving the center.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Routing
-open scoped Classical
-
-namespace Root
-
-variable {G : Type}
-variable [Group G]
-variable {X Y : Type*}
-
-end Root
-end OAI.LinearAlgebra.MatrixExponent.Routing
-end
-
 /-!
 # Local observations with an input record at each site
 -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Routing
-open scoped Classical
-
-namespace Decor
-
-variable {G : Type}
-variable [Group G]
-variable {q : ℕ}
-variable {X Y : Type*}
-
-end Decor
-end OAI.LinearAlgebra.MatrixExponent.Routing
-end
 
 /-!
 # Commodities local to a single ball
@@ -89,15 +55,9 @@ structure BallShape (B : Type) where
 
 namespace BallShape
 
-variable {B S K : Type}
-variable [Fintype B]
-variable [Fintype S]
-variable [Field K]
+variable {B S K : Type} [Fintype B] [Fintype S] [Field K]
 
-variable [DecidableEq B]
-variable [DecidableEq S]
-variable (b : BallShape B)
-variable (A : Finset (Tensor K S))
+variable [DecidableEq B] [DecidableEq S] (b : BallShape B) (A : Finset (Tensor K S))
 
 abbrev Requests (B : Type) (A : Finset (Tensor K S)) := Option ((S → B) × Fin A.card)
 abbrev Goods := Requests B A ⊕ b.edges
@@ -122,17 +82,12 @@ namespace OAI.LinearAlgebra.MatrixExponent.Routing
 open Spectral
 open scoped Classical
 
-variable {K S : Type}
-variable [Field K]
-variable [Fintype S]
-variable [DecidableEq S]
+variable {K S : Type} [Field K] [Fintype S] [DecidableEq S]
 
 abbrev Shape (N : ℕ) := Σ n : Fin (N + 1), BallShape (Fin n.val)
 
 namespace Shape
-variable {N : ℕ}
-variable (b : Shape N)
-variable (A : Finset (Tensor K S))
+variable {N : ℕ} (b : Shape N) (A : Finset (Tensor K S))
 
 abbrev Move := Proposal (b.2.tensor A) b.2.edges.card
 
@@ -155,57 +110,9 @@ end
 
 /-! # Placing local trades across a larger set of sites -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Routing.Proposal
-
-open Spectral
-open Stock
-open Finset
-
-variable {K S B I E J : Type}
-variable [Field K]
-variable [Fintype S]
-variable [Fintype B]
-variable [DecidableEq S]
-variable [DecidableEq B]
-variable [Nonempty S]
-variable [Fintype I]
-variable [Fintype E]
-variable [Fintype J]
-variable [DecidableEq I]
-variable [DecidableEq E]
-variable [DecidableEq J]
-variable {T : J → Tensor K S}
-variable {H : ℝ}
-
-end OAI.LinearAlgebra.MatrixExponent.Routing.Proposal
-end
-
 /-!
 # Reindexing a local price test on the coordinates of a ball
 -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Routing.BallShape
-
-open Spectral
-open scoped Classical
-
-variable {K S I B : Type}
-variable [Field K]
-variable [Fintype S]
-variable [DecidableEq S]
-variable [DecidableEq I]
-variable [Fintype B]
-variable [DecidableEq B]
-variable {V : Finset I}
-
-variable (A : Finset (Tensor K S))
-variable (b : BallShape B)
-variable (e : V ≃ B)
-
-end OAI.LinearAlgebra.MatrixExponent.Routing.BallShape
-end
 
 /-!
 # Requests across a family of overlapping balls
@@ -215,53 +122,12 @@ may be counted separately for each center. A site of a tuple gives
 an anchor bounding the number of centers that can alter its stock.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Routing
-open Spectral
-open scoped Classical
-
-namespace Market
-
-variable {K I S : Type}
-variable [Field K]
-variable [Fintype I]
-variable [DecidableEq I]
-variable [Fintype S]
-variable [DecidableEq S]
-variable {N : ℕ}
-
-variable (A : Finset (Tensor K S))
-
-end Market
-end OAI.LinearAlgebra.MatrixExponent.Routing
-end
-
 /-!
 # Placing all the selected trades
 
 No greedy packing is needed for the stock bound: each request has a
 home site, and only centers whose balls contain that site can affect it.
 -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Routing.Market
-open Spectral
-open scoped Classical
-
-variable {K I S : Type}
-variable [Field K]
-variable [Fintype I]
-variable [DecidableEq I]
-variable [Fintype S]
-variable [DecidableEq S]
-variable {N : ℕ}
-variable {M ρ : ℝ}
-variable (A : Finset (Tensor K S))
-
-variable {A}
-
-end OAI.LinearAlgebra.MatrixExponent.Routing.Market
-end
 
 /-!
 # Choosing a chart by local observations only
@@ -271,24 +137,3 @@ is a finite test of equalities between words at the center. Choosing
 from the legal charts therefore needs only a fixed table.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Routing
-open scoped Classical Pointwise
-
-variable {G : Type}
-variable [Group G]
-variable (H : Finset G)
-variable (r : ℕ)
-
-namespace Board
-variable {H r}
-
-variable (H)
-variable (hH : 1 ∈ H)
-variable (r)
-variable (g : G)
-variable (hg : g ∈ H ^ r)
-
-end Board
-end OAI.LinearAlgebra.MatrixExponent.Routing
-end

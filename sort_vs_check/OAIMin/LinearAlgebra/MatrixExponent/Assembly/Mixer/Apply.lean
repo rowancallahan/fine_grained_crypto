@@ -1,12 +1,5 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Matching
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.BadBases
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.VectorSort
 import OAIMin.LinearAlgebra.MatrixExponent.Mixer.Score
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Compute
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Budget
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.ResetLocation
 
 /-!
 # Applying a single linear mixer in every host row
@@ -18,12 +11,10 @@ the group index from the within-group address.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Mixing
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable (h a : ℕ)
-variable (ha : a ≤ h)
+variable (h a : ℕ) (ha : a ≤ h)
 
 def merge (b : B a) (z : B (h - a)) : Cell h :=
   (splitCell a ha).symm ((cellIndex _).symm b, (cellIndex _).symm z)
@@ -31,8 +22,7 @@ def merge (b : B a) (z : B (h - a)) : Cell h :=
 def original (i : B h) (b : B a) (z : B (h - a)) :=
   (menu h i).symm (merge h a ha b z)
 
-variable (A : Format)
-variable (m : ℕ)
+variable (A : Format) (m : ℕ)
 
 abbrev Data := Format.vec m (.vec h A)
 abbrev Groups := Format.vec m (.vec a (.vec (h - a) A))
@@ -45,8 +35,7 @@ private def perm (i : B h) (z : B h) :=
 
 private def permCost := h + Install.localCost h * (2 ^ h * h)
 
-variable {F : Type}
-variable [Field F]
+variable {F : Type} [Field F]
 
 private theorem perm_net : Circuit F (.addr h) (Coloring.Perm h) (perm h) (permCost h) := by
   let A := Format.addr h
@@ -99,9 +88,7 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Mixing
-open Coloring
-open Packing
-open Mixer
+open Coloring Packing Mixer
 
 variable {a : Wire}
 
@@ -164,19 +151,13 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Mixing
-open Coloring
-open Packing
-open Mixer
-open Finset
+open Coloring Packing Mixer Finset
 open scoped Classical
 
 def graph (F : Type) [Field F] (A B : Format) (f : A.obj → B.obj) : Table F :=
   lookup F A B (fun x y => if f x = y then 1 else 0)
 
-variable {F : Type}
-variable [Field F]
-variable {u : ℕ}
-variable {L : Set (Table F)}
+variable {F : Type} [Field F] {u : ℕ} {L : Set (Table F)}
 
 theorem gate {A B : Format} {f : A.obj → B.obj} (hu : A.width + B.width ≤ u)
     (h : graph F A B f ∈ L) : Map F u L A B f (1 + A.width + B.width) :=
@@ -247,8 +228,7 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Mixing
-open Coloring
-open Finset
+open Coloring Finset
 open scoped Classical
 
 abbrev Num (h d : ℕ) := Format.vec h (.addr d)
@@ -266,10 +246,7 @@ def pairs (h k n d : ℕ) (v : ((Num h n).pair (Num k d)).obj)
 def products (h k d : ℕ) (x : (Input h k d).obj) (i : B (k + h)) :=
   times (precision h d) d (pairs h k _ _ (correlate h d x.1, x.2) i)
 
-variable {F : Type}
-variable [Field F]
-variable {L : Set (Table F)}
-variable {u : ℕ}
+variable {F : Type} [Field F] {L : Set (Table F)} {u : ℕ}
 
 def keys (F : Type) [Field F] (h d : ℕ) :=
   insert (graph F (Both (precision h d) d) (.addr (wordLength h d)) (times _ _)) (corrKeys F h d)
@@ -341,13 +318,10 @@ sums and the comparisons use long words.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Mixing
 
-open Coloring
-open Finset
+open Coloring Finset
 open scoped Classical
 
-variable {m k d z : ℕ}
-variable (F : Type)
-variable [Field F]
+variable {m k d z : ℕ} (F : Type) [Field F]
 
 abbrev Matrix (m k d : ℕ) := Format.vec m (Num k d)
 
@@ -427,9 +401,7 @@ The circuit returns a single common choice, breaking ties by index.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Mixing
 
-open Coloring
-open Finset
-open Packing
+open Coloring Finset Packing
 open scoped Classical
 
 variable {m h k d : ℕ}
@@ -502,20 +474,11 @@ contact contributes one record, and unused records carry zero weight.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Mixing
 
-open Coloring
-open Finset
-open Packing
+open Coloring Finset Packing
 open scoped Classical
 
-variable {m h k d : ℕ}
-variable {V A : Type}
-variable [Fintype V]
-variable [Fintype A]
-variable (base : V → ℕ)
-variable (q : A → ℕ)
-variable (l : V → Cell h → ℝ)
-variable (y : A → Cell h → ℝ)
-variable (g : ℝ)
+variable {m h k d : ℕ} {V A : Type} [Fintype V] [Fintype A]
+  (base : V → ℕ) (q : A → ℕ) (l : V → Cell h → ℝ) (y : A → Cell h → ℝ) (g : ℝ)
 
 def weight (i : Fin (h + 1)) : V ⊕ A → ℝ
   | .inl v => if base v ≤ i.val then 6 * resetWeight (i.val - base v) else 0
@@ -555,11 +518,8 @@ structure Encodes (hk : h < 2 ^ k) (x : (Rows m h k d).obj)
   vacant : ∀ (i : Fin (h + 1)) j, j ∉ Set.range pos → ((x j).2 (Fin.castLE hk i)).val = 0 ∨
     ∀ z, ((x j).1 (cellIndex h z)).val = 0
 
-variable {base q l y g}
-variable {hk : h < 2 ^ k}
-variable {x : (Rows m h k d).obj}
-variable {pos : V ⊕ A ↪ B m}
-variable {scale : ℝ}
+variable {base q l y g} {hk : h < 2 ^ k} {x : (Rows m h k d).obj}
+  {pos : V ⊕ A ↪ B m} {scale : ℝ}
 
 theorem Encodes.coefficients_eq (e : Encodes base q l y g hk x pos scale) :
     Mixer.coefficients base q l y g = scale ^ 2 • coefficients hk x := by
@@ -617,9 +577,7 @@ that position. Global host names do not enter the two lookup tables.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Mixing
 
-open Coloring
-open Finset
-open Packing
+open Coloring Finset Packing
 open scoped Classical
 
 abbrev Header (k : ℕ) := Format.pair .bit (.pair .bit (.addr k))
@@ -644,19 +602,9 @@ def digit (get : B s → B e → B d) (x : (Records m e h k s).obj) (t : B (m + 
 def rows (g : ℕ) (get : B s → B e → B d) (x : (Records m e h k s).obj) : (Rows (m + e) h k d).obj :=
   fun t => (digit get x t, multiplier g d (header x t))
 
-variable {V A : Type}
-variable [Fintype V]
-variable [Fintype A]
-variable (base : V → ℕ)
-variable (q : A → ℕ)
-variable (l : V → Cell h → ℝ)
-variable (y : A → Cell h → ℝ)
-variable (g : ℕ)
-variable (hk : h < 2 ^ k)
-variable (get : B s → B e → B d)
-variable (x : (Records m e h k s).obj)
-variable (pos : V ⊕ A ↪ B (m + e))
-variable (scale : ℝ)
+variable {V A : Type} [Fintype V] [Fintype A] (base : V → ℕ) (q : A → ℕ)
+  (l : V → Cell h → ℝ) (y : A → Cell h → ℝ) (g : ℕ) (hk : h < 2 ^ k)
+  (get : B s → B e → B d) (x : (Records m e h k s).obj) (pos : V ⊕ A ↪ B (m + e)) (scale : ℝ)
 
 omit [Fintype V] [Fintype A] in
 theorem encodes (hb : ∀ v, base v ≤ h) (hq : ∀ c, q c ≤ h)
@@ -688,13 +636,10 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Mixing
 
-open Coloring
-open Finset
+open Coloring Finset
 open scoped Classical
 
-variable {m e h k s d : ℕ}
-variable (g : ℕ)
-variable (get : B s → B e → B d)
+variable {m e h k s d : ℕ} (g : ℕ) (get : B s → B e → B d)
 
 private abbrev Temp (e h k d : ℕ) := Format.pair (Matrix e k d) (Matrix h e d)
 
@@ -716,10 +661,7 @@ def extractionCost (m e h k s d : ℕ) :=
   2 ^ m * ((2 ^ e + 2 ^ h) * (1 + arity e h k s d)) +
     4 * ((Format.vec m (Temp e h k d)).width + 2 * (Rows (m + e) h k d).width)
 
-variable {F : Type}
-variable [Field F]
-variable {u : ℕ}
-variable {L : Set (Table F)}
+variable {F : Type} [Field F] {u : ℕ} {L : Set (Table F)}
 
 theorem rowKeys_arity {T : Table F} (ht : T ∈ rowKeys g get F h k) :
     wd T.1 + wd T.2.1 ≤ arity e h k s d := by
@@ -779,16 +721,10 @@ completed diagrams is required.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Mixing
-open Coloring
-open Packing
-open Finset
+open Coloring Packing Finset
 open scoped Classical
 
-variable {V A U : Type}
-variable [Fintype V]
-variable [Fintype A]
-variable [Fintype U]
-variable {h : ℕ}
+variable {V A U : Type} [Fintype V] [Fintype A] [Fintype U] {h : ℕ}
 
 def depths (E : V → Finset V) (delay : V → V → ℕ) (a k : ℕ) (l : V → Cell h → ℝ) :=
   baseDepths E delay a (h - k) (fun v => ∑ x, l v x)

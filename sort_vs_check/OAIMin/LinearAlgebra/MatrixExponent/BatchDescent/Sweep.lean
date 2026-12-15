@@ -1,14 +1,4 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Matching
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Hop
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Projection
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Observed
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Select
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Budget
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.TraceNet
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Sweep
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Volumes
 
 /-!
 # Moving a block prefix into the host coordinate
@@ -19,17 +9,13 @@ same prefix as the current host, independently of the label data.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Regroup
-open Assembly
-open Coloring
-open Packing
+open Assembly Coloring Packing
 
 variable {F : Type}
 
 abbrev target (S : Scheme F) (k : ℕ) : Scheme F := { S with m := S.m + k, h := S.h - k }
 
-variable {S : Scheme F}
-variable (k : ℕ)
-variable (hk : k ≤ S.h)
+variable {S : Scheme F} (k : ℕ) (hk : k ≤ S.h)
 
 def blocks : B S.h ≃ B k × B (S.h - k) :=
   (cellIndex _).symm.trans ((splitCell k hk).trans ((cellIndex _).prodCongr (cellIndex _)))
@@ -110,10 +96,7 @@ private theorem table (v : S.Vtx)
     (target S k).table (rows k hk r) (room k hk v) t = S.table r v (t ∘ ports k hk r v) :=
   value (pattern k hk r v) v.2.2 t
 
-variable {r}
-variable [Field F]
-variable {x y : Wire}
-variable {G : Diagram F x y}
+variable {r} [Field F] {x y : Wire} {G : Diagram F x y}
 
 def seat (p : S.Seating r G) : (target S k).Seating (rows k hk r) G where
   vertex := p.vertex.trans (room k hk).toEmbedding
@@ -158,12 +141,8 @@ theorem outer (p : S.Presentation r G) (z : slots x ⊕ slots y) :
   | inr i => exact seat_ends k hk p.toSeating (.inr (.inl i))
 
 section
-variable {T : Type}
-variable {L : Fringe x y T}
-variable {u : ℕ}
-variable {Q : HostNet F L S.h u}
-variable (p : S.Posting r Q)
-variable (hb : p.block = (cellIndex S.h).toEmbedding)
+variable {T : Type} {L : Fringe x y T} {u : ℕ} {Q : HostNet F L S.h u}
+    (p : S.Posting r Q) (hb : p.block = (cellIndex S.h).toEmbedding)
 
 def host : (Q.regroup k hk).V ↪ B (S.m + k) :=
   (p.host.prodMap (cellIndex k).toEmbedding).trans (Match.rowIndex S.m k).symm.toEmbedding
@@ -209,15 +188,10 @@ def post : (target S k).Posting (rows k hk r) (Q.regroup k hk) where
 
 end
 
-variable {h u d e : ℕ}
-variable {T : Type}
-variable {L : Fringe (copies x (2 ^ h * u)) (copies y (2 ^ h * u)) T}
-variable {z : ℕ}
-variable {Q : HostNet F L S.h z}
-variable (p : S.Posting r Q)
-variable (hb : p.block = (cellIndex S.h).toEmbedding)
-variable {name : Stack.Outer x y ↪ (Fin e → Bool)}
-variable {data : Trail.Record S h d e}
+variable {h u d e : ℕ} {T : Type} {L : Fringe (copies x (2 ^ h * u)) (copies y (2 ^ h * u)) T}
+    {z : ℕ} {Q : HostNet F L S.h z} (p : S.Posting r Q)
+    (hb : p.block = (cellIndex S.h).toEmbedding)
+    {name : Stack.Outer x y ↪ (Fin e → Bool)} {data : Trail.Record S h d e}
 
 theorem marked {lane : B S.m → Stack.Outer x y → Fin d}
     (hp : Trail.Marked p.toPresentation name data lane) :
@@ -243,15 +217,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Regroup
-open Assembly
-open Coloring
-open Packing
+open Assembly Coloring Packing
 
-variable {F : Type}
-variable {S : Scheme F}
-variable (k : ℕ)
-variable (hk : k ≤ S.h)
-variable (h d e : ℕ)
+variable {F : Type} {S : Scheme F} (k : ℕ) (hk : k ≤ S.h) (h d e : ℕ)
 
 abbrev tape (S : Scheme F) (h d e : ℕ) := S.format.pair (Trail.format S h d e)
 
@@ -290,13 +258,8 @@ end OAI.LinearAlgebra.MatrixExponent.BatchDescent.Regroup
 
 namespace OAI.LinearAlgebra.MatrixExponent.Packing.HostNet
 
-variable {F T : Type}
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u : ℕ}
-variable (G : HostNet F L h u)
-variable (k : ℕ)
-variable (hk : k ≤ h)
+variable {F T : Type} {x y : Wire} {L : Fringe x y T} {h u : ℕ}
+  (G : HostNet F L h u) (k : ℕ) (hk : k ≤ h)
 
 theorem regroup_preserves : G.Preserves (G.regroup k hk) := by
   let f : Cell h →ₗ[ZMod 2] Cell (h - k) :=
@@ -334,18 +297,10 @@ bundle once.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Assignment
-open Coloring
-open Assembly
-open PackRows
-open Classical
+open Coloring Assembly PackRows Classical
 
-variable {F : Type}
-variable [Field F]
-variable {D : Dimensions}
-variable {S : Scheme F}
-variable {x y : Wire}
-variable {G : Diagram F x y}
-variable (t : Assignment D S G)
+variable {F : Type} [Field F] {D : Dimensions} {S : Scheme F} {x y : Wire} {G : Diagram F x y}
+    (t : Assignment D S G)
 
 theorem inventory_total :
     (∑ i, total (t.inventory i)) * D.z = 2 * t.state.X + (wd x + wd y) * D.copies := by
@@ -414,9 +369,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 
-open Assembly
-open Coloring
-open Packing
+open Assembly Coloring Packing
 open scoped Classical
 
 structure Setup (F : Type) (x y : Wire) where
@@ -431,9 +384,7 @@ structure Setup (F : Type) (x y : Wire) where
   discount : ℕ
 
 namespace Setup
-variable {F : Type}
-variable {x y : Wire}
-variable (S : Setup F x y)
+variable {F : Type} {x y : Wire} (S : Setup F x y)
 
 abbrev count := 2 ^ S.h * S.U
 abbrev input := copies x S.count
@@ -444,12 +395,7 @@ abbrev format (T : Template F) := T.format.pair (Trail.format T.scheme S.h S.d S
 end Setup
 
 namespace Snapshot
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable (S : Setup F x y)
-variable (T : Template F)
-variable (u : ℕ)
+variable {F : Type} [Field F] {x y : Wire} (S : Setup F x y) (T : Template F) (u : ℕ)
 
 structure Data where
   G : HostNet F S.fringe T.scheme.h u
@@ -490,15 +436,10 @@ addresses and long exterior names just once at each host.
 -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Regroup
-open Assembly
-open Coloring
+open Assembly Coloring
 
-variable {F : Type}
-variable {x y : Wire}
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {N : Scheme F}
-variable {A L w : ℕ}
+variable {F : Type} {x y : Wire} {S : Setup F x y} {T : Template F} {N : Scheme F}
+    {A L w : ℕ}
 
 private theorem short_bound {c : ℕ} (hA : 2 ≤ A) (hd : S.d ≤ A) (hh : S.h ≤ A)
     (ht : N.ℓ ≤ A) (he : 2 ^ N.e ≤ A) (hc : c ≤ A) :
@@ -565,19 +506,13 @@ station's old value becomes a coefficient of the transition.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent
-open Assembly
-open Coloring
+open Assembly Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
+variable {F : Type} [Field F] {x y : Wire}
 
 namespace BatchDescent.Snapshot
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {u : ℕ}
-variable (d : Data S T u)
+variable {S : Setup F x y} {T : Template F} {u : ℕ} (d : Data S T u)
 
 def recode (t : Trail.Record T.scheme S.h S.d S.e) : Trail.Record T.sweep.scheme S.h S.d S.e :=
   ⟨t.short, t.long⟩
@@ -632,13 +567,8 @@ end
 section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Snapshot.Data
 open Assembly
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {u : ℕ}
-variable (q : Data S T u)
+variable {F : Type} [Field F] {x y : Wire} {S : Setup F x y} {T : Template F} {u : ℕ}
+    (q : Data S T u)
 
 /-- Every positive exterior span carries a whole original stack. -/
 theorem exterior_width (p : T.scheme.Span) (he : T.scheme.peer q.rows.1 p = none)
@@ -670,14 +600,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Assembly
-open Coloring
-open Packing
-open Classical
+open Assembly Coloring Packing Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
+variable {F : Type} [Field F] {x y : Wire}
 
 def Regroup.unreserve {A : Type} {f : Fringe x y A} {h z : ℕ} {Q : HostNet F f h z}
     {S : Scheme F} {r : S.format.obj} (p : S.Posting r Q) :
@@ -724,20 +649,13 @@ terminal view. It leaves all diagram entries unchanged.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Regroup
-open Assembly
-open Coloring
-open Packing
+open Assembly Coloring Packing
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
+variable {F : Type} [Field F] {x y : Wire}
 
-variable {D : Dimensions}
-variable {G : Diagram F x y}
-variable {name : Stack.Outer x y ↪ (Fin D.e → Bool)}
-variable {cap discount K k u : ℕ}
-variable {T : Template F}
+variable {D : Dimensions} {G : Diagram F x y} {name : Stack.Outer x y ↪ (Fin D.e → Bool)}
+    {cap discount K k u : ℕ} {T : Template F}
 
 local notation "s" => D.setup G name cap discount
 local notation "U" => target T.scheme k

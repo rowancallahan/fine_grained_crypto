@@ -1,7 +1,7 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Occupancy
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.FieldTheory.Finite.GaloisField
+import OAIMin.LinearAlgebra.MatrixExponent.Packing.Occupancy
 import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Array
 
 section
@@ -126,10 +126,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 
 open Finset
 
-variable {h : ℕ}
-variable (l : Cell h → ℝ)
-variable (π : Equiv.Perm (Cell h))
-variable (i : ℕ)
+variable {h : ℕ} (l : Cell h → ℝ) (π : Equiv.Perm (Cell h)) (i : ℕ)
 
 def excess := ∑ z : Cell i, if 2 < load l π i z then load l π i z else 0
 
@@ -161,10 +158,7 @@ theorem excess_cross (hl : ∀ x, 0 ≤ l x ∧ l x ≤ 1) :
     nlinarith [diagonal_le l π i z hl]
   · exact mul_nonneg (by norm_num) (cross_nonneg l π i (fun x => (hl x).1) z)
 
-variable {M : Type}
-variable [Fintype M]
-variable {p : M → Equiv.Perm (Cell h)}
-variable {k b : ℕ}
+variable {M : Type} [Fintype M] {p : M → Equiv.Perm (Cell h)} {k b : ℕ}
 
 private theorem small_variance (hp : Mixes p) (hi : i ≤ h)
     (hl : ∀ x, 0 ≤ l x ∧ l x ≤ 1 / (2 : ℝ) ^ k) :
@@ -283,9 +277,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {V A : Type}
-variable (base : V → ℕ)
-variable (ends : A → Bool → V)
+variable {V A : Type} (base : V → ℕ) (ends : A → Bool → V)
 
 def contactDepth (c : A) := max (base (ends c false)) (base (ends c true))
 
@@ -433,13 +425,8 @@ section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing
 
 variable {P U X W : Type}
-variable (leaf : P → X)
-variable (point : U → Bool → P)
-variable (good : U → Prop)
-variable (edge : U → W)
-variable (outLeaf : W → Bool → X)
-variable (cap : W → ℝ)
-variable (Y w : ℕ)
+  (leaf : P → X) (point : U → Bool → P) (good : U → Prop)
+  (edge : U → W) (outLeaf : W → Bool → X) (cap : W → ℝ) (Y w : ℕ)
 
 /-- A reserved link has one slot at each end with the same index. -/
 abbrev Port (x : X) :=
@@ -484,9 +471,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Tagged
 open scoped Classical
 
-variable {a b : Wire}
-variable {k w : ℕ}
-variable {I : Type}
+variable {a b : Wire} {k w : ℕ} {I : Type}
 
 private def write (L : Layout a b I) (x : I → Val a) : Val b :=
   (bits b).symm fun j => bits a (x (L.positions.symm j).1) (L.positions.symm j).2

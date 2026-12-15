@@ -15,8 +15,7 @@ namespace OAI.LinearAlgebra.TensorSpectrum
 
 open Set
 
-variable {S : Type*}
-variable [CommMonoidWithZero S]
+variable {S : Type*} [CommMonoidWithZero S]
 
 /-- A nonempty compact convex set of normalized positive functions, preserved by
 normalized multiplication, contains a fixed point of that map. -/

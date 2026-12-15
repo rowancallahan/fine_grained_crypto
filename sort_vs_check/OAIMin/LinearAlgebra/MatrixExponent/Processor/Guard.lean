@@ -1,31 +1,22 @@
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Algebra.Field.Defs
-import OAIMin.LinearAlgebra.MatrixExponent.Install.Products
 import OAIMin.LinearAlgebra.MatrixExponent.Processor.Labels
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Replacement
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Replay
 import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Broadcast
-import OAIMin.LinearAlgebra.MatrixExponent.Control.Named
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Present
 
 /-! # Padding finite tables and private bit assignments -/
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
 
-open Classical
-open Finset
-variable {F A B : Type}
-variable [Field F]
-variable (e : A ↪ B)
+open Classical Finset
+variable {F A B : Type} [Field F] (e : A ↪ B)
 
 /-- An unused position must contain zero. -/
 def unused (j : B) (x : Bool) : F :=
   if x = false ∨ ∃ i, e i = j then 1 else 0
 
-variable [Fintype A]
-variable [Fintype B]
+variable [Fintype A] [Fintype B]
 
 theorem prod_padded (g : B → F) (hone : ∀ j, (¬∃ i, e i = j) → g j = 1) :
     (∏ j, g j) = ∏ i, g (e i) := by
@@ -72,8 +63,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Install.Weight
 
-variable {F I J : Type}
-variable [Field F]
+variable {F I J : Type} [Field F]
 
 private theorem free (b : Wire) : Net F .unit b (fun _ _ => 1) (wd b) := by
   induction b with
@@ -154,8 +144,7 @@ theorem test_number (x : Fin w → Bool) (i : Fin w) : (number x).testBit i.val 
   obtain ⟨k, rfl⟩ := exists_number x
   rw [number_test k.val k.isLt]
 
-variable {I : Type}
-variable [Fintype I]
+variable {I : Type} [Fintype I]
 
 def linear (a : I → ℕ) (x : I × Fin w → Bool) := ∑ j, number (fun i => x (j, i)) * a j
 
@@ -182,12 +171,8 @@ section
 /-! # Scalar checks of bounded linear inequalities -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
-open Install
-open Coloring
-variable {F I J : Type}
-variable [Field F]
-variable [Fintype I]
-variable {m v w : ℕ}
+open Install Coloring
+variable {F I J : Type} [Field F] [Fintype I] {m v w : ℕ}
 
 theorem Register.offset {f : (I → Bool) → ℕ} (h : Register F v f m) (n : ℕ) :
     Register F v (fun x => f x + n) (m + 10100 * (1 + v)) := by
@@ -244,14 +229,9 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Register
 
-open Coloring
-open Install
-open Finset
-variable {F I J : Type}
-variable [Field F]
-variable [Fintype I]
-variable {m n w : ℕ}
-variable {f g : (I → Bool) → ℕ}
+open Coloring Install Finset
+variable {F I J : Type} [Field F] [Fintype I] {m n w : ℕ}
+  {f g : (I → Bool) → ℕ}
 
 theorem add (h : Register F w f m) (k : Register F w g n) :
     Register F w (fun x => f x + g x) (5 * Fintype.card I + m + n + 10000 * (1 + w)) := by
@@ -333,9 +313,7 @@ theorem of_local [Fintype J] [Nonempty I] (a : J → I) (h : Fintype.card J ≤ 
 end Rule
 
 open Classical
-variable {F I : Type}
-variable {a b : Wire}
-variable (G : Diagram F a b)
+variable {F I : Type} {a b : Wire} (G : Diagram F a b)
 
 /-- The addresses of a gate may coincide, even across its two sides. -/
 theorem vertex_rule [Nonempty I] (h : G.Trivalent)
@@ -372,12 +350,8 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
 
-open Classical
-open Finset
-variable {F J A B : Type}
-variable [Field F]
-variable [Fintype A]
-variable [Fintype B]
+open Classical Finset
+variable {F J A B : Type} [Field F] [Fintype A] [Fintype B]
 
 private theorem extra_rules [Nonempty J] (p : A → Rule F J) (h : Fintype.card A ≤ Fintype.card B) :
     ∃ q : B → Rule F J, ∀ x, ∏ i, (q i).eval x = ∏ i, (p i).eval x := by
@@ -445,12 +419,8 @@ private theorem prescribe {P I : Type} [Fintype P] [Fintype I] [DecidableEq I] (
     simp only [← hs, multiplicity, ← Fintype.card_sigma]
     exact Fintype.card_congr (Equiv.sigmaFiberEquiv s)
 
-variable {F : Type}
-variable [Field F]
-variable {n h d r : ℕ}
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
-variable (R : A.Report r d)
+variable {F : Type} [Field F] {n h d r : ℕ} (A : Expansion F n h)
+  (hn : 2 ≤ n) (R : A.Report r d)
 
 def feasible : Prop :=
   ∀ c, ∑ i, (R.2 (c, i)).val = Fintype.card (A.Members hn R c)
@@ -508,11 +478,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Expansion
 
 open Finset
-variable {F : Type}
-variable [Field F]
-variable {n h r d : ℕ}
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
+variable {F : Type} [Field F] {n h r d : ℕ} (A : Expansion F n h) (hn : 2 ≤ n)
 
 def cnt (x : A.CountBit r d → Bool) (z : Class r × A.I) :=
   Processor.number (fun j => x (z, j))
@@ -568,8 +534,7 @@ the arguments to independent copies of the local table.
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
 
 open Install
-variable {F C : Type}
-variable [Field F]
+variable {F C : Type} [Field F]
 
 abbrev Ports (C : Type) (w : ℕ) :=
   Fin (2 ^ w) ⊕ (Fin 4 × Fin (2 ^ w) × slots (word w)) ⊕ (Fin (2 ^ w) × C)
@@ -662,9 +627,7 @@ def dataSlots (w : ℕ) : Fin (2 ^ w) ⊕ Fin (2 ^ w) ≃ Fin (2 ^ (w + 1)) :=
 def data (w : ℕ) (x y : Fin (2 ^ w) → Bool) : Fin (2 ^ (w + 1)) → Bool :=
   Sum.elim x y ∘ (dataSlots w).symm
 
-variable (F : Type)
-variable [Field F]
-variable [Fintype F]
+variable (F : Type) [Field F] [Fintype F]
 
 def template (w : ℕ) (s : Fin (2 ^ w) ⊕ Script F (w + 1) → Bool) : F :=
   ∑ t : Fin (2 ^ w) → Bool, run F (w + 1) (Sum.elim (data w (s ∘ Sum.inl) t) (s ∘ Sum.inr))
@@ -746,13 +709,8 @@ The script is independent of the values at all visible positions.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
 
-open Classical
-open Finset
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {a b : Wire}
-variable {w m : ℕ}
+open Classical Finset
+variable {F : Type} [Field F] [Fintype F] {a b : Wire} {w m : ℕ}
 
 theorem template_program {k : Val a → Val b → F} (h : Net F a b k m)
     (hm : 2 * m ≤ 2 ^ w) (src : slots a → Fin (2 ^ w)) (dst : slots b → Fin (2 ^ w)) :

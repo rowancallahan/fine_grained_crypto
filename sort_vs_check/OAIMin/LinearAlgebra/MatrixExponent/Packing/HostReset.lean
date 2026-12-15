@@ -1,12 +1,6 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Occupancy
 import Mathlib.Algebra.BigOperators.Field
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Rule
 import OAIMin.LinearAlgebra.MatrixExponent.Packing.ResetLocation
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.TetherHost
 import OAIMin.LinearAlgebra.MatrixExponent.Packing.RestoreCost
-import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Path
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Frame
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Projection
 
 section
 /-!
@@ -19,10 +13,7 @@ in the same unit before and after the reset.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Packing
 
-variable {V U : Type}
-variable [Fintype V]
-variable [Fintype U]
-variable {h : ℕ}
+variable {V U : Type} [Fintype V] [Fintype U] {h : ℕ}
 
 structure ResetResult (F : Type) [Field F] (a : ℕ) (N : V → Finset V)
     (src dst : U → V) (ix : U → Cell h) (l : V → Cell h → ℝ)
@@ -92,18 +83,10 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing.Schedule
 open Finset
 open scoped Classical
 
-variable {V A U F : Type}
-variable [Fintype V]
-variable [Fintype U]
-variable [Field F]
-variable {h a k Y w L : ℕ}
-variable {T : Demands V A U h}
-variable {N : V → Finset V}
-variable {d : V → V → ℕ}
-variable {l : V → Cell h → ℝ}
-variable {u g ε : ℝ}
-variable (Z : Schedule T N d a k l u g ε)
-variable {o : Z.Plugs Y}
+variable {V A U F : Type} [Fintype V] [Fintype U] [Field F] {h a k Y w L : ℕ}
+variable {T : Demands V A U h} {N : V → Finset V} {d : V → V → ℕ}
+variable {l : V → Cell h → ℝ} {u g ε : ℝ}
+variable (Z : Schedule T N d a k l u g ε) {o : Z.Plugs Y}
 variable (D : Z.Dispatch o w) (R : Rotor F Y w)
 
 -- Freeze the same finite enumeration as the delivery packet.
@@ -183,10 +166,7 @@ private theorem add_degree {S A B : Type} [Fintype A] [Fintype B]
   rw [degree_sum, degree_sum, degree_sum, Fintype.sum_sum_type]
   rfl
 
-variable {F : Type}
-variable [Field F]
-variable {Y w n : ℕ}
-variable (R : Rotor F Y w)
+variable {F : Type} [Field F] {Y w n : ℕ} (R : Rotor F Y w)
 
 namespace Rotor
 
@@ -218,10 +198,7 @@ private theorem layer_degree (v : R.Hardware) :
       · simp [arityCost, layerEdge]
     _ = _ := by simp [mul_comm]
 
-variable {A : Type}
-variable [Fintype A]
-variable (p q : A → Fin Y)
-variable (lane : A → Fin n × Fin w)
+variable {A : Type} [Fintype A] (p q : A → Fin Y) (lane : A → Fin n × Fin w)
 
 /-- A path visits each vertex at most once, hence contributes at most
 two incidences there. -/
@@ -255,20 +232,11 @@ end Rotor
 
 namespace Delivery
 
-variable {P U X W : Type}
-variable [Fintype P]
-variable [Fintype U]
-variable [Fintype X]
-variable {leaf : P → X}
-variable {point : U → Bool → P}
-variable {good : U → Prop}
-variable {edge : U → W}
-variable {outLeaf : W → Bool → X}
-variable {cap : W → ℝ}
-variable {out : ∀ x, Port outLeaf cap Y x ↪ Fin Y}
-variable {l : P → ℝ}
-variable {u : ℝ}
-variable (d : Delivery leaf point good edge outLeaf cap Y w out l u)
+variable {P U X W : Type} [Fintype P] [Fintype U] [Fintype X]
+  {leaf : P → X} {point : U → Bool → P} {good : U → Prop}
+  {edge : U → W} {outLeaf : W → Bool → X} {cap : W → ℝ}
+  {out : ∀ x, Port outLeaf cap Y x ↪ Fin Y} {l : P → ℝ} {u : ℝ}
+  (d : Delivery leaf point good edge outLeaf cap Y w out l u)
 
 private theorem degree_inside (x : X) (v : R.Hardware) :
     degree (d.inside R) (x, v) = degree (R.supply (d.inputAt x) (d.outputAt x) (d.lane x)) v := by
@@ -327,20 +295,11 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing.Schedule
 open Finset
 open scoped Classical
 
-variable {V A U F : Type}
-variable [Fintype V]
-variable [Fintype U]
-variable [Field F]
-variable {h a k Y w L : ℕ}
-variable {T : Demands V A U h}
-variable {N : V → Finset V}
-variable {d : V → V → ℕ}
-variable {l : V → Cell h → ℝ}
-variable {u g ε : ℝ}
-variable (Z : Schedule T N d a k l u g ε)
-variable {o : Z.Plugs Y}
-variable (D : Z.Dispatch o w)
-variable (R : Rotor F Y w)
+variable {V A U F : Type} [Fintype V] [Fintype U] [Field F] {h a k Y w L : ℕ}
+variable {T : Demands V A U h} {N : V → Finset V} {d : V → V → ℕ}
+variable {l : V → Cell h → ℝ} {u g ε : ℝ}
+variable (Z : Schedule T N d a k l u g ε) {o : Z.Plugs Y}
+variable (D : Z.Dispatch o w) (R : Rotor F Y w)
 
 private def dest (p : V × Cell h) := (Z.group p.2, Z.terminal D p)
 
@@ -473,20 +432,11 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing.Schedule
 open Finset
 open scoped Classical
 
-variable {V A U F : Type}
-variable [Fintype V]
-variable [Fintype U]
-variable [Field F]
-variable {h a k Y w L : ℕ}
-variable {T : Demands V A U h}
-variable {N : V → Finset V}
-variable {d : V → V → ℕ}
-variable {l : V → Cell h → ℝ}
-variable {u g ε : ℝ}
-variable (Z : Schedule T N d a k l u g ε)
-variable {o : Z.Plugs Y}
-variable (D : Z.Dispatch o w)
-variable (R : Rotor F Y w)
+variable {V A U F : Type} [Fintype V] [Fintype U] [Field F] {h a k Y w L : ℕ}
+variable {T : Demands V A U h} {N : V → Finset V} {d : V → V → ℕ}
+variable {l : V → Cell h → ℝ} {u g ε : ℝ}
+variable (Z : Schedule T N d a k l u g ε) {o : Z.Plugs Y}
+variable (D : Z.Dispatch o w) (R : Rotor F Y w)
 
 /-- Width is measured relative to the capacity of one base. -/
 theorem total_cost (c : ℝ) (hc : 0 ≤ c) (hR : (Fintype.card R.E : ℝ) ≤ c * Y * w)
@@ -546,11 +496,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {F V U : Type}
-variable [Field F]
-variable [Fintype V]
-variable [Fintype U]
-variable {Y w Δ D h a k : ℕ}
+variable {F V U : Type} [Field F] [Fintype V] [Fintype U] {Y w Δ D h a k : ℕ}
 
 def resetWidth (c : ℝ) (w : ℕ) := 40 * (c + 2 * (Nat.clog 2 w + 1) + 1) + 1
 
@@ -696,23 +642,12 @@ Only crossing supplies survive, still bundled in the original unit.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing.ResetResult
 
-open Finset
-open Classical
+open Finset Classical
 
-variable {F V E : Type}
-variable [Field F]
-variable [Fintype V]
-variable [Fintype E]
-variable {x y : Wire}
-variable {a h u D H : ℕ}
-variable {src dst : E → V}
-variable {ix : E → Cell h}
-variable {N : V → Finset V}
-variable {l : V → Cell h → ℝ}
-variable {B W : ℝ}
-variable (q : ResetResult F a N src dst ix l u B W H D)
-variable {G : Diagram F x y}
-variable (s : Bundles G src dst ix u)
+variable {F V E : Type} [Field F] [Fintype V] [Fintype E] {x y : Wire} {a h u D H : ℕ}
+  {src dst : E → V} {ix : E → Cell h} {N : V → Finset V} {l : V → Cell h → ℝ} {B W : ℝ}
+  (q : ResetResult F a N src dst ix l u B W H D)
+  {G : Diagram F x y} (s : Bundles G src dst ix u)
 
 def assign (_ : Unit) (v : G.V) := q.owner (s.place v)
 
@@ -777,18 +712,12 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing.HostNet
 open Finset
 open scoped Classical
 
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {h u a : ℕ}
-variable {L : Fringe x y T}
-variable (G : HostNet F L h u)
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {h u a : ℕ}
+  {L : Fringe x y T} (G : HostNet F L h u)
 
 section Transform
-variable {B W : ℝ}
-variable {H D : ℕ}
-variable (q : ResetResult F a G.N G.src G.dst G.ix G.load u B W H D)
+variable {B W : ℝ} {H D : ℕ}
+  (q : ResetResult F a G.N G.src G.dst G.ix G.load u B W H D)
 
 private theorem moved (p : slots x ⊕ slots y) :
     (q.bundles G.units).place (portEnd (q.contract G.units) p) =

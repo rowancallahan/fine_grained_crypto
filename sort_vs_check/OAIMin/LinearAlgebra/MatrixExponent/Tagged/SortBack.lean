@@ -1,19 +1,11 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Array
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Permute
-import OAIMin.LinearAlgebra.MatrixExponent.Batcher
-import OAIMin.LinearAlgebra.MatrixExponent.BitonicMerge
-import OAIMin.LinearAlgebra.MatrixExponent.CompareExchange
-import OAIMin.LinearAlgebra.MatrixExponent.AdjacentDuplicates
 
 section
 /-! # Verifying a large permutation by sorting both lists -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Tagged
 
-variable {F : Type}
-variable [Field F]
-variable {a : Wire}
-variable {w m : ℕ}
+variable {F : Type} [Field F] {a : Wire} {w m : ℕ}
 
 theorem cap (a : Wire) :
     Net F (.pair a a) .unit (fun x _ => if x.1 = x.2 then 1 else 0) (wd a) := by
@@ -59,10 +51,3 @@ theorem exists_comparator (F : Type) [Field F] (a : Wire) :
 end OAI.LinearAlgebra.MatrixExponent.Tagged
 end
 
-section
-/-! # Testing distinctness at independent list and word lengths -/
-
-namespace OAI.LinearAlgebra.MatrixExponent
-
-end OAI.LinearAlgebra.MatrixExponent
-end

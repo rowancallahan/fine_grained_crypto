@@ -1,8 +1,6 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Occupancy
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Replacement
-import OAIMin.LinearAlgebra.MatrixExponent.CompareExchange
+import OAIMin.LinearAlgebra.MatrixExponent.Packing.Occupancy
 
 /-! # Double counting the two ends of directed wires -/
 
@@ -11,8 +9,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {V I : Type}
-variable [Fintype I]
+variable {V I : Type} [Fintype I]
 
 theorem weighted_degree [Fintype V] (e : I → V × V) (f : V → ℕ) :
     ∑ v, degree e v * f v = ∑ i, (f (e i).1 + f (e i).2) := by
@@ -32,12 +29,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing
-open Finset
-open Classical
+open Finset Classical
 
-variable {F V W E : Type}
-variable [Fintype E]
-variable {x y : Wire}
+variable {F V W E : Type} [Fintype E] {x y : Wire}
 
 theorem degree_bundle (P : E → V × V) (u : ℕ) (z : V) :
     degree (fun q : E × Fin u => P q.1) z = degree P z * u := by
@@ -82,9 +76,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {F T : Type}
-variable {x y : Wire}
-variable {h u : ℕ}
+variable {F T : Type} {x y : Wire} {h u : ℕ}
 
 structure Fringe (x y : Wire) (T : Type) where
   tensor : slots x ⊕ slots y → T
@@ -141,8 +133,7 @@ theorem Fringe.nonneg (L : Fringe x y T) (t : T) : 0 ≤ L.charge t :=
 
 namespace HostNet
 
-variable {L : Fringe x y T}
-variable (G : HostNet F L h u)
+variable {L : Fringe x y T} (G : HostNet F L h u)
 
 def X := Fintype.card G.E * u
 
@@ -201,8 +192,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {F T V W : Type}
-variable {x y : Wire}
+variable {F T V W : Type} {x y : Wire}
 
 theorem port_load (G : Diagram F x y) (f : G.V → V) (v : V) :
     (exterior G f v : ℝ) = push (f ∘ portEnd G) (fun _ => 1) v := by
@@ -236,10 +226,7 @@ theorem prefixMap_onto {a h : ℕ} (ha : a ≤ h) : Function.Surjective (prefixM
 
 namespace HostNet
 
-variable {h u : ℕ}
-variable {L : Fringe x y T}
-variable (G : HostNet F L h u)
-variable [Fintype T]
+variable {h u : ℕ} {L : Fringe x y T} (G : HostNet F L h u) [Fintype T]
 
 theorem sum_load : (∑ v, ∑ i, G.load v i) ≤ 2 * (G.X : ℝ) + 2 * L.Z := by
   let endpt (e : G.E) (t : Bool) := if t then (G.dst e, G.ix e) else (G.src e, G.ix e)
@@ -345,54 +332,6 @@ table. Only the ports of the frozen tables remain exterior. Contraction is
 linear in the core tensor, so exact sums survive reattachment.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Packing
-
-structure Border (F T : Type) (a b x y : Wire) where
-  table : T → Table F
-  src : (Σ v, slots (table v).1) ≃ slots a ⊕ slots y
-  dst : (Σ v, slots (table v).2.1) ≃ slots b ⊕ slots x
-
-namespace Border
-
-variable {F T : Type}
-variable {a b x y : Wire}
-variable (B : Border F T a b x y)
-
-def tensor : slots x ⊕ slots y → T :=
-  Sum.elim (fun i => (B.dst.symm (.inr i)).1) (fun i => (B.src.symm (.inr i)).1)
-
-def merge (A E X Y : Type) : (X ⊕ E) ⊕ (A ⊕ Y) ≃ A ⊕ E ⊕ X ⊕ Y where
-  toFun
-    | .inl (.inl i) => .inr (.inr (.inl i))
-    | .inl (.inr e) => .inr (.inl e)
-    | .inr (.inl s) => .inl s
-    | .inr (.inr j) => .inr (.inr (.inr j))
-  invFun
-    | .inl s => .inr (.inl s)
-    | .inr (.inl e) => .inl (.inr e)
-    | .inr (.inr (.inl i)) => .inl (.inl i)
-    | .inr (.inr (.inr j)) => .inr (.inr j)
-  left_inv := by rintro ((_|_)|(_|_)) <;> rfl
-  right_inv := by rintro (_|_|_|_) <;> rfl
-
-variable [Fintype T]
-variable (G : Diagram F x y)
-
-abbrev attach : Diagram F a b where
-  V := G.V ⊕ T
-  E := G.E ⊕ slots x ⊕ slots y
-  table := Sum.elim G.table B.table
-  src := (Equiv.sumSigmaDistrib _).trans ((G.src.sumCongr B.src).trans (merge _ _ _ _))
-  dst := (Equiv.sumSigmaDistrib _).trans ((G.dst.sumCongr B.dst).trans
-    ((merge _ _ _ _).trans ((Equiv.refl _).sumCongr ((Equiv.refl _).sumCongr (Equiv.sumComm _ _)))))
-
-variable [Field F]
-
-end Border
-end OAI.LinearAlgebra.MatrixExponent.Packing
-end
-
 /-!
 # Separating off the frozen vertices
 
@@ -401,28 +340,13 @@ joins two frozen vertices. Partition the wires into core edges and
 the two directions of tethers, giving each tether a separate name.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Packing
-
-open scoped Classical
-
-variable {F : Type}
-variable {a b : Wire}
-
-namespace Freeze
-variable {G : Diagram F a b}
-end Freeze
-end OAI.LinearAlgebra.MatrixExponent.Packing
-end
-
 /-! # Partitioning parallel core wires into equal bundles -/
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open scoped Classical
 
-variable {F : Type}
-variable {a b : Wire}
+variable {F : Type} {a b : Wire}
 
 /-- Uniform packets of bits, each with one ordered pair of endpoints. -/
 structure Packets (G : Diagram F a b) (u : ℕ) where
@@ -436,10 +360,6 @@ structure Packets (G : Diagram F a b) (u : ℕ) where
 
 attribute [instance] Packets.fe
 
-namespace Freeze
-
-variable {G : Diagram F a b}
-end Freeze
 end OAI.LinearAlgebra.MatrixExponent.Packing
 end
 
@@ -451,9 +371,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {F V T : Type}
-variable {a b : Wire}
-variable {h u : ℕ}
+variable {F V T : Type} {a b : Wire} {h u : ℕ}
 
 theorem site_arity (G : Diagram F a b) (p : G.V → V) (v : V) :
     push p (fun i => (G.arity i : ℝ)) v = (exterior G p v : ℝ) +
@@ -486,17 +404,6 @@ end
 
 /-! # Each tether uses a distinct port of its frozen table -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Packing.Freeze
-
-open scoped Classical
-
-variable {F : Type}
-variable {a b : Wire}
-variable {G : Diagram F a b}
-end OAI.LinearAlgebra.MatrixExponent.Packing.Freeze
-end
-
 /-!
 # Placing the split diagram on its block host
 
@@ -505,21 +412,3 @@ The two exterior legs of the core consist precisely of its tethers.
 Every other leg stays attached to the original frozen table.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Packing.Freeze
-open scoped Classical
-
-variable {F : Type}
-variable {a b : Wire}
-variable {G : Diagram F a b}
-namespace Frame
-
-variable {V : Type}
-variable {h u : ℕ}
-variable {Z}
-variable (hu : 0 < u)
-variable [Fintype V]
-
-end Frame
-end OAI.LinearAlgebra.MatrixExponent.Packing.Freeze
-end

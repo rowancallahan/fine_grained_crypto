@@ -1,50 +1,16 @@
 import Mathlib.Combinatorics.Pigeonhole
 import Mathlib.Data.Fintype.EquivFin
-import OAIMin.LinearAlgebra.MatrixExponent.Install.Weight
-import OAIMin.LinearAlgebra.MatrixExponent.Install.Products
 import Mathlib.Data.Fintype.Option
-import OAIMin.LinearAlgebra.MatrixExponent.Control.BucketNet
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Finset.Powerset
-import OAIMin.LinearAlgebra.MatrixExponent.Radix.WideTag
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import OAIMin.LinearAlgebra.MatrixExponent.Control.Address
 import Mathlib.Logic.Equiv.Fin.Basic
-import OAIMin.LinearAlgebra.MatrixExponent.Control.Named
 import Mathlib.Data.Nat.Log
-
-section
-/-! # Packing whole fibres into bins of twice the average capacity -/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Install
-open Finset
-
-end OAI.LinearAlgebra.MatrixExponent.Install
-end
-
-section
-/-! # Pushing a weighted network through deterministic postprocessing -/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Install
-
-end OAI.LinearAlgebra.MatrixExponent.Install
-end
+import OAIMin.LinearAlgebra.MatrixExponent.Control.Named
 
 /-! # Summing a weight over hidden indices -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Install.Weight
-open Classical
-
-variable {F I J : Type}
-variable [Field F]
-variable [Fintype I]
-variable [Fintype J]
-
-end OAI.LinearAlgebra.MatrixExponent.Install.Weight
-end
 
 section
 /-! # Running a finite family of circuits on shared input bits -/
@@ -82,80 +48,3 @@ theorem finite_share {F I J C : Type} [Field F] [Fintype I] [Fintype J] [Fintype
 end OAI.LinearAlgebra.MatrixExponent.Install.BNet
 end
 
-section
-/-!
-# Assigning endpoint records to batches
-
-Compute a bucket mask for each batch and look up the mask bit at
-each endpoint's source. The batch is active if the mask is nonempty.
-The lookup works for repeated source identifiers.
--/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Install
-
-variable {I J : Type}
-
-variable (F : Type)
-variable [Field F]
-variable {w r : ℕ}
-variable (ids : slots (word w) → Fin r)
-
-end OAI.LinearAlgebra.MatrixExponent.Install
-end
-
-section
-/-!
-# Grouped transports before batching
-
-The count and width of candidate groups may depend on the fixed
-height ratio. The total width actually used must have a uniform bound.
--/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Install
-
-namespace Grid
-
-end Grid
-
-end OAI.LinearAlgebra.MatrixExponent.Install
-end
-
-section
-/-!
-# Sizing the installation
-
-The slack in each group is one batch. Choosing its exponent below the
-group height absorbs the excess candidate capacity. Rounding the total
-installed width to a power of two costs a factor at most two.
--/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Install
-
-end OAI.LinearAlgebra.MatrixExponent.Install
-end
-
-section
-/-! # Converting bounded groups into candidate batches -/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Install
-
-variable {F : Type}
-variable [Field F]
-variable {h v m n : ℕ}
-
-end OAI.LinearAlgebra.MatrixExponent.Install
-end
-
-section
-/-!
-# Cost of distributing the transports
-
-The distribution cost can depend on the excess capacity `B`, which
-is fixed before the height tends to infinity. The coefficient in the
-bound on installed payload is independent of `B`.
--/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Install
-
-end OAI.LinearAlgebra.MatrixExponent.Install
-end

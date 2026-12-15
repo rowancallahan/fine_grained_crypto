@@ -11,8 +11,7 @@ factor one. Copying the remaining bits costs their width at each split.
 namespace OAI.LinearAlgebra.MatrixExponent
 namespace Net
 
-variable {F : Type}
-variable [Field F]
+variable {F : Type} [Field F]
 
 /-- A pair of identical bundles with no inputs. -/
 theorem cup (F : Type) [Field F] (a : Wire) :

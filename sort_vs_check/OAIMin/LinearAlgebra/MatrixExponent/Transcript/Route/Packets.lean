@@ -1,6 +1,5 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Install.Products
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.SortBack
 import Mathlib.Data.List.OfFn
+import OAIMin.LinearAlgebra.MatrixExponent.Tagged.SortBack
 
 section
 /-!
@@ -29,8 +28,7 @@ def reverse (H w : ℕ) (x : Val (row H w)) : Val (row H w) :=
 theorem reverse_involutive (H w : ℕ) : Function.Involutive (reverse H w) := by
   rintro ⟨_ | _, b, y⟩ <;> simp [reverse]
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 theorem reverse_net (H w : ℕ) : DNet F (row H w) (row H w) (reverse H w) (H + w + 6) := by
   have gate := DNet.table F (.pair .bit .bit) .bit
@@ -84,11 +82,5 @@ theorem assemble_injective {H w : ℕ} (a : Val (word (H + 2))) :
     change (x.1, appendWord H w x.2 a.2.2) = (y.1, appendWord H w y.2 a.2.2) at h
     exact Prod.ext (Prod.mk.inj h).1 (ih (Prod.mk.inj h).2)
 
-namespace Delivery
-variable {j H w : ℕ}
-variable {A : Type}
-variable (tap : Fin (2 ^ j) → slots (word w) → A)
-
-end Delivery
 end OAI.LinearAlgebra.MatrixExponent.Transcript.Messages
 end

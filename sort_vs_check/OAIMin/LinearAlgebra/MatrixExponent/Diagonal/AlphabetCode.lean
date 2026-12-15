@@ -1,17 +1,13 @@
+import Mathlib.Data.Sigma.Order
 import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Cuts
 import OAIMin.LinearAlgebra.MatrixExponent.Spectral.Packets
-import Mathlib.Data.Sigma.Order
 
 section
 /-! # Uniformity of the two group names of a packet -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
 
-variable {A B Z : Type}
-variable [Fintype A]
-variable [Fintype B]
-variable [Fintype Z]
-variable [DecidableEq Z]
+variable {A B Z : Type} [Fintype A] [Fintype B] [Fintype Z] [DecidableEq Z]
 
 /-- A product parametrization makes the number of points per label exact. -/
 private theorem uniform (e : A ≃ Z × B) (z : Z) :
@@ -351,11 +347,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Layout
 
 open Classical
 
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {G : Diagram F a b}
-variable {n r h B : ℕ}
+variable {F : Type} [Field F] {a b : Wire} {G : Diagram F a b} {n r h B : ℕ}
 variable (L : Layout G n r h)
 
 /-- Keep the cube template and combine the batch and repetition indices. -/
@@ -384,11 +376,8 @@ two sides. Each supply edge is charged at exactly one coordinate.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
 
-open Classical
-open Spectral
-variable {F J : Type}
-variable [Field F]
-variable [Fintype J]
+open Classical Spectral
+variable {F J : Type} [Field F] [Fintype J]
 
 namespace Cut
 
@@ -541,9 +530,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
 
 open Spectral
-variable {F : Type}
-variable [Field F]
-variable {n h d r : ℕ}
+variable {F : Type} [Field F] {n h d r : ℕ}
 
 private theorem exists_first (hn : 2 ≤ n) (c : Fin n → ℕ) :
     ∃ i, ∀ j, c i < c j ∨ c i = c j ∧ i ≤ j := by
@@ -624,11 +611,8 @@ the partition into classes itself depends on the proposed cut.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal
 
-open Finset
-open Classical
-variable {F : Type}
-variable [Field F]
-variable {n h d r : ℕ}
+open Finset Classical
+variable {F : Type} [Field F] {n h d r : ℕ}
 
 abbrev Class (r : ℕ) := Fin r × Fin r × Fin r
 
@@ -637,8 +621,7 @@ def packetClass (hn : 2 ≤ n) (i : Fin n) (p : Packet n r d) : Class r :=
 
 namespace Expansion
 
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
+variable (A : Expansion F n h) (hn : 2 ≤ n)
 
 /-- A class can report at most the total number of packets. -/
 abbrev Report (r d : ℕ) :=
@@ -709,12 +692,8 @@ bits therefore fit in a single bit string of the reported length.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Expansion
 
-open Finset
-open Classical
-variable {F : Type}
-variable [Field F]
-variable {n h d r : ℕ}
-variable (A : Expansion F n h)
+open Finset Classical
+variable {F : Type} [Field F] {n h d r : ℕ} (A : Expansion F n h)
 
 abbrev Members (hn : 2 ≤ n) (R : A.Report r d) (c : Class r) :=
   {p : Packet n r d // packetClass hn R.1 p = c}
@@ -731,9 +710,7 @@ abbrev Alphabet (hn : 2 ≤ n) (N : ℕ) (R : A.Report r d) (c : Class r) :=
 def classWidth (R : A.Report r d) (c : Class r) :=
   ∑ z, (R.2 (c, z)).val * (A.cross z R.1 + Nat.clog 2 (Fintype.card A.I))
 
-variable {hn : 2 ≤ n}
-variable {R : A.Report r d}
-variable {c : Class r}
+variable {hn : 2 ≤ n} {R : A.Report r d} {c : Class r}
 
 instance selectorFintype : Fintype (A.Selectors hn R c) := by
   unfold Selectors
@@ -766,20 +743,15 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Expansion
-open Finset
-open Classical
+open Finset Classical
 
 section Pack
-variable {P : Type}
-variable [LinearOrder P]
-variable [Fintype P]
-variable (f : P → ℕ)
+variable {P : Type} [LinearOrder P] [Fintype P] (f : P → ℕ)
 
 def packOrder : Fin (∑ p, f p) ≃o Lex (Σ p, Fin (f p)) :=
   Fintype.orderIsoFinOfCardEq _ (by simp)
 
-variable {l : ℕ}
-variable (hl : ∑ p, f p ≤ l)
+variable {l : ℕ} (hl : ∑ p, f p ≤ l)
 
 /-- Concatenate blocks in packet order, padding with zero when necessary. -/
 def pack : ((p : P) → Fin (f p) → Bool) ↪ (Fin l → Bool) := by
@@ -798,19 +770,13 @@ theorem pack_at (x : (p : P) → Fin (f p) → Bool) (z : Lex (Σ p, Fin (f p)))
 
 end Pack
 
-variable {F : Type}
-variable [Field F]
-variable {n h d r : ℕ}
-variable (A : Expansion F n h)
+variable {F : Type} [Field F] {n h d r : ℕ} (A : Expansion F n h)
 
 def selectorCode : A.I ↪ (Fin (Nat.clog 2 (Fintype.card A.I)) → Bool) :=
   Classical.choice (Function.Embedding.nonempty_of_card_le
     (by simpa using Nat.le_pow_clog (by decide : 1 < 2) (Fintype.card A.I)))
 
-variable (hn : 2 ≤ n)
-variable (N : ℕ)
-variable (R : A.Report r d)
-variable (c : Class r)
+variable (hn : 2 ≤ n) (N : ℕ) (R : A.Report r d) (c : Class r)
 
 @[instance_reducible] def memberOrder : LinearOrder (A.Members hn R c) := by
   letI : LinearOrder (Packet n r d) :=

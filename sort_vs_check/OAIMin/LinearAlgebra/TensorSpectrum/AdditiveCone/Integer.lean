@@ -1,8 +1,8 @@
-import OAIMin.LinearAlgebra.TensorSpectrum.AdditiveCone.Rational
-import OAIMin.LinearAlgebra.TensorSpectrum.AdditiveCone.Denominators
 import Mathlib.Data.Rat.BigOperators
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
+import OAIMin.LinearAlgebra.TensorSpectrum.AdditiveCone.Rational
+import OAIMin.LinearAlgebra.TensorSpectrum.AdditiveCone.Denominators
 
 /-!
 # Integer finite obstruction

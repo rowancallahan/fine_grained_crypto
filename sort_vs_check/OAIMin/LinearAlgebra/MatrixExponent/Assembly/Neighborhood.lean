@@ -17,8 +17,7 @@ number of dyadic levels.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
 
-open Coloring
-open Transcript
+open Coloring Transcript
 open scoped Classical
 
 namespace Fmt
@@ -26,10 +25,6 @@ namespace Fmt
 abbrev Port (m V k : ℕ) := Σ s : Slot (2 ^ m) V k, Fin (capacity s)
 
 abbrev payload (m V k : ℕ) : Format := ⟨Port m V k → Bool, Port m V k, Equiv.refl _⟩
-
-theorem width_payload (m V k : ℕ) : (payload m V k).width ≤ (k + 1) * (2 * V) := by
-  simpa only [Format.width, payload, Fintype.card_sigma, Fintype.card_fin] using
-    sum_capacity (2 ^ m) V k
 
 end Fmt
 
@@ -98,8 +93,7 @@ structure Scheme (F : Type) where
   decode : B ℓ → Pattern F d k e
 
 namespace Scheme
-variable {F : Type}
-variable (S : Scheme F)
+variable {F : Type} (S : Scheme F)
 
 abbrev format := Fmt.rows S.m S.d S.h (.addr S.ℓ)
 abbrev Vtx := B S.m × B S.h × B S.k
@@ -151,13 +145,9 @@ are needed to construct the table.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Pattern
-open Coloring
-open Transcript
+open Coloring Transcript
 
-variable {F : Type}
-variable {d k e : ℕ}
-variable (P : Pattern F d k e)
-variable (j : B k)
+variable {F : Type} {d k e : ℕ} (P : Pattern F d k e) (j : B k)
 
 abbrev Pin := Σ s, Fin (P.width j s)
 private abbrev Side (b : Bool) := {s // P.direction j s = b}
@@ -255,8 +245,7 @@ def rows (x : (Input d h e k ℓ).obj) : Rows (h + e) (Labels h ℓ d).width :=
    fun i => code (0, (x.2.1 (block i)).1, 0), fun i => code (block i, 0, 0),
    fun i => code (0, x.2.2 (block i) (stub i).2.1, (stub i).2.1))
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 end OAI.LinearAlgebra.MatrixExponent.Assembly.Match
 end
@@ -268,9 +257,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme
 
 open Coloring
 open scoped Classical
-variable {F : Type}
-variable (S : Scheme F)
-variable (r : S.format.obj)
+variable {F : Type} (S : Scheme F) (r : S.format.obj)
 
 def owner (i : S.exposed r) : B S.m := i.val.1.1.1
 
@@ -339,8 +326,7 @@ and offset within the span. -/
 def serial (i : B S.m) : S.fiber r i ≃ Fin (S.load r i) :=
   (S.localBits r i).trans (finSigmaFinEquiv.trans (finCongr (S.load_eq r i).symm))
 
-variable {V k : ℕ}
-variable (h : S.Fits r V k)
+variable {V k : ℕ} (h : S.Fits r V k)
 
 def payload : Payload S.m V k := ⟨S.load r, h.1, h.2⟩
 
@@ -399,8 +385,7 @@ private theorem cheap_sorted (F : Type) [Field F] {m t : ℕ} (hm : m ≤ t) :
   obtain ⟨x, y⟩ := z
   by_cases he : x < y <;> simp [sorted, he]
 
-variable {j m : ℕ}
-variable (host p : B j → B m)
+variable {j m : ℕ} (host p : B j → B m)
 
 private def keys := (Names m).keys (fun i => sorted (host i, p i))
 
@@ -477,12 +462,8 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly
 open Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {u v n m d : ℕ}
-variable {L : Set (Table F)}
-variable {I : Type*}
-variable (A : Format)
+variable {F : Type} [Field F] {u v n m d : ℕ} {L : Set (Table F)}
+  {I : Type*} (A : Format)
 
 abbrev Fmt.bank (m d : ℕ) (A : Format) := Format.vec m (.pair (.vec d (.addr m)) A)
 
@@ -585,8 +566,7 @@ open Coloring
 
 abbrev Rows (m d : ℕ) := Format.vec m (.vec d (.addr m))
 
-variable {m d : ℕ}
-variable (g : B m → B d → B m)
+variable {m d : ℕ} (g : B m → B d → B m)
 
 def Reach : ℕ → B m → B m → Prop
   | 0, x, y => x = y
@@ -597,9 +577,7 @@ theorem Reach.refl (r : ℕ) (x : B m) : Reach g r x x := by
   | zero => rfl
   | succ r ih => exact ⟨x, Or.inl rfl, ih⟩
 
-variable {g}
-variable {r : ℕ}
-variable {x y z : B m}
+variable {g} {r : ℕ} {x y z : B m}
 
 theorem Reach.tail (h : Reach g r x y) (he : z = y ∨ ∃ i, g y i = z) :
     Reach g (r + 1) x z := by

@@ -1,9 +1,8 @@
 import Mathlib.Topology.Instances.NNReal.Lemmas
 import Mathlib.Topology.Order.Compact
-import OAIMin.LinearAlgebra.TensorSpectrum.Additive.Catalyst
+import Mathlib.RingTheory.Congruence.Defs
 import OAIMin.LinearAlgebra.TensorSpectrum.AdditiveCone.Encoding
 import OAIMin.LinearAlgebra.TensorSpectrum.Multiplicative.Character
-import Mathlib.RingTheory.Congruence.Defs
 
 section
 /-! # Pointwise compactness of the spectrum -/
@@ -17,9 +16,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Spectrum
 def points (T : Type*) [CommSemiring T] [PartialOrder T] : Set (T → ℝ≥0) :=
   {v | ∃ g : T →+* ℝ≥0, Monotone g ∧ ⇑g = v}
 
-variable {S T : Type*}
-variable [CommSemiring T]
-variable [PartialOrder T]
+variable {S T : Type*} [CommSemiring T] [PartialOrder T]
 
 private theorem closed_points : IsClosed (points T) := by
   have heq : points T =
@@ -59,9 +56,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Spectrum
 
-variable {S : Type*}
-variable [CommSemiring S]
-variable [PartialOrder S]
+variable {S : Type*} [CommSemiring S] [PartialOrder S]
 
 /-- Repeating the strict gain pays for an extra factor `D + 1`.
 The resulting multiplicative catalyst dominates the unit and works
@@ -127,9 +122,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Spectrum
 
 open scoped NNReal
 
-variable {S : Type*}
-variable [CommSemiring S]
-variable [PartialOrder S]
+variable {S : Type*} [CommSemiring S] [PartialOrder S]
 variable (hadd : ∀ a b c : S, a ≤ b → a + c ≤ b + c)
 variable (hmul : ∀ a b c : S, a ≤ b → c * a ≤ c * b)
 variable {x y : S}

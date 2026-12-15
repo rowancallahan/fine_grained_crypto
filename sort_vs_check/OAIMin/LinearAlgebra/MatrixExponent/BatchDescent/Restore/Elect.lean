@@ -1,31 +1,14 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Ports.Eval
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Sweep
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Phase.ResetRate
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Follow
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Mixer.Apply
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Plan
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Beat.Rule
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Beat.HeaderCost
 
 /-! # The common template and label capacity for a reset -/
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
 
-open Packing
-open Assembly
-open Assembly.History
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {x y : Wire}
-variable {Y l : ℕ}
-variable (P : Rotor F Y l)
-variable (S : Setup F x y)
-variable (T : Template F)
-variable (u Δ t : ℕ)
-variable (R : Budget)
-variable (a : ℕ)
+open Packing Assembly Assembly.History
+variable {F : Type} [Field F] [Fintype F] {x y : Wire} {Y l : ℕ} (P : Rotor F Y l)
+    (S : Setup F x y) (T : Template F) (u Δ t : ℕ) (R : Budget) (a : ℕ)
 
 def gain := 89 * 2 ^ t
 def e := Nat.clog 2 (gain t * R.load)
@@ -45,8 +28,7 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Packing
-open Assembly
+open Packing Assembly
 open scoped Classical
 
 def tolerance (Δ Y : ℕ) : ℝ := 1 / ((Detour.steps (terminalWidth Δ Y) : ℝ) + 1)
@@ -62,22 +44,14 @@ theorem exists_slice (Δ Y l : ℕ) (he : 4 * coreBins Δ ≤ Y) (hd : 3 ≤ Δ)
     (by unfold tolerance; positivity) (Nat.clog 2 (Y ^ 2 * l))
   exact ⟨t, he, (Nat.clog_le_iff_le_pow (by decide)).mp ht, hs, hd⟩
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
+variable {F : Type} [Field F] {x y : Wire}
 
 def indices (S : Setup F x y) (r : ℕ) (R : Budget) (Δ : ℕ) :=
   Phase.base S r R + 4 * (Template.Encodes.margin Δ) ^ 2
 
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {R : Budget}
-variable {w r u d K Δ Y l t : ℕ}
-variable {σ : ℝ}
-variable (h : Phase.Input S T R w r 1 u u d K σ)
-variable (s : Slice Δ Y l t)
-variable (hk : 2 ^ t ≤ K)
-variable (q : (frame S T u Δ R).state)
+variable {S : Setup F x y} {T : Template F} {R : Budget}
+  {w r u d K Δ Y l t : ℕ} {σ : ℝ} (h : Phase.Input S T R w r 1 u u d K σ)
+  (s : Slice Δ Y l t) (hk : 2 ^ t ≤ K) (q : (frame S T u Δ R).state)
 
 local notation "a" => (T.scheme.h - r)
 local notation "D" => degreeBound S T Δ
@@ -221,14 +195,9 @@ host budget. Per host the circuit is linear in the number of indices.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
 
-open Assembly
-open Phase
-open Phase.Case
-open Coloring
+open Assembly Phase Phase.Case Coloring
 
-variable {F : Type}
-variable [Field F]
-variable {d : ℕ}
+variable {F : Type} [Field F] {d : ℕ}
 local notation "I" => Case F 1 d
 
 theorem height_short : Short (fun i : I => i.height) :=
@@ -295,14 +264,9 @@ arithmetic repeated at every block operates on short words.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore
-open Assembly
-open Phase
-open Phase.Case
-open Coloring
+open Assembly Phase Phase.Case Coloring
 
-variable {F : Type}
-variable [Field F]
-variable {d : ℕ}
+variable {F : Type} [Field F] {d : ℕ}
 local notation "I" => Case F 1 d
 variable {g e k s : Case F 1 d → ℕ}
 
@@ -318,9 +282,7 @@ private theorem twice (hg : Long g) : Cost (fun i : I => 2 ^ i.height * (2 ^ i.h
 private theorem precision (hg : Short g) : Short (fun i : I => Mixing.precision i.height (g i)) :=
   ((short_const 2).mul (height_short.add hg)).add (short_const 1)
 
-variable (he : Short (fun i : Case F 1 d => 2 ^ (e i)))
-variable (hk : Short (fun i : Case F 1 d => 2 ^ (k i)))
-variable (hg : Short g)
+variable (he : Short (fun i : Case F 1 d => 2 ^ (e i))) (hk : Short (fun i : Case F 1 d => 2 ^ (k i))) (hg : Short g)
 
 include he hk hg in
 theorem mixer_arity (hs : Short s) :
@@ -407,12 +369,9 @@ addresses out of the polynomial charged at every block.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Assembly
-open Packing
+open Assembly Packing
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
+variable {F : Type} [Field F] {x y : Wire}
 
 /-- The indices are incoming and outgoing core degrees and neighbor
 widths, subdivision, step count, and the two affine coefficients. -/
@@ -450,8 +409,7 @@ def cost (h : ℕ) :=
   2 ^ L.host * (100 + L.w + L.small) ^ L.K + 2 ^ (L.seats h) * L.small ^ L.K
 end Limits
 
-variable (S : Setup F x y)
-variable (L : Limits)
+variable (S : Setup F x y) (L : Limits)
 
 /-- Uniform headroom, established once for the whole sequence. -/
 structure Enough : Prop where
@@ -531,12 +489,10 @@ def ResetRule (F : Type) [Field F] : Prop :=
     1 ≤ c → (Fintype.card R.E : ℝ) ≤ c * (2 : ℝ) ^ y * w →
     ∃ d', ∀ d, ∃ K, 0 < K ∧ Phase F Δ 3 d d' 1 K (2 * resetWidth c w) (2 * resetWidth c w)
 
-variable {F : Type}
-variable [Field F]
+variable {F : Type} [Field F]
 namespace Sequence
 
-variable {Δ Δ' d d' b n K K' : ℕ}
-variable {ρ C : ℝ}
+variable {Δ Δ' d d' b n K K' : ℕ} {ρ C : ℝ}
 
 theorem enlarge (q : Sequence F K Δ Δ' d d' b n ρ C) (hk : K ≤ K') :
     Sequence F K' Δ Δ' d d' b n ρ C := by
@@ -633,26 +589,17 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 
-open Assembly
-open Packing
+open Assembly Packing
 
-variable {F : Type}
-variable {x y : Wire}
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {L : Limits}
-variable {P : Budget}
-variable {u d i k b v : ℕ}
+variable {F : Type} {x y : Wire} {S : Setup F x y} {T : Template F}
+  {L : Limits} {P : Budget} {u d i k b v : ℕ}
 
 theorem Enough.pos (H : Enough S L) : 0 < L.A := lt_of_lt_of_le (by positivity) H.basic
 
 namespace Inside
 
-variable (D : Inside S L T P u d i)
-variable (H : Enough S L)
-variable (h : i ≤ L.steps)
-include D
-include h
+variable (D : Inside S L T P u d i) (H : Enough S L) (h : i ≤ L.steps)
+include D h
 
 theorem hosts : T.scheme.m ≤ L.host :=
   D.upper.trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ h) _)
@@ -748,18 +695,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Assembly
-open Packing
+open Assembly Packing
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {L : Limits}
-variable {P : Budget}
-variable {u d d' i k b v Δ Δ' : ℕ}
-variable {ρ C : ℝ}
+variable {F : Type} [Field F] {x y : Wire} {S : Setup F x y} {T : Template F}
+  {L : Limits} {P : Budget} {u d d' i k b v Δ Δ' : ℕ} {ρ C : ℝ}
 
 private theorem exponent {a b i j : ℕ} (h : a ≤ b) (hb : 0 < b) (hk : i ≤ j) : a ^ i ≤ b ^ j :=
   (Nat.pow_le_pow_left h _).trans (Nat.pow_le_pow_right hb hk)
@@ -824,19 +763,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Assembly
-open Packing
+open Assembly Packing
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {L : Limits}
-variable {P : Budget}
-variable {u v w d d' d'' i k b n n' Δ Δ' Δ'' : ℕ}
-variable {ρ ρ' C C' : ℝ}
+variable {F : Type} [Field F] {x y : Wire} {S : Setup F x y} {T : Template F}
+  {L : Limits} {P : Budget} {u v w d d' d'' i k b n n' Δ Δ' Δ'' : ℕ} {ρ ρ' C C' : ℝ}
 
 private theorem weaken {X : Assembly.Snapshot.{1} F S.input S.output}
     {A B : Snapshot.Data S T u → Prop} (h : ∀ i, A i → B i) {G : Set (Table F)}
@@ -917,9 +848,7 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Beat
-open Phase
-open Phase.Case
+open Beat Phase Phase.Case
 
 theorem subroundRule (F : Type) [Field F] : SubroundRule F := by
   intro P Δ hd d

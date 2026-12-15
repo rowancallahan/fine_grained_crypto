@@ -1,14 +1,11 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Lookup.Counter
 import OAIMin.LinearAlgebra.MatrixExponent.Lookup.Scan
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Wide
 
 section
 /-! # Uniqueness of the guessed multiplicities and their product -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Lookup
 
-variable {F : Type}
-variable [Field F]
+variable {F : Type} [Field F]
 
 def expected (a : Wire) (xs : List (Val a)) :
     (l : ℕ) → Val (tree l a) → Val (tree l (count a))
@@ -89,9 +86,7 @@ Exactly one assignment passes the scan, including in positive characteristic.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Lookup
 
-variable (K : Type)
-variable [Field K]
-variable (a : Wire)
+variable (K : Type) [Field K] (a : Wire)
 
 theorem queries_net (l : ℕ) :
     DNet K (tree l a) (tree l (row a)) (queries a l) (2 ^ l * wd (row a)) := by

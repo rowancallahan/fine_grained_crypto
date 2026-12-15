@@ -1,8 +1,4 @@
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Sweep
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Dictionary
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Compact
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Raw.Local
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Hop
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.One
 
 /-!
@@ -15,8 +11,7 @@ long addresses can involve a polynomial of the global width `w`.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Assembly
-open Packing
+open Assembly Packing
 
 structure Budget where
   load : ℕ
@@ -25,12 +20,7 @@ structure Budget where
   width : ℝ
   mass : ℝ
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {S : Setup F x y}
-variable {T : Template F}
-variable {u : ℕ}
+variable {F : Type} [Field F] {x y : Wire} {S : Setup F x y} {T : Template F} {u : ℕ}
 
 /-- Choose an artificially large full degree so noncore marks cannot
 propagate. Only the small core graph needs to be stored. -/
@@ -128,8 +118,7 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Phase
-open Assembly
-open Packing
+open Assembly Packing
 
 structure Case (F : Type) [Field F] (b d : ℕ) where
   x : Wire
@@ -146,10 +135,7 @@ structure Case (F : Type) [Field F] (b d : ℕ) where
   h : Input S T R w r b u v d K σ
 
 namespace Case
-variable {F : Type}
-variable [Field F]
-variable {b d : ℕ}
-variable (i : Case F b d)
+variable {F : Type} [Field F] {b d : ℕ} (i : Case F b d)
 
 abbrev m := i.T.scheme.m
 abbrev height := i.T.scheme.h
@@ -235,9 +221,7 @@ budget. Multiplication by the world size is confined to the first.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Phase.Case
-variable {F : Type}
-variable [Field F]
-variable {b d : ℕ}
+variable {F : Type} [Field F] {b d : ℕ}
 local notation "I" => Case F b d
 
 def Mixed (j f : I → ℕ) : Prop :=
@@ -313,14 +297,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Phase.Case
-open Coloring
-open Assembly
-open History
+open Coloring Assembly History
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {b d : ℕ}
+variable {F : Type} [Field F] [Fintype F] {b d : ℕ}
 local notation "I" => Case F b d
 
 theorem reset_overhead {e : I → ℕ} (he : Rate (fun i => 2 ^ (e i))) :
@@ -352,11 +331,8 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Phase.Case
-open Assembly
-open Coloring
-variable {F : Type}
-variable [Field F]
-variable {b d : ℕ}
+open Assembly Coloring
+variable {F : Type} [Field F] {b d : ℕ}
 local notation "I" => Case F b d
 
 structure Child (N : I → Template F) (δ : I → ℕ) : Prop where
@@ -378,9 +354,7 @@ theorem parent : Child (fun i : I => i.T) (fun _ => 0) :=
 theorem names : Long (fun i : I => i.S.e) :=
   ((long_const 3).mul world).mono (fun i : I => i.h.names)
 
-variable {N : Case F b d → Template F}
-variable {δ f : Case F b d → ℕ}
-variable (H : Child N δ)
+variable {N : Case F b d → Template F} {δ f : Case F b d → ℕ} (H : Child N δ)
 include H
 
 theorem layer (h : Short f) : Row (fun i : I => 2 ^ (N i).scheme.h * f i) :=
@@ -436,22 +410,16 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Phase.Case.Child
-open Assembly
-open Coloring
-variable {F : Type}
-variable [Field F]
-variable {b d : ℕ}
+open Assembly Coloring
+variable {F : Type} [Field F] {b d : ℕ}
 local notation "I" => Case F b d
-variable {N : Case F b d → Template F}
-variable {δ k : Case F b d → ℕ}
-variable (H : Child N δ)
-variable (hk : Short (fun i => 2 ^ k i))
+variable {N : Case F b d → Template F} {δ k : Case F b d → ℕ} (H : Child N δ)
+  (hk : Short (fun i => 2 ^ k i))
 
 private theorem old_height : Short (fun i : I => i.height) :=
   levels.rate.short.mono (fun i : I => i.h.height)
 
-include H
-include hk
+include H hk
 
 theorem receipts :
     Cost (fun i : I => (Trail.receipts i.T.scheme (N i).scheme (k i) i.S.h i.S.d i.S.e).width) := by
@@ -498,11 +466,8 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Phase.Case.Child
-open Assembly
-open Coloring
-variable {F : Type}
-variable [Field F]
-variable {b d : ℕ}
+open Assembly Coloring
+variable {F : Type} [Field F] {b d : ℕ}
 local notation "I" => Case F b d
 
 theorem current : Cost (fun i : I => (Trail.source i.T.scheme i.S.h i.S.d i.S.e).width) := by

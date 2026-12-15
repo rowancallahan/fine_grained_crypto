@@ -1,8 +1,6 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Vector
 import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Pad
 import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Route.Choices
-import OAIMin.LinearAlgebra.MatrixExponent.Shaving.Defs
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Seats
 
 section
 /-!
@@ -46,11 +44,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly
 open Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {A B C D : Format}
-variable {u m n : ℕ}
-variable {L : Set (Table F)}
+variable {F : Type} [Field F] {A B C D : Format} {u m n : ℕ} {L : Set (Table F)}
 
 instance finiteObj (A : Format) : Finite A.obj := Finite.of_injective A.code A.code.injective
 
@@ -175,12 +169,8 @@ structure Snapshot (F : Type) (x y : Wire) where
   port : Format
   encode : state → Val x → Val y → port.obj
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {u m n : ℕ}
-variable {L : Set (Table F)}
-variable {X Y Z : Snapshot.{v} F x y}
+variable {F : Type} [Field F] {x y : Wire} {u m n : ℕ} {L : Set (Table F)}
+  {X Y Z : Snapshot.{v} F x y}
 
 def Expands (X Y : Snapshot.{v} F x y) (f : X.port.obj → Y.port.obj → F) : Prop :=
   ∀ s : X.state, ∃ (I : Type) (_ : Fintype I) (q : I → Y.state) (c : I → F),
@@ -267,15 +257,10 @@ much larger than any individual factor.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Kernel
 
-open Coloring
-open Transcript
+open Coloring Transcript
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {A B C : Format}
-variable {u m : ℕ}
-variable {L : Set (Table F)}
+variable {F : Type} [Field F] {A B C : Format} {u m : ℕ} {L : Set (Table F)}
 
 theorem of_weight (hu : 3 ≤ u) {f : ((A.pins ⊕ B.pins) → Bool) → F}
     (h : WideWeight F u L f m) :
@@ -326,18 +311,12 @@ selector format must stay fixed across the possible preceding states.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-open Coloring
-open Transcript
+open Coloring Transcript
 open scoped Classical
 
 universe v
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {u m n : ℕ}
-variable {L : Set (Table F)}
-variable {X Y : Snapshot.{v} F x y}
-variable {C : Format}
+variable {F : Type} [Field F] {x y : Wire} {u m n : ℕ} {L : Set (Table F)}
+  {X Y : Snapshot.{v} F x y} {C : Format}
 
 structure Selected (X Y : Snapshot.{v} F x y) (C : Format) where
   choice : X.state → Type

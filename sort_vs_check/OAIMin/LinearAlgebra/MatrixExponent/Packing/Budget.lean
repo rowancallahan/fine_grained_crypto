@@ -1,6 +1,4 @@
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.BadBases
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Frame
 import OAIMin.LinearAlgebra.MatrixExponent.Packing.FieldLift
 
 /-! # Matching whole items in a linear stream of bins -/
@@ -11,9 +9,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {A I D : Type}
-variable (item : A → I)
-variable (bin : A → Option D)
+variable {A I D : Type} (item : A → I) (bin : A → Option D)
 
 /-- Keep exactly those items that fit entirely in a single bin. -/
 def plan (i : A) : Option D :=
@@ -102,10 +98,7 @@ def requested (a : ℕ) (x : ℝ) := max a (Nat.clog 2 ⌈x⌉₊)
 theorem requested_le (a k : ℕ) (x : ℝ) : requested a x ≤ k ↔ a ≤ k ∧ x ≤ (2 : ℝ) ^ k := by
   rw [requested, max_le_iff, Nat.clog_le_iff_le_pow (by decide), Nat.ceil_le, Nat.cast_pow, Nat.cast_ofNat]
 
-variable {V : Type}
-variable (E : V → Finset V)
-variable (d : V → V → ℕ)
-variable (r : V → ℕ)
+variable {V : Type} (E : V → Finset V) (d : V → V → ℕ) (r : V → ℕ)
 
 def iterateDepth : ℕ → V → ℕ
   | 0 => r
@@ -186,10 +179,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing.HostNet
 open Finset
 
-variable {F T : Type}
-variable {x y : Wire}
-variable {h u : ℕ}
-variable {L : Fringe x y T}
+variable {F T : Type} {x y : Wire} {h u : ℕ} {L : Fringe x y T}
 
 def reserve (G : HostNet F L h u) (cap discount : ℕ) :
     HostNet F { L with cap, discount } h u :=
@@ -205,10 +195,7 @@ theorem unpaid (G : HostNet F L h u) (hc : L.cap = 0) (p : G.V × Cell h) :
     rw [show G.past p = 0 by omega, Nat.cast_zero, mul_zero]
   · rw [rate, ite_eq_right h, zero_mul]
 
-variable [Fintype T]
-variable (G : HostNet F L h u)
-variable {B : ℝ}
-variable {Δ D : ℕ}
+variable [Fintype T] (G : HostNet F L h u) {B : ℝ} {Δ D : ℕ}
 
 theorem Bounded.start_budget (hG : G.Bounded Δ D B) (hg : G.mass = 0) (n r : ℕ) :
     (G.reserve n r).Bounded Δ D B := by
@@ -234,24 +221,12 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing.Grouping
 open Classical
 
-variable {F V E : Type}
-variable [Field F]
-variable [Fintype V]
-variable [Fintype E]
-variable {a b : Wire}
-variable {N C : V → Finset V}
-variable {Δ D h k : ℕ}
-variable {B : ℝ}
-variable {l : V → Cell h → ℝ}
-variable (g : Grouping N C Δ D k B l)
-variable {src dst : E → V}
-variable {ix : E → Cell h}
-variable (m : Matching (g.ends src ix) (g.ends dst ix) ix)
-variable (P : Gadget F)
-variable {G : Diagram F a b}
-variable {z : ℕ}
-variable (s : Bundles G src dst ix (P.b * z))
-variable (hz : 0 < z)
+variable {F V E : Type} [Field F] [Fintype V] [Fintype E] {a b : Wire}
+  {N C : V → Finset V} {Δ D h k : ℕ} {B : ℝ} {l : V → Cell h → ℝ}
+  (g : Grouping N C Δ D k B l) {src dst : E → V} {ix : E → Cell h}
+  (m : Matching (g.ends src ix) (g.ends dst ix) ix)
+  (P : Gadget F) {G : Diagram F a b} {z : ℕ}
+  (s : Bundles G src dst ix (P.b * z)) (hz : 0 < z)
 
 theorem expansion_pair (i : g.Choice m P) (e : m.items) (j : Fin 6) (x y : G.E → Bool)
     (u : g.Supply m P i × Fin z → Bool) :

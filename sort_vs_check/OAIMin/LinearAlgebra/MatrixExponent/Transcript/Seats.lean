@@ -24,23 +24,6 @@ abbrev Slot (P V k : ℕ) := Σ j : Fin (k + 1), Fin (seats P V j.val)
 
 def capacity {P V k : ℕ} (s : Slot P V k) := 2 ^ s.1.val
 
-theorem card_slots (P V k : ℕ) : Fintype.card (Slot P V k) ≤ (k + 1) * P := by
-  rw [Fintype.card_sigma]
-  simp only [Fintype.card_fin]
-  calc
-    _ ≤ ∑ _ : Fin (k + 1), P := sum_le_sum fun _ _ => min_le_left _ _
-    _ = _ := by simp
-
-theorem sum_capacity (P V k : ℕ) : ∑ s : Slot P V k, capacity s ≤ (k + 1) * (2 * V) := by
-  rw [Fintype.sum_sigma]
-  calc
-    _ ≤ ∑ _ : Fin (k + 1), 2 * V := by
-      apply sum_le_sum
-      intro j _
-      simp only [capacity, sum_const, card_univ, Fintype.card_fin, Nat.nsmul_eq_mul]
-      exact (Nat.mul_le_mul_right _ (min_le_right _ _)).trans (Nat.div_mul_le_self _ _)
-    _ = _ := by simp
-
 variable {P V k : ℕ}
 
 theorem pow_clog_le_twice {x : ℕ} (hx : 0 < x) : 2 ^ Nat.clog 2 x ≤ 2 * x := by
@@ -67,11 +50,7 @@ bits, with multiplicity, in the ground field.
 
 namespace OAI.LinearAlgebra.MatrixExponent
 
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {u s : ℕ}
-variable {L : Set (Table F)}
+variable {F : Type} [Field F] {a b : Wire} {u s : ℕ} {L : Set (Table F)}
 
 theorem Wide.mono {k : Val a → Val b → F} (h : Wide F u L a b k s)
     {v : ℕ} {T : Set (Table F)} (hu : u ≤ v) (hL : L ⊆ T) : Wide F v T a b k s := by
@@ -93,10 +72,7 @@ namespace Transcript
 
 open Install
 
-variable {I : Type}
-variable [Fintype I]
-variable (A : I → Wire)
-variable (k : (i : I) → Val (A i) → F)
+variable {I : Type} [Fintype I] (A : I → Wire) (k : (i : I) → Val (A i) → F)
 variable (cost : I → ℕ)
 
 -- Collect the factor tables first. Duplicating the tape once per factor
@@ -119,8 +95,7 @@ private theorem collect {c : Wire} (read : (i : I) → slots (A i) → slots c)
     rw [Finset.prod_insert hi, ← he]
     rfl
 
-variable {c : Wire}
-variable (read : (i : I) → slots (A i) → slots (.pair (.pair a b) c))
+variable {c : Wire} (read : (i : I) → slots (A i) → slots (.pair (.pair a b) c))
 
 def value (x : Val a) (y : Val b) :=
   ∑ z : Val c, ∏ i, k i (project (read i) ((x, y), z))
@@ -163,16 +138,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Transcript
-open Install
-open Classical
+open Install Classical
 
-variable {F I X Y : Type}
-variable [Field F]
-variable [Fintype I]
-variable [Fintype X]
-variable [Fintype Y]
-variable {Z : I → Type}
-variable [∀ i, Fintype (Z i)]
+variable {F I X Y : Type} [Field F] [Fintype I] [Fintype X] [Fintype Y]
+variable {Z : I → Type} [∀ i, Fintype (Z i)]
 
 /-- A value for each possible assignment, obtained by summing over all
 hidden bits. Each local factor addresses the public or the hidden tape. -/
@@ -185,8 +154,7 @@ def WideWeight (F : Type) [Field F] (u : ℕ) (L : Set (Table F))
     {X : Type} (f : (X → Bool) → F) (m : ℕ) : Prop :=
   ∀ (a : Wire) (i : X ≃ slots a), ∃ v ≤ m, Wide F u L a .unit (fun x _ => f (bits a x ∘ i)) v
 
-variable {u : ℕ}
-variable {L : Set (Table F)}
+variable {u : ℕ} {L : Set (Table F)}
 
 omit [Fintype X] in
 theorem of_weight {f : (X → Bool) → F} {n : ℕ} (hu : 3 ≤ u) (h : Weight F f n) :
@@ -196,9 +164,7 @@ theorem of_weight {f : (X → Bool) → F} {n : ℕ} (hu : 3 ≤ u) (h : Weight 
   obtain ⟨v, hv, h⟩ := h.includeWide (L := L) hu
   exact ⟨v, hv.trans (Nat.mul_le_mul_left 4 hw), h⟩
 
-variable (k : (i : I) → (Z i → Bool) → F)
-variable (read : (i : I) → Z i → X ⊕ Y)
-variable (cost : I → ℕ)
+variable (k : (i : I) → (Z i → Bool) → F) (read : (i : I) → Z i → X ⊕ Y) (cost : I → ℕ)
 
 theorem wide_sum (hu : 3 ≤ u) (h : ∀ i, WideWeight F u L (k i) (cost i)) :
     WideWeight F u L (weightedSum k read)

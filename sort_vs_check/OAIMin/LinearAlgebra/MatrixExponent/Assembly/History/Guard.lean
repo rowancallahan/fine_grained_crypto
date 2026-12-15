@@ -1,8 +1,4 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.State
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Compute
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Select
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Checks
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Radius
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Prefix
 
 /-!
@@ -15,10 +11,7 @@ introduces no extra multiplicity in the sum over selectors.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-open Coloring
-open Packing
-open Transcript
-open Finset
+open Coloring Packing Transcript Finset
 open scoped Classical
 
 namespace Branches
@@ -27,11 +20,8 @@ abbrev Slot (m a n : ℕ) := (B m × B a) × B n
 
 abbrev format (m a n b : ℕ) := Fmt.pi (fun _ : Slot m a n => Format.addr b)
 
-variable {I J A : Type}
-variable [Fintype A]
-variable {b : ℕ}
-variable (row : I ↪ J)
-variable (hb : Fintype.card A ≤ 2 ^ b)
+variable {I J A : Type} [Fintype A] {b : ℕ}
+    (row : I ↪ J) (hb : Fintype.card A ≤ 2 ^ b)
 
 def selector : Transcript.Selector (I → A) (J → B b) where
   write f := Function.extend row (fun i => Fin.castLE hb (Fintype.equivFin A (f i))) (fun _ => 0)
@@ -113,9 +103,7 @@ theorem guard [Fintype J] (F : Type) [Field F] (mask : J → Bool)
     obtain ⟨j, hj⟩ := ht
     exact prod_eq_zero (mem_univ j) (ite_eq_right hj)
 
-variable {F : Type}
-variable [Field F]
-variable (P : Gadget F)
+variable {F : Type} [Field F] (P : Gadget F)
 
 abbrev Tag := Fin P.copies × ↥P.shapes
 
@@ -131,24 +119,11 @@ theorem read_write (hb : Fintype.card (Tag P) ≤ 2 ^ b) (f : I → Tag P) (i : 
 end Branches
 
 namespace Scheme.Posting
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u h : ℕ}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {G : HostNet F L h u}
-variable (p : S.Posting r G)
-variable (hu : 0 < u)
-variable (a : ℕ)
-variable (ha : a ≤ h)
-variable {Δ D k : ℕ}
-variable {B' : ℝ}
-variable (g : Grouping (inGroup a G.N) (inGroup a G.C) Δ D k B' (G.regroup a ha).load)
-variable (m : Matchings a ha g)
-variable (ctl : p.Controls hu a ha g m)
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {u h : ℕ}
+  {S : Scheme F} {r : S.format.obj} {G : HostNet F L h u}
+  (p : S.Posting r G) (hu : 0 < u) (a : ℕ) (ha : a ≤ h) {Δ D k : ℕ} {B' : ℝ}
+  (g : Grouping (inGroup a G.N) (inGroup a G.C) Δ D k B' (G.regroup a ha).load)
+  (m : Matchings a ha g) (ctl : p.Controls hu a ha g m)
 
 def placeGroup : G.V × Cell a ↪ B S.m × B a := p.host.prodMap (cellIndex a).toEmbedding
 
@@ -178,9 +153,7 @@ theorem seats_iff (mask : Branches.Slot S.m a (h - a + S.e) → Bool)
     rw [live]
     exact (c.marks _).mpr ⟨i, rfl⟩
 
-variable (P : Gadget F)
-variable {b : ℕ}
-variable (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b)
+variable (P : Gadget F) {b : ℕ} (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b)
 
 def branches : Transcript.Selector (g.Choice m P) (Branches.format S.m a (h - a + S.e) b).obj :=
   Branches.selector (p.seats hu a ha g m ctl) hb
@@ -210,19 +183,11 @@ occurs in this order. Both ends of a loop use its source's hidden key.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Coloring
-open Packing
-open Navigation.Emission
-open Finset
+open Coloring Packing Navigation.Emission Finset
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k : ℕ}
-variable {B' : ℝ}
-variable (u : State S P a h z Δ D k B')
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F}
+  {a h z Δ D k : ℕ} {B' : ℝ} (u : State S P a h z Δ D k B')
 
 abbrev Occurrence := u.H.V × Cell (h - a)
 abbrev CheckRow (o : u.Occurrence) := History.Subround.CheckRow u.g u.m o
@@ -271,32 +236,17 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Coloring
-open Packing
-open Navigation.Emission
-open Finset
+open Coloring Packing Navigation.Emission Finset
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k n : ℕ}
-variable {B' : ℝ}
-variable {u v : State S P a h z Δ D k B'}
-variable (same : u.Same v n)
-variable (hn : 4 ≤ n)
-variable {x : u.Occurrence}
-variable {y : v.Occurrence}
-variable (hx : u.g.route u.m u.col x.1 x.2 = u.v)
-variable (hy : v.g.route v.m v.col y.1 y.2 = v.v)
-variable (hs : u.q.stamp u.g u.m u.col x = v.q.stamp v.g v.m v.col y)
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F}
+  {a h z Δ D k n : ℕ} {B' : ℝ} {u v : State S P a h z Δ D k B'}
+  (same : u.Same v n) (hn : 4 ≤ n)
+  {x : u.Occurrence} {y : v.Occurrence}
+  (hx : u.g.route u.m u.col x.1 x.2 = u.v) (hy : v.g.route v.m v.col y.1 y.2 = v.v)
+  (hs : u.q.stamp u.g u.m u.col x = v.q.stamp v.g v.m v.col y)
 
-include same
-include hn
-include hx
-include hy
-include hs
+include same hn hx hy hs
 
 private theorem check_match (i : u.CheckRow x) :
     ∃ j : v.CheckRow y, u.checkName x i = v.checkName y j ∧
@@ -387,20 +337,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Coloring
-open Packing
-open Match
-open Window
-open Navigation.Emission
+open Coloring Packing Match Window Navigation.Emission
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k n : ℕ}
-variable {B' : ℝ}
-variable (u : State S P a h z Δ D k B')
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k n : ℕ} {B' : ℝ}
+    (u : State S P a h z Δ D k B')
 
 private theorem locate_party (i : u.m.items) (j : Fin 6) :
     let r := u.c.marked i
@@ -411,8 +352,7 @@ private theorem local_tips (i : u.m.items) :
     u.q.tips u.g u.m u.col i = u.env.tips u.col (u.c.marked i).1 (u.c.marked i).2 :=
   u.p.tips_eq u.hu a u.ha u.g u.m u.ctl u.col i
 
-variable {u}
-variable {v : State S P a h z Δ D k B'}
+variable {u} {v : State S P a h z Δ D k B'}
 
 private theorem Same.center (e : u.Same v n) : Names u.env v.env (u.c.site u.v) (v.c.site v.v) :=
   ⟨related_root.widen (by decide), e.key⟩
@@ -474,14 +414,10 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Branches
 
-open Coloring
-open Finset
+open Coloring Finset
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {u b : ℕ}
-variable {L : Set (Table F)}
+variable {F : Type} [Field F] {u b : ℕ} {L : Set (Table F)}
 
 abbrev Marked (J : Type) [Fintype J] (b : ℕ) := Fmt.pi (fun _ : J => Side.Entry b)
 
@@ -527,19 +463,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Packing
-open History.Subround
-open Navigation.Emission
-open Spectral.Tensor
+open Packing History.Subround Navigation.Emission Spectral.Tensor
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k n : ℕ}
-variable {B' : ℝ}
-variable (u : State S P a h z Δ D k B')
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F}
+  {a h z Δ D k n : ℕ} {B' : ℝ} (u : State S P a h z Δ D k B')
 
 private def rolePtr {d w l : ℕ} (col : Bool) (tips : Fin 2 → Bool → Tip d w l)
     (loop : Fin 8 → Bool) (r : History.Role P) : r.Port → Bool × Navigation.SpanKey d w l P.b
@@ -584,8 +512,7 @@ private theorem checker_key (o : u.Occurrence) (hv : u.g.route u.m u.col o.1 o.2
       (.inr t) d (u.checkOrder o i).val.2)
     exact decide_eq_decide.mpr Iff.rfl
 
-variable {u}
-variable {v : State S P a h z Δ D k B'}
+variable {u} {v : State S P a h z Δ D k B'}
 
 theorem Same.check_key (same : u.Same v n) (hn : 4 ≤ n) {x : u.Occurrence} {y : v.Occurrence}
     (hx : u.g.route u.m u.col x.1 x.2 = u.v) (hy : v.g.route v.m v.col y.1 y.2 = v.v)
@@ -630,17 +557,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k n : ℕ}
-variable {B' : ℝ}
-variable (u : State S P a h z Δ D k B')
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k n : ℕ} {B' : ℝ}
+    (u : State S P a h z Δ D k B')
 
 def oldTag (w : u.G.diagram.V) :=
   ((u.r (u.p.vertex w).1).2 (u.p.vertex w).2.1, (u.p.vertex w).2.2)
@@ -656,8 +577,7 @@ private theorem tag_value (w : u.G.diagram.V) :
   rw [Equiv.symm_apply_apply, show (ancestor u.ha r.2, suffix a r.2) = splitCell a u.ha r.2 from rfl,
     Equiv.symm_apply_apply]
 
-variable {u}
-variable {v : State S P a h z Δ D k B'}
+variable {u} {v : State S P a h z Δ D k B'}
 
 theorem related_occurrence {l : u.H.V × Cell (h - a)} {r : v.H.V × Cell (h - a)}
     (hu : u.g.route u.m u.col l.1 l.2 = u.v) (hv : v.g.route v.m v.col r.1 r.2 = v.v)
@@ -695,17 +615,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k : ℕ}
-variable {B' : ℝ}
-variable (u : State S P a h z Δ D k B')
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k : ℕ} {B' : ℝ}
+    (u : State S P a h z Δ D k B')
 
 def checkTag (o : u.Occurrence) : B (S.e + 2) :=
   ⟨Fintype.card (u.CheckRow o), (u.check_size o).trans_lt
@@ -725,20 +639,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Coloring
-open History
-open History.Subround
-open Packing
+open Coloring History History.Subround Packing
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k : ℕ}
-variable {B' : ℝ}
-variable (u : State S P a h z Δ D k B')
-variable (o : B S.ℓ ≃ B S.ℓ)
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F}
+  {a h z Δ D k : ℕ} {B' : ℝ} (u : State S P a h z Δ D k B') (o : B S.ℓ ≃ B S.ℓ)
 
 local notation "c" => (S.e + 2)
 local notation "J" => Receipt P u.H u.g u.m u.i u.v
@@ -775,16 +680,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Coloring
-open Packing
+open Coloring Packing
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k n : ℕ}
-variable {B' : ℝ}
-variable {u v : State S P a h z Δ D k B'}
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k n : ℕ} {B' : ℝ}
+    {u v : State S P a h z Δ D k B'}
 
 theorem Same.kind (e : u.Same v n) (hn : 4 ≤ n)
     {i : u.H.Atom u.g u.m} {j : v.H.Atom v.g v.m}
@@ -807,16 +706,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-open Coloring
-open Packing
-open History.Subround
-open Navigation.Emission
+open Coloring Packing History.Subround Navigation.Emission
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F}
 
 def Navigation.Emission.oldPointer {h b : ℕ} (S : Scheme F) (label : B S.ℓ × B S.k)
     (t : Stamp S.d h) (j : B S.e) : Bool × Navigation.SpanKey S.d S.e h b :=
@@ -826,9 +719,7 @@ def Navigation.Emission.oldPointer {h b : ℕ} (S : Scheme F) (label : B S.ℓ �
 
 namespace State
 
-variable {a h z Δ D k n : ℕ}
-variable {B' : ℝ}
-variable (u : State S P a h z Δ D k B')
+variable {a h z Δ D k n : ℕ} {B' : ℝ} (u : State S P a h z Δ D k B')
 
 private theorem origin_key (w : u.G.diagram.V) (j : B S.e)
     {t : PortMap.Port u.g u.m P u.H.units u.i u.p.toPresentation u.v}
@@ -869,8 +760,7 @@ theorem oldMap_key (w : u.G.diagram.V)
       oldPointer S (u.oldTag w) (u.q.stamp u.g u.m u.col (u.H.units.place w)) j :=
   u.origin_key w j (u.p.station_origin a u.ha u.g u.m u.i u.v w hw j hj)
 
-variable {u}
-variable {v : State S P a h z Δ D k B'}
+variable {u} {v : State S P a h z Δ D k B'}
 
 theorem Same.oldMap_key (e : u.Same v n) (hn : 4 ≤ n) {i : u.G.diagram.V} {j : v.G.diagram.V}
     (hu : u.H.anchor u.g u.m u.col (.inl i) = u.v)
@@ -893,17 +783,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.State
-open Coloring
-open Packing
-open Window
+open Coloring Packing Window
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k : ℕ}
-variable {B' : ℝ}
-variable (u : State S P a h z Δ D k B')
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F} {a h z Δ D k : ℕ} {B' : ℝ}
+  (u : State S P a h z Δ D k B')
 
 abbrev borderKey (i : u.p.toPresentation.BorderSpan) :=
   Navigation.faceKey P u.H u.g u.m u.i u.p.toPresentation u.q (.inl i)
@@ -919,11 +802,8 @@ private theorem group_node (p : List (B S.d)) : (u.env.node p).2 = u.v.1.2 := by
   | nil => rfl
   | cons _ _ ih => exact ih
 
-variable {u}
-variable {v : State S P a h z Δ D k B'}
-variable {n : ℕ}
-variable {i : u.p.toPresentation.BorderSpan}
-variable {j : v.p.toPresentation.BorderSpan}
+variable {u} {v : State S P a h z Δ D k B'} {n : ℕ}
+  {i : u.p.toPresentation.BorderSpan} {j : v.p.toPresentation.BorderSpan}
 
 theorem relativePointer_eq (he : u.borderKey i = v.borderKey j) :
     u.relativePointer i = v.relativePointer j := by
@@ -941,11 +821,8 @@ theorem Same.exterior (e : u.Same v n) (hn : 4 ≤ n)
     congrArg₂ (fun (t : B S.ℓ × B S.k) s => (S.decode t.1).direction t.2 s) ht hs⟩
 
 variable (hu : u.H.anchor u.g u.m u.col (.inl i.val.1) = u.v)
-variable (hv : v.H.anchor v.g v.m v.col (.inl j.val.1) = v.v)
-variable (he : u.borderKey i = v.borderKey j)
-include hu
-include hv
-include he
+  (hv : v.H.anchor v.g v.m v.col (.inl j.val.1) = v.v) (he : u.borderKey i = v.borderKey j)
+include hu hv he
 
 /-- Equal relative pointers translate to equal absolute pointers when
 the group and the block numbering agree. -/

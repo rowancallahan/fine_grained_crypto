@@ -6,7 +6,6 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Tactic.Linarith
 import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.TemplateSize
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.AlphabetCode
 
 section
 /-!
@@ -175,9 +174,7 @@ private theorem leg_ext {l k : Leg q} (hu : l.2.val = k.2.val) (hv : other l = o
   subst v
   rfl
 
-variable (hs : ∀ u v, q u v = q v u)
-variable (hq : ∀ u, ∑ v, q u v ≤ n / 64)
-variable (hn : 64 * R ^ 2 ≤ n)
+variable (hs : ∀ u v, q u v = q v u) (hq : ∀ u, ∑ v, q u v ≤ n / 64) (hn : 64 * R ^ 2 ≤ n)
 
 def slot (l : Leg q) : Slot R n :=
   (link l, ⟨position l, by
@@ -247,8 +244,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Links
 
 open Classical
-variable {R n : ℕ}
-variable {q : Fin R → Fin R → ℕ}
+variable {R n : ℕ} {q : Fin R → Fin R → ℕ}
 
 def sees (u : Fin R) (p : Link R) : Prop := u = p.val.1 ∨ u = p.val.2
 
@@ -264,9 +260,7 @@ theorem view_address (u : Fin R) (y : Slot R n → Bool) (s : Slot R n) (h : see
     fun a b he => Subtype.ext (address_injective u a.2 b.2 he)
   exact hi.extend_apply _ _ ⟨s, h⟩
 
-variable (hs : ∀ u v, q u v = q v u)
-variable (hq : ∀ u, ∑ v, q u v ≤ n / 64)
-variable (hn : 64 * R ^ 2 ≤ n)
+variable (hs : ∀ u v, q u v = q v u) (hq : ∀ u, ∑ v, q u v ≤ n / 64) (hn : 64 * R ^ 2 ≤ n)
 
 def valid (u : Fin R) (t : Fin (n / 4) → Bool) : Prop :=
   (∀ l k, l.1 = k.1 → via l.1 = u →
@@ -304,8 +298,7 @@ private theorem tied_of_valid (y : Slot R n → Bool)
   have := (hy s.1.val.1).2 s h rfl
   rwa [view_address _ _ _ (.inl rfl)] at this
 
-variable {F : Type}
-variable [Field F]
+variable {F : Type} [Field F]
 
 /-- A table whose input is only the processor's reserved interval. -/
 def site (g : Fin R → (Virtual q → Bool) → F) (u : Fin R) (t : Fin (n / 4) → Bool) : F :=
@@ -355,10 +348,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Links
 
 open Classical
-variable {R n : ℕ}
-variable {M : Type}
-variable [Fintype M]
-variable (src dst : M → Fin R)
+variable {R n : ℕ} {M : Type} [Fintype M] (src dst : M → Fin R)
 
 abbrev Between (u v : Fin R) :=
   {e // (src e = u ∧ dst e = v) ∨ (src e = v ∧ dst e = u)}
@@ -464,11 +454,8 @@ private theorem assignments_local (u : Fin R) (x x' z z')
     subst v
     exact congrFun hz i
 
-variable (hd : ∀ u, Fintype.card {e // src e = u ∨ dst e = u} ≤ n / 64)
-variable (hn : 64 * R ^ 2 ≤ n)
-variable {F : Type}
-variable [Field F]
-variable (g : Fin R → (M → Bool) → F)
+variable (hd : ∀ u, Fintype.card {e // src e = u ∨ dst e = u} ≤ n / 64) (hn : 64 * R ^ 2 ≤ n)
+variable {F : Type} [Field F] (g : Fin R → (M → Bool) → F)
 
 def tally (u : Fin R) (x : Virtual (count src dst) → Bool) : F :=
   ∑ z : Private src dst u → Bool,
@@ -515,12 +502,8 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Encoded
 
 open Classical
-variable {R n : ℕ}
-variable {M : Type}
-variable (src dst : M → Fin R)
-variable (alph : M → Type)
-variable (w : M → ℕ)
-variable (code : ∀ e, alph e ↪ (Fin (w e) → Bool))
+variable {R n : ℕ} {M : Type} (src dst : M → Fin R)
+variable (alph : M → Type) (w : M → ℕ) (code : ∀ e, alph e ↪ (Fin (w e) → Bool))
 
 abbrev Shared := {e // src e ≠ dst e}
 abbrev Bits := Σ e : Shared src dst, Fin (w e.val)
@@ -565,8 +548,7 @@ private theorem coherent (s : State src dst alph w) :
   · rintro ⟨x, rfl⟩ _ _ _ _
     rfl
 
-variable [Fintype M]
-variable [∀ e, Fintype (alph e)]
+variable [Fintype M] [∀ e, Fintype (alph e)]
 
 theorem load (u : Fin R) :
     Fintype.card {b : Bits src dst w // left src dst w b = u ∨ right src dst w b = u} =
@@ -585,12 +567,9 @@ theorem load (u : Fin R) :
 
 variable [DecidableEq M]
 variable (hd : ∀ u, ∑ e ∈ Finset.univ.filter
-  (fun e => src e ≠ dst e ∧ (src e = u ∨ dst e = u)), w e ≤ n / 64)
-variable (hn : 64 * R ^ 2 ≤ n)
+  (fun e => src e ≠ dst e ∧ (src e = u ∨ dst e = u)), w e ≤ n / 64) (hn : 64 * R ^ 2 ≤ n)
 
-variable {F : Type}
-variable [Field F]
-variable (g : Fin R → (∀ e, alph e) → F)
+variable {F : Type} [Field F] (g : Fin R → (∀ e, alph e) → F)
 
 def localize (u : Fin R) (t : Local src dst alph u) : F :=
   if h : Nonempty (∀ e, alph e) then
@@ -673,16 +652,9 @@ transmit the individual packet positions. Loops consume no bandwidth.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Expansion
 
-open Spectral
-open Finset
-variable {F : Type}
-variable [Field F]
-variable {n h d r : ℕ}
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
-variable (N : ℕ)
-variable (s : Packet n r d → A.I)
-variable (u : Worker r)
+open Spectral Finset
+variable {F : Type} [Field F] {n h d r : ℕ} (A : Expansion F n h)
+  (hn : 2 ≤ n) (N : ℕ) (s : Packet n r d → A.I) (u : Worker r)
 
 private theorem owner_plan (x : Label n r) :
     A.owner hn N (A.report hn s) x = (A.plan hn N s).base x := by
@@ -792,13 +764,8 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Expansion
 
 open Classical
-variable {F : Type}
-variable [Field F]
-variable {n h r d : ℕ}
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
-variable (N : ℕ)
-variable (R : A.Report r d)
+variable {F : Type} [Field F] {n h r d : ℕ} (A : Expansion F n h)
+  (hn : 2 ≤ n) (N : ℕ) (R : A.Report r d)
 
 def symbolCode (e : Edge n r d h) : A.symbol hn N R e ↪ (Fin (A.size R e) → Bool) :=
   match e with
@@ -854,13 +821,8 @@ def Worker.index (r : ℕ) : Worker r ≃ Fin (3 * r) :=
 namespace Expansion
 
 open Classical
-variable {F : Type}
-variable [Field F]
-variable {n h d r : ℕ}
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
-variable (N : ℕ)
-variable (R : A.Report r d)
+variable {F : Type} [Field F] {n h d r : ℕ} (A : Expansion F n h)
+  (hn : 2 ≤ n) (N : ℕ) (R : A.Report r d)
 
 /-- Only links between distinct workers use the communication budget. -/
 def budget : Prop :=
@@ -873,9 +835,8 @@ theorem report_budget (s : Packet n r d → A.I)
 
 variable (idx : Worker r ≃ Fin (3 * r))
 
-variable (hb : A.budget hn N R)
-variable (hN : 64 * (3 * r) ^ 2 ≤ N)
-variable (g : Worker r → A.Assignment hn N R → F)
+variable (hb : A.budget hn N R) (hN : 64 * (3 * r) ^ 2 ≤ N)
+  (g : Worker r → A.Assignment hn N R → F)
 
 end Expansion
 end OAI.LinearAlgebra.MatrixExponent.Diagonal

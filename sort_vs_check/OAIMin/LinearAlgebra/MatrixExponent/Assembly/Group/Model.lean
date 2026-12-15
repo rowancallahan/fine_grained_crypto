@@ -1,12 +1,4 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.BadBases
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Vector
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Matching
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.ResetLocation
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Compute
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.Labels
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Projection
 
 section
 /-! # Locality of dyadic marks -/
@@ -14,20 +6,14 @@ section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Group
 open Packing
 
-variable {V U : Type}
-variable (E : V → Finset V)
-variable (d : V → V → ℕ)
+variable {V U : Type} (E : V → Finset V) (d : V → V → ℕ)
 
 /-- The index records the accumulated change of depth. -/
 inductive Walk (v : V) : ℕ → V → Prop
   | root : Walk v 0 v
   | edge {i a b} : Walk v i a → b ∈ E a → Walk v (i + 2 * d a b) b
 
-variable (A : U → Finset U)
-variable (c : U → U → ℕ)
-variable (p : U → V)
-variable (v : U)
-variable (h : ℕ)
+variable (A : U → Finset U) (c : U → U → ℕ) (p : U → V) (v : U) (h : ℕ)
 
 /-- Slots may repeat a host. Edges that can only act above the height
 budget need not be stored. -/
@@ -36,8 +22,7 @@ structure Window : Prop where
   full : ∀ i j k, Walk E d (p v) k (p i) → j ∈ E (p i) → k + 2 * d (p i) j < h →
     ∃ t ∈ A i, p t = j
 
-variable {E d A c p v h}
-variable {M : V → (i : ℕ) → Cell i → Prop}
+variable {E d A c p v h} {M : V → (i : ℕ) → Cell i → Prop}
 
 private theorem shift {x y : V} {i k : ℕ} (he : y ∈ E x) (hk : k = d x y)
     (j : Cell (i + 2 * k)) (hj : Spread E d M y _ j) :
@@ -110,13 +95,10 @@ The common mixer is elected by summing the split counts over live hosts.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Group
-open Coloring
-open Finset
-open Packing
+open Coloring Finset Packing
 open scoped Classical
 
-variable {V : Type}
-variable {q h b m : ℕ}
+variable {V : Type} {q h b m : ℕ}
 
 def graph (x : (Patch q h b).obj) (i : B q) : Finset (B q) :=
   univ.filter fun j => (x.2.1 i j).1
@@ -146,13 +128,8 @@ def decideAll (Δ D : ℕ) (f : B b → ℝ) (x : B m → (Patch q h b).obj) :
   let y := summarize Δ D f ∘ x
   fun i => (y i).2 (winner y)
 
-variable (E : V → Finset V)
-variable (d : V → V → ℕ)
-variable (l : V → Cell h → ℝ)
-variable (Δ D : ℕ)
-variable (f : B b → ℝ)
-variable (x : B m → (Patch q h b).obj)
-variable (host : V ↪ B m)
+variable (E : V → Finset V) (d : V → V → ℕ) (l : V → Cell h → ℝ)
+  (Δ D : ℕ) (f : B b → ℝ) (x : B m → (Patch q h b).obj) (host : V ↪ B m)
 
 structure Represents : Prop where
   live : ∀ i, (x i).1 = true ↔ i ∈ Set.range host
@@ -161,10 +138,8 @@ structure Represents : Prop where
     load f (x (host v)) = l ∘ p
 
 variable {E d l Δ D f x host}
-variable (H : Represents E d l Δ D f x host)
-variable (hb : ∀ v u, l v u ≤ 1)
-include H
-include hb
+  (H : Represents E d l Δ D f x host) (hb : ∀ v u, l v u ≤ 1)
+include H hb
 
 theorem Represents.marks (v : V) (t : B h) :
     Packing.marks (graph (x (host v))) (delay (core (x (host v))) Δ D)
@@ -223,8 +198,7 @@ abbrev Query (h : ℕ) := Format.pair (.addr h) (Summary h)
 
 def result (h : ℕ) (x : (Query h).obj) : (Labels h).obj := x.2.2 x.1
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 private theorem query_net (m h : ℕ) :
     Circuit F (.vec m (Summary h)) (.vec m (Query h)) (fun x i => (winner x, x i))
@@ -263,8 +237,7 @@ def arity (q h b : ℕ) := (Patch q h b).width + (Summary h).width + h + (Labels
 
 def cost (m q h b : ℕ) := 100 * (2 ^ m * (1 + arity q h b)) + 4 * electionCost m h
 
-variable {q h b Δ D : ℕ}
-variable {f : B b → ℝ}
+variable {q h b Δ D : ℕ} {f : B b → ℝ}
 
 theorem card_keys : (keys F q h b Δ D f).card ≤ 2 := Finset.card_le_two
 
@@ -304,18 +277,10 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Group
 
-open Coloring
-open Packing
+open Coloring Packing
 
-variable {V : Type}
-variable [Fintype V]
-variable {q h b m k Δ D : ℕ}
-variable {E C : V → Finset V}
-variable {l : V → Cell h → ℝ}
-variable {B' : ℝ}
-variable {f : B b → ℝ}
-variable {x : B m → (Patch q h b).obj}
-variable {host : V ↪ B m}
+variable {V : Type} [Fintype V] {q h b m k Δ D : ℕ} {E C : V → Finset V}
+  {l : V → Cell h → ℝ} {B' : ℝ} {f : B b → ℝ} {x : B m → (Patch q h b).obj} {host : V ↪ B m}
 
 theorem Represents.grouping
     (H : Represents E (delay C Δ D) (relative k B' l) Δ D f x host)
@@ -346,11 +311,9 @@ parent graph. A third neighborhood gives the post-contraction graph.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Child
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
-variable {V : Type}
-variable {m h D d : ℕ}
+variable {V : Type} {m h D d : ℕ}
 
 abbrev Interval (h : ℕ) := Σ i : Fin (h + 1), Cell i.val
 
@@ -451,15 +414,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Child
-open Packing
-open Coloring
-open Neighborhood
+open Packing Coloring Neighborhood
 open scoped Classical
-variable {V : Type}
-variable {m d h D : ℕ}
-variable {N : V → Finset V}
-variable {p : V ↪ B m}
-variable {X : (Input m d).obj}
+variable {V : Type} {m d h D : ℕ} {N : V → Finset V} {p : V ↪ B m} {X : (Input m d).obj}
 
 structure Presents (N : V → Finset V) (p : V ↪ B m) (X : (Input m d).obj) : Prop where
   live : ∀ v u, (∃ i, X (p v) i = (true, u)) ↔ ∃ w ∈ N v, p w = u
@@ -493,11 +450,8 @@ theorem Presents.idle_neighbors (H : Presents N p X) {x : B (m + (h + 1))}
       exact ih (eq ▸ he)
   exact go (k := 3) (Neighborhood.mem.mp ⟨i, rfl⟩)
 
-variable [Fintype V]
-variable (H : Presents N p X)
-variable (hD : 0 < D)
-include H
-include hD
+variable [Fintype V] (H : Presents N p X) (hD : 0 < D)
+include H hD
 
 theorem Presents.step_mem (v : Site V h) (y : B (m + (h + 1))) :
     (y = host p h v ∨ ∃ i, step h D X (host p h v) i = y) ↔
@@ -591,8 +545,7 @@ abbrev Parcel (d a h b : ℕ) := Format.pair .bit (.pair (Flags d) (.vec a (.vec
 abbrev Input (m d a h b : ℕ) := Fmt.bank m d (Parcel d a h b)
 abbrev Patches (m d a h b : ℕ) := Format.vec (m + a) (Patch ((d + 1) * h) h b)
 
-variable {m d a h b : ℕ}
-variable (X : (Input m d a h b).obj)
+variable {m d a h b : ℕ} (X : (Input m d a h b).obj)
 
 def hosts := Neighborhood.expand h (fun j => (X j).1)
 
@@ -613,13 +566,10 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Group
 
-open Coloring
-open Packing
-open Neighborhood
+open Coloring Packing Neighborhood
 open scoped Classical
 
-variable {V : Type}
-variable {m d a h b Δ D : ℕ}
+variable {V : Type} {m d a h b Δ D : ℕ}
 
 def embed (g : V ↪ B m) (a : ℕ) : V × Cell a ↪ B (m + a) :=
   (g.prodMap (cellIndex a).toEmbedding).trans (Match.rowIndex m a).symm.toEmbedding
@@ -640,11 +590,8 @@ private theorem delay_pos (C : V → Finset V) (hΔ : 0 < Δ) (hD : 0 < D) (x y 
   apply Nat.clog_pos (by decide)
   split_ifs <;> omega
 
-variable (X : (Input m d a h b).obj)
-variable (g : V ↪ B m)
-variable (E C : V → Finset V)
-variable (l : V × Cell a → Cell h → ℝ)
-variable (f : B b → ℝ)
+variable (X : (Input m d a h b).obj) (g : V ↪ B m)
+  (E C : V → Finset V) (l : V × Cell a → Cell h → ℝ) (f : B b → ℝ)
 
 /-- The two masks distinguish graph edges and core edges from padding.
 The address of every neighbor of a live host is itself live. -/
@@ -655,8 +602,7 @@ structure Presents : Prop where
   core : ∀ v y, y ∈ C v ↔ ∃ j, (X (g v)).1 j = g y ∧ ((X (g v)).2.2.1 j).2 = true
   load : ∀ v i j, f ((X (g v)).2.2.2 (cellIndex a i) (cellIndex h j)) = l (v, i) j
 
-variable {X g E C l f}
-variable (H : Presents X g E C l f)
+variable {X g E C l f} (H : Presents X g E C l f)
 include H
 
 private theorem live_reach {k : ℕ} {x y : B m}
@@ -732,8 +678,7 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Child
 
-open Coloring
-open Install
+open Coloring Install
 open scoped Classical
 
 variable {m d h D : ℕ}
@@ -775,8 +720,7 @@ theorem step_depends :
       | inr k => rfl
   · rfl
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 /-- Construct the one-step graph and then enumerate the third neighborhood. -/
 theorem cheap (m d h D : ℕ) :

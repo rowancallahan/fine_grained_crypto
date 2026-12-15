@@ -1,9 +1,3 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Group.Model
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Boundary
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Dense
-import OAIMin.LinearAlgebra.MatrixExponent.Rounds.Bins
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Serial
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Frame
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Group.ChildPaths
 
 /-!
@@ -18,8 +12,7 @@ by all branches at this stage.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
 structure Template (F : Type) where
@@ -32,8 +25,7 @@ structure Template (F : Type) where
   full : Bool := true
 
 namespace Template
-variable {F T : Type}
-variable (D : Template F)
+variable {F T : Type} (D : Template F)
 
 abbrev header := Format.pair (.pair .bit .bit)
   (.pair (Group.Flags D.scheme.d) (.vec D.scheme.h (.addr D.count)))
@@ -55,12 +47,8 @@ abbrev frozen (i : B D.scheme.m) := (r.2 i).1.2
 abbrev flags (i : B D.scheme.m) := (r.2 i).2.1
 abbrev counter (i : B D.scheme.m) := (r.2 i).2.2
 
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u : ℕ}
-variable (G : HostNet F L D.scheme.h u)
+variable [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {u : ℕ}
+  (G : HostNet F L D.scheme.h u)
 
 /-- If noncore propagation is too slow to cross an edge in one
 phase, the controller need only store the core graph. -/
@@ -90,60 +78,7 @@ end
 
 /-! # A board with one station per occurrence -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
-open Rounds
-
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable (D : Template F)
-variable (r : D.format.obj)
-variable (P : Rounds.Board F x y D.scheme.h)
-
-structure Presents where
-  pres : D.scheme.Presentation r.1 P.diagram
-  host : P.V ↪ B D.scheme.m
-  vertex : ∀ v, pres.vertex v = (host (P.place v).1, cellIndex _ (P.place v).2, 0)
-  directed : pres.Directed
-  live : ∀ i, D.live r i = true ↔ i ∈ Set.range host
-  closed : ∀ v j, D.nav r (host v) j ∈ Set.range host
-  reciprocal : Fmt.Reciprocal (.vec D.scheme.h (.addr D.scheme.ℓ)) r.1
-  edge : ∀ v w, w ∈ P.adj v ↔ ∃ j, D.nav r (host v) j = host w ∧
-    (D.flags r (host v) j).1 = true
-  core : ∀ v w, w ∈ P.adj v ↔ ∃ j, D.nav r (host v) j = host w ∧
-    (D.flags r (host v) j).2 = true
-  load : ∀ v i, D.load (D.counter r (host v) (cellIndex _ i)) = push P.place P.charge (v, i)
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-end
-
 /-! # A presentation of one concentrated term before cutting off its border -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
-open Rounds
-open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {u : ℕ}
-
-variable (D : Template F)
-
-namespace Shows
-variable {D}
-variable {r : D.format.obj}
-variable {Q : LocalTerm F x y D.scheme.h u}
-variable (s : D.Shows r Q)
-
-end Shows
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-end
 
 /-!
 # Reading loads and electing a grouping from the encoded host
@@ -151,14 +86,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F T : Type}
-variable (D : Template F)
-variable (a : ℕ)
-variable (ha : a ≤ D.scheme.h)
+variable {F T : Type} (D : Template F) (a : ℕ) (ha : a ≤ D.scheme.h)
 local notation "M" => D.scheme.m
 local notation "d" => D.scheme.d
 local notation "n" => (D.scheme.h - a)
@@ -184,15 +115,8 @@ theorem groups_circuit : Circuit F D.format (D.groupInput a) (D.groups a ha)
     | (i, .inr (.inr (.inr (x, y, j)))) => .inr (i, .inr (.inr (D.position a ha x y, j)))
   exact Circuit.project f (by rintro _ ⟨_, _ | (_ | (_ | ⟨_, _, _⟩))⟩ <;> rfl)
 
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u : ℕ}
-variable {r : D.format.obj}
-variable {G : HostNet F L D.scheme.h u}
-variable (p : D.Encodes r G)
-variable (k : ℕ)
-variable (b : ℝ)
+variable [Fintype T] {x y : Wire} {L : Fringe x y T} {u : ℕ} {r : D.format.obj}
+  {G : HostNet F L D.scheme.h u} (p : D.Encodes r G) (k : ℕ) (b : ℝ)
 
 theorem presents :
     Group.Presents (D.groups a ha r) p.post.host (D.adj G) G.C
@@ -264,15 +188,10 @@ degree. Delayed noncore contacts are tracked separately.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F T : Type}
-variable (D : Template F)
-variable (a : ℕ)
-variable (ha : a ≤ D.scheme.h)
-variable (Δ C : ℕ)
+variable {F T : Type} (D : Template F) (a : ℕ) (ha : a ≤ D.scheme.h) (Δ C : ℕ)
 local notation "n" => (D.scheme.h - a)
 local notation "m" => D.scheme.m
 local notation "d" => D.scheme.d
@@ -299,14 +218,8 @@ def childFrozen (r : D.format.obj) (j : B (D.size a)) :=
 theorem childSelf (r : D.format.obj) (j : B (D.size a)) : D.childNav a ha Δ C r j 0 = j :=
   Neighborhood.origin
 
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u : ℕ}
-variable {r : D.format.obj}
-variable {G : HostNet F L D.scheme.h u}
-variable (p : D.Encodes r G)
+variable [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {u : ℕ} {r : D.format.obj}
+  {G : HostNet F L D.scheme.h u} (p : D.Encodes r G)
 
 theorem child_live (j : B (D.size a)) :
     D.childLive a r j = true ↔ j ∈ Set.range (Child.host p.post.host n) := by
@@ -364,12 +277,8 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
 open Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable (D : Template F)
-variable (a : ℕ)
-variable (ha : a ≤ D.scheme.h)
-variable (Δ C : ℕ)
+variable {F : Type} [Field F] (D : Template F) (a : ℕ) (ha : a ≤ D.scheme.h)
+  (Δ C : ℕ)
 local notation "n" => (D.scheme.h - a)
 local notation "m" => D.scheme.m
 local notation "d" => D.scheme.d

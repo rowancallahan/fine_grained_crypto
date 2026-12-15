@@ -73,10 +73,7 @@ open Finset
 
 namespace OAI.LinearAlgebra.MatrixExponent.Spectrum
 
-variable {S I : Type*}
-variable [CommSemiring S]
-variable [PartialOrder S]
-variable [Fintype I]
+variable {S I : Type*} [CommSemiring S] [PartialOrder S] [Fintype I]
 
 private theorem profile_bound [AddLeftMono S] [MulLeftMono S]
     (hzero : ∀ a : S, 0 ≤ a) (W : I → S) (hW : ∀ i, (1 : S) ≤ W i)

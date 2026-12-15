@@ -1,6 +1,6 @@
+import Mathlib.Tactic.Ring
 import OAIMin.LinearAlgebra.MatrixExponent.BitonicSort
 import OAIMin.LinearAlgebra.MatrixExponent.FunctionNetwork
-import Mathlib.Tactic.Ring
 
 /-!
 # Trivalent realization of Batcher's sorting network
@@ -19,12 +19,8 @@ private theorem rewire_reverseTree (w : ℕ) (a : Wire) :
   | zero => exact Rewire.id a
   | succ w ih => exact (Rewire.swap _ _).comp (ih.par ih)
 
-variable {F : Type}
-variable [Field F]
-variable {a : Wire}
-variable [LinearOrder (Val a)]
-variable {k : ℕ}
-variable (h : DNet F (.pair a a) (.pair a a) (fun x => (min x.1 x.2, max x.1 x.2)) k)
+variable {F : Type} [Field F] {a : Wire} [LinearOrder (Val a)] {k : ℕ}
+    (h : DNet F (.pair a a) (.pair a a) (fun x => (min x.1 x.2, max x.1 x.2)) k)
 
 include h
 

@@ -1,12 +1,4 @@
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Transform
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Dictionary
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Replacement
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Encoded
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Exterior.Strips
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Exterior.Fields
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Sweep
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Encoding
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Restore.Elect
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Restore.Rule
 
 /-!
@@ -19,18 +11,9 @@ repeated wires and zero-valued tables in arbitrary characteristic.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Finset
-open Transcript
-open Install
-open Classical
-open Processor
-open Label
+open Finset Transcript Install Classical Processor Label
 
-variable {F V : Type}
-variable [Field F]
-variable [Fintype V]
-variable {a b c : Wire}
-variable {w u s : ℕ}
+variable {F V : Type} [Field F] [Fintype V] {a b c : Wire} {w u s : ℕ}
 
 /-- On a fixed transcript, replace the exceptional factors by a single
 factor that reads the whole tape. -/
@@ -140,9 +123,7 @@ applying the terminal packing. This leaves the replication subpolynomial.
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Recipe
 open Filter
 
-variable {F : Type}
-variable [Field F]
-variable (P : Recipe F)
+variable {F : Type} [Field F] (P : Recipe F)
 
 theorem reserve_height (R J : ℕ) : P.blocks (R + J) J = P.blocks R J + J ^ 2 := by
   unfold blocks
@@ -207,20 +188,10 @@ states sharing the same code.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Coloring
-open Assembly
-open Transcript
-open PackRows
-open Classical
+open Coloring Assembly Transcript PackRows Classical
 
-variable {F Z : Type}
-variable [Field F]
-variable [Fintype Z]
-variable {D : Dimensions}
-variable {S : Scheme F}
-variable {x y : Wire}
-variable {w j cap u v : ℕ}
-variable {A : Format}
+variable {F Z : Type} [Field F] [Fintype Z] {D : Dimensions} {S : Scheme F}
+  {x y : Wire} {w j cap u v : ℕ} {A : Format}
 
 omit [Field F] in
 private theorem decisions_width (h : D.FitsControls S Z w j cap u v) :
@@ -322,14 +293,9 @@ are independent of the whole apparent bit size of a local table.
 -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Dimensions
-open Assembly
-open Coloring
-open PackRows
+open Assembly Coloring PackRows
 
-variable {F Z : Type}
-variable [Fintype Z]
-variable (D : Dimensions)
-variable (S : Scheme F)
+variable {F Z : Type} [Fintype Z] (D : Dimensions) (S : Scheme F)
 
 def shortWidth (c : ℕ) : ℕ :=
   D.v * (1 + c) + (4 * D.v * D.u) ^ 2 +
@@ -432,14 +398,9 @@ sorting calls then use the same dyadic height.
 -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Dimensions
-open Assembly
-open PackRows
+open Assembly PackRows
 
-variable {F : Type}
-variable (D : Dimensions)
-variable (S : Scheme F)
-variable (x y : Wire)
-variable (w T : ℕ)
+variable {F : Type} (D : Dimensions) (S : Scheme F) (x y : Wire) (w T : ℕ)
 
 structure Budget : Prop where
   min : 64 ≤ w
@@ -455,8 +416,7 @@ structure Budget : Prop where
 def height := max w (Nat.clog 2 (D.rows S x y))
 
 namespace Budget
-variable {D S x y w T}
-variable (B : D.Budget S x y w T)
+variable {D S x y w T} (B : D.Budget S x y w T)
 
 include B
 
@@ -560,12 +520,8 @@ controls at individual occurrences.
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {G : Diagram F x y}
-variable {D : Dimensions}
-variable {M C c e R J w : ℕ}
+variable {F : Type} [Field F] {x y : Wire} {G : Diagram F x y} {D : Dimensions}
+  {M C c e R J w : ℕ}
 
 theorem Transfer.funded (b : Transfer G D M C c e R J w) (Q V B : ℕ)
     (hj : 1 ≤ J) (_hq : c + 2 ≤ Q) (hr : Q + 2 * c + 10 ≤ R) (hv : R + c + 5 ≤ V)
@@ -668,16 +624,10 @@ Batch the remaining short tables after composing every stage.
 -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Transfer
-open Assembly
-open Coloring
+open Assembly Coloring
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {G : Diagram F x y}
-variable {D : Dimensions}
-variable {M C c e R J w T : ℕ}
-variable (b : Transfer G D M C c e R J w)
+variable {F : Type} [Field F] {x y : Wire} {G : Diagram F x y} {D : Dimensions}
+    {M C c e R J w T : ℕ} (b : Transfer G D M C c e R J w)
 
 private theorem endpoints (budget : D.Budget b.scheme x y w T)
     (hT : T = allowance C D.h J (D.b * D.z) M (wd x + wd y)) (hJ : J ≤ D.h)
@@ -743,8 +693,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 open Filter
-variable {F : Type}
-variable [Field F]
+variable {F : Type} [Field F]
 
 theorem Recipe.shallow (P : Recipe F) (R : ℕ) :
     ∀ᶠ J : ℕ in atTop, P.blocks (R + J) J ≤ 2 ^ J := by
@@ -809,8 +758,7 @@ The logarithmic number of beats yields a power saving in that width.
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 open Filter
 
-variable {F : Type}
-variable [Field F]
+variable {F : Type} [Field F]
 
 private theorem final_cost (B J w C h k M E s : ℕ) (hB : 0 < B) (hw : 1 ≤ w)
     (hu : w ≤ 2 ^ (2 * B * J)) (hJ : J ≤ h) (hs : s ≤ 10 ^ 35 * allowance C h J k M E) :

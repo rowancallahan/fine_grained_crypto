@@ -4,32 +4,7 @@ import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Data.Prod.Lex
 import Mathlib.Algebra.Ring.Parity
 import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Vector
-import OAIMin.LinearAlgebra.MatrixExponent.Batcher
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Array
-import OAIMin.LinearAlgebra.MatrixExponent.Lookup.Scan
 import OAIMin.LinearAlgebra.MatrixExponent.Control.Named
-
-section
-/-!
-# Alternating colours on paired edges
-
-The two endpoint involutions share their fixed points. On the remaining
-edges each alternating cycle splits into two disjoint orbits of the
-two-step permutation. Comparing the least indices of the two orbits
-chooses one of the two possible colourings.
--/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Coloring
-
-open Function
-
-variable {α : Type}
-
-variable {h : ℕ}
-variable {L R : Fin (2 ^ h) → Fin (2 ^ h)}
-
-end OAI.LinearAlgebra.MatrixExponent.Coloring
-end
 
 section
 /-!
@@ -47,8 +22,7 @@ variable {h k : ℕ}
 def permutation (f : Fin (2 ^ h) → Fin (2 ^ k)) (a : Fin (2 ^ h) → Bool) :=
   Tuple.sort (fun i => toLex (!a i, toLex (f i, i)))
 
-variable {f : Fin (2 ^ h) → Fin (2 ^ k)}
-variable {a : Fin (2 ^ h) → Bool}
+variable {f : Fin (2 ^ h) → Fin (2 ^ k)} {a : Fin (2 ^ h) → Bool}
 
 end OAI.LinearAlgebra.MatrixExponent.Coloring
 end
@@ -58,11 +32,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Coloring
 
-variable {F : Type}
-variable [Field F]
-variable {h k c d : ℕ}
-variable {A D E : Format}
-variable {f : A.obj → D.obj}
+variable {F : Type} [Field F] {h k c d : ℕ} {A D E : Format} {f : A.obj → D.obj}
 
 private theorem grow (h k c : ℕ) :
     100 * (2 ^ h * (100 + k) ^ c) ≤ 2 ^ h * (100 + k) ^ (c + 1) := by
@@ -190,11 +160,7 @@ private theorem exchange {F : Type} [Field F] (t : ℕ) [L : LinearOrder (Val (w
   · simp [hh, min_eq_left hh.le, max_eq_right hh.le]
   · simp [hh, min_eq_right (le_of_not_gt hh), max_eq_left (le_of_not_gt hh)]
 
-variable {F : Type}
-variable [Field F]
-variable {A : Format}
-variable [LinearOrder A.obj]
-variable {m : ℕ}
+variable {F : Type} [Field F] {A : Format} [LinearOrder A.obj] {m : ℕ}
 
 theorem Circuit.sort (cmp : Circuit F (.pair A A) .bit (fun x => decide (x.1 < x.2)) m)
     (h : ℕ) :
@@ -255,8 +221,7 @@ private def cmp (n : ℕ) (x : Val (twoWords n)) : Val two :=
   (decide (Lookup.value n x.1 < Lookup.value n x.2),
    decide (Lookup.value n x.1 = Lookup.value n x.2))
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 private theorem cmp_net (n : ℕ) : DNet F (twoWords n) two (cmp n) (514 * n + 1) := by
   induction n with
@@ -312,8 +277,7 @@ abbrev Format.lex (A D : Format) : Format :=
 @[simp] theorem Format.width_lex (A D : Format) :
     (A.lex D).width = A.width + D.width := Format.width_pair A D
 
-variable {F : Type}
-variable [Field F]
+variable {F : Type} [Field F]
 
 theorem small {A : Format} (hw : A.width ≤ 3) (f : A.obj → Bool) :
     Circuit F A .bit f 200 := by
@@ -397,12 +361,8 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Install.BNet
 
-variable {F I J : Type}
-variable [Field F]
-variable [Fintype I]
-variable [Fintype J]
-variable {f : (I → Bool) → (J → Bool)}
-variable {m : ℕ}
+variable {F I J : Type} [Field F] [Fintype I] [Fintype J]
+variable {f : (I → Bool) → (J → Bool)} {m : ℕ}
 
 private theorem copiesFin (h : BNet F f m) (n : ℕ) :
     BNet F (fun (x : Fin n × I → Bool) (p : Fin n × J) =>
@@ -482,10 +442,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Coloring
 open Install
 
-variable {F : Type}
-variable [Field F]
-variable {A D : Format}
-variable {h k c t : ℕ}
+variable {F : Type} [Field F] {A D : Format} {h k c t : ℕ}
 
 theorem Circuit.share (f : B t → A.obj → D.obj) {m : ℕ} (hf : ∀ i, Circuit F A D (f i) m) :
     Circuit F A (.vec t D) (fun x i => f i x) (2 ^ t * (3 * A.width + m)) :=

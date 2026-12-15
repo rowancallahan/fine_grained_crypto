@@ -13,9 +13,7 @@ concrete tensor restriction semiring.
 
 namespace OAI.LinearAlgebra.TensorSpectrum
 
-variable {S : Type*}
-variable [CommSemiring S]
-variable [PartialOrder S]
+variable {S : Type*} [CommSemiring S] [PartialOrder S]
 
 /-- The stable equality supplied by a cleared finite additive certificate. -/
 def StableEquality (a b : S) : Prop := ∃ c : S, a + c = b + c

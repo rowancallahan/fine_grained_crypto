@@ -18,9 +18,7 @@ namespace OAI.LinearAlgebra.TensorSpectrum
 
 open Set
 
-variable {S : Type*}
-variable [CommSemiring S]
-variable [PartialOrder S]
+variable {S : Type*} [CommSemiring S] [PartialOrder S]
 
 /-- Normalized additive monotone states with the additional detection inequality.
 Multiplicativity is deliberately not included. -/

@@ -1,7 +1,7 @@
+import Mathlib.Basic.NNReal.Defs
 import OAIMin.LinearAlgebra.TensorSpectrum.Multiplicative.FixedPoint
 import OAIMin.LinearAlgebra.TensorSpectrum.Multiplicative.Finite
 import OAIMin.LinearAlgebra.TensorSpectrum.Multiplicative.States
-import Mathlib.Basic.NNReal.Defs
 
 /-!
 # Multiplicativity of a compact convex tensor-state space
@@ -19,8 +19,7 @@ open scoped NNReal
 
 section Monoid
 
-variable {S : Type*}
-variable [CommMonoidWithZero S]
+variable {S : Type*} [CommMonoidWithZero S]
 
 theorem multiplicative_point_of_compact_convex
     (K : Set (S → ℝ)) (B : S → ℝ)
@@ -43,9 +42,7 @@ end Monoid
 
 section Semiring
 
-variable {S : Type*}
-variable [CommSemiring S]
-variable [PartialOrder S]
+variable {S : Type*} [CommSemiring S] [PartialOrder S]
 
 /-- Appendix A.2 turns an actual nonempty additive detecting state space into a
 monotone real semiring character without assuming a character or fixed point. -/

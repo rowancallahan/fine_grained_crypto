@@ -1,19 +1,10 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Occupancy
+import Mathlib.Algebra.BigOperators.Fin
 import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Pad
 import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Route.Restore
 import OAIMin.LinearAlgebra.MatrixExponent.Processor.Labels
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.SortOne
-import OAIMin.LinearAlgebra.MatrixExponent.Batcher
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Frame
 import OAIMin.LinearAlgebra.MatrixExponent.Rounds.Bins
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.Hard
-import OAIMin.LinearAlgebra.MatrixExponent.Lookup.Scan
 import OAIMin.LinearAlgebra.MatrixExponent.Lookup.Single
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Seats
-import Mathlib.Algebra.BigOperators.Fin
 import OAIMin.LinearAlgebra.MatrixExponent.Packing.Beat
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Budget
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Replacement
 
 /-!
 # Compact initial stacks
@@ -24,15 +15,10 @@ old wires, including loops, and expose the copies in the original order.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Stack
-open Finset
-open Packing
-open Transcript
+open Finset Packing Transcript
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {h u n : ℕ}
+variable {F : Type} [Field F] {a b : Wire} {h u n : ℕ}
 
 abbrev tensor (B : Table F) (u : ℕ) : Table F :=
   ⟨copies B.1 u, copies B.2.1 u, fun x y => ∏ i : Fin u,
@@ -49,8 +35,7 @@ theorem sample_tensor (B : Table F) (u : ℕ) (z : Ports (tensor B u) → Bool) 
   simp only [Equiv.apply_symm_apply]
   rfl
 
-variable (G : Diagram F a b)
-variable (c : Cell h × Fin u ≃ Fin n)
+variable (G : Diagram F a b) (c : Cell h × Fin u ≃ Fin n)
 
 private def unpack (W : G.V → Wire) :
     (Σ v : Cell h × G.V, slots (copies (W v.2) u)) ≃
@@ -109,8 +94,7 @@ of network while charging each layer for every constituent short sort.
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 def Fast (a : Wire) [L : LinearOrder (Val a)] : Prop :=
   DNet F (.pair a a) .bit (fun x => decide (x.1 < x.2)) (10000 * (wd a + 1))
@@ -124,8 +108,7 @@ theorem select_net (a : Wire) :
   funext ⟨⟨x, y⟩, b⟩
   cases b <;> exact (he _ _).mp rfl
 
-variable (a : Wire)
-variable [LinearOrder (Val a)]
+variable (a : Wire) [LinearOrder (Val a)]
 
 theorem Fast.exchange (h : Fast F a) :
     DNet F (.pair a a) (.pair a a) (fun x => (min x.1 x.2, max x.1 x.2)) (11000 * (wd a + 1)) := by
@@ -199,14 +182,9 @@ frozen charge is exactly the number of exterior bits.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Stack
-open Classical
-open Finset
-open Packing
-open Rounds.Stack
+open Classical Finset Packing Rounds.Stack
 
-variable {F : Type}
-variable {a b : Wire}
-variable (G : Diagram F a b)
+variable {F : Type} {a b : Wire} (G : Diagram F a b)
 
 private theorem other_other (e : G.End) : other G (other G e) = e := by
   rcases e with (i|e)|(i|e) <;> rfl
@@ -246,9 +224,7 @@ def fringe (a b : Wire) : Fringe a b (Outer a b) where
   pos := zero_lt_one
   le := le_rfl
 
-variable [Field F]
-variable {h n u : ℕ}
-variable (c : Cell h × Fin u ≃ Fin n)
+variable [Field F] {h n u : ℕ} (c : Cell h × Fin u ≃ Fin n)
 
 def locate (s : Bool) (v : (gathered G c).V) : (G.V × Bool) × Cell h := ((v.2, s), v.1)
 
@@ -319,8 +295,7 @@ a constant cost per bit. All exponents below refer to bit lengths.
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 open Filter
 
-variable {F : Type}
-variable [Field F]
+variable {F : Type} [Field F]
 
 /-- One cost measured in two models at the same length. -/
 def Service (F : Type) [Field F] (w : ℕ) (C : ℝ) (a b : Wire)
@@ -405,11 +380,7 @@ section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 open Finset
 
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {w : ℕ}
-variable {C : ℝ}
+variable {F : Type} [Field F] {a b : Wire} {w : ℕ} {C : ℝ}
 
 theorem Service.mono {k : Val a → Val b → F} {m n : ℕ}
     (h : Service F w C a b k m) (hmn : m ≤ n) (hc : 0 ≤ C) : Service F w C a b k n := by
@@ -501,9 +472,7 @@ only additional gate is one sorting relation in the permitted range.
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
 open Lookup
 
-variable {F : Type}
-variable [Field F]
-variable {w u : ℕ}
+variable {F : Type} [Field F] {w u : ℕ}
 
 theorem lookup (a : Wire) (f : Val a → F) (hbig : w ≤ wd a)
     (hsmall : wd a + 1 ≤ 2 * w)
@@ -564,16 +533,9 @@ contribute one and require no inverse, even when table entries vanish.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Classical
-open Finset
-open Install
-open Transcript
+open Classical Finset Install Transcript
 
-variable {F X I R : Type}
-variable [Field F]
-variable [Fintype X]
-variable [Fintype I]
-variable [Fintype R]
+variable {F X I R : Type} [Field F] [Fintype X] [Fintype I] [Fintype R]
 
 omit [Fintype X] in
 theorem tap_depends {Y : Type} (read : Y → X ⊕ Bool) :
@@ -650,10 +612,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Stack
 open Packing
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {u h : ℕ}
+variable {F : Type} [Field F] {x y : Wire} {u h : ℕ}
 
 def ordinal (h u : ℕ) : Cell h × Fin u ≃ Fin (2 ^ h * u) :=
   Fintype.equivOfCardEq (by simp [Cell])
@@ -718,8 +677,7 @@ theorem Preserves.code {F T : Type} {x y : Wire} {L : Fringe x y T} {h a u z K :
 end OAI.LinearAlgebra.MatrixExponent.Packing.HostNet
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Stack
-open Packing
-open Finset
+open Packing Finset
 open scoped Classical
 
 def bit (h u : ℕ) (x y : Wire) :
@@ -727,11 +685,7 @@ def bit (h u : ℕ) (x y : Wire) :
   ((ordinal h u).prodCongr (.refl _)).trans <|
     (Equiv.prodSumDistrib _ _ _).trans ((Diagonal.port x _).symm.sumCongr (Diagonal.port y _).symm)
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {h u a z K : ℕ}
-variable (G : Diagram F x y)
+variable {F : Type} [Field F] {x y : Wire} {h u a z K : ℕ} (G : Diagram F x y)
 
 private theorem start_locate (side : Bool) (i : Outer x y) (s : Cell h) (t : Fin u) :
     locate G (ordinal h u) side (portEnd (start G h u).diagram (bit h u x y ((s, t), i))) = ((portEnd G i, side), s) := by
@@ -786,9 +740,7 @@ private theorem original_names (w : G.V) :
   simp only [Function.id_comp, push, sum_boole, id_eq, sum_ite_eq', mem_univ, ite_true] at ha
   exact_mod_cast le_trans (le_add_of_nonneg_right (Nat.cast_nonneg (α := ℝ) _)) ha.ge
 
-variable {G Q}
-variable {k : ℕ}
-variable (p : Holders G Q K)
+variable {G Q} {k : ℕ} (p : Holders G Q K)
 
 private theorem Holders.pair (i : Outer x y) (s : Cell h) (t : Fin u) :
     let e := bit h u x y ((s, t), i)

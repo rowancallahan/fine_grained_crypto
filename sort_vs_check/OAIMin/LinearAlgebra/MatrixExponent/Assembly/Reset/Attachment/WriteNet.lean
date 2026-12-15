@@ -1,58 +1,67 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Move
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Length
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Ports.Correspondence
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Checks
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Follow
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Volumes
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Headers
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.BoardPush
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.Labels
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.FreezeInput.Retain
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Attachment.Factor
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Attachment.ShortNet
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Sweep
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.SpanTiles
-import OAIMin.LinearAlgebra.MatrixExponent.Rounds.Contraction.Shipment
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Select
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.SortBack
+import Mathlib.GroupTheory.Perm.ViaEmbedding
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Algebra.Group.Fin.Basic
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Algebra.Polynomial.Taylor
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.RingTheory.PowerSeries.Expand
+import Mathlib.Tactic.Ring
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Choose.Vandermonde
+import Mathlib.Algebra.Field.Basic
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.Algebra.Polynomial.Reverse
+import Mathlib.Data.List.Sort
+import Mathlib.Data.Prod.Lex
+import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import Mathlib.RingTheory.Jacobson.Ring
+import Mathlib.Algebra.Order.BigOperators.Group.List
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.BigOperators.Group.List.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Data.Finset.Sort
+import Mathlib.Tactic.NormNum
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Topology.MetricSpace.IsometricSMul
+import Mathlib.Topology.MetricSpace.Completion
+import Mathlib.Algebra.Module.Basic
+import Mathlib.Algebra.Polynomial.AlgebraMap
+import Mathlib.Algebra.Polynomial.Expand
+import Mathlib.RingTheory.AdjoinRoot
+import Mathlib.Data.Fin.Tuple.Basic
+import Mathlib.Data.Nat.Log
+import Mathlib.FieldTheory.Finite.Extension
+import Mathlib.Algebra.Order.Floor.Semiring
+import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Order.Interval.Finset.Fin
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Compute
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Hold
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Shipment.Bound
-import OAIMin.LinearAlgebra.MatrixExponent.Routing.Control.Keys
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Sweep
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Issue
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.TraceNet
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Described
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Ports.Eval
 
 /-! # Passing the budget for old labels through a reset -/
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 
-open Coloring
-open Packing
-open Finset
+open Coloring Packing Finset
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u a : ℕ}
-variable {G : HostNet F L h u}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Posting r G)
-variable {B' W : ℝ}
-variable {Hcap D : ℕ}
-variable (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
-variable (v : Cell a × q.vertex)
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h u a : ℕ}
+  {G : HostNet F L h u} {S : Scheme F} {r : S.format.obj} (p : S.Posting r G)
+  {B' W : ℝ} {Hcap D : ℕ}
+  (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
+  (v : Cell a × q.vertex)
 
 local notation "Q" => G.afterReset q
 
@@ -88,8 +97,7 @@ def Charged (o : B S.ℓ ≃ B S.ℓ) (unit cost : ℕ) :=
   ∀ t : G.V × Cell h, 0 < G.tetherLoad t + degree G.pair t * u →
     Dense.used (o ((r (p.host t.1)).2 (p.block t.2))).val * unit ≤ cost * G.footprint t
 
-variable {o : B S.ℓ ≃ B S.ℓ}
-variable {unit cost : ℕ}
+variable {o : B S.ℓ ≃ B S.ℓ} {unit cost : ℕ}
 
 theorem inherited_charge (tag : Charged p o unit cost) (hu : 0 < unit) :
     inherited p q v o * unit ≤ cost * (Q).footprint v.swap := by
@@ -134,30 +142,16 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Book.Ready
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u a : ℕ}
-variable {G : HostNet F L h u}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {p : S.Posting r G}
-variable {B' W' : ℝ}
-variable {Hcap D : ℕ}
-variable {q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W' Hcap D}
-variable {m d h' e cap : ℕ}
-variable {b : Book S u e cap}
-variable {A : Allocation p q (b.scheme m d h')}
-variable {nav : B m → B d → B m}
-variable (H : b.Ready A nav)
-variable {unit cost : ℕ}
+variable {T F : Type} [Field F] [Fintype F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h u a : ℕ}
+  {G : HostNet F L h u} {S : Scheme F} {r : S.format.obj} {p : S.Posting r G}
+  {B' W' : ℝ} {Hcap D : ℕ}
+  {q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W' Hcap D}
+  {m d h' e cap : ℕ} {b : Book S u e cap}
+  {A : Allocation p q (b.scheme m d h')} {nav : B m → B d → B m} (H : b.Ready A nav)
+  {unit cost : ℕ}
 
 theorem charged (tag : Charged p b.ord unit cost) (hu : 0 < unit) (hle : unit ≤ u)
     (hw : ∀ j, u ≤ p.toPresentation.borderWidth j) :
@@ -182,23 +176,13 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset
 
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u a : ℕ}
-variable {G : HostNet F L h u}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Posting r G)
-variable {B' W : ℝ}
-variable {Hcap D : ℕ}
-variable (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
-variable {unit cost b : ℕ}
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h u a : ℕ}
+  {G : HostNet F L h u} {S : Scheme F} {r : S.format.obj} (p : S.Posting r G)
+  {B' W : ℝ} {Hcap D : ℕ}
+  (q : ResetResult F a G.N G.src G.dst G.ix G.load u B' W Hcap D)
+  {unit cost b : ℕ}
 
 theorem seats_fit (v : Cell a × q.vertex) (hu : 0 < unit) (hle : unit ≤ u)
     (hw : ∀ j, u ≤ p.toPresentation.borderWidth j) (hb : 89 * B' ≤ (b : ℝ) * unit) :
@@ -210,12 +194,8 @@ theorem seats_fit (v : Cell a × q.vertex) (hu : 0 < unit) (hle : unit ≤ u)
     exact_mod_cast hh
   exact ⟨fit _ (hidden_bound q v), fit _ (live_bound p q v hw), fit _ (visible_bound p q v hw)⟩
 
-variable {p q}
-variable [Fintype F]
-variable {m d h' e cap : ℕ}
-variable (t : Book S u e cap)
-variable (A : Allocation p q (t.scheme m d h'))
-variable (nav : B m → B d → B m)
+variable {p q} [Fintype F] {m d h' e cap : ℕ} (t : Book S u e cap)
+    (A : Allocation p q (t.scheme m d h')) (nav : B m → B d → B m)
 
 local notation "Host" => Allocation.endHost (q := q)
 
@@ -243,12 +223,8 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Tile
-open Coloring
-open Neighborhood
-variable {F : Type}
-variable [Field F]
-variable (A : Template F)
-variable (n : ℕ)
+open Coloring Neighborhood
+variable {F : Type} [Field F] (A : Template F) (n : ℕ)
 local notation "m" => A.scheme.m
 local notation "d" => A.scheme.d
 
@@ -277,11 +253,8 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Tile
 open Coloring
-variable {F : Type}
-variable (A D : Template F)
-variable (k n t : ℕ)
-variable (ha : D.scheme.h ≤ A.scheme.h)
-variable (hm : D.scheme.m = A.scheme.m + t)
+variable {F : Type} (A D : Template F) (k n t : ℕ)
+    (ha : D.scheme.h ≤ A.scheme.h) (hm : D.scheme.m = A.scheme.m + t)
 
 local notation "a" => D.scheme.h
 local notation "m" => A.scheme.m
@@ -362,11 +335,8 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Tile
 open Coloring
 open scoped Classical
 
-variable {F : Type}
-variable (A D : Template F)
-variable (k n t : ℕ)
-variable (ha : D.scheme.h ≤ A.scheme.h)
-variable (hm : D.scheme.m = A.scheme.m + t)
+variable {F : Type} (A D : Template F) (k n t : ℕ)
+    (ha : D.scheme.h ≤ A.scheme.h) (hm : D.scheme.m = A.scheme.m + t)
 local notation "m" => A.scheme.m
 local notation "d" => A.scheme.d
 local notation "l" => D.scheme.d
@@ -454,19 +424,14 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Tile
 open Coloring
 open scoped Classical
-variable {F : Type}
-variable (A D : Template F)
-variable (k n t : ℕ)
-variable (ha : D.scheme.h ≤ A.scheme.h)
-variable (hm : D.scheme.m = A.scheme.m + t)
+variable {F : Type} (A D : Template F) (k n t : ℕ)
+    (ha : D.scheme.h ≤ A.scheme.h) (hm : D.scheme.m = A.scheme.m + t)
 local notation "a" => D.scheme.h
 local notation "m" => D.scheme.m
 local notation "U" => sample A D.scheme.h k n t
 local notation "V" => output A D
 local notation "src" => pair A k
-variable {I : Type*}
-variable (x : I → (pair A k).obj)
-variable (y : I → (whole A D).obj)
+variable {I : Type*} (x : I → (pair A k).obj) (y : I → (whole A D).obj)
 
 def Local : Prop :=
   ∀ q q' v v' i i',
@@ -523,19 +488,13 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Tile
 
 open Coloring
 open scoped Classical
-variable {F : Type}
-variable (A D : Template F)
-variable (T : Attachment A)
-variable (k n t slots : ℕ)
-variable (ha : D.scheme.h ≤ A.scheme.h)
-variable (hm : D.scheme.m = A.scheme.m + t)
+variable {F : Type} (A D : Template F) (T : Attachment A) (k n t slots : ℕ)
+    (ha : D.scheme.h ≤ A.scheme.h) (hm : D.scheme.m = A.scheme.m + t)
 local notation "U" => sample A D.scheme.h k n t
 local notation "V" => Format.pair Format.bit (T.orders D slots 0)
 local notation "src" => pair A k
 variable {I : Type*}
 variable (x : I → (pair A k).obj)
-variable (qs : I → Attachment.Query T D slots 0)
-
 end OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Tile
 end
 
@@ -543,31 +502,17 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Board
-open Packing
-open Coloring
-open Setup
+open Packing Coloring Setup
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {A : Template F}
-variable {u a Δ D Y w k n : ℕ}
-variable {W cost : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable {U V : Setup A.scheme A.scheme.h u a Δ D Y w W}
-variable {b : Board A U k}
-variable {c : Board A V k}
-variable {R : Rotor F Y w}
-variable {fit : U.Fits R cost}
-variable {fit' : V.Fits R cost}
-variable {e cap t d : ℕ}
-variable {B' : Book A.scheme u e cap}
-variable {L : U.Layout R fit B' (A.scheme.m + t) d}
-variable {L' : V.Layout R fit' B' (A.scheme.m + t) d}
-variable {g g' : (Child.Graph (A.scheme.m + t) d).obj}
-variable {locate : Coord R A.scheme.h a Δ ↪ B t}
-variable (M : Template.Meter)
+variable {F : Type} [Field F] [Fintype F] {A : Template F} {u a Δ D Y w k n : ℕ} {W cost : ℝ}
+  [NeZero Y] [NeZero w] {U V : Setup A.scheme A.scheme.h u a Δ D Y w W}
+  {b : Board A U k} {c : Board A V k}
+  {R : Rotor F Y w} {fit : U.Fits R cost} {fit' : V.Fits R cost}
+  {e cap t d : ℕ} {B' : Book A.scheme u e cap}
+  {L : U.Layout R fit B' (A.scheme.m + t) d} {L' : V.Layout R fit' B' (A.scheme.m + t) d}
+  {g g' : (Child.Graph (A.scheme.m + t) d).obj}
+  {locate : Coord R A.scheme.h a Δ ↪ B t}
+  (M : Template.Meter)
 local notation "E" => A.resetTarget B' M (A.scheme.m + t) d a
 
 theorem part_eq (hn : A.scheme.h - a + 8 ≤ n) (hD : 0 < D)
@@ -592,30 +537,16 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Board
-open Packing
-open Coloring
-open Setup
+open Packing Coloring Setup
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {A : Template F}
-variable {u a Δ D Y w k n : ℕ}
-variable {W cost : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable {U V : Setup A.scheme A.scheme.h u a Δ D Y w W}
-variable {b : Board A U k}
-variable {c : Board A V k}
-variable {R : Rotor F Y w}
-variable {fit : U.Fits R cost}
-variable {fit' : V.Fits R cost}
-variable {e cap t d : ℕ}
-variable {B' : Book A.scheme u e cap}
-variable {L : U.Layout R fit B' (A.scheme.m + t) d}
-variable {L' : V.Layout R fit' B' (A.scheme.m + t) d}
-variable {locate : Coord R A.scheme.h a Δ ↪ B t}
-variable (M : Template.Meter)
+variable {F : Type} [Field F] [Fintype F] {A : Template F} {u a Δ D Y w k n : ℕ} {W cost : ℝ}
+  [NeZero Y] [NeZero w] {U V : Setup A.scheme A.scheme.h u a Δ D Y w W}
+  {b : Board A U k} {c : Board A V k}
+  {R : Rotor F Y w} {fit : U.Fits R cost} {fit' : V.Fits R cost}
+  {e cap t d : ℕ} {B' : Book A.scheme u e cap}
+  {L : U.Layout R fit B' (A.scheme.m + t) d} {L' : V.Layout R fit' B' (A.scheme.m + t) d}
+  {locate : Coord R A.scheme.h a Δ ↪ B t}
+  (M : Template.Meter)
 local notation "E" => A.resetTarget B' M (A.scheme.m + t) d a
 
 theorem vertex_eq (hp : Placed A L locate) (hq : Placed A L' locate)
@@ -643,26 +574,12 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {A : Template F}
-variable {u a Δ D Y w k : ℕ}
-variable {W cost : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable {I : Type*}
-variable (U : I → Setup A.scheme A.scheme.h u a Δ D Y w W)
-variable (R : Rotor F Y w)
-variable (fit : ∀ i, (U i).Fits R cost)
-variable (boards : ∀ i, Board A (U i) k)
-variable {e cap : ℕ}
-variable (b : Book A.scheme u e cap)
-variable (M : Template.Meter)
-variable (ha : a ≤ A.scheme.h)
+variable {F : Type} [Field F] [Fintype F] {A : Template F} {u a Δ D Y w k : ℕ} {W cost : ℝ}
+  [NeZero Y] [NeZero w] {I : Type*} (U : I → Setup A.scheme A.scheme.h u a Δ D Y w W)
+  (R : Rotor F Y w) (fit : ∀ i, (U i).Fits R cost) (boards : ∀ i, Board A (U i) k)
+  {e cap : ℕ} (b : Book A.scheme u e cap) (M : Template.Meter) (ha : a ≤ A.scheme.h)
 local notation "E" => (A.reset R Δ D a b M)
 local notation "t" => (Child.extra R Δ (A.scheme.h - a))
 local notation "mx" => (A.scheme.m + t)
@@ -684,8 +601,7 @@ structure Selection where
   build : ∀ i, Child.build A.scheme.m A.scheme.d t dx (A.nav (boards i).tape.1, headers i) = graph i
 
 namespace Selection
-variable {U R fit boards b M ha}
-variable (s : Selection U R fit boards b M ha)
+variable {U R fit boards b M ha} (s : Selection U R fit boards b M ha)
 
 abbrev output (i : I) : (Tile.whole A E).obj :=
   emitted M (s.layout i) (s.graph i) (parent A t)
@@ -706,26 +622,12 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Setup
-open Packing
-open Coloring
+open Packing Coloring
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {A : Template F}
-variable {u a Δ D Y w k : ℕ}
-variable {W cost : ℝ}
-variable [NeZero Y]
-variable [NeZero w]
-variable {I : Type*}
-variable (U : I → Setup A.scheme A.scheme.h u a Δ D Y w W)
-variable (R : Rotor F Y w)
-variable (fit : ∀ i, (U i).Fits R cost)
-variable (boards : ∀ i, Board A (U i) k)
-variable {e cap : ℕ}
-variable (b : Book A.scheme u e cap)
-variable (M : Template.Meter)
-variable (ha : a ≤ A.scheme.h)
+variable {F : Type} [Field F] [Fintype F] {A : Template F} {u a Δ D Y w k : ℕ} {W cost : ℝ}
+  [NeZero Y] [NeZero w] {I : Type*} (U : I → Setup A.scheme A.scheme.h u a Δ D Y w W)
+  (R : Rotor F Y w) (fit : ∀ i, (U i).Fits R cost) (boards : ∀ i, Board A (U i) k)
+  {e cap : ℕ} (b : Book A.scheme u e cap) (M : Template.Meter) (ha : a ≤ A.scheme.h)
 local notation "E" => (A.reset R Δ D a b M)
 local notation "ex" => (Child.extra R Δ (A.scheme.h - a))
 local notation "mx" => (A.scheme.m + ex)
@@ -777,8 +679,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Tile
 open Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
+variable {F : Type} [Field F]
 
 private theorem build_net {m d t l j u : ℕ} {L : Set (Table F)} (hm : j = m + t) (hu : 3 ≤ u) :
     Map F u L (Child.Input m d t l) (Child.Graph j l)
@@ -787,10 +688,7 @@ private theorem build_net {m d t l j u : ℕ} {L : Set (Table F)} (hm : j = m + 
   subst j
   exact Map.circuit hu (Child.build_net F m d t l)
 
-variable (A D : Template F)
-variable (k n t : ℕ)
-variable (ha : D.scheme.h ≤ A.scheme.h)
-variable (hm : D.scheme.m = A.scheme.m + t)
+variable (A D : Template F) (k n t : ℕ) (ha : D.scheme.h ≤ A.scheme.h) (hm : D.scheme.m = A.scheme.m + t)
 local notation "m" => A.scheme.m
 local notation "d" => A.scheme.d
 local notation "l" => D.scheme.d
@@ -820,17 +718,3 @@ end
 
 /-! # Writing the reset network and its frozen-station controls -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Tile
-open Coloring
-open scoped Classical
-
-variable {F : Type}
-variable (A D : Template F)
-variable (T : Attachment A)
-variable (k n t slots : ℕ)
-variable (ha : D.scheme.h ≤ A.scheme.h)
-variable (hm : D.scheme.m = A.scheme.m + t)
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reset.Tile
-end

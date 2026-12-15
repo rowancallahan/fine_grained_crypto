@@ -1,8 +1,5 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Entry
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.FieldLift
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.RestoreCost
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Group.Model
 
 /-!
 # Standardized factors of a wire-saving step
@@ -14,17 +11,9 @@ of untouched wire checks only needs its number of incidences.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History
-open Coloring
-open Packing
-open Classical
-open Spectral.Tensor
+open Coloring Packing Classical Spectral.Tensor
 
-variable {F : Type}
-variable [Field F]
-variable (S : Scheme F)
-variable (P : Gadget F)
-variable (z : ℕ)
-variable (hz : 0 < z)
+variable {F : Type} [Field F] (S : Scheme F) (P : Gadget F) (z : ℕ) (hz : 0 < z)
 
 abbrev Role := (Fin P.copies × ↥P.shapes) × Fin 6
 abbrev Kind (c : ℕ) := (B S.ℓ × B S.k) ⊕ Role P ⊕ B c
@@ -35,8 +24,7 @@ def original (p : B S.ℓ × B S.k) : Atom F where
   weight := (S.decode p.1).value p.2
 
 namespace Role
-variable {P}
-variable (r : Role P)
+variable {P} (r : Role P)
 
 abbrev Demand := {q : Fin 2 × Bool //
   (if q.2 then (sixDemandPair q.1).2 else (sixDemandPair q.1).1) = r.2}
@@ -104,15 +92,9 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme.Presentation
 open Packing
 open scoped Classical
-variable {F T : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u : ℕ}
-variable {H : HostNet F L h u}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Presentation r H.diagram)
+variable {F T : Type} [Field F] {x y : Wire} {L : Fringe x y T}
+  {h u : ℕ} {H : HostNet F L h u} {S : Scheme F} {r : S.format.obj}
+  (p : S.Presentation r H.diagram)
 
 theorem contacts {n : ℕ} (h : ∀ j, n ≤ p.borderWidth j) (i : slots x ⊕ slots y) :
     n ≤ H.tetherLoad (H.far i) := by
@@ -140,28 +122,15 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Subround
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h z a : ℕ}
-variable (P : Gadget F)
-variable (G : HostNet F L h (P.b * z))
-variable {Δ D k : ℕ}
-variable {B' : ℝ}
-variable (g : Grouping G.N G.C Δ D k B' G.load)
-variable (m : Matching (g.ends G.src G.ix) (g.ends G.dst G.ix) G.ix)
-variable (i : g.Choice m P)
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Presentation r G.diagram)
-variable (q : G.Projection Δ D a)
-variable (U : Scheme F)
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h z a : ℕ}
+  (P : Gadget F) (G : HostNet F L h (P.b * z))
+  {Δ D k : ℕ} {B' : ℝ} (g : Grouping G.N G.C Δ D k B' G.load)
+  (m : Matching (g.ends G.src G.ix) (g.ends G.dst G.ix) G.ix) (i : g.Choice m P)
+  {S : Scheme F} {r : S.format.obj} (p : S.Presentation r G.diagram)
+  (q : G.Projection Δ D a) (U : Scheme F)
 
 /-- Outgoing and incoming spans share one local address list. -/
 structure Allocation where
@@ -171,8 +140,7 @@ structure Allocation where
   seat : ∀ v, Visible g m P G.units i p v ↪ B U.e
 
 namespace Allocation
-variable {P G g m i p q U}
-variable (A : Allocation P G g m i p q U)
+variable {P G g m i p q U} (A : Allocation P G g m i p q U)
 
 def vertex : Site G.V h ↪ U.Vtx where
   toFun v := (A.host (q.place v).1, A.block (q.place v).2, 0)
@@ -194,8 +162,7 @@ structure Lengths (out : U.format.obj) : Prop where
   used : ∀ j, U.width out (A.span j) = visibleWidth g m P i p z j
   idle : ∀ t ∉ Set.range A.span, U.width out t = 0
 
-variable {out : U.format.obj}
-variable (l : A.Lengths out)
+variable {out : U.format.obj} (l : A.Lengths out)
 
 include l in
 theorem length_at (v : Site G.V h) (j : Visible g m P G.units i p v) :
@@ -254,28 +221,13 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Subround.PortMap
 open Packing
 open scoped Classical
 
-variable {F V E : Type}
-variable [Field F]
-variable [Fintype V]
-variable [Fintype E]
-variable {a b : Wire}
-variable {N C : V → Finset V}
-variable {Δ D h k : ℕ}
-variable {B : ℝ}
-variable {l : V → Cell h → ℝ}
-variable (g : Grouping N C Δ D k B l)
-variable {src dst : E → V}
-variable {ix : E → Cell h}
-variable (m : Matching (g.ends src ix) (g.ends dst ix) ix)
-variable (P : Gadget F)
-variable {G : Diagram F a b}
-variable {z : ℕ}
-variable (s : Bundles G src dst ix (P.b * z))
-variable (i : g.Choice m P)
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Presentation r G)
-variable (v : Site V h)
+variable {F V E : Type} [Field F] [Fintype V] [Fintype E] {a b : Wire}
+  {N C : V → Finset V} {Δ D h k : ℕ} {B : ℝ} {l : V → Cell h → ℝ}
+  (g : Grouping N C Δ D k B l) {src dst : E → V} {ix : E → Cell h}
+  (m : Matching (g.ends src ix) (g.ends dst ix) ix)
+  (P : Gadget F) {G : Diagram F a b} {z : ℕ}
+  (s : Bundles G src dst ix (P.b * z)) (i : g.Choice m P)
+  {S : Scheme F} {r : S.format.obj} (p : S.Presentation r G) (v : Site V h)
 
 abbrev Port := Visible g m P s i p v ⊕ Hidden g m P i v
 
@@ -399,29 +351,13 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Subround
 open Packing
 open scoped Classical
 
-variable {F V E : Type}
-variable [Field F]
-variable [Fintype V]
-variable [Fintype E]
-variable {x y : Wire}
-variable {N C : V → Finset V}
-variable {Δ D h k : ℕ}
-variable {B : ℝ}
-variable {l : V → Cell h → ℝ}
-variable (g : Grouping N C Δ D k B l)
-variable {src dst : E → V}
-variable {ix : E → Cell h}
-variable (m : Matching (g.ends src ix) (g.ends dst ix) ix)
-variable (P : Gadget F)
-variable {G : Diagram F x y}
-variable {z : ℕ}
-variable (s : Bundles G src dst ix (P.b * z))
-variable (hz : 0 < z)
-variable (i : g.Choice m P)
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Presentation r G)
-variable (v : Site V h)
+variable {F V E : Type} [Field F] [Fintype V] [Fintype E] {x y : Wire}
+  {N C : V → Finset V} {Δ D h k : ℕ} {B : ℝ} {l : V → Cell h → ℝ}
+  (g : Grouping N C Δ D k B l) {src dst : E → V} {ix : E → Cell h}
+  (m : Matching (g.ends src ix) (g.ends dst ix) ix)
+  (P : Gadget F) {G : Diagram F x y} {z : ℕ}
+  (s : Bundles G src dst ix (P.b * z)) (hz : 0 < z) (i : g.Choice m P)
+  {S : Scheme F} {r : S.format.obj} (p : S.Presentation r G) (v : Site V h)
 
 /-- Every nonempty span of the atom reads one full span in the new
 station, either visible or summed over internally. -/
@@ -440,13 +376,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History
-open Packing
-open Spectral.Tensor
-open Classical
+open Packing Spectral.Tensor Classical
 
-variable {F : Type}
-variable [Field F]
-variable {P : Gadget F}
+variable {F : Type} [Field F] {P : Gadget F}
 
 def Role.side (r : Role P) (p : r.Supply) : Bool :=
   decide ((sixPair p.val.1).2 = r.2)
@@ -459,27 +391,13 @@ theorem Role.end_eq (r : Role P) (p : r.Supply) :
 
 namespace Subround
 
-variable {V E : Type}
-variable [Fintype V]
-variable [Fintype E]
-variable {a b : Wire}
-variable {N C : V → Finset V}
-variable {Δ D h k : ℕ}
-variable {B : ℝ}
-variable {l : V → Cell h → ℝ}
-variable (g : Grouping N C Δ D k B l)
-variable {src dst : E → V}
-variable {ix : E → Cell h}
-variable (m : Matching (g.ends src ix) (g.ends dst ix) ix)
-variable (P : Gadget F)
-variable {G : Diagram F a b}
-variable {z : ℕ}
-variable (s : Bundles G src dst ix (P.b * z))
-variable (i : g.Choice m P)
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Presentation r G)
-variable (v : Site V h)
+variable {V E : Type} [Fintype V] [Fintype E] {a b : Wire}
+  {N C : V → Finset V} {Δ D h k : ℕ} {B : ℝ} {l : V → Cell h → ℝ}
+  (g : Grouping N C Δ D k B l) {src dst : E → V} {ix : E → Cell h}
+  (m : Matching (g.ends src ix) (g.ends dst ix) ix)
+  (P : Gadget F) {G : Diagram F a b} {z : ℕ}
+  (s : Bundles G src dst ix (P.b * z)) (i : g.Choice m P)
+  {S : Scheme F} {r : S.format.obj} (p : S.Presentation r G) (v : Site V h)
 
 local notation "col" => g.layout m P i
 
@@ -491,9 +409,7 @@ theorem supply_at (e : g.Supply m P i) (t : Bool) :
   · exact congrArg Prod.fst he.symm
   · exact congrArg Prod.snd he.symm
 
-variable (e : m.items)
-variable (j : Fin 6)
-variable (hv : g.party m (g.layout m P i) e j = v)
+variable (e : m.items) (j : Fin 6) (hv : g.party m (g.layout m P i) e j = v)
 
 abbrev role : Role P := (i e, j)
 local notation "R" => role g m P i e j
@@ -574,27 +490,14 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Subround
-open Packing
-open Classical
+open Packing Classical
 
-variable {F V E : Type}
-variable [Field F]
-variable [Fintype V]
-variable [Fintype E]
-variable {a b : Wire}
-variable {N C : V → Finset V}
-variable {Δ D h k : ℕ}
-variable {B : ℝ}
-variable {l : V → Cell h → ℝ}
-variable (g : Grouping N C Δ D k B l)
-variable {src dst : E → V}
-variable {ix : E → Cell h}
-variable (m : Matching (g.ends src ix) (g.ends dst ix) ix)
-variable (P : Gadget F)
-variable {G : Diagram F a b}
-variable {z : ℕ}
-variable (s : Bundles G src dst ix (P.b * z))
-variable (i : g.Choice m P)
+variable {F V E : Type} [Field F] [Fintype V] [Fintype E] {a b : Wire}
+  {N C : V → Finset V} {Δ D h k : ℕ} {B : ℝ} {l : V → Cell h → ℝ}
+  (g : Grouping N C Δ D k B l) {src dst : E → V} {ix : E → Cell h}
+  (m : Matching (g.ends src ix) (g.ends dst ix) ix)
+  (P : Gadget F) {G : Diagram F a b} {z : ℕ}
+  (s : Bundles G src dst ix (P.b * z)) (i : g.Choice m P)
 
 abbrev CheckRow (v : V × Cell h) :=
   {q : m.unpaired × Bool // (cond q.2 (dst q.1.val) (src q.1.val), ix q.1.val) = v}
@@ -628,14 +531,9 @@ theorem checks_eval {v : V × Cell h} {n : ℕ} (e : Fin n ≃ CheckRow g m v)
   simp only [checks, Spectral.Packet.checkAt, he, ite_and, ite_mul, one_mul, zero_mul]
   split_ifs <;> rfl
 
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable (p : S.Presentation r G)
-variable (v : Site V h)
-variable (o : V × Cell h)
-variable (hv : g.route m (g.layout m P i) o.1 o.2 = v)
-variable {n : ℕ}
-variable (e : Fin n ≃ CheckRow g m o)
+variable {S : Scheme F} {r : S.format.obj} (p : S.Presentation r G) (v : Site V h)
+  (o : V × Cell h) (hv : g.route m (g.layout m P i) o.1 o.2 = v)
+  {n : ℕ} (e : Fin n ≃ CheckRow g m o)
 
 def checkEdge (q : CheckRow g m o) (b : Fin P.b) : g.Supply m P i := .inr (q.val.1, b)
 
@@ -703,32 +601,16 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Subround.Allocation
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h z a : ℕ}
-variable {P : Gadget F}
-variable {G : HostNet F L h (P.b * z)}
-variable {Δ D k : ℕ}
-variable {B' : ℝ}
-variable {g : Grouping G.N G.C Δ D k B' G.load}
-variable {m : Matching (g.ends G.src G.ix) (g.ends G.dst G.ix) G.ix}
-variable {i : g.Choice m P}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {p : S.Presentation r G.diagram}
-variable {q : G.Projection Δ D a}
-variable {U : Scheme F}
-variable (A : Allocation P G g m i p q U)
-variable {out : U.format.obj}
-variable (l : A.Lengths out)
-variable (hz : 0 < z)
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h z a : ℕ}
+  {P : Gadget F} {G : HostNet F L h (P.b * z)}
+  {Δ D k : ℕ} {B' : ℝ} {g : Grouping G.N G.C Δ D k B' G.load}
+  {m : Matching (g.ends G.src G.ix) (g.ends G.dst G.ix) G.ix} {i : g.Choice m P}
+  {S : Scheme F} {r : S.format.obj} {p : S.Presentation r G.diagram}
+  {q : G.Projection Δ D a} {U : Scheme F}
+  (A : Allocation P G g m i p q U) {out : U.format.obj} (l : A.Lengths out) (hz : 0 < z)
 
 abbrev unitSeat (e : g.Survivors m P i) (t : Bool) := A.slot (.inr (e, t))
 
@@ -885,27 +767,14 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.History.Subround.Allocation
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {T F : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h z a : ℕ}
-variable {P : Gadget F}
-variable {G : HostNet F L h (P.b * z)}
-variable {Δ D k : ℕ}
-variable {B' : ℝ}
-variable {g : Grouping G.N G.C Δ D k B' G.load}
-variable {m : Matching (g.ends G.src G.ix) (g.ends G.dst G.ix) G.ix}
-variable {i : g.Choice m P}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {p : S.Presentation r G.diagram}
-variable {q : G.Projection Δ D a}
+variable {T F : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {h z a : ℕ}
+  {P : Gadget F} {G : HostNet F L h (P.b * z)} {Δ D k : ℕ} {B' : ℝ}
+  {g : Grouping G.N G.C Δ D k B' G.load}
+  {m : Matching (g.ends G.src G.ix) (g.ends G.dst G.ix) G.ix} {i : g.Choice m P}
+  {S : Scheme F} {r : S.format.obj} {p : S.Presentation r G.diagram} {q : G.Projection Δ D a}
 
 theorem end_contact (e : g.Survivors m P i) (t : Bool) :
     endHost (p := p) (q := q) e (!t) ∈ q.C (endHost (p := p) (q := q) e t) := by

@@ -59,10 +59,7 @@ partitions and the reservations in the degree reset.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing
 
-variable {h : ℕ}
-variable (l : Cell h → ℝ)
-variable (π : Equiv.Perm (Cell h))
-variable (i : ℕ)
+variable {h : ℕ} (l : Cell h → ℝ) (π : Equiv.Perm (Cell h)) (i : ℕ)
 
 def load (z : Cell i) : ℝ :=
   if hi : i ≤ h then ∑ x, if ancestor hi (π x) = z then l x else 0 else 0
@@ -137,9 +134,7 @@ def Mixes {M : Type} [Fintype M] (p : M → Equiv.Perm (Cell h)) : Prop :=
     (∑ m : M, if ancestor hj (p m x) = ancestor hj (p m y) then (1 : ℝ) else 0) ≤
       (Fintype.card M : ℝ) / (2 : ℝ) ^ j
 
-variable {M : Type}
-variable [Fintype M]
-variable {p : M → Equiv.Perm (Cell h)}
+variable {M : Type} [Fintype M] {p : M → Equiv.Perm (Cell h)}
 
 private theorem moment_bound (hp : Mixes p) (hl : ∀ x, 0 ≤ l x) (hi : i ≤ h) :
     (∑ m, ∑ z, (load l (p m) i z) ^ 2) ≤
@@ -192,8 +187,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {X Y Z : Type}
-variable [Fintype X]
+variable {X Y Z : Type} [Fintype X]
 
 def push (f : X → Y) (l : X → ℝ) (y : Y) := ∑ x, if f x = y then l x else 0
 
@@ -254,8 +248,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {V E : Type}
-variable [Fintype E]
+variable {V E : Type} [Fintype E]
 
 def degree (pair : E → V × V) (v : V) :=
   Fintype.card {e // (pair e).1 = v} + Fintype.card {e // (pair e).2 = v}
@@ -290,8 +283,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {V W X U : Type}
-variable [Fintype U]
+variable {V W X U : Type} [Fintype U]
 
 /-- Unused sites may coincide with active ones after projection. -/
 theorem push_max [Fintype V] (f : V → W) (p : V → Prop) (l : V → ℝ) (B : ℝ)
@@ -348,10 +340,7 @@ end
 section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing
 
-variable {V E F : Type}
-variable {a b : Wire}
-variable (G : Diagram F a b)
-variable {h : ℕ}
+variable {V E F : Type} {a b : Wire} (G : Diagram F a b) {h : ℕ}
 
 /-- Placement of individual stations and partition of all core edges into
 uniform bundles. Both ends of an edge are in the same block. -/

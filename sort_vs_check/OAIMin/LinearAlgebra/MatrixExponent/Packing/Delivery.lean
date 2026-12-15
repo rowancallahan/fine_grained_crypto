@@ -1,10 +1,7 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Projection
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.Order.Floor.Semiring
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Occupancy
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Reservations
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Suffix
+import OAIMin.LinearAlgebra.MatrixExponent.Packing.Projection
 
 /-!
 # Terminal loads at a good base
@@ -19,9 +16,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {T : Type}
-variable [Fintype T]
-variable {Y : ℕ}
+variable {T : Type} [Fintype T] {Y : ℕ}
 
 private theorem assign_load (l : T → ℝ) (D : ℝ) (hD : 0 ≤ D)
     (hl : ∀ t, 0 ≤ l t ∧ l t ≤ D) (hY : 0 < Y) :
@@ -173,8 +168,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable (M : (i : ℕ) → Cell i → Prop)
-variable {h i : ℕ}
+variable (M : (i : ℕ) → Cell i → Prop) {h i : ℕ}
 
 /-- The cells reached by splitting marked cells, including the root. -/
 def Reached (i : ℕ) (c : Cell i) : Prop :=
@@ -334,10 +328,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {Y w : ℕ}
-variable {A T O : Type}
-variable [Fintype A]
-variable [Fintype T]
+variable {Y w : ℕ} {A T O : Type} [Fintype A] [Fintype T]
 
 private theorem route_layers (hY : 0 < Y) (hw : 0 < w) (u : ℝ) (hu : 0 < u)
     (overhead : (Y : ℝ) ^ 2 * w * u ≤ 1) (p q : A → Fin Y)
@@ -491,9 +482,7 @@ private theorem units_mono {A B : Type} [Fintype A] [Fintype B]
   · intro a ha b hb he
     exact hi a b (mem_filter.mp ha).2 (mem_filter.mp hb).2 he
 
-variable {P U X W : Type}
-variable [Fintype P]
-variable [Fintype U]
+variable {P U X W : Type} [Fintype P] [Fintype U]
 
 omit [Fintype P] in
 /-- Bounds at either end of a routing problem, independent of the
@@ -600,11 +589,9 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing
 
-open Classical
-open Finset
+open Classical Finset
 
-variable {V : Type}
-variable {h : ℕ}
+variable {V : Type} {h : ℕ}
 
 def baseSite (base : V → ℕ) (hb : ∀ v, base v ≤ h) (z : Σ v, Cell (base v)) : Site V h :=
   (z.1, ⟨⟨base z.1, Nat.lt_succ_of_le (hb z.1)⟩, z.2⟩)
@@ -631,8 +618,7 @@ def prefixSite (base : V → ℕ) (hb : ∀ v, base v ≤ h)
     (π : Equiv.Perm (Cell h)) (x : V × Cell h) : Σ v, Cell (base v) :=
   ⟨x.1, ancestor (hb x.1) (π x.2)⟩
 
-variable (M : V → (i : ℕ) → Cell i → Prop)
-variable (π : Equiv.Perm (Cell h))
+variable (M : V → (i : ℕ) → Cell i → Prop) (π : Equiv.Perm (Cell h))
 
 def leafSite (x : V × Cell h) : Site V h :=
   (x.1, ⟨⟨leafDepth (M x.1) (π x.2), Nat.lt_succ_of_le (leafDepth_le _ _)⟩,
@@ -691,12 +677,8 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {V A : Type}
-variable {h Y : ℕ}
-variable {base : V → ℕ}
-variable {ends : A → Bool → V}
-variable {hb : ∀ v, base v ≤ h}
-variable {cap : A → ℝ}
+variable {V A : Type} {h Y : ℕ} {base : V → ℕ} {ends : A → Bool → V}
+  {hb : ∀ v, base v ≤ h} {cap : A → ℝ}
 
 theorem drop_contact (a : ℕ) (hb : ∀ v, base v ≤ h) (z : Link base ends) (t : Bool) :
     Site.drop a (outLeaf base ends hb z t) =
@@ -733,26 +715,14 @@ private def toBaseContact (v : V) (z : Cell (base v)) :
     cases eq_of_heq hij
     rfl
 
-variable [Fintype A]
-variable (base : V → ℕ)
-variable (ends : A → Bool → V)
-variable (hb : ∀ v, base v ≤ h)
-variable (s : ℕ)
-variable (D : ℝ)
-variable (hD : 0 < D)
-variable (y : A → ℝ)
-variable (hy : ∀ c, 0 ≤ y c)
-variable (gap : ∀ c t, contactDepth base ends c ≤ base (ends c t) + s)
-variable (degree : ∀ v, (∑ c, ∑ t : Bool, if ends c t = v then (1 : ℝ) else 0) ≤ D)
-variable (mass : ∀ v, (∑ c, ∑ t : Bool, if ends c t = v then y c else 0) ≤ (2 : ℝ) ^ (base v))
-variable (enough : 4 * (D * (2 : ℝ) ^ s) ≤ Y)
+variable [Fintype A] (base : V → ℕ) (ends : A → Bool → V) (hb : ∀ v, base v ≤ h)
+  (s : ℕ) (D : ℝ) (hD : 0 < D) (y : A → ℝ) (hy : ∀ c, 0 ≤ y c)
+  (gap : ∀ c t, contactDepth base ends c ≤ base (ends c t) + s)
+  (degree : ∀ v, (∑ c, ∑ t : Bool, if ends c t = v then (1 : ℝ) else 0) ≤ D)
+  (mass : ∀ v, (∑ c, ∑ t : Bool, if ends c t = v then y c else 0) ≤ (2 : ℝ) ^ (base v))
+  (enough : 4 * (D * (2 : ℝ) ^ s) ≤ Y)
 
-include hD
-include hy
-include gap
-include degree
-include mass
-include enough
+include hD hy gap degree mass enough
 
 theorem slots_exist (x : Site V h) :
     let capacity := fun c => y c / (2 : ℝ) ^ (contactDepth base ends c) + 1 / (D * (2 : ℝ) ^ s)
@@ -806,11 +776,8 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 
 open scoped Classical
 
-variable {P U X W : Type}
-variable {outLeaf : W → Bool → X}
-variable {cap : W → ℝ}
-variable {Y w : ℕ}
-variable (out : ∀ x, Port outLeaf cap Y x ↪ Fin Y)
+variable {P U X W : Type} {outLeaf : W → Bool → X} {cap : W → ℝ} {Y w : ℕ}
+  (out : ∀ x, Port outLeaf cap Y x ↪ Fin Y)
 
 private abbrev Socket (cap : W → ℝ) (Y : ℕ) := (Σ c, Fin ⌈cap c * Y / 8⌉₊) × Bool
 
@@ -851,15 +818,9 @@ theorem peer_involutive : Function.Involutive (peer out) := by
     rw [he, he]
 
 namespace Delivery
-variable [Fintype P]
-variable {leaf : P → X}
-variable {point : U → Bool → P}
-variable {good : U → Prop}
-variable {edge : U → W}
-variable {out}
-variable {l : P → ℝ}
-variable {u : ℝ}
-variable (d : Delivery leaf point good edge outLeaf cap Y w out l u)
+variable [Fintype P] {leaf : P → X} {point : U → Bool → P} {good : U → Prop}
+  {edge : U → W} {out} {l : P → ℝ} {u : ℝ}
+  (d : Delivery leaf point good edge outLeaf cap Y w out l u)
 
 def plug (q : {i // good i}) (t : Bool) : X × Fin Y :=
   (leaf (point q.val t), out _ (portOf leaf point good edge outLeaf cap Y d.agree d.slot
@@ -867,21 +828,11 @@ def plug (q : {i // good i}) (t : Bool) : X × Fin Y :=
 
 end Delivery
 
-variable {V A : Type}
-variable {h a : ℕ}
-variable {base : V → ℕ}
-variable {ends : A → Bool → V}
-variable {hb : ∀ v, base v ≤ h}
-variable {capacity : A → ℝ}
-variable {lo : ∀ v, a ≤ base v}
-variable {o : ∀ x, Slots (relBase a base) ends (relHi a hb) capacity Y x ↪ Fin Y}
-variable [Fintype P]
-variable {leaf : P → Site V h}
-variable {point : U → Bool → P}
-variable {good : U → Prop}
-variable {edge : U → Link base ends}
-variable {l : P → ℝ}
-variable {u : ℝ}
+variable {V A : Type} {h a : ℕ} {base : V → ℕ} {ends : A → Bool → V}
+  {hb : ∀ v, base v ≤ h} {capacity : A → ℝ} {lo : ∀ v, a ≤ base v}
+  {o : ∀ x, Slots (relBase a base) ends (relHi a hb) capacity Y x ↪ Fin Y}
+  [Fintype P] {leaf : P → Site V h} {point : U → Bool → P} {good : U → Prop}
+  {edge : U → Link base ends} {l : P → ℝ} {u : ℝ}
 
 theorem Delivery.peer_relative
     (d : Delivery leaf point good edge (Packing.outLeaf base ends hb) (fun z => capacity z.1)

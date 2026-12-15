@@ -47,9 +47,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Pin
 
 open Finset
-variable {F : Type}
-variable [Field F]
-variable {N l b r : ℕ}
+variable {F : Type} [Field F] {N l b r : ℕ}
 
 /-- Each worker imposes only its own literal, without knowing the
 program or wiring information provided to any other processor. -/

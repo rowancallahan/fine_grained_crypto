@@ -1,5 +1,3 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Add
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.Labels
 import OAIMin.LinearAlgebra.MatrixExponent.Processor.Guard
 import OAIMin.LinearAlgebra.MatrixExponent.Control.BucketNet
 
@@ -14,10 +12,7 @@ indirect reads need hypotheses about the sizes of their operands.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Vector
 open Coloring
-variable {F S : Type}
-variable [Field F]
-variable {w : ℕ}
-variable {U : Coloring.Format}
+variable {F S : Type} [Field F] {w : ℕ} {U : Coloring.Format}
 
 abbrev Array (S : Type) (w : ℕ) := S → B w → ℕ
 
@@ -28,9 +23,7 @@ def packed (F : Type) [Field F] (inp : S → U.obj) (f : Array S w) (c : ℕ) : 
 
 namespace packed
 
-variable {inp : S → U.obj}
-variable {f g : Array S w}
-variable {m n : ℕ}
+variable {inp : S → U.obj} {f g : Array S w} {m n : ℕ}
 
 theorem mono (h : packed F inp f m) (le : m ≤ n) : packed F inp f n := by
   obtain ⟨a, ha, he⟩ := h
@@ -106,11 +99,7 @@ section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Vector.packed
 open Coloring
 
-variable {F S I J K : Type}
-variable [Field F]
-variable {w c : ℕ}
-variable {U : Coloring.Format}
-variable {inp : S → U.obj}
+variable {F S I J K : Type} [Field F] {w c : ℕ} {U : Coloring.Format} {inp : S → U.obj}
 
 /-- Both stages may use every lane. Empty index sets need no dummy input. -/
 theorem casesOn (hw : 1 ≤ w) (f : S → K → I ⊕ J → ℕ) (idx : B w → K) (arg : B w → I ⊕ J)
@@ -149,12 +138,8 @@ section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Vector.packed
 open Coloring
 
-variable {F S J : Type}
-variable [Field F]
-variable {w : ℕ}
-variable {U : Coloring.Format}
-variable {inp : S → U.obj}
-variable {c d : ℕ}
+variable {F S J : Type} [Field F] {w : ℕ} {U : Coloring.Format}
+  {inp : S → U.obj} {c d : ℕ}
 
 theorem reduce {f : Array S w} (h : packed F inp f c) :
     packed F inp (fun s i => f s i % 2 ^ w) c := by
@@ -182,19 +167,12 @@ section
 /-! # Converting circuits on named bits into packed word arrays -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Vector
-open Install
-open Coloring
+open Install Coloring
 
 abbrev raw (I : Type) [Fintype I] : Coloring.Format := ⟨I → Bool, I, .refl _⟩
 
-variable {F S I J : Type}
-variable [Field F]
-variable [Fintype I]
-variable [Fintype J]
-variable {w : ℕ}
-variable {inp : S → I → Bool}
-variable {f : Array S w}
-variable {m c : ℕ}
+variable {F S I J : Type} [Field F] [Fintype I] [Fintype J] {w : ℕ}
+  {inp : S → I → Bool} {f : Array S w} {m c : ℕ}
 
 theorem packed.of_net (k : (I → Bool) → B w × slots (word w) → Bool)
     (hk : BNet F k m) (hc : Fintype.card I + 2 ^ w * w + m ≤ 2 ^ w * (100 + w) ^ c)
@@ -242,12 +220,8 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Vector
 
-open Coloring
-open Install
-variable {F S : Type}
-variable [Field F]
-variable {w R : ℕ}
-variable [NeZero R]
+open Coloring Install
+variable {F S : Type} [Field F] {w R : ℕ} [NeZero R]
 
 abbrev Pair (R : ℕ) := Fin R × Fin R
 
@@ -342,12 +316,8 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Vector.packed
 
-open Install
-open Coloring
-variable {F S I : Type}
-variable [Field F]
-variable [Fintype I]
-variable {w c : ℕ}
+open Install Coloring
+variable {F S I : Type} [Field F] [Fintype I] {w c : ℕ}
 
 private theorem slack (w c : ℕ) :
     2 * (2 ^ w * (100 + w) ^ c) + 35 * (2 ^ w * w) + 1 ≤ 2 ^ w * (100 + w) ^ (c + 2) := by
@@ -428,13 +398,8 @@ ranges must fit in the shared array.
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Vector.packed
 open Coloring
 
-variable {F S : Type}
-variable [Field F]
-variable {w m n : ℕ}
-variable {U : Coloring.Format}
-variable {inp : S → U.obj}
-variable {f g : Array S w}
-variable {c d : ℕ}
+variable {F S : Type} [Field F] {w m n : ℕ} {U : Coloring.Format}
+  {inp : S → U.obj} {f g : Array S w} {c d : ℕ}
 
 theorem binary (a : ℕ → ℕ → ℕ) (hw : m * n ≤ 2 ^ w)
     (hf : packed F inp f c) (hg : packed F inp g d)
@@ -476,13 +441,8 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Vector.packed
 open Coloring
-variable {F S T I J : Type}
-variable [Field F]
-variable [Fintype I]
-variable [Fintype J]
-variable {w c : ℕ}
-variable {inp : S → I → Bool}
-variable {f : Array S w}
+variable {F S T I J : Type} [Field F] [Fintype I] [Fintype J] {w c : ℕ}
+  {inp : S → I → Bool} {f : Array S w}
 
 theorem lift (h : packed (U := raw I) F inp f c)
     (inp' : T → J → Bool) (k : T → S) (p : I → J) (hi : Fintype.card J ≤ 2 ^ w)
@@ -520,14 +480,9 @@ section
 /-! # Returning named Boolean results from a packed calculation -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Vector.packed
-open Coloring
-open Install
-variable {F S I J : Type}
-variable [Field F]
-variable [Fintype I]
-variable [Fintype J]
-variable {w c : ℕ}
-variable {inp : S → I → Bool}
+open Coloring Install
+variable {F S I J : Type} [Field F] [Fintype I] [Fintype J] {w c : ℕ}
+  {inp : S → I → Bool}
 
 private theorem read_flag (hw : 1 ≤ w) :
     ∃ (k : slots (word w)) (t : Bool → Bool), ∀ b : Bool, t (digits w b.toNat k) = b := by

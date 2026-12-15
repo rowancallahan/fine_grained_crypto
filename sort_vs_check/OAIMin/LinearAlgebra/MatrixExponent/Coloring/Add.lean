@@ -1,4 +1,3 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.VectorSort
 import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Shift
 
 section
@@ -37,8 +36,7 @@ private theorem add_value (n : ℕ) (b : Bool) (x y : Val (word n)) :
     unfold z at hk
     omega
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 private theorem addBits_net (n : ℕ) : DNet F (args n) (word n) (addBits n) (256 * n + 1) := by
   induction n with
@@ -71,22 +69,6 @@ end
 
 section
 /-!
-# A circuit for alternating colours
-
-Keep the orbit minimum and the next pointer at every position.
-Two gathers and a pointwise minimum double the range in one step.
--/
-
-namespace OAI.LinearAlgebra.MatrixExponent.Coloring
-
-variable (F : Type)
-variable [Field F]
-
-end OAI.LinearAlgebra.MatrixExponent.Coloring
-end
-
-section
-/-!
 # Computing balanced edge splits
 
 Sort edges by endpoint and activity. At every active edge, use the
@@ -96,8 +78,7 @@ the partner. The two resulting arrays determine the colouring.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Coloring
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 theorem cheap_select (n : ℕ) :
     Cheap F 0 n (.pair (.pair (.addr n) (.addr n)) .bit) (.addr n)

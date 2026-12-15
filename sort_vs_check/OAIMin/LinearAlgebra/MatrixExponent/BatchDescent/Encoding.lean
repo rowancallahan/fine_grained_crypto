@@ -1,9 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Restore.Elect
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Stack.StartBound
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Encoded
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Sweep
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Phase.ResetRate
 
 section
 /-!
@@ -225,10 +221,7 @@ the global address width. Those extra bits are removed at the end.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Horizon
 open Filter
-variable {F : Type}
-variable [Field F]
-variable (P : Recipe F)
-variable (K d : ℕ)
+variable {F : Type} [Field F] (P : Recipe F) (K d : ℕ)
 
 def lane := 20 + P.b + P.n * K + P.H + d
 def label := 2 * lane P K d * (K + 3) ^ 5
@@ -313,10 +306,7 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Horizon
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {x y : Wire}
+variable {F : Type} [Field F] [Fintype F] {x y : Wire}
 
 def cap (P : Recipe F) (K J M copies : ℕ) := 6 * K ^ (P.n * J) * M * copies
 
@@ -344,9 +334,7 @@ structure Fit (P : Recipe F) (K d R B J M w : ℕ) (S : Setup F x y) : Prop wher
   lower : 2 ^ (B * J) ≤ w
   upper : w ≤ 2 ^ (2 * B * J)
 
-variable {P : Recipe F}
-variable {K d R B J M w : ℕ}
-variable {S : Setup F x y}
+variable {P : Recipe F} {K d R B J M w : ℕ} {S : Setup F x y}
 variable (h : Fit P K d R B J M w S)
 local notation "Λ" => limits P K d J M w S
 local notation "l" => lane P K d
@@ -434,13 +422,8 @@ mass costs at most one additional copy of the prescribed width error.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Horizon
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {x y : Wire}
-variable {P : Recipe F}
-variable {K d R B J M w : ℕ}
-variable {S : Setup F x y}
+variable {F : Type} [Field F] [Fintype F] {x y : Wire}
+variable {P : Recipe F} {K d R B J M w : ℕ} {S : Setup F x y}
 variable (h : Fit P K d R B J M w S)
 local notation "Λ" => limits P K d J M w S
 local notation "l" => lane P K d
@@ -531,13 +514,8 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Horizon
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {x y : Wire}
-variable {P : Recipe F}
-variable {K d R B J M w : ℕ}
-variable {S : Setup F x y}
+variable {F : Type} [Field F] [Fintype F] {x y : Wire}
+variable {P : Recipe F} {K d R B J M w : ℕ} {S : Setup F x y}
 variable (h : Fit P K d R B J M w S)
 local notation "Λ" => limits P K d J M w S
 local notation "l" => lane P K d
@@ -657,16 +635,10 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Regroup
 open Assembly
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {D : Dimensions}
-variable {G : Diagram F x y}
-variable {name : Stack.Outer x y ↪ (Fin D.e → Bool)}
-variable {cap discount k Δ : ℕ}
-variable {T : Template F}
-variable {P : Budget}
-variable {M C c e R J w a l : ℕ}
+variable {F : Type} [Field F] {x y : Wire}
+    {D : Dimensions} {G : Diagram F x y} {name : Stack.Outer x y ↪ (Fin D.e → Bool)}
+    {cap discount k Δ : ℕ} {T : Template F}
+    {P : Budget} {M C c e R J w a l : ℕ}
 
 local notation "src" => D.setup G name cap discount
 local notation "dst" => target T.scheme k
@@ -745,13 +717,8 @@ namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Horizon
 open Assembly
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {x y : Wire}
-variable {P : Recipe F}
-variable {K d R B J M w C : ℕ}
-variable {S : Setup F x y}
+variable {F : Type} [Field F] [Fintype F] {x y : Wire}
+variable {P : Recipe F} {K d R B J M w C : ℕ} {S : Setup F x y}
 
 private theorem width (h : Fit P K d R B J M w S) (hc : P.C ≤ C) :
     let L := limits P K d J M w S
@@ -768,10 +735,8 @@ private theorem width (h : Fit P K d R B J M w S) (hc : P.C ≤ C) :
   rw [show ((3 + 2 * C : ℕ) : ℝ) = 3 + 2 * C by norm_cast]
   nlinarith only [show 0 ≤ (3 + (C : ℝ)) * (S.count : ℝ) * (wd x + wd y : ℕ) by positivity]
 
-variable {D : Dimensions}
-variable {G : Diagram F x y}
-variable {name : Stack.Outer x y ↪ (Fin D.e → Bool)}
-variable {budget discount : ℕ}
+variable {D : Dimensions} {G : Diagram F x y}
+    {name : Stack.Outer x y ↪ (Fin D.e → Bool)} {budget discount : ℕ}
 
 local notation "src" => D.setup G name budget discount
 local notation "Λ" => limits P K d J M w src
@@ -864,12 +829,9 @@ every branch of the resulting weighted expansion.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Filter
-open Horizon
+open Filter Horizon
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
+variable {F : Type} [Field F] [Fintype F]
 
 private theorem complete {x y : Wire} {S : Setup F x y} {P : Recipe F}
     {K d R B J M w : ℕ} (h : Fit P K d R B J M w S) (hd : 3 ≤ d)

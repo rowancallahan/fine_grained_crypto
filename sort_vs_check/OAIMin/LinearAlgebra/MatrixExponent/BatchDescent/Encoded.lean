@@ -1,10 +1,6 @@
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Dictionary
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Bounds
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Observed
+import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Bounds
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Exterior.Fields
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Plan
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Hold
 
 section
 /-! # Specialization of a sorting-based descent to exceptional widths -/
@@ -119,14 +115,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Assembly
-open PackRows
-open Coloring
-open Classical
+open Assembly PackRows Coloring Classical
 
-variable {F : Type}
-variable {x y : Wire}
-variable {S : Scheme F}
+variable {F : Type} {x y : Wire} {S : Scheme F}
 
 def Dimensions.position (D : Dimensions) (A : Pattern F S.d S.k S.e) (src : D.Source)
     (h : Fintype.card (Parts.Unit A D.z) ≤ D.u) (q : Parts.Unit A D.z) :
@@ -137,11 +128,8 @@ def Dimensions.position (D : Dimensions) (A : Pattern F S.d S.k S.e) (src : D.So
 
 namespace Assignment
 
-variable [Field F]
-variable {D : Dimensions}
-variable {G : Diagram F x y}
-variable (t : Assignment D S G)
-variable (hw : t.Fits)
+variable [Field F] {D : Dimensions} {G : Diagram F x y}
+    (t : Assignment D S G) (hw : t.Fits)
 
 theorem coordinate_inj {a b : Endpoints t.inventory}
     (h₁ : a.1 = b.1) (h₂ : a.2.1 = b.2.1) (h₃ : t.coordinate hw a = t.coordinate hw b) :
@@ -160,8 +148,7 @@ theorem coordinate_equiv (a : units S t.rows D.z) :
   change Parts.number _ _ (t.pieces.fits hw.room i j) ((t.pieces.locate i j).symm (t.pieces.locate i j q)) = _
   rw [Equiv.symm_apply_apply]
 
-variable {s : B S.m → B S.h → D.Source}
-variable (hs : t.Registered hw s)
+variable {s : B S.m → B S.h → D.Source} (hs : t.Registered hw s)
 
 include hs in
 private theorem unmarked (q : Endpoints t.inner.inventory) :
@@ -212,17 +199,12 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Assembly
-open Coloring
-open PackRows
-open Classical
+open Assembly Coloring PackRows Classical
 
-variable {F : Type}
-variable {x y : Wire}
+variable {F : Type} {x y : Wire}
 
 namespace Dimensions
-variable (D : Dimensions)
-variable (S : Scheme F)
+variable (D : Dimensions) (S : Scheme F)
 
 /-- Invert the local ordinal map. Outside a valid record the value
 is immaterial; choose zero if no input bundle has this ordinal. -/
@@ -241,15 +223,9 @@ def describe (label : B S.h → B S.ℓ) (src : B S.h → D.Source) :
 end Dimensions
 
 namespace Assignment
-variable [Field F]
-variable {D : Dimensions}
-variable {S : Scheme F}
-variable {G : Diagram F x y}
-variable (t : Assignment D S G)
-variable (hw : t.Fits)
-variable {src : B S.m → B S.h → D.Source}
-variable (hs : t.Registered hw src)
-variable (hc : Exterior.Accurate D t.loc t.lane src)
+variable [Field F] {D : Dimensions} {S : Scheme F} {G : Diagram F x y}
+    (t : Assignment D S G) (hw : t.Fits) {src : B S.m → B S.h → D.Source}
+    (hs : t.Registered hw src) (hc : Exterior.Accurate D t.loc t.lane src)
 
 include hc in
 theorem describe_len (i : B S.m) :
@@ -291,15 +267,9 @@ section
 /-! # Dyadic row and bin capacities for a batch recipe -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Recipe
-variable {F : Type}
-variable [Field F]
-variable (P : Recipe F)
-variable (w J z R Q V d T : ℕ)
-variable (hQ : 0 < Q * J)
-variable (hV : 0 < V * J)
-variable (hh : Q * J ≤ P.blocks R J + 1)
-variable (hz : 0 < z)
-variable (hv : 2 ^ (V * J) ∣ z)
+variable {F : Type} [Field F] (P : Recipe F) (w J z R Q V d T : ℕ)
+    (hQ : 0 < Q * J) (hV : 0 < V * J) (hh : Q * J ≤ P.blocks R J + 1)
+    (hz : 0 < z) (hv : 2 ^ (V * J) ∣ z)
 
 private theorem two_half (i : ℕ) (hi : 0 < i) : 2 * 2 ^ (i - 1) = 2 ^ i := by
   rw [← pow_succ', Nat.sub_add_cancel hi]
@@ -343,20 +313,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Assignment
-open Packing
-open Coloring
-open PackRows
-open Assembly
+open Packing Coloring PackRows Assembly
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {D : Dimensions}
-variable {S : Scheme F}
-variable {G : Diagram F x y}
-variable (t : Assignment D S G)
-variable (hw : t.Fits)
+variable {F : Type} [Field F] {x y : Wire} {D : Dimensions} {S : Scheme F} {G : Diagram F x y}
+  (t : Assignment D S G) (hw : t.Fits)
 
 /-- Every active exterior row has an exterior channel and a
 representative stack on that channel. -/
@@ -374,18 +335,10 @@ theorem owner_location {i : D.Addr} {j : Stack.Outer x y}
 end OAI.LinearAlgebra.MatrixExponent.BatchDescent.Assignment
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Packing
-open Coloring
-open PackRows
-open Assembly
+open Packing Coloring PackRows Assembly
 open scoped Classical
 
-variable {F X Z : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {D : Dimensions}
-variable {S : Scheme F}
-variable {G : Diagram F x y}
+variable {F X Z : Type} [Field F] {x y : Wire} {D : Dimensions} {S : Scheme F} {G : Diagram F x y}
 
 omit [Field F] in
 private theorem lane_eq (j : Fin (D.PortCount S)) (c : Fin D.d) :
@@ -454,15 +407,9 @@ controller that produced these bits is accounted for by the stages.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Assembly
-open Coloring
-open Classical
+open Assembly Coloring Classical
 
-variable {F Z : Type}
-variable {x y : Wire}
-variable {D : Dimensions}
-variable {S : Scheme F}
-variable {A : Format}
+variable {F Z : Type} {x y : Wire} {D : Dimensions} {S : Scheme F} {A : Format}
 
 structure View (D : Dimensions) (S : Scheme F) (x y : Wire) (A : Format) (Z : Type) where
   names : Stack.Outer x y ↪ (D.Names → Bool)
@@ -481,8 +428,7 @@ def origins (a : A.obj) (i : B S.m) (b : Fin D.d) := Sum.elim (A.code a) id ∘ 
 def code : D.Description S Z := fun t => D.describe S (V.pattern t) (V.source t)
 def user : D.Extras Z := fun t => Exterior.program D (V.source t)
 
-variable [Field F]
-variable {G : Diagram F x y}
+variable [Field F] {G : Diagram F x y}
 
 structure Valid (t : Assignment D S G) (hw : t.Fits) (a : A.obj) : Prop where
   rows : S.format.code t.rows = Sum.elim (A.code a) id ∘ V.rows
@@ -504,12 +450,9 @@ depend on the reserve. No payload passes through the control stages.
 -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent
-open Assembly
-open Filter
+open Assembly Filter
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
+variable {F : Type} [Field F] {x y : Wire}
 
 def Dimensions.shortBudget (D : Dimensions) (M e J : ℕ) := M * 2 ^ D.h * 2 ^ (e * J)
 def Dimensions.longBudget (D : Dimensions) (M c R J w : ℕ) := M * 2 ^ (D.h - R * J) * 2 ^ (c * J) * w
@@ -569,21 +512,10 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.View
 
-open Assembly
-open Coloring
-open PackRows
-open Classical
+open Assembly Coloring PackRows Classical
 
-variable {F Z : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {D : Dimensions}
-variable {S : Scheme F}
-variable {A : Format}
-variable (V : View D S x y A Z)
-variable {G : Diagram F x y}
-variable (t : Assignment D S G)
-variable (hw : t.Fits)
+variable {F Z : Type} [Field F] {x y : Wire} {D : Dimensions} {S : Scheme F} {A : Format}
+    (V : View D S x y A Z) {G : Diagram F x y} (t : Assignment D S G) (hw : t.Fits)
 
 abbrev form (A : Format) (D : Dimensions) (x y : Wire) :=
   A.pair (.wire (.pair (copies x D.copies) (copies y D.copies)))

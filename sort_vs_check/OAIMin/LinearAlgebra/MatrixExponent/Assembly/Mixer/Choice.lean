@@ -1,6 +1,4 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Matching
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.ResetLocation
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Mixer.Apply
 
 /-!
@@ -13,9 +11,7 @@ demands. All other columns contribute zero to the mixer score.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-open Finset
-open Coloring
-open Packing
+open Finset Coloring Packing
 open scoped Classical
 
 def Pattern.uses {F : Type} {d k e : ℕ} (P : Pattern F d k e) (j : B d) :
@@ -23,17 +19,9 @@ def Pattern.uses {F : Type} {d k e : ℕ} (P : Pattern F d k e) (j : B d) :
 
 namespace Template.Encodes
 
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u : ℕ}
-variable {D : Template F}
-variable {G : HostNet F L D.scheme.h u}
-variable {r : D.format.obj}
-variable (p : D.Encodes r G)
-variable (hu : 0 < u)
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {u : ℕ}
+  {D : Template F} {G : HostNet F L D.scheme.h u} {r : D.format.obj} (p : D.Encodes r G)
+  (hu : 0 < u)
 
 def contactCol (c : CoreContact G.C) : B D.scheme.d :=
   let j := p.post.index c.val.1 c.val.2
@@ -130,13 +118,10 @@ demands. All duplicate and unused contact columns have zero load.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
-open Finset
+open Coloring Packing Finset
 open scoped Classical
 
-variable {F : Type}
-variable (D : Template F)
+variable {F : Type} (D : Template F)
 
 abbrev widthCols := D.scheme.d + 1
 abbrev profileBits := D.scheme.ℓ + D.count
@@ -174,16 +159,8 @@ theorem digit_col {k : ℕ} (r : D.format.obj) (base : B D.scheme.m → B k) u Z
 
 namespace Encodes
 
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u k : ℕ}
-variable {D : Template F}
-variable {G : HostNet F L D.scheme.h u}
-variable {r : D.format.obj}
-variable (p : D.Encodes r G)
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {u k : ℕ}
+  {D : Template F} {G : HostNet F L D.scheme.h u} {r : D.format.obj} (p : D.Encodes r G)
 
 def rowId : G.V ⊕ CoreContact G.C ↪ B (D.scheme.m + D.widthCols) where
   toFun := Sum.elim (fun v => D.col (p.post.host v) (.inl 0))
@@ -245,23 +222,12 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Encodes
-open Coloring
-open Packing
-open Finset
+open Coloring Packing Finset
 open scoped Classical
 
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u k d Z : ℕ}
-variable {D : Template F}
-variable {G : HostNet F L D.scheme.h u}
-variable {r : D.format.obj}
-variable (p : D.Encodes r G)
-variable (hu : 0 < u)
-variable (b : B D.scheme.m → B k)
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {u k d Z : ℕ}
+  {D : Template F} {G : HostNet F L D.scheme.h u} {r : D.format.obj} (p : D.Encodes r G)
+  (hu : 0 < u) (b : B D.scheme.m → B k)
 
 omit [Field F] in
 include hu in
@@ -341,9 +307,7 @@ delay exceeds the entire range of possible base depths.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Mixing
-open Coloring
-open Packing
-open Finset
+open Coloring Packing Finset
 open scoped Classical
 
 variable {m d k : ℕ}
@@ -361,22 +325,12 @@ def wave (Δ D : ℕ) (nav : B m → B d → B m) (flags : B m → (Group.Flags 
 end OAI.LinearAlgebra.MatrixExponent.Assembly.Mixing
 
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Encodes
-open Coloring
-open Packing
-open Finset
+open Coloring Packing Finset
 open scoped Classical
 
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u k : ℕ}
-variable {A : Template F}
-variable {G : HostNet F L A.scheme.h u}
-variable {r : A.format.obj}
-variable (p : A.Encodes r G)
-variable {a Δ D : ℕ}
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {u k : ℕ}
+  {A : Template F} {G : HostNet F L A.scheme.h u} {r : A.format.obj} (p : A.Encodes r G)
+  {a Δ D : ℕ}
 
 private theorem update_eq (hle : Δ ≤ D) (late : A.full = false → A.scheme.h - a ≤ 32 * Nat.clog 2 (2 * D))
     (v : G.V) (l : ℕ) (lo : a ≤ l) (f : B A.scheme.m → ℕ) (high : ∀ w, f (p.post.host w) ≤ A.scheme.h) :
@@ -467,13 +421,10 @@ base depth is read from the sum of these short load words.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
 
-open Coloring
-open Packing
-open Finset
+open Coloring Packing Finset
 open scoped Classical
 
-variable {F : Type}
-variable (A : Template F)
+variable {F : Type} (A : Template F)
 
 abbrev CounterBits := A.scheme.e + 1
 abbrev CountBits := A.CounterBits + A.scheme.h
@@ -508,16 +459,8 @@ def baseDepth (a t Δ D Z k d : ℕ) (W : ℝ) (r : A.format.obj) :=
   Mixing.wave Δ D (A.nav r) (A.flags r) (A.startDepth a Z k d W r) (A.scheme.h - t - a)
 
 namespace Encodes
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u k d Z : ℕ}
-variable {A : Template F}
-variable {G : HostNet F L A.scheme.h u}
-variable {r : A.format.obj}
-variable (p : A.Encodes r G)
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {u k d Z : ℕ}
+  {A : Template F} {G : HostNet F L A.scheme.h u} {r : A.format.obj} (p : A.Encodes r G)
 
 theorem unit_count (v : G.V) (j : B A.scheme.d) :
     (A.unitCount r (p.post.host v) j).val = ∑ b, (p.usedCol v b j).card := by
@@ -577,29 +520,18 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
 
-open Packing
-open Coloring
-open Finset
+open Packing Coloring Finset
 open scoped Classical
 
-variable {F : Type}
-variable (A : Template F)
+variable {F : Type} (A : Template F)
 
 def mixerChoice (a t Δ D u g Z k d : ℕ) (hk : A.scheme.h < 2 ^ k) (W : ℝ) (r : A.format.obj) :=
   Mixing.choose hk (Mixing.rows g (A.getLoad u Z d) (A.profile r (A.baseDepth a t Δ D Z k d W r)))
 
 namespace Encodes
 
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u : ℕ}
-variable {A : Template F}
-variable {G : HostNet F L A.scheme.h u}
-variable {r : A.format.obj}
-variable (p : A.Encodes r G)
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {u : ℕ}
+  {A : Template F} {G : HostNet F L A.scheme.h u} {r : A.format.obj} (p : A.Encodes r G)
 
 /-- Number-format and graph bounds required by the reset controller. -/
 structure Fits (a t Δ D g Z k d : ℕ) (W ε : ℝ) : Prop where
@@ -620,9 +552,8 @@ structure Fits (a t Δ D g Z k d : ℕ) (W ε : ℝ) : Prop where
   ndeg : ∀ v, (G.N v).card ≤ D
   small : 144 * resetWeight t / (2 : ℝ) ^ t + 4 * (g : ℝ) ^ 2 / (2 : ℝ) ^ t ≤ ε
 
-variable {a t Δ D g Z k d : ℕ}
-variable {W ε : ℝ}
-variable (ok : Fits (G := G) a t Δ D g Z k d W ε)
+variable {a t Δ D g Z k d : ℕ} {W ε : ℝ}
+  (ok : Fits (G := G) a t Δ D g Z k d W ε)
 
 def resetSchedule : Schedule (coreDemands G.ix G.edge) G.N (resetDelay G.C Δ D) a t
     (fun v z => G.load v z / W) ((u : ℝ) / W) g ε := by

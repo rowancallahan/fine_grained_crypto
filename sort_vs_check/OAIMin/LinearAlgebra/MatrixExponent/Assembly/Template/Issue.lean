@@ -1,25 +1,14 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Network
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.BoardPush
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Sweep
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Volumes
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Length
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Checks
 
 /-! # Controlled construction of child windows from the elected poll -/
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable (D : Template F)
-variable (a : ℕ)
-variable (ha : a ≤ D.scheme.h)
-variable (b Δ C : ℕ)
+variable {F : Type} [Field F] (D : Template F) (a : ℕ) (ha : a ≤ D.scheme.h) (b Δ C : ℕ)
 
 abbrev Raw := Window.Tile.raw D.scheme.m D.scheme.d a (D.scheme.h - a) (D.degree a Δ C) (D.WithCount a b)
 
@@ -58,22 +47,10 @@ theorem raw_net {u : ℕ} {L : Set (Table F)} (hu : 3 ≤ u)
   exact K
 
 namespace Selection
-variable {D a ha b Δ C}
-variable {T : Type}
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {P : Gadget F}
-variable {z k : ℕ}
-variable {r : D.format.obj}
-variable {G : HostNet F L D.scheme.h (P.b * z)}
-variable {p : D.Encodes r G}
-variable {B' σ : ℝ}
-variable {hu : 0 < P.b * z}
-variable (s : D.Selection a ha b k B' Δ C p σ hu)
-variable (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b)
-variable (i : s.choices)
-variable (v : Site (G.V × Cell a) (D.scheme.h - a))
+variable {D a ha b Δ C} {T : Type} [Fintype T] {x y : Wire} {L : Fringe x y T}
+  {P : Gadget F} {z k : ℕ} {r : D.format.obj} {G : HostNet F L D.scheme.h (P.b * z)}
+  {p : D.Encodes r G} {B' σ : ℝ} {hu : 0 < P.b * z} (s : D.Selection a ha b k B' Δ C p σ hu)
+  (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b) (i : s.choices) (v : Site (G.V × Cell a) (D.scheme.h - a))
 
 def canonicalBoard : (s.state hb i v).Board (D.degree a Δ C) (D.WithCount a b) Prod.fst :=
   s.board hb i v (D.childNav a ha Δ C r) (D.childLive a r) (D.childSelf a ha Δ C r)
@@ -94,16 +71,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable (D : Template F)
-variable (a : ℕ)
-variable (ha : a ≤ D.scheme.h)
-variable (b Δ C : ℕ)
+variable {F : Type} [Field F] (D : Template F) (a : ℕ) (ha : a ≤ D.scheme.h) (b Δ C : ℕ)
 
 abbrev Headed := (D.Raw a b Δ C).pair (D.ChildHeader a Δ C)
 
@@ -134,20 +105,13 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
 namespace State.Board
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k b d : ℕ}
-variable {B' : ℝ}
-variable {u v : State S P a h z Δ D k B'}
-variable {A : Format}
-variable {read : A.obj → (Window.Source S (h - a) b).obj}
+variable {F : Type} [Field F] {S : Scheme F} {P : Gadget F}
+  {a h z Δ D k b d : ℕ} {B' : ℝ} {u v : State S P a h z Δ D k B'} {A : Format}
+  {read : A.obj → (Window.Source S (h - a) b).obj}
 
 def routed (p : u.Board d A read) (f : A.obj → Cell (h - a) → ℝ) :=
   push (Function.uncurry (u.g.route u.m u.col)) (fun t =>
@@ -160,13 +124,8 @@ theorem routed_eq {p : u.Board d A read} {q : v.Board d A read} (he : p.look = q
 end State.Board
 
 namespace Template
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable (D : Template F)
-variable (a b : ℕ)
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T}
+  (D : Template F) (a b : ℕ)
 
 def beforePark (x : (D.WithCount a b).obj) (t : Cell (D.scheme.h - a)) :=
   D.park (x.2 (cellIndex _ t))
@@ -176,20 +135,11 @@ def beforePast (x : (D.WithCount a b).obj) (t : Cell (D.scheme.h - a)) : ℝ :=
 
 namespace Selection
 
-variable {D a b}
-variable {P : Gadget F}
-variable {z k Δ C : ℕ}
-variable {ha : a ≤ D.scheme.h}
-variable {r : D.format.obj}
-variable {G : HostNet F L D.scheme.h (P.b * z)}
-variable {p : D.Encodes r G}
-variable {B' σ : ℝ}
-variable {hu : 0 < P.b * z}
-variable (s : D.Selection a ha b k B' Δ C p σ hu)
-variable (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b)
-variable (i : s.choices)
-variable (v : Site (G.V × Cell a) (D.scheme.h - a))
-variable (hc : Δ ≤ C)
+variable {D a b} {P : Gadget F} {z k Δ C : ℕ} {ha : a ≤ D.scheme.h}
+  {r : D.format.obj} {G : HostNet F L D.scheme.h (P.b * z)} {p : D.Encodes r G}
+  {B' σ : ℝ} {hu : 0 < P.b * z} (s : D.Selection a ha b k B' Δ C p σ hu)
+  (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b)
+  (i : s.choices) (v : Site (G.V × Cell a) (D.scheme.h - a)) (hc : Δ ≤ C)
 
 local notation "E" => splitAddr G.V a ha
 local notation "H" => G.regroup a ha
@@ -242,20 +192,11 @@ second half can move exterior records along the selected assignment.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable (D : Template F)
-variable (P : Gadget F)
-variable (a : ℕ)
-variable (ha : a ≤ D.scheme.h)
-variable (b k : ℕ)
-variable (cost : ℝ)
-variable (Δ C : ℕ)
-variable (A : Format)
+variable {F : Type} [Field F] (D : Template F) (P : Gadget F) (a : ℕ) (ha : a ≤ D.scheme.h)
+    (b k : ℕ) (cost : ℝ) (Δ C : ℕ) (A : Format)
 
 local notation "n" => (D.scheme.h - a)
 local notation "m" => D.scheme.m
@@ -270,9 +211,7 @@ def start (x : (X).obj) : (Z).obj :=
 
 def check (x : (X).obj) := D.valid a b P (D.prepared a ha b k cost Δ C (x.1.1, x.2))
 
-variable {u N N' v v' : ℕ}
-variable {L : Set (Table F)}
-variable {I : Type*}
+variable {u N N' v v' : ℕ} {L : Set (Table F)} {I : Type*}
 
 theorem start_net (hu : 3 ≤ u) (hn : 0 < n)
     (hg : Access F u L (m + q) v N) (hv : (Group.Parcel d a n D.count).width ≤ v)
@@ -311,12 +250,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
 open Coloring
 open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable (D : Template F)
-variable (a b k : ℕ)
-variable (cost : ℝ)
-variable (Δ C : ℕ)
+variable {F : Type} [Field F] (D : Template F) (a b k : ℕ) (cost : ℝ) (Δ C : ℕ)
 
 theorem keys_width (s : Table F) (hs : s ∈ D.keys a b k cost Δ C) :
     Processor.arity s ≤ D.arity a b := by
@@ -340,22 +274,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
-open History
+open Coloring Packing History
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable (D : Template F)
-variable (P : Gadget F)
-variable (a : ℕ)
-variable (ha : a ≤ D.scheme.h)
-variable (b k : ℕ)
-variable (cost : ℝ)
-variable (Δ C z : ℕ)
-variable (σ : ℝ)
-variable (hu : 0 < P.b * z)
+variable {F : Type} [Field F] (D : Template F) (P : Gadget F) (a : ℕ) (ha : a ≤ D.scheme.h)
+  (b k : ℕ) (cost : ℝ) (Δ C z : ℕ) (σ : ℝ) (hu : 0 < P.b * z)
 
 structure Branch where
   T : Type
@@ -372,8 +295,7 @@ structure Branch where
 
 attribute [instance] Branch.finite
 
-variable {P z}
-variable {hz : 0 < z}
+variable {P z} {hz : 0 < z}
 
 abbrev after (M : Book D.scheme P z hz) (e cap : ℕ) (K : Meter) : Template F where
   scheme := M.scheme (D.size a) (D.degree a Δ C) a e cap
@@ -385,20 +307,15 @@ abbrev after (M : Book D.scheme P z hz) (e cap : ℕ) (K : Meter) : Template F w
   full := D.full
 
 namespace Branch
-variable {D a ha b k cost Δ C σ hu}
-variable (t : D.Branch P a ha b k cost Δ C z σ hu)
-variable (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b)
-variable (hc : Δ ≤ C)
+variable {D a ha b k cost Δ C σ hu} (t : D.Branch P a ha b k cost Δ C z σ hu)
+    (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b) (hc : Δ ≤ C)
 
 abbrev state := t.s.state hb t.i t.v
 abbrev board := t.s.canonicalBoard hb t.i t.v
 abbrev layout := HostNet.contracted (t.G.project a ha Δ C hc) t.s.group t.s.matching
   (Nat.pos_of_mul_pos_left hu) hc t.i
 
-variable {e : ℕ}
-variable (M : Book D.scheme P z hz)
-variable (room : (t.state hb).Room e)
-variable (cap : ℕ)
+variable {e : ℕ} (M : Book D.scheme P z hz) (room : (t.state hb).Room e) (cap : ℕ)
 
 abbrev assign := (t.board hb).assign M room cap hc
 abbrev Ready := (t.state hb).Ready M room cap (t.assign hb hc M room cap) (D.childNav a ha Δ C t.r)
@@ -426,36 +343,16 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Branch
-open Coloring
-open Packing
-open History
-open State.Board
+open Coloring Packing History State.Board
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {D : Template F}
-variable {P : Gadget F}
-variable {a : ℕ}
-variable {ha : a ≤ D.scheme.h}
-variable {b k : ℕ}
-variable {cost : ℝ}
-variable {Δ C z : ℕ}
-variable {σ : ℝ}
-variable {hu : 0 < P.b * z}
-variable {hz : 0 < z}
-variable {e : ℕ}
-variable {s t : D.Branch P a ha b k cost Δ C z σ hu}
-variable {hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b}
-variable {hc : Δ ≤ C}
-variable {M : Book D.scheme P z hz}
-variable {rs : (s.state hb).Room e}
-variable {rt : (t.state hb).Room e}
-variable {cap : ℕ}
-variable (hs : s.Ready hb hc M rs cap)
-variable (ht : t.Ready hb hc M rt cap)
-variable {v : Site (s.G.V × Cell a) (D.scheme.h - a)}
-variable {w : Site (t.G.V × Cell a) (D.scheme.h - a)}
+variable {F : Type} [Field F] {D : Template F} {P : Gadget F} {a : ℕ} {ha : a ≤ D.scheme.h}
+    {b k : ℕ} {cost : ℝ} {Δ C z : ℕ} {σ : ℝ} {hu : 0 < P.b * z} {hz : 0 < z} {e : ℕ}
+    {s t : D.Branch P a ha b k cost Δ C z σ hu}
+    {hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b} {hc : Δ ≤ C}
+    {M : Book D.scheme P z hz} {rs : (s.state hb).Room e} {rt : (t.state hb).Room e} {cap : ℕ}
+    (hs : s.Ready hb hc M rs cap) (ht : t.Ready hb hc M rt cap)
+    {v : Site (s.G.V × Cell a) (D.scheme.h - a)} {w : Site (t.G.V × Cell a) (D.scheme.h - a)}
 
 include hs ht in
 theorem counters_eq (he : ((s.board hb).recenter v).look = ((t.board hb).recenter w).look) (K : Meter) :
@@ -488,31 +385,14 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Branch
-open Coloring
-open Packing
-open History
+open Coloring Packing History
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {D : Template F}
-variable {P : Gadget F}
-variable {a : ℕ}
-variable {ha : a ≤ D.scheme.h}
-variable {b k : ℕ}
-variable {cost : ℝ}
-variable {Δ C z : ℕ}
-variable {σ : ℝ}
-variable {hu : 0 < P.b * z}
-variable {hz : 0 < z}
-variable {e : ℕ}
-variable (t : D.Branch P a ha b k cost Δ C z σ hu)
-variable (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b)
-variable (hc : Δ ≤ C)
-variable (M : Book D.scheme P z hz)
-variable (room : (t.state hb).Room e)
-variable (cap : ℕ)
-variable (K : Meter)
+variable {F : Type} [Field F] {D : Template F} {P : Gadget F} {a : ℕ} {ha : a ≤ D.scheme.h}
+    {b k : ℕ} {cost : ℝ} {Δ C z : ℕ} {σ : ℝ} {hu : 0 < P.b * z} {hz : 0 < z} {e : ℕ}
+    (t : D.Branch P a ha b k cost Δ C z σ hu)
+    (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b) (hc : Δ ≤ C)
+    (M : Book D.scheme P z hz) (room : (t.state hb).Room e) (cap : ℕ) (K : Meter)
 
 def output : (D.after a Δ C M e cap K).format.obj :=
   (t.written hb hc M room cap, fun i =>
@@ -540,23 +420,11 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
-open History
-open Window
+open Coloring Packing History Window
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable (D : Template F)
-variable (a b Δ C : ℕ)
-variable {P : Gadget F}
-variable {z : ℕ}
-variable {hz : 0 < z}
-variable (M : Book D.scheme P z hz)
-variable (e cap : ℕ)
-variable (K : Meter)
-variable (W : Format)
+variable {F : Type} [Field F] (D : Template F) (a b Δ C : ℕ)
+  {P : Gadget F} {z : ℕ} {hz : 0 < z} (M : Book D.scheme P z hz) (e cap : ℕ) (K : Meter) (W : Format)
 
 local notation "Z" => D.after a Δ C M e cap K
 local notation "Out" => Tile.output D.scheme.m a (D.scheme.h - a)
@@ -618,31 +486,14 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Branch
-open Coloring
-open Packing
-open History
+open Coloring Packing History
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {D : Template F}
-variable {P : Gadget F}
-variable {a : ℕ}
-variable {ha : a ≤ D.scheme.h}
-variable {b k : ℕ}
-variable {cost : ℝ}
-variable {Δ C z : ℕ}
-variable {σ : ℝ}
-variable {hu : 0 < P.b * z}
-variable {hz : 0 < z}
-variable {e : ℕ}
-variable (t : D.Branch P a ha b k cost Δ C z σ hu)
-variable (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b)
-variable (hc : Δ ≤ C)
-variable (hd : 0 < Δ)
-variable (hs : 0 ≤ σ)
-variable (hp : 0 ≤ cost)
-variable (bounds : t.G.Bounded Δ C cost)
+variable {F : Type} [Field F] {D : Template F} {P : Gadget F} {a : ℕ} {ha : a ≤ D.scheme.h}
+    {b k : ℕ} {cost : ℝ} {Δ C z : ℕ} {σ : ℝ} {hu : 0 < P.b * z} {hz : 0 < z} {e : ℕ}
+    (t : D.Branch P a ha b k cost Δ C z σ hu)
+    (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b) (hc : Δ ≤ C)
+    (hd : 0 < Δ) (hs : 0 ≤ σ) (hp : 0 ≤ cost) (bounds : t.G.Bounded Δ C cost)
 
 local notation "H" => t.layout hc
 local notation "A" => t.state hb
@@ -662,9 +513,7 @@ theorem room (he : (10 : ℝ) * (4 * Δ) ^ 300 * 2 ^ k * cost ≤ 2 ^ e * z)
   contacts := Scheme.Presentation.contacts («H» := t.G.regroup a ha) t.p.post.toPresentation floor
   floor j := (Nat.le_mul_of_pos_left _ P.pos).trans (floor j)
 
-variable (M : Book D.scheme P z hz)
-variable (rm : (t.state hb).Room e)
-variable {unit c B cap : ℕ}
+variable (M : Book D.scheme P z hz) (rm : (t.state hb).Room e) {unit c B cap : ℕ}
 
 include hd in
 theorem fitted (neutral : ∀ v, t.G.diagram.arity v = 0 → ∀ x, Transcript.sample (t.G.diagram.table v) x = 1)
@@ -711,26 +560,12 @@ fields determined by the same window. The host names bypass the table.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
-open History
-open Window
-open State.Board
+open Coloring Packing History Window State.Board
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {D : Template F}
-variable {P : Gadget F}
-variable {a : ℕ}
-variable {ha : a ≤ D.scheme.h}
-variable {b k : ℕ}
-variable {cost : ℝ}
-variable {Δ C z : ℕ}
-variable {σ : ℝ}
-variable {hu : 0 < P.b * z}
-variable {hz : 0 < z}
-variable (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b)
+variable {F : Type} [Field F] {D : Template F} {P : Gadget F} {a : ℕ} {ha : a ≤ D.scheme.h}
+    {b k : ℕ} {cost : ℝ} {Δ C z : ℕ} {σ : ℝ} {hu : 0 < P.b * z} {hz : 0 < z}
+    (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b)
 
 def Branch.head (t : D.Branch P a ha b k cost Δ C z σ hu) : (D.Headed a b Δ C).obj :=
   ((t.board hb).raw, D.childHeader a ha Δ C t.r)
@@ -739,11 +574,7 @@ theorem Branch.headed_eq (t : D.Branch P a ha b k cost Δ C z σ hu) :
     D.headed a ha b Δ C P (D.prepared a ha b k cost Δ C (t.r, (t.s.selector hb).write t.i)) =
       t.head hb := Prod.ext (t.s.poll_raw_eq hb t.i t.v) rfl
 
-variable (D a b Δ C)
-variable (M : Book D.scheme P z hz)
-variable (e cap : ℕ)
-variable (K : Meter)
-variable (W : Format)
+variable (D a b Δ C) (M : Book D.scheme P z hz) (e cap : ℕ) (K : Meter) (W : Format)
 
 local notation "Y" => D.Label a Δ C M e cap K W
 local notation "A" => D.WithCount a b
@@ -757,13 +588,11 @@ def issueWidth := (Tile.word d a n q A).width + (Y).width
 def issueCost (v N l : ℕ) := D.joinCost a b Δ C M e cap K W
   (Tile.bankCost m d a n q A v N l + Tile.cost m d a n q A Y)
 
-variable {a b Δ C e}
-variable (hc : Δ ≤ C)
-variable {I : Type*}
-variable (t : I → D.Branch P a ha b k cost Δ C z σ hu)
-variable (room : ∀ i, ((t i).state hb).Room e)
-variable (ready : ∀ i, (t i).Ready hb hc M (room i) cap)
-variable (extra : I → (Tile.output D.scheme.m a (D.scheme.h - a) W).obj)
+variable {a b Δ C e} (hc : Δ ≤ C) {I : Type*}
+    (t : I → D.Branch P a ha b k cost Δ C z σ hu)
+    (room : ∀ i, ((t i).state hb).Room e)
+    (ready : ∀ i, (t i).Ready hb hc M (room i) cap)
+    (extra : I → (Tile.output D.scheme.m a (D.scheme.h - a) W).obj)
 
 include ready in
 theorem issue_net (blank : W.obj)
@@ -804,46 +633,3 @@ bounded in advance, the local atom count gives a direct estimate
 without any global reserve for the retired ports.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-open Coloring
-open Packing
-open History
-open scoped Classical
-
-namespace State
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {P : Gadget F}
-variable {a h z Δ D k : ℕ}
-variable {B' : ℝ}
-variable {u : State S P a h z Δ D k B'}
-variable {e : ℕ}
-
-end State
-
-namespace Template.Branch
-variable {F : Type}
-variable [Field F]
-variable {D : Template F}
-variable {P : Gadget F}
-variable {a : ℕ}
-variable {ha : a ≤ D.scheme.h}
-variable {b k : ℕ}
-variable {cost : ℝ}
-variable {Δ C z : ℕ}
-variable {σ : ℝ}
-variable {hu : 0 < P.b * z}
-variable {hz : 0 < z}
-variable {e : ℕ}
-variable (t : D.Branch P a ha b k cost Δ C z σ hu)
-variable (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b)
-variable (hc : Δ ≤ C)
-variable (hd : 0 < Δ)
-variable (M : Book D.scheme P z hz)
-variable (rm : (t.state hb).Room e)
-
-end Template.Branch
-end OAI.LinearAlgebra.MatrixExponent.Assembly
-end

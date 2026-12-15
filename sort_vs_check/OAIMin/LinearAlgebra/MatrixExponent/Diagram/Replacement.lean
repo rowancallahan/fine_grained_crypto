@@ -7,9 +7,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagram
 
-variable {F : Type}
-variable {a b : Wire}
-variable (G : Diagram F a b)
+variable {F : Type} {a b : Wire} (G : Diagram F a b)
 
 /-- Each internal edge contributes two argument positions and each
 exterior bit contributes one. -/
@@ -43,9 +41,7 @@ have distinct equality leaves and even an old loop is subdivided.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagram
 
-variable {F : Type}
-variable {a b : Wire}
-variable (G : Diagram F a b)
+variable {F : Type} {a b : Wire} (G : Diagram F a b)
 
 abbrev Joint := slots a ⊕ slots b ⊕ G.E
 abbrev End := (slots a ⊕ G.E) ⊕ slots b ⊕ G.E
@@ -108,9 +104,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagram
 
-variable {F : Type}
-variable {a b : Wire}
-variable (G : Diagram F a b)
+variable {F : Type} {a b : Wire} (G : Diagram F a b)
 
 abbrev Port (v : G.V) := slots (G.table v).1 ⊕ slots (G.table v).2.1
 
@@ -151,10 +145,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagram
 open Classical
 
-variable {V E I F : Type}
-variable [Fintype V]
-variable [Fintype E]
-variable {a b : Wire}
+variable {V E I F : Type} [Fintype V] [Fintype E] {a b : Wire}
 
 private abbrev bundle [Fintype I] (f : I → V) (v : V) :=
   word (Fintype.card {i // f i = v})
@@ -177,8 +168,7 @@ private theorem fill_read [Fintype I] (f : I → V) (v : V) (x : I → Bool)
   change x ((port f v) ((port f v).symm ⟨i, hi⟩)).val = _
   rw [Equiv.apply_symm_apply]
 
-variable (src : slots a ⊕ E → V)
-variable (dst : slots b ⊕ E → V)
+variable (src : slots a ⊕ E → V) (dst : slots b ⊕ E → V)
 variable (k : V → (slots a ⊕ E → Bool) → (slots b ⊕ E → Bool) → F)
 
 def Local : Prop :=
@@ -239,10 +229,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagram
 open Classical
 
-variable {F : Type}
-variable {a b : Wire}
-variable (G : Diagram F a b)
-variable (V E : Type)
+variable {F : Type} {a b : Wire} (G : Diagram F a b) (V E : Type)
 
 structure Clustering where
   owner : G.V → V
@@ -256,8 +243,7 @@ attribute [instance] Clustering.finite
 
 namespace Clustering
 
-variable {G V E}
-variable (C : Clustering G V E)
+variable {G V E} (C : Clustering G V E)
 
 def src (i : slots a ⊕ E) : V :=
   C.owner (G.src.symm (i.map id (fun e => C.edges (.inl e)))).1
@@ -317,8 +303,7 @@ private theorem total_local : Local C.src C.dst C.total := by
   intro v x y x' y' hx hy
   exact Finset.sum_congr rfl fun _ _ => C.term_local hx hy rfl
 
-variable [Fintype V]
-variable [Fintype E]
+variable [Fintype V] [Fintype E]
 
 abbrev collapse : Diagram F a b := ofLocal C.src C.dst C.total
 
@@ -350,8 +335,7 @@ theorem eval_collapse : C.collapse.eval = G.eval := by
 
 end Clustering
 
-variable {V}
-variable (o : G.V → V)
+variable {V} (o : G.V → V)
 
 /-- Keep only wires that cross the partition. -/
 abbrev Between := {e : G.E // o (G.source e) ≠ o (G.target e)}
@@ -365,8 +349,7 @@ def partition : Clustering G V (G.Between o) where
   src_hidden _ e := e.property
   dst_hidden _ e := e.val.property.symm.trans e.property
 
-variable [Field F]
-variable [Fintype V]
+variable [Field F] [Fintype V]
 
 abbrev coarsen := (G.partition o).collapse
 
@@ -387,17 +370,9 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagram
 open Classical
 
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable (G : Diagram F a b)
-variable {S I : Type}
-variable {J : I → Type}
-variable [Fintype S]
-variable [Fintype I]
-variable [∀ i, Fintype (J i)]
-variable {D : G.E → S × S}
-variable {W : (i : I) → J i → S × S}
+variable {F : Type} [Field F] {a b : Wire} (G : Diagram F a b)
+variable {S I : Type} {J : I → Type} [Fintype S] [Fintype I] [∀ i, Fintype (J i)]
+variable {D : G.E → S × S} {W : (i : I) → J i → S × S}
 
 namespace Expansion
 
@@ -503,22 +478,10 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagram
 open Classical
 
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable (G : Diagram F a b)
-variable {S I : Type}
-variable {J : I → Type}
-variable [Fintype S]
-variable [Fintype I]
-variable [∀ i, Fintype (J i)]
-variable {D : G.E → S × S}
-variable {W : (i : I) → J i → S × S}
-variable (P : Spectral.Packet.Rule F D W)
-variable {V : Type}
-variable [Fintype V]
-variable (o : I → G.V → V)
-variable (q : I → S → V)
+variable {F : Type} [Field F] {a b : Wire} (G : Diagram F a b)
+variable {S I : Type} {J : I → Type} [Fintype S] [Fintype I] [∀ i, Fintype (J i)]
+variable {D : G.E → S × S} {W : (i : I) → J i → S × S} (P : Spectral.Packet.Rule F D W)
+variable {V : Type} [Fintype V] (o : I → G.V → V) (q : I → S → V)
 
 abbrev replaced (i : I) := (G.expanded P i).coarsen (Sum.elim (o i) (q i))
 

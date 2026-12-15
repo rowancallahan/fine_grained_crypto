@@ -5,7 +5,6 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.Option
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Occupancy
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -13,9 +12,9 @@ import Mathlib.Data.Nat.Log
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fintype.Sigma
 import Mathlib.Algebra.BigOperators.Fin
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Reservations
 import Mathlib.Algebra.Module.Equiv.Defs
 import Mathlib.Algebra.Module.Pi
+import OAIMin.LinearAlgebra.MatrixExponent.Packing.Reservations
 
 section
 /-! # Matching whole items to bins of given capacity -/
@@ -225,8 +224,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {E P : Type}
-variable {h : ℕ}
+variable {E P : Type} {h : ℕ}
 
 /-- All outgoing units of an occurrence are either unmatched or paired
 with distinct thick units from one source colony to one destination. -/
@@ -252,10 +250,7 @@ private theorem count_all {I : Type} [Fintype I] [DecidableEq I] (s : Finset E) 
     ∑ i, (s.filter fun e => f e = i).card = s.card := by
   simpa using count_if s f (fun _ => True)
 
-variable [Fintype E]
-variable [Fintype P]
-variable (src dst : E → P)
-variable (ix : E → Cell h)
+variable [Fintype E] [Fintype P] (src dst : E → P) (ix : E → Cell h)
 
 private def out (p : P) := univ.filter fun e => src e = p
 private def units (p : P) (x : Cell h) := ((out src p).filter fun e => ix e = x).card
@@ -431,8 +426,7 @@ open scoped Classical
 
 abbrev Site (V : Type) (h : ℕ) := V × (Σ d : Fin (h + 1), Cell d.val)
 
-variable {V : Type}
-variable {h : ℕ}
+variable {V : Type} {h : ℕ}
 
 namespace Site
 
@@ -508,9 +502,7 @@ theorem Site.card (V : Type) [Fintype V] (h : ℕ) :
   apply Nat.mul_le_mul_right
   simpa only [pow_succ'] using (H (h + 1)).le
 
-variable {V : Type}
-variable [Fintype V]
-variable {h : ℕ}
+variable {V : Type} [Fintype V] {h : ℕ}
 
 private theorem near_card_raw (N : V → Finset V) (D : ℕ) (p : Site V h) :
     let s := 64 * Nat.clog 2 (2 * D)
@@ -595,8 +587,7 @@ The relative address and either absolute endpoint recover the whole address.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Packing
 
-variable {h : ℕ}
-variable {V A : Type}
+variable {h : ℕ} {V A : Type}
 
 def suffix (a : ℕ) (x : Cell h) : Cell (h - a) :=
   fun i => x ⟨a + i, by have := i.isLt; omega⟩
@@ -614,8 +605,7 @@ theorem relDepth (a : ℕ) (base : V → ℕ) (ends : A → Bool → V) (c : A) 
   unfold contactDepth relBase
   omega
 
-variable {base : V → ℕ}
-variable {ends : A → Bool → V}
+variable {base : V → ℕ} {ends : A → Bool → V}
 
 def dropContact (a : ℕ) (z : Σ c, Cell (contactDepth base ends c)) :
     Σ c, Cell (contactDepth (relBase a base) ends c) :=
@@ -680,9 +670,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {V : Type}
-variable [Fintype V]
-variable {h : ℕ}
+variable {V : Type} [Fintype V] {h : ℕ}
 
 /-- The bound on the number of core destinations per colony. -/
 def coreBins (Δ : ℕ) := Δ * 2 ^ (64 * Nat.clog 2 (2 * Δ))
@@ -704,11 +692,8 @@ structure Grouping (N C : V → Finset V) (Δ D k : ℕ) (B : ℝ) (l : V → Ce
     (∑ u ∈ C v, ((univ.filter fun x => label v x = c).image (label u)).card) ≤ coreBins Δ
 
 namespace Grouping
-variable {N C : V → Finset V}
-variable {Δ D k : ℕ}
-variable {B : ℝ}
-variable {l : V → Cell h → ℝ}
-variable (g : Grouping N C Δ D k B l)
+variable {N C : V → Finset V} {Δ D k : ℕ} {B : ℝ} {l : V → Cell h → ℝ}
+  (g : Grouping N C Δ D k B l)
 
 abbrev Colony := Σ v, ↥(g.parts v)
 
@@ -734,20 +719,15 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing
 open Finset
 open scoped Classical
 
-variable {E P V : Type}
-variable [Fintype V]
-variable {h : ℕ}
+variable {E P V : Type} [Fintype V] {h : ℕ}
 
 abbrev Matching.items {src dst : E → P} {ix : E → Cell h} (m : Matching src dst ix) :=
   {e // (m.plan (src e) (ix e)).isSome}
 
 namespace Grouping
 
-variable {N C : V → Finset V}
-variable {Δ D k : ℕ}
-variable {B : ℝ}
-variable {l : V → Cell h → ℝ}
-variable (g : Grouping N C Δ D k B l)
+variable {N C : V → Finset V} {Δ D k : ℕ} {B : ℝ} {l : V → Cell h → ℝ}
+  (g : Grouping N C Δ D k B l)
 
 def site (p : g.Colony) : Site V h :=
   (p.1, ⟨⟨p.2.val.1, by have := (g.part p.1 p.2.val p.2.property).1; omega⟩, p.2.val.2⟩)
@@ -784,9 +764,8 @@ theorem here_full (ns : ∀ v w, w ∈ N v → v ∈ N w) (le : Δ ≤ D)
   exact (mem_near _ _ _ _).mpr (.inr ⟨hw, ⟨_, g.here_contains v x, g.here_contains w x⟩,
     edge _ _ (ns _ _ hw), edge _ _ hw⟩)
 
-variable {src dst : E → V}
-variable {ix : E → Cell h}
-variable (m : Matching (g.ends src ix) (g.ends dst ix) ix)
+variable {src dst : E → V} {ix : E → Cell h}
+  (m : Matching (g.ends src ix) (g.ends dst ix) ix)
 
 def route (col : Bool) (v : V) (x : Cell h) : Site V h :=
   if col then g.site ((m.plan (g.loc v x) x).getD (g.loc v x)) else g.here v x
@@ -844,14 +823,9 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing.Grouping
 open Finset
 open scoped Classical
 
-variable {E V : Type}
-variable [Fintype V]
-variable {h : ℕ}
-variable {N C : V → Finset V}
-variable {Δ D k : ℕ}
-variable {B : ℝ}
-variable {l : V → Cell h → ℝ}
-variable (g : Grouping N C Δ D k B l)
+variable {E V : Type} [Fintype V] {h : ℕ}
+  {N C : V → Finset V} {Δ D k : ℕ} {B : ℝ} {l : V → Cell h → ℝ}
+  (g : Grouping N C Δ D k B l)
 
 theorem here_load (hB : 0 ≤ B) (z : Site V h) :
     (∑ t : V × Cell h, if g.here t.1 t.2 = z then l t.1 t.2 else 0) ≤ (2 : ℝ) ^ k * B := by
@@ -870,9 +844,8 @@ theorem here_load (hB : 0 ≤ B) (z : Site V h) :
     simp_rw [ite_eq_right (hn _), sum_const_zero]
     exact mul_nonneg (by positivity) hB
 
-variable {src dst : E → V}
-variable {ix : E → Cell h}
-variable (m : Matching (g.ends src ix) (g.ends dst ix) ix)
+variable {src dst : E → V} {ix : E → Cell h}
+  (m : Matching (g.ends src ix) (g.ends dst ix) ix)
 
 /-- Each nearby colony contributes at most one full colony load. -/
 theorem route_load (cs : ∀ v w, w ∈ C v → v ∈ C w) (sub : ∀ v, C v ⊆ N v)

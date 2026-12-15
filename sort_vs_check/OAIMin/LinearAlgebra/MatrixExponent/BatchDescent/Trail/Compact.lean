@@ -13,8 +13,7 @@ structure Poly {I : Type*} (s f : I → ℕ) : Prop where
   bound : ∃ k : ℕ, ∀ i, f i ≤ s i ^ k
 
 namespace Poly
-variable {I : Type*}
-variable {s t f g : I → ℕ}
+variable {I : Type*} {s t f g : I → ℕ}
 
 theorem const (h : ∀ i, 2 ≤ s i) (n : ℕ) : Poly s (fun _ => n) :=
   ⟨h, n, fun i => Nat.lt_two_pow_self.le.trans (Nat.pow_le_pow_left (h i) n)⟩
@@ -80,14 +79,8 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Compact
 
-open Finset
-open Install
-open Classical
-variable {F I J : Type}
-variable [Field F]
-variable [Fintype I]
-variable [Fintype J]
-variable {a b M : ℕ}
+open Finset Install Classical
+variable {F I J : Type} [Field F] [Fintype I] [Fintype J] {a b M : ℕ}
 
 private theorem countTest (p : ℕ → Prop) (hM : 2 ≤ M) (hJ : Fintype.card J ≤ M ^ 2) :
     BNet F (fun (x : J → Bool) (_ : Unit) => decide (p (univ.filter (fun j => x j = true)).card))
@@ -129,9 +122,7 @@ def Gate (F : Type) [Field F] (M k : ℕ) (p : (I → Bool) → Prop) :=
 
 namespace Gate
 
-variable {p q : (I → Bool) → Prop}
-variable (hM : 2 ≤ M)
-variable (hI : Fintype.card I ≤ M ^ 2)
+variable {p q : (I → Bool) → Prop} (hM : 2 ≤ M) (hI : Fintype.card I ≤ M ^ 2)
 
 omit [Fintype I] in
 theorem congr (h : Gate F M a p) (he : ∀ x, p x ↔ q x) : Gate F M a q := by
@@ -232,14 +223,11 @@ Its channel number is the count of earlier representatives.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Compact
 
-open Finset
-open Classical
+open Finset Classical
 abbrev Input (K : Type) (e : ℕ) := K × Option (Fin e)
 abbrev Output (K : Type) (d e : ℕ) := (Fin d × Fin e) ⊕ (K × Fin d)
 
-variable {K : Type}
-variable [Fintype K]
-variable {d e : ℕ}
+variable {K : Type} [Fintype K] {d e : ℕ}
 
 def name (x : Input K e → Bool) (k : K) (j : Fin e) := x (k, some j)
 

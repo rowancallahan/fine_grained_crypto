@@ -1,7 +1,7 @@
+import Mathlib.Logic.Equiv.Fin.Basic
 import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Permute
 import OAIMin.LinearAlgebra.MatrixExponent.CompareExchange
 import OAIMin.LinearAlgebra.MatrixExponent.Network.Dense
-import Mathlib.Logic.Equiv.Fin.Basic
 
 section
 /-!
@@ -22,10 +22,7 @@ def BNet (F : Type) [Field F] {I J : Type} (f : (I → Bool) → (J → Bool)) (
 
 namespace BNet
 
-variable {F I J K : Type}
-variable [Field F]
-variable {f : (I → Bool) → (J → Bool)}
-variable {m n : ℕ}
+variable {F I J K : Type} [Field F] {f : (I → Bool) → (J → Bool)} {m n : ℕ}
 
 theorem mono (h : BNet F f m) (le : m ≤ n) : BNet F f n :=
   fun a b i j => (h a b i j).mono le
@@ -79,9 +76,7 @@ computed independently on its own bounded input bundle.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Install
 
-variable {F : Type}
-variable [Field F]
-variable {a b c : Wire}
+variable {F : Type} [Field F] {a b c : Wire}
 
 def project (f : slots b → slots a) (x : Val a) : Val b :=
   (bits b).symm (bits a x ∘ f)
@@ -215,10 +210,7 @@ section
 
 namespace OAI.LinearAlgebra.MatrixExponent.Install.BNet
 
-variable {F I J K L : Type}
-variable [Field F]
-variable {f : (I → Bool) → (J → Bool)}
-variable {m n : ℕ}
+variable {F I J K L : Type} [Field F] {f : (I → Bool) → (J → Bool)} {m n : ℕ}
 
 theorem rename (h : BNet F f m) (e : I ≃ K) (d : J ≃ L) :
     BNet F (fun x => f (x ∘ e) ∘ d.symm) m := fun a b i j => h a b (e.trans i) (d.trans j)
@@ -317,9 +309,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Install
 def Weight (F : Type) [Field F] {I : Type} (f : (I → Bool) → F) (m : ℕ) : Prop :=
   ∀ (a : Wire) (i : I ≃ slots a), ∃ v ≤ m, Net F a .unit (fun x _ => f (bits a x ∘ i)) v
 
-variable {F I J : Type}
-variable [Field F]
-variable {m n : ℕ}
+variable {F I J : Type} [Field F] {m n : ℕ}
 
 theorem BNet.weight [Fintype J] {f : (I → Bool) → J → Bool} {g : (J → Bool) → F}
     (h : BNet F f m) (k : Weight F g n) : Weight F (g ∘ f) (m + n) := by

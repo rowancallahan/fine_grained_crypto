@@ -9,11 +9,7 @@ have one active coordinate, fixed to zero. Wires are the two-site case.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Spectral
-variable (K : Type)
-variable [Field K]
-variable {S : Type}
-variable [Fintype S]
-variable [DecidableEq S]
+variable (K : Type) [Field K] {S : Type} [Fintype S] [DecidableEq S]
 
 namespace Raw
 

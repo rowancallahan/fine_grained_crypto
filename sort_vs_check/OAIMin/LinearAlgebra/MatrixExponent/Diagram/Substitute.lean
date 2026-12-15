@@ -8,9 +8,7 @@ internal bits of a bundle then factors as independent sums in each copy.
 -/
 
 namespace OAI.LinearAlgebra.MatrixExponent
-variable {F : Type}
-variable [Field F]
-variable {a b c : Wire}
+variable {F : Type} [Field F] {a b c : Wire}
 
 theorem power_comp (k : Val a → Val b → F) (l : Val b → Val c → F) (d : ℕ)
     (x : Val (copies a d)) (z : Val (copies c d)) :

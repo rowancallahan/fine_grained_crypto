@@ -55,8 +55,7 @@ theorem value_bits {n k : ℕ} (h : k < 2 ^ n) : value n (bits n k) = k := by
     have he := ih (by omega)
     rw [bits, Function.iterate_succ_apply', ← bits, value_inc _ _ (by omega), he]
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 private theorem carry_net (n : ℕ) :
     DNet F (.pair .bit (word n)) (word n)

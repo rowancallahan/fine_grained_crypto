@@ -1,5 +1,5 @@
-import OAIMin.LinearAlgebra.TensorSpectrum.Additive.Catalyst
 import Mathlib.Data.Quot
+import OAIMin.LinearAlgebra.TensorSpectrum.Additive.Catalyst
 
 /-!
 # The stable additive group of a commutative semiring
@@ -11,8 +11,7 @@ in the original semiring.
 
 namespace OAI.LinearAlgebra.TensorSpectrum
 
-variable {S : Type*}
-variable [CommSemiring S]
+variable {S : Type*} [CommSemiring S]
 
 private def stablePairRel (p q : S × S) : Prop :=
   ∃ c : S, p.1 + q.2 + c = q.1 + p.2 + c

@@ -1,22 +1,14 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Hold
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.BoardPush
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.Guard
 
 /-! # Recovering both projected graph masks on the child address list -/
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F T : Type}
-variable (D : Template F)
-variable (a : ℕ)
-variable (ha : a ≤ D.scheme.h)
-variable (Δ C : ℕ)
+variable {F T : Type} (D : Template F) (a : ℕ) (ha : a ≤ D.scheme.h) (Δ C : ℕ)
 
 abbrev ChildHeader := Format.vec (D.size a) (.pair (.pair .bit .bit) (Group.Flags (D.degree a Δ C)))
 
@@ -24,16 +16,8 @@ def childHeader (r : D.format.obj) : (D.ChildHeader a Δ C).obj :=
   fun i => ((D.childLive a r i, D.childFrozen a r i),
     fun j => (true, Child.coreFlags (D.childNav a ha Δ C r) (D.childCore a ha Δ r) i j))
 
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u : ℕ}
-variable {r : D.format.obj}
-variable {G : HostNet F L D.scheme.h u}
-variable (p : D.Encodes r G)
-variable (hd : 0 < Δ)
-variable (hc : Δ ≤ C)
+variable [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T} {u : ℕ} {r : D.format.obj}
+  {G : HostNet F L D.scheme.h u} (p : D.Encodes r G) (hd : 0 < Δ) (hc : Δ ≤ C)
 
 local notation "H" => Child.host p.post.host (D.scheme.h - a)
 local notation "nav" => D.childNav a ha Δ C r
@@ -94,16 +78,10 @@ always give a zero ballot.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F T : Type}
-variable [Field F]
-variable (D : Template F)
-variable (a : ℕ)
-variable (ha : a ≤ D.scheme.h)
-variable (b : ℕ)
+variable {F T : Type} [Field F] (D : Template F) (a : ℕ) (ha : a ≤ D.scheme.h) (b : ℕ)
 
 abbrev Candidate := Branches.format D.scheme.m a ((D.scheme.h - a) + D.scheme.e) b
 
@@ -138,16 +116,10 @@ def scout (r : D.format.obj) (labels : (Window.Tags D.scheme a (D.scheme.h - a))
     (x : (D.Candidate a b).obj) : (D.Batch a b).obj :=
   Window.gather D.scheme a (D.scheme.h - a) b (D.position a ha) (r.1, labels, fun _ => false, x)
 
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u : ℕ}
-variable {r : D.format.obj}
-variable {G : HostNet F L D.scheme.h u}
-variable (p : D.Encodes r G)
-variable {Δ C k : ℕ}
-variable {cost : ℝ}
-variable (g : Grouping (inGroup a G.N) (inGroup a G.C) Δ C k cost (G.regroup a ha).load)
+variable [Fintype T] {x y : Wire} {L : Fringe x y T} {u : ℕ} {r : D.format.obj}
+  {G : HostNet F L D.scheme.h u} (p : D.Encodes r G)
+  {Δ C k : ℕ} {cost : ℝ}
+  (g : Grouping (inGroup a G.N) (inGroup a G.C) Δ C k cost (G.regroup a ha).load)
 
 theorem nav_eq (v : G.V) (t : B D.scheme.d) :
     p.post.host (p.post.nav v t) = D.nav r (p.post.host v) t := by
@@ -155,9 +127,8 @@ theorem nav_eq (v : G.V) (t : B D.scheme.d) :
   rw [Scheme.Posting.nav, dite_eq_left h]
   exact h.choose_spec
 
-variable (labels : (Window.Tags D.scheme a (D.scheme.h - a)).obj)
-variable (z : (D.Candidate a b).obj)
-variable (hl : ∀ v i j, labels (p.post.host v) (cellIndex a i) (cellIndex (D.scheme.h - a) j) = intervalCode (D.scheme.h - a) (g.here (v, i) j).2)
+variable (labels : (Window.Tags D.scheme a (D.scheme.h - a)).obj) (z : (D.Candidate a b).obj)
+  (hl : ∀ v i j, labels (p.post.host v) (cellIndex a i) (cellIndex (D.scheme.h - a) j) = intervalCode (D.scheme.h - a) (g.here (v, i) j).2)
 
 include hl in
 theorem records (c : B ((D.scheme.h - a) + 1)) (v : G.V) (i : Cell a) :
@@ -207,16 +178,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable (D : Template F)
-variable (a : ℕ)
-variable (ha : a ≤ D.scheme.h)
-variable (Δ C : ℕ)
+variable {F : Type} [Field F] (D : Template F) (a : ℕ) (ha : a ≤ D.scheme.h) (Δ C : ℕ)
 
 local notation "m" => D.size a
 local notation "d" => D.degree a Δ C
@@ -275,12 +240,8 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
 open Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable (D : Template F)
-variable (a b : ℕ)
-variable {u : ℕ}
-variable {L : Set (Table F)}
+variable {F : Type} [Field F] (D : Template F) (a b : ℕ)
+  {u : ℕ} {L : Set (Table F)}
 local notation "j" => (D.scheme.m + a)
 local notation "n" => (D.scheme.h - a)
 local notation "c" => (n + 1)
@@ -335,12 +296,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
 open Coloring
 
-variable {F : Type}
-variable [Field F]
-variable (D : Template F)
-variable (a : ℕ)
-variable (ha : a ≤ D.scheme.h)
-variable (b : ℕ)
+variable {F : Type} [Field F] (D : Template F) (a : ℕ) (ha : a ≤ D.scheme.h) (b : ℕ)
 
 abbrev WithCount := Format.pair (D.Source a b) (.vec (D.scheme.h - a) (.addr D.count))
 
@@ -372,12 +328,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
 open Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable (D : Template F)
-variable (a : ℕ)
-variable (ha : a ≤ D.scheme.h)
-variable (b : ℕ)
+variable {F : Type} [Field F] (D : Template F) (a : ℕ) (ha : a ≤ D.scheme.h) (b : ℕ)
 local notation "S" => D.scheme
 local notation "n" => (D.scheme.h - a)
 local notation "m" => D.scheme.m
@@ -411,9 +362,7 @@ private theorem setup_net :
     · exact pin _ (.inl (.inr k)) fun _ => rfl
   exact h.bnet F
 
-variable (k : ℕ)
-variable (B' : ℝ)
-variable (Δ C : ℕ)
+variable (k : ℕ) (B' : ℝ) (Δ C : ℕ)
 
 def tags (r : D.format.obj) := D.columns a (D.intervals a ha k B' Δ C r)
 
@@ -426,9 +375,7 @@ def collectCost (v N v' N' p : ℕ) :=
   Group.patchCost m d a n D.count v N + Group.cost (m + a) q n D.count +
     Window.collectCost S a n b v' N' p
 
-variable {v N v' N' p u : ℕ}
-variable {L : Set (Table F)}
-variable {I : Type*}
+variable {v N v' N' p u : ℕ} {L : Set (Table F)} {I : Type*}
 
 theorem computes_collect (hu : 3 ≤ u) (hn : 0 < n)
     (hg : Access F u L (m + q) v N) (hv : (Group.Parcel d a n D.count).width ≤ v)
@@ -472,18 +419,11 @@ stubs and interval labels; branch selectors cannot affect it.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F T : Type}
-variable [Field F]
-variable (D : Template F)
-variable (a : ℕ)
-variable (ha : a ≤ D.scheme.h)
-variable (b k : ℕ)
-variable (cost : ℝ)
-variable (Δ C : ℕ)
+variable {F T : Type} [Field F] (D : Template F) (a : ℕ) (ha : a ≤ D.scheme.h) (b k : ℕ)
+  (cost : ℝ) (Δ C : ℕ)
 local notation "n" => (D.scheme.h - a)
 
 def chosen (r : D.format.obj) : B (n + 1) :=
@@ -502,15 +442,8 @@ def prepared (v : (D.Request a b).obj) : (D.Poll a b).obj :=
   (v.1, Window.gather D.scheme a n b (D.position a ha)
     (v.1.1, D.tags a ha k cost Δ C v.1, D.light a (D.chosen a ha b k cost Δ C v.1), v.2))
 
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u : ℕ}
-variable {r : D.format.obj}
-variable {G : HostNet F L D.scheme.h u}
-variable (p : D.Encodes r G)
-variable (σ : ℝ)
-variable (hu : 0 < u)
+variable [Fintype T] {x y : Wire} {L : Fringe x y T} {u : ℕ} {r : D.format.obj}
+  {G : HostNet F L D.scheme.h u} (p : D.Encodes r G) (σ : ℝ) (hu : 0 < u)
 
 structure Selection where
   group : Grouping (inGroup a G.N) (inGroup a G.C) Δ C k cost (G.regroup a ha).load
@@ -552,26 +485,14 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Selection
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F T : Type}
-variable [Field F]
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {D : Template F}
-variable {P : Gadget F}
-variable {z a b k Δ C : ℕ}
-variable {ha : a ≤ D.scheme.h}
-variable {r : D.format.obj}
-variable {G : HostNet F L D.scheme.h (P.b * z)}
-variable {p : D.Encodes r G}
-variable {B' σ : ℝ}
-variable {hu : 0 < P.b * z}
-variable (s : D.Selection a ha b k B' Δ C p σ hu)
-variable (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b)
+variable {F T : Type} [Field F] [Fintype T] {x y : Wire} {L : Fringe x y T}
+  {D : Template F} {P : Gadget F} {z a b k Δ C : ℕ} {ha : a ≤ D.scheme.h}
+  {r : D.format.obj} {G : HostNet F L D.scheme.h (P.b * z)} {p : D.Encodes r G}
+  {B' σ : ℝ} {hu : 0 < P.b * z} (s : D.Selection a ha b k B' Δ C p σ hu)
+  (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b)
 
 local notation "n" => (D.scheme.h - a)
 
@@ -580,8 +501,7 @@ abbrev choices := s.group.Choice s.matching P
 def selector : Transcript.Selector s.choices (D.Candidate a b).obj :=
   p.post.branches hu a ha s.group s.matching s.control P hb
 
-variable (i : s.choices)
-variable (v : Site (G.V × Cell a) (D.scheme.h - a))
+variable (i : s.choices) (v : Site (G.V × Cell a) (D.scheme.h - a))
 
 def state : State D.scheme P a D.scheme.h z Δ C k B' where
   T := T
@@ -645,15 +565,10 @@ is retained even there, since nonzero padding must fail the guard.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable (D : Template F)
-variable (a b : ℕ)
-variable (P : Gadget F)
+variable {F : Type} [Field F] (D : Template F) (a b : ℕ) (P : Gadget F)
 
 local notation "n" => (D.scheme.h - a + D.scheme.e)
 local notation "M" => D.scheme.m
@@ -677,20 +592,11 @@ def valid (x : (D.Poll a b).obj) : F :=
 
 namespace Selection
 
-variable {T : Type}
-variable [Fintype T]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {D a b P}
-variable {z k Δ C : ℕ}
-variable {ha : a ≤ D.scheme.h}
-variable {r : D.format.obj}
-variable {G : HostNet F L D.scheme.h (P.b * z)}
-variable {p : D.Encodes r G}
-variable {B' σ : ℝ}
-variable {hu : 0 < P.b * z}
-variable (s : D.Selection a ha b k B' Δ C p σ hu)
-variable (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b)
+variable {T : Type} [Fintype T] {x y : Wire} {L : Fringe x y T}
+  {D a b P} {z k Δ C : ℕ} {ha : a ≤ D.scheme.h}
+  {r : D.format.obj} {G : HostNet F L D.scheme.h (P.b * z)} {p : D.Encodes r G}
+  {B' σ : ℝ} {hu : 0 < P.b * z} (s : D.Selection a ha b k B' Δ C p σ hu)
+  (hb : Fintype.card (Branches.Tag P) ≤ 2 ^ b)
 
 
 local notation "seats" => p.post.seats hu a ha s.group s.matching s.control
@@ -743,14 +649,10 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable (D : Template F)
-variable (a b : ℕ)
+variable {F : Type} [Field F] (D : Template F) (a b : ℕ)
 local notation "n" => (D.scheme.h - a + D.scheme.e)
 local notation "j" => (D.scheme.m + a)
 
@@ -764,11 +666,8 @@ def markCost :=
     2 ^ j * (1 + (D.PollRow a b).width + (Side.Input n b).width) +
     4 * ((D.Groups a b).width + 2 * (D.Entries a b).width)
 
-variable {u : ℕ}
-variable {L : Set (Table F)}
-variable (hu : 3 ≤ u)
-variable (size : (D.PollRow a b).width + (Side.Input (D.scheme.h - a + D.scheme.e) b).width ≤ u)
-variable (allowed : D.markTable a b ∈ L)
+variable {u : ℕ} {L : Set (Table F)} (hu : 3 ≤ u)
+    (size : (D.PollRow a b).width + (Side.Input (D.scheme.h - a + D.scheme.e) b).width ≤ u) (allowed : D.markTable a b ∈ L)
 
 include hu size allowed in
 theorem map_marks :
@@ -818,12 +717,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
 open Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable (D : Template F)
-variable (a b : ℕ)
-variable {u : ℕ}
-variable {L : Set (Table F)}
+variable {F : Type} [Field F] (D : Template F) (a b : ℕ) {u : ℕ} {L : Set (Table F)}
 local notation "n" => (D.scheme.h - a)
 
 abbrev Colors := Format.vec n .bit
@@ -881,14 +775,8 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Template
 open Coloring
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable (D : Template F)
-variable (a : ℕ)
-variable (ha : a ≤ D.scheme.h)
-variable (b k : ℕ)
-variable (cost : ℝ)
-variable (Δ C : ℕ)
+variable {F : Type} [Field F] (D : Template F) (a : ℕ) (ha : a ≤ D.scheme.h) (b k : ℕ)
+  (cost : ℝ) (Δ C : ℕ)
 local notation "S" => D.scheme
 local notation "n" => (D.scheme.h - a)
 local notation "m" => D.scheme.m
@@ -920,9 +808,7 @@ def arity := D.tableWidth + Group.arity q n D.count + (n + 1 + (D.Colors a).widt
 def prepareCost (v N v' N' : ℕ) :=
   40 * (X₀).width + D.collectCost a b v N v' N' (1 + D.tableWidth) + D.lightCost a b
 
-variable {v N v' N' u : ℕ}
-variable {L : Set (Table F)}
-variable {I : Type*}
+variable {v N v' N' u : ℕ} {L : Set (Table F)} {I : Type*}
 
 theorem prepare_net (hu : 3 ≤ u) (hn : 0 < n)
     (hg : Access F u L (m + q) v N) (hv : (Group.Parcel d a n D.count).width ≤ v)

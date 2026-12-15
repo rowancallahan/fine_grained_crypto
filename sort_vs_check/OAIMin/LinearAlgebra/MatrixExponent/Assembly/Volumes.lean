@@ -1,12 +1,8 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Select
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Boundary
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Frame
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Serial
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Fragments
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
+import Mathlib.GroupTheory.Perm.ViaEmbedding
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Algebra.Group.Fin.Basic
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.PortRelay
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.RetagStore
 
 /-!
 # Joining a controller to its data path
@@ -15,20 +11,6 @@ The controller may have a weighted sum of possible outputs. Contract
 only its command block against the transfer operation. New metadata
 and transferred payload remain available for the next stage.
 -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Kernel
-
-open Coloring
-open scoped Classical
-variable {F : Type}
-variable [Field F]
-variable {u m n : ℕ}
-variable {L : Set (Table F)}
-variable {X Y C A B : Format}
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Kernel
-end
 
 /-!
 # Computing loads from local span widths
@@ -39,19 +21,16 @@ The two ends of a loop both contribute to the internal degree.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F T : Type}
-variable {m d k e : ℕ}
+variable {F T : Type} {m d k e : ℕ}
 
 def Pattern.volume (P : Pattern F d k e) (inside : Bool) :=
   ∑ i, if (P.peer 0 i).isSome = inside then P.width 0 i else 0
 
 namespace Scheme
-variable (S : Scheme F)
-variable (r : S.format.obj)
+variable (S : Scheme F) (r : S.format.obj)
 
 private theorem by_span (v : B S.m) (c : B S.h) (inside : Bool) :
     ∑ q : S.Pin r, (if q.1.1 = (v, c, 0) ∧ (S.peer r q.1).isSome = inside then 1 else 0) =
@@ -71,14 +50,8 @@ private theorem by_span (v : B S.m) (c : B S.h) (inside : Bool) :
     simp [hi]
 
 namespace Posting
-variable [Field F]
-variable {S r}
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {u h : ℕ}
-variable {G : HostNet F L h u}
-variable (p : S.Posting r G)
-variable (v : G.V × Cell h)
+variable [Field F] {S r} {x y : Wire} {L : Fringe x y T} {u h : ℕ}
+  {G : HostNet F L h u} (p : S.Posting r G) (v : G.V × Cell h)
 
 def atBlock := S.decode ((r (p.host v.1)).2 (p.block v.2))
 
@@ -132,30 +105,6 @@ and commands, charges the scalar factors, and rejects spare selector
 words. Only legal commands need to specify a transfer.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Encoding
-open Coloring
-open Transcript
-open scoped Classical
-
-universe v
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {I J : Type v}
-variable {G : I → Diagram F x y}
-variable {H : J → Diagram F x y}
-variable (E : Encoding G)
-variable (D : Encoding H)
-variable {C T : Format}
-variable {u m n : ℕ}
-variable {L : Set (Table F)}
-
-variable (R : Selected E.snapshot D.snapshot C)
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Encoding
-end
-
 /-!
 # A weighted scalar-withdrawal stage
 
@@ -169,12 +118,7 @@ open Coloring
 open scoped Classical
 
 universe v
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {I : Type v}
-variable {u n : ℕ}
-variable {L : Set (Table F)}
+variable {F : Type} [Field F] {x y : Wire} {I : Type v} {u n : ℕ} {L : Set (Table F)}
 
 theorem Transforms.of_action {X Y : Snapshot.{v} F x y} (q : X.state → Y.state)
     (c : X.state → F) (f : X.port.obj → Y.port.obj) (w : X.port.obj → F)
@@ -188,35 +132,10 @@ theorem Transforms.of_action {X Y : Snapshot.{v} F x y} (q : X.state → Y.state
   · intro a b t
     simp only [hf, hw, Fintype.sum_unique]
 
-namespace Encoding
-variable {G : I → Diagram F x y}
-variable (E : Encoding G)
-
-end Encoding
 end OAI.LinearAlgebra.MatrixExponent.Assembly
 end
 
 /-! # A cut through a bundle exposes its full width -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme.Presentation
-open Coloring
-open Packing
-open scoped Classical
-
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {x y : Wire}
-variable {G : Diagram F x y}
-variable (p : S.Presentation r G)
-variable (Z : Freeze G)
-variable (live : B S.m → Bool)
-variable (hl : ∀ v, live (p.vertex v).1 = true ↔ ¬Z.frozen v)
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme.Presentation
-end
 
 /-!
 # Payload and header costs
@@ -224,37 +143,6 @@ end
 The field extension is used for station weights. A tagged permutation
 over the ground field already gives the required graph over the extension.
 -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-
-open Coloring
-open Transcript
-open scoped Classical
-variable {F K : Type}
-variable [Field F]
-variable [Field K]
-variable [Algebra F K]
-
-variable (m V k m' V' k' d : ℕ)
-
-theorem bank_capacity : (payloadBank m V k m' V' k').capacity =
-    (Fmt.payload m V k).width + (Fmt.payload m' V' k').width := by
-  unfold Bank.capacity payloadBank
-  rw [Fintype.sum_sum_type]
-  simp only [Sum.elim_inl, Sum.elim_inr, Fmt.payload, Format.width, Fintype.card_sigma, Fintype.card_fin]
-  rfl
-
-theorem bank_slots : Fintype.card (payloadBank m V k m' V' k').Slot ≤
-    (max k k' + 1) * (2 ^ m + 2 ^ m') := by
-  change Fintype.card (Slot (2 ^ m) V k ⊕ Slot (2 ^ m') V' k') ≤ _
-  rw [Fintype.card_sum, mul_add]
-  refine Nat.add_le_add ((Transcript.card_slots ..).trans ?_) ((Transcript.card_slots ..).trans ?_)
-  · exact Nat.mul_le_mul_right _ (Nat.add_le_add_right (le_max_left _ _) _)
-  · exact Nat.mul_le_mul_right _ (Nat.add_le_add_right (le_max_right _ _) _)
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly
-end
 
 /-!
 # Exterior transfer between snapshots
@@ -264,35 +152,6 @@ two boundary bijections therefore determine a permutation between
 the occupied prefixes of the banks.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly
-
-open Coloring
-open scoped Classical
-
-namespace Payload
-variable {a b c a' b' c' d : ℕ}
-variable {x : Payload a b c}
-variable {y : Payload a' b' c'}
-
-end Payload
-
-namespace Encoding
-
-universe v
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {I J : Type v}
-variable {G : I → Diagram F x y}
-variable {H : J → Diagram F x y}
-variable (E : Encoding G)
-variable (D : Encoding H)
-
-end Encoding
-end OAI.LinearAlgebra.MatrixExponent.Assembly
-end
-
 /-!
 # Contiguous spans in one channel bank
 
@@ -301,30 +160,7 @@ same contact. Equal order indices are never counted against one
 another, so inactive rows can safely duplicate any index.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.SpanPlan
-open Coloring
-open Finset
-
-variable {w p n : ℕ}
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.SpanPlan
-end
-
 /-! Compute strict weighted prefixes by looking up the start of the sorted run. -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.SpanPlan
-open Coloring
-open Finset
-variable {w k n : ℕ}
-
-variable (F : Type)
-variable [Field F]
-variable {t : ℕ}
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.SpanPlan
-end
 
 /-!
 # Channel starts
@@ -334,61 +170,16 @@ Subtract the prefix in contact order from the prefix in lexicographic
 across different channels overflows.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.SpanPlan
-
-open Coloring
-open Finset
-variable {w p n t : ℕ}
-
-variable (F : Type)
-variable [Field F]
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.SpanPlan
-end
-
 /-! Generate the channel totals and contiguous fragment runs. -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.SpanPlan
-open Coloring
-open Finset
-variable (F : Type)
-variable [Field F]
-variable {w p n t : ℕ}
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.SpanPlan
-end
-
 /-! # Computing bank offsets and lengths from the ordered spans -/
-
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.SpanPlan
-open Coloring
-open Finset
-
-abbrev header (w p n : ℕ) := Format.pair (.addr p) (.pair (.addr w) (.addr n))
-abbrev entries (w p n : ℕ) := Format.vec n (header w p n)
-
-variable {w p n : ℕ}
-variable (x : (entries w p n).obj)
-
-abbrev Row (w p n : ℕ) := Format.pair (.addr w) (Fragments.Input w p n)
-
-variable (F : Type)
-variable [Field F]
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.SpanPlan
-end
 
 /-! # Recording coincidences among paths from one host -/
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
 open Coloring
-variable (F : Type)
-variable [Field F]
-variable {m q t : ℕ}
+variable (F : Type) [Field F] {m q t : ℕ}
 
 theorem cheap_equal (hm : m ≤ t) (hq : 2 ^ q ≤ t) :
     Cheap F m t (Rows m q) (.vec m (Format.vec q (.vec q .bit)))

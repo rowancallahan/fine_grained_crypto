@@ -1,8 +1,4 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Processor.Labels
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Replay
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.TemplateSize
 import OAIMin.LinearAlgebra.MatrixExponent.Processor.Guard
-import OAIMin.LinearAlgebra.MatrixExponent.Diagonal.Broadcast
 
 /-!
 # A fixed template for one copy of the original stations
@@ -15,14 +11,9 @@ bits of the copies. This format exposes no table values to the controls.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Layout
 
-open Classical
-open Processor
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {G : Diagram F a b}
-variable {n r h : ℕ}
-variable (L : Layout G n r h)
+open Classical Processor
+variable {F : Type} [Field F] {a b : Wire} {G : Diagram F a b}
+  {n r h : ℕ} (L : Layout G n r h)
 
 abbrev Tape := Label n r ⊕ (Position n r L.d h × Bool) ⊕ slots a ⊕ slots b
 abbrev Gate := G.normalized.V ⊕ Position n r L.d h
@@ -101,12 +92,8 @@ charged by incident ends. Junctions are binary and padding pins unary.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Layout
 open Finset
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {G : Diagram F a b}
-variable {n r d h M : ℕ}
-variable (L : Layout G n r h)
+variable {F : Type} [Field F] {a b : Wire} {G : Diagram F a b}
+  {n r d h M : ℕ} (L : Layout G n r h)
 
 private theorem sum_at {X : Type} [Fintype X] (f : X → Fin r) (g : Fin r) (k : X → ℕ) :
     (∑ p : {v // f v = g}, k p.val) = ∑ v, if f v = g then k v else 0 := by
@@ -133,7 +120,7 @@ private theorem both_endpoints (i : Fin n) (g : Fin r) :
   simp only [e, sum_const, card_univ, Fintype.card_bool, nsmul_eq_mul, Nat.cast_id]
 
 variable (hv : ∀ z, multiplicity L.color z * r ^ n ≤ 16 * M)
-variable (hp : Fintype.card (Position n r L.d h) ≤ 13 * M)
+  (hp : Fintype.card (Position n r L.d h) ≤ 13 * M)
 
 include hv hp in
 theorem tape_bound (hl : r ^ n ≤ M) (i : Fin n) (g : Fin r) :
@@ -198,14 +185,9 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Layout
 
-open Classical
-open Processor
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {G : Diagram F a b}
-variable {n r h B : ℕ}
-variable (L : Layout G n r h)
+open Classical Processor
+variable {F : Type} [Field F] {a b : Wire} {G : Diagram F a b}
+  {n r h B : ℕ} (L : Layout G n r h)
 
 def batches (B : ℕ) : Fin B × Position n r L.d h ≃ Position n r (B * L.d) h where
   toFun t := ((t.2.1.1, finProdFinEquiv (t.1, t.2.1.2)), t.2.2)
@@ -222,11 +204,8 @@ def values (mask : Label n r → Bool) (x : Fin B → Val a) (y : Fin B → Val 
   | .inr (.inr (.inl i)) => bits a (x j) i
   | .inr (.inr (.inr i)) => bits b (y j) i
 
-variable (mask : Label n r → Bool)
-variable (x : Fin B → Val a)
-variable (y : Fin B → Val b)
-variable (s : Bool → L.Slots B)
-variable (j : Fin B)
+variable (mask : Label n r → Bool) (x : Fin B → Val a) (y : Fin B → Val b)
+    (s : Bool → L.Slots B) (j : Fin B)
 
 theorem weight_vertex (v : G.normalized.V) :
     weight (L.op (.inl v)) (L.values mask x y s j ∘ L.arg (.inl v)) =
@@ -265,16 +244,9 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Layout
 
-open Classical
-open Processor
-open Install
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {G : Diagram F a b}
-variable {n r h : ℕ}
-variable (L : Layout G n r h)
-variable {K q D : ℕ}
+open Classical Processor Install
+variable {F : Type} [Field F] {a b : Wire} {G : Diagram F a b}
+  {n r h : ℕ} (L : Layout G n r h) {K q D : ℕ}
 
 omit [Field F] in
 private theorem card_ports (T : Table F) : Fintype.card (PortsOf T) = arity T := by
@@ -331,20 +303,14 @@ script is supplied for each row and is reused on all its inputs.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
-open Install
-open Classical
+open Install Classical
 
 structure Bank (I : Type) where
   width : I → ℕ
   repetitions : I → ℕ
 
 namespace Bank
-variable {I : Type}
-variable [Fintype I]
-variable (b : Bank I)
-variable (F : Type)
-variable [Field F]
-variable [Fintype F]
+variable {I : Type} [Fintype I] (b : Bank I) (F : Type) [Field F] [Fintype F]
 
 abbrev Data := Σ i, Fin (2 ^ b.repetitions i) × Fin (2 ^ b.width i)
 abbrev Bits := Σ i, Script F (b.width i + 1)
@@ -397,12 +363,8 @@ one bit per worker identifying the active worker, then the script.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Bank
 
-variable {n : ℕ}
-variable (b : Bank (Fin n))
-variable (F : Type)
-variable [Fintype F]
-variable (l r : ℕ)
-variable (hl : 1 + 3 * r + Fintype.card (b.Bits F) ≤ l)
+variable {n : ℕ} (b : Bank (Fin n)) (F : Type) [Fintype F] (l r : ℕ)
+  (hl : 1 + 3 * r + Fintype.card (b.Bits F) ≤ l)
 
 abbrev LiteralSlot := Unit ⊕ Fin (3 * r) ⊕ b.Bits F
 
@@ -478,18 +440,10 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Layout
 
-open Classical
-open Processor
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {G : Diagram F a b}
-variable {n r h B : ℕ}
-variable (L : Layout G n r h)
-variable (A : Expansion F n h)
-variable {hn : 2 ≤ n}
-variable {N : ℕ}
-variable {R : A.Report r (B * L.d)}
+open Classical Processor
+variable {F : Type} [Field F] {a b : Wire} {G : Diagram F a b}
+  {n r h B : ℕ} (L : Layout G n r h) (A : Expansion F n h)
+  {hn : 2 ≤ n} {N : ℕ} {R : A.Report r (B * L.d)}
 
 def siteMask (u : Worker r) (z : Label n r) : Bool := decide (A.owner hn N R z = u)
 
@@ -537,15 +491,9 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Layout
 
-open Classical
-open Processor
-open Finset
-variable {F : Type}
-variable [Field F]
-variable {a b : Wire}
-variable {G : Diagram F a b}
-variable {n r h B : ℕ}
-variable (L : Layout G n r h)
+open Classical Processor Finset
+variable {F : Type} [Field F] {a b : Wire} {G : Diagram F a b}
+  {n r h B : ℕ} (L : Layout G n r h)
 
 /-- Inactive data can be replaced by zero instead of being read remotely. -/
 def active (mask : Label n r → Bool) (y : L.Tape → Bool) (t : L.Tape) : Bool :=
@@ -573,10 +521,7 @@ private theorem kernel_active (i : Fin n) (g : Fin r) (mask : Label n r → Bool
   · have he : mask (L.whereAt v.val) = false := Bool.eq_false_of_not_eq_true hv
     simp [enabled, route, active, which, values, he]
 
-variable (A : Expansion F n h)
-variable {hn : 2 ≤ n}
-variable {N : ℕ}
-variable {R : A.Report r (B * L.d)}
+variable (A : Expansion F n h) {hn : 2 ≤ n} {N : ℕ} {R : A.Report r (B * L.d)}
 
 def symbol : Worker r → Fin r
   | .home g | .station g | .packet g => g
@@ -632,17 +577,10 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagonal.Layout
 
-open Classical
-open Processor
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {a b : Wire}
-variable {G : Diagram F a b}
-variable {n r h B K q D : ℕ}
-variable (L : Layout G n r h)
-variable (M : Bank (Fin n))
-variable (u : Worker r)
+open Classical Processor
+variable {F : Type} [Field F] [Fintype F] {a b : Wire} {G : Diagram F a b}
+  {n r h B K q D : ℕ} (L : Layout G n r h)
+  (M : Bank (Fin n)) (u : Worker r)
 
 /-- The choice of addresses is part of the script. It need not preserve
 order, and can be chosen to match the controller's data layout. -/
@@ -676,11 +614,8 @@ entirely encoded by its station script.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
 
-open Diagonal
-open Classical
-variable {F : Type}
-variable [Field F]
-variable {N l d B n r h : ℕ}
+open Diagonal Classical
+variable {F : Type} [Field F] {N l d B n r h : ℕ}
 
 abbrev Tape (N l d n r h t : ℕ) :=
   Label n r ⊕ (Position n r t h × Bool) ⊕ slots (copies (Machine.tape N l l) d) ⊕ slots (copies .unit d)
@@ -718,15 +653,12 @@ theorem ofScheme_eq {G : MachineDiagram F N l l d} {A : Expansion F n h} {hn : 2
   · exact S.exterior i
   · exact (port .unit d i).2.elim
 
-variable (P : Format N l d n r h)
-variable (M : Bank (Fin n))
+variable (P : Format N l d n r h) (M : Bank (Fin n))
 
 abbrev LocalTape (i : Fin n) (g : Fin r) := {u : Tape N l d n r h P.count // P.which u i = g}
 abbrev Index := (i : Fin n) → (g : Fin r) → P.LocalTape i g ↪ Fin (2 ^ M.width i)
 
-variable (A : Expansion F n h)
-variable (hn : 2 ≤ n)
-variable (B : ℕ)
+variable (A : Expansion F n h) (hn : 2 ≤ n) (B : ℕ)
 
 abbrev Reports := A.Accepted (r := r) (d := B * P.count) hn (A.budget hn N)
 
@@ -735,10 +667,8 @@ def route (R : P.Reports A hn B) := A.owner hn N R.val ∘ P.colors
 abbrev Serial (R : P.Reports A hn B) := A.ExtraSerial hn N R.val (Worker.index r)
   (Pin.src (P.route A hn B R)) (Pin.dst (P.route A hn B R))
 
-variable (R : P.Reports A hn B)
-variable (s : A.Assignment hn N R.val)
-variable (x : Fin B → Val (copies (Machine.tape N l l) d))
-variable (u : Worker r)
+variable (R : P.Reports A hn B) (s : A.Assignment hn N R.val)
+  (x : Fin B → Val (copies (Machine.tape N l l) d)) (u : Worker r)
 
 def raw (j : Fin B) : Tape N l d n r h P.count → Bool
   | .inl z => decide (A.owner hn N R.val z = u)
@@ -762,21 +692,12 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Format
 
-open Classical
-open Diagonal
-variable {F : Type}
-variable [Field F]
-variable {N l d B n r h : ℕ}
-variable {G : MachineDiagram F N l l d}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable (S : Scheme A hn G r B)
-variable (M : Bank (Fin n))
-variable (idx : (ofScheme S).Index M)
-variable (R : S.Report)
-variable (s : A.Assignment hn N R.val)
-variable (x : Fin B → Val (copies (Machine.tape N l l) d))
-variable (u : Worker r)
+open Classical Diagonal
+variable {F : Type} [Field F] {N l d B n r h : ℕ}
+  {G : MachineDiagram F N l l d} {A : Expansion F n h} {hn : 2 ≤ n}
+  (S : Scheme A hn G r B) (M : Bank (Fin n)) (idx : (ofScheme S).Index M)
+  (R : S.Report) (s : A.Assignment hn N R.val)
+  (x : Fin B → Val (copies (Machine.tape N l l) d)) (u : Worker r)
 
 private theorem raw_eq (j : Fin B) (p : S.layout.Tape) :
     (ofScheme S).raw A hn B R s x u j p = S.layout.values
@@ -812,13 +733,8 @@ report. The bit lengths are fixed before any compressed diagram is given.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
-open Diagonal
-open Classical
-open Machine
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {N l d B n r h : ℕ}
+open Diagonal Classical Machine
+variable {F : Type} [Field F] [Fintype F] {N l d B n r h : ℕ}
 
 structure Controller (P : Format N l d n r h) (A : Expansion F n h)
     (hn : 2 ≤ n) (M : Bank (Fin n)) (B : ℕ) where
@@ -836,11 +752,8 @@ structure Controller (P : Format N l d n r h) (A : Expansion F n h)
 
 namespace Controller
 
-variable {P : Format N l d n r h}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable {M : Bank (Fin n)}
-variable (C : Controller P A hn M B)
+variable {P : Format N l d n r h} {A : Expansion F n h} {hn : 2 ≤ n} {M : Bank (Fin n)}
+  (C : Controller P A hn M B)
 
 abbrev code := M.literalCode F l r C.literal
 
@@ -873,25 +786,15 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor.Controller
-open Classical
-open Diagonal
-open Machine
+open Classical Diagonal Machine
 
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {N l d B n r h K q D : ℕ}
-variable {G : MachineDiagram F N l l d}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable {P : Format N l d n r h}
-variable {M : Bank (Fin n)}
-variable (C : Controller P A hn M B)
-variable (S : Scheme A hn G r B)
-variable (hP : Format.ofScheme S = P)
-variable (hG : G.Admits D (Cheap F K q))
-variable (hw : ∀ i g, 2 * S.layout.bill i g K q D ≤ 2 ^ M.width i)
-variable (hl : ∀ i, B ≤ 2 ^ M.repetitions i)
+variable {F : Type} [Field F] [Fintype F] {N l d B n r h K q D : ℕ}
+  {G : MachineDiagram F N l l d} {A : Expansion F n h} {hn : 2 ≤ n}
+  {P : Format N l d n r h} {M : Bank (Fin n)} (C : Controller P A hn M B)
+  (S : Scheme A hn G r B) (hP : Format.ofScheme S = P)
+  (hG : G.Admits D (Cheap F K q))
+  (hw : ∀ i g, 2 * S.layout.bill i g K q D ≤ 2 ^ M.width i)
+  (hl : ∀ i, B ≤ 2 ^ M.repetitions i)
 
 include hP hG hw hl in
 /-- The graph-specific script is short and fixed before any report,
@@ -926,17 +829,10 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Processor
 
-open Classical
-open Diagonal
-variable {F : Type}
-variable [Field F]
-variable [Fintype F]
-variable {N l d B n r h K q D C : ℕ}
-variable {G : MachineDiagram F N l l d}
-variable {A : Expansion F n h}
-variable {hn : 2 ≤ n}
-variable (S : Scheme A hn G r B)
-variable (M : Bank (Fin n))
+open Classical Diagonal
+variable {F : Type} [Field F] [Fintype F] {N l d B n r h K q D C : ℕ}
+  {G : MachineDiagram F N l l d} {A : Expansion F n h} {hn : 2 ≤ n}
+  (S : Scheme A hn G r B) (M : Bank (Fin n))
 
 omit [Fintype F] in
 theorem bill_bound (hc : S.compact C) (hd : D ^ 2 ≤ N) (hr : 0 < r) (hm : r ^ n ≤ C * N * d)

@@ -1,6 +1,3 @@
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Replacement
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Frame
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
 
 /-!
@@ -15,12 +12,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable (S : Scheme F)
-variable (r : S.format.obj)
-variable (G : Diagram F x y)
+variable {F : Type} [Field F] {x y : Wire} (S : Scheme F) (r : S.format.obj) (G : Diagram F x y)
 
 structure Seating where
   vertex : G.V ↪ S.Vtx
@@ -85,10 +77,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme
 open scoped Classical
 
-variable {F : Type}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {a b c : S.Pin r}
+variable {F : Type} {S : Scheme F} {r : S.format.obj} {a b c : S.Pin r}
 
 theorem Joins.symm (h : S.Joins r a b) (p : S.Proper r) : S.Joins r b a :=
   ⟨(p _ _ h.1).1, h.2.symm⟩
@@ -98,12 +87,8 @@ theorem Joins.unique (h : S.Joins r a b) (k : S.Joins r a c) : b = c := by
   exact Sigma.ext he ((Fin.heq_ext_iff (congrArg (S.width r) he)).mpr (h.2.symm.trans k.2))
 
 namespace Presentation
-variable [Field F]
-variable {x y : Wire}
-variable {G : Diagram F x y}
-variable (p : S.Presentation r G)
-variable (u : Val x)
-variable (v : Val y)
+variable [Field F] {x y : Wire} {G : Diagram F x y} (p : S.Presentation r G)
+  (u : Val x) (v : Val y)
 
 def read (z : G.E → Bool) : S.Pin r → Bool :=
   Sum.elim (Sum.elim (bits x u) z) (Sum.elim (bits y v) z) ∘ p.toSeating.ends.symm
@@ -195,13 +180,8 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme.Presentation
 open Transcript
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {G : Diagram F x y}
-variable (p : S.Presentation r G)
+variable {F : Type} [Field F] {x y : Wire} {S : Scheme F} {r : S.format.obj}
+  {G : Diagram F x y} (p : S.Presentation r G)
 
 def Directed : Prop :=
   ∀ t : G.End, S.direction r (p.toSeating.ends t).1 = t.isRight
@@ -272,24 +252,6 @@ On internal spans the two ends have the same offset. Consecutive
 local offsets therefore advance the position on the remote side.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme
-open Transcript
-
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {S : Scheme F}
-variable {r : S.format.obj}
-
-namespace Presentation
-variable {G : Diagram F x y}
-variable (p : S.Presentation r G)
-
-end Presentation
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme
-end
-
 /-!
 # Presenting a core with ordered unit bundles
 
@@ -300,18 +262,11 @@ by all blocks, while each span uses only local indices.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme
-open Coloring
-open Packing
+open Coloring Packing
 open scoped Classical
 
-variable {F T : Type}
-variable [Field F]
-variable {x y : Wire}
-variable {L : Fringe x y T}
-variable {h u : ℕ}
-variable (S : Scheme F)
-variable (r : S.format.obj)
-variable (G : HostNet F L h u)
+variable {F T : Type} [Field F] {x y : Wire} {L : Fringe x y T} {h u : ℕ}
+    (S : Scheme F) (r : S.format.obj) (G : HostNet F L h u)
 
 def side (i : G.E) (t : Bool) := cond t (G.dst i) (G.src i)
 
@@ -342,9 +297,7 @@ structure Posting extends S.Presentation r G.diagram where
 
 namespace Posting
 
-variable {S r G}
-variable (p : S.Posting r G)
-variable (hu : 0 < u)
+variable {S r G} (p : S.Posting r G) (hu : 0 < u)
 
 abbrev span := S.spanAt G p.host p.block p.stub
 
@@ -407,9 +360,7 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {x y : Wire}
+variable {F : Type} [Field F] {x y : Wire}
 
 abbrev Diagram.sweep (G : Diagram F x y) : Diagram F x y :=
   {G with table := fun v => ⟨(G.table v).1, (G.table v).2.1,
@@ -430,12 +381,10 @@ abbrev HostNet.sweep {T : Type} {L : Fringe x y T} {h u : ℕ}
 end Packing
 
 namespace Assembly
-open Coloring
-open Packing
+open Coloring Packing
 
 namespace Pattern
-variable {d e k : ℕ}
-variable (P : Pattern F d k e)
+variable {d e k : ℕ} (P : Pattern F d k e)
 
 def empty (j : B k) := ∀ s, P.width j s = 0
 
@@ -455,8 +404,7 @@ theorem after_sweep (j : B k) (t : (s : B e) → Fin (P.width j s) → Bool) :
 end Pattern
 
 namespace Scheme
-variable (S : Scheme F)
-variable (r : S.format.obj)
+variable (S : Scheme F) (r : S.format.obj)
 
 abbrev sweep := {S with decode := fun i => (S.decode i).sweep}
 
@@ -474,9 +422,7 @@ theorem sweep_eval (u : S.exposed r → Bool) :
     exact Finset.prod_congr rfl fun j _ => (S.pattern r j).after_sweep j.2.2 _
   · rw [ite_eq_right h, ite_eq_right (show ¬ S.sweep.Agrees r u y from h), mul_zero]
 
-variable {S r}
-variable {G : Diagram F x y}
-variable (p : S.Presentation r G)
+variable {S r} {G : Diagram F x y} (p : S.Presentation r G)
 
 theorem Presentation.empty_iff (v : G.V) :
     (S.pattern r (p.vertex v)).empty (p.vertex v).2.2 ↔ G.arity v = 0 := by
@@ -536,45 +482,6 @@ ends of a packet. Instead use the source span and its local bit
 ordinal as the new bundle name and bit index.
 -/
 
-noncomputable section
-namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme.Presentation
-open scoped Classical
-
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {x y : Wire}
-variable {G : Diagram F x y}
-variable (p : S.Presentation r G)
-
-def wirePin (e : G.E) (t : Bool) : S.Pin r :=
-  p.toSeating.ends (cond t (.inr (.inr e)) (.inl (.inr e)))
-
-theorem wirePin_at (e : G.E) (t : Bool) :
-    (p.wirePin e t).1.1 = p.vertex (cond t (G.target e) (G.source e)) := by
-  have h (a : G.End) : (p.toSeating.ends a).1.1 = p.vertex (G.station a) := by
-    obtain ⟨⟨v, i⟩, rfl⟩ := G.portEquiv.surjective a
-    rw [Seating.ends_at, G.station_port]
-    rfl
-  cases t <;> exact h _
-
-theorem wirePin_peer (e : G.E) (t : Bool) :
-    S.peer r (p.wirePin e t).1 = some (p.wirePin e (!t)).1 := by
-  cases t
-  · exact (p.internal e).1
-  · exact (p.proper _ _ (p.internal e).1).1
-
-theorem wirePin_dir (h : p.Directed) (e : G.E) (t : Bool) :
-    S.direction r (p.wirePin e t).1 = t := by cases t <;> exact h _
-
-variable {u : ℕ}
-variable (hd : p.Directed)
-variable (hu : p.Uniform u)
-
-end OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme.Presentation
-end
-
 /-!
 # The named exterior boundary of a presented diagram
 -/
@@ -583,13 +490,8 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme.Presentation
 open scoped Classical
 
-variable {F : Type}
-variable [Field F]
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {x y : Wire}
-variable {G : Diagram F x y}
-variable (p : S.Presentation r G)
+variable {F : Type} [Field F] {S : Scheme F} {r : S.format.obj}
+  {x y : Wire} {G : Diagram F x y} (p : S.Presentation r G)
 
 def outer : slots x ⊕ slots y → S.exposed r
   | .inl i => ⟨_, p.input i⟩
@@ -615,21 +517,6 @@ def boundary := Equiv.ofBijective p.outer p.outer_bijective
 @[simp] theorem exterior_boundary (a : Val x) (b : Val y) (i : slots x ⊕ slots y) :
     p.exterior a b (p.boundary i) = Sum.elim (bits x a) (bits y b) i := by
   cases i <;> simp [boundary, outer, exterior, read_end]
-
-include p in
-theorem exposed_card : Fintype.card (S.exposed r) = wd x + wd y := by
-  rw [← Fintype.card_congr p.boundary, Fintype.card_sum, card_slots, card_slots]
-
-include p in
-theorem fits {V k : ℕ} (h : 2 ^ S.m + wd x + wd y ≤ V) (hl : ∀ i, S.load r i ≤ 2 ^ k) :
-    S.Fits r V k := by
-  refine ⟨le_trans ?_ h, hl⟩
-  have he : ∑ i, S.load r i = wd x + wd y := by
-    rw [← p.exposed_card, ← Fintype.card_congr (Equiv.sigmaFiberEquiv (S.owner r))]
-    exact Fintype.card_sigma.symm
-  calc
-    _ ≤ ∑ i, (1 + S.load r i) := Finset.sum_le_sum fun i _ => by omega
-    _ = _ := by simp [Finset.sum_add_distrib, he, add_assoc]
 
 end OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme.Presentation
 end

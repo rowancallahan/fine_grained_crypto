@@ -1,7 +1,8 @@
-import OAIMin.LinearAlgebra.TensorSpectrum.Additive.Finite
-import OAIMin.LinearAlgebra.TensorSpectrum.AdditiveCone.Stable
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fintype.EquivFin
+import OAIMin.LinearAlgebra.TensorSpectrum.Additive.Finite
+import OAIMin.LinearAlgebra.TensorSpectrum.AdditiveCone.Stable
+import OAIMin.LinearAlgebra.TensorSpectrum.AdditiveCone.Integer
 
 /-!
 # From absence of additive states to an actual catalyst
@@ -19,9 +20,7 @@ open OAI.LinearAlgebra.TensorSpectrum.AdditiveCone
 
 namespace FiniteStateEncoding
 
-variable {S : Type*}
-variable [CommSemiring S]
-variable [PartialOrder S]
+variable {S : Type*} [CommSemiring S] [PartialOrder S]
 
 noncomputable def coordinateEquiv (U : Finset S) :=
   Fintype.equivFin {s : S // s ∈ U}
@@ -227,9 +226,7 @@ theorem no_normalized_functional (T : S) (k : ℕ) (R : S → ℕ)
 
 end FiniteStateEncoding
 
-variable {S : Type*}
-variable [CommSemiring S]
-variable [PartialOrder S]
+variable {S : Type*} [CommSemiring S] [PartialOrder S]
 
 /-- Failure of the normalized additive monotone state space produces a genuine
 strict positive integer gain with one catalyst. All finite encoding and cone

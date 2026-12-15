@@ -1,6 +1,5 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Boundary
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Dictionary
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.VectorSort
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Compact
 
 /-!
@@ -14,13 +13,8 @@ This record contains no values of the exterior input bits.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
 
-open Assembly
-open Coloring
-open Packing
-open Classical
-variable {F : Type}
-variable {x y : Wire}
-variable {h u d e : ℕ}
+open Assembly Coloring Packing Classical
+variable {F : Type} {x y : Wire} {h u d e : ℕ}
 
 abbrev Short (h d : ℕ) := Fin d ⊕ Fin h
 
@@ -49,13 +43,9 @@ abbrev format (S : Scheme F) (h d e : ℕ) : Format where
       left_inv := fun _ => rfl
       right_inv := by intro f; funext i; cases i <;> rfl }
 
-variable [Field F]
-variable {S : Scheme F}
-variable {r : S.format.obj}
-variable {G : Diagram F (copies x (2 ^ h * u)) (copies y (2 ^ h * u))}
-variable (p : S.Presentation r G)
-variable (name : Stack.Outer x y ↪ (Fin e → Bool))
-variable (data : Record S h d e)
+variable [Field F] {S : Scheme F} {r : S.format.obj}
+  {G : Diagram F (copies x (2 ^ h * u)) (copies y (2 ^ h * u))} (p : S.Presentation r G)
+  (name : Stack.Outer x y ↪ (Fin e → Bool)) (data : Record S h d e)
 
 def Marked (lane : B S.m → Stack.Outer x y → Fin d) : Prop :=
   ∀ (i : Stack.Outer x y) (s : Cell h), ∃ a : S.Span,
@@ -80,13 +70,8 @@ stacks, by injectivity of the two boundary maps.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
-open Assembly
-open Coloring
-open Packing
-open Classical
-variable {F : Type}
-variable {S U : Scheme F}
-variable {k : ℕ}
+open Assembly Coloring Packing Classical
+variable {F : Type} {S U : Scheme F} {k : ℕ}
 
 abbrev Stub (S : Scheme F) := B S.h × B S.k × B S.e
 
@@ -102,13 +87,8 @@ variable (M : Move S U k)
 
 def previous (q : U.Span) := (M.read q).map (fun p => locate (M.nav q.1.1 p.1) p.2)
 
-variable [Field F]
-variable {x y : Wire}
-variable {G G' : Diagram F x y}
-variable {r : S.format.obj}
-variable {R : U.format.obj}
-variable (p : S.Presentation r G)
-variable (q : U.Presentation R G')
+variable [Field F] {x y : Wire} {G G' : Diagram F x y} {r : S.format.obj} {R : U.format.obj}
+  (p : S.Presentation r G) (q : U.Presentation R G')
 
 structure Agrees : Prop where
   mapped : ∀ j,
@@ -153,18 +133,13 @@ contribute to the bound on the number of distinct source names.
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
-open Assembly
-open Coloring
-open Packing
-open Classical
+open Assembly Coloring Packing Classical
 
 abbrev Candidate (k d : ℕ) := B k × Fin d
 abbrev Bits (J K : Type) (h e : ℕ) := (J × (K ⊕ Fin h)) ⊕ (K × Fin e)
 abbrev Local {F : Type} (S : Scheme F) (h d e : ℕ) := Bits (Stub S) (Fin d) h e
 
-variable {F : Type}
-variable {S U : Scheme F}
-variable {k h d e : ℕ}
+variable {F : Type} {S U : Scheme F} {k h d e : ℕ}
 
 def Record.row (a : Record S h d e) (v : B S.m) : Local S h d e → Bool :=
   Sum.elim (fun i => a.short (locate v i.1) i.2) (fun t => a.long v t.1 t.2)
@@ -194,17 +169,10 @@ def Move.incoming (M : Move S U k) (a : Record S h d e) (v : B U.m) :
   Sum.elim (fun t => M.marked a (locate v t.1) t.2)
     (fun t => a.long (M.nav v t.1.1) t.1.2 t.2)
 
-variable [Field F]
-variable {x y : Wire}
-variable {u : ℕ}
-variable {G H : Diagram F (copies x (2 ^ h * u)) (copies y (2 ^ h * u))}
-variable {r : S.format.obj}
-variable {R : U.format.obj}
-variable {p : S.Presentation r G}
-variable {q : U.Presentation R H}
-variable {name : Stack.Outer x y ↪ (Fin e → Bool)}
-variable {a : Record S h d e}
-variable {M : Move S U k}
+variable [Field F] {x y : Wire} {u : ℕ}
+  {G H : Diagram F (copies x (2 ^ h * u)) (copies y (2 ^ h * u))}
+  {r : S.format.obj} {R : U.format.obj} {p : S.Presentation r G} {q : U.Presentation R H}
+  {name : Stack.Outer x y ↪ (Fin e → Bool)} {a : Record S h d e} {M : Move S U k}
 
 /-- One original stack becomes one entire span with exactly one incoming
 mark. The name may occur through different hops for other stacks. -/
@@ -237,8 +205,7 @@ section
 /-! # A short return hop and predecessor-span address -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
-open Coloring
-open Assembly
+open Coloring Assembly
 
 variable {F : Type}
 
@@ -257,12 +224,8 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
 
-open Assembly
-open Coloring
-open Classical
-variable {F : Type}
-variable (S U : Scheme F)
-variable (k : ℕ)
+open Assembly Coloring Classical
+variable {F : Type} (S U : Scheme F) (k : ℕ)
 
 def addressWidth := 1 + max (k + S.h + S.k + S.e) (U.h + U.k + U.e)
 
@@ -310,11 +273,8 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
-open Assembly
-open Coloring
-variable {F : Type}
-variable {S U : Scheme F}
-variable {k h d e : ℕ}
+open Assembly Coloring
+variable {F : Type} {S U : Scheme F} {k h d e : ℕ}
 
 abbrev rowFormat (S : Scheme F) (h d e : ℕ) : Format :=
   ⟨Local S h d e → Bool, Local S h d e, .refl _⟩
@@ -355,8 +315,7 @@ end
 
 section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
-open Coloring
-open Assembly
+open Coloring Assembly
 
 def hop (k : ℕ) : Option (B k) → B (k + 1)
   | some i => ⟨i.val, by have := i.isLt; rw [pow_succ]; omega⟩
@@ -385,13 +344,8 @@ append the long names, which require no indirect reads.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
 
-open Assembly
-open Coloring
-open Classical
-open Install
-variable {F : Type}
-variable (S U : Scheme F)
-variable (k h d e : ℕ)
+open Assembly Coloring Classical Install
+variable {F : Type} (S U : Scheme F) (k h d e : ℕ)
 
 abbrev ReadInput := (B k × Local S h d e) ⊕ Controls S U k
 private abbrev Flag := Candidate k d ⊕ Fin h
@@ -460,8 +414,7 @@ private theorem total {x f o l w n m : ℕ} (hw : w + 1 ≤ m) (hm : 100 ≤ m)
       rw [show m ^ 8 = m ^ 3 * m ^ 5 by ring]
       exact Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ h)
 
-variable (F : Type)
-variable [Field F]
+variable (F : Type) [Field F]
 
 theorem incoming_net (S U : Scheme F) (k h d e : ℕ) :
     let w := addressWidth S U k
@@ -519,11 +472,8 @@ section
 /-! # Cost of updating long names and short marks separately -/
 
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
-open Assembly
-open Coloring
-variable {F : Type}
-variable (S U : Scheme F)
-variable (k h d d' e : ℕ)
+open Assembly Coloring
+variable {F : Type} (S U : Scheme F) (k h d d' e : ℕ)
 
 def cost :=
   let w := addressWidth S U k
@@ -611,17 +561,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
-open Assembly
-open Coloring
-open Packing
-open Classical
-open Finset
+open Assembly Coloring Packing Classical Finset
 
-variable {F J K : Type}
-variable [Fintype J]
-variable [Fintype K]
-variable {S U : Scheme F}
-variable {k h d e : ℕ}
+variable {F J K : Type} [Fintype J] [Fintype K] {S U : Scheme F} {k h d e : ℕ}
 
 def pool (x : Bits J K h e → Bool) : Compact.Input K e → Bool
   | (c, none) => decide (∃ j, x (.inl (j, .inl c)) = true)
@@ -642,17 +584,10 @@ def fromRows (x : B S.m → Local S h d e → Bool) : Record S h d e where
 def Move.update (M : Move S U k) (d' : ℕ) (a : Record S h d e) : Record U h d' e :=
   fromRows (fun v => Trail.update d' (M.incoming a v))
 
-variable [Field F]
-variable {x y : Wire}
-variable {u : ℕ}
-variable {G H : Diagram F (copies x (2 ^ h * u)) (copies y (2 ^ h * u))}
-variable {r : S.format.obj}
-variable {R : U.format.obj}
-variable {p : S.Presentation r G}
-variable {q : U.Presentation R H}
-variable {name : Stack.Outer x y ↪ (Fin e → Bool)}
-variable {a : Record S h d e}
-variable {M : Move S U k}
+variable [Field F] {x y : Wire} {u : ℕ}
+  {G H : Diagram F (copies x (2 ^ h * u)) (copies y (2 ^ h * u))}
+  {r : S.format.obj} {R : U.format.obj} {p : S.Presentation r G} {q : U.Presentation R H}
+  {name : Stack.Outer x y ↪ (Fin e → Bool)} {a : Record S h d e} {M : Move S U k}
 
 def origins (q : U.Presentation R H) (v : B U.m) :=
   univ.filter (fun j : Stack.Outer x y => ∃ s t, (q.boundary (Stack.bit h u x y ((s, t), j))).val.1.1.1 = v)
@@ -711,14 +646,9 @@ end
 
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
-open Classical
-open Install
+open Classical Install
 
-variable {F I J K : Type}
-variable [Field F]
-variable [Fintype I]
-variable [Fintype J]
-variable [Fintype K]
+variable {F I J K : Type} [Field F] [Fintype I] [Fintype J] [Fintype K]
 
 private theorem any_gate (p : (I → Bool) → J × K → Bool) (hp : Depends p 2) :
     BNet F (fun x j => decide (∃ k, p x (j, k) = true))
@@ -848,13 +778,8 @@ end
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail
 
-open Assembly
-open Coloring
-open Install
-open Classical
-variable {F : Type}
-variable (S U : Scheme F)
-variable (k h d e : ℕ)
+open Assembly Coloring Install Classical
+variable {F : Type} (S U : Scheme F) (k h d e : ℕ)
 
 abbrev feed := (receipts S U k h d e).pair (controls S U k)
 private abbrev inputRow : Format := ⟨ReadInput S U k h d e → Bool, _, .refl _⟩

@@ -15,9 +15,7 @@ pass avoids sentinels.
 
 namespace OAI.LinearAlgebra.MatrixExponent.Columns
 
-variable {α : Type*}
-variable [LinearOrder α]
-variable {c n : ℕ}
+variable {α : Type*} [LinearOrder α] {c n : ℕ}
 
 /-- Column number first, position within the column second. -/
 abbrev Grid (c n : ℕ) := Fin c × Fin n
@@ -329,10 +327,7 @@ def trivalent (F : Type) [Field F] : Model :=
 
 namespace Model
 
-variable (M : Model)
-variable {a b u : Wire}
-variable [LinearOrder (Val a)]
-variable {c n m t : ℕ}
+variable (M : Model) {a b u : Wire} [LinearOrder (Val a)] {c n m t : ℕ}
 
 private theorem assemble (B : Layout a b (Grid c n)) (U : Layout a u (Fin (c * n)))
     {f : Val b → Val b} {g : Val u → Val u} (h : M.Runs (copies b t) (copies b t) (mapCopies f t) m)
@@ -474,11 +469,7 @@ theorem sort_lift_iterate {v w : ℕ} (hw : 2 ≤ w) (k : ℕ)
 
 end Model
 
-variable {F : Type}
-variable [Field F]
-variable {a : Wire}
-variable [LinearOrder (Val a)]
-variable {m t : ℕ}
+variable {F : Type} [Field F] {a : Wire} [LinearOrder (Val a)] {m t : ℕ}
 
 theorem sort_lift_iterate {v w : ℕ} (hw : 2 ≤ w) (k : ℕ)
     (hv : 2 ^ k * (w + v - 2) ≤ 3 ^ k * (w - 2))
