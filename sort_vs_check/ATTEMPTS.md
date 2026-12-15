@@ -560,3 +560,23 @@ Consequence: a NAND ratio > 1 implies only B2 ratio > 1/5 — nothing for the ma
 - The counting family grows like 2^(w+1), so it only wins at w ≤ 2. Best found at 3 keys: 0, 4, 9 for w = 1, 2, 3 (need 1, 5, 9).
 - `PhiLemmaK2W 3 3` (w ≥ 3) is consistent with data, zero slack at (3,3), weak search; hybrid gadgets untested.
 - Consequence if `PhiLemmaK2W 3 3` held: `strictSeparation_of_phiW` for n ≥ 4, w ≥ 3; `sorter_ratio_of_phiW` 9/8 for n ≥ 8, w ≥ 3.
+## NAND two-key row: separation for all w ≥ 1 (Nand/TwoKeyNand.lean, 2026-12-15). PROVED
+
+- Model: every gate a 2-input NAND (k8 lead's Nand/Basis, Transfer, Checker copied unchanged from lead/k8-column).
+- Count `NF` = members of a NAND straight-line family (`NSL`) that are not atoms (constants, positive literals);
+  complements are NOT identified (an inverter is a gate).
+- `nf_step` (line 395): peeling the top bit pair x = a0, y = b0 := 0 kills ≥ 5: the outputs x∧y, x∨y (→ 0); two distinct
+  non-constant inputs of those output gates (r∧s = ¬(x∧y), p∧q = ¬(x∨y), → 1); the first member not symmetric in
+  (x, y), which reads x or y directly (→ 1). Key facts: a function constant on {x ≠ y} is symmetric (`sym_of_off`), so
+  the AND-gate inputs differ from the non-symmetric member; the case analysis is `two_inputs`.
+- `nf_base` (line 349): ≥ 4 (outputs + two inputs). `twoKeyNF_all`: NF ≥ 5w − 1.
+- `nand_sorter_two_5w` (511): NAND sorters of two w-bit keys need ≥ 5w − 1 gates (w ≥ 1).
+  `margin_nand_two` (529): every NAND sorter ≥ checker + 2 (checker `exists_checker_nand`, 5w − 3).
+  `strictSeparationNand_two` (539): StrictSeparationNand 2 w for all w ≥ 1. Axioms: propext, Classical.choice, Quot.sound.
+- Exact NAND data (SAT, data/nand2/nandsat.py): sorter(2,1) = 5, checker(2,1) = 2, checker(2,2) = 7, sorter(2,2) ≥ 12.
+
+## PARKED: TwoKeyThinMaskedOpen (B2, two keys, 5 per layer)
+- Data: no counterexample (1100 rows + 1100 masked rewrites); open case only at w = 2 in the data; 5th dead class has
+  two shapes (data/parts/PARTS.md). "w ≥ 3 ⇒ |KSet| ≥ 4" not proved; SAT probe (data/parts/noK4.py) finds a 9-gate
+  w = 2 sorter with KSet = {AND, OR, g} (so |KSet| = 3 is realised at optimal size); w = 3 runs timed out.
+  Parked in favour of the NAND row.
