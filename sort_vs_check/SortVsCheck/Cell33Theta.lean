@@ -159,4 +159,12 @@ theorem cell33Theta : Cell33Theta := by
 theorem strictSeparation_three_three : StrictSeparation 3 3 :=
   strictSeparation_three_three_of_theta cell33Theta
 
+/-- **Proved:** for three keys, one more bit layer costs at least `7` classes (any width ≥ 1 base). -/
+theorem widthStep_three_seven : WidthStep 3 7 :=
+  widthStep_three_seven_of_theta cell33Theta
+
+/-- **Proved:** three 3-bit keys need at least `20` classes (checker: `19`). -/
+theorem sortFamBound_three_three : SortFamBound 3 3 20 :=
+  sortFamBound_three_three_of_theta cell33Theta
+
 end SortVsCheck
