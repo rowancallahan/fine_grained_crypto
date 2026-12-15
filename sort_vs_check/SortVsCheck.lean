@@ -59,3 +59,4 @@ public import SortVsCheck.PhiSep
 public import SortVsCheck.PhiDual
 public import SortVsCheck.PhiBase
 public import SortVsCheck.PhiSepBase
+public import SortVsCheck.PhiK2Small
