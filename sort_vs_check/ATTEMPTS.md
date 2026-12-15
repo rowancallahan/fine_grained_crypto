@@ -580,3 +580,12 @@ Consequence: a NAND ratio > 1 implies only B2 ratio > 1/5 — nothing for the ma
   two shapes (data/parts/PARTS.md). "w ≥ 3 ⇒ |KSet| ≥ 4" not proved; SAT probe (data/parts/noK4.py) finds a 9-gate
   w = 2 sorter with KSet = {AND, OR, g} (so |KSet| = 3 is realised at optimal size); w = 3 runs timed out.
   Parked in favour of the NAND row.
+
+## PARKED: NAND two-key step 6 (2026-12-15)
+- Data (data/nand2/kill6_*, 893 verified NAND sorters): min top-layer kill 7 (w=2), 9 (w=3,4), 10 (w=5); interior ≥ 11;
+  NAND sorter(2,2) = 13 (SAT, 12 UNSAT). SAT "≤ 5 deaths" at w=2: UNSAT for 13, 14 gates.
+- Candidate 6th deaths under the 00 peel: a further direct reader of x/y; a reader of T_min/T_max; a complementary-pair gate
+  NAND(u, NAND(u,d)) with d → 1. Every collected circuit has one.
+- Hard case (no proof): x, y read only by NAND(x,y), ¬x, ¬y; T's unread; order information only through readers of ¬x, ¬y,
+  which become inverters under 00. The 11 peel kills them but has no clean general count in NAND (no complement duality).
+- Parked by coordinator in favour of separation everywhere (NAND n = 3 → 2 step: target sorter(3,w) ≥ 10w − 2).
