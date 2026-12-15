@@ -645,3 +645,14 @@ MAX (data/max/MAX.md): not a separation route; key-fix kills in optimal MAX circ
 - Hard case (no proof): x, y read only by NAND(x,y), ¬x, ¬y; T's unread; order information only through readers of ¬x, ¬y,
   which become inverters under 00. The 11 peel kills them but has no clean general count in NAND (no complement duality).
 - Parked by coordinator in favour of separation everywhere (NAND n = 3 → 2 step: target sorter(3,w) ≥ 10w − 2).
+
+## Per-bit key removal deaths (NAND, D1–D5), k2 lead
+
+Task: bit-by-bit key removal x = x_{k,j} := 0 with the prefix of key k already 0. Target was 5 deaths per bit (D1–D5).
+- Proved in `Nand/PerBit.lean`:
+  - `three_deaths` and `nf_perbit_three`: NF drops by ≥ 3. Hypotheses: a non-atom member mo ≤ x, and every x-flip changes some member.
+    The deaths are D1 (= mo) plus either D2/D3 (both inputs of mo's gate), or the inverter input t plus a third member (via `agree`).
+  - `NF_image_merge`: merge-aware counting.
+- Fails: 3 is attained by real 3-key sorters at w = 1, 2, 3 (`data/perbit/PERBIT.md`). So D4 and D5 cannot both be atom deaths.
+  The dead-reader consumer merge brings the worst pool cases only to 4. The total NF drop with merges is ≥ 5 in every pool case.
+- Not a statement change: these are new side lemmas.
