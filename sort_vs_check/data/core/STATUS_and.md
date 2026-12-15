@@ -10,3 +10,6 @@ Literal-partner case closed: AstraMaskLiteral.lean (twoTopZeroW_and_mask_no_lite
 - Known relevant facts from earlier k8 work: XORCONS.md (XOR consumers can both survive in non-tight families);
   ISOMASK_AND.md (agreement fails: h = [K' < max(K_i,K_t)] is consistent with all outputs); symmetry check: minimal
   families need not be symmetric under swapping two keys (3×1 comparator network (0,1),(1,2),(0,1)).
+- Redirected helper to the outside helper's four-slice setting (data/astra/FOURSLICES.md): first check its +4 proof and the
+  "exactly three" tight-case analysis, then small-w search for tight four-slice families (d_B = d_y = 3, x_B = x_y = 1,
+  AND non-literal partner or XOR reader).
