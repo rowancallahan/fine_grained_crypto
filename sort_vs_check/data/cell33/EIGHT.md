@@ -156,3 +156,20 @@ New Lean lemmas needed:
 8. no X member is ± a point indicator in (s,t) with fixed polarity;
 9. a top-independent member constant on Q_c is trivial;
 10. card_eight.
+
+## 9. k2 lead: THETA0 with XOR-type o* (PAPER, complete; replaces the open end of section 7)
+Data (rest_types.py): every THETA family in the store (34) is THETA0 with o* = A3 of AND type, already proved in Lean (theta0_and_eight). THETA1 and XOR-type o* have no stored instance.
+Setting: o* = u ⊕ W' ⊕ k' (LemOB). u ∉ X ∪ R, u is non-new for both c. Goal: one more Good element (non-new, ∉ X ∪ R) for some c.
+1. u ∈ C(c) for some c: W' is a member in C(c), earlier than u, and ∉ X. It (or its lemmaU element) is Good at c and differs from u. Done.
+2. u is non-constant on both cubes. Any Good element taken from some C(c) differs from u. Apply lemmaO to the other two outputs o_k (hnl holds by B5X and no AO).
+   - LemOA: the inputs cannot both be X members, because no X output is a two-input function of the other two (check on top patterns). An input p ∉ X lies in C(c_k), so p or its lemmaU element is Good. Done.
+   - LemOB with u_k ∈ X: u_k is constant on both cubes, so W'_k is a member jw in C(c). Also jw ∉ X, since o_k = X ⊕ X ⊕ const is not an X function (the pairwise XORs are [#=2], [#=1], [#∈{1,2}]). Good. Done.
+   - LemOB with u_k ∉ X and u_k ≠ u: u_k ∉ R (B5X), so u_k is Good for every c. Done.
+   - Remaining: all three outputs are u ⊕ W_k ⊕ const, with W_k earlier than u. On each Q_c every W_k has image ±u|Q_c.
+     - The W's are pairwise distinct, since W_a = W_b would make X_a ⊕ X_b constant.
+     - At most one W is a low literal, since two low literals would make X_a ⊕ X_b top-free.
+     - Among member W's, a later one merges with an earlier one: nn_of_rel, for both c. If a low literal y is among them, u|Q = ±y is trivial and every member W has a trivial image.
+     - Hence among the member W's, all but possibly the earliest (and with a low literal, all of them) are non-new for both c.
+     - Key lemma (mixed difference): two member W's cannot both be readers. If W_a = r_s and W_b = r_t (s ≠ t), then X_a ⊕ X_b ⊕ s ⊕ t = v_s ⊕ v_t ⊕ const, with v_s independent of s and v_t independent of t. So for fixed third top and lows, the mixed second difference in (s, t) of X_a ⊕ X_b is 0. But [#=2] at s3 = 0 is s∧t (difference 1), [#=1] at s3 = 1 is ¬s∧¬t (difference 1), and [#∈{1,2}] at s3 = 0 is s∨t (difference 1).
+     - So a non-new member W outside R exists. It is earlier than u, hence ∉ X, and it differs from u. Done.
+So THETA0 gives 8 for every first-output type, on paper. Not refereed yet. Lean: next. Left after this: THETA1.

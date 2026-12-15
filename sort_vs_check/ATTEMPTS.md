@@ -697,3 +697,7 @@ input images; a root group contains a consumer of a dead-to-1 wire (NAND(dead,y)
 forced. Abstract family S = {not y, c = NAND(x,y), mo = NAND(c,c), d = NAND(x, not y)} meets every hypothesis of
 three_deaths/four_or_inverter (witness x=1,y=0, wire d) with drop exactly 3, so any proof needs sorter semantics beyond PerBit.
 SAT (dropsat.py) for a drop<=3 4-key 1-bit family is out of reach (K=25 weak bound already 84 s). ce2/ce3 restricted to live gates: drop 6-10, ce3 minimum 7 (3-4 deaths).
+- Later the same day: all of THETA0 is PROVED.
+  - `Theta.theta0_eight` (Cell33ThetaO.lean:484) covers every type of first top output. The XOR type is `theta0_xor_eight`; the paper argument is EIGHT.md section 9, refereed.
+  - Further narrowing: `L8Rest` follows from the open `L8Rest1` (THETA1 only, Cell33EightRest.lean:52).
+  - `widthStep_three_eight_of_rest1 : ThinMaskedOpen3 → L8Rest1 → WidthStep 3 8` (:115).
