@@ -16,7 +16,7 @@ Each tender runs `./tender.sh n w B 3 lo hi` (4 workers), which exits 1 unless e
 | A9 | 3 | 2 | 12 | 3 | 28980 | 32200 | tender/k8-fam14-A9 | done (verified 3220/3220 RESULT, 3 runs) | 1006466760 | 0 |
 | A10 | 3 | 2 | 12 | 3 | 32200 | 35420 | tender/k8-fam14-A10 | done (verified 3220/3220 RESULT) | 1408203081 | 0 |
 | A11 | 3 | 2 | 12 | 3 | 35420 | 38630 | tender/k8-fam14-A11 | done (verified 3210/3210 RESULT) | 511243424 | 0 |
-| B0 | 2 | 3 | 11 | 3 | 0 | 41444 | tender/k8-fam14-B0 | pending | | |
+| B0 | 2 | 3 | 11 | 3 | 0 | 41444 | tender/k8-fam14-B0 | done (verified 41444/41444 RESULT, 3 runs) | 4845265694 | 0 |
 | B1 | 2 | 3 | 11 | 3 | 41444 | 82888 | tender/k8-fam14-B1 | pending | | |
 
 ## Result A (search-checked, NOT a proof)
