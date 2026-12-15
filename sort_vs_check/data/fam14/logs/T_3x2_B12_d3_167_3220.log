@@ -1630,3 +1630,7 @@ chunk 1795 RESULT n=3 w=2 B=12 nodes=949438 found=0 best=-1 splitcount=38630 tim
 chunk 1796 RESULT n=3 w=2 B=12 nodes=901910 found=0 best=-1 splitcount=38630 time=10.21s
 chunk 1797 RESULT n=3 w=2 B=12 nodes=829684 found=0 best=-1 splitcount=38630 time=9.52s
 chunk 1798 RESULT n=3 w=2 B=12 nodes=887622 found=0 best=-1 splitcount=38630 time=9.60s
+chunk 1800 RESULT n=3 w=2 B=12 nodes=850463 found=0 best=-1 splitcount=38630 time=13.63s
+chunk 1799 RESULT n=3 w=2 B=12 nodes=896988 found=0 best=-1 splitcount=38630 time=14.95s
+chunk 1802 RESULT n=3 w=2 B=12 nodes=841251 found=0 best=-1 splitcount=38630 time=9.64s
+chunk 1801 RESULT n=3 w=2 B=12 nodes=853142 found=0 best=-1 splitcount=38630 time=14.12s
