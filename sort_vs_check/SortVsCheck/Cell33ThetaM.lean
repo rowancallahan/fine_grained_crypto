@@ -362,6 +362,139 @@ theorem caseC (hH : HSmall T) {o : ℕ} (ho : FirstX T o)
       · exact ⟨c, js, jt, hjj, good_of_const T ho (lt_trans hjs hp) hcs hRs,
           good_of_const T ho (lt_trans hjt hq) hct hRt⟩
 
+/-- The AND/OR-type data of the first top output. -/
+theorem andData_of {o : ℕ} (ho : FirstX T o)
+    (hnl : ∀ p ∈ T.Tt, ∀ b, T.U o ≠ lit p b ∧ T.V o ≠ lit p b)
+    (hand : ∃ x0 y0 k : Bool, ∀ a b, T.op o a b = xor k (decide (a = x0 ∧ b = y0))) :
+    AndData T o := by
+  obtain ⟨x0, y0, k, hk⟩ := hand
+  have hi := ho.1
+  have hc : ∀ c z, T.g o (Zc T.Tt c z) = c := fun c z => ZcX T.hT ho.2.1 c z
+  have hg := T.gate o hi
+  have hwU := T.wU o hi
+  have hwV := T.wV o hi
+  have cU := wclass T hnl (Or.inl rfl) hwU
+  have cV := wclass T hnl (Or.inr rfl) hwV
+  have gx : ∀ z, T.g o z = xor k (decide (T.U o z = x0 ∧ T.V o z = y0)) := by
+    intro z; rw [hg]; exact hk _ _
+  have hconst : ∀ z, T.U o (Zc T.Tt (xor k true) z) = x0 ∧
+      T.V o (Zc T.Tt (xor k true) z) = y0 := by
+    intro z
+    have := hc (xor k true) z
+    rw [gx] at this
+    have hd : decide (T.U o (Zc T.Tt (xor k true) z) = x0 ∧
+        T.V o (Zc T.Tt (xor k true) z) = y0) = true := by
+      revert this
+      generalize decide (T.U o (Zc T.Tt (xor k true) z) = x0 ∧
+        T.V o (Zc T.Tt (xor k true) z) = y0) = d
+      cases d <;> cases k <;> simp
+    exact of_decide_eq_true hd
+  have hdU : ∃ ju < o, T.U o = T.g ju := by
+    rcases cU with ⟨k0, hk0⟩ | ⟨p, hp, b, hb⟩ | h
+    · exfalso
+      refine deg_bad T.toCx hi hwV (fun v => xor k (decide (k0 = x0 ∧ v = y0))) ?_
+      rw [hg]; funext z; rw [hk]; simp [hk0]
+    · exfalso
+      apply not_constOn_lit hp b (c := xor k true)
+      refine ⟨x0, fun z => ?_⟩
+      rw [← hb]; exact (hconst z).1
+    · exact h
+  have hdV : ∃ jv < o, T.V o = T.g jv := by
+    rcases cV with ⟨k0, hk0⟩ | ⟨p, hp, b, hb⟩ | h
+    · exfalso
+      refine deg_bad T.toCx hi hwU (fun u => xor k (decide (u = x0 ∧ k0 = y0))) ?_
+      rw [hg]; funext z; rw [hk]; simp [hk0]
+    · exfalso
+      apply not_constOn_lit hp b (c := xor k true)
+      refine ⟨y0, fun z => ?_⟩
+      rw [← hb]; exact (hconst z).2
+    · exact h
+  obtain ⟨ju, hju, hUj⟩ := hdU
+  obtain ⟨jv, hjv, hVj⟩ := hdV
+  have hne : ju ≠ jv := by
+    rintro rfl
+    refine deg_bad T.toCx hi hwU (fun u => xor k (decide (u = x0 ∧ u = y0))) ?_
+    rw [hg]; funext z; simp only [hk, hUj, hVj]
+  refine ⟨xor k true, ju, jv, x0, y0, k, hju, hjv, hne, ⟨x0, fun z => ?_⟩, ⟨y0, fun z => ?_⟩, ?_⟩
+  · rw [← hUj]; exact (hconst z).1
+  · rw [← hVj]; exact (hconst z).2
+  · intro z; rw [gx, hUj, hVj]
+
+theorem two_extra (hH : HSmall T) (hno : ∀ s ∈ T.Tt, ¬AO T s) {o : ℕ} (ho : FirstX T o)
+    (hd : AndData T o) : TwoExtra T := by
+  obtain ⟨c, ju, jv, x0, y0, k, hju, hjv, hne, hcu, hcv, heq⟩ := hd
+  by_cases hb : IsR T ju ∧ IsR T jv
+  · rcases lt_or_gt_of_ne hne with h | h
+    · refine caseC T hH ho hjv h hcv hcu hb.2 hb.1 (x0 := y0) (y0 := x0) (k := k) ?_
+      intro z; rw [heq]; simp only [and_comm]
+    · exact caseC T hH ho hju h hcu hcv hb.1 hb.2 heq
+  · exact caseAB T hH hno ho hju hjv hne hcu hcv heq hb
+
+theorem card_eight {a b c d e f g h : ℕ} (hl : [a, b, c, d, e, f, g, h].Nodup) :
+    ({a, b, c, d, e, f, g, h} : Finset ℕ).card = 8 := by
+  have := List.toFinset_card_of_nodup hl
+  simpa using this
+
+/-- **Eight non-new indices** in THETA0 when the first top output is AND/OR-type. -/
+theorem theta0_and_eight (hH : HSmall T) (hno : ∀ s ∈ T.Tt, ¬AO T s) {o : ℕ}
+    (ho : FirstX T o)
+    (hand : ∃ x0 y0 k : Bool, ∀ a b, T.op o a b = xor k (decide (a = x0 ∧ b = y0))) :
+    ∃ c, ∃ I : Finset ℕ, I.card = 8 ∧ ∀ i ∈ I, i < T.n ∧ NonNew T.g (Zc T.Tt c) i := by
+  have hnl := hnl_of T hH ho.1 (fun s hs => B5X T hs ho.2.1) (fun s hs h => absurd h (hno s hs))
+  obtain ⟨c, x, y, hxy, ⟨hx, hnx, hxX, hxR⟩, ⟨hy, hny, hyX, hyR⟩⟩ :=
+    two_extra T hH hno ho (andData_of T ho hnl hand)
+  have hsing : ∀ s ∈ T.Tt, ∃ r, Sing T s r := fun s hs =>
+    (classify T hH hs).resolve_right (hno s hs)
+  obtain ⟨s0, hs0⟩ : T.Tt.Nonempty := Finset.card_pos.1 (by rw [T.hT]; omega)
+  obtain ⟨s1, s2, h01, h02, h12, hTt⟩ := triple T.hT hs0
+  have hs1 : s1 ∈ T.Tt := by rw [hTt]; simp
+  have hs2 : s2 ∈ T.Tt := by rw [hTt]; simp
+  obtain ⟨r0, hr0⟩ := hsing s0 hs0
+  obtain ⟨r1, hr1⟩ := hsing s1 hs1
+  obtain ⟨r2, hr2⟩ := hsing s2 hs2
+  have d01 : r0 ≠ r1 := fun h => sing_ne T hH hs0 hs1 h01 hr0 (h ▸ hr1)
+  have d02 : r0 ≠ r2 := fun h => sing_ne T hH hs0 hs2 h02 hr0 (h ▸ hr2)
+  have d12 : r1 ≠ r2 := fun h => sing_ne T hH hs1 hs2 h12 hr1 (h ▸ hr2)
+  have xA := T.iA_ne_iM
+  have xB := T.iA_ne_iO
+  have xC := T.iM_ne_iO
+  have ne_of : ∀ {s r}, s ∈ T.Tt → Sing T s r → r ≠ T.iA ∧ r ≠ T.iM ∧ r ≠ T.iO := by
+    intro s r hs hr
+    have h := rX T hH hs hr
+    refine ⟨fun e => h ?_, fun e => h ?_, fun e => h ?_⟩
+    · rw [e]; exact Or.inl T.hiA.2
+    · rw [e]; exact Or.inr (Or.inl T.hiM.2)
+    · rw [e]; exact Or.inr (Or.inr T.hiO.2)
+  obtain ⟨a0, a1, a2⟩ := ne_of hs0 hr0
+  obtain ⟨b0, b1, b2⟩ := ne_of hs1 hr1
+  obtain ⟨e0, e1, e2⟩ := ne_of hs2 hr2
+  have notX : ∀ {j}, ¬IsXf T.Tt (T.g j) → j ≠ T.iA ∧ j ≠ T.iM ∧ j ≠ T.iO := fun hX =>
+    ⟨fun e => hX (by rw [e]; exact Or.inl T.hiA.2),
+      fun e => hX (by rw [e]; exact Or.inr (Or.inl T.hiM.2)),
+      fun e => hX (by rw [e]; exact Or.inr (Or.inr T.hiO.2))⟩
+  have notR : ∀ {j}, ¬IsR T j → j ≠ r0 ∧ j ≠ r1 ∧ j ≠ r2 := fun hR =>
+    ⟨fun e => hR ⟨s0, hs0, e ▸ hr0⟩, fun e => hR ⟨s1, hs1, e ▸ hr1⟩,
+      fun e => hR ⟨s2, hs2, e ▸ hr2⟩⟩
+  obtain ⟨xa, xb, xc⟩ := notX hxX
+  obtain ⟨ya, yb, yc⟩ := notX hyX
+  obtain ⟨x0, x1, x2⟩ := notR hxR
+  obtain ⟨y0, y1, y2⟩ := notR hyR
+  refine ⟨c, {T.iA, T.iM, T.iO, r0, r1, r2, x, y}, card_eight ?_, ?_⟩
+  · simp [List.nodup_cons, xA, xB, xC, a0.symm, b0.symm, e0.symm, xa.symm, a1.symm, b1.symm,
+      e1.symm, xb.symm, a2.symm, b2.symm, e2.symm, xc.symm, d01, d02, d12, x0.symm, x1.symm,
+      x2.symm, ya.symm, yb.symm, yc.symm, y0.symm, y1.symm, y2.symm, hxy]
+  · intro i hi
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hi
+    rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact ⟨T.hiA.1, nn_X T c T.hiA.1 (Or.inl T.hiA.2)⟩
+    · exact ⟨T.hiM.1, nn_X T c T.hiM.1 (Or.inr (Or.inl T.hiM.2))⟩
+    · exact ⟨T.hiO.1, nn_X T c T.hiO.1 (Or.inr (Or.inr T.hiO.2))⟩
+    · exact ⟨hr0.1.1, nn_sing T c hs0 hr0⟩
+    · exact ⟨hr1.1.1, nn_sing T c hs1 hr1⟩
+    · exact ⟨hr2.1.1, nn_sing T c hs2 hr2⟩
+    · exact ⟨hx, hnx⟩
+    · exact ⟨hy, hny⟩
+
 end
 
 end Theta
