@@ -9,7 +9,7 @@ Each tender runs `./tender.sh n w B 3 lo hi` (4 workers), which exits 1 unless e
 | A2 | 3 | 2 | 12 | 3 | 6440 | 9660 | tender/k8-fam14-A2 | pending | | |
 | A3 | 3 | 2 | 12 | 3 | 9660 | 12880 | tender/k8-fam14-A3 | done (verified 3220/3220 RESULT) | 1050628401 | 0 |
 | A4 | 3 | 2 | 12 | 3 | 12880 | 16100 | tender/k8-fam14-A4 | pending | | |
-| A5 | 3 | 2 | 12 | 3 | 16100 | 19320 | tender/k8-fam14-A5 | pending | | |
+| A5 | 3 | 2 | 12 | 3 | 16100 | 19320 | tender/k8-fam14-A5 | done (verified 3220/3220 RESULT) | 1235512601 | 0 |
 | A6 | 3 | 2 | 12 | 3 | 19320 | 22540 | tender/k8-fam14-A6 | pending | | |
 | A7 | 3 | 2 | 12 | 3 | 22540 | 25760 | tender/k8-fam14-A7 | pending | | |
 | A8 | 3 | 2 | 12 | 3 | 25760 | 28980 | tender/k8-fam14-A8 | done (verified 3220/3220 RESULT, 2 runs) | 1010381860 | 0 |
