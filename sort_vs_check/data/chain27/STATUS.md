@@ -11,3 +11,5 @@
   - in the width-3 residual the two controls add 7 on top of SORT(3,1) = 6;
   - the Lean 14 comes from per-bit arguments, which are known to be loose (O3).
   - My guess is 20–25: then UNSAT at 14 and 15 is true but slow to prove.
+
+## SORT(3,2) G=14 cube results (appended automatically)
