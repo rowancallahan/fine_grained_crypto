@@ -23,3 +23,14 @@ Order of goals: (1) full separation (all n ≥ n0, w ≥ w0, explicit); (2) cons
 
 No NAND separation is proved at any cell with w ≥ 2. Needed: NAND-specific per-key gain > 5w − 1 (checker per key)
 or per-bit gain > 5(n−1) (checker per bit).
+
+## NAND function-count framework (Nand/Fam.lean)
+| result | statement | file:line |
+|---|---|---|
+| `N_add_negLit_le_M` | classes + negated literals ≤ function count M | Nand/Fam.lean:68 |
+| `size_of_nandFamBound` | NandFamBound ⇒ NAND sorter size bound | Nand/Fam.lean:115 |
+| `nandFamBound_of_sortFamBound` | every B2 SortFamBound is a NandFamBound | Nand/Fam.lean:127 |
+| `NandKeyStep6` | OPEN: NandFamBound n w B → NandFamBound (n+1) w (B+6w), n ≥ 3, w ≥ 3 | Nand/Fam.lean:144 |
+| `strictSeparationNand_of_keyStep6` | CONDITIONAL on NandKeyStep6: StrictSeparationNand n w, n ≥ 6, w ≥ 3 | Nand/Fam.lean:163 |
+Blocker: a class killed by a key restriction can collapse to a NEW negated literal ¬x_i, which still costs a NAND gate,
+so B2 class kills don't transfer to function kills. Data (KEYDATA.md, non-optimal circuits only): key kills 22–105 functions ≫ 5w−1.
