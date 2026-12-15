@@ -1,0 +1,6 @@
+min n=2 required non-atom outputs: 2
+min n=2 K=6 d<=6:UNSAT(0s) d<=8:UNSAT(0s) d<=9:UNSAT(0s) d<=10:UNSAT(0s) d<=12:UNSAT(0s)
+min n=2 K=7 d<=6:UNSAT(0s) d<=8:UNSAT(0s) d<=9:UNSAT(0s) d<=10:UNSAT(0s) d<=12:UNSAT(0s)
+min n=2 K=8 d<=6:UNSAT(1s) d<=8:UNSAT(0s) d<=9:UNSAT(0s) d<=10:UNSAT(0s) d<=12:UNSAT(0s)
+min n=2 K=9 d<=6:UNSAT(6s) d<=8:UNSAT(2s) d<=9:UNSAT(4s) d<=10:UNSAT(4s) d<=12:UNSAT(5s)
+min n=2 K=10 d<=6:UNSAT(6s) d<=8:UNSAT(17s) d<=9:UNSAT(24s) d<=10:UNSAT(13s) d<=12:UNSAT(12s)

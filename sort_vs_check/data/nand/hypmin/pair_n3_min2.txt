@@ -1,0 +1,4 @@
+min2 n=3 K=8 deaths<=5:UNSAT(1s) deaths<=7:UNSAT(2s) deaths<=8:UNSAT(3s) deaths<=9:UNSAT(3s) deaths<=10:UNSAT(2s) deaths<=12:UNSAT(3s)
+min2 n=3 K=9 deaths<=5:UNSAT(7s) deaths<=7:UNSAT(13s) deaths<=8:UNSAT(1s) deaths<=9:UNSAT(11s) deaths<=10:UNSAT(12s) deaths<=12:UNSAT(11s)
+min2 n=3 K=10 deaths<=5:UNSAT(11s) deaths<=7:UNSAT(6s) deaths<=8:UNSAT(4s) deaths<=9:UNSAT(4s) deaths<=10:UNSAT(5s) deaths<=12:UNSAT(5s)
+min2 n=3 K=11 deaths<=5:UNSAT(5s) deaths<=7:UNSAT(18s) deaths<=8:UNSAT(22s) deaths<=9:UNSAT(53s) deaths<=10:UNSAT(22s) deaths<=12:UNSAT(19s)

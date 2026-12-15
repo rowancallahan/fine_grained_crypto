@@ -1,0 +1,2 @@
+min+2nd+3rd n=3 K=11 d<=3:UNSAT(14s) d<=4:UNSAT(60s)
+min+2nd+3rd n=3 K=12 d<=3:UNSAT(94s) d<=4:TIMEOUT(111s)
