@@ -14,3 +14,5 @@ slice n=3 k=2 G=8 rows=384 UNSAT 8.9s
 slice n=3 k=2 G=9 rows=384 UNSAT 126.4s
 slice 3 2 G=10 TIMEOUT 3600s
 
+slice 3 2 G=12 TIMEOUT 3600s
+slice 3 2 G=13 STOPPED (freed core for five-input search)
