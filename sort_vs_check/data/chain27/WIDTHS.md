@@ -1,0 +1,56 @@
+# Three keys: the two-top-zero residual across widths
+
+Route (`SortVsCheck/AstraMuxStep.lean`): `MuxResidualLower w 2` (fix two tops to zero at width w+2;
+residual N ≥ B(w+1) + 2) gives the 8-class width step at width w+2.
+
+| w | width | residual | needed | status |
+|---|---|---|---|---|
+| 0 | 2 | Four8: 4 inputs (t,a,b,c), 3 outputs | ≥ 8 = 6 + 2 | **Lean** (`four8`, Chain27Four.lean) |
+| 1 | 3 | 7 inputs; Astra's reduction (A=C=0, ≥ 3 kills, paper argument) → 5 inputs (y,B,a,b,c), 5 outputs | 5-input ≥ 13 ⇒ 7-input ≥ 16 = 14 + 2 | SAT only (below) |
+| 2 | 4 | 10 inputs | ≥ B(3,3) + 2 | no reduction yet |
+
+What each gives:
+- w=1: `SortFamBound 3 3 22`, then +7+7 gives 36 at width 5, above the checker's 35. That is (3,5), Lean conditional `strictSeparation_three_five_of_mux : MuxResidualLower 1 2 → StrictSeparation 3 5` (`SortVsCheck/Cell35.lean`).
+- (3,6) needs 44: 22 + 7·3 = 43, short by 1. With w=2 as well: 30 at width 4, 44 at width 6.
+
+## w = 1: five-input residual (SAT only)
+Function (Astra, `data/astra/muxsearch/README.md`): inputs y, B, a, b, c. Outputs:
+- q = y&B
+- r = ¬y&B
+- the three low outputs:
+
+| (y,B) | lows |
+|---|---|
+| (0,0) | AND3, MAJ, OR3 |
+| (0,1) | a&c, a\|c, b |
+| (1,0) | a&b, a\|b, c |
+| (1,1) | a, b, c |
+
+Encoder: `data/chain27/five_sat.py` (own encoder, independent of Astra's five.py; CaDiCaL 1.5.3 via python-sat). It counts gates = min N (one gate per class; outputs up to complement; literals free).
+
+WLOG constraints:
+- normal gates;
+- nondegenerate gates;
+- every gate read or an output;
+- canonical order;
+- `qr`: gates 0,1 are q, r read directly from y, B (any gate computing q can be replaced by one reading y, B; their pair is the lex-smallest, so canonical order keeps them first);
+- `cube=K`: gate 2's input pair is fixed to pair number K (21 disjoint, exhaustive cases).
+
+| size | result | command | time |
+|---|---|---|---|
+| 9 | UNSAT | `five_sat.py 9` (no qr) | 110 s |
+| 9 | UNSAT | `five_sat.py 9 qr` | 4 s |
+| 10 | UNSAT | `five_sat.py 10 qr` | 34 s |
+| 11 | UNSAT | `cubes.sh 11 21 3 7000` (21 cubes, all UNSAT) | 17–70 s each |
+| 12 | running | `cubes.sh 12 21 3 7000` | |
+
+No DRAT/LRAT certificates are saved yet; python-sat's CaDiCaL binding does not emit them. Re-running with the standalone cadical/kissat binary plus drat-trim is the cleanup step.
+
+## w = 0: structure of all optimal Four8 solutions (`enum8.py`, complete under the WLOG constraints)
+474 optimal 8-gate solutions:
+- **How t is read:** always through AND-type gates, never XOR-masked. 464 solutions read t once; 10 read it twice (both AND-type).
+- **One t-reader (464):** the t := 0 projection has 7 classes, a suboptimal one-bit 3-sorter, and t := 0 kills 1. So 8 = 7 + 1.
+- **Two t-readers (10):** the projection has 6 classes, an optimal 3-sorter, and t := 0 kills 2. So 8 = 6 + 2.
+- **t := 1 projection:** 2 classes (386 solutions) or 3 (88).
+- **The other operand of the t-reader:** an input in 272 solutions, a gate in 192, both in 10.
+- **Pattern:** either the remaining top costs 2 direct readers, or it costs one reader plus an extra class in the t=0 part. The total is always 6 + 2.
