@@ -80,10 +80,14 @@ def solve(G):
         for (a,c) in pairs[x]:
             for (d,e_) in pairs[x+1]:
                 if (d,e_)<(a,c) and x not in (d,e_): cl.append([-V('s',x,a,c),-V('s',x+1,d,e_)])
+    import os
+    if os.environ.get('CUBE') is not None and G>0: cl.append([V('s',NI,*pairs[NI][int(os.environ['CUBE'])])])
     s=Cadical153(bootstrap_with=cl); return s.solve()
 def worker(G,q): q.put(solve(G))
 print(f'n={n} w={w} jobs={"+".join(JOBS)} inputs={NI} rows={R} nontrivial target classes={len(T_)}',flush=True)
-for G in range(len(T_),maxG+1):
+import os
+G0=int(os.environ.get('G0',len(T_)))
+for G in range(G0,maxG+1):
     q=mp.Queue(); p=mp.Process(target=worker,args=(G,q)); t0=time.time(); p.start(); p.join(T)
     if p.is_alive(): p.terminate(); print(f' G={G} TIMEOUT {T}s',flush=True); print('RESULT unknown >=',G); break
     res=q.get(); print(f' G={G} {"SAT" if res else "UNSAT"} {time.time()-t0:.1f}s',flush=True)

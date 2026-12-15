@@ -6,3 +6,5 @@ n=3 w=2 jobs=chk inputs=6 rows=64 nontrivial target classes=1
  G=5 UNSAT 0.2s
  G=6 UNSAT 3.6s
  G=7 UNSAT 68.7s
+ G=8 TIMEOUT 900.0s
+RESULT unknown >= 8

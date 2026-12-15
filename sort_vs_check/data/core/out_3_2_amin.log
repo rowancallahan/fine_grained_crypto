@@ -6,3 +6,5 @@ n=3 w=2 jobs=amin inputs=6 rows=64 nontrivial target classes=1
  G=5 UNSAT 0.4s
  G=6 UNSAT 4.6s
  G=7 UNSAT 135.5s
+ G=8 TIMEOUT 900.0s
+RESULT unknown >= 8
