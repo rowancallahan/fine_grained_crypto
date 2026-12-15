@@ -25,7 +25,7 @@ Step 2, S2 -> S2 | t := 0 (loss 3 = KSet): AND(a,b) and OR(a,b) (images of M3 an
 plus the first non-symmetric reader g of t. The floor 2 + #readers of t is met with one reader class (g may itself be
 AND/OR(a,b) only in a degenerate sub-case, which lowers the floor, not raises it).
 Step 3, S2|t := 0 -> S2|t := 0|t' := 0 (loss 1): the single mask gate g' = op(t', h), which merges with h
-(isolated = ParkOnly exactly one reader class of t', no second death).
+(isolated: exactly one reader class of t', no second death).
 Total 3 + 3 + 1 = 7. Each step's floor is met with equality and the three steps count disjoint classes of S, S2 and
 S2|t, so no floor adds a death. The same holds with a and b swapped (the symmetric floor for b in S2 is also 3 + 1).
 In S2|t := 0 the top outputs are (t', 0, 0): all trivial, so the "+1 output class" of the floor does not occur in step 3;
