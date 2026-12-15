@@ -553,3 +553,9 @@ transfer `exists_b2_of_nand` (B2 size ≤ NAND size), `exists_nand_of_b2` (NAND 
 `b2_sorter_lower_of_nand` (NAND sorter ≥ L ⇒ 5·B2 sorter ≥ L), `nand_sorter_lower_of_b2` (B2 lower bounds transfer unchanged);
 `exists_checker_nand` (Checker.lean:133): NAND checker ≤ (n−1)(5w−3) + 2(n−2).
 Consequence: a NAND ratio > 1 implies only B2 ratio > 1/5 — nothing for the main statement beyond constants.
+
+### CONDITIONAL: long-key sorter bound (SortVsCheck/LongKey.lean)
+Old = nothing for w >= log2 n beyond 2nw+n-3. New = OPEN Prop `LongKeySortBound κnum κden n0` (sorter >= κ n w ⌊log2 n⌋ for n >= n0, w >= ⌊log2 n⌋, B2).
+Chosen κ = 2, n0 = 4: consistent with every stored upper bound (min over cells with w >= ⌊log2 n⌋ of best size/(n w ⌊log2 n⌋) is 2.8125 at (4,2); data/external/long_key_regime.md).
+PROVED (conditional on the Prop): `longKey_ratio` (ratio >= κ log2 n / 4), `longKey_ratio_unbounded`, `Nand.longKey_ratio_nand` (5 instead of 4). Axioms: propext, Classical.choice, Quot.sound.
+Not refuted, not proved; OAIExt (w^eta growth) neither proves nor contradicts it.

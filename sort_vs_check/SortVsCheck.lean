@@ -83,3 +83,4 @@ public import SortVsCheck.Nand.Fam
 public import SortVsCheck.Basis.Lift
 public import SortVsCheck.Basis.Gates
 public import SortVsCheck.Basis.Degen
+public import SortVsCheck.LongKey
