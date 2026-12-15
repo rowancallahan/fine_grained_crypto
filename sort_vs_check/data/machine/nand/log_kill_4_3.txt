@@ -3,3 +3,4 @@
 03:56:11 (4,3) checker 42 -> 40
 03:57:03 (4,3) sorter 155 -> 129
 03:57:28 (4,3) anneal_bit_tight: size 128 kill 12
+03:57:52 (4,3) anneal_bit_loose: size 128 kill 12
