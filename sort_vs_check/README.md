@@ -33,10 +33,10 @@ Proved bounds, general n:
 
 | | All gates | NAND |
 |---|---|---|
-| Sorter ≥ | 2nw + n − 3 | 2nw + n − 3 (`Nand/Lower.lean:23`) |
+| Sorter ≥ | 2nw + n − 3 | 3nw − w − 1 (`Nand/PerBitKill.lean:149`) |
 | Checker ≤ | 4nw − 2n − 4w + 1 | 5nw − n − 5w − 1 (`Nand/Checker.lean:133`) |
 | Two keys: sorter ≥ / checker ≤ | 4w / 4w − 3 | 5w − 1 / 5w − 3 |
-| Three keys: sorter ≥ / checker ≤ | 7w − 1 / 8w − 5 | 7w − 1 / 10w − 4 |
+| Three keys: sorter ≥ / checker ≤ | 7w − 1 / 8w − 5 | 8w − 1 / 10w − 4 |
 
 Separation and a constant ratio both follow once the sorter's proved nw coefficient exceeds the checker's (4, or 5 in NAND).
 
@@ -51,7 +51,7 @@ The one missing lemma for NAND separation at every n ≥ 2, w ≥ 1: removing a 
 | `NandBitKill c w0` (per-bit quota c(w,j)) ⇒ `NandKeyKill` | proved (conditional) | `Nand/BitKill.lean:39, 95, 118` |
 | Fixing one bit to 0 destroys ≥ 3 functions | proved | `Nand/PerBit.lean:219` |
 | Merge-counting lemma | proved | `Nand/PerBit.lean:42` |
-| Instantiate ⇒ sorter ≥ 3nw − w − 1 | in progress (k8 lead) | |
+| NAND sorter ≥ 3nw − w − 1, n ≥ 2, w ≥ 1 | proved | `Nand/PerBitKill.lean:29, 140, 149` |
 | Two more forced deaths (merges) per bit | open, no argument | `data/perbit/PERBIT.md` |
 | Practice cell NAND (4,8): sorter ≥ 71, checker ≤ 115 | proved | `Nand/Cell48.lean:22, 27`; `data/nand/LESSONS_4_8.md` |
 
