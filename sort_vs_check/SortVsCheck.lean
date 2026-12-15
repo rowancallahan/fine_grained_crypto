@@ -137,3 +137,4 @@ public import SortVsCheck.Cell35
 public import SortVsCheck.Cell35Bridge
 public import SortVsCheck.MultiStep
 public import SortVsCheck.CoreAnd
+public import SortVsCheck.AstraL1
