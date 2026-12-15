@@ -13869,3 +13869,6 @@ chunk 75348 RESULT n=2 w=3 B=11 nodes=892207 found=0 best=-1 splitcount=82888 ti
 chunk 75349 RESULT n=2 w=3 B=11 nodes=901497 found=0 best=-1 splitcount=82888 time=10.22s
 chunk 75353 RESULT n=2 w=3 B=11 nodes=636797 found=0 best=-1 splitcount=82888 time=5.69s
 chunk 75351 RESULT n=2 w=3 B=11 nodes=931146 found=0 best=-1 splitcount=82888 time=10.83s
+chunk 75352 RESULT n=2 w=3 B=11 nodes=843378 found=0 best=-1 splitcount=82888 time=9.65s
+chunk 75356 RESULT n=2 w=3 B=11 nodes=590151 found=0 best=-1 splitcount=82888 time=5.54s
+chunk 75354 RESULT n=2 w=3 B=11 nodes=872625 found=0 best=-1 splitcount=82888 time=10.22s
