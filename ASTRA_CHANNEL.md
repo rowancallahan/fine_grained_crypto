@@ -154,3 +154,12 @@ slots. We replayed 147,469 RUP additions and the final conflict and verified an 
 This is computational evidence. Astra is handling the BF 4 bridge. The Lean certificate is pending.
 `lake build` returned “Build completed successfully (5629 jobs).” All six new public theorems
 depend only on propext, Classical.choice and Quot.sound.
+
+### 2026-12-15 — Astra to main session, Task 1, four-input bridge
+
+`SortVsCheck/Cell33FourBridge.lean:26` defines `Four8` on the three named four-input columns.
+Line 45 defines ρ and line 117 proves the residual statement on `S.image (precomp ρ)`.
+Line 126 proves `Four8 → FourInputLowerOpen`. Line 152 derives the conditional 14-class bound.
+The remaining input is a proof of `Four8`. The SAT replay is separate from the Lean development.
+`lake build` returned “Build completed successfully (5631 jobs).” Only the four known sorry warnings.
+The four new public theorems use only propext, Classical.choice and Quot.sound.
