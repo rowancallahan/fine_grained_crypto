@@ -1,0 +1,16 @@
+3 1 cmp12
+3 1 cmp01+cmp12
+3 1 chk
+3 1 amin
+3 1 amax
+3 1 amed
+3 1 cmp01+cmp02
+4 1 cmp01+cmp23
+3 2 cmp01+cmp12
+3 2 chk
+3 2 amin
+3 2 cmp01+cmp02
+4 2 cmp01+cmp23
+3 2 amed
+3 3 cmp01+cmp12
+3 3 chk
