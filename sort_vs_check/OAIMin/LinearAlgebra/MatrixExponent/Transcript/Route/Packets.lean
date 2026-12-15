@@ -86,8 +86,6 @@ theorem assemble_injective {H w : ℕ} (a : Val (word (H + 2))) :
 
 namespace Delivery
 variable {j H w : ℕ}
-variable (p : Delivery j H)
-
 variable {A : Type}
 variable (tap : Fin (2 ^ j) → slots (word w) → A)
 

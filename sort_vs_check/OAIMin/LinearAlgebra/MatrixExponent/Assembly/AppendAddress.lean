@@ -325,9 +325,14 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.Side
 
 open Coloring
 
+abbrev Tagged (d h e k ℓ a : ℕ) := Format.pair (Match.Input d h e k ℓ) (.vec (h + e) (.addr a))
+
 variable {m d h e k ℓ n a t : ℕ}
 
 def clean (x : (Entry a).obj) : (Entry a).obj := (x.1, if x.1 then x.2 else 0)
+
+def collect (x : (Tagged d h e k ℓ a).obj) : (Input (h + e) a).obj :=
+  fun i => clean ((Match.rows x.1).control.1 i, x.2 i)
 
 variable (F : Type)
 variable [Field F]

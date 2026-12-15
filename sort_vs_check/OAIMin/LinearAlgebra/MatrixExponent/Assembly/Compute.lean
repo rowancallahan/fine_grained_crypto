@@ -13,6 +13,56 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly
 open Coloring
 open scoped Classical
 
+/-- Unused entries point to their own host. Flags distinguish padding
+from actual self contacts. -/
+structure Directory {V : Type} (N : V → Finset V) (m : ℕ) (d : ℕ := 3) where
+  host : V ↪ B m
+  nav : B m → B d → B m
+  index : V → V → B d
+  nav_link : ∀ v u, u ∈ N v → nav (host v) (index v u) = host u
+  reciprocal : ∀ i j, nav i j ≠ i → ∃! k, nav (nav i j) k = i
+  closed : ∀ v j, nav (host v) j ∈ Set.range host
+  flags : B m → B d → Bool
+  marks : ∀ v u, u ∈ N v ↔ ∃ k, nav (host v) k = host u ∧ flags (host v) k = true
+
+def Directory.numbered {V : Type} (N : V → Finset V) {m d : ℕ}
+    (hs : ∀ v u, u ∈ N v → v ∈ N u) (host : V ↪ B m)
+    (link : ∀ v, ↥(N v) ↪ B d) : Directory N m d := by
+  let index (v u : V) := if h : u ∈ N v then link v ⟨u, h⟩ else 0
+  let edge i j u := ∃ v, host v = i ∧ u ∈ N v ∧ index v u = j
+  let nav i j := if h : ∃ u, edge i j u then host h.choose else i
+  have found {i j} (h : ∃ u, edge i j u) : ∃ u, edge i j u ∧ nav i j = host u :=
+    ⟨h.choose, h.choose_spec, dite_eq_left h⟩
+  have moving {i j} (h : nav i j ≠ i) : ∃ u, edge i j u ∧ nav i j = host u :=
+    found (by by_contra hn; exact h (dite_eq_right hn))
+  have follow v u (h : u ∈ N v) : nav (host v) (index v u) = host u := by
+    obtain ⟨w, ⟨v', hv, hw, he⟩, hn⟩ := found (i := host v) (j := index v u) ⟨u, v, rfl, h, rfl⟩
+    have := host.injective hv
+    subst v'
+    simp only [index, dite_eq_left hw, dite_eq_left h] at he
+    have : w = u := congrArg Subtype.val ((link v).injective he)
+    rwa [this] at hn
+  refine ⟨host, nav, index, follow, ?_, ?_, fun i j => decide (∃ u, edge i j u), ?_⟩
+  · intro i j h
+    obtain ⟨u, ⟨v, hv, hu, _⟩, hn⟩ := moving h
+    refine ⟨index u v, by rw [hn]; exact (follow _ _ (hs _ _ hu)).trans hv, ?_⟩
+    intro k hk
+    obtain ⟨w, ⟨z, hz, _, he⟩, hw⟩ := moving (show nav (nav i j) k ≠ nav i j by rw [hk]; exact h.symm)
+    rw [host.injective (hz.trans hn), host.injective (hw.symm.trans (hk.trans hv.symm))] at he
+    exact he.symm
+  · intro v j
+    by_cases h : nav (host v) j = host v
+    · exact ⟨v, h.symm⟩
+    obtain ⟨u, _, hu⟩ := moving h
+    exact ⟨u, hu.symm⟩
+  · intro v u
+    constructor
+    · intro h
+      exact ⟨index v u, follow _ _ h, decide_eq_true ⟨u, v, rfl, h, rfl⟩⟩
+    · rintro ⟨j, hn, hf⟩
+      obtain ⟨w, ⟨z, hz, hw, _⟩, he⟩ := found (of_decide_eq_true hf)
+      rwa [host.injective hz, host.injective (he.symm.trans hn)] at hw
+
 end OAI.LinearAlgebra.MatrixExponent.Assembly
 end
 

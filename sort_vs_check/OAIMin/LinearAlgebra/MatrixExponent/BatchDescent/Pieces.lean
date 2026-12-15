@@ -26,6 +26,9 @@ private theorem ordered (l : Fin m → ℕ) : Routing.Ordered l Fin.val :=
 noncomputable def order (l : Fin m → ℕ) : Blocks l ≃ Fin (∑ i, l i) :=
   Routing.pack l Fin.val (ordered l)
 
+theorem order_val (l : Fin m → ℕ) (i : Fin m) (j : Fin (l i)) :
+    (order l ⟨i, j⟩).val = start l i + j.val := rfl
+
 def rows (l : Fin m → ℕ) (u : ℕ) := (∑ i, l i) / u + 1
 
 theorem rows_cost (l : Fin m → ℕ) (u : ℕ) :

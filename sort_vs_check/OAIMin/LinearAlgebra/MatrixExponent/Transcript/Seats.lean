@@ -24,6 +24,23 @@ abbrev Slot (P V k : ℕ) := Σ j : Fin (k + 1), Fin (seats P V j.val)
 
 def capacity {P V k : ℕ} (s : Slot P V k) := 2 ^ s.1.val
 
+theorem card_slots (P V k : ℕ) : Fintype.card (Slot P V k) ≤ (k + 1) * P := by
+  rw [Fintype.card_sigma]
+  simp only [Fintype.card_fin]
+  calc
+    _ ≤ ∑ _ : Fin (k + 1), P := sum_le_sum fun _ _ => min_le_left _ _
+    _ = _ := by simp
+
+theorem sum_capacity (P V k : ℕ) : ∑ s : Slot P V k, capacity s ≤ (k + 1) * (2 * V) := by
+  rw [Fintype.sum_sigma]
+  calc
+    _ ≤ ∑ _ : Fin (k + 1), 2 * V := by
+      apply sum_le_sum
+      intro j _
+      simp only [capacity, sum_const, card_univ, Fintype.card_fin, Nat.nsmul_eq_mul]
+      exact (Nat.mul_le_mul_right _ (min_le_right _ _)).trans (Nat.div_mul_le_self _ _)
+    _ = _ := by simp
+
 variable {P V k : ℕ}
 
 theorem pow_clog_le_twice {x : ℕ} (hx : 0 < x) : 2 ^ Nat.clog 2 x ≤ 2 * x := by

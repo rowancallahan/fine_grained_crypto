@@ -203,7 +203,57 @@ variable {r : S.format.obj}
 variable {G : Diagram F x y}
 variable (p : S.Presentation r G)
 
+def Directed : Prop :=
+  ∀ t : G.End, S.direction r (p.toSeating.ends t).1 = t.isRight
+
+theorem side (h : p.Directed) (v : G.V) (i : G.Port v) :
+    S.direction r (p.vertex v, (p.pin v i).1) = i.isRight := by
+  have he := h (G.portEquiv ⟨v, i⟩)
+  rw [p.toSeating.ends_at] at he
+  cases i <;> exact he
+
+private theorem split {A B C D : Type} (e : A ⊕ B ≃ C ⊕ D)
+    (h : ∀ i, (e i).isRight = i.isRight) :
+    ∃ f : A ≃ C, ∃ g : B ≃ D, f.sumCongr g = e := by
+  have l (a : A) : ∃ c, e (.inl a) = .inl c := by
+    have hi := h (.inl a)
+    cases he : e (.inl a) <;> simp_all
+  have r (b : B) : ∃ d, e (.inr b) = .inr d := by
+    have hi := h (.inr b)
+    cases he : e (.inr b) <;> simp_all
+  choose f hf using l
+  choose g hg using r
+  have he : Sum.map f g = e := by funext i; cases i <;> simp [hf, hg]
+  have hk : Function.Bijective (Sum.map f g) := he.symm ▸ e.bijective
+  obtain ⟨h₁, h₂⟩ := Sum.map_bijective.mp hk
+  exact ⟨Equiv.ofBijective f h₁, Equiv.ofBijective g h₂, Equiv.ext (congrFun he)⟩
+
+def stationTable (v : G.V) := (S.pattern r (p.vertex v)).orderedTable (p.vertex v).2.2
+
+def stationPin (v : G.V) : Ports (p.stationTable v) ≃ S.LocalPin r (p.vertex v) :=
+  (S.pattern r (p.vertex v)).orderedPin (p.vertex v).2.2
+
 variable (h : p.Directed)
+
+include h in
+private theorem split_pin (v : G.V) :
+    ∃ f : slots (p.stationTable v).1 ≃ slots (G.table v).1,
+      ∃ g : slots (p.stationTable v).2.1 ≃ slots (G.table v).2.1,
+        f.sumCongr g = (p.stationPin v).trans (p.pin v).symm := by
+  apply split
+  intro i
+  rw [← p.side h, Equiv.trans_apply, Equiv.apply_symm_apply]
+  exact (S.pattern r (p.vertex v)).pin_side _ i
+
+private def left (v : G.V) := (p.split_pin h v).choose
+private def right (v : G.V) := (p.split_pin h v).choose_spec.choose
+
+def ordered : Diagram F x y where
+  V := G.V
+  E := G.E
+  table := p.stationTable
+  src := (Equiv.sigmaCongrRight (p.left h)).trans G.src
+  dst := (Equiv.sigmaCongrRight (p.right h)).trans G.dst
 
 private def seatOrdered : S.Seating r (p.ordered h) where
   vertex := p.vertex
@@ -498,6 +548,26 @@ variable {x y : Wire}
 variable {G : Diagram F x y}
 variable (p : S.Presentation r G)
 
+def wirePin (e : G.E) (t : Bool) : S.Pin r :=
+  p.toSeating.ends (cond t (.inr (.inr e)) (.inl (.inr e)))
+
+theorem wirePin_at (e : G.E) (t : Bool) :
+    (p.wirePin e t).1.1 = p.vertex (cond t (G.target e) (G.source e)) := by
+  have h (a : G.End) : (p.toSeating.ends a).1.1 = p.vertex (G.station a) := by
+    obtain ⟨⟨v, i⟩, rfl⟩ := G.portEquiv.surjective a
+    rw [Seating.ends_at, G.station_port]
+    rfl
+  cases t <;> exact h _
+
+theorem wirePin_peer (e : G.E) (t : Bool) :
+    S.peer r (p.wirePin e t).1 = some (p.wirePin e (!t)).1 := by
+  cases t
+  · exact (p.internal e).1
+  · exact (p.proper _ _ (p.internal e).1).1
+
+theorem wirePin_dir (h : p.Directed) (e : G.E) (t : Bool) :
+    S.direction r (p.wirePin e t).1 = t := by cases t <;> exact h _
+
 variable {u : ℕ}
 variable (hd : p.Directed)
 variable (hu : p.Uniform u)
@@ -545,6 +615,21 @@ def boundary := Equiv.ofBijective p.outer p.outer_bijective
 @[simp] theorem exterior_boundary (a : Val x) (b : Val y) (i : slots x ⊕ slots y) :
     p.exterior a b (p.boundary i) = Sum.elim (bits x a) (bits y b) i := by
   cases i <;> simp [boundary, outer, exterior, read_end]
+
+include p in
+theorem exposed_card : Fintype.card (S.exposed r) = wd x + wd y := by
+  rw [← Fintype.card_congr p.boundary, Fintype.card_sum, card_slots, card_slots]
+
+include p in
+theorem fits {V k : ℕ} (h : 2 ^ S.m + wd x + wd y ≤ V) (hl : ∀ i, S.load r i ≤ 2 ^ k) :
+    S.Fits r V k := by
+  refine ⟨le_trans ?_ h, hl⟩
+  have he : ∑ i, S.load r i = wd x + wd y := by
+    rw [← p.exposed_card, ← Fintype.card_congr (Equiv.sigmaFiberEquiv (S.owner r))]
+    exact Fintype.card_sigma.symm
+  calc
+    _ ≤ ∑ i, (1 + S.load r i) := Finset.sum_le_sum fun i _ => by omega
+    _ = _ := by simp [Finset.sum_add_distrib, he, add_assoc]
 
 end OAI.LinearAlgebra.MatrixExponent.Assembly.Scheme.Presentation
 end

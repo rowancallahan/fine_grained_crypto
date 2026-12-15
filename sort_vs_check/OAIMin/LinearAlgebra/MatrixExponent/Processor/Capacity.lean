@@ -213,6 +213,8 @@ def batches (B : ℕ) : Fin B × Position n r L.d h ≃ Position n r (B * L.d) h
   left_inv _ := by simp only [Equiv.symm_apply_apply]
   right_inv _ := by simp only [Prod.mk.eta, Equiv.apply_symm_apply]
 
+theorem pos_batches (t : Fin B) (e : G.End) : L.pos t e = L.batches B (t, L.assign e) := rfl
+
 def values (mask : Label n r → Bool) (x : Fin B → Val a) (y : Fin B → Val b)
     (s : Bool → L.Slots B) (j : Fin B) : L.Tape → Bool
   | .inl z => mask z

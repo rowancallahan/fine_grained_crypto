@@ -218,12 +218,88 @@ namespace OAI.LinearAlgebra.MatrixExponent.Packing.Tether
 open Finset
 open scoped Classical
 
+abbrev End (V : Type) (r s : ℕ) := V ⊕ ((V × Fin r) × Tree.Node s)
+abbrev Host (V : Type) (r s w : ℕ) := Detour.Hub (End V r s) w
+
 variable {V : Type}
 variable {r s w : ℕ}
+
+def core (v : V) : Host V r s w := .inl (.inl v)
+def member (x : V × Fin r) : Host V r s w := .inl (.inr (x, Tree.root s))
+
+def near (N : V → Finset V) (r s : ℕ) : End V r s → Finset (End V r s)
+  | .inl v => ((N v ×ˢ univ) ×ˢ univ).image Sum.inr
+  | .inr p => (N p.1.1).image Sum.inl
+
+theorem near_symm (N : V → Finset V) (hn : ∀ v u, u ∈ N v → v ∈ N u)
+    (v u : End V r s) (h : u ∈ near N r s v) : v ∈ near N r s u := by
+  rcases v with v | ⟨⟨v, i⟩, j⟩ <;> rcases u with u | ⟨⟨u, k⟩, l⟩ <;>
+    simp [near] at h ⊢ <;> exact hn _ _ h
+
+def width (D r s : ℕ) := D * (r + 1) * 2 ^ (Nat.clog 2 s + 1)
+
+theorem near_card (N : V → Finset V) (D : ℕ) (hd : ∀ v, (N v).card ≤ D) (v : End V r s) :
+    (near N r s v).card ≤ width D r s := by
+  cases v with
+  | inl v =>
+    refine card_image_le.trans ?_
+    simp only [card_product, card_univ, Fintype.card_fin, width]
+    exact Nat.mul_le_mul_right _ (Nat.mul_le_mul (hd v) (Nat.le_succ r))
+  | inr v =>
+    refine card_image_le.trans ((hd v.1.1).trans ?_)
+    exact (Nat.le_mul_of_pos_right _ (Nat.succ_pos _)).trans
+      (Nat.le_mul_of_pos_right _ (Nat.pow_pos (by decide)))
+
+private def branches (C : V → Finset V) : End V r s → Finset (End V r s)
+  | .inl v => (C v).image Sum.inl
+  | .inr (x, p) => (Tree.adj p).image fun q => .inr (x, q)
+
+private theorem branches_symm (C : V → Finset V) (hs : ∀ v u, u ∈ C v → v ∈ C u)
+    (v u : End V r s) (he : u ∈ branches C v) : v ∈ branches C u := by
+  rcases v with v | ⟨x, p⟩
+  · obtain ⟨u, hu, rfl⟩ := mem_image.mp he
+    exact mem_image_of_mem _ (hs _ _ hu)
+  · obtain ⟨q, hq, rfl⟩ := mem_image.mp he
+    exact mem_image_of_mem _ (Tree.adj_symm hq)
 
 variable [Fintype V]
 variable (sw : Detour.Switch (End V r s) w)
 variable (C : V → Finset V)
+
+def adj (z : Host V r s w) : Finset (Host V r s w) :=
+  sw.adj z ∪ match z with
+    | .inl x => (branches C x).image Sum.inl
+    | .inr _ => ∅
+
+theorem adj_symm (hs : ∀ v u, u ∈ C v → v ∈ C u) (z z' : Host V r s w)
+    (h : z' ∈ adj sw C z) : z ∈ adj sw C z' := by
+  rcases mem_union.mp h with h | h
+  · exact mem_union_left _ (sw.adj_symm _ _ h)
+  cases z with
+  | inr _ => simp at h
+  | inl x =>
+    obtain ⟨y, hy, rfl⟩ := mem_image.mp h
+    exact mem_union_right _ (mem_image_of_mem _ (branches_symm C hs _ _ hy))
+
+theorem adj_degree (hC : ∀ v, (C v).card ≤ 3) (z : Host V r s w) :
+    (adj sw C z).card ≤ 4 := by
+  cases z with
+  | inr v =>
+    simpa only [adj, union_empty] using (sw.adj_degree (.inr v)).trans (by decide : 3 ≤ 4)
+  | inl x =>
+    have h : (branches C x).card ≤ 3 := by
+      rcases x with v | ⟨u, p⟩
+      · exact card_image_le.trans (hC v)
+      · have := Tree.degree p
+        exact card_image_le.trans (by omega)
+    exact (card_union_le _ _).trans (Nat.add_le_add (by simp) (card_image_le.trans h))
+
+theorem core_adj {v u : V} (hu : u ∈ C v) : core u ∈ adj sw C (core v) :=
+  mem_union_right _ (mem_image_of_mem _ (mem_image_of_mem _ hu))
+
+theorem branch_adj (x : V × Fin r) {p q : Tree.Node s} (hq : q ∈ Tree.adj p) :
+    Sum.inl (.inr (x, q)) ∈ adj sw C (.inl (.inr (x, p))) :=
+  mem_union_right _ (mem_image_of_mem _ (mem_image_of_mem _ hq))
 
 end OAI.LinearAlgebra.MatrixExponent.Packing.Tether
 end

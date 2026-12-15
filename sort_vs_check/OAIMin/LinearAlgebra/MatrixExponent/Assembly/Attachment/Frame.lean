@@ -30,6 +30,19 @@ variable {F T : Type}
 variable {D : Template F}
 variable (A : Attachment D)
 
+abbrev scheme : Scheme F :=
+  ⟨D.scheme.m, D.scheme.d, D.scheme.h, A.k, A.e, A.ℓ, A.decode⟩
+
+abbrev label := Format.vec D.scheme.m (.vec D.scheme.h (.addr A.ℓ))
+
+abbrev format := D.format.pair A.label
+
+def rows (r : A.format.obj) : A.scheme.format.obj :=
+  fun v => (D.nav r.1 v, r.2 v)
+
+theorem width : A.format.width = D.format.width + 2 ^ D.scheme.m * (2 ^ D.scheme.h * A.ℓ) := by
+  simp only [format, label, Format.width_pair, Format.width_vec, Format.width_addr]
+
 variable [Field F]
 variable [Fintype T]
 variable {x y a b : Wire}
@@ -39,7 +52,34 @@ variable (r : A.format.obj)
 variable (G : HostNet F L D.scheme.h u)
 variable (Z : Border F T a b x y)
 
+/-- The core and the border records must describe the same individual
+core bits, in order. A frozen table is kept on its own assigned slot. -/
+structure Encloses where
+  full : D.full = true
+  tether : L.tensor = Z.tensor
+  core : D.Encodes r.1 G
+  pres : A.scheme.Presentation (A.rows r) (Z.attach G.diagram)
+  directed : pres.Directed
+  occupied : ∀ v : A.scheme.Vtx, A.live (r.2 v.1 v.2.1) v.2.2 = true ↔ v ∈ Set.range pres.vertex
+  slot : T → B A.k
+  positive : ∀ t, slot t ≠ 0
+  internal : ∀ v, pres.vertex (.inl v) =
+    (core.post.host (G.units.place v).1, core.post.block (G.units.place v).2, 0)
+  frozen : ∀ t, pres.vertex (.inr t) =
+    (core.post.host (G.park t).1, core.post.block (G.park t).2, slot t)
+  charge : ∀ t, A.charge (r.2 (core.post.host (G.park t).1) (core.post.block (G.park t).2))
+    (slot t) = L.charge t
+  ordered : ∀ v (j : G.diagram.Port v),
+    (pres.pin (.inl v) j).1 = A.coreSpan (core.post.pin v j).1 ∧
+      (pres.pin (.inl v) j).2.val = (core.post.pin v j).2.val
+
 variable {r G Z A}
+
+theorem Encloses.distinct (q : A.Encloses r G Z) {v w : T}
+    (h : G.park v = G.park w) (hs : q.slot v = q.slot w) : v = w := by
+  apply Sum.inr.inj
+  apply q.pres.vertex.injective
+  rw [q.frozen, q.frozen, h, hs]
 
 end Attachment
 end OAI.LinearAlgebra.MatrixExponent.Assembly
@@ -59,6 +99,9 @@ variable (A : Attachment D)
 variable (x y : Wire)
 variable (u height : ℕ)
 
+attribute [instance] Data.finite
+
+abbrev volume (m : ℕ) := 2 ^ m + wd x + wd y
 namespace Data
 variable {A x y u height}
 variable (X : Data A x y u)

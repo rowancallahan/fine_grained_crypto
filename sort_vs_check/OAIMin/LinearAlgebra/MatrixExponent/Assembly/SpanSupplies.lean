@@ -1,29 +1,7 @@
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Select
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Compute
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Hold
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
-import Mathlib.GroupTheory.Perm.ViaEmbedding
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.VectorSort
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.SortBack
-import OAIMin.LinearAlgebra.MatrixExponent.Install.Weight
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Route.Restore
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Route.Choices
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Vector
-import Mathlib.Data.Fin.VecNotation
-import OAIMin.LinearAlgebra.MatrixExponent.Install.Products
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Seats
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Route.Packets
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import OAIMin.LinearAlgebra.MatrixExponent.Shaving.Defs
-import OAIMin.LinearAlgebra.MatrixExponent.Control.BucketNet
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Add
-import Mathlib.Algebra.Group.Fin.Basic
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Serial
-import OAIMin.LinearAlgebra.MatrixExponent.Routing.Control.Keys
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Match.Reciprocal
+import OAIMin.LinearAlgebra.MatrixExponent.Assembly.SpanTiles
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Volumes
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Boundary
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.BoardPush
 
 /-!
 # Selector validation before a partial computation
@@ -120,6 +98,11 @@ variable (S : Scheme F)
 variable (z w l : ℕ)
 
 namespace SpanProgram
+abbrev Paths := Format.vec l (SpanPlan.header w z (S.h + l))
+abbrev Response := Format.pair (Paths S z w l) (.vec z (Paths S z w l))
+abbrev Question := Format.pair (.addr S.ℓ) (.addr S.h)
+abbrev Grid (A : Format) := Format.vec S.m (.vec S.h A)
+abbrev Bank := SpanPlan.Ports S.m (S.m + z) (SpanPlan.entries w z (S.h + l)) (SpanPlan.entries w z (S.h + l))
 end SpanProgram
 
 namespace SpanProgram
@@ -131,6 +114,12 @@ variable (g : SpanProgram S z w l)
 variable (x : S.format.obj)
 
 variable [Field F]
+
+def cost (S : Scheme F) (z w l : ℕ) :=
+  4 * (S.format.width + 34 * (Grid S (Question S)).width) +
+    2 ^ S.m * (2 ^ S.h * (1 + (Question S).width + (Response S z w l).width)) +
+    4 * ((Grid S (Response S z w l)).width + 2 * (Bank S z w l).width) +
+    4 * SpanPlan.emitCost S.m (S.m + z) w z (S.h + l)
 
 end SpanProgram
 end OAI.LinearAlgebra.MatrixExponent.Assembly
@@ -168,12 +157,36 @@ namespace SpanPlan
 
 variable (m m' w p n : ℕ)
 
+private theorem width_row : (Row w p n).width = w + 2 ^ p * w + 2 ^ n * (p + 3 * w) := by
+  simp only [Row, Fragments.Input, Fragments.Entry, Intervals.span, Format.width_pair, Format.width_vec, Format.width_addr]
+  ring
+
+theorem emit_price : emitCost m m' w p n =
+    (2 ^ m + 2 ^ m') * (2 ^ (n + p) * (100 + (2 * n + p + w)) ^ 140 + 35 * (w + 2 ^ p * w + 2 ^ n * (p + 3 * w))) +
+      34 * 2 ^ (m + p) * (m' + p) := by
+  have hs : (Payload.Script m m' p w n).width =
+      (2 ^ m + 2 ^ m') * (Row w p n).width + 2 ^ (m + p) * (m' + p) := by
+    simp only [Payload.Script, PeerLayout.input, PeerLayout.lengths, Row, Fragments.Input,
+      Format.width_pair, Format.width_vec, Format.width_addr]
+    ring
+  rw [emitCost, hs, Ports, Format.width_pair, Format.width_vec, Format.width_vec, width_row]
+  generalize (100 + (2 * n + p + w)) ^ 140 = B
+  ring
+
 end SpanPlan
 
 namespace SpanProgram
 variable {F : Type}
 variable (S : Scheme F)
 variable (z w l : ℕ)
+
+theorem price : cost S z w l =
+    4 * 2 ^ S.m * (2 ^ S.d * S.m) +
+    2 ^ (S.m + S.h) * (1 + 4 * S.ℓ + 137 * (S.ℓ + S.h) + 13 * (1 + 2 ^ z) * 2 ^ l * (z + w + (S.h + l))) +
+    4 * SpanPlan.emitCost S.m (S.m + z) w z (S.h + l) := by
+  simp only [cost, Scheme.format, Grid, Question, Response, Paths, Bank,
+    SpanPlan.Ports, SpanPlan.entries, SpanPlan.header, Format.width_pair, Format.width_vec, Format.width_addr, pow_add]
+  ring
 
 end SpanProgram
 end OAI.LinearAlgebra.MatrixExponent.Assembly

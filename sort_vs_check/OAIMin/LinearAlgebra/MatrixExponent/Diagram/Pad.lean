@@ -183,7 +183,6 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Diagram
 
 open Finset
-open Sphere.Layout
 open scoped Classical
 
 variable {F : Type}

@@ -22,6 +22,8 @@ open Coloring
 noncomputable section
 variable {h j k : ℕ}
 
+abbrev span (k : ℕ) := Format.pair (.addr k) (.pair (.addr k) (.addr k))
+
 def key (v : (span k).obj) : B k := if v.1 < v.2.1 then v.1 else ⊤
 
 def extend {j t : ℕ} (h : j ≤ t) : B j → B t := Fin.castLE (Nat.pow_le_pow_right (by decide) h)
@@ -246,6 +248,11 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.PackRank
 
 open Coloring
 variable {h k V l : ℕ}
+
+def code (x : B k) : B k :=
+  ⟨Nat.clog 2 x.val, (Nat.clog_le_of_le_pow x.isLt.le).trans_lt Nat.lt_two_pow_self⟩
+
+def assign (x : B h → B k) (i : B h) := (code (x i), groupRank (code ∘ x) i)
 
 end OAI.LinearAlgebra.MatrixExponent.Assembly.PackRank
 end

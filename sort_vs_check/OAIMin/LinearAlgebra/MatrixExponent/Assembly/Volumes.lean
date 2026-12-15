@@ -3,29 +3,10 @@ import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Boundary
 import OAIMin.LinearAlgebra.MatrixExponent.Packing.Frame
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Serial
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Hold
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Compute
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
-import Mathlib.GroupTheory.Perm.ViaEmbedding
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.VectorSort
-import OAIMin.LinearAlgebra.MatrixExponent.Tagged.SortBack
-import OAIMin.LinearAlgebra.MatrixExponent.Install.Weight
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Route.Restore
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Route.Choices
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Vector
-import Mathlib.Data.Fin.VecNotation
-import OAIMin.LinearAlgebra.MatrixExponent.Install.Products
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Seats
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Route.Packets
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import OAIMin.LinearAlgebra.MatrixExponent.Shaving.Defs
-import OAIMin.LinearAlgebra.MatrixExponent.Control.BucketNet
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Add
-import Mathlib.Algebra.Group.Fin.Basic
-import OAIMin.LinearAlgebra.MatrixExponent.Routing.Control.Keys
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Match.Reciprocal
+import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Fragments
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
 import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.PortRelay
+import OAIMin.LinearAlgebra.MatrixExponent.Assembly.RetagStore
 
 /-!
 # Joining a controller to its data path
@@ -257,6 +238,21 @@ variable [Algebra F K]
 
 variable (m V k m' V' k' d : ℕ)
 
+theorem bank_capacity : (payloadBank m V k m' V' k').capacity =
+    (Fmt.payload m V k).width + (Fmt.payload m' V' k').width := by
+  unfold Bank.capacity payloadBank
+  rw [Fintype.sum_sum_type]
+  simp only [Sum.elim_inl, Sum.elim_inr, Fmt.payload, Format.width, Fintype.card_sigma, Fintype.card_fin]
+  rfl
+
+theorem bank_slots : Fintype.card (payloadBank m V k m' V' k').Slot ≤
+    (max k k' + 1) * (2 ^ m + 2 ^ m') := by
+  change Fintype.card (Slot (2 ^ m) V k ⊕ Slot (2 ^ m') V' k') ≤ _
+  rw [Fintype.card_sum, mul_add]
+  refine Nat.add_le_add ((Transcript.card_slots ..).trans ?_) ((Transcript.card_slots ..).trans ?_)
+  · exact Nat.mul_le_mul_right _ (Nat.add_le_add_right (le_max_left _ _) _)
+  · exact Nat.mul_le_mul_right _ (Nat.add_le_add_right (le_max_right _ _) _)
+
 end OAI.LinearAlgebra.MatrixExponent.Assembly
 end
 
@@ -371,8 +367,13 @@ namespace OAI.LinearAlgebra.MatrixExponent.Assembly.SpanPlan
 open Coloring
 open Finset
 
+abbrev header (w p n : ℕ) := Format.pair (.addr p) (.pair (.addr w) (.addr n))
+abbrev entries (w p n : ℕ) := Format.vec n (header w p n)
+
 variable {w p n : ℕ}
 variable (x : (entries w p n).obj)
+
+abbrev Row (w p n : ℕ) := Format.pair (.addr w) (Fragments.Input w p n)
 
 variable (F : Type)
 variable [Field F]

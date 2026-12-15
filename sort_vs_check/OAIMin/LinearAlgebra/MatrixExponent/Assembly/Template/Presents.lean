@@ -103,6 +103,20 @@ variable (D : Template F)
 variable (r : D.format.obj)
 variable (P : Rounds.Board F x y D.scheme.h)
 
+structure Presents where
+  pres : D.scheme.Presentation r.1 P.diagram
+  host : P.V ↪ B D.scheme.m
+  vertex : ∀ v, pres.vertex v = (host (P.place v).1, cellIndex _ (P.place v).2, 0)
+  directed : pres.Directed
+  live : ∀ i, D.live r i = true ↔ i ∈ Set.range host
+  closed : ∀ v j, D.nav r (host v) j ∈ Set.range host
+  reciprocal : Fmt.Reciprocal (.vec D.scheme.h (.addr D.scheme.ℓ)) r.1
+  edge : ∀ v w, w ∈ P.adj v ↔ ∃ j, D.nav r (host v) j = host w ∧
+    (D.flags r (host v) j).1 = true
+  core : ∀ v w, w ∈ P.adj v ↔ ∃ j, D.nav r (host v) j = host w ∧
+    (D.flags r (host v) j).2 = true
+  load : ∀ v i, D.load (D.counter r (host v) (cellIndex _ i)) = push P.place P.charge (v, i)
+
 end OAI.LinearAlgebra.MatrixExponent.Assembly.Template
 end
 

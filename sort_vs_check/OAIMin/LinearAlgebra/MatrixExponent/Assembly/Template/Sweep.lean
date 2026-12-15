@@ -183,6 +183,32 @@ variable {r : D.format.obj}
 variable {P : Rounds.Board F a b D.scheme.h}
 variable (p : D.Presents r P)
 
+include p in
+/-- A host has at most one station in each block. Index an exterior bit
+by its block and its ordinal among all ports of that station. -/
+theorem fits {t : ℕ} (bound : ∀ v, P.diagram.arity v ≤ 2 ^ t) :
+    D.scheme.Fits r.1 (2 ^ D.scheme.m + wd a + wd b) (D.scheme.h + t) := by
+  refine p.pres.fits le_rfl fun i => ?_
+  let e := Equiv.ofBijective p.pres.toSeating.atPin p.pres.toSeating.atPin_bijective
+  let locate (q : D.scheme.fiber r.1 i) := e.symm q.val.val
+  have loc (q : D.scheme.fiber r.1 i) : (p.pres.vertex (locate q).1).1 = i :=
+    (congrArg (fun z => z.1.1.1) (e.apply_symm_apply q.val.val)).trans q.property
+  let rank (v : P.diagram.V) : P.diagram.Port v ↪ B t :=
+    Classical.choice (Function.Embedding.nonempty_of_card_le
+      (by simpa [Diagram.Port, Diagram.arity] using bound v))
+  let encode (q : Σ v, P.diagram.Port v) := ((p.pres.vertex q.1).2.1, rank q.1 q.2)
+  have eq_of_code (q s : Σ v, P.diagram.Port v)
+      (he : (p.pres.vertex q.1).1 = (p.pres.vertex s.1).1) (hh : encode q = encode s) : q = s := by
+    obtain ⟨v, k⟩ := q
+    obtain ⟨w, l⟩ := s
+    have hv : v = w := p.pres.vertex.injective (Prod.ext he
+      (Prod.ext (congrArg (fun z : B D.scheme.h × B t => z.1) hh) (by rw [p.vertex, p.vertex])))
+    subst w
+    exact congrArg (Sigma.mk v) ((rank v).injective (congrArg Prod.snd hh))
+  have hinj : Function.Injective (encode ∘ locate) := fun q s h =>
+    Subtype.ext (Subtype.ext (e.symm.injective (eq_of_code _ _ ((loc q).trans (loc s).symm) h)))
+  simpa [Scheme.load, pow_add] using Fintype.card_le_of_injective _ hinj
+
 end OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
 end
 

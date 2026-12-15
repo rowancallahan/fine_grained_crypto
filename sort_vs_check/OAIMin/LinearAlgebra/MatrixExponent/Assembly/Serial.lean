@@ -23,13 +23,40 @@ variable {F : Type}
 variable [Field F]
 variable {d k e : ℕ}
 
+def Pattern.cut (p : Pattern F d k e) (live : Bool) (nbr : B d → Bool) : Pattern F d k e :=
+  if live then { p with peer := fun v i => (p.peer v i).filter (fun j => nbr j.1) }
+  else ⟨fun _ _ => 0, fun _ _ => false, fun _ _ => none, fun _ _ => 1⟩
+
 namespace Scheme
 variable (S : Scheme F)
+
+abbrev cutCode := Format.pair (.addr S.ℓ) (.pair .bit (.vec S.d .bit))
+
+abbrev cut : Scheme F :=
+  { S with ℓ := S.cutCode.width,
+           decode := fun c => let v := S.cutCode.serial.symm c
+             (S.decode v.1).cut v.2.1 v.2.2 }
 
 variable (r : S.format.obj)
 variable (live : B S.m → Bool)
 
+def remove : S.cut.format.obj :=
+  fun v => ((r v).1, fun i => S.cutCode.serial ((r v).2 i, live v, live ∘ (r v).1))
+
 local notation "cutR" => S.remove r live
+
+theorem pattern_cut (v : S.Vtx) :
+    S.cut.pattern cutR v = (S.pattern r v).cut (live v.1) (live ∘ (r v.1).1) := by
+  simp only [pattern, remove, cut, Equiv.symm_apply_apply]
+
+theorem table_removed (v : S.Vtx) (h : live v.1 ≠ true) (x : S.cut.LocalPin cutR v → Bool) :
+    S.cut.table cutR v x = 1 := by
+  have he := S.pattern_cut r live v
+  rw [Pattern.cut, ite_eq_right h] at he
+  have hh (q : Pattern F S.d S.k S.e)
+      (hq : q = ⟨fun _ _ => 0, fun _ _ => false, fun _ _ => none, fun _ _ => 1⟩)
+      (x : ∀ i, Fin (q.width v.2.2 i) → Bool) : q.value v.2.2 x = 1 := by cases hq; rfl
+  exact hh _ he _
 
 end Scheme
 end OAI.LinearAlgebra.MatrixExponent.Assembly

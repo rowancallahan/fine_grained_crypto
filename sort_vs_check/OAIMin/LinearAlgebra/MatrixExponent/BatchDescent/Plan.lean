@@ -247,6 +247,9 @@ noncomputable def point : E × Bool ≃ Endpoints A.inventory :=
   Equiv.ofBijective A.assign ((Fintype.bijective_iff_injective_and_card _).mpr
     ⟨A.assign_injective, A.card_endpoints⟩)
 
+theorem point_val (i : E) (b : Bool) : A.point (i, b) =
+    ⟨A.host b i, A.block i, A.lane b i, ⟨A.prior (i, b), A.prior_lt (i, b)⟩⟩ := rfl
+
 def family (i : E) (v : Fin m) : Finset E :=
   univ.filter fun j => A.host false j = A.host false i ∧ A.host true j = A.host true i ∧ A.block j = v
 

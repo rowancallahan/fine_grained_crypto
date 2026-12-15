@@ -348,14 +348,44 @@ linear in the core tensor, so exact sums survive reattachment.
 noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Packing
 
+structure Border (F T : Type) (a b x y : Wire) where
+  table : T → Table F
+  src : (Σ v, slots (table v).1) ≃ slots a ⊕ slots y
+  dst : (Σ v, slots (table v).2.1) ≃ slots b ⊕ slots x
+
 namespace Border
 
 variable {F T : Type}
 variable {a b x y : Wire}
 variable (B : Border F T a b x y)
 
+def tensor : slots x ⊕ slots y → T :=
+  Sum.elim (fun i => (B.dst.symm (.inr i)).1) (fun i => (B.src.symm (.inr i)).1)
+
+def merge (A E X Y : Type) : (X ⊕ E) ⊕ (A ⊕ Y) ≃ A ⊕ E ⊕ X ⊕ Y where
+  toFun
+    | .inl (.inl i) => .inr (.inr (.inl i))
+    | .inl (.inr e) => .inr (.inl e)
+    | .inr (.inl s) => .inl s
+    | .inr (.inr j) => .inr (.inr (.inr j))
+  invFun
+    | .inl s => .inr (.inl s)
+    | .inr (.inl e) => .inl (.inr e)
+    | .inr (.inr (.inl i)) => .inl (.inl i)
+    | .inr (.inr (.inr j)) => .inr (.inr j)
+  left_inv := by rintro ((_|_)|(_|_)) <;> rfl
+  right_inv := by rintro (_|_|_|_) <;> rfl
+
 variable [Fintype T]
 variable (G : Diagram F x y)
+
+abbrev attach : Diagram F a b where
+  V := G.V ⊕ T
+  E := G.E ⊕ slots x ⊕ slots y
+  table := Sum.elim G.table B.table
+  src := (Equiv.sumSigmaDistrib _).trans ((G.src.sumCongr B.src).trans (merge _ _ _ _))
+  dst := (Equiv.sumSigmaDistrib _).trans ((G.dst.sumCongr B.dst).trans
+    ((merge _ _ _ _).trans ((Equiv.refl _).sumCongr ((Equiv.refl _).sumCongr (Equiv.sumComm _ _)))))
 
 variable [Field F]
 
@@ -381,8 +411,6 @@ variable {a b : Wire}
 
 namespace Freeze
 variable {G : Diagram F a b}
-variable (Z : Freeze G)
-
 end Freeze
 end OAI.LinearAlgebra.MatrixExponent.Packing
 end
@@ -411,8 +439,6 @@ attribute [instance] Packets.fe
 namespace Freeze
 
 variable {G : Diagram F a b}
-variable (Z : Freeze G)
-
 end Freeze
 end OAI.LinearAlgebra.MatrixExponent.Packing
 end
@@ -468,8 +494,6 @@ open scoped Classical
 variable {F : Type}
 variable {a b : Wire}
 variable {G : Diagram F a b}
-variable (Z : Freeze G)
-
 end OAI.LinearAlgebra.MatrixExponent.Packing.Freeze
 end
 
@@ -488,19 +512,12 @@ open scoped Classical
 variable {F : Type}
 variable {a b : Wire}
 variable {G : Diagram F a b}
-variable (Z : Freeze G)
-
 namespace Frame
 
 variable {V : Type}
 variable {h u : ℕ}
 variable {Z}
-variable (H : Z.Frame V h)
 variable (hu : 0 < u)
-variable (hd : Z.Divisible u)
-variable (L : Fringe Z.x Z.y Z.Fixed)
-variable (hL : L.tensor = Z.border.tensor)
-
 variable [Fintype V]
 
 end Frame

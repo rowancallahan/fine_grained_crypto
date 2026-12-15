@@ -84,19 +84,7 @@ import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Route.Restore
 import Mathlib.FieldTheory.Finite.Basic
 import OAIMin.LinearAlgebra.MatrixExponent.Packing.Occupancy
 import OAIMin.LinearAlgebra.MatrixExponent.Processor.Labels
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
-import OAIMin.LinearAlgebra.MatrixExponent.Rounds.Bins
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Projection
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.FieldLift
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Suffix
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Data.Nat.Log
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.RestoreCost
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.TetherHost
-import Mathlib.FieldTheory.Finite.Extension
-import OAIMin.LinearAlgebra.MatrixExponent.Shaving.Defs
-import OAIMin.LinearAlgebra.MatrixExponent.Packing.Beat
-import OAIMin.LinearAlgebra.MatrixExponent.Diagram.Present
+import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Restore.Spans
 import Mathlib.Data.List.NodupEquivFin
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
 import Mathlib.Data.Fintype.Card
@@ -107,19 +95,16 @@ import Mathlib.Data.Fintype.BigOperators
 import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Seats
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Serial
+import OAIMin.LinearAlgebra.MatrixExponent.Rounds.Costs
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Select
+import Mathlib.Data.Nat.Log
+import Mathlib.FieldTheory.Finite.Extension
+import OAIMin.LinearAlgebra.MatrixExponent.Shaving.Defs
 import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Attachment.Frame
+import OAIMin.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
+import OAIMin.LinearAlgebra.MatrixExponent.Packing.RestoreCost
 import OAIMin.LinearAlgebra.MatrixExponent.Radix.WideTag
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Match.Reciprocal
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Group.ChildPaths
-import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import OAIMin.LinearAlgebra.MatrixExponent.Transcript.Route.Choices
-import Mathlib.Data.Finset.Image
-import Batteries.Tactic.OpenPrivate
-import OAIMin.LinearAlgebra.MatrixExponent.Coloring.Vector
-import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Follow
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Hop
-import OAIMin.LinearAlgebra.MatrixExponent.BatchDescent.Trail.One
+import OAIMin.LinearAlgebra.MatrixExponent.Assembly.Prepare.Status
 
 /-! # Retaining station identities when reducing a raw diagram -/
 
@@ -240,6 +225,16 @@ namespace OAI.LinearAlgebra.MatrixExponent.Rounds
 open Assembly
 open Coloring
 
+structure Layer (F : Type) [Field F] (x y : Wire) where
+  template : Template F
+  volume : ℕ
+  height : ℕ
+  State : Type 1
+  board : State → Board F x y template.scheme.h
+  data : State → template.format.obj
+  presents : ∀ i, template.Presents (data i) (board i)
+  fits : ∀ i, template.scheme.Fits (data i).1 volume height
+
 namespace Layer
 variable {F : Type}
 variable [Field F]
@@ -269,15 +264,59 @@ variable [Field F]
 variable {T : Template F}
 variable {x y : Wire}
 
+structure Bound where
+  load : ℝ
+  width : ℝ
+  mass : ℝ
+
 structure Prices (F : Type) [Field F] where
   w : ℕ
   power : ℕ
   W : ℕ
   tag : ∀ j v, 1 ≤ j → j ≤ w → w ^ power ≤ v → ∃ s ≤ W * (2 ^ j * v), Radix.Tag F j v s
 
+structure BorderLimit (F : Type) (x y : Wire) where
+  denom : ℕ
+  discount : ℕ
+  cap : ℕ
+  total : ℝ
+  test : (C : Type) → [Fintype C] → (a b : Wire) → Fringe a b C → Border F C x y a b → Prop
+
 variable {u v z : ℕ}
 variable (A : Attachment T)
 variable (L : BorderLimit F x y)
+
+def base (r z payload : ℕ) :=
+  100 + 2 ^ r + T.scheme.h + Nat.clog 2 (1 + z) + 2 ^ A.k + 2 ^ A.e + 2 ^ T.scheme.e + payload +
+    Nat.clog 2 (1 + T.scheme.ℓ + A.ℓ)
+
+def short (r z payload : ℕ) := base A r z payload + T.scheme.ℓ + A.ℓ + T.count
+
+structure Input (P : Bound) (p : Prices F) (r b u v z payload d B K H : ℕ)
+    (σ : ℝ) : Prop where
+  units : u = b * v
+  zpos : 0 < z
+  vpos : z ≤ v
+  load : (u : ℝ) ≤ P.load
+  ceiling : P.load ≤ B * z
+  denom : 0 < L.denom
+  scale : L.denom ≤ B
+  discount : 2 ^ L.discount ≤ B
+  total : 0 ≤ L.total
+  group : r ≤ T.scheme.h
+  room : K ≤ 2 ^ r
+  degree : T.scheme.d ≤ d
+  full : T.full = true
+  single : T.scheme.k = 0
+  positive : 0 < H
+  alphabet : Nat.clog 2 (Nat.card F) ≤ 2 ^ r
+  four : 4 * T.scheme.h ≤ T.scheme.m
+  small : (short A r z payload) ^ H ≤ T.scheme.m
+  upper : 2 * T.scheme.m ≤ p.w
+  width : 0 ≤ P.width
+  mass : 0 ≤ P.mass
+  history : P.mass + 2 * P.width ≤ L.cap
+  slack : (K : ℝ) * P.load * (2 ^ (T.scheme.m + T.scheme.h) : ℕ) ≤ σ * (2 : ℝ) ^ r
 
 end OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction
 end
@@ -292,6 +331,8 @@ open Assembly
 variable {F : Type}
 variable [Field F]
 variable (p : Prices F)
+
+def fee (j v : ℕ) := 1000 * (1 + p.W) * 2 ^ j * (v + 1 + p.w ^ p.power)
 
 end OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Prices
 end

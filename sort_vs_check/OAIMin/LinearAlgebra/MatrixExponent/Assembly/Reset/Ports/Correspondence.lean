@@ -246,6 +246,8 @@ private def rotorRead (v : U.G.V) (x : U.Value R) (i : U.delivery.LocalWires R (
 -- Use the same enumeration of incident ends as the abstract delivery.
 local instance {V : Type} {h : ℕ} : DecidableEq (Site V h) := Classical.decEq _
 
+local instance {A : Type} [Fintype A] {n : ℕ} : Fintype (R.Supply A n) := inferInstance
+
 private theorem rotor_eval (v : U.G.V) (x : U.Value R) (t : R.Hardware) :
     U.rotorWeight R x ((v, q), t) =
     (R.deployRule (U.delivery.inputAt (v, q)) (U.delivery.outputAt (v, q))

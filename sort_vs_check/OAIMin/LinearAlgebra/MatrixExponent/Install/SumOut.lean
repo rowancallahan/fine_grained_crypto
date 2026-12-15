@@ -115,8 +115,6 @@ namespace OAI.LinearAlgebra.MatrixExponent.Install
 
 namespace Grid
 
-variable (p : Grid)
-
 end Grid
 
 end OAI.LinearAlgebra.MatrixExponent.Install

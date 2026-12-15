@@ -27,6 +27,10 @@ abbrev Port (m V k : ℕ) := Σ s : Slot (2 ^ m) V k, Fin (capacity s)
 
 abbrev payload (m V k : ℕ) : Format := ⟨Port m V k → Bool, Port m V k, Equiv.refl _⟩
 
+theorem width_payload (m V k : ℕ) : (payload m V k).width ≤ (k + 1) * (2 * V) := by
+  simpa only [Format.width, payload, Fintype.card_sigma, Fintype.card_fin] using
+    sum_capacity (2 ^ m) V k
+
 end Fmt
 
 variable {m V k : ℕ}
@@ -154,6 +158,70 @@ variable {F : Type}
 variable {d k e : ℕ}
 variable (P : Pattern F d k e)
 variable (j : B k)
+
+abbrev Pin := Σ s, Fin (P.width j s)
+private abbrev Side (b : Bool) := {s // P.direction j s = b}
+private abbrev lengths (b : Bool) (s : P.Side j b) := P.width j s.1
+private abbrev Group (b : Bool) := Σ s, Fin (P.lengths j b s)
+
+def wire (b : Bool) := word (Fintype.card (Lex (P.Group j b)))
+
+private def serial (b : Bool) : slots (P.wire j b) ≃ P.Group j b :=
+  ((positions (P.wire j b)).trans (finCongr (wd_word _))).trans
+    ((Fintype.orderIsoFinOfCardEq (Lex (P.Group j b)) rfl).toEquiv.trans ofLex)
+
+private def flat (b : Bool) (q : P.Group j b) : P.Pin j := ⟨q.1.1, q.2⟩
+
+private theorem flat_inj (b : Bool) : Function.Injective (P.flat j b) := by
+  rintro ⟨⟨s, h⟩, i⟩ ⟨⟨t, h'⟩, l⟩ he
+  have eq : s = t := congrArg Sigma.fst he
+  subst t
+  have : i = l := Fin.ext (congrArg (fun x => x.2.val) he)
+  rw [this]
+
+private def sides : P.Group j false ⊕ P.Group j true ≃ P.Pin j :=
+  Equiv.ofBijective (Sum.elim (P.flat j false) (P.flat j true)) (by
+    constructor
+    · rintro (i|i) (l|l) h
+      · exact congrArg Sum.inl (P.flat_inj j _ h)
+      · have he : i.1.1 = l.1.1 := congrArg Sigma.fst h
+        have := i.1.2
+        rw [he, l.1.2] at this
+        cases this
+      · have he : i.1.1 = l.1.1 := congrArg Sigma.fst h
+        have := i.1.2
+        rw [he, l.1.2] at this
+        cases this
+      · exact congrArg Sum.inr (P.flat_inj j _ h)
+    · rintro ⟨s, i⟩
+      cases h : P.direction j s
+      · exact ⟨.inl ⟨⟨s, h⟩, i⟩, rfl⟩
+      · exact ⟨.inr ⟨⟨s, h⟩, i⟩, rfl⟩)
+
+def orderedPin : slots (P.wire j false) ⊕ slots (P.wire j true) ≃ P.Pin j :=
+  ((P.serial j false).sumCongr (P.serial j true)).trans (P.sides j)
+
+theorem pin_side (i : slots (P.wire j false) ⊕ slots (P.wire j true)) :
+    P.direction j (P.orderedPin j i).1 = i.isRight := by
+  cases i with
+  | inl i => exact (P.serial j false i).1.2
+  | inr i => exact (P.serial j true i).1.2
+
+def orderedTable : Table F :=
+  ⟨P.wire j false, P.wire j true, fun x y => P.value j fun s i =>
+    Sum.elim (bits (P.wire j false) x) (bits (P.wire j true) y) ((P.orderedPin j).symm ⟨s, i⟩)⟩
+
+theorem sample_ordered (t : P.Pin j → Bool) :
+    sample (P.orderedTable j) (t ∘ P.orderedPin j) = P.value j (fun s i => t ⟨s, i⟩) := by
+  unfold sample orderedTable
+  apply congrArg (P.value j)
+  funext s i
+  simp only [Equiv.apply_symm_apply]
+  have h (x : slots (P.wire j false) ⊕ slots (P.wire j true)) :
+      Sum.elim (t ∘ P.orderedPin j ∘ Sum.inl) (t ∘ P.orderedPin j ∘ Sum.inr) x =
+        t (P.orderedPin j x) := by cases x <;> rfl
+  rw [← Function.comp_assoc, ← Function.comp_assoc] at h
+  rw [h, Equiv.apply_symm_apply]
 
 end OAI.LinearAlgebra.MatrixExponent.Assembly.Pattern
 end

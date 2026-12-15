@@ -157,8 +157,6 @@ namespace OAI.LinearAlgebra.MatrixExponent.Routing
 
 open Finset
 open Spectral
-open Stock
-
 def histograms (A : Type) [Fintype A] (m : ℕ) : Finset (A → ℕ) := by
   classical
   exact (Fintype.piFinset (fun _ : A => range (m + 1))).filter (fun t => ∑ i, t i = m)
@@ -189,11 +187,7 @@ namespace OAI.LinearAlgebra.MatrixExponent.Routing
 namespace Intervention
 
 variable {I E : Type}
-variable (q : Intervention I E)
-
 open Spectral
-open Stock
-
 variable {K S : Type}
 variable [Field K]
 variable [Fintype S]
@@ -210,7 +204,6 @@ noncomputable section
 namespace OAI.LinearAlgebra.MatrixExponent.Routing
 
 open Spectral
-open Stock
 open Finset
 
 variable {I E J : Type}
@@ -264,8 +257,6 @@ variable [Fintype I]
 variable [Fintype E]
 variable [Fintype J]
 variable [DecidableEq J]
-variable (q : J → Intervention I E)
-
 end OAI.LinearAlgebra.MatrixExponent.Routing.Intervention
 end
 

@@ -693,6 +693,9 @@ variable {c : Class r}
 
 attribute [local instance] Expansion.memberOrder
 
+scoped instance memberLE : LE (A.Members hn R c) := (A.memberOrder hn R c).toLE
+scoped instance memberLT : LT (A.Members hn R c) := (A.memberOrder hn R c).toLT
+
 abbrev MemberOrder (hn : 2 ≤ n) (R : A.Report r d) (c : Class r) (p : ℕ) :=
   @OrderIso (Fin p) (A.Members hn R c) _ (A.memberOrder hn R c).toLE
 

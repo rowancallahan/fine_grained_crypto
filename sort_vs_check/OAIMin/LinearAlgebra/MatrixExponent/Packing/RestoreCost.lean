@@ -173,11 +173,39 @@ variable {V G I : Type}
 variable {r s w : ℕ}
 variable (sw : Detour.Switch (End V r s) w)
 
+/-- Each tether bit has its own index, even when many bits take one route. -/
+structure Plan (G I : Type) where
+  group : I → G
+  dst : I → V
+  src : I → V × Fin r
+  pin : I → Fin s
+  ok : ∀ i, Sum.inr (src i, Tree.tip (pin i)) ∈ sw.near (.inl (dst i))
+
 namespace Plan
 variable {sw}
 variable (P : Plan sw G I)
 
+abbrev Wire (s w : ℕ) (I : Type) := (Fin (Detour.steps w) × I) ⊕ (Fin (Nat.clog 2 s) × I)
+
+def ends (i : I) (t : Bool) : End V r s :=
+  if t then .inr (P.src i, Tree.tip (P.pin i)) else .inl (P.dst i)
+
+def terminal (i : I) : G × Host V r s w := (P.group i, core (P.dst i))
+def frozen (i : I) : G × Host V r s w := (P.group i, member (P.src i))
+def climb (k : ℕ) (i : I) : G × Host V r s w :=
+  (P.group i, .inl (.inr (P.src i, Tree.climb (P.pin i) k)))
+
+def cold := sw.route P.group P.ends P.ok
+def hot (q : Fin (Nat.clog 2 s) × I) := (P.climb q.1.val q.2, P.climb (q.1.val + 1) q.2)
+def supply := Sum.elim P.cold P.hot
+
 variable [Fintype V]
+
+theorem support (C : V → Finset V) (e : Wire s w I) :
+    (P.supply e).1.1 = (P.supply e).2.1 ∧ (P.supply e).2.2 ∈ adj sw C (P.supply e).1.2 := by
+  cases e with
+  | inl e => exact ⟨rfl, mem_union_left _ (sw.route_adj P.group P.ends P.ok e).2⟩
+  | inr e => exact ⟨rfl, branch_adj sw C (P.src e.2) (Tree.climb_adj (P.pin e.2) e.1.isLt)⟩
 
 variable [Fintype I]
 variable [Fintype G]
@@ -247,11 +275,52 @@ variable (G : HostNet F L h u)
 
 def far (i : slots x ⊕ slots y) := G.units.place (portEnd G.diagram i)
 
+structure Restore (D r s : ℕ) where
+  degree : ∀ v, (G.N v).card ≤ D
+  slot : T → Fin r
+  unique : Function.Injective (fun t => (G.park t, slot t))
+  pin : slots x ⊕ slots y → Fin s
+  outlet : ∀ i j, L.tensor i = L.tensor j → (pin i = pin j ↔ G.far i = G.far j)
+  pins : ∀ x, ↥(Tether.near G.N r s x) ↪ Fin (Tether.width D r s) :=
+    (Detour.switch (Tether.near G.N r s) (Tether.near_symm G.N G.ns)
+      (Tether.near_card G.N D degree)).pin
+
 namespace Restore
 variable {G}
 variable {D r s : ℕ}
 variable (A : G.Restore D r s)
 local notation "W" => Tether.width D r s
+
+abbrev Space (_ : G.Restore D r s) := Tether.Host G.V r s W
+
+def sw : Detour.Switch (Tether.End G.V r s) W :=
+  ⟨Tether.near G.N r s, Tether.near_symm G.N G.ns, A.pins⟩
+
+def plan : Tether.Plan A.sw (Cell h) (slots x ⊕ slots y) where
+  group i := (G.far i).2
+  dst i := (G.far i).1
+  src i := ((G.park (L.tensor i)).1, A.slot (L.tensor i))
+  pin := A.pin
+  ok i := mem_image_of_mem _ (mem_product.mpr
+    ⟨mem_product.mpr ⟨(G.tether i).2.2, mem_univ _⟩, mem_univ _⟩)
+
+def toCore (z : G.V × Cell h) : Cell h × A.Space := (z.2, Tether.core z.1)
+
+theorem core_injective : Function.Injective A.toCore := by
+  intro p q he
+  simp only [toCore, Tether.core, Prod.mk.injEq, Sum.inl.injEq] at he
+  exact Prod.ext he.2 he.1
+
+def toFrozen (t : T) : Cell h × A.Space :=
+  ((G.park t).2, Tether.member ((G.park t).1, A.slot t))
+
+theorem frozen_injective : Function.Injective A.toFrozen := by
+  intro p q he
+  simp only [toFrozen, Tether.member, Prod.mk.injEq, Sum.inl.injEq, Sum.inr.injEq, and_true] at he
+  exact A.unique (Prod.ext (Prod.ext he.2.1 he.1) he.2.2)
+
+theorem frozen_eq (i : slots x ⊕ slots y) : A.plan.frozen i = A.toFrozen (L.tensor i) :=
+  Prod.ext (G.tether i).2.1 rfl
 
 variable [Fintype T]
 
@@ -278,6 +347,28 @@ variable {h u D r s : ℕ}
 variable {L : Fringe x y T}
 variable {G : HostNet F L h u}
 variable (A : G.Restore D r s)
+
+abbrev Wires (_ : G.Restore D r s) :=
+  Tether.Plan.Wire s (Tether.width D r s) (slots x ⊕ slots y) ⊕ G.diagram.E
+
+def owner : G.diagram.V ⊕ T → Cell h × A.Space :=
+  Sum.elim (A.toCore ∘ G.units.place) A.toFrozen
+
+def oldCore (e : G.diagram.E) :=
+  (A.toCore (G.units.place (G.diagram.source e)), A.toCore (G.units.place (G.diagram.target e)))
+
+def supply : A.Wires → (Cell h × A.Space) × (Cell h × A.Space) :=
+  Sum.elim A.plan.supply A.oldCore
+
+def adj : A.Space → Finset A.Space := Tether.adj A.sw G.C
+
+theorem support (e : A.Wires) :
+    (A.supply e).1.1 = (A.supply e).2.1 ∧ (A.supply e).2.2 ∈ A.adj (A.supply e).1.2 := by
+  cases e with
+  | inl e => exact A.plan.support G.C e
+  | inr e =>
+    simp only [supply, Sum.elim_inr, oldCore, G.units.left, G.units.right, toCore, true_and]
+    exact Tether.core_adj _ _ (G.edge _)
 
 variable [Fintype T]
 variable [Field F]

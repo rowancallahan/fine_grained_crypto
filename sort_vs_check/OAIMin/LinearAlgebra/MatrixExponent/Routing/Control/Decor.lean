@@ -230,7 +230,6 @@ variable [Fintype S]
 variable [DecidableEq S]
 variable {N : ℕ}
 
-variable (b : Market I N)
 variable (A : Finset (Tensor K S))
 
 end Market
@@ -257,7 +256,6 @@ variable [Fintype S]
 variable [DecidableEq S]
 variable {N : ℕ}
 variable {M ρ : ℝ}
-variable (b : Market I N)
 variable (A : Finset (Tensor K S))
 
 variable {A}
