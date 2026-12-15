@@ -1,0 +1,4 @@
+sort 3 2 1 UNSAT
+sort 3 2 2 UNSAT
+sort 3 2 3 UNSAT
+sort 3 2 4 TIMEOUT
