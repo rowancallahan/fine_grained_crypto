@@ -1,5 +1,16 @@
 import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Hard
 
+/-!
+# Boolean circuits for element distinctness versus `OAI` trivalent networks
+
+Circuit model `BCirc`/`BProg`/`BLine` mirrors CSLib `Circuit (fullSignature 2 Bool) N 1`:
+a straight-line program (`Program`), a gate is `FullOp.fn` of arity 2 (any `Bool → Bool → Bool`,
+curried instead of `Fin 2 → Bool`) on two earlier wires or `FullOp.con`; wires `< N` are inputs,
+wire `N + j` is gate `j`; `size` = number of gates; the one output is any wire.
+Main results: `realizes_of_circuit` (circuit of size s computing distinctness gives
+`Realizes F w 1 m` with `m ≤ 4 s + 3 listBits w`) and `distinct_lower_bound`.
+-/
+
 namespace Ext
 open OAI.LinearAlgebra.MatrixExponent
 open scoped Classical
