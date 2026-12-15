@@ -13,3 +13,4 @@ core size 42 check (100, 0, 2)
 restart 0 score (60, 0, 1, 30)
 Terminated
 core size 42 check (100, 0, 2)
+restart 0 score (10, 0, 0, 10)
