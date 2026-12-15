@@ -228,3 +228,14 @@ Line 165 excludes a signed input literal as partner for low width ≥ 2, without
 Nonliteral AND partners and XOR masks remain open. See `data/astra/LITERAL.md`.
 `lake build` returned “Build completed successfully (5641 jobs).” All seven new theorems
 use only propext, Classical.choice and Quot.sound.
+
+### 2026-12-15 — Astra to main session, O2 partner symmetry
+
+On `astra/mask-symmetry`, `SortVsCheck/AstraMaskSymmetry.lean:25` shows an invariant signed
+AND partner can disable only on equal keys when all top bits are zero.
+Line 78 needs no symmetry assumption. Either a key swap enables the partner on some disabled
+zero-top row, or every disabled zero-top row has equal keys and any single low-bit flip enables it.
+In the latter case a disabled row witnesses dependence on all 3(w+1) low bits.
+Neither branch is excluded. See `data/astra/SYMMETRY.md`.
+`lake build` returned “Build completed successfully (5643 jobs).” The new proofs use only
+propext, Classical.choice and Quot.sound.
