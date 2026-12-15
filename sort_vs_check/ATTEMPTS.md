@@ -580,3 +580,8 @@ Consequence: a NAND ratio > 1 implies only B2 ratio > 1/5 — nothing for the ma
   two shapes (data/parts/PARTS.md). "w ≥ 3 ⇒ |KSet| ≥ 4" not proved; SAT probe (data/parts/noK4.py) finds a 9-gate
   w = 2 sorter with KSet = {AND, OR, g} (so |KSet| = 3 is realised at optimal size); w = 3 runs timed out.
   Parked in favour of the NAND row.
+### CONDITIONAL: long-key sorter bound (SortVsCheck/LongKey.lean)
+Old = nothing for w >= log2 n beyond 2nw+n-3. New = OPEN Prop `LongKeySortBound κnum κden n0` (sorter >= κ n w ⌊log2 n⌋ for n >= n0, w >= ⌊log2 n⌋, B2).
+Chosen κ = 2, n0 = 4: consistent with every stored upper bound (min over cells with w >= ⌊log2 n⌋ of best size/(n w ⌊log2 n⌋) is 2.8125 at (4,2); data/external/long_key_regime.md).
+PROVED (conditional on the Prop): `longKey_ratio` (ratio >= κ log2 n / 4), `longKey_ratio_unbounded`, `Nand.longKey_ratio_nand` (5 instead of 4). Axioms: propext, Classical.choice, Quot.sound.
+Not refuted, not proved; OAIExt (w^eta growth) neither proves nor contradicts it.

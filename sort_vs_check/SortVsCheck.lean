@@ -86,3 +86,4 @@ public import SortVsCheck.Basis.Degen
 public import SortVsCheck.Nand.TwoKeyNand
 public import SortVsCheck.Tagging
 public import SortVsCheck.Nand.Width
+public import SortVsCheck.LongKey

@@ -111,6 +111,7 @@ Planned: move these to `Spec/` and split the proofs out of `Statements.lean`.
 | `WidthStep n c` with c ≥ 4(n−1) | separation for n keys at every width | `Lift` |
 | `TwoKeyThinMaskedOpen` | two keys: 5w−3, margin w | `TwoKeyFive` |
 | `SortFamBound 2 8 44` | separation at (3,8) | `KeyZeroSep` |
+| `LongKeySortBound κnum κden n0` (open; κ = 2, n0 = 4 consistent with known circuits) | ratio ≥ κ log₂ n / 4 for w ≥ log₂ n (B2; NAND with 5) | `LongKey` |
 | `LowLevel n`, `CheckStep n` | separation for n keys, by reduction | `Relative` |
 | `KeyStep w`, `MaskedTarget`, `LayerLoss` | see files | `Induction`, `CheckerExact`, `BlockZero` |
 | a search returning true (too heavy for the kernel) | two keys: 4w, 4w+1 | `Tiny/Sort22b` |
