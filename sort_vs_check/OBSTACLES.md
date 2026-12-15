@@ -114,6 +114,8 @@ not kill g, it only renames it. So "fix a bit, count what dies" under-counts.
 - Two keys with advice: `Place2LowerOpen` (4w − 2) needs a fourth class per bit pair; proved 3(w − 1) — `SortVsCheck/Place2.lean`.
 - B2 comparator slope 3 (`CmpLowerOpen (3w−c)`): top bit read only through g = t⊕h; Paul's substitution kills 2 but leaves a non-comparator (y∧R ≤ T ≤ y∨R) — `data/compare/elim_notes.md` (machine lead).
 
+- AND-masked last top, nonliteral partner (`SortVsCheck/CoreAnd.lean`, `data/core/STATUS_and.md`): proved the mask must be live at t'=0 (g = c xor (not t' and (b xor h))) and h is a nontrivial class enabled on all rows where the key is strictly below another; no extra kill from h found (restricting a low column to make h a literal costs the induction step itself).
+
 **What would get past it.** Count classes of functions rather than gates (done: `N`), plus an
 argument about the second output bits that all pass through the single masked gate (not done).
 - k8 (NAND inverter case, data/nand/inverter/, HYPMIN.md): abstract 4-member family {¬y, NAND(x,y), mo, NAND(x,¬y)} meets all per-bit hypotheses with drop 3; the 4th unit needs merges, which XOR-style wiring avoids. Isolated XOR mask g' = t' ⊕ h (Cell33ThinMaskS): sensitive to t' everywhere, so agreement arguments fail.

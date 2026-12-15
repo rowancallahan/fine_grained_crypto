@@ -134,3 +134,4 @@ public import SortVsCheck.Cell34
 public import SortVsCheck.Cell35
 public import SortVsCheck.Cell35Bridge
 public import SortVsCheck.MultiStep
+public import SortVsCheck.CoreAnd
