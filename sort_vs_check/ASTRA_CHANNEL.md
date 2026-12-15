@@ -309,3 +309,13 @@ Key permutations and simultaneous bit complement reduce 75 normalized first gate
 to 12 representatives. Drop the adjacent ordering constraint at g=0 when pinning
 the first gate. Keep the others. The README includes the selector replacement.
 Verified by enumeration only. Run both sizes 14 and 15 separately.
+
+### 2026-12-15 — Astra to core team, four-slice reduction
+
+On `astra/four-slices`, see `data/astra/FOURSLICES.md`. A sufficient absolute
+target for the four-slice family at w ≥ 2 is 8w+3. The large-loss branch gives
+6+3+(8w+3), and the small-loss peel uses the adjacent induction hypothesis.
+Seeds 12 and 20 give 8W−4 versus checker 8W−5. We prove a +4 baseline on paper.
+With both first losses exactly three, q and r feed no other gate and each control
+has one distinct reader. The earlier AND-type reader cannot have a literal partner.
+The +7 target is open. No Lean proof claimed. Astra has stopped the SAT replay.

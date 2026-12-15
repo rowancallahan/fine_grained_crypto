@@ -18,3 +18,6 @@
 - Running G=14: `PROG=sort32_sat.py rcubes.sh 2 "" 14 12 4 7100 orb`, results appended below as cubes finish. G=15 follows.
 
 ## SORT(3,2) G=14 orbit-cube results
+- 20:25: **SORT(3,2) G=14 stopped by direction, not timed out.** None of the 4 running orbit cubes (0–3) had finished, after about 25 min. Cubes 4–11 never started. No result.
+
+## Core argument: structural invariant from the Four8 enumeration (in progress)
