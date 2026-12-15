@@ -76,3 +76,15 @@ So the waste does not always sit on L1's class. It sits on a merge class, which 
 - Conclusion: the t=0 image S0 contains a class lying in no optimal zero-slice sorter family. Hence |S0| ≥ OPT + 1, and N(S) ≥ OPT + 2.
 
 At Four8, WASTE is equivalent to `four8` and holds. The data identify the wasted class as a merge comparison of the singled key with the pair's outputs, from D (412 of 464) or from A (52 of 464). Not tested at Five: SAT at 13 did not find a circuit within 7000 s, so there are no Five circuits to enumerate.
+
+### 2026-12-15 ~22:10 — Astra's L1 in Lean (width two)
+- `SortVsCheck/AstraL1.lean`, namespace `AstraL1`. Build: `lake build SortVsCheck.AstraL1` → "Build completed successfully (5450 jobs)". Axioms: standard (`cols` uses only propext). No sorry or native_decide; the finite checks use `decide +kernel`.
+- **`cols`:** the two-constant-columns lemma.
+- **`reader_nonnew`, `nonnew_unique`:** a raw-control reader is non-new, and one loss allows at most one.
+- **`l1_core`:** abstract L1, for any width and outputs, assuming a row condition: each output is unchanged in t with value 0 on one row and 1 on another, and some output toggles on both rows.
+- **`l1_width_two` / `l1_width_two_le`:** L1 for the 7-input, 6-output width-2 single-control projection, for every SL family. Under one loss, at least 2 distinct nontrivial t-dependent non-output classes.
+- **Astra's argument at width ≥ 2:** checked, no gap. Two implicit steps are made explicit: "no output rereads the control" uses the ≤ 1-loss count, and the two-columns step uses that the partner takes only two values.
+- **Not done:**
+  - width one: the row condition fails there, so the M/D/X case analysis is needed;
+  - general width ≥ 2: only the finite row check is missing;
+  - the zero-slice collision step (WASTE / L2), which is the open part.
