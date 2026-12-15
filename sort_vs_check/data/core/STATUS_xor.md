@@ -65,3 +65,7 @@ No known family has XOR read and drop 1 with U anywhere near optimal.
 Next: test MuxXor3 at w = 1 against upper constructions (does any XOR-masked residual reach N(U) + 1 with U a good width-2 sorter?). Then look for a Lean proof of the substitution normal form (idea 1) as infrastructure.
 
 Build: `lake build` → "Build completed successfully (5657 jobs)". Sorries unchanged (Statements.lean ×3, Open.lean ×1).
+
+## 2026-12-15 (later) — four-slice setting (FOURSLICES.md)
+- Lean: `AstraMuxXorEq.lean` proves `MuxXorOpen w ↔ XorTightImpossible w` (k8's name in CoreAnd.lean): `xorTight_of_muxXor`, `muxXor_of_xorTight`.
+- Running: `five_xor.py G y|B` at G = 13, 14, 15. This is w = 1 Five with an XOR reader of y (or B) whose partner depends on neither control. Unconstrained Five lies in [13, 15]: ≤ 12 UNSAT, and Astra has a 15-gate construction.
