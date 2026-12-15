@@ -1,0 +1,8 @@
+04:02:53 mask (3,4) k=1 random: size 118 sem {'bit': 13, 'key': 73, 'layer': 33} plain {'bit': 10, 'key': 79, 'layer': 33}
+04:02:54 mask (3,4) k=1 greedy: size 118 sem {'bit': 13, 'key': 73, 'layer': 33} plain {'bit': 12, 'key': 71, 'layer': 33}
+04:02:54 mask (3,4) k=2 random: size 126 sem {'bit': 13, 'key': 73, 'layer': 33} plain {'bit': 12, 'key': 87, 'layer': 49}
+04:02:54 mask (3,4) k=2 greedy: size 126 sem {'bit': 13, 'key': 73, 'layer': 33} plain {'bit': 17, 'key': 50, 'layer': 41}
+04:02:54 mask (3,4) k=4 random: size 142 sem {'bit': 13, 'key': 73, 'layer': 33} plain {'bit': 20, 'key': 95, 'layer': 57}
+04:02:55 mask (3,4) k=4 greedy: size 142 sem {'bit': 13, 'key': 73, 'layer': 33} plain {'bit': 15, 'key': 65, 'layer': 40}
+04:02:55 mask (3,4) k=8 random: size 174 sem {'bit': 13, 'key': 73, 'layer': 33} plain {'bit': 25, 'key': 67, 'layer': 62}
+04:02:56 mask (3,4) k=8 greedy: size 174 sem {'bit': 13, 'key': 73, 'layer': 33} plain {'bit': 17, 'key': 65, 'layer': 55}

@@ -1,0 +1,11 @@
+03:59:31 (3,4) sort baseline best batcher+mux 129
+03:59:31 (3,4) check baseline best maj 39
+03:59:45 (3,4) checker 39 -> 39
+04:00:31 (3,4) sorter 129 -> 110
+04:00:53 (3,4) anneal_bit_tight: size 110 kill 12
+04:01:16 (3,4) anneal_bit_loose: size 110 kill 12
+04:01:38 (3,4) anneal_key_tight: size 110 kill 73
+04:02:00 (3,4) anneal_key_loose: size 110 kill 73
+04:02:22 (3,4) anneal_layer_tight: size 110 kill 33
+04:02:45 (3,4) anneal_layer_loose: size 110 kill 33
+04:02:45 (3,4) kill done
