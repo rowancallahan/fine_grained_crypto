@@ -21,3 +21,30 @@
 - 20:25: **SORT(3,2) G=14 stopped by direction, not timed out.** None of the 4 running orbit cubes (0–3) had finished, after about 25 min. Cubes 4–11 never started. No result.
 
 ## Core argument: structural invariant from the Four8 enumeration (in progress)
+### 2026-12-15 ~21:00 — results so far (scripts: invariant.py, invariant2.py, invariant3.py)
+Setup:
+- Four8, V1 relabelled: inputs t, a, b, c; a is the singled low; b, c are the two keys whose tops are already 0; t is the remaining top.
+- S = the classes of the circuit. A = classes not depending on t. D = classes depending on t. S0 and S1 = the families restricted to t=0 and t=1.
+- Enumerated all 474 optimal circuits (size 8). Sampled 20,000 irredundant circuits at size 9 and 30,000 at size 10 (blocking-clause enumeration, not exhaustive at 9 and 10).
+
+**Invariants of ALL optimal circuits (N = 8):**
+1. **Merge structure.** Both "pair classes" b∧c and b∨c (the t=1 outputs) are t-free, i.e. in A: 474/474. The optimal circuits sort the two plain keys first, then merge in the t-key. A = {b∧c, b∨c}, plus at most one more class.
+2. **Only two shapes:**
+   - (|A|, |D|) = (2, 6): the t:=0 image has 6 or 7 classes.
+   - (|A|, |D|) = (3, 5): the t:=0 image has 7 classes.
+   - In terms of kill at t:=0: one AND-type reader gives kill 1 with image 7 (464 circuits); two AND-type readers give kill 2 with image 6 (10 circuits).
+3. **No XOR-masked reader of t** in any optimal circuit.
+
+**Tested on non-optimal circuits (sizes 9, 10):**
+- (1) **FAILS.** Families with A = ∅ (every class depends on t) occur at N = 9 and N = 10, so "pair classes are t-free" is not a lemma about arbitrary families.
+- (3) An XOR-only reader of t occurs only at N ≥ 9 in the samples (28 + 132 + 12 + … circuits at N = 9, none at N = 8). So an XOR mask costs at least one extra class here. This is sampled at 9 and 10, exhaustive at 8.
+- **SURVIVES in every sampled family, N = 8, 9, 10, about 50k circuits: |D| ≥ 5.** At least 5 nontrivial classes depend on t: the 3 outputs, the first t-reader (which is never an output, proved earlier), and at least one more t-dependent non-output class. Not one sampled family has |D| = 4.
+- The bound N ≥ 8 is a trade-off, not a sum of separate bounds: |D| ≥ 8 − |A|. Each class that is not shared t-free between the t=0 and t=1 worlds forces an extra t-dependent class. At N = 9 we see (A, D) = (0, 9), (1, 8), (2, 7), (3, 6), (4, 5).
+
+**Conjectured lemma (arbitrary SL families, general width):**
+- **(L1) "two t-dependent non-outputs":** if the remaining top t enters every output class nontrivially, and no output class has the form op(t, u), then at least 2 non-output classes depend on t. At Four8 this is |D| ≥ 5; it holds in all samples.
+- **(L2) "trade-off":** |D| + |A| ≥ OPT(t=0 problem) + 2, with the deficit charged as follows. Every t=0 class lacking a t-free source needs its own t-dependent class, plus the two classes of (L1).
+- (L2) is what +2 per width needs. Its proof would go: the classes of S0 split into images of A (shared with S1) and images of D. (L1) supplies 2 D-classes that are not images of needed t=0 classes. The first is the reader, which collapses at t=0. The second is the class that carries the t-dependence into the second output it reaches; why it cannot be needed at t=0 is the open part.
+- (L1) is a statement about one wire's fan-out structure and looks provable by the kill lemmas already in Lean (first reader + `Mask.drop_one`). (L2) is the crux in another form; my data supports it but does not prove it.
+
+Next: check (L1) at width 3 (the Five residual) on circuits sampled at size 13–14, and try to state (L1) in Lean on SL families.
