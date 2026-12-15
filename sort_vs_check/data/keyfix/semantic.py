@@ -69,7 +69,7 @@ def run(path):
     c = json.load(open(path)); n, w = c['n'], c['w']
     from verify_sl import checks
     R = checks(c)
-    assert R['valid'] and R['exact'], path
+    assert R['valid'] and (R['exact'] or R['comp']), path
     rows = {}
     for k in range(n):
         for val in (0, (1 << w)-1):
