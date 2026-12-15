@@ -5,7 +5,7 @@ SAT = {  # (kind,n,k): (lower, upper) from SAT search; lower = last UNSAT + 1
     ('check',2,2): (5,5), ('check',3,1): (3,3), ('check',2,1): (1,1), ('check',4,1): (5,5), ('check',5,1): (7,7), ('check',2,3): (9,9), ('check',3,2): (8,10),
     ('sort',2,2): (9,9), ('sort',3,1): (6,6), ('sort',4,1): (10,10), ('sort',5,1): (11,16), ('sort',2,3): (11,18)}
 MACH = {(kind, r['n'], r['k']): r[kind][1] for r in json.load(open('data/machine/bounds.json')) for kind in ('check', 'sort')}  # constructed, verified upper bounds
-def SLO(n, k): return max(n*k + 2*n - (3 if n >= 3 else 4), 2*n*k + n - (3 if n >= 3 else 4), 4*k if n == 2 and k >= 2 else 0)
+def SLO(n, k): return max(n*k + 2*n - (3 if n >= 3 else 4), 2*n*k + n - (3 if n >= 3 else 4), 4*k if n == 2 and k >= 2 else 0, 7*k - 1 if n == 3 else 0)
 def CUP(n, k): return 5*n - 5 - n % 2 if k == 2 else (n-1)*(4*k-3) + (n-2)
 def bounds(kind, n, k):
     if kind == 'check':

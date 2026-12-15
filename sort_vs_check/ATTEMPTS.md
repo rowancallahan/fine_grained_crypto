@@ -429,3 +429,15 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   class lists have 59 codes, rigidity search itself is 436k nodes per (variable, constant), and the main search has 1.4M (no exception) to 2.6M
   (one extra class per constant) leaf nodes. Kernel cost ~1e6 nodes ~ hours and tens of GB; key-swap / complement symmetry only cuts the
   rigidity searches, not the main search. Not built.
+
+## (3,3) SEPARATED — PROVED (Cell33L7.lean, Cell33Theta*.lean; standard axioms; 2026-12-15)
+
+- `strictSeparation_three_three : StrictSeparation 3 3` (checker 19, every sorter family ≥ 20).
+- `widthStep_three_seven : WidthStep 3 7`: for three keys, fixing the top layer to 0 or 1 (best of the two) kills ≥ 7 classes
+  at every width ≥ 2. Hence N(3,w) ≥ 7w − 1 for all w ≥ 1 (base 6). Against the checker 8w − 5: separates at w = 3 only
+  (w = 4 ties 27 = 27; loses beyond). Per-bit 7 = 2n + 1 vs checker slope 8 = 4(n−1).
+- Proof (data/cell33/PROOF.md, independently reviewed): Claim B (a top whose single fixing kills ≥ 3, + `last_two` 4) or THETA
+  (each top read by one XOR gate or exactly {AND3, OR3}; no gate reads two tops; the 7th death from the first top output's gate,
+  with an unmasking recursion). c = 1 via a proved duality f ↦ ¬f∘¬.
+- Open toward all widths: an 8th kill per layer (checker slope). PROOF.md §11: TwoKeyFive's 5-kill step would give 3 + 5 = 8,
+  conditional on the analogue of TwoKeyThinMaskedOpen. §12: the mechanism scales as 2n + 1 vs 4(n−1), so it is a base-cell tool.

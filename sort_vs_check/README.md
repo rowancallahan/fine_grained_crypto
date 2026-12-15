@@ -8,7 +8,7 @@ Build: `lake build` (expect success with four `sorry` warnings, listed under "Op
 The end goal is a proved gap between sorting and checking that grows with the input, as groundwork
 for a function that is cheap forward and provably expensive to reverse.
 
-1. **Exists.** Sorter strictly larger than checker. Proved: 1-bit and 2-bit keys (all n), two keys (all widths). Open: n ≥ 3 with w ≥ 3; cell (3,3) has a reviewed paper proof being formalised.
+1. **Exists.** Sorter strictly larger than checker. Proved: 1-bit and 2-bit keys (all n), two keys (all widths). Cell (3,3) proved: `strictSeparation_three_three` (`Cell33Theta.lean`), via `widthStep_three_seven` (three keys: 7 gates per bit, sorter ≥ 7w−1 vs checker 8w−5; ties at (3,4), loses beyond). Open: n ≥ 3 with w ≥ 3 other than (3,3).
 2. **Constant ratio above 1.** Proved only for 1-bit keys (ratio tends to 1.5).
 3. **Grows with n.** Conditional: `Distinct.lean` proves an unbounded ratio for 2^w keys of 2w bits from the named external hypothesis `DistinctLowerBound` (source: openai/math `manyList_full`; copy in `../external_openai/`). Purely asymptotic: no numbers at practical sizes.
 4. **Grows faster.** Not started.
