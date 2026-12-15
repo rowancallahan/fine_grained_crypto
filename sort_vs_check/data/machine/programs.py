@@ -261,8 +261,10 @@ def sorter_net(n, w, net, comparator='auto'):
             M.cmpx(a, b)
         elif w == 2 and comparator in ('auto', 'box'):
             cmpx_box22(M, a, b)
-        else:
+        elif comparator == 'shared':
             cmpx_shared(M, a, b)
+        else:
+            cmpx_tie(M, a, b)
     return M.sorted_out()
 
 
@@ -404,3 +406,88 @@ def checker_k2(n):
         acc = c.AND(acc, p)
     c.outputs = [acc]
     return c
+
+
+def cmpx_tie(M, i, k):
+    """7w-4 gates (w >= 2), from the two-key lead's annealed circuits: compute s = [key_i > key_k]
+    with ties as don't-cares (LSB carry = !b_lsb, free), carry s_j = gt_j | (eq_j & s_{j+1}) in 3 gates
+    per bit given d_j = a_j ^ b_j; swap mask e_j = s & d_j, except e_MSB = gt_MSB (shared);
+    a' = a ^ e, b' = b ^ e."""
+    c, w = M.c, M.w
+    if w == 1:
+        return M.cmpx(i, k)
+    A = [M.tape[M.cell(i, j)] for j in range(w)]
+    B = [M.tape[M.cell(k, j)] for j in range(w)]
+    d = [c.XOR(A[j], B[j]) for j in range(w)]
+    s = None                                  # s = !b_lsb, folded into the first carry gate
+    gt0 = None
+    for j in range(w - 2, -1, -1):
+        gt = c.ANDN(A[j], B[j])               # a_j & !b_j
+        t = c.gate(B[w - 1], d[j], [1, 0, 0, 0]) if s is None else c.ANDN(s, d[j])  # s & !d_j
+        s = c.OR(gt, t)
+        if j == 0: gt0 = gt
+    for j in range(w):
+        e = gt0 if j == 0 else c.AND(s, d[j])
+        M.tape[M.cell(i, j)] = c.XOR(A[j], e)
+        M.tape[M.cell(k, j)] = c.XOR(B[j], e)
+
+
+# ------------------------------------------------------------ side-basis friendly variants
+def compare_maj(M, i, k, exact=True):
+    """[key_i <= key_k] LSB-first with majority carry c' = maj(!a, b, c) built from AND/OR gates only
+    (t1 = !a & b, t2 = !a | b, c' = t1 | (c & t2)); exact=False lets ties be don't-cares (LSB: c = b)."""
+    c, w = M.c, M.w
+    a, b = M.tape[M.cell(i, w - 1)], M.tape[M.cell(k, w - 1)]
+    r = c.LE(a, b) if exact else b
+    for j in range(w - 2, -1, -1):
+        a, b = M.tape[M.cell(i, j)], M.tape[M.cell(k, j)]
+        t1 = c.gate(a, b, [0, 1, 0, 0])      # !a & b
+        t2 = c.LE(a, b)                      # !a | b
+        t3 = c.AND(r, t2)
+        r = c.OR(t1, t3)
+    return r
+
+def checker_maj(n, w):
+    M = Machine(n, w)
+    acc = None
+    for i in range(n - 1):
+        r = compare_maj(M, i, i + 1)
+        acc = r if acc is None else M.c.AND(acc, r)
+    M.c.outputs = [acc]
+    return M.c
+
+def cmpx_mux(M, i, k):
+    """XOR-free compare-exchange: majority-carry comparison (ties don't-care), then per bit
+    min = le ? a : b, max = le ? b : a as AND/OR muxes."""
+    c, w = M.c, M.w
+    if w == 1: return M.cmpx(i, k)
+    le = compare_maj(M, i, k, exact=False)
+    for j in range(w):
+        pa, pb = M.cell(i, j), M.cell(k, j)
+        a, b = M.tape[pa], M.tape[pb]
+        M.tape[pa] = c.OR(c.AND(a, le), c.ANDN(b, le))
+        M.tape[pb] = c.OR(c.AND(b, le), c.ANDN(a, le))
+
+def cmpx_andmin(M, i, k):
+    """AND-count-minimal compare-exchange: 2w - 1 AND-class gates (XOR free). Comparison with ties
+    don't-care: LSB carry r = b (free), then r = b ^ ((a xnor b) & (r ^ b)) (1 AND per bit);
+    swap mask e_j = d_j & !r (1 AND per bit); a' = a ^ e, b' = b ^ e."""
+    c, w = M.c, M.w
+    if w == 1: return M.cmpx(i, k)
+    A = [M.tape[M.cell(i, j)] for j in range(w)]
+    B = [M.tape[M.cell(k, j)] for j in range(w)]
+    d = [c.XOR(A[j], B[j]) for j in range(w)]
+    r = B[w - 1]
+    for j in range(w - 2, -1, -1):
+        t = c.XOR(r, B[j])
+        u = c.ANDN(t, d[j])
+        r = c.XOR(B[j], u)
+    for j in range(w):
+        e = c.ANDN(d[j], r)
+        M.tape[M.cell(i, j)] = c.XOR(A[j], e)
+        M.tape[M.cell(k, j)] = c.XOR(B[j], e)
+
+def sorter_with(n, w, net, cmp):
+    M = Machine(n, w)
+    for a, b in net: cmp(M, a, b)
+    return M.sorted_out()

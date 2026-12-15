@@ -1,0 +1,39 @@
+3_3_1 N(F_1)= 632  alive classes by (input kinds): 
+    ('g', 'g', 'xor') 310
+    ('L1', 'g', 'andor') 73
+    ('L2', 'g', 'xor') 55
+    ('L1', 'g', 'xor') 53
+    ('L2', 'g', 'andor') 50
+    ('g', 'g', 'andor') 36
+    ('L1', 'L2', 'andor') 31
+    ('L1', 'L1', 'andor') 12
+    ('L2', 'L2', 'andor') 10
+    ('L2', 'L2', 'xor') 2
+   readers per low variable (alive in F_1): [50, 54, 54, 56, 63, 64]
+3_3_2 N(F_1)= 633  alive classes by (input kinds): 
+    ('g', 'g', 'xor') 314
+    ('L2', 'g', 'andor') 66
+    ('L1', 'g', 'andor') 61
+    ('L1', 'g', 'xor') 55
+    ('g', 'g', 'andor') 55
+    ('L2', 'g', 'xor') 41
+    ('L1', 'L2', 'andor') 24
+    ('L2', 'L2', 'andor') 9
+    ('L1', 'L1', 'andor') 6
+    ('L2', 'L2', 'xor') 1
+    ('L1', 'L2', 'xor') 1
+   readers per low variable (alive in F_1): [34, 45, 49, 53, 59, 65]
+4_3_1 N(F_1)= 1134  alive classes by (input kinds): 
+    ('g', 'g', 'xor') 554
+    ('L2', 'g', 'andor') 125
+    ('g', 'g', 'andor') 98
+    ('L1', 'g', 'andor') 92
+    ('L1', 'g', 'xor') 91
+    ('L2', 'g', 'xor') 84
+    ('L1', 'L2', 'andor') 50
+    ('L2', 'L2', 'andor') 17
+    ('L1', 'L1', 'andor') 15
+    ('L1', 'L1', 'xor') 3
+    ('L1', 'L2', 'xor') 3
+    ('L2', 'L2', 'xor') 2
+   readers per low variable (alive in F_1): [59, 64, 64, 68, 68, 80, 84, 85]

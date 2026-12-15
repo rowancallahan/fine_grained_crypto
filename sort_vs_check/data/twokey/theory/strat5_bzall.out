@@ -1,0 +1,9 @@
+sorter_4_3_1.json n 4 w 3 N 1142 |RuX| 8
+  c 0 kill(Z) 8 (others,pairstep) per pair [(4, 4), (4, 4), (4, 4), (4, 4), (4, 4), (4, 4)]
+  c 1 kill(Z) 31 (others,pairstep) per pair [(14, 17), (15, 16), (15, 16), (15, 16), (15, 16), (16, 15)]
+sorter_3_3_1.json n 3 w 3 N 638 |RuX| 6
+  c 0 kill(Z) 6 (others,pairstep) per pair [(2, 4), (2, 4), (2, 4)]
+  c 1 kill(Z) 27 (others,pairstep) per pair [(10, 17), (9, 18), (9, 18)]
+sorter_3_3_2.json n 3 w 3 N 639 |RuX| 6
+  c 0 kill(Z) 6 (others,pairstep) per pair [(2, 4), (2, 4), (2, 4)]
+  c 1 kill(Z) 27 (others,pairstep) per pair [(8, 19), (8, 19), (7, 20)]

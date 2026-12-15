@@ -1,0 +1,2 @@
+03:13:09 (4,4) sort baseline best batcher+mux 215
+03:13:10 (4,4) check baseline best maj 58

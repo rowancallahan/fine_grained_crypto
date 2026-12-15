@@ -1,0 +1,6 @@
+layermenu/bzfam/sorter_3_3_1.json top 0 N 638 | N(S|top_i:=0) 636 kill 2 | pair step N(S2)-N(S2|a=b=0) = 4 | classes of S2 that are functions of (a,b) alone: 2 (|K|=3 means AND,OR + g)
+layermenu/bzfam/sorter_3_3_1.json top 1 N 638 | N(S|top_i:=0) 636 kill 2 | pair step N(S2)-N(S2|a=b=0) = 4 | classes of S2 that are functions of (a,b) alone: 2 (|K|=3 means AND,OR + g)
+layermenu/bzfam/sorter_3_3_1.json top 2 N 638 | N(S|top_i:=0) 636 kill 2 | pair step N(S2)-N(S2|a=b=0) = 4 | classes of S2 that are functions of (a,b) alone: 2 (|K|=3 means AND,OR + g)
+layermenu/bzfam/sorter_3_3_2.json top 0 N 639 | N(S|top_i:=0) 637 kill 2 | pair step N(S2)-N(S2|a=b=0) = 4 | classes of S2 that are functions of (a,b) alone: 2 (|K|=3 means AND,OR + g)
+layermenu/bzfam/sorter_3_3_2.json top 1 N 639 | N(S|top_i:=0) 637 kill 2 | pair step N(S2)-N(S2|a=b=0) = 4 | classes of S2 that are functions of (a,b) alone: 2 (|K|=3 means AND,OR + g)
+layermenu/bzfam/sorter_3_3_2.json top 2 N 639 | N(S|top_i:=0) 637 kill 2 | pair step N(S2)-N(S2|a=b=0) = 4 | classes of S2 that are functions of (a,b) alone: 2 (|K|=3 means AND,OR + g)

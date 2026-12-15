@@ -1,0 +1,6 @@
+depth 1 states 3 t=0.0
+depth 2 states 32 t=0.0
+depth 3 states 523 t=0.0
+depth 4 states 11386 t=0.1
+depth 5 states 304865 t=1.6
+depth 6 states 9483910 t=46.6

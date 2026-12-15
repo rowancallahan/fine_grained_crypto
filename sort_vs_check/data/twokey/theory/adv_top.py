@@ -23,7 +23,8 @@ def targets(w):
             T[j][x] = (mn >> (w - 1 - j)) & 1; T[w + j][x] = (mx >> (w - 1 - j)) & 1
     return T
 
-def solve(w, s, B, items, tmo=110, extra_out_dist=True, forbid=()):
+def solve(w, s, B, items, tmo=110, extra_out_dist=True, forbid=(), cube=None, symbrk=False, fixed=None):
+    import time as _t0; _T0 = _t0.time()
     N = 2 * w; R = 1 << N; W = N + s
     T = targets(w)
     comp = [t[0] for t in T]; Tn = [[b ^ c for b in t] for t, c in zip(T, comp)]
@@ -68,13 +69,36 @@ def solve(w, s, B, items, tmo=110, extra_out_dist=True, forbid=()):
         use = [S[i2, j, k] for i2 in range(i + 1, W) for k in range(i2) for j in range(k) if i in (j, k)]
         use += [G[h, i] for h in range(len(Tn)) if (h, i) in G]
         cl.append(use)
+    import time as _t; print('t after gate clauses', round(_t.time()-_T0,1), len(cl), file=sys.stderr, flush=True)
     # gate tables: not equal to an input variable class (var tables normalised: var p has row0=0 already)
     for i in range(N, W):
         for p in range(N):
             cl.append([(-X[i, r] if inp[p][r] else X[i, r]) for r in range(1, R)])
     inpv = inp
     FT = {'X': [inpv[0][r]^inpv[w][r] for r in range(R)], 'P': [inpv[0][r]&(1-inpv[w][r]) for r in range(R)], 'Q': [(1-inpv[0][r])&inpv[w][r] for r in range(R)]}
+    Mset = set()
+    if 'M' in forbid: Mset |= {0, w}
+    if 'a' in forbid: Mset |= {0}
+    if 'b' in forbid: Mset |= {w}
+    Nset = set()          # variables that no XOR-type gate may read
+    if 'N' in forbid: Nset |= {0, w}
+    if 'V' in forbid: Nset |= {0}
+    if 'U' in forbid: Nset |= {w}
+    for i in range(N, W):
+        for k in range(i):
+            for j in range(k):
+                jx = j in (0, w); kx = k in (0, w)
+                if jx and kx and Mset:
+                    cl.append([-S[i, j, k], -F[i, 0, 1], F[i, 1, 0]]); cl.append([-S[i, j, k], F[i, 0, 1], -F[i, 1, 0]])
+                    cl.append([-S[i, j, k], -F[i, 0, 1], -F[i, 1, 0], F[i, 1, 1]])
+                elif (jx or kx) and not (jx and kx):
+                    v = j if jx else k
+                    if v in Mset:
+                        cl.append([-S[i, j, k], F[i, 0, 1]]); cl.append([-S[i, j, k], F[i, 1, 0]]); cl.append([-S[i, j, k], -F[i, 1, 1]])
+                if (jx or kx) and (j in Nset or k in Nset):
+                    cl.append([-S[i, j, k], -F[i, 0, 1], -F[i, 1, 0], F[i, 1, 1]])
     for nm in forbid:
+        if nm in ('N', 'M', 'a', 'b', 'V', 'U'): continue
         t = FT[nm]
         for i in range(N, W):
             cl.append([(-X[i, r] if t[r] else X[i, r]) for r in range(1, R)])
@@ -86,6 +110,7 @@ def solve(w, s, B, items, tmo=110, extra_out_dist=True, forbid=()):
                 d = next(cnt); ds.append(d)
                 cl.append([-d, X[i, r], X[j, r]]); cl.append([-d, -X[i, r], -X[j, r]])
             cl.append(ds)
+    print('t after distinct', round(_t.time()-_T0,1), len(cl), file=sys.stderr, flush=True)
     # kills
     for k, it in enumerate(items):
         rho = it['rho']; surv = [v for v in range(N) if v not in rho]; m = len(surv)
@@ -124,6 +149,33 @@ def solve(w, s, B, items, tmo=110, extra_out_dist=True, forbid=()):
         enc = CardEnc.atmost(lits=lits, bound=B, top_id=next(cnt) + 100000 + len(cl), encoding=EncType.seqcounter)
         cnt = itertools.count(max([next(cnt)] + [abs(l) for c in enc.clauses for l in c]) + 1)
         cl += enc.clauses
+    if fixed:   # fixed: list of truth tables (length R, row index = SAT row) for gates N, N+1, ...
+        for q, tab in enumerate(fixed):
+            tb = [b ^ tab[0] for b in tab]
+            for r in range(1, R): cl.append([X[N + q, r] if tb[r] else -X[N + q, r]])
+    if symbrk and not fixed:   # Knuth: adjacent gates that are independent appear in lexicographic order of their input pairs
+        for i in range(N + 1, W):
+            for k in range(i):
+                for j in range(k):
+                    if i - 1 in (j, k): continue
+                    for k2 in range(i - 1):
+                        for j2 in range(k2):
+                            if (k, j) < (k2, j2): cl.append([-S[i, j, k], -S[i - 1, j2, k2]])
+    if cube:   # exact number of gates reading x (var 0) resp. y (var w); a value >= 7 means "at least 7"
+        top = max(abs(l) for c_ in cl for l in c_) + 1
+        for nm, var in (('nx', 0), ('ny', w)):
+            if cube.get(nm) is None: continue
+            rd = []
+            for i in range(N, W):
+                r = top; top += 1; rd.append(r)
+                pairs = [S[i, j, k] for k in range(i) for j in range(k) if var in (j, k)]
+                cl.append([-r] + pairs)
+                for p_ in pairs: cl.append([-p_, r])
+            v = cube[nm]
+            enc = (CardEnc.atleast(lits=rd, bound=v, top_id=top, encoding=EncType.seqcounter) if v >= 7
+                   else CardEnc.equals(lits=rd, bound=v, top_id=top, encoding=EncType.seqcounter))
+            cl += enc.clauses; top = max([top] + [abs(l) for c_ in enc.clauses for l in c_]) + 1
+    print('t before solver', round(_t.time()-_T0,1), len(cl), file=sys.stderr, flush=True)
     sol = Solver(name='cadical153', bootstrap_with=cl)
     t0 = time.time()
     timer = threading.Timer(tmo, lambda: sol.interrupt()); timer.start()
@@ -156,6 +208,12 @@ if __name__ == '__main__':
     w, s_, B = map(int, sys.argv[1:4]); which = sys.argv[4]; tmo = int(sys.argv[5]); forbid = sys.argv[6] if len(sys.argv) > 6 else ''
     items = tk.menu(w)
     if which == 'top': items = [i for i in items if i['name'] in ('Z0=0', 'Z0=1')]
+    if which == 'h1':   # all four single top-variable fixings
+        items = [{'name': f'{"xy"[k]}={c}', 'rho': {(0 if k == 0 else w): ('c', c)}} for k in (0, 1) for c in (0, 1)]
+    if which == 'z0':
+        items = [i for i in items if i['name'] == 'Z0=0']
+    if which == 'xonly':
+        items = [{'name': f'x={c}', 'rho': {0: ('c', c)}} for c in (0, 1)]
     if which == 'topall': items = [i for i in items if i['j'] == 0]
     res, c, dt = solve(w, s_, B, items, tmo, forbid=[ch for ch in forbid])
     out = {'w': w, 's': s_, 'B': B, 'menu': which, 'forbid': forbid, 'items': len(items), 'result': res, 'time': round(dt, 1)}
@@ -163,4 +221,5 @@ if __name__ == '__main__':
         tc = to_tk(c); cols = kf.evaluate(tc); assert kf.sort_ok(tc, cols)
         r = tk.run_menu(tc, tk.menu(w), cols)
         out['circuit'] = c; out['N'] = tk.N_of(cols, 2 * w); out['kills'] = {n: k for n, k, v in r}
+        out['single'] = {f'{"xy"[k]}={cc}': tk.kills(tc, cols, {(0 if k == 0 else w): ('c', cc)}) for k in (0, 1) for cc in (0, 1)}
     print(json.dumps(out))

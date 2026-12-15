@@ -13,3 +13,31 @@ rev = "f95cb53dc35b3de688c8506de7efbc406ec3d2dd"
 
 [[lean_lib]]
 name = "SortVsCheck"
+
+# Ported copy of the openai/math closure of manyList_full (Apache-2.0; see OAI/NOTICE,
+# OAI_PORT_CHANGES.md). Not a default target and not imported by SortVsCheck.
+[[lean_lib]]
+name = "OAI"
+globs = ["OAI.+"]
+allowNonModules = true
+
+[[lean_lib]]
+name = "OAIExt"
+globs = ["OAIExt.+"]
+allowNonModules = true
+
+# Trimmed copy of OAI (only declarations used by OAIExt.distinct_lower_bound; see OAIMin/TRIM.md).
+# Not a default target.  Do not `lake build` OAI/OAIMin in memory-limited containers.
+[[lean_lib]]
+name = "OAIMin"
+globs = ["OAIMin.+"]
+# Suppress lake's per-import "designed for use with the module system" warning; lake
+# accumulates it across the import graph (multi-GB log, OOM) for these non-`module` files.
+allowNonModules = true
+
+[[lean_lib]]
+name = "OAIExtMin"
+globs = ["OAIExtMin.+"]
+# Suppress lake's per-import "designed for use with the module system" warning; lake
+# accumulates it across the import graph (multi-GB log, OOM) for these non-`module` files.
+allowNonModules = true

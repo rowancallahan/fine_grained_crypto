@@ -1,0 +1,20 @@
+import OAIExt.Discharge
+open Lean Meta
+
+#eval show MetaM Unit from do
+  let env ← getEnv
+  let simps ← getSimpTheorems
+  let mut out : Array String := #[]
+  for i in [0:env.header.moduleNames.size] do
+    let mod := env.header.moduleNames[i]!
+    if (`OAI).isPrefixOf mod then
+      for n in env.header.moduleData[i]!.constNames do
+        if n.isInternalDetail then continue
+        match ← findDeclarationRanges? n with
+        | some r =>
+          let ins := if Meta.isInstanceCore env n then 1 else 0
+          let sm := if simps.isLemma (.decl n) then 1 else 0
+          out := out.push s!"{mod}\t{r.range.pos.line}\t{r.range.endPos.line}\t{n}\t{ins}\t{sm}"
+        | none => pure ()
+  IO.FS.writeFile "/tmp/claude-0/s/601994350410/scratchpad/trim/allranges.tsv" ("\n".intercalate out.toList)
+  IO.println s!"{out.size}"

@@ -82,3 +82,45 @@ The one-hot encoding is [c=g(a,b)] ∈ {0,1} ⊂ F. The sum over internal bits t
   - `parameters` (l.41) requires w ≥ 5 and w^η ≥ 8^6 · 10^8 = 262144·10^8 ≈ 2.6·10^13, i.e. w ≥ (2.6·10^13)^(1/η). With η = σ/15 this is enormous but explicit in terms of σ.
   - So the w₀ is a function of the unknown σ and of W, and is existential.
 - **Consequence for us.** `DistinctLowerBound c η` will be an existential statement: ∃ η > 0, ∃ c > 0 (c = 1/6 as computed in section 3), ∀ᶠ w. We cannot extract numerals for η or w₀ from their tree, so no concrete value should be stated in our project. The only explicit relations are η = σ/15 and the constants above.
+
+## 6. EFFECTIVITY AUDIT (read-only; paths relative to `lean/OAI/LinearAlgebra/MatrixExponent/`)
+
+### 6.1 Chain of lemmas for `∀ᶠ w` and `∃ η` in `manyList_full`
+
+1. `BatchDescent/Hard.lean` l.20-24: `manyList_full F := Tagged.manyList_full (hard F)`. `hard F` is at l.15: `Processor.hard_of_descent (descent fun bad => compilation_of_encoded (encoded bad))`.
+2. `Tagged/Reduction.lean` l.349-360: `manyList_full (h : Hard F)`. It unpacks `⟨σ, hs, hlower⟩ := h` (σ and the eventual bound W from `Hard`), then `⟨η, hη, hparam⟩ := parameters hs` and `⟨W, hW⟩ := eventually_atTop.mp (hlower.and hparam)`, and finally `filter_upwards [eventually_ge_atTop (W+3)]`. So w₀ = W+3.
+3. `Tagged/Reduction.lean` l.31-43 (`parameters`): `η := s/15`. It takes the filter `w ≥ 5 ∧ w^η ≥ 8^6·10^8`. The rest of the proof then produces k, j with `4^k·4^j·10^8·(w+1)^η ≤ w^s`.
+4. `Tagged/Hard.lean` l.11-14: `Hard F := ∃ σ>0, ∀ᶠ w, ∀ m, Net ... → 2^w·w·w^σ ≤ m`. This is where σ and the first eventual threshold are born.
+5. `Processor/Resistance.lean` l.67-69: `hard_of_descent (h : Diagonal.Descent F (Cheap F K q)) := hard_of_resists (resists F K q) h`.
+6. `Diagonal/Broadcast.lean` l.556-: `hard_of_resists (hr : Resists F L) (hd : Descent F L) : Tagged.Hard F := by by_contra bad`. It then gets `C, α` from `hd bad` (l.558) and `k, δ` from `hr (2*C)` (l.559). It sets `b := α/2`, `J` by `exists_nat_gt ((k+1)/b)` (l.562, so J is an explicit ceiling-type quantity), and `κ := min δ (1/40) / J` (l.565). Then the key step (l.567-568) is `((step κ hκ).and_eventually ((large hα k).and resist)).exists`. This takes a frequent set (∃ᶠ w, from `step`), intersects it with an eventual set, and extracts one witness w. A J-step iteration (l.577-) follows, with a contradiction at the end (`hstop : k+1 < J·b`, l.563).
+7. The frequent set comes from `Diagonal/Bounds.lean` l.23-33 (`Descent`): `¬Hard F → ∃ C ≥ 4, ∃ α>0, ∀ κ>0, ∃ᶠ w, ...`. It is proved in `BatchDescent/Encoded.lean` l.82-96 (`descent`), where `C := 4 + 10^12·K` and `α := a/2`, with `K, a` from `Compilation` (`Encoded.lean` l.17-24). The frequency comes from `frequent_tags bad (hp : 0 < a/16)` (`BatchDescent/Dictionary.lean` l.378-384), which is `by_contra!` on `¬Hard`, i.e. `¬Hard` used at exponent ε = a/16.
+8. `K, a` come from `compilation_of_encoded` (`BatchDescent/Compilation.lean` l.783-): `Q := c+2, R := Q+2c+10, V := R+c+5, B := 100(1+P.b+V+e)` and the explicit descent step `10^35·(C+1)`, `1/(2B)` (l.796). `Encoded F` comes from `encoded_of_rules` (`BatchDescent/Encoding.lean` l.855), which calls `sequence_recipe ht` (`BatchDescent/Restore/Elect.lean` l.548-): `∃ P K d ...`.
+9. `sequence_recipe` uses `gadget_exists` (`Packing/FieldLift.lean` l.414, from `Tensor.six_packets F`, existential `⟨b, c, H, ...⟩`) and `choose_rotor (.inr ht)` (`Packing/Beat.lean` l.202-). `choose_rotor` uses `frequent_tag` (l.183-186): in the `¬Hard` case it takes `A = 1, C = 1` explicitly and uses `¬Hard` at exponent ζ = 1/(b·p), with `b = 131(D+1)(k+1)` and p from `tendsto_pow_atTop_nhds_zero_of_lt_one` (`.exists`, i.e. just some p with ρ^p < 1/4).
+10. `Resists` (`Diagonal/Bounds.lean` l.12-18) is proved with `resists F K q` for `K = 50000, q = 2` (`BatchDescent/Encoded.lean` l.83), via `control` (`Processor/Resistance.lean` l.28-62). Its thresholds come from `window`, `dispatch_scale` and `eventually_ge_atTop 200`. These are `∀ᶠ` facts proved by filter manipulation. I did not trace the Lean for them to the end.
+
+### 6.2 (i) Effective in principle?
+
+- **Plain answer: as written, the proof is ineffective** (not extractable by evaluation, because σ, W and the Resists/Descent constants are produced by `obtain` from existentials and by `Filter.Eventually` / `.exists`).
+- **It is not a compactness or limit-choice argument.** It is a finite contradiction. `¬Hard` is used at finitely many specific exponents (ζ = 1/(b·p) in the rotor, ε = a/16 in `frequent_tags`, and the final κ = min δ (1/40)/J), and the iteration has an explicit length J. The constants (A=C=1, K, a, δ, k) are existential outputs of earlier lemmas, but the dependency chain is a finite one. Exponent monotonicity ("bad at σ implies bad at larger σ") means one could take σ = the minimum of those finitely many exponents.
+- **So an explicit η and w₀ could be extracted with real work**, by unfolding `six_packets`, `gadget_exists`, `window`/`dispatch_scale`/`control`, and every `∀ᶠ` along the chain. Without that work, no value of σ or η or w₀ is available. This is not a ~10-line change, since there are hundreds of files in the chain (309 in the closure).
+- **Other existential steps:** p from `tendsto_pow_atTop_nhds_zero_of_lt_one` (`Beat.lean` l.211-213), W from `hlower`, and the `(large hα k)` threshold (`Broadcast.lean` l.527-540, via `isLittleO_rpow_exp_pos_mul_atTop`). These are all explicit-with-work quantities.
+
+### 6.3 (ii) Rough magnitude if extracted
+
+- **η.** η = σ/15 and σ ≤ ζ ≈ 1/(b·p) with `b = 131·(D+1)·(k+1)`, `D = 8^(degreePower^t)` (`Elect.lean` l.554) and `k = 8` (l.553). Even with the minimum D = 8 and p = 1, b ≥ 131·9·9 ≈ 10^4, so σ ≲ 10^-4 and **η ≲ 10^-5**. In reality D = 8^(degreePower^t) is a tower-like quantity in the rotor parameter t, which is existential. So η is probably far smaller than 10^-5 and I cannot bound it from below.
+- **w₀.** `parameters` alone needs w^η ≥ 8^6·10^8 ≈ 2.6·10^13, i.e. w ≥ (2.6·10^13)^(1/η) = exp(30.2/η). With η ≤ 10^-5 this is **w₀ ≥ exp(3·10^6) ≈ 10^(1.3·10^6)** (and more with the real D and p). Further, `large` needs w^(k+1) ≤ 2^(w/40) and the gadget's other thresholds. So w₀ is at least 10^(10^6)-sized, and likely much worse (tower-sized in D, t).
+- **No useful concrete threshold.** Nothing is concrete at w = 4, 8, 16, and the first w at which the theorem says something is astronomically large.
+
+### 6.4 (iii) What does the t = 1 bound say at w = 4, 8, 16?
+
+- **Nothing non-trivial.** The statement is `N·w^η < m` with `m = v + N` (`Network.lean` l.94). For any η ≲ 10^-5 and w ≤ 16, w^η ≤ 16^(10^-5) ≈ 1.00003, so it asserts only `v > 0.00003·N`. That is trivial, and in any case the theorem is not claimed for these w (∀ᶠ with w₀ ≥ 10^(10^6)).
+- **Our bounds, for comparison.**
+
+| w | n keys, k bits | N | sorter 2nk+n−3 | checker (n−1)(4k−3)+(n−2) |
+|---|---|---|---|---|
+| 4 | 16, 8 | 128 | 269 | 449 |
+| 8 | 256, 16 | 4096 | 8445 | 15809 |
+| 16 | 65536, 32 | 2^21 = 2097152 | 4259837 | 8257409 |
+
+  The checker row is n−1 comparators of 4k−3 plus n−2 ANDs. Even converted through the lemma of section 2 (m ≤ 3s + 2N + 2), these sit above `N·w^η` for any η that could plausibly come from the theorem. The ratio sorter/N is about 2.1 / 2.1 / 2.03. An η up to about 0.26 (w=16) would still be below our bounds, but the theorem cannot supply such an η. Hence the theorem does not exceed our proved sorter or checker sizes at these w, and it cannot be used to certify them.
+- **Net verdict.** The Lean statement is an asymptotic-only existential result (∃ η, ∀ᶠ w) with no explicit parameters in the tree and, by my estimate, a threshold far beyond any w where we compute. It gives no information about concrete sizes such as w ≤ 16.
