@@ -707,3 +707,18 @@ SAT (dropsat.py) for a drop<=3 4-key 1-bit family is out of reach (K=25 weak bou
   - `widthStep_three_eight_of_thin : ThinMaskedOpen3 → WidthStep 3 8` (:176) and `strictSeparation_three_all_of_thin` (:181).
   - B2 separation for n = 3 at every width ≥ 2 now depends only on `ThinMaskedOpen3`.
   - The earlier `theta1` (7 kills, Cell33ThetaJ.lean) is consistent with this; its case is simply empty.
+
+## ThinMaskedOpen3 is false; corrected to ThinMaskedOpen3S (Cell33ThinFix.lean)
+
+- Old: `ThinMaskedOpen3` (Cell33Eight.lean), with the k8 refinements `IsolatedMaskOpen` and
+  `IsolatedMaskXorOpen`.
+- Counterexample (helper H3, verified independently): the mux lift of `layermenu/bzfam/sorter_3_3_1`,
+  `data/isomask_h3/lift_3_3_1_i0.json` (1317 gates, w=3). It sorts. With i=0, t in {3,6}, XOR mask,
+  KSet card 3, fixing both other tops kills only 4 (needs 5). Its single-fixing kill at top_0 is 657.
+  Also refuted earlier: `IsolatedMaskImpossible` (H4 families, data/isomask/H4_*.json).
+- New: `ThinMaskedOpen3S` = `ThinMaskedOpen3` + `NoKill4 S` (no single top fixing kills >= 4).
+- Why this is not a weakening of the goal: `peel_eight_of` reaches the ThinMasked branch only when
+  `NoKill4 S` holds (the kill >= 4 case is `claimB8_kill`). Proved: `thinS_of_thin`,
+  `widthStep_three_eight_of_thinS : ThinMaskedOpen3S -> WidthStep 3 8`,
+  `strictSeparation_three_all_of_thinS`. The H3 family violates `NoKill4`, so it is not a
+  counterexample to `ThinMaskedOpen3S`.

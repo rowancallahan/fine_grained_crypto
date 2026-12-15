@@ -43,3 +43,8 @@ Next: a search for a full family (local search on 3-key, w = 2 B2 sorters) check
   - bottom layer (x := 0): a small block with a single reader of y and one collapse.
 - Consequence: the hypotheses are consistent. Any proof of IsolatedMaskOpen (and its And/Xor parts) must get the 5 classes another way.
   In these families step 1 (t := 0) alone kills 20, so a direct count (k1 ≥ 4 in the isolated case?) is the natural route.
+
+## H3: ThinMaskedOpen3 itself refuted
+data/isomask_h3/lift_3_3_1_i0.json: mux lift of sorter_3_3_1. It meets every ThinMaskedOpen3 hypothesis
+(XOR mask), and the conclusion fails: the kill is 4 (k1=3, k2=1), not 5. kill(top_0)=657, so NoKill4 fails
+and the corrected Prop ThinMaskedOpen3S (Cell33ThinFix.lean) is untouched.
