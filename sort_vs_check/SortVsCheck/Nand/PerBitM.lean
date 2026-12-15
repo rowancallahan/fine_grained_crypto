@@ -25,7 +25,7 @@ Concrete use: bit `j` of the last key of a sorter family (`nand_step_kill`), the
 
 @[expose] public section
 
-namespace SortVsCheck.Nand
+namespace SortVsCheck.Nand.PerBitM
 open Cslib.Circuits SortVsCheck BlockZero
 
 open scoped Classical
@@ -284,27 +284,6 @@ theorem nand_step_kill {n w : ℕ} (hn : 2 ≤ n)
   · change F (e z2) (pos i1 jj) ≠ F (e (upd (pos (Fin.last n) jj) false z2)) (pos i1 jj)
     rw [hf1_true, hf1_false]; simp
 
-/-! ### Per-bit kill in the `BitBound` framework -/
-
-theorem nandBitKill_three_M : NandBitKill (fun _ _ => 3) 0 := by
-  intro n w j B hn _ hj h S F hF hS hW
-  have h1 := h S F hF hS hW
-  have hs := nand_step_kill hn hF hS hW (j := j) hj
-  have e : (S.image (precomp (zeroOn (Tj n w j)))).image
-      (precomp (upd (pos (Fin.last n) ⟨j, hj⟩) false)) =
-      S.image (precomp (zeroOn (Tj n w (j + 1)))) := by
-    rw [Finset.image_image]
-    congr 1
-    funext f y
-    simp only [Function.comp, precomp]
-    rw [zeroOn_Tj_upd]
-  rw [e] at hs
-  change B ≤ _ at h1
-  have h1' : B ≤ M (S.image (precomp (zeroOn (Tj n w (j + 1))))) := h1
-  have : M (S.image (precomp (zeroTop n w j))) ≥ _ := hs
-  change B + 3 ≤ M (S.image (precomp (zeroOn (Tj n w j))))
-  omega
-
 /-- General telescoping: one more key costs `Σ_{j<w} c w j` more functions. -/
 theorem nandFamBound_succ_of_bitKill {c : ℕ → ℕ → ℕ} {w0 : ℕ} (hk : NandBitKill c w0)
     {n w B : ℕ} (hn : 2 ≤ n) (hw : w0 ≤ w) (hB : NandFamBound n w B) :
@@ -313,39 +292,4 @@ theorem nandFamBound_succ_of_bitKill {c : ℕ → ℕ → ℕ} {w0 : ℕ} (hk : 
   rw [Nat.sub_self, ← Finset.range_eq_Ico] at this
   exact bitBound_zero.1 this
 
-/-- **One more key costs `3 * w` more NAND functions** (`n ≥ 2`). -/
-theorem nandKeyStep {n w B : ℕ} (hn : 2 ≤ n) (hB : NandFamBound n w B) :
-    NandFamBound (n + 1) w (B + 3 * w) := by
-  have := nandFamBound_succ_of_bitKill nandBitKill_three_M hn (Nat.zero_le w) hB
-  simpa [Finset.sum_const, mul_comm] using this
-
-theorem nandFamBound_iter_three {w : ℕ} (hw : 1 ≤ w) :
-    ∀ k : ℕ, NandFamBound (2 + k) w (5 * w - 1 + k * (3 * w))
-  | 0 => by simpa using nandFamBound_two hw
-  | k + 1 => by
-    have := nandKeyStep (n := 2 + k) (by omega) (nandFamBound_iter_three hw k)
-    rw [show 2 + (k + 1) = 2 + k + 1 by omega,
-      show 5 * w - 1 + (k + 1) * (3 * w) = 5 * w - 1 + k * (3 * w) + 3 * w by ring]
-    exact this
-
-/-- **Unconditional.** Every NAND sorter on `n ≥ 2` keys of `w ≥ 1` bits has at least
-`5w - 1 + 3w(n-2)` gates, i.e. `3nw ≤ size + w + 1`. -/
-theorem nand_sorter_perbit_M {n w : ℕ} (hn : 2 ≤ n) (hw : 1 ≤ w)
-    (C : Circuit nandSig (n * w) (n * w)) (hC : Sorts nandI C) :
-    3 * n * w ≤ C.size + w + 1 := by
-  obtain ⟨k, rfl⟩ : ∃ k, n = 2 + k := ⟨n - 2, by omega⟩
-  have hb := size_of_nandFamBound (nandFamBound_iter_three hw k) C hC
-  obtain ⟨v, rfl⟩ : ∃ v, w = v + 1 := ⟨w - 1, by omega⟩
-  rw [show 5 * (v + 1) - 1 = 5 * v + 4 by omega] at hb
-  nlinarith
-
-theorem nandFamBound_four_eight_three : NandFamBound 4 8 87 := by
-  have h3 := nandKeyStep (n := 2) (by norm_num) (nandFamBound_two (w := 8) (by norm_num))
-  have h4 := nandKeyStep (n := 3) (by norm_num) h3
-  simpa using h4
-
-theorem nand_sorter_four_eight_87 (C : Circuit nandSig (4 * 8) (4 * 8)) (hC : Sorts nandI C) :
-    87 ≤ C.size :=
-  size_of_nandFamBound nandFamBound_four_eight_three C hC
-
-end SortVsCheck.Nand
+end SortVsCheck.Nand.PerBitM
