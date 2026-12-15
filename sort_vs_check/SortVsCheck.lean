@@ -128,3 +128,6 @@ public import SortVsCheck.AstraTight
 public import SortVsCheck.AstraMaskLiteral
 public import SortVsCheck.AstraMaskSymmetry
 public import SortVsCheck.AstraMaskRank
+public import SortVsCheck.Chain27Four
+public import SortVsCheck.Cell32Fourteen
+public import SortVsCheck.Cell34
