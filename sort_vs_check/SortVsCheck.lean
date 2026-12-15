@@ -104,5 +104,6 @@ public import SortVsCheck.Cell33ThinMask
 public import SortVsCheck.Cell33ThinAdapt
 public import SortVsCheck.Nand.AdaptKey
 public import SortVsCheck.Nand.RankIdentity
+public import SortVsCheck.Cell33PairStep
 public import SortVsCheck.Cell43
 public import SortVsCheck.CompareProps

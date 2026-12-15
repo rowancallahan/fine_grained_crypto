@@ -1,0 +1,15 @@
+wp 2 sorter families 24 instances 96
+  min two-col kill (2, 0, 0, 0, 17, 10, 27, 'keystep/adv_compose_3_2.json')
+  min first-col kill (2, 0, 0, 0, 17, 10, 27, 'keystep/adv_compose_3_2.json')
+  min second-step kill (2, 0, 0, 0, 26, 7, 33, 'twokey/theory/pk2_live_cg_3_2.json')
+  min over families of BEST two-col kill (2, 0, 0, 0, 17, 10, 27, 'keystep/adv_compose_3_2.json')
+  5 smallest first-col kills: [(17, 10, 0), (17, 10, 0), (17, 10, 0), (17, 10, 0), (17, 10, 0)]
+  min(k1+k2) with k1 <=min1+2: (27, 17, 10)
+wp 3 sorter families 28 instances 224
+  min two-col kill (3, 0, 0, 0, 18, 20, 38, 'twokey/newupper/circ_3_3_N50_s4.json')
+  min first-col kill (3, 0, 0, 0, 12, 655, 667, 'keyfix/isoadv_3_3_dce.json')
+  min second-step kill (3, 1, 0, 0, 20, 18, 38, 'twokey/newupper/circ_3_3_N50_s4.json')
+  min over families of BEST two-col kill (3, 0, 0, 0, 18, 20, 38, 'twokey/newupper/circ_3_3_N50_s4.json')
+  5 smallest first-col kills: [(12, 655, 0), (12, 655, 0), (12, 656, 0), (12, 654, 0), (12, 655, 0)]
+  min(k1+k2) with k1 <=min1+2: (666, 12, 654)
+time 1.0
