@@ -680,3 +680,12 @@ exactly 3 deaths (mo, c, d) exist; their total M drop is still ≥ 6 (merges). C
 {mo,c,d}: dies unless g = NAND(c or d, y) with y t-free, which becomes ¬y — a merge iff ¬y is already a member.
 Conclusion: the per-bit step needs a merge-forcing (or global accounting) argument; k2 lead's data: M drop ≥ 5 always.
 Adaptive-key framework added (Nand/AdaptKey.lean).
+
+## Row n = 3 sorter side: L8Theta narrowed (k2 lead, 2026-12-15)
+- PROVED: `Theta.theta0_and_eight` (Cell33ThetaM.lean:439).
+  - Hypotheses: THETA0 (every top has a singleton XOR reader) and an AND/OR-type first top output.
+  - Conclusion: eight non-new indices under Z(0,c) for some c.
+  - Paper argument: data/cell33/EIGHT.md sections 6 and 8 (independently refereed).
+- PROVED: `l8Theta_of_rest : L8Rest → L8Theta` (Cell33EightRest.lean:49), so `widthStep_three_eight_of_rest : ThinMaskedOpen3 → L8Rest → WidthStep 3 8`.
+- Statement change (narrowing, not weakening). The open `L8Theta` is now implied by the strictly smaller open index-level `L8Rest` (Cell33EightRest.lean:28), which covers only THETA1 and THETA0 with a non-AND/OR first output. Nothing previously proved changes.
+- Still open for WidthStep 3 8: `ThinMaskedOpen3` and `L8Rest`.
