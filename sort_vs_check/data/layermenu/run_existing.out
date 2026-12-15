@@ -1,0 +1,14 @@
+adv_3_2_0                  (n,w')=(3, 2) N=  327 Zmax= 284 [Z0=0] menu_max= 284 [Z0=0] menu_min=140 4(n-1)=8
+adv_3_2_1                  (n,w')=(3, 2) N=  318 Zmax= 279 [Z1=0] menu_max= 279 [Z1=0] menu_min=128 4(n-1)=8
+adv_3_2_3                  (n,w')=(3, 2) N=  337 Zmax= 295 [Z1=1] menu_max= 295 [Z1=1] menu_min=139 4(n-1)=8
+adv_3_3_0                  (n,w')=(3, 3) N=  695 Zmax= 342 [Z2=0] menu_max= 342 [Z2=0] menu_min=85 4(n-1)=8
+adv_4_2_0                  (n,w')=(4, 2) N=  759 Zmax= 605 [Z0=0] menu_max= 605 [Z0=0] menu_min=213 4(n-1)=12
+gen_3_2_1000_0             (n,w')=(3, 2) N=  904 Zmax= 785 [Z1=1] menu_max= 785 [Z1=1] menu_min=136 4(n-1)=8
+gen_3_2_1000_1             (n,w')=(3, 2) N=  863 Zmax= 745 [Z0=0] menu_max= 745 [Z0=0] menu_min=140 4(n-1)=8
+gen_3_2_1000_2             (n,w')=(3, 2) N= 1078 Zmax= 956 [Z0=0] menu_max= 957 [EQ1=~x0.0] menu_min=149 4(n-1)=8
+gen_3_3_1000_0             (n,w')=(3, 3) N= 1580 Zmax= 103 [Z1=1] menu_max= 142 [EQ1=~x0.2] menu_min=11 4(n-1)=8
+gen_4_2_1000_0             (n,w')=(4, 2) N= 1762 Zmax= 405 [Z0=0] menu_max= 495 [D1<-0] menu_min=87 4(n-1)=12
+plain_3_2                  (n,w')=(3, 2) N=   33 Zmax=  21 [Z1=1] menu_max=  21 [Z1=1] menu_min=18 4(n-1)=8
+plain_3_3                  (n,w')=(3, 3) N=   54 Zmax=  21 [Z2=1] menu_max=  21 [Z2=1] menu_min=12 4(n-1)=8
+plain_4_2                  (n,w')=(4, 2) N=   55 Zmax=  35 [Z1=1] menu_max=  35 [Z1=1] menu_min=30 4(n-1)=12
+bz_4_3_1                   (n,w')=(4, 3) N= 1142 Zmax= 708 [Z2=0] menu_max= 708 [Z2=0] menu_min=5 4(n-1)=12

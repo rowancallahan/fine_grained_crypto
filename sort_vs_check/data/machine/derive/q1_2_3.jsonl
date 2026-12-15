@@ -1,0 +1,9 @@
+{"idx": 0, "name": "batcher/generic", "size": 19, "derived": 5, "gain": 14, "g": 0, "restriction": "own1:LL", "derived_const": 7, "gain_const": 12, "g_const": 0, "restriction_const": "const:00", "nrestr": 40}
+{"idx": 1, "name": "batcher/shared", "size": 18, "derived": 5, "gain": 13, "g": 0, "restriction": "own1:LL", "derived_const": 7, "gain_const": 11, "g_const": 0, "restriction_const": "const:00", "nrestr": 40}
+{"idx": 2, "name": "batcher/msb1", "size": 19, "derived": 5, "gain": 14, "g": 0, "restriction": "const:00", "derived_const": 5, "gain_const": 14, "g_const": 0, "restriction_const": "const:00", "nrestr": 40}
+{"idx": 3, "name": "batcher/msb2", "size": 19, "derived": 6, "gain": 13, "g": 0, "restriction": "const:00", "derived_const": 6, "gain_const": 13, "g_const": 0, "restriction_const": "const:00", "nrestr": 40}
+{"idx": 4, "name": "batcher/lsbmux+mux", "size": 27, "derived": 5, "gain": 22, "g": 0, "restriction": "own1:LL", "derived_const": 7, "gain_const": 20, "g_const": 0, "restriction_const": "const:00", "nrestr": 40}
+{"idx": 5, "name": "batcher/lsbborrow+xor", "size": 19, "derived": 5, "gain": 14, "g": 0, "restriction": "own1:LL", "derived_const": 7, "gain_const": 12, "g_const": 0, "restriction_const": "const:00", "nrestr": 40}
+{"idx": 6, "name": "batcher/lsbborrow+mux", "size": 27, "derived": 5, "gain": 22, "g": 0, "restriction": "own1:LL", "derived_const": 7, "gain_const": 20, "g_const": 0, "restriction_const": "const:00", "nrestr": 40}
+{"idx": 7, "name": "batcher/msbeq+mux", "size": 28, "derived": 5, "gain": 23, "g": 0, "restriction": "const:00", "derived_const": 5, "gain_const": 23, "g_const": 0, "restriction_const": "const:00", "nrestr": 40}
+{"idx": 8, "name": "batcher/msbd+mux", "size": 29, "derived": 6, "gain": 23, "g": 0, "restriction": "const:00", "derived_const": 6, "gain_const": 23, "g_const": 0, "restriction_const": "const:00", "nrestr": 40}

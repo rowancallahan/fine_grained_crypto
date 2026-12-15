@@ -1,0 +1,12 @@
+opt_2_2.json m=2 w=2 N=9 synergy min=-5 (D=9,K=7,Z=7) max=-3 negfrac=16/16
+plain_3_2.json m=3 w=2 N=33 synergy min=-14 (D=29,K=22,Z=21) max=-10 negfrac=24/24
+plain_3_3.json m=3 w=3 N=54 synergy min=-14 (D=43,K=36,Z=21) max=-6 negfrac=36/36
+plain_4_2.json m=4 w=2 N=55 synergy min=-14 (D=43,K=22,Z=35) max=-10 negfrac=32/32
+adv_3_2_0.json m=3 w=2 N=327 synergy min=-218 (D=322,K=256,Z=284) max=41 negfrac=17/24
+adv_3_3_0.json m=3 w=3 N=695 synergy min=-220 (D=610,K=491,Z=339) max=86 negfrac=24/36
+adv_4_2_0.json m=4 w=2 N=759 synergy min=-253 (D=714,K=362,Z=605) max=145 negfrac=24/32
+machine_sort_3_2.json m=3 w=2 N=27 synergy min=-12 (D=24,K=18,Z=18) max=-8 negfrac=24/24
+machine_sort_3_3.json m=3 w=3 N=54 synergy min=-14 (D=43,K=36,Z=21) max=0 negfrac=35/36
+ls_3_2_s0.json m=3 w=2 N=30 synergy min=-11 (D=25,K=18,Z=18) max=-7 negfrac=24/24
+adv_top_3_2_c-1.json m=3 w=2 N=564 synergy min=-274 (D=559,K=350,Z=483) max=-94 negfrac=24/24
+gen_4_2_1000_0.json m=4 w=2 N=1762 synergy min=1131 (D=1638,K=102,Z=405) max=1245 negfrac=0/32

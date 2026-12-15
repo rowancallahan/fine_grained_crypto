@@ -4,7 +4,8 @@ COMP = {2: 1, 3: 3, 4: 5, 5: 9, 6: 12, 7: 16, 8: 19, 9: 25, 10: 29, 11: 35, 12: 
 SAT = {  # (kind,n,k): (lower, upper) from SAT search; lower = last UNSAT + 1
     ('check',2,2): (5,5), ('check',3,1): (3,3), ('check',2,1): (1,1), ('check',4,1): (5,5), ('check',5,1): (7,7), ('check',2,3): (9,9), ('check',3,2): (8,10),
     ('sort',2,2): (9,9), ('sort',3,1): (6,6), ('sort',4,1): (10,10), ('sort',5,1): (11,16), ('sort',2,3): (11,18)}
-def SLO(n, k): return max(n*k + 2*n - (3 if n >= 3 else 4), 2*n*k + n - (3 if n >= 3 else 4), 4*k - 1 if n == 2 and k >= 2 else 0)
+MACH = {(kind, r['n'], r['k']): r[kind][1] for r in json.load(open('data/machine/bounds.json')) for kind in ('check', 'sort')}  # constructed, verified upper bounds
+def SLO(n, k): return max(n*k + 2*n - (3 if n >= 3 else 4), 2*n*k + n - (3 if n >= 3 else 4), 4*k if n == 2 and k >= 2 else 0, 7*k - 1 if n == 3 else 0)
 def CUP(n, k): return 5*n - 5 - n % 2 if k == 2 else (n-1)*(4*k-3) + (n-2)
 def bounds(kind, n, k):
     if kind == 'check':
@@ -13,6 +14,7 @@ def bounds(kind, n, k):
         s2 = {1: 2, 2: 9}.get(k, 7*k - 3)
         lo, up = SLO(n, k), min(COMP[n]*s2, n*(n-1)//2*(8*k-3))             # Lean sorting_lower_bound_multibit / comparator network
     if (kind, n, k) in SAT: lo, up = max(lo, SAT[kind, n, k][0]), min(up, SAT[kind, n, k][1])
+    up = min(up, MACH.get((kind, n, k), up))
     assert lo <= up, (kind, n, k, lo, up)
     return lo, up
 rows = [dict(n=n, k=k, check=bounds('check', n, k), sort=bounds('sort', n, k)) for k in KS for n in NS]
@@ -53,8 +55,9 @@ open('data/chart.html', 'w').write(f'''<!DOCTYPE html><meta charset="utf-8"><tit
 <p><span class="k" style="background:{COL['check']}"></span>check sortedness<span class="k" style="background:{COL['sort']}"></span>sort.
 Dot = exact minimum. Bar = known range (lower bound to best circuit). Each panel has its own y scale. Hover for values.</p>
 {''.join(panel(k) for k in KS)}
+<h3>1-bit keys, n = 2 to 16</h3>{panel(1, range(2, 17), 1000)}
 <h3>8-bit keys, n = 2 to 20</h3>{panel(8, range(2, 21), 1000)}
-<p>Exact values and the tightened ends at (n,k) = (5,1), (2,3), (3,2) come from SAT search. Other lower ends: sort 2n·k+n−3 for n ≥ 3, 4k−1 for n = 2, k ≥ 2 (Lean-proved),
+<p>Exact values and the tightened ends at (n,k) = (5,1), (2,3), (3,2) come from SAT search. Other lower ends: sort 2n·k+n−3 for n ≥ 3, 4k for n = 2, k ≥ 2 (Lean-proved),
 check n·k−1 (Lean-proved). Other upper ends: check (n−1)(4k−3)+(n−2), and 5n−5 at k = 2 (Lean-proved);
 sort = optimal comparator network × two-key sorter (7k−3 gates, 9 for k=2, 2 for k=1), by formula, not machine-checked; Lean-proved for all n, k: n(n−1)/2·(8k−3); Lean-checked circuits at (5,1)=16, (2,3)=18, (3,2)=27.</p>
 <h3>Margin of safety: sort lower end minus check upper end (gates)</h3><p>Bold = proved in Lean: every sorter has at least that many more gates than a known checker. In brackets = larger gap measured by the solver at that size. “none” = the proved ranges overlap, so nothing is guaranteed there.</p><table>{margin}</table>

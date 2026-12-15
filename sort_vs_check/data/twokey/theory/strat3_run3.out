@@ -1,0 +1,6 @@
+n 165 N set Counter({9: 165})
+number of (j,c) in {0,1}^2 where kill == |R u C| per circuit: {2: 165}
+min per-(j,c) kill: {(0, 0): 6, (0, 1): 6, (1, 0): 5, (1, 1): 5}
+min over circuits of  max_c kill Z(0,c) + max_c kill Z(1,c): 11
+min over circuits of best sequential 2-step total: 9  worst: 9
+min kill-|RuC| per (j,c): {(0, 0): 2, (0, 1): 2, (1, 0): 0, (1, 1): 0}

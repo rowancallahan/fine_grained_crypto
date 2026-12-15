@@ -1,0 +1,9 @@
+The files under OAI/ are copied verbatim (unmodified, headers kept) from
+https://github.com/openai/math, directory lean/, commit 0a7d702ba
+("Merge pull request #8 from openai/codex/update-12-12"), licensed under the
+Apache License 2.0 (see LICENSE, copied from lean/LICENSE of that repository).
+Only the import closure of OAI.LinearAlgebra.MatrixExponent.BatchDescent.Hard
+(309 files) is included. lakefile.lean is new; it pins the same Mathlib revision
+as their lake-manifest.json (d13f23b723b8a846827a245b89c10fc7d3f11612).
+
+PORT: these files are ported to leanprover/lean4:v4.37.0-rc2 and this project's Mathlib; 21 files changed (85 lines, proof-only), listed in ../OAI_PORT_CHANGES.md. Statements unchanged.

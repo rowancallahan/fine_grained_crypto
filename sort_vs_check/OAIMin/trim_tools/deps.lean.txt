@@ -1,0 +1,119 @@
+import OAIExt.Discharge
+open Lean Meta
+
+partial def depClosure (env : Environment) (roots : Array Name) : NameSet := Id.run do
+  let mut seen : NameSet := {}
+  let mut stack := roots.toList
+  while !stack.isEmpty do
+    match stack with
+    | [] => break
+    | n :: rest =>
+      stack := rest
+      if seen.contains n then continue
+      seen := seen.insert n
+      match env.find? n with
+      | some ci =>
+        for m in ci.getUsedConstantsAsSet.toList do
+          if !seen.contains m then stack := m :: stack
+      | none => pure ()
+  return seen
+
+partial def findR (n : Name) : MetaM (Option (Name × DeclarationRanges)) := do
+  match ← findDeclarationRanges? n with
+  | some r => return some (n, r)
+  | none =>
+    match privateToUserName? n with
+    | some u => match ← findDeclarationRanges? u with
+      | some r => return some (u, r)
+      | none => findR n.getPrefix
+    | none => if n.isAnonymous then return none else findR n.getPrefix
+
+
+def parseNat (s : String) : Nat := s.toNat!
+
+#eval show MetaM Unit from do
+  let env ← getEnv
+  -- chunk ranges
+  let mut chunkR : Std.HashMap Name (Array (Nat × Nat)) := {}
+  for l in (← IO.FS.readFile "/tmp/claude-0/s/601994350410/scratchpad/trim/chunkranges.tsv").splitOn "\n" do
+    match l.splitOn "\t" with
+    | [m, a, b] => chunkR := chunkR.insert m.toName ((chunkR.getD m.toName #[]).push (parseNat a, parseNat b))
+    | _ => pure ()
+  let chunkOf (mod : Name) (line : Nat) : Nat :=
+    match (chunkR.getD mod #[]).find? (fun (a, b) => a ≤ line && line ≤ b) with
+    | some (a, _) => a
+    | none => line
+  -- map every OAI constant to its chunk
+  let mut chunkMembers : Std.HashMap (Name × Nat) (Array Name) := {}
+  let mut keyOf : Std.HashMap Name (Name × Nat × Nat × Name) := {}
+  for i in [0:env.header.moduleNames.size] do
+    let mod := env.header.moduleNames[i]!
+    if (`OAI).isPrefixOf mod then
+      for n in env.header.moduleData[i]!.constNames do
+        match ← findR n with
+        | some (m, r) =>
+          let mod' := match env.getModuleIdxFor? m with
+            | some idx => env.header.moduleNames[idx.toNat]!
+            | none => mod
+          if !(`OAI).isPrefixOf mod' then continue
+          let k := (mod', chunkOf mod' r.range.pos.line)
+          chunkMembers := chunkMembers.insert k ((chunkMembers.getD k #[]).push n)
+          keyOf := keyOf.insert n (mod', chunkOf mod' r.range.pos.line, r.range.endPos.line, m)
+        | none => pure ()
+  let mut roots : Array Name := #[]
+  for i in [0:env.header.moduleNames.size] do
+    let mod := env.header.moduleNames[i]!
+    if mod == `OAIExt.DistinctCircuit || mod == `OAIExt.Discharge then
+      for n in env.header.moduleData[i]!.constNames do roots := roots.push n
+  if (← System.FilePath.pathExists "/tmp/claude-0/s/601994350410/scratchpad/trim/extra_roots.txt") then
+    for l in (← IO.FS.readFile "/tmp/claude-0/s/601994350410/scratchpad/trim/extra_roots.txt").splitOn "\n" do
+      if l.trimAscii.toString != "" then roots := roots.push l.trimAscii.toString.toName
+  if (← System.FilePath.pathExists "/tmp/claude-0/s/601994350410/scratchpad/trim/extra_chunks.tsv") then
+    for l in (← IO.FS.readFile "/tmp/claude-0/s/601994350410/scratchpad/trim/extra_chunks.tsv").splitOn "\n" do
+      match l.splitOn "\t" with
+      | [m, a] => for n in chunkMembers.getD (m.toName, parseNat a) #[] do roots := roots.push n
+      | _ => pure ()
+  -- closure with chunk-completion
+  let mut seen : NameSet := {}
+  let mut chunksSeen : Std.HashSet (Name × Nat) := {}
+  let mut stack := roots.toList
+  while !stack.isEmpty do
+    match stack with
+    | [] => break
+    | n :: rest =>
+      stack := rest
+      if seen.contains n then continue
+      seen := seen.insert n
+      match keyOf.get? n with
+      | some (mod, st, _, _) =>
+        if !chunksSeen.contains (mod, st) then
+          chunksSeen := chunksSeen.insert (mod, st)
+          for m in chunkMembers.getD (mod, st) #[] do
+            if !seen.contains m then stack := m :: stack
+      | none => pure ()
+      match env.find? n with
+      | some ci =>
+        for m in ci.getUsedConstantsAsSet.toList do
+          if !seen.contains m then stack := m :: stack
+      | none => pure ()
+  let mut out : Array String := #[]
+  for n in seen.toList do
+    match keyOf.get? n with
+    | some (mod, st, e, m) => out := out.push s!"{mod}\t{st}\t{e}\t{m}\t{n}"
+    | none => pure ()
+  let mut refs : Std.HashSet (Name × Name) := {}
+  for n in seen.toList do
+    match keyOf.get? n with
+    | some (mod, _, _, _) =>
+      match env.find? n with
+      | some ci =>
+        for m in ci.getUsedConstantsAsSet.toList do
+          match keyOf.get? m with
+          | some (mm, _, _, _) =>
+            if mm != mod then refs := refs.insert (mod, mm)
+          | none => pure ()
+      | none => pure ()
+    | none => pure ()
+  IO.FS.writeFile "/tmp/claude-0/s/601994350410/scratchpad/trim/modrefs.tsv" ("\n".intercalate (refs.toList.map fun (a, b) => s!"{a}\t{b}"))
+  IO.FS.writeFile "/tmp/claude-0/s/601994350410/scratchpad/trim/used.tsv" ("\n".intercalate out.toList)
+  IO.println s!"{roots.size} roots, {out.size} used, {chunksSeen.size} chunks"

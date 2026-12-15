@@ -1,0 +1,10 @@
+{"idx": 0, "name": "batcher/generic", "size": 12, "derived": 5, "gain": 7, "g": 0, "transform": [[0, 1], 0], "derived_id": 5, "g_id": 0}
+{"idx": 1, "name": "batcher/shared", "size": 11, "derived": 5, "gain": 6, "g": 0, "transform": [[0, 1], 0], "derived_id": 5, "g_id": 0}
+{"idx": 2, "name": "batcher/msb1", "size": 11, "derived": 5, "gain": 6, "g": 0, "transform": [[0, 1], 0], "derived_id": 5, "g_id": 0}
+{"idx": 3, "name": "batcher/msb2", "size": 11, "derived": 6, "gain": 5, "g": 0, "transform": [[0, 1], 0], "derived_id": 6, "g_id": 0}
+{"idx": 4, "name": "batcher/lsbmux+mux", "size": 17, "derived": 5, "gain": 12, "g": 0, "transform": [[0, 1], 0], "derived_id": 5, "g_id": 0}
+{"idx": 5, "name": "batcher/lsbborrow+xor", "size": 12, "derived": 5, "gain": 7, "g": 0, "transform": [[0, 1], 0], "derived_id": 5, "g_id": 0}
+{"idx": 6, "name": "batcher/lsbborrow+mux", "size": 17, "derived": 5, "gain": 12, "g": 0, "transform": [[0, 1], 0], "derived_id": 5, "g_id": 0}
+{"idx": 7, "name": "batcher/msbeq+mux", "size": 17, "derived": 5, "gain": 12, "g": 0, "transform": [[0, 1], 0], "derived_id": 5, "g_id": 0}
+{"idx": 8, "name": "batcher/msbd+mux", "size": 18, "derived": 6, "gain": 12, "g": 0, "transform": [[0, 1], 0], "derived_id": 6, "g_id": 0}
+{"idx": 9, "name": "batcher/box", "size": 9, "derived": 7, "gain": 2, "g": 2, "transform": [[0, 1], 0], "derived_id": 7, "g_id": 2}

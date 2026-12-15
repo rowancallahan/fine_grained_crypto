@@ -1,0 +1,64 @@
+family | S=sorter | per (j=0,c): kill R O C RC RO P g1pure(p) g1out(o) | max kill | sumR maxRO
+doubling/plain_3_2.json                    S w=2 N=  33 | c0:   21 R7 O3 C 12 RC 12 RO9 P12 p- | c1:   21 R7 O3 C 12 RC 12 RO9 P12 p- | max 21@(1, 1) | sumR=14 maxRO=9
+doubling/plain_3_3.json                    S w=3 N=  54 | c0:   21 R7 O3 C 12 RC 12 RO9 P12 p- | c1:   21 R7 O3 C 12 RC 12 RO9 P12 p- | max 21@(2, 1) | sumR=21 maxRO=9
+keyfix/adv_3_2_0.json                      S w=2 N= 327 | c0:  284 R74 O3 C 59 RC101 RO77 P6 -- | c1:  278 R74 O3 C 52 RC 98 RO77 P6 -- | max 284@(0, 0) | sumR=149 maxRO=78
+keyfix/adv_3_2_1.json                      S w=2 N= 318 | c0:  273 R72 O3 C 65 RC104 RO75 P8 -- | c1:  270 R72 O3 C 71 RC110 RO75 P8 -- | max 279@(1, 0) | sumR=149 maxRO=80
+keyfix/adv_3_2_3.json                      S w=2 N= 337 | c0:  283 R74 O3 C 57 RC 99 RO77 P8 -- | c1:  280 R74 O3 C 51 RC103 RO77 P8 -- | max 295@(1, 1) | sumR=156 maxRO=85
+keyfix/adv_3_3_0.json                      S w=3 N= 695 | c0:  339 R110 O3 C 90 RC157 RO113 P7 p- | c1:  323 R110 O3 C 77 RC154 RO113 P7 p- | max 342@(2, 0) | sumR=343 maxRO=129
+keyfix/gen_3_2_1000_0.json                 S w=2 N= 904 | c0:  782 R3 O3 C 56 RC 59 RO6 P3 -- | c1:  780 R3 O3 C 72 RC 75 RO6 P3 -- | max 785@(1, 1) | sumR=9 maxRO=9
+keyfix/gen_3_2_1000_1.json                 S w=2 N= 863 | c0:  745 R4 O3 C 46 RC 50 RO7 P3 -- | c1:  740 R4 O3 C 83 RC 87 RO7 P3 -- | max 745@(0, 0) | sumR=7 maxRO=7
+keyfix/gen_3_2_1000_2.json                 S w=2 N=1078 | c0:  956 R3 O3 C 58 RC 61 RO6 P3 -- | c1:  955 R3 O3 C 79 RC 82 RO6 P3 -- | max 956@(0, 0) | sumR=7 maxRO=7
+keyfix/gen_3_3_1000_0.json                 S w=3 N=1580 | c0:   65 R3 O3 C  9 RC 12 RO6 P3 -- | c1:   65 R3 O3 C 14 RC 17 RO6 P3 -- | max 103@(1, 1) | sumR=10 maxRO=7
+keyfix/plain_3_2.json                      S w=2 N=  33 | c0:   21 R7 O3 C 12 RC 12 RO9 P12 p- | c1:   21 R7 O3 C 12 RC 12 RO9 P12 p- | max 21@(1, 1) | sumR=14 maxRO=9
+keyfix/plain_3_3.json                      S w=3 N=  54 | c0:   21 R7 O3 C 12 RC 12 RO9 P12 p- | c1:   21 R7 O3 C 12 RC 12 RO9 P12 p- | max 21@(2, 1) | sumR=21 maxRO=9
+layermenu/adv_chain_3_2_c-1.json           S w=2 N= 369 | c0:  275 R4 O3 C 19 RC 23 RO7 P3 -- | c1:  275 R4 O3 C 26 RC 30 RO7 P3 -- | max 295@(1, 1) | sumR=13 maxRO=12
+layermenu/adv_top_3_2_c-1.json             S w=2 N= 564 | c0:  482 R126 O3 C101 RC171 RO129 P11 p- | c1:  472 R126 O3 C 90 RC173 RO129 P11 p- | max 483@(1, 0) | sumR=247 maxRO=129
+layermenu/bestZ_3_2.json                   S w=2 N=  33 | c0:   21 R7 O3 C 12 RC 12 RO10 P12 p- | c1:   21 R7 O3 C 12 RC 12 RO10 P12 p- | max 21@(1, 1) | sumR=14 maxRO=10
+layermenu/bestZ_3_3.json                   S w=3 N=  57 | c0:   21 R6 O3 C 15 RC 16 RO9 P12 p- | c1:   21 R6 O3 C 15 RC 16 RO9 P12 p- | max 21@(2, 1) | sumR=19 maxRO=10
+layermenu/best_3_2.json                    S w=2 N=  33 | c0:   21 R7 O3 C 12 RC 12 RO10 P12 p- | c1:   21 R7 O3 C 12 RC 12 RO10 P12 p- | max 21@(1, 1) | sumR=14 maxRO=10
+layermenu/best_3_3.json                    S w=3 N=  57 | c0:   21 R6 O3 C 15 RC 16 RO9 P12 p- | c1:   21 R6 O3 C 15 RC 16 RO9 P12 p- | max 21@(2, 1) | sumR=19 maxRO=10
+layermenu/ls_3_2_s0.json                   S w=2 N=  30 | c0:   18 R8 O3 C 12 RC 12 RO10 P12 p- | c1:   18 R8 O3 C 12 RC 12 RO10 P12 p- | max 18@(1, 1) | sumR=14 maxRO=10
+layermenu/ls_3_2_s1.json                   S w=2 N=  31 | c0:   18 R7 O3 C 11 RC 11 RO7 P11 p- | c1:   18 R7 O3 C 11 RC 11 RO7 P11 p- | max 19@(1, 1) | sumR=13 maxRO=8
+layermenu/ls_3_2_s2.json                   S w=2 N=  38 | c0:   17 R6 O3 C  9 RC 10 RO8 P8 p- | c1:   17 R6 O3 C  9 RC 10 RO8 P8 p- | max 19@(1, 1) | sumR=11 maxRO=8
+layermenu/ls_3_3_s1.json                   S w=3 N=  81 | c0:   18 R9 O3 C 10 RC 12 RO10 P9 p- | c1:   18 R9 O3 C 10 RC 12 RO10 P9 p- | max 21@(2, 1) | sumR=22 maxRO=10
+layermenu/ls_3_3_s2.json                   S w=3 N=  55 | c0:   18 R8 O3 C 12 RC 13 RO9 P9 p- | c1:   18 R8 O3 C 12 RC 13 RO9 P9 p- | max 21@(2, 1) | sumR=21 maxRO=10
+layermenu/partial/chain_3_2_cap0_s0.json   - w=2 N=   6 | c0:    3 R3 O0 C  0 RC  3 RO3 P0 -- | c1:    3 R3 O0 C  0 RC  3 RO3 P0 -- | max 4@(1, 1) | sumR=7 maxRO=4
+layermenu/partial/chain_3_2_cap0_s1.json   - w=2 N=   6 | c0:    4 R4 O0 C  0 RC  4 RO4 P0 -- | c1:    4 R4 O0 C  0 RC  4 RO4 P0 -- | max 4@(0, 1) | sumR=7 maxRO=4
+layermenu/partial/chain_3_2_cap0_s2.json   - w=2 N=   6 | c0:    3 R3 O0 C  0 RC  3 RO3 P0 -- | c1:    3 R3 O0 C  0 RC  3 RO3 P0 -- | max 4@(1, 1) | sumR=7 maxRO=4
+layermenu/partial/chain_3_2_cap0_s3.json   - w=2 N=   6 | c0:    3 R3 O0 C  0 RC  3 RO3 P0 -- | c1:    3 R3 O0 C  0 RC  3 RO3 P0 -- | max 4@(1, 1) | sumR=7 maxRO=4
+layermenu/partial/chain_3_2_cap16_s0.json  - w=2 N=  24 | c0:   13 R3 O0 C  1 RC  4 RO3 P1 -- | c1:   13 R3 O0 C  1 RC  4 RO3 P1 -- | max 15@(1, 0) | sumR=7 maxRO=4
+layermenu/partial/chain_3_2_cap16_s1.json  - w=2 N=  25 | c0:   11 R5 O0 C  1 RC  6 RO5 P0 -- | c1:   11 R5 O0 C  1 RC  6 RO5 P0 -- | max 12@(1, 1) | sumR=8 maxRO=5
+layermenu/partial/chain_3_2_cap16_s2.json  - w=2 N=  25 | c0:   13 R7 O0 C  5 RC  9 RO7 P1 -- | c1:   13 R7 O0 C  2 RC  8 RO7 P1 -- | max 14@(1, 0) | sumR=11 maxRO=7
+layermenu/partial/chain_3_2_cap16_s3.json  - w=2 N=  27 | c0:   11 R3 O0 C  2 RC  5 RO3 P0 -- | c1:   12 R3 O0 C  1 RC  4 RO3 P0 -- | max 16@(1, 1) | sumR=7 maxRO=4
+layermenu/partial/chain_3_3_cap0_s0.json   - w=3 N=  11 | c0:    3 R3 O0 C  0 RC  3 RO3 P0 -- | c1:    3 R3 O0 C  0 RC  3 RO3 P0 -- | max 4@(2, 1) | sumR=10 maxRO=4
+layermenu/partial/chain_3_3_cap0_s1.json   - w=3 N=  13 | c0:    4 R4 O0 C  0 RC  4 RO4 P0 -- | c1:    4 R4 O0 C  0 RC  4 RO4 P0 -- | max 4@(0, 1) | sumR=10 maxRO=4
+layermenu/partial/chain_3_3_cap0_s2.json   - w=3 N=  13 | c0:    4 R4 O0 C  0 RC  4 RO4 P0 -- | c1:    4 R4 O0 C  0 RC  4 RO4 P0 -- | max 4@(0, 1) | sumR=10 maxRO=4
+layermenu/partial/chain_3_3_cap0_s3.json   - w=3 N=  10 | c0:    3 R3 O0 C  0 RC  3 RO3 P0 -- | c1:    3 R3 O0 C  0 RC  3 RO3 P0 -- | max 4@(1, 1) | sumR=10 maxRO=4
+layermenu/partial/chain_3_3_cap16_s0.json  - w=3 N=  76 | c0:    7 R3 O0 C  0 RC  3 RO3 P0 -- | c1:    7 R3 O0 C  0 RC  3 RO3 P0 -- | max 16@(2, 0) | sumR=10 maxRO=4
+layermenu/partial/chain_3_3_cap16_s1.json  - w=3 N=  90 | c0:    6 R4 O0 C  0 RC  4 RO4 P0 -- | c1:    7 R4 O0 C  1 RC  5 RO4 P0 -- | max 10@(1, 0) | sumR=10 maxRO=4
+layermenu/partial/chain_3_3_cap16_s2.json  - w=3 N=  96 | c0:   12 R4 O0 C  0 RC  4 RO4 P0 -- | c1:   16 R4 O0 C  1 RC  5 RO4 P0 -- | max 16@(0, 1) | sumR=10 maxRO=4
+layermenu/partial/chain_3_3_cap16_s3.json  - w=3 N= 157 | c0:    7 R3 O0 C  1 RC  4 RO3 P0 -- | c1:    8 R3 O0 C  0 RC  3 RO3 P0 -- | max 16@(1, 1) | sumR=12 maxRO=6
+layermenu/partial/top_3_2_cap0_s0.json     - w=2 N=   6 | c0:    5 R3 O0 C  2 RC  3 RO3 P2 p- | c1:    5 R3 O0 C  2 RC  3 RO3 P2 p- | max 5@(0, 1) | sumR=7 maxRO=4
+layermenu/partial/top_3_2_cap0_s1.json     - w=2 N=   6 | c0:    5 R4 O0 C  1 RC  4 RO4 P1 p- | c1:    5 R4 O0 C  1 RC  4 RO4 P1 p- | max 5@(1, 1) | sumR=8 maxRO=4
+layermenu/partial/top_3_2_cap0_s2.json     - w=2 N=   6 | c0:    5 R4 O0 C  1 RC  4 RO4 P1 -- | c1:    5 R4 O0 C  1 RC  4 RO4 P1 -- | max 5@(0, 1) | sumR=8 maxRO=4
+layermenu/partial/top_3_2_cap0_s3.json     - w=2 N=   6 | c0:    6 R5 O0 C  1 RC  5 RO5 P1 p- | c1:    6 R5 O0 C  1 RC  5 RO5 P1 p- | max 6@(0, 1) | sumR=8 maxRO=5
+layermenu/partial/top_3_2_cap16_s0.json    - w=2 N=  24 | c0:   15 R8 O0 C  3 RC  8 RO8 P2 p- | c1:   15 R8 O0 C  2 RC  8 RO8 P2 p- | max 16@(1, 1) | sumR=17 maxRO=9
+layermenu/partial/top_3_2_cap16_s1.json    - w=2 N=  16 | c0:   12 R8 O0 C  4 RC  8 RO8 P4 p- | c1:   12 R8 O0 C  4 RC  8 RO8 P4 p- | max 12@(0, 1) | sumR=16 maxRO=8
+layermenu/partial/top_3_2_cap16_s2.json    - w=2 N=  20 | c0:   14 R6 O0 C  1 RC  6 RO6 P1 -- | c1:   11 R6 O0 C  2 RC  6 RO6 P1 -- | max 16@(1, 1) | sumR=15 maxRO=9
+layermenu/partial/top_3_2_cap16_s3.json    - w=2 N=  23 | c0:   14 R7 O0 C  3 RC  9 RO7 P3 p- | c1:   14 R7 O0 C  3 RC  9 RO7 P3 p- | max 16@(1, 1) | sumR=17 maxRO=10
+layermenu/partial/top_3_3_cap0_s0.json     - w=3 N=   6 | c0:    4 R4 O0 C  0 RC  4 RO4 P0 -- | c1:    4 R4 O0 C  0 RC  4 RO4 P0 -- | max 4@(0, 1) | sumR=9 maxRO=4
+layermenu/partial/top_3_3_cap0_s1.json     - w=3 N=   6 | c0:    5 R4 O0 C  1 RC  4 RO4 P1 p- | c1:    5 R4 O0 C  1 RC  4 RO4 P1 p- | max 5@(0, 1) | sumR=8 maxRO=4
+layermenu/partial/top_3_3_cap0_s2.json     - w=3 N=   6 | c0:    3 R3 O0 C  0 RC  3 RO3 P0 -- | c1:    3 R3 O0 C  0 RC  3 RO3 P0 -- | max 4@(2, 1) | sumR=9 maxRO=4
+layermenu/partial/top_3_3_cap0_s3.json     - w=3 N=   6 | c0:    3 R3 O0 C  0 RC  3 RO3 P0 -- | c1:    3 R3 O0 C  0 RC  3 RO3 P0 -- | max 5@(2, 1) | sumR=9 maxRO=5
+layermenu/partial/top_3_3_cap16_s0.json    - w=3 N=  32 | c0:   10 R10 O0 C  0 RC 10 RO10 P0 -- | c1:   12 R10 O0 C  2 RC 10 RO10 P0 -- | max 16@(1, 1) | sumR=32 maxRO=12
+layermenu/partial/top_3_3_cap16_s1.json    - w=3 N=  27 | c0:    6 R4 O0 C  1 RC  4 RO4 P1 p- | c1:    6 R4 O0 C  1 RC  4 RO4 P1 p- | max 16@(1, 0) | sumR=22 maxRO=11
+layermenu/partial/top_3_3_cap16_s2.json    - w=3 N=  31 | c0:    8 R7 O0 C  0 RC  7 RO7 P0 -- | c1:   10 R7 O0 C  2 RC  7 RO7 P0 -- | max 16@(1, 1) | sumR=26 maxRO=12
+layermenu/partial/top_3_3_cap16_s3.json    - w=3 N=  25 | c0:    7 R6 O0 C  1 RC  6 RO6 P0 -- | c1:    7 R6 O0 C  1 RC  6 RO6 P0 -- | max 16@(2, 1) | sumR=26 maxRO=10
+/home/user/fine_grained_crypto/.claude/worktrees/agent-af268bf25c36c48ba/sort_vs_check/data/cell33/../machine/circuits/check_3_2.json ERR 'int' object is not iterable
+/home/user/fine_grained_crypto/.claude/worktrees/agent-af268bf25c36c48ba/sort_vs_check/data/cell33/../machine/circuits/check_3_3.json ERR 'int' object is not iterable
+/home/user/fine_grained_crypto/.claude/worktrees/agent-af268bf25c36c48ba/sort_vs_check/data/cell33/../machine/circuits/sort_3_2.json ERR 'int' object is not iterable
+/home/user/fine_grained_crypto/.claude/worktrees/agent-af268bf25c36c48ba/sort_vs_check/data/cell33/../machine/circuits/sort_3_3.json ERR 'int' object is not iterable
+twokey/adv_3_2_0.json                      S w=2 N= 327 | c0:  284 R74 O3 C 59 RC101 RO77 P6 -- | c1:  278 R74 O3 C 52 RC 98 RO77 P6 -- | max 284@(0, 0) | sumR=149 maxRO=78
+twokey/adv_3_2_1.json                      S w=2 N= 318 | c0:  273 R72 O3 C 65 RC104 RO75 P8 -- | c1:  270 R72 O3 C 71 RC110 RO75 P8 -- | max 279@(1, 0) | sumR=149 maxRO=80
+twokey/adv_3_2_3.json                      S w=2 N= 337 | c0:  283 R74 O3 C 57 RC 99 RO77 P8 -- | c1:  280 R74 O3 C 51 RC103 RO77 P8 -- | max 295@(1, 1) | sumR=156 maxRO=85
+twokey/adv_3_3_0.json                      S w=3 N= 695 | c0:  339 R110 O3 C 90 RC157 RO113 P7 p- | c1:  323 R110 O3 C 77 RC154 RO113 P7 p- | max 342@(2, 0) | sumR=343 maxRO=129

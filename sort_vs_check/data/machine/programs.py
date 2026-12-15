@@ -261,8 +261,10 @@ def sorter_net(n, w, net, comparator='auto'):
             M.cmpx(a, b)
         elif w == 2 and comparator in ('auto', 'box'):
             cmpx_box22(M, a, b)
-        else:
+        elif comparator == 'shared':
             cmpx_shared(M, a, b)
+        else:
+            cmpx_tie(M, a, b)
     return M.sorted_out()
 
 
@@ -404,3 +406,27 @@ def checker_k2(n):
         acc = c.AND(acc, p)
     c.outputs = [acc]
     return c
+
+
+def cmpx_tie(M, i, k):
+    """7w-4 gates (w >= 2), from the two-key lead's annealed circuits: compute s = [key_i > key_k]
+    with ties as don't-cares (LSB carry = !b_lsb, free), carry s_j = gt_j | (eq_j & s_{j+1}) in 3 gates
+    per bit given d_j = a_j ^ b_j; swap mask e_j = s & d_j, except e_MSB = gt_MSB (shared);
+    a' = a ^ e, b' = b ^ e."""
+    c, w = M.c, M.w
+    if w == 1:
+        return M.cmpx(i, k)
+    A = [M.tape[M.cell(i, j)] for j in range(w)]
+    B = [M.tape[M.cell(k, j)] for j in range(w)]
+    d = [c.XOR(A[j], B[j]) for j in range(w)]
+    s = None                                  # s = !b_lsb, folded into the first carry gate
+    gt0 = None
+    for j in range(w - 2, -1, -1):
+        gt = c.ANDN(A[j], B[j])               # a_j & !b_j
+        t = c.gate(B[w - 1], d[j], [1, 0, 0, 0]) if s is None else c.ANDN(s, d[j])  # s & !d_j
+        s = c.OR(gt, t)
+        if j == 0: gt0 = gt
+    for j in range(w):
+        e = gt0 if j == 0 else c.AND(s, d[j])
+        M.tape[M.cell(i, j)] = c.XOR(A[j], e)
+        M.tape[M.cell(k, j)] = c.XOR(B[j], e)

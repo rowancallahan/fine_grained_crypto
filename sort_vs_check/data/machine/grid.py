@@ -10,7 +10,7 @@ from resynth import resynth
 HERE = os.path.dirname(os.path.abspath(__file__))
 KS = [1, 2, 3, 4, 8]
 NS = range(2, 9)
-CELLS = [(n, k) for k in KS for n in NS] + [(n, 8) for n in range(9, 21)] + [(n, 1) for n in range(9, 17)]
+CELLS = [(n, k) for k in KS for n in NS] + [(n, 8) for n in range(9, 21)] + [(n, 1) for n in range(9, 17)] + [(n, k) for k in (16, 32) for n in range(2, 9)]
 
 
 def candidates(kind, n, w):
@@ -23,8 +23,11 @@ def candidates(kind, n, w):
     for name in ('batcher', 'bubble', 'insertion', 'oddeven_transposition'):
         net = P.NETWORKS[name](n)
         assert P.check_network(net, n) if n <= 12 else True
-        comp = 'AND/OR' if w == 1 else ('SAT-optimal SORT(2,2) box' if w == 2 else 'shared-xor 7w-3')
+        comp = 'AND/OR' if w == 1 else ('SAT-optimal SORT(2,2) box' if w == 2 else 'tie-trick 7w-4 (cmpx_tie)')
         out.append((f'{name} network ({len(net)} comparators), {comp}', P.sorter_net(n, w, net)))
+    if 2 <= w <= 4 and n * (1 << w) <= 4096:
+        import tricks
+        out.append(('bucket: per-value indicators [key >= v], one 1-bit sort each, XOR decode (tricks.py)', tricks.build_bucket(n, w)[0]))
     if w == 1:
         out.append(('full-adder recursion (parity chain + thermometer of carries)', P.sorter_1bit_fa(n)))
         out.append(('best of networks / FA recursion / pair-merge recursion per level', P.sorter_1bit_best(n)))
