@@ -74,4 +74,47 @@ theorem strictSeparation_three_all_of_splitS (HA : IsolatedMaskAndOpenS)
     (HX : IsolatedMaskXorOpenS) (k : ℕ) : StrictSeparation 3 (2 + k) :=
   strictSeparation_three_all_of_isolatedS (isolatedMaskOpenS_of_split HA HX) k
 
+/-! ### Generic version over any side hypothesis `P` (k2 lead's `ThinMaskedOpen3P`) -/
+
+/-- `ThinMaskedOpen3P P` with one more hypothesis `Q` on `S2 | t := 0` and `t'`. -/
+def ThinMaskedOpen3PWith (P : (w : ℕ) → Finset (BF (3 * (w + 2))) → Prop)
+    (Q : ∀ _m : ℕ, Finset (BF _m) → Fin _m → Prop) : Prop :=
+  ∀ (w : ℕ) (F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool)
+    (S : Finset (BF (3 * (w + 2)))), IsSort F → SL S → (∀ p, IsWire S (fun z => F z p)) →
+    ∀ (i a b : Fin 3), a ≠ b → i ≠ a → i ≠ b →
+    N (S.image (precomp (upd (pos i 0) false))) + 3 ≤ N S → P w S →
+    ∀ (S2 : Finset (BF (3 * (w + 2)))), S2 = S.image (precomp (upd (pos i 0) false)) →
+    ∀ (g : BF (3 * (w + 2))) (t t' : Fin (3 * (w + 2))), g ∈ S2 → ¬Triv g →
+      ¬Sym2 (pos a 0) (pos b 0) g →
+      ((t = pos a 0 ∧ t' = pos b 0) ∨ (t = pos b 0 ∧ t' = pos a 0)) →
+      (∀ c, Triv (precomp (upd t c) g) ∨ ∃ h ∈ S2, ¬Triv h ∧ Sym2 (pos a 0) (pos b 0) h ∧
+        norm (precomp (upd t c) h) = norm (precomp (upd t c) g)) →
+      (KSet S2 (pos a 0) (pos b 0) g).card = 3 →
+      Mask.Masked t' false (S2.image (precomp (upd t false))) →
+      Q _ (S2.image (precomp (upd t false))) t' →
+      N ((S2.image (precomp (upd (pos a 0) false))).image (precomp (upd (pos b 0) false))) + 5
+        ≤ N S2
+
+/-- **OPEN (isolated mask, side hypothesis `P`).** -/
+def IsolatedMaskOpenP (P : (w : ℕ) → Finset (BF (3 * (w + 2))) → Prop) : Prop :=
+  ThinMaskedOpen3PWith P (fun m S t' => ¬Mask.TwoKill t' false S)
+
+/-- The split for any side hypothesis `P`: only the isolated case remains. -/
+theorem thinMaskedOpen3P_of_cases {P : (w : ℕ) → Finset (BF (3 * (w + 2))) → Prop}
+    (H : IsolatedMaskOpenP P) : ThinMaskedOpen3P P := by
+  intro w F S hF hS hW i a b hab hia hib hk hP S2 e g t t' hg hgT hgP hrel hgc hK hM
+  by_cases hT : Mask.TwoKill t' false (S2.image (precomp (upd t false)))
+  · exact thinMaskedOpen3_twoKill w F S hF hS hW i a b hab hia hib hk S2 e g t t' hg hgT hgP hrel
+      hgc hK hM hT
+  · exact H w F S hF hS hW i a b hab hia hib hk hP S2 e g t t' hg hgT hgP hrel hgc hK hM hT
+
+/-- **OPEN (isolated mask, small families).** The weakest open statement: only families with
+`NoKill4`, `w ≥ 1` and `N S < 8 (w + 2) - 4`. -/
+def IsolatedMaskSmall : Prop := IsolatedMaskOpenP SmallP
+
+/-- **Conditional** (open: `IsolatedMaskSmall` only): strict separation, three keys, width `≥ 2`. -/
+theorem strictSeparation_three_all_of_isolatedSmall (H : IsolatedMaskSmall) (k : ℕ) :
+    StrictSeparation 3 (2 + k) :=
+  strictSeparation_three_all_of_small (thinMaskedOpen3P_of_cases H) k
+
 end SortVsCheck
