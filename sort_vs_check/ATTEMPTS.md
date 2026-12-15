@@ -500,3 +500,9 @@ to 0^w fixings with identical rl_no (0 violations) — so a both-sides Lean Prop
 - New (`PhiDual.lean:236`, `PhiLemmaK2 K`): there is a key σ and a side c (0^w or, via duality, 1^w) with `rlSide ≥ 4w − K`.
 - Why: the one-sided form is refuted by stored data at K = 3 (`adv_sem_3_2_best`: best 0-side value 4 < 5; see `data/keyfix/PHIK_ZERO.md`); 0-side data need K ≥ 5. Two-sided data are consistent with K = 3. `PhiLemmaK K → PhiLemmaK2 K` is proved, so the new hypothesis is weaker.
 - Effect: `strictSeparation_of_phi_three` rests on a Prop refuted by data; use `strictSeparation_of_phi2_three`. Both `PhiLemmaK2 3` and `PhiBase2` remain open.
+### PhiBase (PhiBase.lean) and PhiSepBase.lean
+PROVED: `phiBound_two_outputs : PhiBound 2 w (2w)` (2w distinct non-trivial output classes). `phi_step_two` (top-bit-pair
+restriction instance of phi_restrict_abs). CONDITIONAL on open `PhiKer3`: `phiBound_two_of_ker3 : PhiBound 2 w (3w−1)`.
+FAILED: slope-4 base by peeling one bit pair — kernel is exactly 3 on opt_2_2, sa_2_3_b (Φ drops only 3; restricted family not optimal).
+NEW: `strictSeparation_of_phi2_only` — StrictSeparation n w for all n ≥ 4, w ≥ 2, conditional ONLY on `PhiLemmaK2 3`
+(uses the proved 2w base; PhiBase2 no longer needed).
