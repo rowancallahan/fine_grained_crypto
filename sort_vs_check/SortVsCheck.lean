@@ -66,3 +66,4 @@ public import SortVsCheck.Nand.Transfer
 public import SortVsCheck.Nand.Checker
 public import SortVsCheck.Nand.Lower
 public import SortVsCheck.Nand.Fam
+public import SortVsCheck.Nand.Width
