@@ -1,0 +1,7 @@
+top n=2 required non-atom outputs: 2
+top n=2 K=6 d<=6:UNSAT(0s) d<=8:UNSAT(0s) d<=9:UNSAT(0s) d<=10:UNSAT(0s) d<=12:UNSAT(0s)
+top n=2 K=7 d<=6:UNSAT(0s) d<=8:UNSAT(0s) d<=9:UNSAT(0s) d<=10:UNSAT(0s) d<=12:UNSAT(0s)
+top n=2 K=8 d<=6:UNSAT(1s) d<=8:UNSAT(1s) d<=9:UNSAT(1s) d<=10:UNSAT(1s) d<=12:UNSAT(1s)
+top n=2 K=9 d<=6:UNSAT(1s) d<=8:UNSAT(3s) d<=9:UNSAT(1s) d<=10:UNSAT(2s) d<=12:UNSAT(2s)
+top n=2 K=10 d<=6:UNSAT(4s) d<=8:UNSAT(5s) d<=9:UNSAT(3s) d<=10:UNSAT(3s) d<=12:UNSAT(3s)
+top n=2 K=11 d<=6:UNSAT(15s) d<=8:UNSAT(44s) d<=9:UNSAT(58s) d<=10:UNSAT(50s) d<=12:UNSAT(27s)
