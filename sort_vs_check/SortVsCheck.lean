@@ -109,3 +109,4 @@ public import SortVsCheck.Cell33PairStep
 public import SortVsCheck.Cell43
 public import SortVsCheck.CompareProps
 public import SortVsCheck.WeakNoShare
+public import SortVsCheck.Cell33ThinMaskS

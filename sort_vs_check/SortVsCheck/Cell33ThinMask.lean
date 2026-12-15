@@ -135,13 +135,13 @@ theorem thinMaskedOpen3_twoKill :
   subst e
   exact five_of_twoKill hxy hg hgT hgP hrel hgc hK hT
 
-/-- **OPEN (isolated mask).**  Masked, thin, and NOT `TwoKill`: the masked family has exactly one
+/-- **OPEN (isolated mask) — FALSE AS STATED: the H3 mux lift `data/isomask_h3/lift_3_3_1_i0.json` (k2 lead; XOR mask, KSet card 3, conclusion kill 4 < 5) meets all hypotheses; it has a single top kill of 657, so the corrected `NoKill4` version (`Cell33ThinMaskS.lean`) excludes it.**  Masked, thin, and NOT `TwoKill`: the masked family has exactly one
 class of pure readers of `t'` and no second class dies when `t'` is fixed.  Not proved; no instance
 in the data (`data/cell33/THINMASK.md`). -/
 def IsolatedMaskOpen : Prop :=
   ThinMaskedOpen3With (fun m S t' => ¬Mask.TwoKill t' false S)
 
-/-- **OPEN, stronger (impossibility).**  The hypotheses of `IsolatedMaskOpen` contradict the
+/-- **FALSE (impossibility):** explicit isolated families exist (`data/cell33/isolated_example_xor.json`, `isolated_example_and.json`). **Was: OPEN, stronger (impossibility).**  The hypotheses of `IsolatedMaskOpen` contradict the
 sorter structure. -/
 def IsolatedMaskImpossible : Prop :=
   ∀ (w : ℕ) (F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool)
@@ -223,11 +223,11 @@ theorem masked_split {m : ℕ} {t : Fin m} {c : Bool} {S : Finset (BF m)}
     intro z c'
     simp only [e _ (h _), e _ (h z), hI z c']
 
-/-- **OPEN, AND-type sub-case of the isolated mask.** -/
+/-- **OPEN, AND-type sub-case of the isolated mask** (no counterexample known; the corrected version is `IsolatedMaskAndOpenS`). -/
 def IsolatedMaskAndOpen : Prop :=
   ThinMaskedOpen3With (fun m S t' => ¬Mask.TwoKill t' false S ∧ MaskedOp AndType t' false S)
 
-/-- **OPEN, XOR-type sub-case of the isolated mask.** -/
+/-- **XOR-type sub-case of the isolated mask — FALSE AS STATED: the H3 mux lift `data/isomask_h3/lift_3_3_1_i0.json` (k2 lead; XOR mask, KSet card 3, conclusion kill 4 < 5) meets all hypotheses; it has a single top kill of 657, so the corrected `NoKill4` version (`Cell33ThinMaskS.lean`) excludes it.** -/
 def IsolatedMaskXorOpen : Prop :=
   ThinMaskedOpen3With (fun m S t' => ¬Mask.TwoKill t' false S ∧ MaskedOp XorType t' false S)
 
