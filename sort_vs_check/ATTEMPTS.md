@@ -546,3 +546,10 @@ free. Why: user-requested side model; XOR masking is free here so it cannot hide
   So sort > check wherever both are exact except (2,1); rank and degree bounds alone give only (n−1)w = checker's w at n = 2 (no gap).
 - B2 consequence: an AND-count bound can never give B2 separation (sorter MC ≈ 2w−1 per comparator < checker B2 4w−3 per comparator);
   B2 separation must count XOR-type gates.
+### SIDE STATEMENT: NAND basis (SortVsCheck/Nand/)
+Old = B2 basis (main statement, unchanged). New = NAND-only basis, all gates count. Why = user-requested side model.
+PROVED: `StrictSeparationNand` def (Basis.lean:27); decide sanity (5-gate 2-key sorter, 2/6-gate checkers);
+transfer `exists_b2_of_nand` (B2 size ≤ NAND size), `exists_nand_of_b2` (NAND ≤ 5·B2, N ≥ 1; XNOR = 5 NANDs);
+`b2_sorter_lower_of_nand` (NAND sorter ≥ L ⇒ 5·B2 sorter ≥ L), `nand_sorter_lower_of_b2` (B2 lower bounds transfer unchanged);
+`exists_checker_nand` (Checker.lean:133): NAND checker ≤ (n−1)(5w−3) + 2(n−2).
+Consequence: a NAND ratio > 1 implies only B2 ratio > 1/5 — nothing for the main statement beyond constants.
