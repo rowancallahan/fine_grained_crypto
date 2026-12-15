@@ -1,0 +1,7 @@
+# STATUS: job cost table (three keys, B2)
+
+1. Table for J1..J7 (equality, compare, check, order type, PLACE, min/median/max, sort) with lower/upper at w = 32 is in `data/core/JOBS.md`; only J1 is closed (63 = 2w-1, new in Lean); J2 63/125, J3 95/251, J4 93/375, J5 -/382, J6 64/340 (median 596), J7 223/660.
+2. No-overlap target: `SORT >= J4 + J5 - sigma(w)` (`JobNoOverlapOpen`); full additivity is false because `a_j xor b_j` serves comparators and swaps; the best circuits' arithmetic gives sigma >= 3w+1 (J4 12w-9, J5 12w-2, SORT 21w-12).
+3. Measured sharing (cone cut at the order-type wires): 50-gate w=3 sorter has order part 28, move part 33, shared 11 (= 3w+2); the 27-gate w=2 optimum shares 3 of 27; the 72-gate w=4 circuits share 28 (index held late), so sharing is not a fixed 3w+c.
+4. Proved here (Lean, no sorry/axiom): `eq_size_ge`, `eq_upper`, `eq_exact` (J1 exact 2w-1); `order_size_ge_essential` (any k-wire order-type code: 3w <= size + k, so 3w-3 for 3 wires); `order3_to_cmp` (E3 order type contains a comparator, same size); `min_size_ge` ((n-1)w); `jobNoOverlap_trivial`; plus aliases for J2, J3, J5, J7.
+5. Open (named Props): `OrderCodeLowerOpen L` (beyond 3w-3), `Place3LowerOpen L` (nothing proved for PLACE(3,w) in Lean), `MedianLowerOpen L` (2w by input support, not formalised), `JobNoOverlapOpen L4 L5 sigma`; SAT: ORDER3(w=2) in [9,15], min3/med3(w=2) >= 8 (timeouts at s=8 are unknown, not bounds).
