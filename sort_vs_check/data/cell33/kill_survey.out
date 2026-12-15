@@ -1,0 +1,12 @@
+w=2: 31 stored sorters; smallest N=27; min over circuits of max single-top kill = 7; min over circuits of min kill = 2
+   best (2, 38, 38, [5, 6, 6, 6, 6, 7], 'layermenu/ls_3_2_s2.json')
+   best (2, 27, 27, [6, 7, 7, 7, 8, 8], 'keystep/adv_compose_3_2.json')
+   best (2, 27, 27, [6, 7, 7, 7, 8, 8], 'keystep/sa_3_2_b.json')
+   best (2, 30, 30, [7, 7, 8, 8, 9, 9], 'cell33/circuits/hls_3_2_top_s3.json')
+   best (2, 31, 31, [6, 7, 8, 9, 9, 9], 'layermenu/ls_3_2_s1.json')
+w=3: 81 stored sorters; smallest N=50; min over circuits of max single-top kill = 2; min over circuits of min kill = 2
+   best (3, 762, 771, [2, 2, 2, 2, 2, 2], 'keyfix/isoadv_3_3_dce.json')
+   best (3, 762, 771, [2, 2, 2, 2, 2, 2], 'keyfix/isoadv_3_3_ordinary.json')
+   best (3, 50, 50, [6, 6, 6, 7, 7, 8], 'twokey/newupper/circ_3_3_N50_s4.json')
+   best (3, 50, 57, [6, 6, 6, 7, 7, 8], 'twokey/newupper/hit_3_3_N50_s4.json')
+   best (3, 51, 57, [6, 6, 7, 7, 8, 8], 'twokey/newupper/hit_3_3_N51_s1.json')

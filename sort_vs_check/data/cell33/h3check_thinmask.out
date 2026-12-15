@@ -1,0 +1,4 @@
+INSTANCE {'file': 'cell33/h3_lift_3_3_1_i0.json', 'wp': 3, 'ver': 'c1', 'i': 2, 'kill_i': 28, 't': 0, 'g': 1300, 'k1': 189, 'k2': 109, 'conc': 298, 'ndep': 824, 'ncol': 98, 'twokill': True, 'shapes': ['xor'], 'm1': False, 'm2': True} sorter
+SUMMARY files 1 sorter 1 instances(hyp satisfied) 18 min conclusion kill 4 counterexamples 2
+CE ({'file': 'cell33/h3_lift_3_3_1_i0.json', 'wp': 3, 'ver': 'c0', 'i': 0, 'kill_i': 657, 't': 3, 'g': 651, 'k1': 3, 'k2': 1, 'conc': 4, 'ndep': 279, 'ncol': 1, 'twokill': False, 'shapes': ['xor'], 'm1': False, 'm2': True}, True)
+CE ({'file': 'cell33/h3_lift_3_3_1_i0.json', 'wp': 3, 'ver': 'c0', 'i': 0, 'kill_i': 657, 't': 6, 'g': 653, 'k1': 3, 'k2': 1, 'conc': 4, 'ndep': 425, 'ncol': 1, 'twokill': False, 'shapes': ['xor'], 'm1': False, 'm2': True}, True)
