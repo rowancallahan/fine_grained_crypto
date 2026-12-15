@@ -1,0 +1,9 @@
+all n=2 required non-atom outputs: 3
+all n=2 K=4 drop<=99 UNSAT 0s
+all n=2 K=5 drop<=99 UNSAT 0s
+all n=2 K=6 drop<=99 UNSAT 0s
+all n=2 K=7 drop<=99 UNSAT 0s
+all n=2 K=8 drop<=99 UNSAT 1s
+all n=2 K=9 drop<=99 UNSAT 3s
+all n=2 K=10 drop<=99 UNSAT 22s
+all n=2 K=11 drop<=99 TIMEOUT 112s

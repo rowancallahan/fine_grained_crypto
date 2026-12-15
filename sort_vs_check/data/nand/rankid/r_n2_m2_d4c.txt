@@ -1,0 +1,3 @@
+min+2nd n=2 required non-atom outputs: 2
+min+2nd n=2 K=12 drop<=4 TIMEOUT 116s
+min+2nd n=2 K=13 drop<=4 TIMEOUT 115s
