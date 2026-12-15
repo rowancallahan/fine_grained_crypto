@@ -41,3 +41,11 @@ so B2 class kills don't transfer to function kills. Data (KEYDATA.md, non-optima
 | `nandWidthStep_succ` | PROVED: `NandWidthStep n (n+1)`, n ≥ 2 (n top outputs + one input of lowest output gate die under top-column := 0) | Nand/Width.lean |
 | `strictSeparationNand_of_widthStep` | CONDITIONAL on open `NandWidthStep n c`, `5(n-1) < c`: StrictSeparationNand n w, n ≥ 3, w ≥ 4n-5 | Nand/Width.lean |
 B2 `widthStep_layer` (2n classes) does not lift to functions: class merges into a complement and collapse to ¬x_i lose a class but no function. Data: data/nand/width/measure_out.txt (column kills 21-68 functions on annealed circuits vs 5(n-1)+1).
+
+## Reduction to one open Prop (Nand/KeyKill.lean)
+| result | statement | file:line |
+|---|---|---|
+| `nandFamBound_two` | PROVED: NandFamBound 2 w (5w−1), w ≥ 1 (from TwoKey.twoKeyNF_all) | Nand/KeyKill.lean:27 |
+| `NandKeyKill K w0` | OPEN: n ≥ 2, w ≥ w0: NandFamBound n w B → NandFamBound (n+1) w (B + 5w − K) | Nand/KeyKill.lean:38 |
+| `nand_sorter_of_keyKill` | CONDITIONAL (NandKeyKill 1 w0): NAND sorter ≥ 5nw − n − 5w + 1, n ≥ 2, w ≥ max 1 w0 | Nand/KeyKill.lean:54 |
+| `strictSeparationNand_of_keyKill` | CONDITIONAL (NandKeyKill 1 w0): StrictSeparationNand n w, n ≥ 2, w ≥ max 1 w0 | Nand/KeyKill.lean:65 |
