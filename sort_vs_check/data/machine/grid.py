@@ -10,7 +10,7 @@ from resynth import resynth
 HERE = os.path.dirname(os.path.abspath(__file__))
 KS = [1, 2, 3, 4, 8]
 NS = range(2, 9)
-CELLS = [(n, k) for k in KS for n in NS] + [(n, 8) for n in range(9, 21)] + [(n, 1) for n in range(9, 17)]
+CELLS = [(n, k) for k in KS for n in NS] + [(n, 8) for n in range(9, 21)] + [(n, 1) for n in range(9, 17)] + [(n, k) for k in (16, 32) for n in range(2, 9)]
 
 
 def candidates(kind, n, w):
