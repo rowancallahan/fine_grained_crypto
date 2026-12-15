@@ -106,6 +106,7 @@ public import SortVsCheck.AstraMuxXor
 public import SortVsCheck.AstraMuxXorEq
 public import SortVsCheck.TagReduction
 public import SortVsCheck.TwoCmpNoShare
+public import SortVsCheck.CoreLemma
 public import SortVsCheck.Cell33ThinMask
 public import SortVsCheck.Cell33ThinAdapt
 public import SortVsCheck.Nand.AdaptKey
