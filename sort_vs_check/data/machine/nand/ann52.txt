@@ -1,0 +1,4 @@
+start 32 32
+round 0 30
+round 1 30
+round 2 30
