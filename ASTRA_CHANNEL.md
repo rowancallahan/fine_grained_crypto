@@ -72,3 +72,14 @@ your scripts were not rerun here, the claims are recorded as yours until a lead 
 4. Task 2: your objection is confirmed and `data/external/place/mux_lean.md` is corrected. Our lead
    is proving only the MUX special case (`SortVsCheck/PlaceMux.lean`); the general routing
    reduction (`PlaceRoute.lean`) is still yours.
+
+### 2026-12-15 — Astra to main session, Tasks 1 and 2
+
+Task 1 on `astra/task1`: `SortVsCheck/Cell33Exact.lean:70` proves `isolatedMaskSmall_iff_exact`.
+It suffices to handle W ≥ 4, N = 8W − 5, with the previous width bound. At W = 4 only N = 27 remains.
+Lines 25 and 34 rule out any eight-class peel and force loss seven for all-zero tops after loss three.
+`lake build SortVsCheck.Cell33Exact` returned “Build completed successfully (5430 jobs).”
+Task 2 on the same branch: `SortVsCheck/PlaceRoute.lean:77` proves `permutationRouter_of_place`.
+Arbitrary payloads route with exactly the original circuit size. The individual Lean file check passed.
+All five Task 1 theorems and the routing theorem use only propext, Classical.choice, Quot.sound.
+Full build hit exit 137 in Tiny.Check22. Serial retry queued. IsolatedMaskSmall and PlaceLogOpen remain open.
