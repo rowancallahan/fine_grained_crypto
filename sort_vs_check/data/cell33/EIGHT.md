@@ -24,7 +24,7 @@ the 6000-class cap) is a weak adversary; masked/thin families have kill >= 22.
   t_g:=c kills >= 2 (unmasked). **Zero instances of the open case (|K| = 3 and masked).** (Test of "unmasked" is kill >= 2, which is implied by Lean's `not Masked`
   and suffices for 5.)
 * **R2 pigeonhole test** (`eight_r2.py`, `eight_r2.out`, `eight_r2_thin_new.out`): THETA families (every |R_t u {a_c}| <= 2): 5 old + 27 new, all with X u R = 6 classes.
-  In all of them every top output has an AND-type canonical gate with side c = 1 (all three on the same side), the pigeonhole side has |Ends_c \ (X u R)| >= 6 (min), |C(c) \ (X u R)| >= 3
+  In the old 5 and all inspected new ones every top output has an AND-type canonical gate with side c = 1 (all three on the same side; not tabulated for each new build), the pigeonhole side has |Ends_c \ (X u R)| >= 6 (min), |C(c) \ (X u R)| >= 3
   on any side, |D_c \ (X u R)| >= 16.  Non-THETA families: no violation of the analogous count except where an output itself reads a top literal (excluded by THETA).
 
 ## 2. R1 (Claim-B branch): does the two-key five-kill step transfer?
@@ -72,7 +72,7 @@ gives a 7th (section 4 of PROOF.md uses only ONE input of o*).
    (always true in data: all three on the same side c = 1).  Inputs of two different outputs on that side give two members of C(c); they must be outside X u R and distinct: this is the same
    bookkeeping as 3 (Ends set), tested: |Ends_c \ (X u R)| >= 6 on every THETA family.
 Alternatives if L8 stalls: the masks themselves: r_s in C(c) forces v_s in C(c) (Lemma U) for each of the three tops, giving up to three chain ends; or switch layer when the top layer is thin
-(thin families have top kill 22..65 but other layers 288+: numerically a better layer exists in all 32 THETA families, so 'switch' is not needed for the data, but there is no proof).
+(on the few thin builds with per-layer data, e.g. hunt_top_3_3_top_cap4_s2, the top kill is 28/57 while other layers kill 230..594; not tested systematically, no proof).
 
 ## 4. Candidate lemma chain for 8 (target `WidthStep 3 8`)
 1. Claim B (PROVED in Cell33Theta as the >= 3 first step) + generic `last_two5` => 8 unless (thin & masked)   [R1]  — formalisable: needs `last_two5` (a few lines on top of `lemma_K`, `masking_dichotomy`, `drop_one`) and the 3-key instantiation of hm,hM,hex,hx,hy that `ManyKey.claim` already builds.
