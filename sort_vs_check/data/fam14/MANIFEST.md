@@ -17,9 +17,14 @@ Each tender runs `./tender.sh n w B 3 lo hi` (4 workers), which exits 1 unless e
 | A10 | 3 | 2 | 12 | 3 | 32200 | 35420 | tender/k8-fam14-A10 | done (verified 3220/3220 RESULT) | 1408203081 | 0 |
 | A11 | 3 | 2 | 12 | 3 | 35420 | 38630 | tender/k8-fam14-A11 | done (verified 3210/3210 RESULT) | 511243424 | 0 |
 | B0 | 2 | 3 | 11 | 3 | 0 | 41444 | tender/k8-fam14-B0 | done (verified 41444/41444 RESULT, 3 runs) | 4845265694 | 0 |
-| B1 | 2 | 3 | 11 | 3 | 41444 | 82888 | tender/k8-fam14-B1 | pending | | |
+| B1 | 2 | 3 | 11 | 3 | 41444 | 82888 | tender/k8-fam14-B1 | done (verified 41444/41444 RESULT, 3 runs) | 5403592228 | 0 |
 
 ## Result A (search-checked, NOT a proof)
 All 38630 depth-3 chunks of (3 keys, 2 bits, budget 12) verified complete across A0–A11 (union of pushed logs per range, each chunk
 with a RESULT line), total ≈ 1.32e10 nodes, FOUND = 0: no SL family with ≤ 12 classes contains the outputs of the 3-key 2-bit
 sorter (relative to fam.cpp's search space and pruning, see README). Consistent with proved SortFamBound 3 2 12; search gives 13.
+
+## Result B (search-checked, NOT a proof)
+All 82888 depth-3 chunks of (2 keys, 3 bits, budget 11) verified complete across B0–B1, ≈ 1.02e10 nodes, FOUND = 0: no SL family
+with ≤ 11 classes contains the outputs of the 2-key 3-bit sorter (relative to fam.cpp). Search-checked SortFamBound 2 3 12
+(proved: 10 by 4w−2; 12 = kernel-proved two-key 4w on main). All 14 tenders archived.
