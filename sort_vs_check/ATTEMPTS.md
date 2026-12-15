@@ -701,3 +701,9 @@ SAT (dropsat.py) for a drop<=3 4-key 1-bit family is out of reach (K=25 weak bou
   - `Theta.theta0_eight` (Cell33ThetaO.lean:484) covers every type of first top output. The XOR type is `theta0_xor_eight`; the paper argument is EIGHT.md section 9, refereed.
   - Further narrowing: `L8Rest` follows from the open `L8Rest1` (THETA1 only, Cell33EightRest.lean:52).
   - `widthStep_three_eight_of_rest1 : ThinMaskedOpen3 → L8Rest1 → WidthStep 3 8` (:115).
+- THETA1 is impossible (`Theta.not_AO`, Cell33EightRest.lean:66).
+  - If a top t0 is read only by the AND and the OR output, then at points where the other two tops differ no member depends on t0 (induction over the derivation). But the median output equals t0 there.
+  - Hence `L8Rest1` holds vacuously (`l8Rest1`, :108), and **`L8Theta` is a theorem** (`l8Theta`, :173).
+  - `widthStep_three_eight_of_thin : ThinMaskedOpen3 → WidthStep 3 8` (:176) and `strictSeparation_three_all_of_thin` (:181).
+  - B2 separation for n = 3 at every width ≥ 2 now depends only on `ThinMaskedOpen3`.
+  - The earlier `theta1` (7 kills, Cell33ThetaJ.lean) is consistent with this; its case is simply empty.

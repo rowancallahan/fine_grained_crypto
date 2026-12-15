@@ -60,6 +60,53 @@ theorem rest_of_rest1 (H : L8Rest1) : L8Rest := by
   · push Not at hao
     exact theta0_eight T hH hao ho
 
+/-- **THETA1 is impossible.** If a top `t0` is read only by the AND and the OR output, then at points
+where the other two tops differ no member sees `t0` (AND is `0`, OR is `1` there), but the median
+output equals `t0` at such points. -/
+theorem not_AO {m : ℕ} (T : Tc m) {t0 : Fin m} (ht0 : t0 ∈ T.Tt) (hao : AO T t0) : False := by
+  obtain ⟨s1, s2, h01, h02, h12, hTt⟩ := triple T.hT ht0
+  have claim : ∀ j, j < T.n → ∀ z : Fin m → Bool, z s1 = true → z s2 = false →
+      T.g j (upd t0 false z) = T.g j (upd t0 true z) := by
+    intro j
+    induction j using Nat.strong_induction_on with
+    | _ j ih =>
+      intro hj z h1 h2
+      by_cases hA : j = T.iA
+      · subst hA
+        rw [T.hiA.2, hTt, thrOn_three h01 h02 h12, thrOn_three h01 h02 h12]
+        simp [upd_ne h01.symm, upd_ne h02.symm, h1, h2]
+      by_cases hO : j = T.iO
+      · subst hO
+        rw [T.hiO.2, hTt, thrOn_three h01 h02 h12, thrOn_three h01 h02 h12]
+        simp [upd_ne h01.symm, upd_ne h02.symm, h1, h2]
+      have wire : ∀ W, (W = T.U j ∨ W = T.V j) → (Triv W ∨ ∃ k < j, W = T.g k) →
+          W (upd t0 false z) = W (upd t0 true z) := by
+        intro W hWm hW
+        rcases hW with (⟨b, rfl⟩ | ⟨p, b, hp⟩) | ⟨k, hk, rfl⟩
+        · rfl
+        · by_cases hpt : p = t0
+          · subst hpt
+            exfalso
+            have hrd : Rd T.toCx p j := by
+              refine ⟨hj, b, ?_⟩
+              rcases hWm with rfl | rfl
+              · exact Or.inl (by rw [hp]; rfl)
+              · exact Or.inr (by rw [hp]; rfl)
+            rcases (hao j).1 hrd with e | e
+            · exact hA e
+            · exact hO e
+          · rw [hp]; simp [upd_ne hpt]
+        · exact ih k hk (lt_trans hk hj) z h1 h2
+      rw [T.gate j hj]
+      simp only
+      rw [wire (T.U j) (Or.inl rfl) (T.wU j hj), wire (T.V j) (Or.inr rfl) (T.wV j hj)]
+  have := claim T.iM T.hiM.1 (fun p => decide (p = s1)) (by simp) (by simp [Ne.symm h12])
+  rw [T.hiM.2, hTt, thrOn_three h01 h02 h12, thrOn_three h01 h02 h12] at this
+  simp [upd_ne h01.symm, upd_ne h02.symm, Ne.symm h12] at this
+
+/-- `L8Rest1` holds vacuously. -/
+theorem l8Rest1 : L8Rest1 := fun _ T _ ⟨_, ht0, hao⟩ => (not_AO T ht0 hao).elim
+
 end Theta
 
 /-- `L8Rest` gives `L8Theta`. -/
@@ -121,5 +168,18 @@ every width `≥ 2`. -/
 theorem strictSeparation_three_all_of_rest1 (H1 : ThinMaskedOpen3) (H2 : Theta.L8Rest1) (k : ℕ) :
     StrictSeparation 3 (2 + k) :=
   strictSeparation_three_all_of_rest H1 (Theta.rest_of_rest1 H2) k
+
+/-- `L8Theta` is a theorem. -/
+theorem l8Theta : L8Theta := l8Theta_of_rest (Theta.rest_of_rest1 Theta.l8Rest1)
+
+/-- **Conditional** (open: `ThinMaskedOpen3` only): a bit layer costs `8` for three keys. -/
+theorem widthStep_three_eight_of_thin (H1 : ThinMaskedOpen3) : WidthStep 3 8 :=
+  widthStep_three_eight_of H1 l8Theta
+
+/-- **Conditional** (open: `ThinMaskedOpen3` only): strict separation for three keys at every width
+`≥ 2`. -/
+theorem strictSeparation_three_all_of_thin (H1 : ThinMaskedOpen3) (k : ℕ) :
+    StrictSeparation 3 (2 + k) :=
+  strictSeparation_three_all_of H1 l8Theta k
 
 end SortVsCheck
