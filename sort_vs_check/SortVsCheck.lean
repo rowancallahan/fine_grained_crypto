@@ -39,6 +39,7 @@ public import SortVsCheck.Cell33
 public import SortVsCheck.Cell33L7
 public import SortVsCheck.Cell33Theta
 public import SortVsCheck.Cell33Eight
+public import SortVsCheck.KeyStep
 public import SortVsCheck.CheckerTwo
 public import SortVsCheck.Open
 public import SortVsCheck.Lift
