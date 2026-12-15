@@ -25,8 +25,8 @@ Done by a literature-review agent. Claims are from the sources as cited. The age
 - Sergeev, "Complexity of basic boolean operators for digital circuit design", arXiv:2603.24319, 2026 (read).
   - No nontrivial B2 lower bound is known for comparison or max/min.
   - Upper bounds: CMP ≤ 4n − 3, MAX ≤ 6n − 3, min+max ≤ 7n − 3.
-- Gegenschatz, 2026: a Lean pattern for gate elimination.
-- Carmosino, Dang, Jackman, arXiv:2602.17942.
+- Gegenschatz, "Two of Schnorr's gate elimination bounds, machine-checked in Lean 4", 2026 (alphaXiv; read status not recorded by the agent): a Lean pattern for gate elimination.
+- Carmosino, Dang, Jackman, arXiv:2602.17942, 2026 (read status not recorded by the agent).
   - U2 simplification is not confluent because of inverter pushing. This supports counting functions (M), not gates.
 
 ## Ideas, ranked
