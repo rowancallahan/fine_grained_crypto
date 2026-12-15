@@ -1,0 +1,10 @@
+t= 1 gates k= 0 UNSAT 0.0
+t= 1 gates k= 1 UNSAT 0.0
+t= 1 gates k= 2 UNSAT 0.0
+t= 1 gates k= 3 UNSAT 0.0
+t= 1 gates k= 4 UNSAT 0.0
+t= 1 gates k= 5 UNSAT 0.2
+t= 1 gates k= 6 UNSAT 5.2
+t= 1 gates k= 10 SAT 0.9
+t= 1 gates k= 8 SAT 1.2
+t= 1 gates k= 9 SAT 1.6
