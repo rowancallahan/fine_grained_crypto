@@ -1,0 +1,2 @@
+03:12:58 pair w=1 s=0 UNSAT
+03:12:58 pair w=1 s=1 UNSAT
