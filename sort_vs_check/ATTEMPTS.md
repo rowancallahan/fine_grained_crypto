@@ -656,3 +656,11 @@ Task: bit-by-bit key removal x = x_{k,j} := 0 with the prefix of key k already 0
 - Fails: 3 is attained by real 3-key sorters at w = 1, 2, 3 (`data/perbit/PERBIT.md`). So D4 and D5 cannot both be atom deaths.
   The dead-reader consumer merge brings the worst pool cases only to 4. The total NF drop with merges is ≥ 5 in every pool case.
 - Not a statement change: these are new side lemmas.
+- Plugged into k8's interface (`Nand/PerBitKill.lean`), all proved:
+  - `nandBitKill_three : NandBitKill (fun _ _ => 3) 0`, for every n ≥ 2 (≥ 3 keys) and every w.
+  - `nandFamBound_three_bits`: adding a key costs 3w.
+  - `nand_sorter_perbit`: every NAND sorter with n ≥ 2, w ≥ 1 has ≥ 3nw − w − 1 gates. The old general bound was 2nw + n − 3. At (4,8): 87 vs 71.
+- `three_deaths` hypothesis changed (same commit series, before anyone used it).
+  - Old: every x-flip changes some member.
+  - New: one point with x = 1, mo = 0 where some wire other than x changes. This is weaker, so the lemma is stronger.
+  - Why: easier to discharge from IsSort (bit j of the second output key at the point "key 0 zero, other keys all ones").

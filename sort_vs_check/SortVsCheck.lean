@@ -94,3 +94,4 @@ public import SortVsCheck.Nand.Cell48
 public import SortVsCheck.Nand.BitKill
 public import SortVsCheck.Nand.PerBitM
 public import SortVsCheck.Nand.PerBit
+public import SortVsCheck.Nand.PerBitKill
