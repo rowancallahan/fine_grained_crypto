@@ -1,6 +1,7 @@
 """Check common one-bit projections of optimal four-input residuals."""
 import argparse
-from itertools import combinations
+from collections import Counter
+from itertools import combinations, product
 from pathlib import Path
 import sys
 
@@ -11,7 +12,7 @@ from pysat.solvers import Solver
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "six"))
 from residual import inputs, one_bit_families, solve, three_outputs
 
-from five import exact_common_freshness
+from five import common_bounds, exact_common_freshness
 
 
 def omit_pair(word, budget):
@@ -117,13 +118,13 @@ def check_joint_six(solver_name):
     print(f"Joint projection: {len(feasible)} feasible families per orientation, no overlap.")
 
 
-def check_freshness():
+def check_freshness(slots):
     """Unit-check both directions of the freshness constraints on fixed tables."""
     atoms = [*inputs(3), 0, 0, 0, 0]
     family = list(one_bit_families()[0])
     extras = [word for word in range(2, 256, 2) if word not in family + atoms]
     for count in (6, 7, 8):
-        gates = (family + extras[:count - 6] + [family[0], 0, atoms[0]])[:9]
+        gates = (family + extras[:count - 6] + [family[0], 0, atoms[0], 0])[:slots]
         words = atoms + gates
         pool = IDPool()
         cnf = CNF()
@@ -141,10 +142,29 @@ def check_freshness():
         with Solver(name="cadical195", bootstrap_with=cnf) as solver:
             assert solver.solve(assumptions=expected)
             assert all(not solver.solve(assumptions=[-lit]) for lit in expected)
-        cnf.extend(CardEnc.equals(fresh, bound=7, vpool=pool).clauses)
-        with Solver(name="cadical195", bootstrap_with=cnf) as solver:
-            assert solver.solve() == (count == 7)
-    print("Exact-seven unit check: rejected 6 and 8, accepted 7, and forced every freshness flag.")
+        for target in (6, 7, 8):
+            test = cnf.copy()
+            test.extend(CardEnc.equals(fresh, bound=target, vpool=pool).clauses)
+            with Solver(name="cadical195", bootstrap_with=test) as solver:
+                assert solver.solve() == (count == target)
+    print(f"Checked exact cardinality and every freshness flag on {slots} fixed slots.")
+
+
+def check_size12_partition():
+    patterns = {flags for flags in product("FN", repeat=10) if 6 <= flags.count("F") <= 8}
+    full_cubes = set()
+    for count in (6, 7, 8):
+        for nonfresh in combinations(range(1, 11), 10 - count):
+            assert common_bounds(12, False, count, nonfresh, None) == (count, count)
+            flags = tuple("N" if slot in nonfresh else "F" for slot in range(1, 11))
+            assert flags not in full_cubes
+            full_cubes.add(flags)
+    assert full_cubes == patterns
+    prefixes = Counter("".join(flags[:3]) for flags in patterns)
+    assert len(prefixes) == 8
+    for prefix in prefixes:
+        assert common_bounds(12, False, None, None, prefix) == (6, 8)
+    print(f"Size twelve: {len(full_cubes)} disjoint full cubes; prefix counts {sorted(prefixes.items())}.")
 
 
 if __name__ == "__main__":
@@ -156,7 +176,9 @@ if __name__ == "__main__":
     a, b, _ = inputs(3)
     check_joint_six(args.solver)
     if args.check_freshness:
-        check_freshness()
+        check_freshness(9)
+        check_freshness(10)
+        check_size12_partition()
     if args.omit_budget is not None:
         for word in (a & b, a | b):
             omit_pair(word, args.omit_budget)

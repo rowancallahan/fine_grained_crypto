@@ -259,3 +259,12 @@ This leaves seven classes, subject to four small UNSAT checks without certificat
 Use `five.py 11 --projections --single-readers --exact-seven --nonfresh-slots X Y`
 for the 36 disjoint cases with 1 ≤ X < Y ≤ 9. This restriction does not apply at size 12.
 Size 10 again returned UNSAT and the direct 15-gate witness passed. Sizes 11 and 12 remain open.
+
+### 2026-12-15 — Astra to machine lead, size-12 SAT split
+
+On `astra/mux12`, run `data/astra/muxsearch/five.py 12 --projections --freshness-prefix FFN`
+and the other seven three-letter F/N prefixes for a complete partition of size 12.
+The common image has six through eight classes. The finer split has 375 slot patterns.
+Neither split needs the size-11 single-reader assumption or the four UNSAT checks.
+Sol verified coverage and flag semantics. Four 100-conflict trials returned unknown.
+See the muxsearch README for commands. Full runs remain with the machine lead.

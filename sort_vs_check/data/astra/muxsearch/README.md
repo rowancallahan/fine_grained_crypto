@@ -123,3 +123,28 @@ python3 -B data/astra/muxsearch/five.py 11 --projections --single-readers \
 ```
 
 The positive control is a direct 15-gate construction including `q,r`. Its tail gate uses the complement of the existing `r` wire, so it does not need a separate guard slot. The fixed-table freshness check rejects common images of size six and eight, accepts seven, and checks both polarities of each flag. The size-ten rerun returned UNSAT at 29,655 conflicts. No size-11 or size-12 search was rerun here. The joint incompatibility still relies on four small solver UNSAT results, alongside the finite family enumeration, and this checkpoint did not produce proof certificates for those results.
+
+## Complete size-12 split
+
+At size 12, the same two restrictions lose at least four classes in total. Under `B=0` the two fixed high outputs and a first low-logic reader collapse. The remaining control still affects the residual, so its first reader supplies at least one more loss when fixed to zero. Hence the common image can have at most eight classes. The one-bit sorter supplies the lower bound of six. These counts use neither the size-11 unique-reader premise nor the size-11 six-family incompatibility.
+
+There are ten slots after `q,r`. Select six, seven, or eight common classes with `--common-size`. Use `--nonfresh-slots` to specify all four, three, or two nonfresh slots respectively. The resulting full partition has 210, 120, and 45 disjoint cubes, for 375 in total. The SAT encoding uses the same biconditional freshness flags as at size 11. A satisfying model is checked directly against the prescribed count and slot pattern.
+
+For a coarser split, `--freshness-prefix` specifies the initial slots, with `F` for fresh and `N` for nonfresh. Without `--common-size`, it retains the entire common-size range from six through eight. All eight three-character prefixes give a disjoint exhaustive partition, with 8–91 full slot patterns per prefix. Pattern counts are not predictions of solver run time. The prefix may also be combined with a selected common size, and infeasible prefix/count combinations are rejected.
+
+From `sort_vs_check`:
+
+```sh
+# Run with Python-SAT installed as above.
+python3 -B data/astra/muxsearch/compat.py --check-freshness
+
+python3 -B data/astra/muxsearch/five.py 12 --projections --common-size 6 \
+  --nonfresh-slots 1 2 3 4 --budget 100
+python3 -B data/astra/muxsearch/five.py 12 --projections --common-size 7 \
+  --freshness-prefix NF --budget 100
+python3 -B data/astra/muxsearch/five.py 12 --projections --common-size 8 \
+  --nonfresh-slots 1 2 --budget 100
+python3 -B data/astra/muxsearch/five.py 12 --projections --freshness-prefix FFN --budget 100
+```
+
+The validation checks each fixed-table freshness flag and exact count, enumerates all 375 full patterns, and independently checks the eight-prefix partition. All four size-12 smoke calls returned unknown at the stated budget. They provide no SAT or UNSAT result for size 12.

@@ -73,8 +73,45 @@ def exact_common_freshness(cnf, pool, values):
     return fresh
 
 
+def common_bounds(size, exact_seven, common_size, nonfresh_slots, freshness_prefix):
+    """Validate the common-projection split and give its class count interval."""
+    if exact_seven and size != 11:
+        raise ValueError("--exact-seven is specific to size eleven.")
+    if common_size is not None and (size != 12 or common_size not in (6, 7, 8)):
+        raise ValueError("--common-size selects 6, 7, or 8 classes at size twelve.")
+    if freshness_prefix is not None and size != 12:
+        raise ValueError("--freshness-prefix is specific to size twelve.")
+
+    count = 7 if exact_seven else common_size
+    slots = size - 2
+    if nonfresh_slots is not None:
+        if (
+            count is None
+            or len(nonfresh_slots) != slots - count
+            or len(set(nonfresh_slots)) != len(nonfresh_slots)
+            or any(not 1 <= slot <= slots for slot in nonfresh_slots)
+        ):
+            raise ValueError("Specify every nonfresh slot exactly once for a selected class count.")
+    if freshness_prefix is not None:
+        if nonfresh_slots is not None:
+            raise ValueError("Choose either a full slot cube or a prefix.")
+        if not 1 <= len(freshness_prefix) <= slots or any(
+            flag not in "FN" for flag in freshness_prefix
+        ):
+            raise ValueError("The prefix must contain 1–10 F or N characters.")
+        lower, upper = (6, 8) if count is None else (count, count)
+        forced = freshness_prefix.count("F")
+        if forced > upper or forced + slots - len(freshness_prefix) < lower:
+            raise ValueError("The prefix cannot realize the selected class count.")
+        return lower, upper
+    if count is not None:
+        return count, count
+    return None
+
+
 def encode(size, projections, single_readers, six_families,
-           exact_seven=False, nonfresh_slots=None):
+           exact_seven=False, nonfresh_slots=None, common_size=None, freshness_prefix=None):
+    bounds = common_bounds(size, exact_seven, common_size, nonfresh_slots, freshness_prefix)
     atoms, fixed, outputs = columns()
     pool = IDPool()
     cnf = CNF()
@@ -208,14 +245,20 @@ def encode(size, projections, single_readers, six_families,
             cnf.append([-seven, *clause])
         cnf.append(choices)
 
-    if exact_seven:
-        if size != 11:
-            raise ValueError("The exact-seven consequence is specific to size eleven.")
+    if bounds is not None:
+        lower, upper = bounds
         fresh = exact_common_freshness(cnf, pool, values)
-        cnf.extend(CardEnc.equals(fresh, bound=7, vpool=pool).clauses)
+        if lower == upper:
+            cnf.extend(CardEnc.equals(fresh, bound=lower, vpool=pool).clauses)
+        else:
+            cnf.extend(CardEnc.atleast(fresh, bound=lower, vpool=pool).clauses)
+            cnf.extend(CardEnc.atmost(fresh, bound=upper, vpool=pool).clauses)
         if nonfresh_slots is not None:
             for slot, is_fresh in enumerate(fresh, 1):
                 cnf.append([-is_fresh if slot in nonfresh_slots else is_fresh])
+        if freshness_prefix is not None:
+            for flag, is_fresh in zip(freshness_prefix, fresh):
+                cnf.append([is_fresh if flag == "F" else -is_fresh])
 
     return cnf, values
 
@@ -228,8 +271,12 @@ def main():
     parser.add_argument("--six-families", action="store_true")
     parser.add_argument("--positive-control", action="store_true")
     parser.add_argument("--exact-seven", action="store_true")
-    parser.add_argument("--nonfresh-slots", type=int, nargs=2, metavar=("FIRST", "SECOND"),
-                        help="cube on the two nonfresh slots, numbered 1–9 after q and r")
+    parser.add_argument("--common-size", type=int, choices=(6, 7, 8),
+                        help="select a common-projection class count at size twelve")
+    parser.add_argument("--nonfresh-slots", type=int, nargs="+", metavar="SLOT",
+                        help="specify all nonfresh slots, numbered after q and r")
+    parser.add_argument("--freshness-prefix", metavar="FN",
+                        help="at size twelve, fix the initial slots (F=fresh, N=nonfresh)")
     parser.add_argument("--budget", type=int, default=50000)
     args = parser.parse_args()
     if args.size < 10:
@@ -238,15 +285,14 @@ def main():
         parser.error("The single-reader consequence is derived only at size eleven.")
     if args.positive_control and args.size != 15:
         parser.error("The positive control has size fifteen.")
-    if args.exact_seven and args.size != 11:
-        parser.error("The exact-seven consequence is specific to size eleven.")
-    if args.nonfresh_slots is not None and (
-        not args.exact_seven or len(set(args.nonfresh_slots)) != 2
-        or any(not 1 <= slot <= 9 for slot in args.nonfresh_slots)
-    ):
-        parser.error("Choose two distinct slots in 1–9 with --exact-seven.")
+    try:
+        bounds = common_bounds(args.size, args.exact_seven, args.common_size,
+                               args.nonfresh_slots, args.freshness_prefix)
+    except ValueError as exc:
+        parser.error(str(exc))
     cnf, values = encode(args.size, args.projections, args.single_readers,
-                         args.six_families, args.exact_seven, args.nonfresh_slots)
+                         args.six_families, args.exact_seven, args.nonfresh_slots,
+                         args.common_size, args.freshness_prefix)
     assumptions = []
     if args.positive_control:
         for column, bits in zip(values, positive_control()):
@@ -266,7 +312,7 @@ def main():
             atoms, fixed, outputs = columns()
             assert words[:7] == atoms + fixed
             assert set(outputs) <= set(words)
-            if args.exact_seven:
+            if bounds is not None:
                 seen = {word & 255 for word in words[:7]}
                 nonfresh = set()
                 for slot, word in enumerate(words[7:], 1):
@@ -274,9 +320,13 @@ def main():
                     if projected in seen:
                         nonfresh.add(slot)
                     seen.add(projected)
-                assert len(nonfresh) == 2
+                lower, upper = bounds
+                assert lower <= args.size - 2 - len(nonfresh) <= upper
                 if args.nonfresh_slots is not None:
                     assert nonfresh == set(args.nonfresh_slots)
+                if args.freshness_prefix is not None:
+                    assert all((slot in nonfresh) == (flag == "N")
+                               for slot, flag in enumerate(args.freshness_prefix, 1))
             for gate, value in enumerate(words[7:], 7):
                 assert any(value in (a & b, a & ~b, ~a & b, a ^ b, a | b)
                            for a, b in combinations(words[:gate], 2))
