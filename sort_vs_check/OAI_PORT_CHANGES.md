@@ -20,3 +20,6 @@ Compiled with -DautoImplicit=false (as in reference lakefile; scratch lakefile.t
 
 Note: full `lake build` OOMs here (lake process ~12GB, shared 15GB limit), so modules were compiled in dependency order with
 `lean -DautoImplicit=false -o X.olean -i X.ilean` via scratchpad/drv.py using the same LEAN_PATH as `lake env` (no lake traces written).
+
+## Build note (lead)
+`lake build OAI` / `lake build OAIExt` cannot run in this container: lake (v4.37.0-rc2) itself grows past 12 GB and is OOM-killed (not the lean processes). The port is verified by compiling every file with `lean -DautoImplicit=false -o …` in dependency order against this project's Mathlib (310/310 OK), then `OAIExt/DistinctCircuit.lean` and `OAIExt/Discharge.lean` the same way (`lake env lean -DautoImplicit=false -o .lake/build/lib/lean/OAIExt/X.olean -i … OAIExt/X.lean`). `#print axioms` of `OAI…manyList_full`, `OAIExt.distinct_lower_bound`, `SortVsCheck.distinctLowerBound_holds`, `SortVsCheck.sort_check_ratio_unbounded_proved`, `SortVsCheck.sorter_lower_proved`: `[propext, Classical.choice, Quot.sound]`. The main `lake build` (SortVsCheck, which does not import OAI/OAIExt) is unaffected.
