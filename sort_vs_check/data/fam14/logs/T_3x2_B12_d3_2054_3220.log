@@ -888,3 +888,8 @@ chunk 2940 RESULT n=3 w=2 B=12 nodes=530542 found=0 best=-1 splitcount=38630 tim
 chunk 2941 RESULT n=3 w=2 B=12 nodes=527874 found=0 best=-1 splitcount=38630 time=7.91s
 chunk 2942 RESULT n=3 w=2 B=12 nodes=508064 found=0 best=-1 splitcount=38630 time=7.84s
 chunk 2943 RESULT n=3 w=2 B=12 nodes=452962 found=0 best=-1 splitcount=38630 time=6.51s
+chunk 2945 RESULT n=3 w=2 B=12 nodes=369033 found=0 best=-1 splitcount=38630 time=4.76s
+chunk 2947 RESULT n=3 w=2 B=12 nodes=406352 found=0 best=-1 splitcount=38630 time=4.27s
+chunk 2946 RESULT n=3 w=2 B=12 nodes=394918 found=0 best=-1 splitcount=38630 time=5.47s
+chunk 2944 RESULT n=3 w=2 B=12 nodes=886388 found=0 best=-1 splitcount=38630 time=9.84s
+chunk 2949 RESULT n=3 w=2 B=12 nodes=331611 found=0 best=-1 splitcount=38630 time=4.16s
