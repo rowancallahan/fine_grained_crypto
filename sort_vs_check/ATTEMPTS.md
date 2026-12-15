@@ -689,3 +689,11 @@ Adaptive-key framework added (Nand/AdaptKey.lean).
 - PROVED: `l8Theta_of_rest : L8Rest → L8Theta` (Cell33EightRest.lean:49), so `widthStep_three_eight_of_rest : ThinMaskedOpen3 → L8Rest → WidthStep 3 8`.
 - Statement change (narrowing, not weakening). The open `L8Theta` is now implied by the strictly smaller open index-level `L8Rest` (Cell33EightRest.lean:28), which covers only THETA1 and THETA0 with a non-AND/OR first output. Nothing previously proved changes.
 - Still open for WidthStep 3 8: `ThinMaskedOpen3` and `L8Rest`.
+### NAND inverter case: merge classification (data/nand/inverter/inv1..4.py, an4p.py, *_live.py) — no forced statement found
+All real circuits (an4 corpus, (4,1),(4,2),(4,3),(5,2),(5,3); 92/232/348/80/105 instance (circuit,key,bit)) are inverter-case,
+have >= 5 deaths (>= 6 at (5,3)), total drop >= 5/5/8/6/10. Merges: roots = groups whose members are not explained by equal
+input images; a root group contains a consumer of a dead-to-1 wire (NAND(dead,y) -> not y) in 80-100% of cases, but only
+~35% (4,1) / ~0.5% (4,2),(4,3) / 0% (5,x) of instances have all such consumers merged: "not y is already a member" is NOT
+forced. Abstract family S = {not y, c = NAND(x,y), mo = NAND(c,c), d = NAND(x, not y)} meets every hypothesis of
+three_deaths/four_or_inverter (witness x=1,y=0, wire d) with drop exactly 3, so any proof needs sorter semantics beyond PerBit.
+SAT (dropsat.py) for a drop<=3 4-key 1-bit family is out of reach (K=25 weak bound already 84 s). ce2/ce3 restricted to live gates: drop 6-10, ce3 minimum 7 (3-4 deaths).

@@ -1,0 +1,5 @@
+min2 n=2 K=6 deaths<=5:UNSAT(0s) deaths<=7:UNSAT(0s) deaths<=8:UNSAT(0s) deaths<=9:UNSAT(0s) deaths<=10:UNSAT(0s) deaths<=12:UNSAT(0s) deaths<=14:UNSAT(0s)
+min2 n=2 K=7 deaths<=5:UNSAT(0s) deaths<=7:UNSAT(0s) deaths<=8:UNSAT(0s) deaths<=9:UNSAT(0s) deaths<=10:UNSAT(0s) deaths<=12:UNSAT(0s) deaths<=14:UNSAT(0s)
+min2 n=2 K=8 deaths<=5:UNSAT(0s) deaths<=7:UNSAT(0s) deaths<=8:UNSAT(0s) deaths<=9:UNSAT(0s) deaths<=10:UNSAT(0s) deaths<=12:UNSAT(0s) deaths<=14:UNSAT(0s)
+min2 n=2 K=9 deaths<=5:UNSAT(1s) deaths<=7:UNSAT(1s) deaths<=8:UNSAT(1s) deaths<=9:UNSAT(1s) deaths<=10:UNSAT(1s) deaths<=12:UNSAT(1s) deaths<=14:UNSAT(1s)
+min2 n=2 K=10 deaths<=5:UNSAT(2s) deaths<=7:UNSAT(5s) deaths<=8:UNSAT(5s) deaths<=9:UNSAT(5s) deaths<=10:UNSAT(5s) deaths<=12:UNSAT(5s) deaths<=14:UNSAT(5s)
