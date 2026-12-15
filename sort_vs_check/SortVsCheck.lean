@@ -61,3 +61,6 @@ public import SortVsCheck.PhiBase
 public import SortVsCheck.PhiSepBase
 public import SortVsCheck.PhiK2Small
 public import SortVsCheck.PhiWidth
+public import SortVsCheck.Nand.Basis
+public import SortVsCheck.Nand.Transfer
+public import SortVsCheck.Nand.Checker
