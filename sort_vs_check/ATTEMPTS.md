@@ -506,3 +506,16 @@ restriction instance of phi_restrict_abs). CONDITIONAL on open `PhiKer3`: `phiBo
 FAILED: slope-4 base by peeling one bit pair — kernel is exactly 3 on opt_2_2, sa_2_3_b (Φ drops only 3; restricted family not optimal).
 NEW: `strictSeparation_of_phi2_only` — StrictSeparation n w for all n ≥ 4, w ≥ 2, conditional ONLY on `PhiLemmaK2 3`
 (uses the proved 2w base; PhiBase2 no longer needed).
+
+## Rank measure D, layer axis (lead/two-key, 2026-12-15)
+
+- PROVED (PhiLayerOut.lean): `layer_drop` — every n-key sorter family's D-drop (D = dim span(1,inputs,S) − (m+1)) under any layer
+  restriction Z(j,c) is ≥ n−1 (output set alone, explicit 2n−1 independent kernel witnesses); `dDrop_mono` (subfamily ≤ family),
+  `dBound_layers`: D ≥ (n−1)w. This is WEAKER than the proved class bound 2nw+n−3 (and than N ≥ nw); it is recorded as the first
+  circuit-independent step in the rank measure, not as a size improvement.
+- Numeric: best-layer D-drop = 4n−6 exactly (n=2..4) on 273+ circuits and under annealing; single layers as low as 1/3/10.
+- Refuted routes to K_layer (∃ layer with D-drop ≥ 4n−6−K): averaging (circular), forced functions (only the output span is shared by
+  all circuits), second-derivative tests (certify ≤ what S already contains). Needed: a circuit-dependent multiplicative-complexity
+  bound of ≈ 3n−5 independent AND classes per layer beyond the outputs.
+- New upper bounds (Lean, decide +kernel): sort(2,4) ≤ 24 (`NewUpper.sort24`), sort(3,3) ≤ 50 (`NewUpper.sort33`); annealed (unformalised):
+  two keys 7w−4 for w = 3..6, (3,4) ≤ 72.
