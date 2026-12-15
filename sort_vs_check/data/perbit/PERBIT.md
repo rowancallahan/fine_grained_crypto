@@ -56,3 +56,5 @@ Bit-by-bit with atom deaths alone gives 3 per bit (3w per key), which is tight. 
   - The tight fixed-key cases are the opposite: t reads x, plus one other reader.
 - Candidate lemma: if t does not read x directly, at least 5 die. Unproved.
   t_j reads ≤ 2 inputs, so at each bit at most 2 keys are bad. With n+1 > 2w keys, some key is good at every bit (pigeonhole). In general this is open.
+- Candidate REFUTED (cand.py, cand.txt). Inverter-shaped output with t NOT reading x still gives only 3 atom deaths in 11 cases (w=1, e.g. sat1_13 key 0) and 149 cases (w=2, e.g. comp_w2_m1_010212/plain key 2 bit 1).
+  So "t does not read x" is not the right criterion. The best key's ≥ 5 is not explained by this.

@@ -1,0 +1,6 @@
+w 1 (t reads x, atom deaths): [((False, 3), 11), ((False, 4), 1005), ((False, 5), 10459), ((False, 6), 25484), ((True, 3), 653), ((True, 4), 4772), ((True, 5), 8190), ((True, 6), 3813)]
+   ex {(True, 4): ('machine/_3_1_anneal_bit_loose', 2, 0), (True, 3): ('machine/_3_1_batcher+andmin', 2, 0), (False, 4): ('sat1_11', 2, 0), (False, 3): ('sat1_13', 0, 0)}
+w 2 (t reads x, atom deaths): [((False, 3), 149), ((False, 4), 208), ((False, 5), 274), ((False, 6), 10444), ((True, 3), 106), ((True, 4), 449), ((True, 5), 569), ((True, 6), 611)]
+   ex {(True, 4): ('machine/_3_2_anneal_bit_loose', 2, 0), (True, 3): ('machine/_3_2_anneal_key_loose', 2, 0), (False, 4): ('comp_w2_m0_010212/raw', 2, 0), (False, 3): ('comp_w2_m1_010212/plain', 2, 1)}
+w 3 (t reads x, atom deaths): [((False, 5), 10), ((False, 6), 5793), ((True, 3), 1), ((True, 4), 14), ((True, 5), 232), ((True, 6), 622)]
+   ex {(True, 4): ('machine/_3_3_anneal_bit_loose', 2, 0), (True, 3): ('machine/_3_3_anneal_layer_loose', 2, 0)}
