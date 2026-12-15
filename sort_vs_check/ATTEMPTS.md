@@ -438,3 +438,12 @@ restriction instance of phi_restrict_abs). CONDITIONAL on open `PhiKer3`: `phiBo
 FAILED: slope-4 base by peeling one bit pair — kernel is exactly 3 on opt_2_2, sa_2_3_b (Φ drops only 3; restricted family not optimal).
 NEW: `strictSeparation_of_phi2_only` — StrictSeparation n w for all n ≥ 4, w ≥ 2, conditional ONLY on `PhiLemmaK2 3`
 (uses the proved 2w base; PhiBase2 no longer needed).
+
+### PhiLemmaK2 3 is FALSE (PhiK2Small.lean) → width-thresholded restatement (PhiWidth.lean)
+PROVED `not_phiLemmaK2_three` / `not_phiLemmaK2_of_le (K ≤ 3)`: 3 keys, w = 1 family
+a01=x0⊕x1, a02=x0⊕x2, gg=a01∧a02, mj=gg⊕x0 (MAJ3), par=a01⊕x2, an=mj∧par, orr=mj∨par has rlSide = 0 for
+every key and side (gg is the only non-output non-affine class and survives any single-variable fixing).
+Stored families gave 2 at (3,1): stored data were not adversarial. So `strictSeparation_of_phi2_only`,
+`sorter_ratio_of_phi2`, `strictSeparation_of_phi*_three` are VACUOUS.
+Restated: OPEN `PhiLemmaK2W K w0` (lemma for w ≥ w0). CONDITIONAL: `strictSeparation_of_phiW` (n ≥ 4, w ≥ max 2 w0),
+`sorter_ratio_of_phiW` (9/8, n ≥ 8, w ≥ max 3 w0). Whether gadgets of this type break it for every w is being tested.

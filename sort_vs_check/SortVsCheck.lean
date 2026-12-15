@@ -60,3 +60,4 @@ public import SortVsCheck.PhiDual
 public import SortVsCheck.PhiBase
 public import SortVsCheck.PhiSepBase
 public import SortVsCheck.PhiK2Small
+public import SortVsCheck.PhiWidth
