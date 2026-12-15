@@ -1,0 +1,21 @@
+# A width bound for dependent non-output classes
+
+At control zero the projection sorts the three w-bit words a, b, c. At one it outputs min(a,b), max(a,b), c. A straight-line derivation needs at least **w distinct nontrivial control-dependent classes outside the output classes**. The argument permits raw-control readers and requires no tightness or mask assumption.
+
+Normalize each class modulo complement and work in a topological derivation with one gate per nontrivial class. Constants and literals are free, and signs are absorbed by gate tables. Restrict low assignments to a=b≥c. For each wire consider its ordered pair of values at control zero and one. The min and max output pairs at bit j are respectively (c_j,a_j) and (a_j,c_j). The median pair is always diagonal, (a_j,a_j). A normalized representative might complement both entries, which preserves all the counts below.
+
+Walk the derivation in topological order. For each branch retain the pairs of earlier dependent non-output classes and the bit pair (a_j,c_j) once the first min or max output at position j has appeared. Distinct positions have distinct min/max output classes, as seen by varying diagonal assignments. Earlier min and max pairs are recovered from their retained bit pairs. An earlier median, an independent wire, and a free low literal all have diagonal pairs on this domain. Their values need not be recorded. The raw control has the known pair (0,1).
+
+Thus each parent of the current gate either has a fixed pair on the branch or ranges over diagonal pairs. If both parents range over diagonal pairs, the output is diagonal and has at most two possible pairs. If one parent is fixed, the other has at most two possible pairs, with the same upper bound. Branch on the pair at every dependent non-output gate and at the first min or max gate of each bit position. At the latter gate the pair determines the bit pair. Earlier median and independent gates need no branching because their pairs remain diagonal. A subsequent min or max at an already recorded position likewise adds no branch.
+
+With k dependent non-output classes, the walk has at most 2^(k+w) leaves. Every complete branch determines all bit pairs and hence the full low assignment. There are (4^w+2^w)/2 ordered pairs a≥c, including equality. Consequently 2^k≥(2^w+1)/2>2^(w−1), which implies k≥w. Including the equal-key rows makes the last inequality strict and gives k≥w instead of k≥w−1. In particular low width three already forces at least three such classes.
+
+Under exact one-class loss, AstraTight preserves the other classes outside the unique reader as distinct nontrivial zero-slice classes. The width bound strengthens the necessary structure of a tight family. Forcing another zero-slice loss or exceeding the target absolute size remains open.
+
+## Counting only gates that can introduce a new bit
+
+Call a wire active on this domain if its pair differs across the two controls for at least one assignment with a=b≥c. The stronger conclusion counts only active non-output gates with exactly one active parent. The control itself is active and its pair is known. Inactive wires have diagonal pairs everywhere on this domain, even if they depend on the control elsewhere.
+
+In the walk, skip every inactive non-output. For any active gate at least one parent must be active. When both are active their pairs are already known on the branch, so the gate pair is determined for free. When just one is active the other contributes at most one bit. The first min or max gate at each position is active by choosing a and c differing there. Let m count the first min or max gates with exactly one active parent, and k' count active non-output gates with exactly one active parent. The same leaf count gives k'+m ≥ 2w. In particular k' ≥ w, with one extra required for every position whose first min or max gate has two active parents.
+
+In an exact one-loss derivation the unique raw reader is active because the outputs change on this domain. It is one of the counted non-output gates by the diagonal argument in L1.md. Thus at least w−1 of these gates survive as distinct nontrivial classes at control zero. This is a constraint on the surviving sorter and does not yet show that it is oversized.
