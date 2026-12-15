@@ -1,0 +1,7 @@
+# O2 — An invariant AND partner can disable only on equal keys
+
+`lastTop_invariant_and_partner_disabled_eq` assumes that the signed AND partner is invariant under whole-key permutations on the all-zero-top slice. If two low keys differ, swap the smaller key into the singled position. The permuted row still has all tops zero and contains a larger key. The enabling theorem then forces the signed partner to be true on the permuted row. Invariance forces it to be true on the original row as well. Thus a disabled row has equal low keys.
+
+Partner invariance is an explicit hypothesis. The symmetry of the sorted output does not establish invariance of a circuit wire. This argument also leaves open whether the partner can disable on an equal-key row, and does not resolve the general tight residual.
+
+`lastTop_and_partner_disabled_dichotomy` drops the invariance assumption. Either there is a disabled zero-top row with a strictly smaller key whose swap into the singled position enables the partner, or every disabled zero-top row has equal keys. In the second branch, flipping any one low coordinate of any disabled row creates an unequal pair while keeping every top zero, so the flipped row must be enabled. Thus if a disabled row exists in the second branch, it witnesses essential dependence on every low input coordinate. The first branch gives a concrete failure of key-permutation invariance for the partner.

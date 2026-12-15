@@ -1,0 +1,9 @@
+# O2 — Rigidity in the B+1 residual
+
+`SortVsCheck/AstraTight.lean` proves that when the double-zero residual has `B+1` classes, fixing the third top bit to zero leaves exactly `B`. The compact family obtained by dropping all three fixed coordinates also has exactly `B`. The last top affects a nontrivial wire by `two_data`, so the masking dichotomy applies. The two-loss alternative contradicts the previous-width lower bound.
+
+For the singleton, take the masking reader `g` supplied by `Mask.Masked`. Its zero restriction is either trivial or merges with a nontrivial wire independent of the top bit. That independent wire is outside the class of `g`, since `g` depends on the top bit and independence is invariant under complement. Therefore `{norm g}` meets the hypotheses of `drop_set_tight`. Every other nontrivial class restricts to a nontrivial class, with no collision between any two distinct classes outside the singleton. This allows a collision between `g` and its independent representative.
+
+The remaining gap is to exclude this rigid masked configuration using the residual sorter's outputs. This pass supplies no second death or collision outside the singleton, and does not rule out a masked reader whose zero restriction is a literal or merges with an independent nontrivial wire.
+
+The maximum-rank low output bits give `w+1` distinct nontrivial classes on the last-top-zero slice, witnessed by zero and single-set-bit inputs across different keys. On the last-top-one slice each output is the corresponding input literal of the unique winning key. `twoTopZeroW_lastTopOne_loss` applies `drop_set` to all of these classes simultaneously. This conclusion holds without assuming `N = B+1` and uses no lower bound for sorting three keys on the one slice. It does not rule out the rigid zero-slice case.

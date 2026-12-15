@@ -1,0 +1,7 @@
+# O2 — The last-top AND mask needs a nonliteral partner
+
+`maxLowResidual_changes_of_nonmax` proves that raising the singled key's top bit changes some maximum-rank low output whenever that key was strictly below another key with all tops zero. The one slice outputs the singled key, while the zero-slice maximum has strictly larger value. `lastTop_mask_transmits_of_nonmax` transfers the difference through `Mask.Thru`. Consequently `lastTop_and_partner_enabled` requires the signed AND partner to be true on every such row.
+
+For low width at least two, `maxLowResidual_changes_at_coordinate` gives a row for each input coordinate and each prescribed value. Choose a nonsingled key that does not own the prescribed coordinate and give it all-one low bits. Leave another low coordinate of the singled key zero. The key with all-one lows is then strictly above the singled key once the tops are zeroed. Hence a literal partner must transmit at both values, which an AND-type gate cannot do. `twoTopZeroW_and_mask_no_literal` applies this to every nontrivial wire of the double-zero residual. This argument needs no class-count assumption.
+
+The remaining AND case has a nontrivial partner that is enabled on every strict nonmaximum row. The XOR case does not impose this enabling condition because both columns of its gate transmit the top bit. In fact `IsoMaskXorH1.thru_of_xorType` makes `Mask.Thru` automatic for an XOR-type gate with an independent partner. The tight (`B+1`) case remains open.
