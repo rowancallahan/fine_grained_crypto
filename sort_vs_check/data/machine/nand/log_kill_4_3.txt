@@ -4,3 +4,8 @@
 03:57:03 (4,3) sorter 155 -> 129
 03:57:28 (4,3) anneal_bit_tight: size 128 kill 12
 03:57:52 (4,3) anneal_bit_loose: size 128 kill 12
+03:58:17 (4,3) anneal_key_tight: size 128 kill 50
+03:58:41 (4,3) anneal_key_loose: size 128 kill 50
+03:59:06 (4,3) anneal_layer_tight: size 129 kill 61
+03:59:30 (4,3) anneal_layer_loose: size 129 kill 61
+03:59:30 (4,3) kill done

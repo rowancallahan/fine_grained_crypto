@@ -115,12 +115,17 @@ def max_kill(c, n, w, axes=AXES):
     return {ax: tb[ax]['sem'][0] for ax in axes}
 
 
+def max_plain(c, n, w, axes=AXES):
+    tb = NT.Kill(c, n, w).table(axes, ('plain',))
+    return {ax: tb[ax]['plain'][0] for ax in axes}
+
+
 def job_mask(n, w):
     """masking of the best annealed sorter (size) with k masks, greedy over random candidates"""
     rng = random.Random(5)
     c0 = NT.nand_cleanup(Circ.from_json(json.load(open(f'{OUT}/circ_sort_{n}_{w}_anneal_size.json'))))
     base = max_kill(c0, n, w)
-    out = {'n': n, 'w': w, 'base_size': c0.size, 'base_kill': base, 'rows': []}
+    out = {'n': n, 'w': w, 'base_size': c0.size, 'base_kill': base, 'base_plain': max_plain(c0, n, w), 'rows': []}
     ncand = 25
     for k in (1, 2, 4, 8):
         for mode in ('random', 'greedy'):
@@ -129,16 +134,16 @@ def job_mask(n, w):
                 best = None
                 for t in range(1 if mode == 'random' else ncand):
                     d = NT.mask_circuit(cur, 1, rng)
-                    mk = max_kill(d, n, w)
+                    mk = max_plain(d, n, w)
                     score = sum(mk.values())
                     if best is None or score < best[0]: best = (score, d, mk)
                 cur = best[1]
             verify(cur, 'sort', n, w)
             mk = max_kill(cur, n, w)
             row = {'k': k, 'mode': mode, 'size': cur.size, 'overhead': cur.size - c0.size, 'kill': mk,
-                   'plain': {ax: NT.Kill(cur, n, w).table((ax,), ('plain',))[ax]['plain'][0] for ax in AXES}}
+                   'plain': max_plain(cur, n, w)}
             out['rows'].append(row)
-            log(f'mask ({n},{w}) k={k} {mode}: size {cur.size} kill {mk}')
+            log(f'mask ({n},{w}) k={k} {mode}: size {cur.size} sem {mk} plain {row["plain"]}')
     json.dump(out, open(f'{OUT}/mask_{n}_{w}.json', 'w'))
 
 
