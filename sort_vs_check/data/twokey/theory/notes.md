@@ -239,3 +239,26 @@ members (direct readers), and (b) the next non-affine member f2 in E has inputs 
  So for "kills >= 6 at w>=3" one would have to force TWO deaths outside K when |K| = 4: the annealed minimiser realises them as (const, merge); the natural ones as merges.  The hypotheses that force one
  const death are SL1/SL2 (A or O read in E, or an active-AND reader read in E); a second forced merge would come from SL3 applied to the SECOND non-affine member.  Not proved.
  Note the 2-bit obstruction: at w = 2 the 8 families with slack exactly 1 are N=10 and kills = N - 5 (counting bound), so any proof of AM-0' must use w >= 3 (a lower bit beyond the first must be available).
+
+## 13. The remaining gap in cofactor form (A,O direct; thin doubly masked; second output bits)  (scripts: m1test.py, dump.py, ls_slack.py)
+**Facts about the second output bits (paper, exact).**  m_1 = (mu, a1, b1, mu), M_1 = (nu, b1, a1, nu) on (x,y) = 00,01,10,11 with mu = a1&b1, nu = a1|b1: they are functions of
+(x,y,a1,b1) ONLY (the first low bit of the min of two keys is a1&b1 when the tops tie, whatever the deeper bits are).  So image(m_1) = a1&b1 and image(M_1) = a1|b1: the two top outputs of the LOWER layer.
+Checked (m1test.py, 104 families w=3,4): m_1 and M_1 are never in K and never die, and neither a1&b1 nor a1|b1 is a member of S (they appear only as the images).  So "m_1 or M_1 dies" is FALSE:
+the 4th/5th class of S|Z that is new is exactly the pair (a1&b1, a1|b1).  Hence the forced extra death cannot be m_1/M_1 themselves.
+**Why the literals a1,b1 cause a death at 2-bit keys but not at w >= 3 (data + paper).**  In every tight 2-bit thin doubly masked circuit (dump.py on hunts2/w2_z0_B5_XPQM_s10) the masks are literals,
+X = x^a1, Y = y^b1, the first non-affine E-member is f1 = X&Y with cofactors (a1&b1, ., ., .) i.e. image(f1) = h1&h2 = a1&b1 = mu = image(m_1): the output m_1 = b1^(...) then MERGES with f1
+(m_1 dies, the extra death; the XPQN circuit analogously merges g12 with g8).  So at w=1 the literal masks make image(f1) = h1&h2 coincide with image(m_1) = a1&b1 -- a merge, not a literal image;
+the earlier "literal-image" kind of 2-bit minimal circuits is the same phenomenon seen through g = b1 ^ (reader).  For w >= 3 masks can be any top-free wire (a2^b2, deeper chains,...), image(f1) = h1&h2 != mu in general,
+the coincidence is no longer forced and the observed extra deaths are of SL2/SL3 type: in the annealed w=3 minimiser (hunts3 seed11) the extras g14 = g13 & g6 and g15 = g14 ^ g12 both read the constant-image reader
+g6 = x^y (class x^y is a reader whose image under Z is constant 0): second-order deaths by SL2, not by cofactors of m_1.
+**Candidate claims and their status.**
+ (G1) at the top layer m_1 or M_1 dies: FALSE (104/104 survive).
+ (G2) the first non-affine member f1 of E dies (image coincides with an earlier image or trivial): not generally forced; at 2-bit keys it dies exactly when the masks are the literals a1,b1 (image(f1)=mu, section above), data at w >= 3 not
+      separated (dump.py shows f1 surviving in the annealed minimiser).  Open; the paper obstruction is that image(f1) = op(p00,q00) is an arbitrary function of two earlier images.
+ (G3) kills(Z) - |K| >= 1 at 3-bit keys: annealing directly on the SLACK (ls_slack.py, 16 completed runs from ripple/prefix/mux starts, cap 100 s) never went below 2 (ripple 7-5=2, 7-4=3, prefix 8-4=4, mux 10-8=2): no counterexample, but the annealer does
+      not leave the start's basin, so this is weak evidence.
+ (G4) the cofactor identity that WOULD force a merge: if for the first non-affine member f1 = op(p,q) of E one has op(p00,q00) = +-mu-type image of an earlier member, i.e. h1 and h2 are related to a1,b1 (as at 2-bit keys).
+      Forcing it for w >= 3 would require showing that the E-circuit must at some point compute a member whose 00-cofactor is a1&b1 or a1|b1 BEFORE m_1 (so that m_1 dies) -- this is false in the 104 families (a1&b1 is never a member).
+**What the cofactor approach does prove (paper).**  In the gap, S|Z contains the pair (a1&b1, a1|b1) as NEW images of m_1, M_1; S itself contains neither; every E-member is a function of (X,Y,top-free wires), and
+the images of the E-members under Z are the same circuit with (X,Y) := (h1,h2).  So a counterexample to AM-0 in the gap is exactly a masked E-circuit Phi(X,Y,u) = sorter(X^h1, Y^h2, u) whose functional substitution (X,Y) := (h1,h2)
+loses no gate; the n=3 proof's handle (the first top OUTPUT) is absent because A,O are not read, and m_1,M_1 are provably not dying.  No contradiction derived; no counterexample found (3-bit annealing, 118 s caps).
