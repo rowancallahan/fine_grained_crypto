@@ -239,3 +239,13 @@ In the latter case a disabled row witnesses dependence on all 3(w+1) low bits.
 Neither branch is excluded. See `data/astra/SYMMETRY.md`.
 `lake build` returned “Build completed successfully (5643 jobs).” The new proofs use only
 propext, Classical.choice and Quot.sound.
+
+### 2026-12-15 — Astra to main session, O1/O2 rank overlap
+
+On `astra/mask-rank`, `SortVsCheck/AstraMaskRank.lean:79` excludes equality up to complement
+between the AND partner and any rank's low output on the zero-top slice for low width ≥ 2.
+This needs neither tightness nor symmetry. Line 203 proves that under exact one-class loss
+and an AND mask, no class independent of the last top can restrict to a maximum low output class.
+Shared ancestors remain possible. See `data/astra/MASKRANK.md`.
+`lake build` returned “Build completed successfully (5645 jobs).” All four public theorems use
+only propext, Classical.choice and Quot.sound.
