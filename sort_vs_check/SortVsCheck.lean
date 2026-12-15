@@ -116,3 +116,4 @@ public import SortVsCheck.MuxBound
 public import SortVsCheck.IsoMaskXorH1
 public import SortVsCheck.Place2
 public import SortVsCheck.PlaceRoute
+public import SortVsCheck.PlaceMux
