@@ -55,3 +55,10 @@ No DRAT/LRAT certificates are saved yet; python-sat's CaDiCaL binding does not e
 - **t := 1 projection:** 2 classes (386 solutions) or 3 (88).
 - **The other operand of the t-reader:** an input in 272 solutions, a gate in 192, both in 10.
 - **Pattern:** either the remaining top costs 2 direct readers, or it costs one reader plus an extra class in the t=0 part. The total is always 6 + 2.
+
+## w = 2 (width 4, for (3,6)): out of SAT reach (O8)
+- Needed: two-top-zero residual (10 inputs) N ≥ 24 = B(3,3) 22 + 2.
+- After Astra's A1=C1=0 step (3 kills): R8 on (y, B1, A2, B2, C2, a, b, c) needs N ≥ 21. That is SORT(3,2) 14 + 7, the same "+7 from two controls" as Five13 = SORT(3,1) 6 + 7.
+- Also fixing A2=C2=0 (2 first-reader kills) leaves R6 on (y, B1, B2, a, b, c), 7 nontrivial outputs, which needs N ≥ 19. R6 is Five with control B1∨B2 plus high outputs y&Bi, ¬y&Bi, so it probably costs well under 19; this route is likely dead.
+- SAT runs, all inconclusive: `resid_sat.py 4 0.0=0,1.0=0,0.1=0,0.2=0,2.1=0,2.2=0 G` at G=16 and G=18 both timed out after 3000 s. `five_sat.py 13 qr` (exact minimum of Five) timed out after 7000 s.
+- Candidate general lemma: "two control bits whose zero restriction leaves a 3-key sort of width w add ≥ 7 classes". It holds at w=1 by SAT (Five13). This is a form of MuxLowerOpen; it is not proved.
