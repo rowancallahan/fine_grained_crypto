@@ -24,6 +24,8 @@ public import SortVsCheck.CheckerExact
 public import SortVsCheck.Layered
 public import SortVsCheck.Tiny.SorterUpper
 public import SortVsCheck.Tiny.UpperCircuits
+public import SortVsCheck.Tiny.NewUpper
+public import SortVsCheck.Tiny.NewUpper33
 public import SortVsCheck.Tiny.AverageId
 public import SortVsCheck.Tiny.Lifting
 public import SortVsCheck.Tiny.Check22
