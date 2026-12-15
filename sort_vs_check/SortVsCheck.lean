@@ -75,3 +75,4 @@ public import SortVsCheck.PhiLayerOut
 public import SortVsCheck.PhiK2Small
 public import SortVsCheck.PhiWidth
 public import SortVsCheck.Nand.TwoKeyNand
+public import SortVsCheck.Tagging

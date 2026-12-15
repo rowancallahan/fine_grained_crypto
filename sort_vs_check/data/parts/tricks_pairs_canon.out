@@ -1,0 +1,110 @@
+sort31(SmallCases) size 6 Uall 6 Uadj 4 nonadj_only 2 shared 2 none 0 sum_priv 4
+   pair 12 {'A': 2, 'amin': 2, 'amax': 2, 'priv': 0}
+   pair 13 {'A': 4, 'amin': 2, 'amax': 2, 'priv': 2, 'dead_in_adj': 2}
+   pair 23 {'A': 2, 'amin': 2, 'amax': 2, 'priv': 2}
+sort41(SmallCases) size 10 Uall 10 Uadj 6 nonadj_only 4 shared 6 none 0 sum_priv 4
+   pair 12 {'A': 2, 'amin': 2, 'amax': 2, 'priv': 0}
+   pair 13 {'A': 2, 'amin': 2, 'amax': 2, 'priv': 2, 'dead_in_adj': 2}
+   pair 14 {'A': 6, 'amin': 2, 'amax': 2, 'priv': 0, 'dead_in_adj': 0}
+   pair 23 {'A': 2, 'amin': 2, 'amax': 2, 'priv': 0}
+   pair 24 {'A': 2, 'amin': 2, 'amax': 2, 'priv': 2, 'dead_in_adj': 2}
+   pair 34 {'A': 2, 'amin': 2, 'amax': 2, 'priv': 0}
+net5_9 (w=1,18) size 18 Uall 18 Uadj 8 nonadj_only 10 shared 12 none 0 sum_priv 6
+   pair 12 {'A': 2, 'amin': 2, 'amax': 2, 'priv': 2}
+   pair 13 {'A': 4, 'amin': 2, 'amax': 2, 'priv': 0, 'dead_in_adj': 2}
+   pair 14 {'A': 8, 'amin': 2, 'amax': 2, 'priv': 0, 'dead_in_adj': 6}
+   pair 15 {'A': 10, 'amin': 2, 'amax': 2, 'priv': 0, 'dead_in_adj': 8}
+   pair 23 {'A': 2, 'amin': 2, 'amax': 2, 'priv': 0}
+   pair 24 {'A': 4, 'amin': 2, 'amax': 2, 'priv': 0, 'dead_in_adj': 2}
+   pair 25 {'A': 6, 'amin': 2, 'amax': 2, 'priv': 0, 'dead_in_adj': 4}
+   pair 34 {'A': 2, 'amin': 2, 'amax': 2, 'priv': 0}
+   pair 35 {'A': 4, 'amin': 2, 'amax': 2, 'priv': 2, 'dead_in_adj': 2}
+   pair 45 {'A': 2, 'amin': 2, 'amax': 2, 'priv': 2}
+machine sort_2_2 size 9 Uall 9 Uadj 9 nonadj_only 0 shared 0 none 0 sum_priv 9
+   pair 12 {'A': 9, 'amin': 9, 'amax': 9, 'priv': 9}
+machine sort_2_3 size 17 Uall 17 Uadj 17 nonadj_only 0 shared 0 none 0 sum_priv 17
+   pair 12 {'A': 17, 'amin': 17, 'amax': 17, 'priv': 17}
+machine sort_2_4 size 24 Uall 24 Uadj 24 nonadj_only 0 shared 0 none 0 sum_priv 24
+   pair 12 {'A': 24, 'amin': 24, 'amax': 24, 'priv': 24}
+machine sort_3_1 size 6 Uall 6 Uadj 4 nonadj_only 2 shared 2 none 0 sum_priv 4
+   pair 12 {'A': 2, 'amin': 2, 'amax': 2, 'priv': 2}
+   pair 13 {'A': 4, 'amin': 2, 'amax': 2, 'priv': 2, 'dead_in_adj': 2}
+   pair 23 {'A': 2, 'amin': 2, 'amax': 2, 'priv': 0}
+machine sort_3_2 size 27 Uall 27 Uadj 19 nonadj_only 8 shared 11 none 0 sum_priv 16
+   pair 12 {'A': 11, 'amin': 11, 'amax': 11, 'priv': 8}
+   pair 13 {'A': 19, 'amin': 9, 'amax': 11, 'priv': 8, 'dead_in_adj': 8}
+   pair 23 {'A': 9, 'amin': 9, 'amax': 9, 'priv': 0}
+machine sort_3_3 size 51 Uall 51 Uadj 36 nonadj_only 15 shared 21 none 0 sum_priv 30
+   pair 12 {'A': 17, 'amin': 17, 'amax': 17, 'priv': 15}
+   pair 13 {'A': 34, 'amin': 19, 'amax': 21, 'priv': 15, 'dead_in_adj': 15}
+   pair 23 {'A': 21, 'amin': 21, 'amax': 21, 'priv': 0}
+machine sort_3_4 size 72 Uall 72 Uadj 51 nonadj_only 21 shared 30 none 0 sum_priv 42
+   pair 12 {'A': 24, 'amin': 24, 'amax': 24, 'priv': 21}
+   pair 13 {'A': 48, 'amin': 27, 'amax': 30, 'priv': 21, 'dead_in_adj': 21}
+   pair 23 {'A': 30, 'amin': 30, 'amax': 30, 'priv': 0}
+machine sort_4_1 size 10 Uall 10 Uadj 6 nonadj_only 4 shared 6 none 0 sum_priv 4
+   pair 12 {'A': 2, 'amin': 2, 'amax': 2, 'priv': 2}
+   pair 13 {'A': 4, 'amin': 2, 'amax': 2, 'priv': 0, 'dead_in_adj': 2}
+   pair 14 {'A': 6, 'amin': 2, 'amax': 2, 'priv': 0, 'dead_in_adj': 4}
+   pair 23 {'A': 2, 'amin': 2, 'amax': 2, 'priv': 0}
+   pair 24 {'A': 4, 'amin': 2, 'amax': 2, 'priv': 0, 'dead_in_adj': 2}
+   pair 34 {'A': 2, 'amin': 2, 'amax': 2, 'priv': 2}
+machine sort_4_2 size 45 Uall 45 Uadj 29 nonadj_only 16 shared 30 none 0 sum_priv 15
+   pair 12 {'A': 11, 'amin': 11, 'amax': 11, 'priv': 8}
+   pair 13 {'A': 21, 'amin': 11, 'amax': 12, 'priv': 0, 'dead_in_adj': 8}
+   pair 14 {'A': 29, 'amin': 9, 'amax': 12, 'priv': 0, 'dead_in_adj': 16}
+   pair 23 {'A': 11, 'amin': 11, 'amax': 11, 'priv': 0}
+   pair 24 {'A': 19, 'amin': 9, 'amax': 11, 'priv': 0, 'dead_in_adj': 8}
+   pair 34 {'A': 9, 'amin': 9, 'amax': 9, 'priv': 7}
+machine sort_4_3 size 85 Uall 85 Uadj 55 nonadj_only 30 shared 57 none 0 sum_priv 28
+   pair 12 {'A': 17, 'amin': 17, 'amax': 17, 'priv': 15}
+   pair 13 {'A': 34, 'amin': 19, 'amax': 21, 'priv': 0, 'dead_in_adj': 15}
+   pair 14 {'A': 55, 'amin': 19, 'amax': 25, 'priv': 0, 'dead_in_adj': 30}
+   pair 23 {'A': 21, 'amin': 21, 'amax': 21, 'priv': 0}
+   pair 24 {'A': 42, 'amin': 21, 'amax': 25, 'priv': 0, 'dead_in_adj': 15}
+   pair 34 {'A': 21, 'amin': 21, 'amax': 21, 'priv': 13}
+machine sort_4_4 size 120 Uall 120 Uadj 78 nonadj_only 42 shared 81 none 0 sum_priv 39
+   pair 12 {'A': 24, 'amin': 24, 'amax': 24, 'priv': 21}
+   pair 13 {'A': 48, 'amin': 27, 'amax': 30, 'priv': 0, 'dead_in_adj': 21}
+   pair 14 {'A': 78, 'amin': 27, 'amax': 36, 'priv': 0, 'dead_in_adj': 42}
+   pair 23 {'A': 30, 'amin': 30, 'amax': 30, 'priv': 0}
+   pair 24 {'A': 60, 'amin': 30, 'amax': 36, 'priv': 0, 'dead_in_adj': 21}
+   pair 34 {'A': 30, 'amin': 30, 'amax': 30, 'priv': 18}
+machine sort_5_1 size 16 Uall 16 Uadj 12 nonadj_only 4 shared 14 none 0 sum_priv 2
+   pair 12 {'A': 3, 'amin': 3, 'amax': 3, 'priv': 2}
+   pair 13 {'A': 5, 'amin': 3, 'amax': 4, 'priv': 0, 'dead_in_adj': 1}
+   pair 14 {'A': 5, 'amin': 3, 'amax': 5, 'priv': 0, 'dead_in_adj': 1}
+   pair 15 {'A': 8, 'amin': 3, 'amax': 4, 'priv': 0, 'dead_in_adj': 3}
+   pair 23 {'A': 3, 'amin': 3, 'amax': 3, 'priv': 0}
+   pair 24 {'A': 5, 'amin': 3, 'amax': 5, 'priv': 0, 'dead_in_adj': 1}
+   pair 25 {'A': 7, 'amin': 3, 'amax': 4, 'priv': 0, 'dead_in_adj': 2}
+   pair 34 {'A': 3, 'amin': 3, 'amax': 3, 'priv': 0}
+   pair 35 {'A': 5, 'amin': 3, 'amax': 4, 'priv': 0, 'dead_in_adj': 1}
+   pair 45 {'A': 3, 'amin': 3, 'amax': 3, 'priv': 0}
+machine sort_5_2 size 68 Uall 68 Uadj 56 nonadj_only 12 shared 62 none 0 sum_priv 6
+   pair 12 {'A': 17, 'amin': 17, 'amax': 17, 'priv': 6}
+   pair 13 {'A': 25, 'amin': 17, 'amax': 20, 'priv': 0, 'dead_in_adj': 3}
+   pair 14 {'A': 27, 'amin': 17, 'amax': 23, 'priv': 0, 'dead_in_adj': 3}
+   pair 15 {'A': 38, 'amin': 17, 'amax': 20, 'priv': 0, 'dead_in_adj': 9}
+   pair 23 {'A': 17, 'amin': 17, 'amax': 17, 'priv': 0}
+   pair 24 {'A': 25, 'amin': 17, 'amax': 23, 'priv': 0, 'dead_in_adj': 3}
+   pair 25 {'A': 33, 'amin': 17, 'amax': 20, 'priv': 0, 'dead_in_adj': 6}
+   pair 34 {'A': 17, 'amin': 17, 'amax': 17, 'priv': 0}
+   pair 35 {'A': 25, 'amin': 17, 'amax': 20, 'priv': 0, 'dead_in_adj': 3}
+   pair 45 {'A': 17, 'amin': 17, 'amax': 17, 'priv': 0}
+machine sort_6_1 size 22 Uall 20 Uadj 14 nonadj_only 6 shared 18 none 2 sum_priv 2
+   pair 12 {'A': 3, 'amin': 3, 'amax': 3, 'priv': 2}
+   pair 13 {'A': 5, 'amin': 3, 'amax': 4, 'priv': 0, 'dead_in_adj': 1}
+   pair 14 {'A': 5, 'amin': 3, 'amax': 5, 'priv': 0, 'dead_in_adj': 1}
+   pair 15 {'A': 8, 'amin': 3, 'amax': 4, 'priv': 0, 'dead_in_adj': 3}
+   pair 16 {'A': 6, 'amin': 2, 'amax': 4, 'priv': 0, 'dead_in_adj': 2}
+   pair 23 {'A': 3, 'amin': 3, 'amax': 3, 'priv': 0}
+   pair 24 {'A': 5, 'amin': 3, 'amax': 5, 'priv': 0, 'dead_in_adj': 1}
+   pair 25 {'A': 7, 'amin': 3, 'amax': 4, 'priv': 0, 'dead_in_adj': 2}
+   pair 26 {'A': 6, 'amin': 2, 'amax': 4, 'priv': 0, 'dead_in_adj': 2}
+   pair 34 {'A': 3, 'amin': 3, 'amax': 3, 'priv': 0}
+   pair 35 {'A': 5, 'amin': 3, 'amax': 4, 'priv': 0, 'dead_in_adj': 1}
+   pair 36 {'A': 4, 'amin': 2, 'amax': 4, 'priv': 0, 'dead_in_adj': 1}
+   pair 45 {'A': 3, 'amin': 3, 'amax': 3, 'priv': 0}
+   pair 46 {'A': 4, 'amin': 2, 'amax': 4, 'priv': 0, 'dead_in_adj': 1}
+   pair 56 {'A': 2, 'amin': 2, 'amax': 2, 'priv': 0}
