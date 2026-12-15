@@ -3,6 +3,8 @@
 Circuits over B2 (all 2-input gates), size = number of gates. Inputs: `n` keys of `w` bits.
 Build: `lake build` (expect success with four `sorry` warnings, listed under "Open").
 
+**Open proof tasks for outside help:** [`ASTRA_TASKS.md`](ASTRA_TASKS.md).
+
 ## Long-term goals (in order)
 
 The end goal is a proved gap between sorting and checking that grows with the input, as groundwork
