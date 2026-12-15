@@ -48,3 +48,20 @@ Next: a search for a full family (local search on 3-key, w = 2 B2 sorters) check
 data/isomask_h3/lift_3_3_1_i0.json: mux lift of sorter_3_3_1. It meets every ThinMaskedOpen3 hypothesis
 (XOR mask), and the conclusion fails: the kill is 4 (k1=3, k2=1), not 5. kill(top_0)=657, so NoKill4 fails
 and the corrected Prop ThinMaskedOpen3S (Cell33ThinFix.lean) is untouched.
+
+## Helpers H1/H2 on the corrected statement (ThinMaskedOpen3S)
+- H1 (data/isomask/H1_paper.md, paper only): the conclusion holds when g|t:=0 is constant. Open: g|t:=0 a literal
+  (g = x xor l, the H3 shape) and g|t:=0 merging with a symmetric class. Lean lemmas on helper/isomask-h1
+  (IsoMaskXorH1.lean, built on k8's eb58c30 definitions): XOR masks make Thru vacuous; a failing conclusion forces
+  kills exactly 3 then 1.
+- H2 (data/isomask_h2/): no counterexample. The blockzero sorters have top:=1 kills 7..10, and adding gates never
+  lowers a kill, so they cannot be repaired. Over all 364 stored 3-key families, only isoadv_3_3_{dce,ordinary} sort
+  with all six kills <= 3, and their instances have conclusion kill 10.
+
+## Independent check (data/isomask_h3/indep_check.py, written from the Lean definitions, not thinmask.py)
+- H3 lift (w=3, N S = 1293): IsSort ok; instances i=0,t=3 and i=0,t=6 meet every ThinMaskedOpen3 hypothesis
+  with conclusion kill 4 -> ThinMaskedOpen3 FALSE confirmed. NoKill4 fails (kill_i 657); N S >> 20 = 8*3-4.
+- H4 AND/XOR (w=2, N S 82/83): conclusion kill 21; NoKill4 fails.
+- k8 isolated_example_and/xor (w=2, N S 53/57): conclusion kill 29/30; NoKill4 fails.
+So every known family is excluded from ThinMaskedOpen3S and ThinMaskedSmall, and none violates the old
+conclusion except H3.

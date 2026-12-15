@@ -1,0 +1,6 @@
+IsSort: ok on 512 inputs
+hyps hold: i=0 t=3 kill_i=657 conclusion kill=4 NoKill4=False COUNTEREXAMPLE
+hyps hold: i=0 t=6 kill_i=657 conclusion kill=4 NoKill4=False COUNTEREXAMPLE
+hyps hold: i=1 t=0 kill_i=15 conclusion kill=646 NoKill4=False 
+hyps hold: i=2 t=0 kill_i=13 conclusion kill=648 NoKill4=False 
+N S = 1293 | instances 4
