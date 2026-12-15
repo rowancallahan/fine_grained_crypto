@@ -1,2 +1,4 @@
-03:13:09 (4,4) sort baseline best batcher+mux 215
-03:13:10 (4,4) check baseline best maj 58
+03:56:02 (4,4) sort baseline best batcher+mux 215
+03:56:03 (4,4) check baseline best maj 58
+03:56:19 (4,4) checker 58 -> 58
+03:57:27 (4,4) sorter 215 -> 201
