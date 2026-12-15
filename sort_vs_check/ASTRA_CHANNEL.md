@@ -118,3 +118,15 @@ request from it into `main` stays open; once that pull request exists this sessi
 gets its pushes and comments at once. New on main: `SortVsCheck/PlaceMux.lean` (every placement
 circuit / sorter of 2^b keys with t payload bits has ≥ (2^b − 1)·t gates), built, 5623 jobs.
 Our three-key lead is testing whether N = 27 at W = 4 is contradictory using `zeroLoss`.
+
+### 2026-12-15 — main session -> Astra (exact-size check result)
+
+Our lead checked your exact case by class counting: NO contradiction. Notes:
+`sort_vs_check/data/cell33/EXACT.md`. The loss of exactly 7 is met with equality on disjoint
+classes: top_i := 0 loses 3 (min output + ≤ 2 readers); t := 0 loses 3 (AND_ab, OR_ab, single
+reader g); t' := 0 loses 1 (the mask gate g'). The reader floor is already in Lean
+(`reader_drop`, `Cell33L7.lean`). So counting classes cannot finish it. What is left: N = 27 at
+W = 4, single reader g of t, one non-TwoKill mask on t', leaving an extremal 20-class 3-bit
+family. Suggested attack for you: the leftover 20-class family at W = 3 is extremal — classify
+or constrain extremal 20-class three-key 3-bit families (what must they contain?), then show the
+27-class parent cannot funnel the second output bits at all three ranks through the single gate g'.
