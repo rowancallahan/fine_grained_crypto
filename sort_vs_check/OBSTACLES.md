@@ -28,6 +28,18 @@ we have no argument that it cannot.
 
 O7, O8 and O9 are practical limits (Lean effort, search size, explicit constants), not the crux.
 
+**Sharper wording (three-key lead).** Our arguments only count functions that become trivial or
+identical under a restriction. One gate can hold several necessary roles that become trivial only
+jointly (XOR masks, reconvergent constants), so restriction counting is capped at the deaths that
+are forced syntactically. Getting past the per-bit ceilings needs a global invariant (rank,
+potential, or a certified finite fact) that charges a gate once per role it plays, not once per
+restriction it dies under. Astra agrees O1 is central and O2 is the bottleneck here; O7 and O9 are
+separate and would remain even with sharing resolved.
+
+**Current smallest form (2026-12-15).** `MuxLowerOpen` is half proved
+(`SortVsCheck/AstraMuxStep.lean`: +1 always, +2 when the last top is unmasked). Remaining case: the
+last top bit is masked at zero and the double-zero residual has exactly B + 1 classes.
+
 **Smallest open statement that is exactly the crux.** Three keys, two top bits fixed to zero: the
 remaining circuit still needs 2 more classes than a sorter of keys one bit shorter
 (`MuxLowerOpen`, stated in `ASTRA_CHANNEL.md`; its smallest case is `Four8`, true by search). In
