@@ -1,0 +1,4 @@
+ROUTE n=3 m=1 E1 perms=all free=False s=9: TIMEOUT (120.1s)
+RESULT timeout 9
+ROUTE n=3 m=1 E1 perms=all free=False s=9: TIMEOUT (110.1s)
+RESULT timeout 9
