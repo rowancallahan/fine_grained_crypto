@@ -12,8 +12,8 @@ Designs: Batcher, insertion, odd-even transposition, rank-and-route, bucket, bes
 
 | cell | B2 min (design) | 4w−1 | NAND min (design, size) | 5w−1 |
 |---|---|---|---|---|
-| (4,2) | 16 (bucket) | 7 | 28 (annealed, 66); annealer: see below | 9 |
-| (4,3) | 30 (Batcher) | 11 | 50 (annealed, 128); annealer: see below | 14 |
+| (4,2) | 16 (bucket) | 7 | 28 (annealed, 66); per-key annealer 24 (size 62) | 9 |
+| (4,3) | 30 (Batcher) | 11 | 50 (annealed, 128); per-key annealer 48 (size 122) | 14 |
 | (5,3) | 44 (bucket) | 11 | 75 (bucket, 463) | 14 |
 | (8,3) | 35 (bucket) | 11 | 65 (bucket, 853) | 14 |
 | (8,4) | 63 (Batcher) | 15 | 162 (Batcher, 1279) | 19 |
