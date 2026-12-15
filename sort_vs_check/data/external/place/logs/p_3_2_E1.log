@@ -1,0 +1,11 @@
+  PLACE(3,2) E1 stable s=0: UNSAT (0.1s)
+  PLACE(3,2) E1 stable s=1: UNSAT (0.1s)
+  PLACE(3,2) E1 stable s=2: UNSAT (0.5s)
+  PLACE(3,2) E1 stable s=3: UNSAT (0.5s)
+  PLACE(3,2) E1 stable s=4: UNSAT (0.7s)
+  PLACE(3,2) E1 stable s=5: UNSAT (0.6s)
+  PLACE(3,2) E1 stable s=6: UNSAT (1.0s)
+  PLACE(3,2) E1 stable s=7: UNSAT (2.8s)
+  PLACE(3,2) E1 stable s=8: UNSAT (14.2s)
+  PLACE(3,2) E1 stable s=9: TIMEOUT (120.1s)
+RESULT 3 2 E1 stable none None [[0, "UNSAT", 0.1], [1, "UNSAT", 0.1], [2, "UNSAT", 0.5], [3, "UNSAT", 0.5], [4, "UNSAT", 0.7], [5, "UNSAT", 0.6], [6, "UNSAT", 1.0], [7, "UNSAT", 2.8], [8, "UNSAT", 14.2], [9, "TIMEOUT", 120.1]]
