@@ -1,0 +1,10 @@
+constructed 9-comparator sorting network, 	n=5	size=18	N=18	pairKill=12	(i,j,h,e)=(0, 1, 2, 0)	twostep=12
+constructed two full adders + threshold de	n=5	size=16	N=16	pairKill=8	(i,j,h,e)=(3, 4, 6, 0)	twostep=9
+random5 hist [(14, 1), (15, 6), (16, 11), (17, 16), (18, 6), (19, 7), (20, 10), (21, 3)] min (14, [(0, 2), (3, 4), (2, 4), (1, 4), (1, 2), (1, 3), (0, 3), (2, 3), (0, 1)], (23, (14, (0, 1, 2, 1)), 16))
+9cmp plain	n=5	size=18	N=18	pairKill=12	(i,j,h,e)=(0, 1, 2, 0)	twostep=12
+adder5 style0	n=5	size=19	N=18	pairKill=9	(i,j,h,e)=(0, 1, 6, 0)	twostep=11
+adder5 style1	n=5	size=19	N=18	pairKill=9	(i,j,h,e)=(0, 1, 2, 0)	twostep=11
+adder5 mixed0	n=5	size=19	N=18	pairKill=9	(i,j,h,e)=(0, 1, 2, 0)	twostep=11
+adder5 mixed1	n=5	size=19	N=18	pairKill=9	(i,j,h,e)=(0, 1, 6, 0)	twostep=11
+adder5 mixed2	n=5	size=19	N=18	pairKill=9	(i,j,h,e)=(0, 1, 6, 0)	twostep=11
+adder5 mixed3	n=5	size=19	N=18	pairKill=9	(i,j,h,e)=(0, 1, 6, 0)	twostep=11

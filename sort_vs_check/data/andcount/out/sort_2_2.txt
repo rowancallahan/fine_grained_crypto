@@ -1,0 +1,3 @@
+sort 2 2 1 UNSAT
+sort 2 2 2 UNSAT
+sort 2 2 3 SAT

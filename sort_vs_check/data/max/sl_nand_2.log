@@ -1,0 +1,10 @@
+nand 2 0 UNSAT 0.0
+nand 2 1 UNSAT 0.0
+nand 2 2 UNSAT 0.0
+nand 2 3 UNSAT 0.0
+nand 2 4 UNSAT 0.0
+nand 2 5 UNSAT 0.0
+nand 2 6 UNSAT 0.0
+nand 2 7 UNSAT 0.0
+nand 2 8 UNSAT 0.0
+nand 2 9 SAT 0.0

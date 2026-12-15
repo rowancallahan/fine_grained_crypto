@@ -31,9 +31,13 @@ allowNonModules = true
 [[lean_lib]]
 name = "OAIMin"
 globs = ["OAIMin.+"]
+# Suppress lake's per-import "designed for use with the module system" warning; lake
+# accumulates it across the import graph (multi-GB log, OOM) for these non-`module` files.
 allowNonModules = true
 
 [[lean_lib]]
 name = "OAIExtMin"
 globs = ["OAIExtMin.+"]
+# Suppress lake's per-import "designed for use with the module system" warning; lake
+# accumulates it across the import graph (multi-GB log, OOM) for these non-`module` files.
 allowNonModules = true

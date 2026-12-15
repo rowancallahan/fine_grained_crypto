@@ -1,0 +1,8 @@
+3_2 circ 17 restr 204 inv 1932 atom 0.24 merge 0.42 free 0.33 | restr with a free inverter 0.97 | circuits with 0 merged-inv: 0 | mean r 5.5 D' 33.0 L' 52.3 min slack(D'-r) 13 #restr D'==L' (no dup fns at all): 0
+   smallest 3_2/wd_3_2__net13.s1 35 {'inv': 55, 'inv_atom': 19, 'inv_merge': 5, 'inv_free': 31, 'restr_with_free': 12, 'restr': 12}
+3_3 circ 18 restr 324 inv 4734 atom 0.13 merge 0.46 free 0.41 | restr with a free inverter 0.91 | circuits with 0 merged-inv: 0 | mean r 8.7 D' 78.4 L' 113.8 min slack(D'-r) 44 #restr D'==L' (no dup fns at all): 0
+   smallest 3_3/kk_a33_2 73 {'inv': 95, 'inv_atom': 28, 'inv_merge': 13, 'inv_free': 54, 'restr_with_free': 18, 'restr': 18}
+4_2 circ 26 restr 416 inv 3996 atom 0.21 merge 0.40 free 0.39 | restr with a free inverter 0.97 | circuits with 0 merged-inv: 0 | mean r 7.5 D' 63.8 L' 88.8 min slack(D'-r) 27 #restr D'==L' (no dup fns at all): 0
+   smallest 4_2/wd_4_2__net13.s1 62 {'inv': 88, 'inv_atom': 24, 'inv_merge': 14, 'inv_free': 50, 'restr_with_free': 16, 'restr': 16}
+4_3 circ 25 restr 600 inv 9335 atom 0.13 merge 0.43 free 0.44 | restr with a free inverter 0.93 | circuits with 0 merged-inv: 0 | mean r 11.7 D' 137.9 L' 181.0 min slack(D'-r) 90 #restr D'==L' (no dup fns at all): 0
+   smallest 4_3/mm_anneal_perkey_s1 122 {'inv': 108, 'inv_atom': 35, 'inv_merge': 15, 'inv_free': 58, 'restr_with_free': 24, 'restr': 24}

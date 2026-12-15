@@ -1,0 +1,308 @@
+
+=== n=2  (3n-3=3, 5n-5=5, 6n-6=6) ===
+circuit                            size  |S| | |U_V| (01,23,02,13,03,12) | N(S∘V) | maxPairU minPairU  min∩(01,23) U(01,23) all6
+given_sort_n_2                        9    9 |   3   3   4   6   7   9 |   3   3   4   4   5   5 |   9   3     3   3    9
+lean_sort22                           9    9 |   3   3   4   6   7   9 |   3   3   4   4   5   5 |   9   3     3   3    9
+hist-net+net+net-batcher-l0          14   14 |   6   4   4   6   8   6 |   2   2   2   2   2   2 |  10   8     2   8   10
+hist-net+net+net-batcher-l1          14   14 |   6   4   4   6   8   6 |   2   2   2   2   2   2 |  10   8     2   8   10
+hist-net+net+net-insertion-l0        14   14 |   6   4   4   6   8   6 |   2   2   2   2   2   2 |  10   8     2   8   10
+hist-net+net+net-insertion-l1        14   14 |   6   4   4   6   8   6 |   2   2   2   2   2   2 |  10   8     2   8   10
+net-batcher-ripple                   12   11 |   7   7   5   5  10  10 |   4   4   4   4   4   5 |  11   5     7   7   11
+net-batcher-mux                      12   11 |   7   7   5   5  10  10 |   4   4   4   4   4   5 |  11   5     7   7   11
+net-batcher-mix1                     12   11 |   7   7   5   5  10  10 |   4   4   4   4   4   5 |  11   5     7   7   11
+net-insertion-ripple                 12   11 |   7   7   5   5  10  10 |   4   4   4   4   4   5 |  11   5     7   7   11
+net-insertion-mux                    12   11 |   7   7   5   5  10  10 |   4   4   4   4   4   5 |  11   5     7   7   11
+net-insertion-mix1                   12   11 |   7   7   5   5  10  10 |   4   4   4   4   4   5 |  11   5     7   7   11
+net-bubble-ripple                    12   11 |   7   7   5   5  10  10 |   4   4   4   4   4   5 |  11   5     7   7   11
+net-bubble-mux                       12   11 |   7   7   5   5  10  10 |   4   4   4   4   4   5 |  11   5     7   7   11
+net-bubble-mix0                      12   11 |   7   7   5   5  10  10 |   4   4   4   4   4   5 |  11   5     7   7   11
+net-bubble-mix1                      12   11 |   7   7   5   5  10  10 |   4   4   4   4   4   5 |  11   5     7   7   11
+hist-net+net+add-batcher-l0          15   15 |   6   5   4   7   9   6 |   2   3   2   3   3   2 |  11   8     2   9   11
+hist-net+net+add-batcher-l1          15   15 |   6   5   4   7   9   6 |   2   3   2   3   3   2 |  11   8     2   9   11
+hist-net+net+add-insertion-l0        15   15 |   6   5   4   7   9   6 |   2   3   2   3   3   2 |  11   8     2   9   11
+hist-net+net+add-insertion-l1        15   15 |   6   5   4   7   9   6 |   2   3   2   3   3   2 |  11   8     2   9   11
+hist-net+add+net-batcher-l0          15   15 |   6   4   5   7   9   7 |   2   2   3   3   3   3 |  11   8     2   8   11
+hist-net+add+net-batcher-l1          15   15 |   6   4   5   7   9   7 |   2   2   3   3   3   3 |  11   8     2   8   11
+hist-net+add+net-insertion-l0        15   15 |   6   4   5   7   9   7 |   2   2   3   3   3   3 |  11   8     2   8   11
+hist-net+add+net-insertion-l1        15   15 |   6   4   5   7   9   7 |   2   2   3   3   3   3 |  11   8     2   8   11
+hist-add+net+net-batcher-l0          15   15 |   7   4   5   6   9   6 |   3   2   3   2   3   2 |  11   8     2   9   11
+hist-add+net+net-batcher-l1          15   15 |   7   4   5   6   9   6 |   3   2   3   2   3   2 |  11   8     2   9   11
+hist-add+net+net-insertion-l0        15   15 |   7   4   5   6   9   6 |   3   2   3   2   3   2 |  11   8     2   9   11
+hist-add+net+net-insertion-l1        15   15 |   7   4   5   6   9   6 |   3   2   3   2   3   2 |  11   8     2   9   11
+net-batcher-rippleb                  12   12 |   7   7   6   6  11  12 |   4   4   4   4   4   5 |  12   6     7   7   12
+net-batcher-mix0                     12   12 |   7   7   6   6  11  12 |   4   4   4   4   4   5 |  12   6     7   7   12
+net-insertion-rippleb                12   12 |   7   7   6   6  11  12 |   4   4   4   4   4   5 |  12   6     7   7   12
+net-bubble-rippleb                   12   12 |   7   7   6   6  11  12 |   4   4   4   4   4   5 |  12   6     7   7   12
+hist-net+add+add-batcher-l0          16   16 |   6   5   5   8  10   7 |   2   3   3   3   3   3 |  12   9     2   9   12
+hist-net+add+add-batcher-l1          16   16 |   6   5   5   8  10   7 |   2   3   3   3   3   3 |  12   9     2   9   12
+hist-net+add+add-insertion-l0        16   16 |   6   5   5   8  10   7 |   2   3   3   3   3   3 |  12   9     2   9   12
+hist-net+add+add-insertion-l1        16   16 |   6   5   5   8  10   7 |   2   3   3   3   3   3 |  12   9     2   9   12
+hist-add+net+add-batcher-l0          16   16 |   7   5   5   7  10   6 |   3   3   3   3   3   2 |  12   9     2  10   12
+hist-add+net+add-batcher-l1          16   16 |   7   5   5   7  10   6 |   3   3   3   3   3   2 |  12   9     2  10   12
+hist-add+net+add-insertion-l0        16   16 |   7   5   5   7  10   6 |   3   3   3   3   3   2 |  12   9     2  10   12
+hist-add+net+add-insertion-l1        16   16 |   7   5   5   7  10   6 |   3   3   3   3   3   2 |  12   9     2  10   12
+hist-add+add+net-batcher-l0          16   16 |   7   4   6   7  10   7 |   3   2   3   3   3   3 |  12   9     2   9   12
+hist-add+add+net-batcher-l1          16   16 |   7   4   6   7  10   7 |   3   2   3   3   3   3 |  12   9     2   9   12
+hist-add+add+net-insertion-l0        16   16 |   7   4   6   7  10   7 |   3   2   3   3   3   3 |  12   9     2   9   12
+hist-add+add+net-insertion-l1        16   16 |   7   4   6   7  10   7 |   3   2   3   3   3   3 |  12   9     2   9   12
+net-batcher-direct                   15   13 |   6   7   3   3  11  13 |   4   4   3   3   4   4 |  13   3     6   7   13
+net-insertion-direct                 15   13 |   6   7   3   3  11  13 |   4   4   3   3   4   4 |  13   3     6   7   13
+net-insertion-mix0                   15   13 |   6   7   3   3  11  13 |   4   4   3   3   4   4 |  13   3     6   7   13
+net-bubble-direct                    15   13 |   6   7   3   3  11  13 |   4   4   3   3   4   4 |  13   3     6   7   13
+hist-add+add+add-batcher-l0          17   17 |   7   5   6   8  11   7 |   3   3   3   3   3   3 |  13  10     2  10   13
+hist-add+add+add-batcher-l1          17   17 |   7   5   6   8  11   7 |   3   3   3   3   3   3 |  13  10     2  10   13
+MIN max-pair-union: 9 (given_sort_n_2); MIN all6: 9 (given_sort_n_2); MIN|S|: 9
+pair: min/max intersection over circuits, min union
+  V01|V23  inter min 2 max 7 | union min 3 max 10
+  V01|V02  inter min 0 max 3 | union min 7 max 12
+  V01|V13  inter min 0 max 2 | union min 9 max 13
+  V01|V03  inter min 3 max 7 | union min 7 max 13
+  V01|V12  inter min 3 max 7 | union min 8 max 13
+  V23|V02  inter min 0 max 1 | union min 7 max 12
+  V23|V13  inter min 0 max 3 | union min 8 max 12
+  V23|V03  inter min 3 max 7 | union min 7 max 12
+  V23|V12  inter min 2 max 7 | union min 8 max 13
+  V02|V13  inter min 2 max 6 | union min 3 max 11
+  V02|V03  inter min 3 max 6 | union min 7 max 12
+  V02|V12  inter min 2 max 6 | union min 8 max 13
+  V13|V03  inter min 3 max 6 | union min 9 max 13
+  V13|V12  inter min 3 max 6 | union min 8 max 13
+  V03|V12  inter min 4 max 11 | union min 9 max 13
+N<|U| count: 50 of 50 ; max gap 9
+min triple union 7
+min|U_V| per view {'V01': 3, 'V23': 3, 'V02': 3, 'V13': 3, 'V03': 7, 'V12': 6}
+
+=== n=3  (3n-3=6, 5n-5=10, 6n-6=12) ===
+circuit                            size  |S| | |U_V| (01,23,02,13,03,12) | N(S∘V) | maxPairU minPairU  min∩(01,23) U(01,23) all6
+hist-net+net+net-batcher-l0          30   30 |  12   9  12  15  21  12 |   6   6   6   6   6   6 |  24  18     3  18   24
+hist-net+net+net-batcher-l1          30   30 |  12   9  12  15  21  12 |   6   6   6   6   6   6 |  24  18     3  18   24
+hist-net+net+net-insertion-l0        30   30 |  12   9  12  15  21  12 |   6   6   6   6   6   6 |  24  18     3  18   24
+hist-net+net+net-insertion-l1        30   30 |  12   9  12  15  21  12 |   6   6   6   6   6   6 |  24  18     3  18   24
+hist-net+net+add-batcher-l0          31   31 |  12  10  12  16  22  12 |   6   7   6  10  10   6 |  25  18     3  19   25
+hist-net+net+add-batcher-l1          31   31 |  12  10  12  16  22  12 |   6   7   6  10  10   6 |  25  18     3  19   25
+hist-net+net+add-insertion-l0        31   31 |  12  10  12  16  22  12 |   6   7   6  10  10   6 |  25  18     3  19   25
+hist-net+net+add-insertion-l1        31   31 |  12  10  12  16  22  12 |   6   7   6  10  10   6 |  25  18     3  19   25
+hist-net+add+net-batcher-l0          31   31 |  12   9  13  16  22  13 |   6   6  10  10  10   7 |  25  18     3  18   25
+hist-net+add+net-batcher-l1          31   31 |  12   9  13  16  22  13 |   6   6  10  10  10   7 |  25  18     3  18   25
+hist-net+add+net-insertion-l0        31   31 |  12   9  13  16  22  13 |   6   6  10  10  10   7 |  25  18     3  18   25
+hist-net+add+net-insertion-l1        31   31 |  12   9  13  16  22  13 |   6   6  10  10  10   7 |  25  18     3  18   25
+hist-add+net+net-batcher-l0          31   31 |  13   9  13  15  22  12 |   7   6  10   6  10   6 |  25  18     3  19   25
+hist-add+net+net-batcher-l1          31   31 |  13   9  13  15  22  12 |   7   6  10   6  10   6 |  25  18     3  19   25
+hist-add+net+net-insertion-l0        31   31 |  13   9  13  15  22  12 |   7   6  10   6  10   6 |  25  18     3  19   25
+hist-add+net+net-insertion-l1        31   31 |  13   9  13  15  22  12 |   7   6  10   6  10   6 |  25  18     3  19   25
+hist-net+add+add-batcher-l0          32   32 |  12  10  13  17  23  13 |   6   7  10   7  10   7 |  26  19     3  19   26
+hist-net+add+add-batcher-l1          32   32 |  12  10  13  17  23  13 |   6   7  10   7  10   7 |  26  19     3  19   26
+hist-net+add+add-insertion-l0        32   32 |  12  10  13  17  23  13 |   6   7  10   7  10   7 |  26  19     3  19   26
+hist-net+add+add-insertion-l1        32   32 |  12  10  13  17  23  13 |   6   7  10   7  10   7 |  26  19     3  19   26
+hist-add+net+add-batcher-l0          32   32 |  13  10  13  16  23  12 |   7   7  10  10  10   6 |  26  19     3  20   26
+hist-add+net+add-batcher-l1          32   32 |  13  10  13  16  23  12 |   7   7  10  10  10   6 |  26  19     3  20   26
+hist-add+net+add-insertion-l0        32   32 |  13  10  13  16  23  12 |   7   7  10  10  10   6 |  26  19     3  20   26
+hist-add+net+add-insertion-l1        32   32 |  13  10  13  16  23  12 |   7   7  10  10  10   6 |  26  19     3  20   26
+hist-add+add+net-batcher-l0          32   32 |  13   9  14  16  23  13 |   7   6   7  10  10   7 |  26  19     3  19   26
+hist-add+add+net-batcher-l1          32   32 |  13   9  14  16  23  13 |   7   6   7  10  10   7 |  26  19     3  19   26
+hist-add+add+net-insertion-l0        32   32 |  13   9  14  16  23  13 |   7   6   7  10  10   7 |  26  19     3  19   26
+hist-add+add+net-insertion-l1        32   32 |  13   9  14  16  23  13 |   7   6   7  10  10   7 |  26  19     3  19   26
+given_sort_n_2                       27   27 |  12  12  12  18  24  27 |   9   9  12  12  15  15 |  27  12    12  12   27
+constructed3                         27   27 |  12  12  12  18  24  27 |   9   9  12  12  15  15 |  27  12    12  12   27
+hist-add+add+add-batcher-l0          33   33 |  13  10  14  17  24  13 |   7   7   7   7   7   7 |  27  20     3  20   27
+hist-add+add+add-batcher-l1          33   33 |  13  10  14  17  24  13 |   7   7   7   7   7   7 |  27  20     3  20   27
+net-batcher-ripple                   36   33 |  21  21  15  15  30  30 |  12  12  12  12  12  15 |  33  15    21  21   33
+net-batcher-mux                      36   33 |  21  21  15  15  30  30 |  12  12  12  12  12  15 |  33  15    21  21   33
+net-batcher-mix1                     36   33 |  21  21  15  15  30  30 |  12  12  12  12  12  15 |  33  15    21  21   33
+net-insertion-ripple                 36   33 |  21  21  15  15  30  30 |  12  12  12  12  12  15 |  33  15    21  21   33
+net-insertion-mux                    36   33 |  21  21  15  15  30  30 |  12  12  12  12  12  15 |  33  15    21  21   33
+net-insertion-mix1                   36   33 |  21  21  15  15  30  30 |  12  12  12  12  12  15 |  33  15    21  21   33
+net-bubble-ripple                    36   33 |  21  21  15  15  30  30 |  12  12  12  12  12  15 |  33  15    21  21   33
+net-bubble-mux                       36   33 |  21  21  15  15  30  30 |  12  12  12  12  12  15 |  33  15    21  21   33
+net-bubble-mix0                      36   33 |  21  21  15  15  30  30 |  12  12  12  12  12  15 |  33  15    21  21   33
+net-opt-ripple                       36   33 |  21  21  15  15  30  30 |  12  12  12  12  12  15 |  33  15    21  21   33
+net-opt-mux                          36   33 |  21  21  15  15  30  30 |  12  12  12  12  12  15 |  33  15    21  21   33
+net-opt-mix1                         36   33 |  21  21  15  15  30  30 |  12  12  12  12  12  15 |  33  15    21  21   33
+net-insertion-mix0                   36   34 |  21  21  17  17  31  32 |  12  12  12  12  12  15 |  34  17    21  21   34
+net-opt-mix0                         39   35 |  21  22  13  13  31  33 |  12  12  11  11  12  14 |  35  13    20  23   35
+net-batcher-rippleb                  36   36 |  21  21  20  20  33  36 |  12  12  12  12  12  15 |  36  20    21  21   36
+net-batcher-mix0                     39   36 |  22  23  14  14  32  35 |  12  12  11  11  12  14 |  36  14    22  23   36
+net-insertion-rippleb                36   36 |  21  21  20  20  33  36 |  12  12  12  12  12  15 |  36  20    21  21   36
+net-bubble-rippleb                   36   36 |  21  21  20  20  33  36 |  12  12  12  12  12  15 |  36  20    21  21   36
+net-bubble-mix1                      39   36 |  21  22  15  15  32  35 |  12  12  11  11  12  14 |  36  15    20  23   36
+net-opt-rippleb                      36   36 |  21  21  20  20  33  36 |  12  12  12  12  12  15 |  36  20    21  21   36
+net-batcher-direct                   45   39 |  21  24   9   9  33  39 |  12  12   9   9  12  12 |  39   9    20  25   39
+net-insertion-direct                 45   39 |  21  24   9   9  33  39 |  12  12   9   9  12  12 |  39   9    20  25   39
+net-bubble-direct                    45   39 |  21  24   9   9  33  39 |  12  12   9   9  12  12 |  39   9    20  25   39
+net-opt-direct                       45   39 |  21  24   9   9  33  39 |  12  12   9   9  12  12 |  39   9    20  25   39
+MIN max-pair-union: 24 (hist-net+net+net-batcher-l0); MIN all6: 24 (hist-net+net+net-batcher-l0); MIN|S|: 27
+pair: min/max intersection over circuits, min union
+  V01|V23  inter min 3 max 22 | union min 12 max 25
+  V01|V02  inter min 0 max 7 | union min 18 max 36
+  V01|V13  inter min 0 max 5 | union min 24 max 36
+  V01|V03  inter min 9 max 21 | union min 24 max 36
+  V01|V12  inter min 6 max 21 | union min 18 max 39
+  V23|V02  inter min 0 max 5 | union min 21 max 36
+  V23|V13  inter min 0 max 7 | union min 18 max 36
+  V23|V03  inter min 9 max 21 | union min 21 max 36
+  V23|V12  inter min 3 max 24 | union min 18 max 39
+  V02|V13  inter min 6 max 20 | union min 9 max 24
+  V02|V03  inter min 9 max 17 | union min 21 max 36
+  V02|V12  inter min 6 max 20 | union min 18 max 39
+  V13|V03  inter min 9 max 17 | union min 24 max 36
+  V13|V12  inter min 9 max 20 | union min 18 max 39
+  V03|V12  inter min 9 max 33 | union min 24 max 39
+N<|U| count: 56 of 56 ; max gap 27
+min triple union 18
+min|U_V| per view {'V01': 12, 'V23': 9, 'V02': 9, 'V13': 9, 'V03': 21, 'V12': 12}
+
+=== n=4  (3n-3=9, 5n-5=15, 6n-6=18) ===
+circuit                            size  |S| | |U_V| (01,23,02,13,03,12) | N(S∘V) | maxPairU minPairU  min∩(01,23) U(01,23) all6
+hist-net+net+net-batcher-l0          46   46 |  18  14  20  24  34  18 |  10  10  10  10  10  10 |  38  28     4  28   38
+hist-net+net+net-batcher-l1          46   46 |  18  14  20  24  34  18 |  10  10  10  10  10  10 |  38  28     4  28   38
+hist-net+net+add-batcher-l0          50   50 |  18  18  20  28  38  18 |  10  14  10  19  19  10 |  42  28     4  32   42
+hist-net+net+add-batcher-l1          50   50 |  18  18  20  28  38  18 |  10  14  10  19  19  10 |  42  28     4  32   42
+hist-net+add+net-batcher-l0          50   50 |  18  14  24  28  38  22 |  10  10  19  19  19  14 |  42  28     4  28   42
+hist-net+add+net-batcher-l1          50   50 |  18  14  24  28  38  22 |  10  10  19  19  19  14 |  42  28     4  28   42
+hist-add+net+net-batcher-l0          50   50 |  22  14  24  24  38  18 |  14  10  19  10  19  10 |  42  28     4  32   42
+hist-add+net+net-batcher-l1          50   50 |  22  14  24  24  38  18 |  14  10  19  10  19  10 |  42  28     4  32   42
+hist-net+net+net-insertion-l0        52   52 |  20  16  24  28  40  20 |  12  12  12  12  12  12 |  44  32     4  32   44
+hist-net+net+net-insertion-l1        52   52 |  20  16  24  28  40  20 |  12  12  12  12  12  12 |  44  32     4  32   44
+given_sort_n_2                       45   45 |  21  21  20  30  41  45 |  15  15  20  20  25  25 |  45  21    21  21   45
+hist-net+net+add-insertion-l0        54   54 |  20  18  24  30  42  20 |  12  14  12  22  22  12 |  46  32     4  34   46
+hist-net+net+add-insertion-l1        54   54 |  20  18  24  30  42  20 |  12  14  12  22  22  12 |  46  32     4  34   46
+hist-net+add+net-insertion-l0        54   54 |  20  16  26  30  42  22 |  12  12  22  22  22  14 |  46  32     4  32   46
+hist-net+add+net-insertion-l1        54   54 |  20  16  26  30  42  22 |  12  12  22  22  22  14 |  46  32     4  32   46
+hist-net+add+add-batcher-l0          54   54 |  18  18  24  32  42  22 |  10  14  19  14  19  14 |  46  32     4  32   46
+hist-net+add+add-batcher-l1          54   54 |  18  18  24  32  42  22 |  10  14  19  14  19  14 |  46  32     4  32   46
+hist-add+net+net-insertion-l0        54   54 |  22  16  26  28  42  20 |  14  12  22  12  22  12 |  46  32     4  34   46
+hist-add+net+net-insertion-l1        54   54 |  22  16  26  28  42  20 |  14  12  22  12  22  12 |  46  32     4  34   46
+hist-add+net+add-batcher-l0          54   54 |  22  18  24  28  42  18 |  14  14  19  19  19  10 |  46  32     4  36   46
+hist-add+net+add-batcher-l1          54   54 |  22  18  24  28  42  18 |  14  14  19  19  19  10 |  46  32     4  36   46
+hist-add+add+net-batcher-l0          54   54 |  22  14  28  28  42  22 |  14  10  14  19  19  14 |  46  32     4  32   46
+hist-add+add+net-batcher-l1          54   54 |  22  14  28  28  42  22 |  14  10  14  19  19  14 |  46  32     4  32   46
+hist-net+add+add-insertion-l0        56   56 |  20  18  26  32  44  22 |  12  14  22  14  22  14 |  48  34     4  34   48
+hist-net+add+add-insertion-l1        56   56 |  20  18  26  32  44  22 |  12  14  22  14  22  14 |  48  34     4  34   48
+hist-add+net+add-insertion-l0        56   56 |  22  18  26  30  44  20 |  14  14  22  22  22  12 |  48  34     4  36   48
+hist-add+net+add-insertion-l1        56   56 |  22  18  26  30  44  20 |  14  14  22  22  22  12 |  48  34     4  36   48
+hist-add+add+net-insertion-l0        56   56 |  22  16  28  30  44  22 |  14  12  14  22  22  14 |  48  34     4  34   48
+hist-add+add+net-insertion-l1        56   56 |  22  16  28  30  44  22 |  14  12  14  22  22  14 |  48  34     4  34   48
+hist-add+add+add-batcher-l0          58   58 |  22  18  28  32  46  22 |  14  14  14  14  14  14 |  50  36     4  36   50
+hist-add+add+add-batcher-l1          58   58 |  22  18  28  32  46  22 |  14  14  14  14  14  14 |  50  36     4  36   50
+net-batcher-ripple                   60   55 |  35  35  25  25  50  50 |  20  20  20  20  20  25 |  55  25    35  35   55
+net-batcher-mux                      60   55 |  35  35  25  25  50  50 |  20  20  20  20  20  25 |  55  25    35  35   55
+net-opt-ripple                       60   55 |  35  35  25  25  50  50 |  20  20  20  20  20  25 |  55  25    35  35   55
+net-opt-mux                          60   55 |  35  35  25  25  50  50 |  20  20  20  20  20  25 |  55  25    35  35   55
+net-batcher-mix1                     60   56 |  35  35  27  27  51  52 |  20  20  20  20  20  25 |  56  27    35  35   56
+net-batcher-mix0                     63   58 |  36  37  24  24  52  55 |  20  20  19  19  20  24 |  58  24    36  37   58
+net-opt-mix0                         63   58 |  36  37  24  24  52  55 |  20  20  19  19  20  24 |  58  24    36  37   58
+net-batcher-rippleb                  60   60 |  35  35  33  33  55  60 |  20  20  20  20  20  25 |  60  33    35  35   60
+net-opt-rippleb                      60   60 |  35  35  33  33  55  60 |  20  20  20  20  20  25 |  60  33    35  35   60
+net-opt-mix1                         66   60 |  37  39  22  22  53  58 |  20  20  18  18  20  23 |  60  22    37  39   60
+net-batcher-direct                   75   65 |  36  41  15  15  55  65 |  20  20  15  15  20  20 |  65  15    36  41   65
+net-opt-direct                       75   65 |  36  41  15  15  55  65 |  20  20  15  15  20  20 |  65  15    36  41   65
+net-insertion-ripple                 72   66 |  42  42  30  30  60  60 |  24  24  24  24  24  30 |  66  30    42  42   66
+net-insertion-mux                    72   66 |  42  42  30  30  60  60 |  24  24  24  24  24  30 |  66  30    42  42   66
+net-insertion-mix0                   72   66 |  42  42  30  30  60  60 |  24  24  24  24  24  30 |  66  30    42  42   66
+net-bubble-ripple                    72   66 |  42  42  30  30  60  60 |  24  24  24  24  24  30 |  66  30    42  42   66
+net-bubble-mux                       72   66 |  42  42  30  30  60  60 |  24  24  24  24  24  30 |  66  30    42  42   66
+net-bubble-mix0                      72   67 |  42  42  32  32  61  62 |  24  24  24  24  24  30 |  67  32    42  42   67
+net-insertion-mix1                   78   71 |  41  43  28  28  63  68 |  24  24  22  22  24  28 |  71  28    40  44   71
+net-bubble-mix1                      75   71 |  43  44  33  33  64  69 |  24  24  23  23  24  29 |  71  33    43  44   71
+net-insertion-rippleb                72   72 |  42  42  41  41  66  72 |  24  24  24  24  24  30 |  72  41    42  42   72
+net-bubble-rippleb                   72   72 |  42  42  41  41  66  72 |  24  24  24  24  24  30 |  72  41    42  42   72
+net-insertion-direct                 90   78 |  44  50  18  18  66  78 |  24  24  18  18  24  24 |  78  18    42  52   78
+net-bubble-direct                    90   78 |  44  50  18  18  66  78 |  24  24  18  18  24  24 |  78  18    42  52   78
+MIN max-pair-union: 38 (hist-net+net+net-batcher-l0); MIN all6: 38 (hist-net+net+net-batcher-l0); MIN|S|: 45
+pair: min/max intersection over circuits, min union
+  V01|V23  inter min 4 max 43 | union min 21 max 52
+  V01|V02  inter min 0 max 14 | union min 28 max 72
+  V01|V13  inter min 0 max 11 | union min 38 max 72
+  V01|V03  inter min 14 max 42 | union min 38 max 72
+  V01|V12  inter min 8 max 44 | union min 28 max 78
+  V23|V02  inter min 0 max 11 | union min 34 max 72
+  V23|V13  inter min 0 max 14 | union min 28 max 72
+  V23|V03  inter min 14 max 44 | union min 34 max 72
+  V23|V12  inter min 4 max 50 | union min 28 max 78
+  V02|V13  inter min 10 max 41 | union min 15 max 46
+  V02|V03  inter min 15 max 35 | union min 34 max 72
+  V02|V12  inter min 10 max 41 | union min 28 max 78
+  V13|V03  inter min 15 max 35 | union min 38 max 72
+  V13|V12  inter min 14 max 41 | union min 28 max 78
+  V03|V12  inter min 14 max 66 | union min 38 max 78
+N<|U| count: 55 of 55 ; max gap 54
+min triple union 28
+min|U_V| per view {'V01': 18, 'V23': 14, 'V02': 15, 'V13': 15, 'V03': 34, 'V12': 18}
+
+=== n=5  (3n-3=12, 5n-5=20, 6n-6=24) ===
+circuit                            size  |S| | |U_V| (01,23,02,13,03,12) | N(S∘V) | maxPairU minPairU  min∩(01,23) U(01,23) all6
+hist-net+net+net-batcher-l0          74   74 |  28  23  36  41  59  28 |  18  18  18  18  18  18 |  64  46     5  46   64
+hist-net+net+net-batcher-l1          74   74 |  28  23  36  41  59  28 |  18  18  18  18  18  18 |  64  46     5  46   64
+hist-net+net+add-batcher-l0          74   74 |  28  23  36  41  59  28 |  18  18  18  31  31  18 |  64  46     5  46   64
+hist-net+net+add-batcher-l1          74   74 |  28  23  36  41  59  28 |  18  18  18  31  31  18 |  64  46     5  46   64
+hist-net+add+net-batcher-l0          74   74 |  28  23  36  41  59  28 |  18  18  31  31  31  18 |  64  46     5  46   64
+hist-net+add+net-batcher-l1          74   74 |  28  23  36  41  59  28 |  18  18  31  31  31  18 |  64  46     5  46   64
+hist-net+add+add-batcher-l0          74   74 |  28  23  36  41  59  28 |  18  18  31  18  31  18 |  64  46     5  46   64
+hist-net+add+add-batcher-l1          74   74 |  28  23  36  41  59  28 |  18  18  31  18  31  18 |  64  46     5  46   64
+hist-add+net+net-batcher-l0          74   74 |  28  23  36  41  59  28 |  18  18  31  18  31  18 |  64  46     5  46   64
+hist-add+net+net-batcher-l1          74   74 |  28  23  36  41  59  28 |  18  18  31  18  31  18 |  64  46     5  46   64
+hist-add+net+add-batcher-l0          74   74 |  28  23  36  41  59  28 |  18  18  31  31  31  18 |  64  46     5  46   64
+hist-add+net+add-batcher-l1          74   74 |  28  23  36  41  59  28 |  18  18  31  31  31  18 |  64  46     5  46   64
+hist-add+add+net-batcher-l0          74   74 |  28  23  36  41  59  28 |  18  18  18  31  31  18 |  64  46     5  46   64
+hist-add+add+net-batcher-l1          74   74 |  28  23  36  41  59  28 |  18  18  18  31  31  18 |  64  46     5  46   64
+hist-add+add+add-batcher-l0          74   74 |  28  23  36  41  59  28 |  18  18  18  18  18  18 |  64  46     5  46   64
+hist-add+add+add-batcher-l1          74   74 |  28  23  36  41  59  28 |  18  18  18  18  18  18 |  64  46     5  46   64
+hist-net+add+add-insertion-l0        76   76 |  30  23  38  41  61  28 |  20  18  33  18  33  18 |  66  46     5  48   66
+hist-net+add+add-insertion-l1        76   76 |  30  23  38  41  61  28 |  20  18  33  18  33  18 |  66  46     5  48   66
+hist-add+net+add-insertion-l0        76   76 |  28  23  38  43  61  30 |  18  18  33  33  33  20 |  66  46     5  46   66
+hist-add+net+add-insertion-l1        76   76 |  28  23  38  43  61  30 |  18  18  33  33  33  20 |  66  46     5  46   66
+hist-add+add+net-insertion-l0        76   76 |  28  25  36  43  61  28 |  18  20  18  33  33  18 |  66  46     5  48   66
+hist-add+add+net-insertion-l1        76   76 |  28  25  36  43  61  28 |  18  20  18  33  33  18 |  66  46     5  48   66
+hist-net+net+add-insertion-l0        78   78 |  30  23  40  43  63  30 |  20  18  20  33  33  20 |  68  48     5  48   68
+hist-net+net+add-insertion-l1        78   78 |  30  23  40  43  63  30 |  20  18  20  33  33  20 |  68  48     5  48   68
+hist-net+add+net-insertion-l0        78   78 |  30  25  38  43  63  28 |  20  20  33  33  33  18 |  68  48     5  50   68
+hist-net+add+net-insertion-l1        78   78 |  30  25  38  43  63  28 |  20  20  33  33  33  18 |  68  48     5  50   68
+hist-add+net+net-insertion-l0        78   78 |  28  25  38  45  63  30 |  18  20  33  20  33  20 |  68  48     5  48   68
+hist-add+net+net-insertion-l1        78   78 |  28  25  38  45  63  30 |  18  20  33  20  33  20 |  68  48     5  48   68
+hist-net+net+net-insertion-l0        80   80 |  30  25  40  45  65  30 |  20  20  20  20  20  20 |  70  50     5  50   70
+hist-net+net+net-insertion-l1        80   80 |  30  25  40  45  65  30 |  20  20  20  20  20  20 |  70  50     5  50   70
+given_sort_n_2                       81   81 |  40  40  36  54  76  81 |  27  27  36  36  45  45 |  81  40    40  40   81
+net-batcher-ripple                  108   99 |  63  63  45  45  90  90 |  36  36  36  36  36  45 |  99  45    63  63   99
+net-batcher-mux                     108   99 |  63  63  45  45  90  90 |  36  36  36  36  36  45 |  99  45    63  63   99
+net-opt-ripple                      108   99 |  63  63  45  45  90  90 |  36  36  36  36  36  45 |  99  45    63  63   99
+net-opt-mux                         108   99 |  63  63  45  45  90  90 |  36  36  36  36  36  45 |  99  45    63  63   99
+net-batcher-mix1                    111  102 |  64  65  45  45  92  95 |  36  36  35  35  36  44 | 102  45    64  65  102
+net-opt-mix0                        111  102 |  64  65  45  45  92  95 |  36  36  35  35  36  44 | 102  45    64  65  102
+net-batcher-mix0                    111  103 |  64  65  46  46  93  97 |  36  36  35  35  36  44 | 103  46    64  65  103
+net-opt-mix1                        111  106 |  62  63  53  53  96 103 |  36  36  35  35  36  44 | 106  53    62  63  106
+net-batcher-rippleb                 108  108 |  63  63  61  61  99 108 |  36  36  36  36  36  45 | 108  61    63  63  108
+net-opt-rippleb                     108  108 |  63  63  60  60  99 108 |  36  36  36  36  36  45 | 108  60    63  63  108
+net-insertion-ripple                120  110 |  70  70  50  50 100 100 |  40  40  40  40  40  50 | 110  50    70  70  110
+net-insertion-mux                   120  110 |  70  70  50  50 100 100 |  40  40  40  40  40  50 | 110  50    70  70  110
+net-bubble-ripple                   120  110 |  70  70  50  50 100 100 |  40  40  40  40  40  50 | 110  50    70  70  110
+net-bubble-mux                      120  110 |  70  70  50  50 100 100 |  40  40  40  40  40  50 | 110  50    70  70  110
+net-insertion-mix0                  123  113 |  70  71  50  50 102 105 |  40  40  39  39  40  49 | 113  50    69  72  113
+net-bubble-mix1                     126  116 |  72  74  50  50 104 110 |  40  40  38  38  40  48 | 116  50    72  74  116
+net-batcher-direct                  135  117 |  67  76  27  27  99 117 |  36  36  27  27  36  36 | 117  27    66  77  117
+net-opt-direct                      135  117 |  67  76  27  27  99 117 |  36  36  27  27  36  36 | 117  27    66  77  117
+net-insertion-mix1                  126  118 |  72  74  53  53 106 114 |  40  40  38  38  40  48 | 118  53    72  74  118
+net-insertion-rippleb               120  120 |  70  70  69  69 110 120 |  40  40  40  40  40  50 | 120  69    70  70  120
+net-bubble-rippleb                  120  120 |  70  70  69  69 110 120 |  40  40  40  40  40  50 | 120  69    70  70  120
+net-bubble-mix0                     132  120 |  73  77  46  46 106 116 |  40  40  36  36  40  46 | 120  46    72  78  120
+net-insertion-direct                150  130 |  75  85  30  30 110 130 |  40  40  30  30  40  40 | 130  30    72  88  130
+net-bubble-direct                   150  130 |  75  85  30  30 110 130 |  40  40  30  30  40  40 | 130  30    72  88  130
+MIN max-pair-union: 64 (hist-net+net+net-batcher-l0); MIN all6: 64 (hist-net+net+net-batcher-l0); MIN|S|: 74
+pair: min/max intersection over circuits, min union
+  V01|V23  inter min 5 max 72 | union min 40 max 88
+  V01|V02  inter min 0 max 20 | union min 46 max 120
+  V01|V13  inter min 0 max 19 | union min 64 max 120
+  V01|V03  inter min 23 max 70 | union min 64 max 120
+  V01|V12  inter min 10 max 75 | union min 46 max 130
+  V23|V02  inter min 0 max 19 | union min 59 max 120
+  V23|V13  inter min 0 max 20 | union min 46 max 120
+  V23|V03  inter min 23 max 75 | union min 59 max 120
+  V23|V12  inter min 5 max 85 | union min 46 max 130
+  V02|V13  inter min 18 max 69 | union min 27 max 69
+  V02|V03  inter min 27 max 59 | union min 59 max 120
+  V02|V12  inter min 18 max 69 | union min 46 max 130
+  V13|V03  inter min 27 max 59 | union min 64 max 120
+  V13|V12  inter min 23 max 69 | union min 46 max 130
+  V03|V12  inter min 23 max 110 | union min 64 max 130
+N<|U| count: 55 of 55 ; max gap 90
+min triple union 46
+min|U_V| per view {'V01': 28, 'V23': 23, 'V02': 27, 'V13': 27, 'V03': 59, 'V12': 28}

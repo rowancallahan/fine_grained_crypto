@@ -1,0 +1,2 @@
+check 2 2 1 UNSAT
+check 2 2 2 SAT

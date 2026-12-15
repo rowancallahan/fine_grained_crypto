@@ -1,0 +1,66 @@
+[
+ {
+  "n": 2,
+  "k": 1,
+  "nand_check_L": 2,
+  "nand_check_U": 2,
+  "nand_sort_L": 5,
+  "nand_sort_U": 5
+ },
+ {
+  "n": 3,
+  "k": 1,
+  "nand_check_L": 5,
+  "nand_check_U": 5,
+  "nand_sort_L": 11,
+  "nand_sort_U": 11
+ },
+ {
+  "n": 4,
+  "k": 1,
+  "nand_check_L": 8,
+  "nand_check_U": 8,
+  "nand_sort_L": 14,
+  "nand_sort_U": 25
+ },
+ {
+  "n": 5,
+  "k": 1,
+  "nand_check_L": 11,
+  "nand_check_U": 11,
+  "nand_sort_L": null,
+  "nand_sort_U": 45
+ },
+ {
+  "n": 2,
+  "k": 2,
+  "nand_check_L": 7,
+  "nand_check_U": 7,
+  "nand_sort_L": 13,
+  "nand_sort_U": 13
+ },
+ {
+  "n": 3,
+  "k": 2,
+  "nand_check_L": 12,
+  "nand_check_U": 16,
+  "nand_sort_L": 15,
+  "nand_sort_U": 57
+ },
+ {
+  "n": 2,
+  "k": 3,
+  "nand_check_L": 12,
+  "nand_check_U": 12,
+  "nand_sort_L": 14,
+  "nand_sort_U": 30
+ },
+ {
+  "n": 2,
+  "k": 4,
+  "nand_check_L": 12,
+  "nand_check_U": 17,
+  "nand_sort_L": 14,
+  "nand_sort_U": 41
+ }
+]

@@ -1,0 +1,26 @@
+cell (2,3): built 90 failed 1100 verifyfail 0  targets 4w-2=10 4w+4n-10=10
+  best-ordinary: seed=100017 plit=0.6 nmask=2 N=158 kill max/min=8/8 kdce max/min=158/158
+  best-dce: seed=100017 plit=0.6 nmask=2 N=158 kill max/min=8/8 kdce max/min=158/158
+cell (2,4): built 318 failed 1024 verifyfail 0  targets 4w-2=14 4w+4n-10=14
+  best-ordinary: seed=100096 plit=1.0 nmask=2 N=194 kill max/min=10/10 kdce max/min=194/194
+  best-dce: seed=100096 plit=1.0 nmask=2 N=194 kill max/min=10/10 kdce max/min=194/194
+cell (2,5): built 633 failed 1498 verifyfail 0  targets 4w-2=18 4w+4n-10=18
+  best-ordinary: seed=100116 plit=1.0 nmask=2 N=237 kill max/min=12/12 kdce max/min=237/237
+  best-dce: seed=100116 plit=1.0 nmask=2 N=237 kill max/min=12/12 kdce max/min=237/237
+cell (2,6): built 707 failed 1036 verifyfail 0  targets 4w-2=22 4w+4n-10=22
+  best-ordinary: seed=200010 plit=0.9 nmask=2 N=279 kill max/min=14/14 kdce max/min=279/279
+  best-dce: seed=200010 plit=0.9 nmask=2 N=279 kill max/min=14/14 kdce max/min=279/279
+cell (3,2): built 0 failed 33603 verifyfail 0  targets 4w-2=6 4w+4n-10=10
+cell (3,3): built 26 failed 511 verifyfail 0  targets 4w-2=10 4w+4n-10=14
+  best-ordinary: seed=200102 plit=0.6 nmask=2 N=762 kill max/min=9/9 kdce max/min=92/91
+  best-dce: seed=200102 plit=0.6 nmask=2 N=762 kill max/min=9/9 kdce max/min=92/91
+cell (3,4): built 38 failed 223 verifyfail 0  targets 4w-2=14 4w+4n-10=18
+  best-ordinary: seed=52 plit=0.6 nmask=2 N=1017 kill max/min=10/10 kdce max/min=117/109
+  best-dce: seed=52 plit=0.6 nmask=2 N=1017 kill max/min=10/10 kdce max/min=117/109
+cell (4,2): built 0 failed 2609 verifyfail 0  targets 4w-2=6 4w+4n-10=14
+cell (4,3): built 77 failed 126 verifyfail 0  targets 4w-2=10 4w+4n-10=18
+  best-ordinary: seed=300000 plit=0.9 nmask=2 N=1234 kill max/min=12/12 kdce max/min=112/112
+  best-dce: seed=300000 plit=0.9 nmask=2 N=1234 kill max/min=12/12 kdce max/min=112/112
+cell (3,5): built 17 failed 67 verifyfail 0  targets 4w-2=18 4w+4n-10=22
+  best-ordinary: seed=300002 plit=0.6 nmask=2 N=1417 kill max/min=11/11 kdce max/min=126/121
+  best-dce: seed=300002 plit=0.6 nmask=2 N=1417 kill max/min=11/11 kdce max/min=126/121

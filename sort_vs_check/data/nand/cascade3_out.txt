@@ -1,0 +1,29 @@
+width/init/3_2__layermenu_bestZ_3_2.txt       n=3 w=2 M= 75 {'colonly': 27, 'rd': 0, 'fw': 0, 'bk': 0, 'sem': 3, 'other': 45}
+width/init/3_2__machine_circuits_sort_3_2.txt n=3 w=2 M= 56 {'colonly': 26, 'rd': 0, 'fw': 0, 'bk': 0, 'sem': 3, 'other': 27}
+width/init/3_2__net13.txt                     n=3 w=2 M= 38 {'colonly': 17, 'rd': 0, 'fw': 0, 'bk': 0, 'sem': 3, 'other': 18}
+width/init/3_2__netrip.txt                    n=3 w=2 M= 51 {'colonly': 6, 'rd': 8, 'fw': 7, 'bk': 0, 'sem': 3, 'other': 27}
+width/init/3_3__layermenu_bestZ_3_3.txt       n=3 w=3 M=162 {'colonly': 24, 'rd': 2, 'fw': 16, 'bk': 0, 'sem': 3, 'other': 117}
+width/init/3_3__machine_circuits_sort_3_3.txt n=3 w=3 M=167 {'colonly': 26, 'rd': 8, 'fw': 4, 'bk': 0, 'sem': 3, 'other': 126}
+width/init/3_3__netrip.txt                    n=3 w=3 M= 84 {'colonly': 6, 'rd': 8, 'fw': 7, 'bk': 0, 'sem': 0, 'other': 63}
+init/3_3__twokey_newupper_circ_3_3_N50_s4.txt n=3 w=3 M=171 {'colonly': 22, 'rd': 2, 'fw': 12, 'bk': 0, 'sem': 5, 'other': 130}
+width/init/4_2__layermenu_bestZ_4_2.txt       n=4 w=2 M=124 {'colonly': 44, 'rd': 0, 'fw': 0, 'bk': 0, 'sem': 5, 'other': 75}
+width/init/4_2__machine_circuits_sort_4_2.txt n=4 w=2 M= 92 {'colonly': 42, 'rd': 0, 'fw': 0, 'bk': 0, 'sem': 5, 'other': 45}
+width/init/4_2__net13.txt                     n=4 w=2 M= 63 {'colonly': 28, 'rd': 0, 'fw': 0, 'bk': 0, 'sem': 5, 'other': 30}
+width/init/4_2__netrip.txt                    n=4 w=2 M= 85 {'colonly': 10, 'rd': 10, 'fw': 15, 'bk': 0, 'sem': 5, 'other': 45}
+width/init/4_3__netrip.txt                    n=4 w=3 M=140 {'colonly': 10, 'rd': 10, 'fw': 15, 'bk': 0, 'sem': 0, 'other': 105}
+width/init/5_2__net13.txt                     n=5 w=2 M=112 {'colonly': 49, 'rd': 0, 'fw': 0, 'bk': 0, 'sem': 9, 'other': 54}
+width/init/5_2__netrip.txt                    n=5 w=2 M=153 {'colonly': 18, 'rd': 12, 'fw': 33, 'bk': 0, 'sem': 9, 'other': 81}
+width/out/3_2__net13.s1.txt                   n=3 w=2 M= 35 {'colonly': 8, 'rd': 5, 'fw': 1, 'bk': 0, 'sem': 2, 'other': 19}
+width/out/4_2__net13.s1.txt                   n=4 w=2 M= 62 {'colonly': 27, 'rd': 0, 'fw': 0, 'bk': 0, 'sem': 5, 'other': 30}
+width/out/4_3__netrip.s1.txt                  n=4 w=3 M=122 {'colonly': 18, 'rd': 6, 'fw': 3, 'bk': 0, 'sem': 0, 'other': 95}
+width/out/5_2__net13.s1.txt                   n=5 w=2 M=107 {'colonly': 43, 'rd': 0, 'fw': 1, 'bk': 0, 'sem': 9, 'other': 54}
+keystep_adv/anneal_4_2_b2map_3.json           n=4 w=2 M= 74 {'colonly': 21, 'rd': 3, 'fw': 4, 'bk': 0, 'sem': 4, 'other': 42}
+keystep_adv/anneal_4_2_best_11.json           n=4 w=2 M= 75 {'colonly': 20, 'rd': 3, 'fw': 4, 'bk': 0, 'sem': 4, 'other': 44}
+keystep_adv/anneal_4_2_net-opt1_1.json        n=4 w=2 M= 62 {'colonly': 18, 'rd': 6, 'fw': 3, 'bk': 0, 'sem': 5, 'other': 30}
+keystep_adv/anneal_4_2_net-opt1_4_mask.json   n=4 w=2 M= 62 {'colonly': 15, 'rd': 5, 'fw': 7, 'bk': 0, 'sem': 5, 'other': 30}
+keystep_adv/anneal_4_3_b2map_3.json           n=4 w=3 M=158 {'colonly': 22, 'rd': 2, 'fw': 8, 'bk': 0, 'sem': 4, 'other': 122}
+keystep_adv/anneal_4_3_best_11.json           n=4 w=3 M=122 {'colonly': 18, 'rd': 6, 'fw': 3, 'bk': 0, 'sem': 0, 'other': 95}
+keystep_adv/anneal_4_3_net-opt1_1.json        n=4 w=3 M=126 {'colonly': 15, 'rd': 10, 'fw': 6, 'bk': 0, 'sem': 0, 'other': 95}
+keystep_adv/anneal_4_3_net-opt1_2_mask.json   n=4 w=3 M=125 {'colonly': 16, 'rd': 8, 'fw': 6, 'bk': 0, 'sem': 0, 'other': 95}
+keystep_adv/anneal_5_2_b2map_2.json           n=5 w=2 M=121 {'colonly': 33, 'rd': 7, 'fw': 2, 'bk': 4, 'sem': 14, 'other': 61}
+keystep_adv/anneal_5_2_net-opt1_1.json        n=5 w=2 M=115 {'colonly': 28, 'rd': 6, 'fw': 11, 'bk': 0, 'sem': 7, 'other': 63}

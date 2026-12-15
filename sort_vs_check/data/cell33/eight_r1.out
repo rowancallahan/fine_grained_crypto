@@ -1,0 +1,5 @@
+/home/user/fine_grained_crypto/.claude/worktrees/agent-aac3bc7c4e1f37db5/sort_vs_check/data/cell33/../machine/circuits/check_3_2.json ERR TypeError("'int' object is not iterable")
+/home/user/fine_grained_crypto/.claude/worktrees/agent-aac3bc7c4e1f37db5/sort_vs_check/data/cell33/../machine/circuits/check_3_3.json ERR TypeError("'int' object is not iterable")
+/home/user/fine_grained_crypto/.claude/worktrees/agent-aac3bc7c4e1f37db5/sort_vs_check/data/cell33/../machine/circuits/sort_3_2.json ERR TypeError("'int' object is not iterable")
+/home/user/fine_grained_crypto/.claude/worktrees/agent-aac3bc7c4e1f37db5/sort_vs_check/data/cell33/../machine/circuits/sort_3_3.json ERR TypeError("'int' object is not iterable")
+SUMMARY {'n': 198, 'hmM_fail': 0, 'K1_fail': 0, 's4_fail': 0, 's5_fail': 0, 's5_fail_proved_case': 0, 'open': 0, 'open_s5_fail': 0, 'thin': 64, 'nog': 0} min stepII over all 8 min stepII over open-case instances 1000000000

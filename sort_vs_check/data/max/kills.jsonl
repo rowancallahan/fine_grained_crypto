@@ -1,0 +1,8 @@
+{"basis": "nand", "n": 2, "w": 1, "s": 3, "num_circuits": 3, "kill_min_over_circuits_max_over_keys": 1, "kill_merge_min_max": 2, "kill_max_max": 1, "thresh": 6}
+{"basis": "nand", "n": 3, "w": 1, "s": 6, "num_circuits": 40, "kill_min_over_circuits_max_over_keys": 1, "kill_merge_min_max": 2, "kill_max_max": 1, "thresh": 6}
+{"basis": "nand", "n": 4, "w": 1, "s": 9, "num_circuits": 40, "kill_min_over_circuits_max_over_keys": 1, "kill_merge_min_max": 3, "kill_max_max": 1, "thresh": 6}
+{"basis": "nand", "n": 2, "w": 2, "s": 7, "num_circuits": 2, "kill_min_over_circuits_max_over_keys": 3, "kill_merge_min_max": 5, "kill_max_max": 3, "thresh": 11}
+{"basis": "b2", "n": 2, "w": 1, "s": 1, "num_circuits": 1, "kill_min_over_circuits_max_over_keys": 0, "kill_merge_min_max": 1, "kill_max_max": 0, "thresh": 3}
+{"basis": "b2", "n": 3, "w": 1, "s": 2, "num_circuits": 3, "kill_min_over_circuits_max_over_keys": 0, "kill_merge_min_max": 1, "kill_max_max": 0, "thresh": 3}
+{"basis": "b2", "n": 4, "w": 1, "s": 3, "num_circuits": 15, "kill_min_over_circuits_max_over_keys": 0, "kill_merge_min_max": 1, "kill_max_max": 0, "thresh": 3}
+{"basis": "b2", "n": 2, "w": 2, "s": 6, "num_circuits": 17, "kill_min_over_circuits_max_over_keys": 3, "kill_merge_min_max": 6, "kill_max_max": 3, "thresh": 7}

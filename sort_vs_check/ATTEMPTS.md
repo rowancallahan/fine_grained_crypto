@@ -441,3 +441,242 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   with an unmasking recursion). c = 1 via a proved duality f ↦ ¬f∘¬.
 - Open toward all widths: an 8th kill per layer (checker slope). PROOF.md §11: TwoKeyFive's 5-kill step would give 3 + 5 = 8,
   conditional on the analogue of TwoKeyThinMaskedOpen. §12: the mechanism scales as 2n + 1 vs 4(n−1), so it is a base-cell tool.
+
+## Changed statement: `ThinMaskedOpen3` (Cell33Eight.lean)
+
+- Old: no hypothesis on the single fixing `top_i := 0`.
+- New: adds the hypothesis that this fixing kills at least 3 gates (`N (S.image …) + 3 ≤ N S`).
+- Why: the old form is false (block-zero masked sorters `sorter_3_3_1/2`, found by the two-key lead), which made the conditional theorems using it vacuous. Its only consumer already has this hypothesis, so the conditional theorems are unchanged in form. The new Prop is weaker and still open.
+- KEY STEP (KeyStep.lean, data/keyfix/STRATEGIES.md): conditionals proved (KeyStepLin 5 8 16 3 ⇒ sorter/checker ≥ 17/16 for
+  n ≥ 12, w ≥ 16; KeyStepStrong(4w−2) + row-3 Props ⇒ all n ≥ 3). Seven proof strategies each stop at a precise step (a ≤ 2 proved).
+  REFUTED (verified): any bound on a FIXED key beyond 2w, even with the 0/1 choice — masked families cap one designated key at
+  exactly 2w under both 0^w and 1^w (two_3_2_42, two_3_3_1, two_4_2_0). The missing piece is an EXPOSURE lemma across keys.
+- ThinMaskedOpen3 restated with the hypothesis kill(top_i := 0) ≥ 3 (unhypothesised form false; blockzero sorters, two-key lead).
+- fam14 tender searches COMPLETE (search-checked, not proofs; data/fam14/MANIFEST.md): (3 keys, 2 bits) no family ≤ 12 classes
+  (38630 chunks, 1.33e10 nodes); (2 keys, 3 bits) no family ≤ 11 (82888 chunks, 1.02e10 nodes). Every chunk verified present exactly
+  once from pushed logs despite ~10 process deaths (30-min background timeout, container restarts).
+- SEMANTIC KILL kill' (data/keyfix/SEMANTIC.md, SEM_STRATEGIES.md, ADV_SEM.md): count classes killed OR dead (not needed by the
+  residual sorter outputs). Masked capping families: capped key kill' 40–400 (ordinary 2w). Adversary vs kill': none below 4w−2;
+  exact (3,1) min max kill' = 4 = 4w; heuristic (3,2) 18, (3,3) 36, (4,2) 20. Rigorous Lemma OUT (kill' ≥ dead mass outside the
+  closure of non-extreme outputs; k-independent). Open: DICH (kill + private-cone deaths ≥ 4w − K for some key/value). Lean:
+  KeyStepSem → KeyStepLin; KeyStepLog / KeyStepAmortised with ratio conditionals (KeyStepLog.lean). TS-A (layer) does not
+  transfer to keys: a key fixing only makes the two extreme ranks constant, both at their absorbing value.
+
+## Exact values, 2-bit column (data/k2/exact.md, 2026-12-14)
+
+- CHECK(3,2) = 9 (SAT, not proved: 5–7 UNSAT; 8 UNSAT via 15 exhaustive first-gate cubes; relies on Knuth normal form + rewiring
+  clause; tender/k2-check data/check2). Matches the CheckerTwo construction (5n−5−n%2) at n = 2, 3.
+- Single-step kill lemma ("some x_v := c kills ≥ 4 classes") REFUTED by search: n=4 (two 11-class families, all 8 kills = 3,
+  exhaustive set-BFS, Python-verified) and n=5 (17-gate threshold circuit, all 10 kills = 3). Two-step kill ≥ 8 holds on every
+  sampled and on all L = 10 families at n = 4 (complete); unknown beyond. data/slope/.
+- SORT(5,1), SORT(3,2), SORT(2,3): windows unchanged after 30-min SAT runs and C++ BFS (infeasible at n = 5).
+- TwoKill n=4, L=11: COMPLETE (C++ chunked set-BFS, 64/64 chunks, checker OK, data/slope/results_L11): no SL family of 11 classes
+  containing T1..T4 has TwoKill ≤ 7. With L=10 (only the network, TwoKill 8): every family of ≤ 11 classes has TwoKill ≥ 8.
+  L=12 running (512 chunks, data/slope/twokill_dispatch.md). Not a Lean proof.
+- TwoKill n=4, L=12: PARTIAL, stopped by coordinator 01:07 (runner containers restarted every ~10 min). 71/512 chunks COMPLETE,
+  all found=0 (data/slope/results_L12_partial; chunk list in its README). No conclusion for L=12.
+  Complete result stands: every SL family of ≤ 11 classes containing T1..T4 (n=4) has TwoKill ≥ 8 (C++ search, not Lean).
+### Isolation adversary (ISO_ADV.md) — ordinary-N IsolationStep 4 4 10 refuted on masked families
+Masked families (verify_sl.py-checked) cap max-over-fixings ordinary isolation kill at ~2w+2n−2
+((3,3)9, (3,5)11, (4,3)12, (2,6)14) < 4w+4n−10. kill'_dce on the same families stays 92–126.
+Any a ≥ 4 isolation step must use kill' or Φ, not raw N.
+
+### Φ measure in Lean (PhiCore.lean, Phi.lean, PhiSep.lean)
+Proved: `phi_le_N` (Φ ≤ N), `phi_restrict` (zero-key restriction: Φ(S|ρ) + w + rlNo ≤ Φ(S)), `phiBound_step`,
+`sortFamBound_of_phi` (conditional), `strictSeparation_of_phi` / `_three` (conditional, all n ≥ 2, w ≥ 1, K ≤ w+2).
+OPEN Props: `PhiLemmaK K` (∃ key permutation, zero-side only, rlNo ≥ 4w − K; data needs K ≥ 3) and `PhiBase2` (ΦBound 2 w (4w−2)).
+Caveat: PhiLemmaK models only the 0^w side; data max is over both sides. Degree/ANF/MC routes to K fail (LEMMAK_DEG.md).
+
+### PhiLemmaK 0^w-side data (PHIK_ZERO.md)
+213 families. 0-side min-max rl_no: (3,2)4 [adv_sem_3_2_best], (3,3)9 (8 with duals), (3,4)11, (4,2)6, (4,3)12.
+So the Lean `PhiLemmaK K` (0-side only) needs K ≥ 5 on stored data ((3,4): 16−11); `PhiLemmaK 3` is REFUTED by
+adv_sem_3_2_best (rl_no 4 < 5). Both-sides data are consistent with K = 3. Duality f ↦ ¬f(¬x) maps 1^w fixings
+to 0^w fixings with identical rl_no (0 violations) — so a both-sides Lean Prop can be reduced to phi_restrict via duality.
+(Helper's "n=2 needs growing K" concerns 2-key families, which PhiLemmaK does not cover: it requires ≥ 3 keys.)
+
+## Changed statement: `PhiLemmaK` → `PhiLemmaK2`
+
+- Old (`Phi.lean`, `PhiLemmaK K`): for every (n+1)-key sorter wire set there is a key σ whose 0^w fixing has `rlNo ≥ 4w − K`.
+- New (`PhiDual.lean:236`, `PhiLemmaK2 K`): there is a key σ and a side c (0^w or, via duality, 1^w) with `rlSide ≥ 4w − K`.
+- Why: the one-sided form is refuted by stored data at K = 3 (`adv_sem_3_2_best`: best 0-side value 4 < 5; see `data/keyfix/PHIK_ZERO.md`); 0-side data need K ≥ 5. Two-sided data are consistent with K = 3. `PhiLemmaK K → PhiLemmaK2 K` is proved, so the new hypothesis is weaker.
+- Effect: `strictSeparation_of_phi_three` rests on a Prop refuted by data; use `strictSeparation_of_phi2_three`. Both `PhiLemmaK2 3` and `PhiBase2` remain open.
+### PhiBase (PhiBase.lean) and PhiSepBase.lean
+PROVED: `phiBound_two_outputs : PhiBound 2 w (2w)` (2w distinct non-trivial output classes). `phi_step_two` (top-bit-pair
+restriction instance of phi_restrict_abs). CONDITIONAL on open `PhiKer3`: `phiBound_two_of_ker3 : PhiBound 2 w (3w−1)`.
+FAILED: slope-4 base by peeling one bit pair — kernel is exactly 3 on opt_2_2, sa_2_3_b (Φ drops only 3; restricted family not optimal).
+NEW: `strictSeparation_of_phi2_only` — StrictSeparation n w for all n ≥ 4, w ≥ 2, conditional ONLY on `PhiLemmaK2 3`
+(uses the proved 2w base; PhiBase2 no longer needed).
+
+## Rank measure D, layer axis (lead/two-key, 2026-12-15)
+
+- PROVED (PhiLayerOut.lean): `layer_drop` — every n-key sorter family's D-drop (D = dim span(1,inputs,S) − (m+1)) under any layer
+  restriction Z(j,c) is ≥ n−1 (output set alone, explicit 2n−1 independent kernel witnesses); `dDrop_mono` (subfamily ≤ family),
+  `dBound_layers`: D ≥ (n−1)w. This is WEAKER than the proved class bound 2nw+n−3 (and than N ≥ nw); it is recorded as the first
+  circuit-independent step in the rank measure, not as a size improvement.
+- Numeric: best-layer D-drop = 4n−6 exactly (n=2..4) on 273+ circuits and under annealing; single layers as low as 1/3/10.
+- Refuted routes to K_layer (∃ layer with D-drop ≥ 4n−6−K): averaging (circular), forced functions (only the output span is shared by
+  all circuits), second-derivative tests (certify ≤ what S already contains). Needed: a circuit-dependent multiplicative-complexity
+  bound of ≈ 3n−5 independent AND classes per layer beyond the outputs.
+- New upper bounds (Lean, decide +kernel): sort(2,4) ≤ 24 (`NewUpper.sort24`), sort(3,3) ≤ 50 (`NewUpper.sort33`); annealed (unformalised):
+  two keys 7w−4 for w = 3..6, (3,4) ≤ 72.
+### PhiLemmaK2 3 is FALSE (PhiK2Small.lean) → width-thresholded restatement (PhiWidth.lean)
+PROVED `not_phiLemmaK2_three` / `not_phiLemmaK2_of_le (K ≤ 3)`: 3 keys, w = 1 family
+a01=x0⊕x1, a02=x0⊕x2, gg=a01∧a02, mj=gg⊕x0 (MAJ3), par=a01⊕x2, an=mj∧par, orr=mj∨par has rlSide = 0 for
+every key and side (gg is the only non-output non-affine class and survives any single-variable fixing).
+Stored families gave 2 at (3,1): stored data were not adversarial. So `strictSeparation_of_phi2_only`,
+`sorter_ratio_of_phi2`, `strictSeparation_of_phi*_three` are VACUOUS.
+Restated: OPEN `PhiLemmaK2W K w0` (lemma for w ≥ w0). CONDITIONAL: `strictSeparation_of_phiW` (n ≥ 4, w ≥ max 2 w0),
+`sorter_ratio_of_phiW` (9/8, n ≥ 8, w ≥ max 3 w0). Whether gadgets of this type break it for every w is being tested.
+
+## Changed statement: `PhiLemmaK2 3` is FALSE → `PhiLemmaK2W K w0`
+
+- Old (`PhiDual.lean:236`): `PhiLemmaK2 K` for all n ≥ 2, w ≥ 1.
+- Refuted in Lean: `not_phiLemmaK2_three`, `not_phiLemmaK2_of_le` (K ≤ 3) in `PhiK2Small.lean`. Counterexample at 3 keys, w = 1: the 7-gate sorter a01=x0⊕x1, a02=x0⊕x2, gg=a01∧a02, mj=gg⊕x0, par=a01⊕x2, an=mj∧par, orr=mj∨par has rlSide = 0 for every key and side.
+- Consequence: `strictSeparation_of_phi2_only`, `sorter_ratio_of_phi2`, `strictSeparation_of_phi2_three`, `strictSeparation_of_phi_three` are vacuous (false hypothesis). Do not cite.
+- New (`PhiWidth.lean:20`): `PhiLemmaK2W K w0` — same statement restricted to w ≥ w0. Open; untested against XOR-hiding gadgets at w ≥ 2. Conditional: `strictSeparation_of_phiW`, `sorter_ratio_of_phiW`.
+
+## SIDE MODEL: AND-count (lead/two-key, 2026-12-15)
+
+Old cost = all B2 gates (main statement, unchanged). New = number of AND-type gates (the 8 non-affine 2-input ops); XOR/XNOR/NOT/constants
+free. Why: user-requested side model; XOR masking is free here so it cannot hide anything.
+- PROVED (AndCount.lean): `andSize`, `andSize_le_size`, `dm_gateSet_le_andSize` (GF(2) rank of the gate span mod affine ≤ #AND),
+  `sorts_andSize_ge`: every B2 sorter has ≥ (n−1)·w AND-type gates. Since size ≥ andSize this is also a (weak) B2 bound.
+- Constructions (machine lead): AND checker (n−1)w + (n−2) (verified on all inputs at 6 cells; not optimal at w = 1), two-key sorter 2w−1.
+- Exact MC by SAT (data/andcount/): check/sort (2,1) 1/1, (3,1) 1/2, (4,1) 3/4, (2,2) 2/3, (2,3) 3/{4,5}; (3,2) check 3–5, sort 4–9.
+  So sort > check wherever both are exact except (2,1); rank and degree bounds alone give only (n−1)w = checker's w at n = 2 (no gap).
+- B2 consequence: an AND-count bound can never give B2 separation (sorter MC ≈ 2w−1 per comparator < checker B2 4w−3 per comparator);
+  B2 separation must count XOR-type gates.
+### SIDE STATEMENT: NAND basis (SortVsCheck/Nand/)
+Old = B2 basis (main statement, unchanged). New = NAND-only basis, all gates count. Why = user-requested side model.
+PROVED: `StrictSeparationNand` def (Basis.lean:27); decide sanity (5-gate 2-key sorter, 2/6-gate checkers);
+transfer `exists_b2_of_nand` (B2 size ≤ NAND size), `exists_nand_of_b2` (NAND ≤ 5·B2, N ≥ 1; XNOR = 5 NANDs);
+`b2_sorter_lower_of_nand` (NAND sorter ≥ L ⇒ 5·B2 sorter ≥ L), `nand_sorter_lower_of_b2` (B2 lower bounds transfer unchanged);
+`exists_checker_nand` (Checker.lean:133): NAND checker ≤ (n−1)(5w−3) + 2(n−2).
+Consequence: a NAND ratio > 1 implies only B2 ratio > 1/5 — nothing for the main statement beyond constants.
+
+### NAND reader-kill (data/nand/fanout/) — dead end for the width step
+Readers per input bit: min 2 (1 in some optimal circuits: lone reader is NAND(x,x) = ¬x — the only way). Column-0 fixing
+kills ≈ 2n direct readers + n outputs ≪ 5(n−1)+1; the measured M-drops (21–68) come mostly from cascades to atoms.
+Open: bound the cascade (members whose column-0 restriction becomes an atom).
+## `PhiLemmaK2W 3 2` refuted numerically (not in Lean); candidate is now `PhiLemmaK2W 3 3`
+
+- Two-key lead, `data/twokey/theory/phik2_adv.md` (branch lead/two-key): a counting sorter at (3,2), 33 gates, has max over key and side of rlSide = 4 < 4w−3 = 5. Same at (5,2).
+- The counting family grows like 2^(w+1), so it only wins at w ≤ 2. Best found at 3 keys: 0, 4, 9 for w = 1, 2, 3 (need 1, 5, 9).
+- `PhiLemmaK2W 3 3` (w ≥ 3) is consistent with data, zero slack at (3,3), weak search; hybrid gadgets untested.
+- Consequence if `PhiLemmaK2W 3 3` held: `strictSeparation_of_phiW` for n ≥ 4, w ≥ 3; `sorter_ratio_of_phiW` 9/8 for n ≥ 8, w ≥ 3.
+## NAND two-key row: separation for all w ≥ 1 (Nand/TwoKeyNand.lean, 2026-12-15). PROVED
+
+- Model: every gate a 2-input NAND (k8 lead's Nand/Basis, Transfer, Checker copied unchanged from lead/k8-column).
+- Count `NF` = members of a NAND straight-line family (`NSL`) that are not atoms (constants, positive literals);
+  complements are NOT identified (an inverter is a gate).
+- `nf_step` (line 395): peeling the top bit pair x = a0, y = b0 := 0 kills ≥ 5: the outputs x∧y, x∨y (→ 0); two distinct
+  non-constant inputs of those output gates (r∧s = ¬(x∧y), p∧q = ¬(x∨y), → 1); the first member not symmetric in
+  (x, y), which reads x or y directly (→ 1). Key facts: a function constant on {x ≠ y} is symmetric (`sym_of_off`), so
+  the AND-gate inputs differ from the non-symmetric member; the case analysis is `two_inputs`.
+- `nf_base` (line 349): ≥ 4 (outputs + two inputs). `twoKeyNF_all`: NF ≥ 5w − 1.
+- `nand_sorter_two_5w` (511): NAND sorters of two w-bit keys need ≥ 5w − 1 gates (w ≥ 1).
+  `margin_nand_two` (529): every NAND sorter ≥ checker + 2 (checker `exists_checker_nand`, 5w − 3).
+  `strictSeparationNand_two` (539): StrictSeparationNand 2 w for all w ≥ 1. Axioms: propext, Classical.choice, Quot.sound.
+- Exact NAND data (SAT, data/nand2/nandsat.py): sorter(2,1) = 5, checker(2,1) = 2, checker(2,2) = 7, sorter(2,2) ≥ 12.
+
+## PARKED: TwoKeyThinMaskedOpen (B2, two keys, 5 per layer)
+- Data: no counterexample (1100 rows + 1100 masked rewrites); open case only at w = 2 in the data; 5th dead class has
+  two shapes (data/parts/PARTS.md). "w ≥ 3 ⇒ |KSet| ≥ 4" not proved; SAT probe (data/parts/noK4.py) finds a 9-gate
+  w = 2 sorter with KSet = {AND, OR, g} (so |KSet| = 3 is realised at optimal size); w = 3 runs timed out.
+  Parked in favour of the NAND row.
+### CONDITIONAL: long-key sorter bound (SortVsCheck/LongKey.lean)
+Old = nothing for w >= log2 n beyond 2nw+n-3. New = OPEN Prop `LongKeySortBound κnum κden n0` (sorter >= κ n w ⌊log2 n⌋ for n >= n0, w >= ⌊log2 n⌋, B2).
+Chosen κ = 2, n0 = 4: consistent with every stored upper bound (min over cells with w >= ⌊log2 n⌋ of best size/(n w ⌊log2 n⌋) is 2.8125 at (4,2); data/external/long_key_regime.md).
+PROVED (conditional on the Prop): `longKey_ratio` (ratio >= κ log2 n / 4), `longKey_ratio_unbounded`, `Nand.longKey_ratio_nand` (5 instead of 4). Axioms: propext, Classical.choice, Quot.sound.
+Not refuted, not proved; OAIExt (w^eta growth) neither proves nor contradicts it.
+
+### NAND pair-restriction accounting (Nand/PairSplit.lean, data/nand/pairsplit_out.txt) — cannot beat the checker
+PROVED: `nfb_step`, `twoKeyNFB_all`, `nand_sorter_two_both`: two-key NAND sorter families have ≥ 3w members depending on BOTH keys
+(outputs x∧y, x∨y and a non-constant input of the AND output gate per peeled layer).
+FAILED: disjointness of both-key sets across adjacent pairs is false in every measured circuit (outputs are shared:
+key i's output is max of pair (i−1,i) and min of (i,i+1)); forced counts give ≈ 4w per key < checker 5w.
+Data: optimal two-key sorters have far more both-key members than forced (w=2: 12–13 of 13), but only 3w is provable.
+
+### NAND cascade (data/nand/CASCADE.md) — column-only conjecture FALSE
+Conjecture "every NAND sorter has ≥ sort_NAND(n,1) members depending only on the top column" fails: netrip circuits have
+only 6 (n=3), 10 (n=4), 18 (n=5) column-only members (< 5(n−1)+1); top outputs computed from mixed comparator signals.
+Provable: n threshold outputs + their gate inputs (≈ 2n) — same as nandWidthStep_succ. Measured column drops 21/39/68
+(n=3/4/5, w=2) ≈ 2n², but the deep cascade (semantically constant on col=0 without reading the column) has no proof handle.
+
+## Per-key alive gates and NAND cascade (negative data)
+
+- `data/machine/perkey_alive.md`: with all keys but one fixed to spread constants, every stored
+  sorter family has >= c*w*log2 n alive gates per key (c grows with n), but the pairwise overlap
+  |A_i ∩ A_j|/|A_i| rises with n (Batcher adjacent 0.38 at n=4 -> 0.92 at n=32). The data does
+  not support "joint work saves at most a constant factor" in the alive-set form.
+  Follow-up measurement: exclusive and charged counts.
+- `data/nand/CASCADE.md`: "a NAND sorter contains >= sort_NAND(n,1) top-column-only members"
+  is false on stored circuits (6/10/18 at n=3/4/5 vs 11/16/21). NAND width step has no
+  concrete lemma to aim at.
+- `Max.lean`: sorter >= MAX (`exists_max_of_sorter`), MAX >= (n-1)*w for fan-in 2. Weaker than
+  the existing 2nw+n-3 sorter bound; useful only if a stronger MAX lower bound is found.
+
+## Key-removal lemma for step 1 (open; four routes failed)
+
+Target: in a sorter on n >= 3 keys, fixing one key (all-0 or all-1, adaptive) destroys
+>= 5w-1 (NAND) / 4w-1 (B2) distinct non-atom functions. With the two-key base this gives
+sorter >= 5nw - n - 5w + 1 > checker 5nw - n - 5w - 1 for all n, w.
+Data (`data/nand/KEYKILL.md`, `data/twokey/theory/b2_keyfix.md`): holds with factor >= 2 on
+every stored/annealed sorter (heuristic adversary). Provable part: w forced output deaths
+(+ about w constant fan-ins). Missing: >= 3w-1 "reconvergent constant" deaths.
+Failed routes:
+- selector witnesses (`data/nand/SELECTOR.md`): only 10/12/9/12 selectors die; injective count 4-6.
+- two partners: death in the restricted two-key world does not imply death in the full circuit.
+- 3 -> 2 telescoping (k2 lead): "depends on key 3 on a slice" does not imply "dies when key 3 fixed".
+- layer peel at n = 3: about 8 forced deaths per layer vs 10 needed.
+- MAX (`data/max/MAX.md`): MAX is not larger than the checker at small cells; key-fix kill 1-3.
+NAND two-key step 6 (ratio 6/5): parked; hard case = top bits read only by NAND(x,y), ¬x, ¬y.
+### NAND key removal under n ≥ 4, 2^w ≥ n: selector / two-partner ideas (data/nand/SELECTOR.md) — neither works
+Selectors: plentiful (21–47) but few die (10/12/9/12 < 5w−1 at w=3); max injective (block,bit)→dying member 4–6 < nw.
+Two partners: true implication is one-way (death in S|ρ ⇒ death in two-key world); k-dependent members mostly SURVIVE
+(worst pair: 0 die; two partners at n=4: 1–4 die vs 9/14). Empirical (unproved): dying ⊆ ∪_{i,σ} A_{i,σ}.
+MAX (data/max/MAX.md): not a separation route; key-fix kills in optimal MAX circuits 0–3.
+
+## PARKED: NAND two-key step 6 (2026-12-15)
+- Data (data/nand2/kill6_*, 893 verified NAND sorters): min top-layer kill 7 (w=2), 9 (w=3,4), 10 (w=5); interior ≥ 11;
+  NAND sorter(2,2) = 13 (SAT, 12 UNSAT). SAT "≤ 5 deaths" at w=2: UNSAT for 13, 14 gates.
+- Candidate 6th deaths under the 00 peel: a further direct reader of x/y; a reader of T_min/T_max; a complementary-pair gate
+  NAND(u, NAND(u,d)) with d → 1. Every collected circuit has one.
+- Hard case (no proof): x, y read only by NAND(x,y), ¬x, ¬y; T's unread; order information only through readers of ¬x, ¬y,
+  which become inverters under 00. The 11 peel kills them but has no clean general count in NAND (no complement duality).
+- Parked by coordinator in favour of separation everywhere (NAND n = 3 → 2 step: target sorter(3,w) ≥ 10w − 2).
+
+## Per-bit key removal deaths (NAND, D1–D5), k2 lead
+
+Task: bit-by-bit key removal x = x_{k,j} := 0 with the prefix of key k already 0. Target was 5 deaths per bit (D1–D5).
+- Proved in `Nand/PerBit.lean`:
+  - `three_deaths` and `nf_perbit_three`: NF drops by ≥ 3. Hypotheses: a non-atom member mo ≤ x, and every x-flip changes some member.
+    The deaths are D1 (= mo) plus either D2/D3 (both inputs of mo's gate), or the inverter input t plus a third member (via `agree`).
+  - `NF_image_merge`: merge-aware counting.
+- Fails: 3 is attained by real 3-key sorters at w = 1, 2, 3 (`data/perbit/PERBIT.md`). So D4 and D5 cannot both be atom deaths.
+  The dead-reader consumer merge brings the worst pool cases only to 4. The total NF drop with merges is ≥ 5 in every pool case.
+- Not a statement change: these are new side lemmas.
+- Plugged into k8's interface (`Nand/PerBitKill.lean`), all proved:
+  - `nandBitKill_three : NandBitKill (fun _ _ => 3) 0`, for every n ≥ 2 (≥ 3 keys) and every w.
+  - `nandFamBound_three_bits`: adding a key costs 3w.
+  - `nand_sorter_perbit`: every NAND sorter with n ≥ 2, w ≥ 1 has ≥ 3nw − w − 1 gates. The old general bound was 2nw + n − 3. At (4,8): 87 vs 71.
+- `three_deaths` hypothesis changed (same commit series, before anyone used it).
+  - Old: every x-flip changes some member.
+  - New: one point with x = 1, mo = 0 where some wire other than x changes. This is weaker, so the lemma is stronger.
+  - Why: easier to discharge from IsSort (bit j of the second output key at the point "key 0 zero, other keys all ones").
+
+### NAND forced 4th per-bit death (Nand/PerBit4.lean, data/nand/bitkill4/) — partial
+PROVED `nf_perbit_four_distinct`: if the min-output gate is NAND(u,v) with u ≠ v distinct non-atoms, 4 members die.
+FAILED in the inverter case (mo = ¬c): only {mo, c, first dead reader d} forced; 3-key counterexample mm_anneal_key_loose
+(key 2, j=0) has exactly 3 deaths + 6 merges (NAND-XOR pattern merges, not forced in general).
+Data: |R| ≥ 3 (members dying to constant 1) on all 673 instances with ≥ 4 keys (fails only at 3 keys); "a consumer of a
+dead-to-1 member other than f0 dies or merges" 0 failures — unproved (consumer NAND(d,k) → ¬k need not merge).
+Bucket sorters (BITKILL_BUCKET.md): last-bit kill ≥ 5 in NAND (B2's 3 does not carry over); c5 consistent everywhere.
+
+### NAND inverter case with a 4th key (data/nand/inverter/) — no proof; deaths alone cannot work
+The two-conduit argument (if R = {c, d}, every member depends on t only through c, d) gives NO contradiction for any
+number of keys: on {t=1, mo=0} only d = 0 is required. Explicit 4-key 1-bit sorter families (ce2.py, ce3.py) with
+exactly 3 deaths (mo, c, d) exist; their total M drop is still ≥ 6 (merges). Consumer analysis: first reader g of
+{mo,c,d}: dies unless g = NAND(c or d, y) with y t-free, which becomes ¬y — a merge iff ¬y is already a member.
+Conclusion: the per-bit step needs a merge-forcing (or global accounting) argument; k2 lead's data: M drop ≥ 5 always.
+Adaptive-key framework added (Nand/AdaptKey.lean).
