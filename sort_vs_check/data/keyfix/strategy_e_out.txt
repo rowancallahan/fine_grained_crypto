@@ -1,0 +1,23 @@
+file m w N | L K (max) | Lmin Kmin | max(L,K) | Dmax | proved 2(m-1)+2w | target 4(m-1)+4w-2
+keyfix/opt_2_2.json m=2 w=2 N=9 | L=7 K=7 | Lmin=5 Kmin=7 | maxLK=7 | Dmax=9 | 6 | 10
+keyfix/plain_2_2.json m=2 w=2 N=11 | L=7 K=11 | Lmin=7 Kmin=9 | maxLK=11 | Dmax=11 | 6 | 10
+keyfix/plain_2_3.json m=2 w=3 N=18 | L=7 K=18 | Lmin=7 Kmin=14 | maxLK=18 | Dmax=18 | 8 | 14
+keyfix/plain_3_2.json m=3 w=2 N=33 | L=21 K=22 | Lmin=21 Kmin=18 | maxLK=22 | Dmax=29 | 8 | 14
+keyfix/plain_3_3.json m=3 w=3 N=54 | L=21 K=36 | Lmin=21 Kmin=28 | maxLK=36 | Dmax=43 | 10 | 18
+keyfix/plain_4_2.json m=4 w=2 N=55 | L=35 K=22 | Lmin=35 Kmin=18 | maxLK=35 | Dmax=43 | 10 | 18
+keyfix/adv_3_2_0.json m=3 w=2 N=327 | L=284 K=256 | Lmin=277 Kmin=4 | maxLK=284 | Dmax=323 | 8 | 14
+keyfix/adv_3_2_1.json m=3 w=2 N=318 | L=279 K=256 | Lmin=267 Kmin=8 | maxLK=279 | Dmax=313 | 8 | 14
+keyfix/adv_3_2_3.json m=3 w=2 N=337 | L=295 K=260 | Lmin=280 Kmin=6 | maxLK=295 | Dmax=333 | 8 | 14
+keyfix/adv_3_3_0.json m=3 w=3 N=695 | L=342 K=504 | Lmin=276 Kmin=6 | maxLK=504 | Dmax=629 | 10 | 18
+keyfix/adv_4_2_0.json m=4 w=2 N=759 | L=605 K=362 | Lmin=503 Kmin=4 | maxLK=605 | Dmax=720 | 10 | 18
+cell33/machine_sort_3_2.json m=3 w=2 N=27 | L=18 K=18 | Lmin=15 Kmin=16 | maxLK=18 | Dmax=24 | 8 | 14
+cell33/hls_3_2_all_s22.json m=3 w=2 N=30 | L=18 K=19 | Lmin=17 Kmin=16 | maxLK=19 | Dmax=26 | 8 | 14
+layermenu/bestZ_3_2.json m=3 w=2 N=33 | L=21 K=22 | Lmin=21 Kmin=17 | maxLK=22 | Dmax=29 | 8 | 14
+layermenu/best_3_2.json m=3 w=2 N=33 | L=21 K=22 | Lmin=21 Kmin=17 | maxLK=22 | Dmax=29 | 8 | 14
+layermenu/bestZ_4_2.json m=4 w=2 N=55 | L=35 K=22 | Lmin=35 Kmin=18 | maxLK=35 | Dmax=43 | 10 | 18
+layermenu/best_4_2.json m=4 w=2 N=55 | L=35 K=22 | Lmin=35 Kmin=18 | maxLK=35 | Dmax=43 | 10 | 18
+layermenu/ls_3_2_s0.json m=3 w=2 N=30 | L=18 K=19 | Lmin=17 Kmin=16 | maxLK=19 | Dmax=26 | 8 | 14
+layermenu/adv_chain_3_2_c-1.json m=3 w=2 N=369 | L=295 K=198 | Lmin=275 Kmin=122 | maxLK=295 | Dmax=364 | 8 | 14
+layermenu/adv_top_3_2_c-1.json m=3 w=2 N=564 | L=483 K=350 | Lmin=468 Kmin=185 | maxLK=483 | Dmax=559 | 8 | 14
+keyfix/gen_3_2_1000_0.json m=3 w=2 N=904 | L=785 K=226 | Lmin=780 Kmin=142 | maxLK=785 | Dmax=899 | 8 | 14
+keyfix/gen_4_2_1000_0.json m=4 w=2 N=1762 | L=405 K=102 | Lmin=365 Kmin=28 | maxLK=405 | Dmax=1639 | 10 | 18

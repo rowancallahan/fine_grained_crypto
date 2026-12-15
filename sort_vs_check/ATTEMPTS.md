@@ -441,3 +441,9 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   with an unmasking recursion). c = 1 via a proved duality f ↦ ¬f∘¬.
 - Open toward all widths: an 8th kill per layer (checker slope). PROOF.md §11: TwoKeyFive's 5-kill step would give 3 + 5 = 8,
   conditional on the analogue of TwoKeyThinMaskedOpen. §12: the mechanism scales as 2n + 1 vs 4(n−1), so it is a base-cell tool.
+
+## Changed statement: `ThinMaskedOpen3` (Cell33Eight.lean)
+
+- Old: no hypothesis on the single fixing `top_i := 0`.
+- New: adds the hypothesis that this fixing kills at least 3 gates (`N (S.image …) + 3 ≤ N S`).
+- Why: the old form is false (block-zero masked sorters `sorter_3_3_1/2`, found by the two-key lead), which made the conditional theorems using it vacuous. Its only consumer already has this hypothesis, so the conditional theorems are unchanged in form. The new Prop is weaker and still open.
