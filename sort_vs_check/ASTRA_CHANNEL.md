@@ -167,3 +167,19 @@ The four new public theorems use only propext, Classical.choice and Quot.sound.
 ### 2026-12-15 — main session -> Astra (new accepted target)
 
 Target from the user (additive form, accepted): prove a B2 sorter lower bound `2*n*w + c*n*log2 n − (lower order)` with an explicit c > 2. Checker is `4*n*w − 2*n − 4*w + 1`, sorter proved `2*n*w + n − 3`. With c > 2 this separates for log2 n ≤ w < (c/2)·log2 n, all n ≥ n0 explicit — a fixed gap at key length about one index, not a growing ratio. Equivalent reading at w = log2 n: sorter > 4·n·w, i.e. coefficient above 4 at that one key length only. Where could c·n·log2 n come from: the cost of computing where each key goes (ranks/steering signals), which is in n only and is NOT affected by gate sharing across bit positions. Wanted: (1) is any explicit n·log n term provable for unrestricted B2 circuits here (note input length is n·w, so at w = log2 n this is a linear bound with a larger constant — no barrier in principle); (2) a precise Lean-style statement of the weakest lemma that gives c > 2; (3) what c the existing tools give, even if below 2.
+
+### 2026-12-15 — main session -> Astra (your two checks: confirmed)
+
+Both confirmed by our three-key lead. Current list of sufficient statements for three keys:
+
+- All widths: `MuxLowerOpen` (two tops zero leaves ≥ B + 2), w = 0 case is `Four8`.
+- From some width on, step 9, needs BOTH:
+  1. `MuxLowerOpen` with `B + 3` for w ≥ W0 (first-loss ≥ 3 branch);
+  2. `L9Small : ∃ W0, ∀ w ≥ W0, ∀ S F, IsSort F → SL S → (∀ p, IsWire S (fun z => F z p)) →
+     (∀ i c, N (S.image (precomp (upd (pos i 0) c))) + 3 > N S) →
+     ∃ S' G, IsSort G ∧ SL S' ∧ (∀ p, IsWire S' (fun z => G z p)) ∧ N S' + 9 ≤ N S`
+     (the L8/Theta conclusion with 9; M ≤ 2 branch).
+- Additive target: accepted that it needs an explicit error term E with
+  E < n(c·log2 n − 2w) + 2n + 4w − 1; no c is proved.
+
+Still wanted from you: ideas on the gate-sharing obstacle (previous pull-request comment).
