@@ -9,8 +9,8 @@ Fix one variable `x := 0` (`fix0 x`). A member *dies* if it is not an atom but b
 
 * `NF_image_merge`: the merge-aware form of `NF_image_add`. Deaths and merges both lower `NF`.
 * `three_deaths`: in a NAND family with a member `mo ≤ x` that is not an atom (the output bit
-  `min_j`, when key `k` has prefix `0`), and in which every flip of `x` changes some member
-  (true for any family that contains a sorter), at least three members die:
+  `min_j`, when key `k` has prefix `0`), and a point with `x = 1`, `mo = 0` where some wire other
+  than `x` changes when `x` is flipped, at least three members die:
   - `mo` itself (it becomes `0`);
   - if `mo = NAND(u, v)` with `u ≠ v` both non-atoms, then `u` and `v` (they become `1`);
   - otherwise `mo = ¬t` and `t` dies, plus a third member different from `mo` and `t`
@@ -129,23 +129,14 @@ theorem agree {m : ℕ} {x : Fin m} {S T : Finset (BF m)} (hS : NSL S)
 /-- **Three deaths.** -/
 theorem three_deaths {m : ℕ} {x : Fin m} {S : Finset (BF m)} (hS : NSL S) {mo : BF m}
     (hm : mo ∈ S) (hmx : ∀ z, mo z = true → z x = true) (hmna : ¬Atom mo)
-    (hsens : ∀ z, z x = true → ∃ f ∈ S, f z ≠ f (fix0 x z)) :
+    (hsens : ∃ z0, z0 x = true ∧ mo z0 = false ∧
+      ∃ f, IsWire S f ∧ f ≠ (fun z => z x) ∧ f z0 ≠ f (fix0 x z0)) :
     ∃ D ⊆ S, 3 ≤ D.card ∧ ∀ d ∈ D, Dies x d := by
   have hm0 : ∀ z, mo (fix0 x z) = false := by
     intro z; by_contra h
     have := hmx _ (by simpa using h); simp [fix0] at this
   have hmD : Dies x mo := ⟨hmna, Or.inl ⟨false, by funext z; exact hm0 z⟩⟩
-  -- a point with `x = 1` and `mo = 0`
-  obtain ⟨z0, hz0x, hz0m⟩ : ∃ z, z x = true ∧ mo z = false := by
-    by_contra h; push Not at h
-    apply hmna; refine Or.inr ⟨x, funext fun z => ?_⟩
-    cases hzx : z x
-    · cases hmz : mo z
-      · rfl
-      · simp [hmx z hmz] at hzx
-    · cases hmz : mo z
-      · simp [h z hzx] at hmz
-      · rfl
+  obtain ⟨z0, hz0x, hz0m, f, hfW, hfx, hfne⟩ := hsens
   -- inverter case
   have hinv : ∀ t, IsWire S t → (∀ z, mo z = !(t z)) → ∃ D ⊆ S, 3 ≤ D.card ∧ ∀ d ∈ D, Dies x d := by
     intro t htW hmt
@@ -171,7 +162,10 @@ theorem three_deaths {m : ℕ} {x : Fin m} {S : Finset (BF m)} (hS : NSL S) {mo 
         · rw [hz0m, hm0]
         · rw [Finset.mem_singleton.1 hk, ht1]
           have := hmt z0; rw [hz0m] at this; revert this; cases t z0 <;> simp
-      obtain ⟨f, hf, hfne⟩ := hsens z0 hz0x
+      rcases hfW with (⟨b, rfl⟩ | ⟨i, rfl⟩) | hf
+      · exact hfne rfl
+      · have hi : i ≠ x := fun h => hfx (by subst h; rfl)
+        exact hfne (fix0_ne hi z0).symm
       rcases agree hS hT f hf with h | h
       · exact hfne (hk f h)
       · exact hfne (h z0 hk)
@@ -218,7 +212,8 @@ theorem three_deaths {m : ℕ} {x : Fin m} {S : Finset (BF m)} (hS : NSL S) {mo 
 /-- **Per-bit bound.** `NF` drops by at least three when `x := 0`. -/
 theorem nf_perbit_three {m : ℕ} {x : Fin m} {S : Finset (BF m)} (hS : NSL S) {mo : BF m}
     (hm : mo ∈ S) (hmx : ∀ z, mo z = true → z x = true) (hmna : ¬Atom mo)
-    (hsens : ∀ z, z x = true → ∃ f ∈ S, f z ≠ f (fix0 x z)) :
+    (hsens : ∃ z0, z0 x = true ∧ mo z0 = false ∧
+      ∃ f, IsWire S f ∧ f ≠ (fun z => z x) ∧ f z0 ≠ f (fix0 x z0)) :
     NF (S.image (precomp (fix0 x))) + 3 ≤ NF S := by
   obtain ⟨D, hDS, hD3, hD⟩ := three_deaths hS hm hmx hmna hsens
   have := NF_image_add (fix0 x) (fix0_atom x) hDS hD
