@@ -1,0 +1,5 @@
+min+2nd+max n=2 K=8 d<=3:UNSAT(1s) d<=4:UNSAT(0s)
+min+2nd+max n=2 K=9 d<=3:UNSAT(0s) d<=4:UNSAT(1s)
+min+2nd+max n=2 K=10 d<=3:UNSAT(2s) d<=4:UNSAT(2s)
+min+2nd+max n=2 K=11 d<=3:UNSAT(6s) d<=4:UNSAT(13s)
+min+2nd+max n=2 K=12 d<=3:UNSAT(38s) d<=4:UNSAT(90s)

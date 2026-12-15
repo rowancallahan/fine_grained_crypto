@@ -1,0 +1,24 @@
+construction | w | two-input per key | inverters per key  -> mu_alpha per key-bit = (two+alpha*inv)/w
+A chain (proved, LSB via inverter)     w=1: two/key 2.0 inv/key 2.0  mu per key-bit: a=0:2.000 a=0.25:2.500 a=0.5:3.000 a=0.75:3.500 a=1:4.000
+A chain (proved, LSB via inverter)     w=2: two/key 7.0 inv/key 2.0  mu per key-bit: a=0:3.500 a=0.25:3.750 a=0.5:4.000 a=0.75:4.250 a=1:4.500
+A chain (proved, LSB via inverter)     w=3: two/key 12.0 inv/key 2.0  mu per key-bit: a=0:4.000 a=0.25:4.167 a=0.5:4.333 a=0.75:4.500 a=1:4.667
+A chain (proved, LSB via inverter)     w=4: two/key 17.0 inv/key 2.0  mu per key-bit: a=0:4.250 a=0.25:4.375 a=0.5:4.500 a=0.75:4.625 a=1:4.750
+A chain (proved, LSB via inverter)     w=6: two/key 27.0 inv/key 2.0  mu per key-bit: a=0:4.500 a=0.25:4.583 a=0.5:4.667 a=0.75:4.750 a=1:4.833
+A chain (proved, LSB via inverter)     w=8: two/key 37.0 inv/key 2.0  mu per key-bit: a=0:4.625 a=0.25:4.688 a=0.5:4.750 a=0.75:4.812 a=1:4.875
+B chain, inverter-free LSB             w=1: two/key 3.0 inv/key 1.0  mu per key-bit: a=0:3.000 a=0.25:3.250 a=0.5:3.500 a=0.75:3.750 a=1:4.000
+B chain, inverter-free LSB             w=2: two/key 8.0 inv/key 1.0  mu per key-bit: a=0:4.000 a=0.25:4.125 a=0.5:4.250 a=0.75:4.375 a=1:4.500
+B chain, inverter-free LSB             w=3: two/key 13.0 inv/key 1.0  mu per key-bit: a=0:4.333 a=0.25:4.417 a=0.5:4.500 a=0.75:4.583 a=1:4.667
+B chain, inverter-free LSB             w=4: two/key 18.0 inv/key 1.0  mu per key-bit: a=0:4.500 a=0.25:4.562 a=0.5:4.625 a=0.75:4.688 a=1:4.750
+B chain, inverter-free LSB             w=6: two/key 28.0 inv/key 1.0  mu per key-bit: a=0:4.667 a=0.25:4.708 a=0.5:4.750 a=0.75:4.792 a=1:4.833
+B chain, inverter-free LSB             w=8: two/key 38.0 inv/key 1.0  mu per key-bit: a=0:4.750 a=0.25:4.781 a=0.5:4.812 a=0.75:4.844 a=1:4.875
+C tail (3-key tail, w>=2)              w=2: two/key 6.5 inv/key 2.0  mu per key-bit: a=0:3.250 a=0.25:3.500 a=0.5:3.750 a=0.75:4.000 a=1:4.250
+C tail (3-key tail, w>=2)              w=3: two/key 11.5 inv/key 2.0  mu per key-bit: a=0:3.833 a=0.25:4.000 a=0.5:4.167 a=0.75:4.333 a=1:4.500
+C tail (3-key tail, w>=2)              w=4: two/key 16.5 inv/key 2.0  mu per key-bit: a=0:4.125 a=0.25:4.250 a=0.5:4.375 a=0.75:4.500 a=1:4.625
+C tail (3-key tail, w>=2)              w=6: two/key 26.5 inv/key 2.0  mu per key-bit: a=0:4.417 a=0.25:4.500 a=0.5:4.583 a=0.75:4.667 a=1:4.750
+C tail (3-key tail, w>=2)              w=8: two/key 36.5 inv/key 2.0  mu per key-bit: a=0:4.562 a=0.25:4.625 a=0.5:4.688 a=0.75:4.750 a=1:4.812
+D inverter-rich chain                  w=1: two/key 2.0 inv/key 2.0  mu per key-bit: a=0:2.000 a=0.25:2.500 a=0.5:3.000 a=0.75:3.500 a=1:4.000
+D inverter-rich chain                  w=2: two/key 6.0 inv/key 4.0  mu per key-bit: a=0:3.000 a=0.25:3.500 a=0.5:4.000 a=0.75:4.500 a=1:5.000
+D inverter-rich chain                  w=3: two/key 10.0 inv/key 6.0  mu per key-bit: a=0:3.333 a=0.25:3.833 a=0.5:4.333 a=0.75:4.833 a=1:5.333
+D inverter-rich chain                  w=4: two/key 14.0 inv/key 8.0  mu per key-bit: a=0:3.500 a=0.25:4.000 a=0.5:4.500 a=0.75:5.000 a=1:5.500
+D inverter-rich chain                  w=6: two/key 22.0 inv/key 12.0  mu per key-bit: a=0:3.667 a=0.25:4.167 a=0.5:4.667 a=0.75:5.167 a=1:5.667
+D inverter-rich chain                  w=8: two/key 30.0 inv/key 16.0  mu per key-bit: a=0:3.750 a=0.25:4.250 a=0.5:4.750 a=0.75:5.250 a=1:5.750

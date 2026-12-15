@@ -1,0 +1,10 @@
+min+max n=2 required non-atom outputs: 2
+min+max n=2 K=6 drop<=4 UNSAT 0s
+min+max n=2 K=7 drop<=4 UNSAT 0s
+min+max n=2 K=8 drop<=4 UNSAT 2s
+min+max n=2 K=9 drop<=4 UNSAT 9s
+min+max n=2 K=10 drop<=4 UNSAT 34s
+min+max n=2 K=11 drop<=4 UNSAT 12s
+min+max n=2 K=12 drop<=4 UNSAT 112s
+min+max n=2 K=13 drop<=4 TIMEOUT 116s
+min+max n=2 K=14 drop<=4 TIMEOUT 116s

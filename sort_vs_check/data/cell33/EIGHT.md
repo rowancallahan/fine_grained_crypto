@@ -87,3 +87,89 @@ Alternatives if L8 stalls: the masks themselves: r_s in C(c) forces v_s in C(c) 
     ./run_eight_ls.sh                              # local search, full menu (4 jobs, ~8 min) -> eight_ls.out, hls_*_all_*.json
     python3 eight_r1.py > eight_r1.out             # R1 transfer test; also: python3 eight_r1.py thin_new/*.json
     python3 eight_r2.py > eight_r2.out             # R2 pigeonhole/Ends test; thin_new/ = 43 masked builds from hunt_masked.py top 3 3 {8,16,30}
+
+## 6. k2 lead, 2026-12-15: closing L8 in THETA0 when the first output o* is AND/OR-type (PAPER, not in Lean)
+Notation as in PROOF.md. E(c) = members outside X ∪ R that are non-new under Z(0,c). theta0 gives |E(c)| ≥ 1 for some c; L8 needs |E(c)| ≥ 2 for some c.
+o* = first member of X, AND/OR-type, with inputs p ≠ q, both earlier than o* (so not in X), both in C(c*) (Lemma O).
+- (A) p, q ∉ R: E(c*) ⊇ {p, q}. Done.
+- (B) p ∈ R, q ∉ R. Lemma U on p gives e ∈ C(c*) \ (X ∪ R). If e ≠ q, done.
+  If e = q, the Lemma-U chain from p ends at q.
+  - Chain of length ≥ 2 (p = r_s, v_s = r_{s2}, …, ending at q) is impossible.
+    q is earlier than every reader in the chain (B1), so q is independent of those tops (B2). Hence o* = [s ⊕ s2 (⊕ s3) = α]·[q = β] up to polarity is invariant under flipping all chain tops together.
+    But A3, M3, O3 all change under flipping two (or three) tops together at a suitable point: A3 at 11·1 vs 00·1, M3 at 11 vs 00, O3 at 00·0 vs 11·0.
+  - Chain of length 1 (v_s = q): o* = [s = α']·[q = β] up to polarity. So o* ∈ {A3, O3} and q = ±AND2 or ±OR2 of the other two tops (PROOF.md section 5).
+    Then q ∉ R (S3), and q is constant on Q_0 and on Q_1 with different values. So q ∈ E(c) for BOTH c.
+    Apply Lemma O to q (no top-literal input):
+    - AND/OR-type gate: some side c' has two inputs of q in C(c'). Each is either outside R (an element of E(c') earlier than q) or in R (Lemma U gives an element of E(c') earlier than that reader, hence earlier than q). So E(c') ⊇ {q, element earlier than q}: |E(c')| ≥ 2.
+    - XOR-type gate: the later input u is non-new for both c and earlier than q.
+      u ∉ R: if u = r_t then t ⊕ q would be independent of t, but t ⊕ AND2(t, t') = t ∧ ¬t' depends on t (likewise for OR2, and t = s is excluded because q is independent of s).
+      So E(c) ⊇ {q, u} for both c.
+    This replaces the "3(b) descent" of section 3 by one step: q itself lies in E(c) for both c, so only ONE further element is needed, on q's side.
+- (C) p, q ∈ R (p = r_s, q = r_t). Lemma U ends e_p, e_q ∈ E(c*). If e_p ≠ e_q, done.
+  If e_p = e_q = e: e is earlier than both readers, so it is independent of s and t, and depends only on the third top s3 and lows.
+  In the direct shape (v_s = v_t = e, or v_s = r_t, v_t = e): o* (or ¬o*) restricted to a fixed value of e is a product of a literal in s and a literal in t.
+  This contradicts A3 (≡ 0 at s3 = 0), O3 (≡ 1 at s3 = 1) and M3 (s ∧ t at s3 = 0 but s ∨ t at s3 = 1, so no single polarity works).
+  The remaining chain shapes (through r_{s3}) reduce the same way to "o* invariant under flipping two tops", which is impossible as in (B).
+Status: (A), (B) and (C) together close L8 in THETA0 for AND/OR-type o*, on paper. Remaining open:
+- (O2a) THETA0 with XOR-type o*;
+- (O2b) THETA1;
+- (O1) thin masked.
+Not checked by a second reader and not in Lean. The case (C) chain enumeration is the least careful part.
+
+## 7. k2 lead: THETA0 with XOR-type o* (PAPER sketch, partial)
+o* = u ⊕ W' ⊕ k' (Lemma O-xor). u is earlier than o*, u ∉ X ∪ R (theta0), and u is non-new for both c.
+- If u ∈ C(c) for some c: W' is a member jw in C(c), earlier than u. Then jw (if ∉ R), or its Lemma-U element (if jw ∈ R), together with u gives |E(c)| ≥ 2.
+- Otherwise u is non-constant on both Q_c. Then ANY member of C(c) \ (X ∪ R) differs from u, so a second element comes from any of the following:
+  - a reader in C(c) (Lemma U);
+  - an AND/OR-type X output with an input outside X. Its inputs cannot both be in X, because no X output is a 2-input function of the other two:
+    - O3 from A3, M3: compare the all-zero point with a one-top point;
+    - A3 from M3, O3: compare a two-top point with the all-ones point;
+    - M3 from A3, O3: compare a one-top point with a two-top point;
+  - an XOR-type X output o_k whose merged input u_k lies in X. Then W'_k is constant on both cubes, so W'_k (or its Lemma-U element) lies in C(c);
+  - an XOR-type X output with u_k ∉ X and u_k ≠ u.
+- Remaining bad shape: the other two outputs are o_k = u ⊕ W'_k ⊕ const as well, with all W' earlier than u.
+  On each Q_c the members among W', W'_2, W'_3 all have image ±u|Q_c. So two distinct member W's merge, and the later one is non-new for both c. It counts unless it is a reader.
+  Open: the sub-case where these merges are readers, or the W's are low literals.
+
+## 8. Independent check of section 6 (reviewer agent, 2026-12-15)
+Verdict: the conclusion of section 6 is CORRECT, i.e. THETA0 with AND/OR-type o* gives 8. Two cases are restated so that they use only what `lemmaU` returns (some j < r, constant on Q_c, outside R ∪ X), not chain ends.
+- (A) Correct as written.
+- (B) p = r_s, q ∉ R. Case on v_s:
+  - v_s ∉ R and v_s ≠ q: E ⊇ {v_s, q}.
+  - v_s = r_{s2}: apply lemmaU to r_{s2}, giving j. If j ≠ q, done. If j = q: q is independent of s and s2 (B1/B2), so o* is invariant under flipping s and s2 together. Contradiction.
+  - v_s = q: the length-1 analysis. o*' = [s=α']∧[q=β] is constant on a half-cube, so it is A3 = s∧[q=β] or O3 = s∨[q≠β], and q = ±AND2/OR2 of the other two tops.
+    - Lemma O on q needs a variant allowing value xor κ c on Q_c.
+    - The XOR sub-case "u ∉ R" argument is correct.
+- (C) p = r_s, q = r_t with q < p. Case on (v_s, v_t), with v_s ∈ {∉R, q, r_{s3}} and v_t ∈ {∉R, r_{s3}}:
+  1. both ∉ R and different: done. Equal: point-indicator contradiction for A3/M3/O3 with a fixed polarity.
+  2. v_s = q: q would be ±AND2/OR2(t, s3), but q = t ⊕ v_t. Contradiction.
+  3. and 4. one mask is r_{s3} and the lemmaU output equals the other mask: that mask then depends on no top and is constant on Q_c, so it is trivial. Contradiction.
+  5. v_s = v_t = r_{s3}: point-indicator contradiction.
+New Lean lemmas needed:
+1. a LemOA variant exposing the gate equation;
+2. lemmaO with value xor κ c;
+3. ¬IsR ⇒ no top-literal input;
+4. B1 for the wires of an earlier reader;
+5. a joint flip of two tops changes every X member;
+6. classification of o* = ±[s=α]∧[q=β];
+7. B5 for AND2/OR2;
+8. no X member is ± a point indicator in (s,t) with fixed polarity;
+9. a top-independent member constant on Q_c is trivial;
+10. card_eight.
+
+## 9. k2 lead: THETA0 with XOR-type o* (PAPER, complete; replaces the open end of section 7)
+Data (rest_types.py): every THETA family in the store (34) is THETA0 with o* = A3 of AND type, already proved in Lean (theta0_and_eight). THETA1 and XOR-type o* have no stored instance.
+Setting: o* = u ⊕ W' ⊕ k' (LemOB). u ∉ X ∪ R, u is non-new for both c. Goal: one more Good element (non-new, ∉ X ∪ R) for some c.
+1. u ∈ C(c) for some c: W' is a member in C(c), earlier than u, and ∉ X. It (or its lemmaU element) is Good at c and differs from u. Done.
+2. u is non-constant on both cubes. Any Good element taken from some C(c) differs from u. Apply lemmaO to the other two outputs o_k (hnl holds by B5X and no AO).
+   - LemOA: the inputs cannot both be X members, because no X output is a two-input function of the other two (check on top patterns). An input p ∉ X lies in C(c_k), so p or its lemmaU element is Good. Done.
+   - LemOB with u_k ∈ X: u_k is constant on both cubes, so W'_k is a member jw in C(c). Also jw ∉ X, since o_k = X ⊕ X ⊕ const is not an X function (the pairwise XORs are [#=2], [#=1], [#∈{1,2}]). Good. Done.
+   - LemOB with u_k ∉ X and u_k ≠ u: u_k ∉ R (B5X), so u_k is Good for every c. Done.
+   - Remaining: all three outputs are u ⊕ W_k ⊕ const, with W_k earlier than u. On each Q_c every W_k has image ±u|Q_c.
+     - The W's are pairwise distinct, since W_a = W_b would make X_a ⊕ X_b constant.
+     - At most one W is a low literal, since two low literals would make X_a ⊕ X_b top-free.
+     - Among member W's, a later one merges with an earlier one: nn_of_rel, for both c. If a low literal y is among them, u|Q = ±y is trivial and every member W has a trivial image.
+     - Hence among the member W's, all but possibly the earliest (and with a low literal, all of them) are non-new for both c.
+     - Key lemma (mixed difference): two member W's cannot both be readers. If W_a = r_s and W_b = r_t (s ≠ t), then X_a ⊕ X_b ⊕ s ⊕ t = v_s ⊕ v_t ⊕ const, with v_s independent of s and v_t independent of t. So for fixed third top and lows, the mixed second difference in (s, t) of X_a ⊕ X_b is 0. But [#=2] at s3 = 0 is s∧t (difference 1), [#=1] at s3 = 1 is ¬s∧¬t (difference 1), and [#∈{1,2}] at s3 = 0 is s∨t (difference 1).
+     - So a non-new member W outside R exists. It is earlier than u, hence ∉ X, and it differs from u. Done.
+So THETA0 gives 8 for every first-output type, on paper. Not refereed yet. Lean: next. Left after this: THETA1.

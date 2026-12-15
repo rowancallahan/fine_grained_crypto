@@ -1,0 +1,4 @@
+3_2 mm_bucket key 2 bit 1 dying 3 [('->0', 'has_complement_in_S'), ('->1', 'has_complement_in_S'), ('->1', 'neg(x)')]
+3_2 bk_best key 2 bit 1 dying 3 [('->0', 'has_complement_in_S'), ('->1', 'has_complement_in_S'), ('->1', 'neg(x)')]
+3_3 mm_bucket key 2 bit 2 dying 3 [('->0', 'has_complement_in_S'), ('->1', 'has_complement_in_S'), ('->1', 'neg(x)')]
+3_3 bk_best key 2 bit 2 dying 3 [('->0', 'has_complement_in_S'), ('->1', 'has_complement_in_S'), ('->1', 'neg(x)')]

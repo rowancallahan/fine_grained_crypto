@@ -1,0 +1,8 @@
+3 8 netA(3cmp) 255 verify True exhaustive 2^24
+  measured 7.043437242507935
+3 8 netB(3cmp) 255 verify True exhaustive 2^24
+  measured 4.550760746002197
+3 8 bucket_best 11227 verify True exhaustive 2^24
+  measured 54.631397008895874
+3 8 bucket_fa 12368 verify True exhaustive 2^24
+  measured 43.783714056015015
