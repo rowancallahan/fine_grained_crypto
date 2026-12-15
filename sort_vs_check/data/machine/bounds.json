@@ -9,7 +9,11 @@
 "sort": [
 2,
 2
-]
+],
+"nand_check": 2,
+"nand_sort": 5,
+"and_check": 1,
+"and_sort": 2
 },
 {
 "n": 3,
@@ -21,7 +25,11 @@
 "sort": [
 6,
 6
-]
+],
+"nand_check": 6,
+"nand_sort": 14,
+"and_check": 3,
+"and_sort": 6
 },
 {
 "n": 4,
@@ -33,7 +41,11 @@
 "sort": [
 10,
 10
-]
+],
+"nand_check": 10,
+"nand_sort": 22,
+"and_check": 5,
+"and_sort": 10
 },
 {
 "n": 5,
@@ -45,7 +57,11 @@
 "sort": [
 12,
 16
-]
+],
+"nand_check": 14,
+"nand_sort": 34,
+"and_check": 7,
+"and_sort": 12
 },
 {
 "n": 6,
@@ -81,7 +97,11 @@
 "sort": [
 21,
 34
-]
+],
+"nand_check": 26,
+"nand_sort": 70,
+"and_check": 13,
+"and_sort": 27
 },
 {
 "n": 9,
@@ -189,7 +209,11 @@
 "sort": [
 9,
 9
-]
+],
+"nand_check": 8,
+"nand_sort": 18,
+"and_check": 2,
+"and_sort": 3
 },
 {
 "n": 3,
@@ -201,7 +225,11 @@
 "sort": [
 13,
 27
-]
+],
+"nand_check": 17,
+"nand_sort": 54,
+"and_check": 5,
+"and_sort": 9
 },
 {
 "n": 4,
@@ -213,7 +241,11 @@
 "sort": [
 17,
 45
-]
+],
+"nand_check": 26,
+"nand_sort": 90,
+"and_check": 8,
+"and_sort": 15
 },
 {
 "n": 5,
@@ -225,7 +257,11 @@
 "sort": [
 22,
 68
-]
+],
+"nand_check": 35,
+"nand_sort": 162,
+"and_check": 11,
+"and_sort": 27
 },
 {
 "n": 6,
@@ -261,7 +297,11 @@
 "sort": [
 37,
 134
-]
+],
+"nand_check": 62,
+"nand_sort": 317,
+"and_check": 20,
+"and_sort": 57
 },
 {
 "n": 2,
@@ -273,7 +313,11 @@
 "sort": [
 12,
 17
-]
+],
+"nand_check": 14,
+"nand_sort": 31,
+"and_check": 3,
+"and_sort": 5
 },
 {
 "n": 3,
@@ -285,7 +329,11 @@
 "sort": [
 20,
 51
-]
+],
+"nand_check": 28,
+"nand_sort": 93,
+"and_check": 7,
+"and_sort": 15
 },
 {
 "n": 4,
@@ -297,7 +345,11 @@
 "sort": [
 25,
 85
-]
+],
+"nand_check": 42,
+"nand_sort": 155,
+"and_check": 11,
+"and_sort": 25
 },
 {
 "n": 5,
@@ -309,7 +361,11 @@
 "sort": [
 32,
 153
-]
+],
+"nand_check": 56,
+"nand_sort": 279,
+"and_check": 15,
+"and_sort": 45
 },
 {
 "n": 6,
@@ -345,7 +401,11 @@
 "sort": [
 53,
 323
-]
+],
+"nand_check": 98,
+"nand_sort": 589,
+"and_check": 27,
+"and_sort": 95
 },
 {
 "n": 2,
@@ -357,7 +417,11 @@
 "sort": [
 16,
 24
-]
+],
+"nand_check": 20,
+"nand_sort": 43,
+"and_check": 4,
+"and_sort": 7
 },
 {
 "n": 3,
@@ -369,7 +433,11 @@
 "sort": [
 27,
 72
-]
+],
+"nand_check": 39,
+"nand_sort": 129,
+"and_check": 9,
+"and_sort": 21
 },
 {
 "n": 4,
@@ -381,7 +449,11 @@
 "sort": [
 33,
 120
-]
+],
+"nand_check": 58,
+"nand_sort": 215,
+"and_check": 14,
+"and_sort": 35
 },
 {
 "n": 5,
@@ -393,7 +465,11 @@
 "sort": [
 42,
 216
-]
+],
+"nand_check": 77,
+"nand_sort": 387,
+"and_check": 19,
+"and_sort": 63
 },
 {
 "n": 6,
@@ -429,7 +505,11 @@
 "sort": [
 69,
 456
-]
+],
+"nand_check": 134,
+"nand_sort": 817,
+"and_check": 34,
+"and_sort": 133
 },
 {
 "n": 2,
@@ -441,7 +521,11 @@
 "sort": [
 32,
 52
-]
+],
+"nand_check": 44,
+"nand_sort": 91,
+"and_check": 8,
+"and_sort": 15
 },
 {
 "n": 3,
@@ -453,7 +537,11 @@
 "sort": [
 55,
 156
-]
+],
+"nand_check": 83,
+"nand_sort": 273,
+"and_check": 17,
+"and_sort": 45
 },
 {
 "n": 4,
@@ -465,7 +553,11 @@
 "sort": [
 65,
 260
-]
+],
+"nand_check": 122,
+"nand_sort": 455,
+"and_check": 26,
+"and_sort": 75
 },
 {
 "n": 5,
@@ -477,7 +569,11 @@
 "sort": [
 82,
 468
-]
+],
+"nand_check": 161,
+"nand_sort": 819,
+"and_check": 35,
+"and_sort": 135
 },
 {
 "n": 6,
@@ -513,7 +609,11 @@
 "sort": [
 133,
 988
-]
+],
+"nand_check": 278,
+"nand_sort": 1729,
+"and_check": 62,
+"and_sort": 285
 },
 {
 "n": 9,
