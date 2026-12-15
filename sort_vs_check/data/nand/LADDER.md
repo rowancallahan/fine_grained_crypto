@@ -59,3 +59,15 @@ Margin vs checker (5nw − n − 5w − 1): (3nw − w − 1) − checker = −2
 | `nand_sorter_four_eight_perbit` | PROVED: NAND sorter (4,8) ≥ 87 via PerBitKill.nand_sorter_perbit | Nand/Cell48.lean |
 
 PerBitM.lean reduced to new content (ns SortVsCheck.Nand.PerBitM): M_kill_three, nand_step_kill, nandFamBound_succ_of_bitKill. Key step 3w and 3nw bound: main's Nand/PerBitKill.lean (nandBitKill_three l.29, nand_sorter_perbit l.149).
+
+## Adaptive key choice (Nand/AdaptKey.lean)
+| result | statement | file:line |
+|---|---|---|
+| `rl`, `nsl_rl`, `M_rl`, `isSort_rl` | key relabelling preserves NSL, M, sorter | AdaptKey.lean:32/67/82/60 |
+| `NandKeyKillAdapt g w0` | per family ∃ σ: zeroing key via rl σ ∘ embK kills ≥ g w | AdaptKey.lean:108 |
+| `nandFamBound_succ_of_adapt` | NandKeyKillAdapt ⇒ NandFamBound n w B → NandFamBound (n+1) w (B + g w) | AdaptKey.lean:115 |
+| `NandBitKillAdapt c w0` | OPEN: per family ∃ σ, ∀ j < w, per-bit drop along that key ≥ c w j | AdaptKey.lean:138 |
+| `nandKeyKillAdapt_of_bitKillAdapt` | per-family telescoping | AdaptKey.lean:146 |
+| `strictSeparationNand_of_bitKillAdapt` | CONDITIONAL (NandBitKillAdapt c5 w0): StrictSeparationNand n w, n ≥ 2, w ≥ max 1 w0 | AdaptKey.lean:218 |
+| `exists_good_key` | generic pigeonhole (≤ 2 bad keys/bit, 2w < n+1 ⇒ key good at all bits); unused | AdaptKey.lean:226 |
+Data (k2 lead, 3-key pool): best key per circuit ⇒ ≥ 5 atom deaths at every bit (fixed key: 3). No structural criterion yet.
