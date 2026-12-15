@@ -1,0 +1,24 @@
+w 6 P 2048 circuits 164 (sampled; exhaustive infeasible at 3w inputs)
+ per position: min best-key atom deaths [12, 12, 12, 12, 13, 12]
+ per position: min best-key M drop      [20, 21, 21, 21, 24, 14]
+ min total best-key atom deaths 80  min total M drop 131  target 5w-1 = 29
+ sizes [255, 256, 265, 271, 275] ...
+ worst circuit comp011201111 size 255 per-bit deaths [12, 12, 12, 12, 14, 28]
+w 8 P 2048 circuits 164 (sampled; exhaustive infeasible at 3w inputs)
+ per position: min best-key atom deaths [12, 12, 12, 12, 12, 12, 13, 12]
+ per position: min best-key M drop      [20, 21, 21, 21, 21, 21, 23, 14]
+ min total best-key atom deaths 108  min total M drop 177  target 5w-1 = 39
+ sizes [344, 345, 359, 365, 373] ...
+ worst circuit comp011201101 size 359 per-bit deaths [12, 12, 12, 12, 12, 12, 13, 23]
+w 12 P 2048 circuits 164 (sampled; exhaustive infeasible at 3w inputs)
+ per position: min best-key atom deaths [12, 12, 12, 12, 12, 12, 12, 11, 12, 9, 9, 11]
+ per position: min best-key M drop      [21, 21, 21, 21, 21, 21, 21, 21, 20, 17, 21, 12]
+ min total best-key atom deaths 157  min total M drop 272  target 5w-1 = 59
+ sizes [520, 525, 547, 553, 569] ...
+ worst circuit comp011201101 size 547 per-bit deaths [13, 13, 13, 13, 13, 13, 14, 12, 14, 13, 9, 40]
+w 16 P 2048 circuits 164 (sampled; exhaustive infeasible at 3w inputs)
+ per position: min best-key atom deaths [12, 12, 12, 12, 12, 12, 13, 10, 11, 9, 9, 9, 9, 9, 9, 10]
+ per position: min best-key M drop      [21, 21, 21, 21, 21, 21, 27, 19, 20, 6, 10, 17, 17, 18, 20, 14]
+ min total best-key atom deaths 195  min total M drop 376  target 5w-1 = 79
+ sizes [696, 705, 735, 741, 765] ...
+ worst circuit comp011201101 size 735 per-bit deaths [12, 12, 12, 12, 12, 12, 13, 11, 11, 15, 9, 11, 9, 9, 9, 26]
