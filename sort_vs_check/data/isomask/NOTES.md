@@ -31,3 +31,15 @@ Next: a search for a full family (local search on 3-key, w = 2 B2 sorters) check
 - Next: s2search.py searches directly at the S2 level with the Lean-exact hypotheses.
   - Any S2-level family can be lifted to a full sorter with mux(top0, Gen(v ∧ top0), Spec).
   - That lift makes kill(top0 := 0) large and S|top0:=0 = Spec ∪ trivial.
+
+## 4. IsolatedMaskImpossible is FALSE (helper H4, verified by the k2 lead)
+- H4_iso.json (AND-type mask) and H4_iso_xor.json (XOR-type mask) are 3-key, 2-bit B2 sorters. On thinmask.analyse (Lean-exact hypotheses) each gives:
+  - sorts = True;
+  - 4 instances, 3 of them with twokill = False;
+  - kill(top0) = 54, k1 = 20, k2 = 1, conclusion kill = 21.
+- Construction (H4_build.py) has three layers:
+  - top layer: mux(top0, Gen(v ∧ top0), ·);
+  - middle layer: O1 ∨ (¬x ∧ O0), with O1 built from x-masked inputs, never computing x ∧ ¬y, so |KSet| = 3 with g = x ∧ a1;
+  - bottom layer (x := 0): a small block with a single reader of y and one collapse.
+- Consequence: the hypotheses are consistent. Any proof of IsolatedMaskOpen (and its And/Xor parts) must get the 5 classes another way.
+  In these families step 1 (t := 0) alone kills 20, so a direct count (k1 ≥ 4 in the isolated case?) is the natural route.
