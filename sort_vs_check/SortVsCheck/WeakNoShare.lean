@@ -4,6 +4,7 @@ public import SortVsCheck.PhiDual
 public import SortVsCheck.KeyZeroSep
 public import SortVsCheck.TwoKeyWidth
 public import SortVsCheck.Tiny.Sort22c
+public import SortVsCheck.TwoKeyBase8
 public import SortVsCheck.Nand.Lower
 
 /-!
@@ -15,7 +16,7 @@ residual family contains a two-key sorter, so it has `≥ 4w` non-trivial classe
 classes (`KeyZero.kill_all`).
 
 **Proved here (unconditional).**
-* `sortFamBound_two_4w`, `sortFamBound_three_6w`, `three_key_size_6w`: three `w`-bit keys need
+* `sortFamBound_three_6w` (from `TwoKeyBase8.sortFamBound_two_4w`), `three_key_size_6w`: three `w`-bit keys need
   `6w = 4w + 2w` gates (`w ≥ 2`).  This is NOT better than the previously proved `7w - 1`
   (`three_key_size_best`, `w ≥ 3`; `six_le_best`).
 * `rmap_bound`: for every key `σ` and side `c`, the restricted family has `≥ 4w` classes and loses
@@ -39,11 +40,6 @@ open Cslib.Circuits
 open scoped Classical
 
 /-! ### Two keys with `4w` classes; three keys with `6w` -/
-
-theorem sortFamBound_two_4w {w : ℕ} (hw : 2 ≤ w) : SortFamBound 2 w (4 * w) := by
-  have h := two_key_N_of_base (w₀ := 2) (B := 8) (by omega) sort22_N8 hw
-  rw [show 8 + 4 * (w - 2) = 4 * w by omega] at h
-  exact twoKeyN_iff.2 h
 
 theorem sortFamBound_three_6w {w : ℕ} (hw : 2 ≤ w) : SortFamBound 3 w (6 * w) := by
   have h : SortFamBound (2 + 1) w (4 * w + 2 * w) :=
