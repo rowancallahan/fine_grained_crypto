@@ -1,0 +1,4322 @@
+[
+ {
+  "file": "cell33/circuits/hls_3_2_top_s3.json",
+  "n": 3,
+  "w": 2,
+  "N": 30,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 17,
+   "0:1": 15,
+   "1:0": 17,
+   "1:1": 18,
+   "2:0": 16,
+   "2:1": 18
+  },
+  "maxkill": 18,
+  "minkill": 15,
+  "minunion": 19,
+  "maxinter": 15,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 17,
+    "d1": 15,
+    "inter": 9,
+    "union": 23,
+    "cls": {
+     "reader": 4,
+     "onlykey": 0,
+     "out": 0,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 17,
+    "d1": 18,
+    "inter": 11,
+    "union": 24,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 16,
+    "d1": 18,
+    "inter": 15,
+    "union": 19,
+    "cls": {
+     "reader": 7,
+     "onlykey": 0,
+     "out": 5,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "cell33/circuits/hls_3_3_top_s10.json",
+  "n": 3,
+  "w": 3,
+  "N": 55,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 35,
+   "0:1": 28,
+   "1:0": 29,
+   "1:1": 32,
+   "2:0": 23,
+   "2:1": 36
+  },
+  "maxkill": 36,
+  "minkill": 23,
+  "minunion": 36,
+  "maxinter": 23,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 35,
+    "d1": 28,
+    "inter": 14,
+    "union": 49,
+    "cls": {
+     "reader": 10,
+     "onlykey": 0,
+     "out": 0,
+     "other": 4,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 29,
+    "d1": 32,
+    "inter": 12,
+    "union": 49,
+    "cls": {
+     "reader": 8,
+     "onlykey": 0,
+     "out": 0,
+     "other": 4,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 23,
+    "d1": 36,
+    "inter": 23,
+    "union": 36,
+    "cls": {
+     "reader": 9,
+     "onlykey": 0,
+     "out": 9,
+     "other": 7,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "cell33/circuits/hunt_top_3_3_top_cap12_s14.json",
+  "n": 3,
+  "w": 3,
+  "N": 1225,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 262,
+   "0:1": 267,
+   "1:0": 389,
+   "1:1": 356,
+   "2:0": 54,
+   "2:1": 88
+  },
+  "maxkill": 389,
+  "minkill": 54,
+  "minunion": 104,
+  "maxinter": 220,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 262,
+    "d1": 267,
+    "inter": 131,
+    "union": 398,
+    "cls": {
+     "reader": 58,
+     "onlykey": 1,
+     "out": 0,
+     "other": 73,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 389,
+    "d1": 356,
+    "inter": 220,
+    "union": 525,
+    "cls": {
+     "reader": 83,
+     "onlykey": 4,
+     "out": 1,
+     "other": 136,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 54,
+    "d1": 88,
+    "inter": 38,
+    "union": 104,
+    "cls": {
+     "reader": 18,
+     "onlykey": 0,
+     "out": 2,
+     "other": 18,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "cell33/circuits/hunt_top_3_3_top_cap4_s2.json",
+  "n": 3,
+  "w": 3,
+  "N": 1263,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 376,
+   "0:1": 295,
+   "1:0": 133,
+   "1:1": 156,
+   "2:0": 196,
+   "2:1": 260
+  },
+  "maxkill": 376,
+  "minkill": 133,
+  "minunion": 212,
+  "maxinter": 191,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 376,
+    "d1": 295,
+    "inter": 191,
+    "union": 480,
+    "cls": {
+     "reader": 87,
+     "onlykey": 2,
+     "out": 2,
+     "other": 102,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 133,
+    "d1": 156,
+    "inter": 77,
+    "union": 212,
+    "cls": {
+     "reader": 36,
+     "onlykey": 1,
+     "out": 0,
+     "other": 41,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 196,
+    "d1": 260,
+    "inter": 95,
+    "union": 361,
+    "cls": {
+     "reader": 55,
+     "onlykey": 1,
+     "out": 2,
+     "other": 38,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "cell33/hls_3_2_all_s22.json",
+  "n": 3,
+  "w": 2,
+  "N": 30,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 17,
+   "0:1": 16,
+   "1:0": 18,
+   "1:1": 18,
+   "2:0": 17,
+   "2:1": 19
+  },
+  "maxkill": 19,
+  "minkill": 16,
+  "minunion": 20,
+  "maxinter": 16,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 17,
+    "d1": 16,
+    "inter": 10,
+    "union": 23,
+    "cls": {
+     "reader": 5,
+     "onlykey": 0,
+     "out": 0,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 18,
+    "d1": 18,
+    "inter": 12,
+    "union": 24,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 6,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 17,
+    "d1": 19,
+    "inter": 16,
+    "union": 20,
+    "cls": {
+     "reader": 7,
+     "onlykey": 0,
+     "out": 5,
+     "other": 6,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "cell33/hls_3_3_all_s25.json",
+  "n": 3,
+  "w": 3,
+  "N": 64,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 41,
+   "0:1": 25,
+   "1:0": 38,
+   "1:1": 38,
+   "2:0": 27,
+   "2:1": 44
+  },
+  "maxkill": 44,
+  "minkill": 25,
+  "minunion": 47,
+  "maxinter": 24,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 41,
+    "d1": 25,
+    "inter": 13,
+    "union": 53,
+    "cls": {
+     "reader": 7,
+     "onlykey": 0,
+     "out": 0,
+     "other": 6,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 38,
+    "d1": 38,
+    "inter": 20,
+    "union": 56,
+    "cls": {
+     "reader": 10,
+     "onlykey": 0,
+     "out": 0,
+     "other": 10,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 27,
+    "d1": 44,
+    "inter": 24,
+    "union": 47,
+    "cls": {
+     "reader": 12,
+     "onlykey": 0,
+     "out": 7,
+     "other": 7,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "cell33/hls_3_3_all_s26.json",
+  "n": 3,
+  "w": 3,
+  "N": 61,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 41,
+   "0:1": 29,
+   "1:0": 32,
+   "1:1": 35,
+   "2:0": 24,
+   "2:1": 42
+  },
+  "maxkill": 42,
+  "minkill": 24,
+  "minunion": 42,
+  "maxinter": 24,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 41,
+    "d1": 29,
+    "inter": 15,
+    "union": 55,
+    "cls": {
+     "reader": 11,
+     "onlykey": 0,
+     "out": 0,
+     "other": 4,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 32,
+    "d1": 35,
+    "inter": 13,
+    "union": 54,
+    "cls": {
+     "reader": 9,
+     "onlykey": 0,
+     "out": 0,
+     "other": 4,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 24,
+    "d1": 42,
+    "inter": 24,
+    "union": 42,
+    "cls": {
+     "reader": 9,
+     "onlykey": 0,
+     "out": 9,
+     "other": 8,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "cell33/hls_3_3_all_s27.json",
+  "n": 3,
+  "w": 3,
+  "N": 89,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 71,
+   "0:1": 31,
+   "1:0": 56,
+   "1:1": 44,
+   "2:0": 25,
+   "2:1": 54
+  },
+  "maxkill": 71,
+  "minkill": 25,
+  "minunion": 56,
+  "maxinter": 24,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 71,
+    "d1": 31,
+    "inter": 19,
+    "union": 83,
+    "cls": {
+     "reader": 10,
+     "onlykey": 0,
+     "out": 0,
+     "other": 9,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 56,
+    "d1": 44,
+    "inter": 24,
+    "union": 76,
+    "cls": {
+     "reader": 8,
+     "onlykey": 0,
+     "out": 0,
+     "other": 16,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 25,
+    "d1": 54,
+    "inter": 23,
+    "union": 56,
+    "cls": {
+     "reader": 10,
+     "onlykey": 0,
+     "out": 9,
+     "other": 6,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "cell33/machine_sort_3_2.json",
+  "n": 3,
+  "w": 2,
+  "N": 27,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 18,
+   "0:1": 16,
+   "1:0": 18,
+   "1:1": 16,
+   "2:0": 16,
+   "2:1": 16
+  },
+  "maxkill": 18,
+  "minkill": 16,
+  "minunion": 18,
+  "maxinter": 14,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 18,
+    "d1": 16,
+    "inter": 8,
+    "union": 26,
+    "cls": {
+     "reader": 5,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 18,
+    "d1": 16,
+    "inter": 8,
+    "union": 26,
+    "cls": {
+     "reader": 4,
+     "onlykey": 0,
+     "out": 0,
+     "other": 4,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 16,
+    "d1": 16,
+    "inter": 14,
+    "union": 18,
+    "cls": {
+     "reader": 4,
+     "onlykey": 0,
+     "out": 6,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "cell33/machine_sort_3_3.json",
+  "n": 3,
+  "w": 3,
+  "N": 54,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 36,
+   "0:1": 24,
+   "1:0": 34,
+   "1:1": 30,
+   "2:0": 27,
+   "2:1": 36
+  },
+  "maxkill": 36,
+  "minkill": 24,
+  "minunion": 36,
+  "maxinter": 27,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 36,
+    "d1": 24,
+    "inter": 12,
+    "union": 48,
+    "cls": {
+     "reader": 8,
+     "onlykey": 0,
+     "out": 0,
+     "other": 4,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 34,
+    "d1": 30,
+    "inter": 16,
+    "union": 48,
+    "cls": {
+     "reader": 12,
+     "onlykey": 0,
+     "out": 0,
+     "other": 4,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 27,
+    "d1": 36,
+    "inter": 27,
+    "union": 36,
+    "cls": {
+     "reader": 12,
+     "onlykey": 0,
+     "out": 9,
+     "other": 7,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "cell33/thin_new/hunt_top_3_3_top_cap16_s14.json",
+  "n": 3,
+  "w": 3,
+  "N": 1225,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 262,
+   "0:1": 267,
+   "1:0": 389,
+   "1:1": 356,
+   "2:0": 54,
+   "2:1": 88
+  },
+  "maxkill": 389,
+  "minkill": 54,
+  "minunion": 104,
+  "maxinter": 220,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 262,
+    "d1": 267,
+    "inter": 131,
+    "union": 398,
+    "cls": {
+     "reader": 58,
+     "onlykey": 1,
+     "out": 0,
+     "other": 73,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 389,
+    "d1": 356,
+    "inter": 220,
+    "union": 525,
+    "cls": {
+     "reader": 83,
+     "onlykey": 4,
+     "out": 1,
+     "other": 136,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 54,
+    "d1": 88,
+    "inter": 38,
+    "union": 104,
+    "cls": {
+     "reader": 18,
+     "onlykey": 0,
+     "out": 2,
+     "other": 18,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "cell33/thin_new/hunt_top_3_3_top_cap30_s110.json",
+  "n": 3,
+  "w": 3,
+  "N": 1240,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 150,
+   "0:1": 92,
+   "1:0": 183,
+   "1:1": 294,
+   "2:0": 167,
+   "2:1": 241
+  },
+  "maxkill": 294,
+  "minkill": 92,
+  "minunion": 195,
+  "maxinter": 115,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 150,
+    "d1": 92,
+    "inter": 47,
+    "union": 195,
+    "cls": {
+     "reader": 32,
+     "onlykey": 0,
+     "out": 0,
+     "other": 15,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 183,
+    "d1": 294,
+    "inter": 115,
+    "union": 362,
+    "cls": {
+     "reader": 80,
+     "onlykey": 3,
+     "out": 1,
+     "other": 34,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 167,
+    "d1": 241,
+    "inter": 114,
+    "union": 294,
+    "cls": {
+     "reader": 87,
+     "onlykey": 2,
+     "out": 2,
+     "other": 25,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "cell33/thin_new/hunt_top_3_3_top_cap30_s51.json",
+  "n": 3,
+  "w": 3,
+  "N": 1400,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 238,
+   "0:1": 345,
+   "1:0": 246,
+   "1:1": 384,
+   "2:0": 148,
+   "2:1": 138
+  },
+  "maxkill": 384,
+  "minkill": 138,
+  "minunion": 211,
+  "maxinter": 155,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 238,
+    "d1": 345,
+    "inter": 144,
+    "union": 439,
+    "cls": {
+     "reader": 93,
+     "onlykey": 1,
+     "out": 0,
+     "other": 51,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 246,
+    "d1": 384,
+    "inter": 155,
+    "union": 475,
+    "cls": {
+     "reader": 82,
+     "onlykey": 2,
+     "out": 0,
+     "other": 73,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 148,
+    "d1": 138,
+    "inter": 75,
+    "union": 211,
+    "cls": {
+     "reader": 68,
+     "onlykey": 0,
+     "out": 0,
+     "other": 7,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "cell33/thin_new/hunt_top_3_3_top_cap8_s24.json",
+  "n": 3,
+  "w": 3,
+  "N": 1467,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 514,
+   "0:1": 312,
+   "1:0": 158,
+   "1:1": 113,
+   "2:0": 351,
+   "2:1": 233
+  },
+  "maxkill": 514,
+  "minkill": 113,
+  "minunion": 211,
+  "maxinter": 175,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 514,
+    "d1": 312,
+    "inter": 175,
+    "union": 651,
+    "cls": {
+     "reader": 111,
+     "onlykey": 1,
+     "out": 2,
+     "other": 62,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 158,
+    "d1": 113,
+    "inter": 60,
+    "union": 211,
+    "cls": {
+     "reader": 8,
+     "onlykey": 0,
+     "out": 2,
+     "other": 50,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 351,
+    "d1": 233,
+    "inter": 145,
+    "union": 439,
+    "cls": {
+     "reader": 94,
+     "onlykey": 0,
+     "out": 2,
+     "other": 49,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "doubling/plain_2_3.json",
+  "n": 2,
+  "w": 3,
+  "N": 18,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 18,
+   "0:1": 14,
+   "1:0": 14,
+   "1:1": 18
+  },
+  "maxkill": 18,
+  "minkill": 14,
+  "minunion": 18,
+  "maxinter": 14,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 18,
+    "d1": 14,
+    "inter": 14,
+    "union": 18,
+    "cls": {
+     "reader": 9,
+     "onlykey": 0,
+     "out": 6,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 14,
+    "d1": 18,
+    "inter": 14,
+    "union": 18,
+    "cls": {
+     "reader": 9,
+     "onlykey": 0,
+     "out": 6,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "doubling/plain_3_2.json",
+  "n": 3,
+  "w": 2,
+  "N": 33,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 22,
+   "0:1": 18,
+   "1:0": 20,
+   "1:1": 20,
+   "2:0": 18,
+   "2:1": 21
+  },
+  "maxkill": 22,
+  "minkill": 18,
+  "minunion": 22,
+  "maxinter": 17,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 22,
+    "d1": 18,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 20,
+    "d1": 20,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 18,
+    "d1": 21,
+    "inter": 17,
+    "union": 22,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 6,
+     "other": 7,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "doubling/plain_3_3.json",
+  "n": 3,
+  "w": 3,
+  "N": 54,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 36,
+   "0:1": 28,
+   "1:0": 32,
+   "1:1": 32,
+   "2:0": 28,
+   "2:1": 32
+  },
+  "maxkill": 36,
+  "minkill": 28,
+  "minunion": 34,
+  "maxinter": 26,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 36,
+    "d1": 28,
+    "inter": 14,
+    "union": 50,
+    "cls": {
+     "reader": 9,
+     "onlykey": 0,
+     "out": 0,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 32,
+    "d1": 32,
+    "inter": 14,
+    "union": 50,
+    "cls": {
+     "reader": 9,
+     "onlykey": 0,
+     "out": 0,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 28,
+    "d1": 32,
+    "inter": 26,
+    "union": 34,
+    "cls": {
+     "reader": 9,
+     "onlykey": 0,
+     "out": 9,
+     "other": 11,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "doubling/plain_4_2.json",
+  "n": 4,
+  "w": 2,
+  "N": 55,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 22,
+   "0:1": 18,
+   "1:0": 20,
+   "1:1": 20,
+   "2:0": 20,
+   "2:1": 20,
+   "3:0": 18,
+   "3:1": 22
+  },
+  "maxkill": 22,
+  "minkill": 18,
+  "minunion": 31,
+  "maxinter": 9,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 22,
+    "d1": 18,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 20,
+    "d1": 20,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 20,
+    "d1": 20,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 3,
+    "d0": 18,
+    "d1": 22,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keyfix/adv_3_2_0.json",
+  "n": 3,
+  "w": 2,
+  "N": 327,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 256,
+   "0:1": 224,
+   "1:0": 256,
+   "1:1": 226,
+   "2:0": 4,
+   "2:1": 41
+  },
+  "maxkill": 256,
+  "minkill": 4,
+  "minunion": 42,
+  "maxinter": 194,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 256,
+    "d1": 224,
+    "inter": 194,
+    "union": 286,
+    "cls": {
+     "reader": 70,
+     "onlykey": 2,
+     "out": 4,
+     "other": 120,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 256,
+    "d1": 226,
+    "inter": 193,
+    "union": 289,
+    "cls": {
+     "reader": 75,
+     "onlykey": 4,
+     "out": 3,
+     "other": 115,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 4,
+    "d1": 41,
+    "inter": 3,
+    "union": 42,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 1,
+     "other": 0,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keyfix/adv_3_2_1.json",
+  "n": 3,
+  "w": 2,
+  "N": 318,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 256,
+   "0:1": 222,
+   "1:0": 235,
+   "1:1": 217,
+   "2:0": 8,
+   "2:1": 35
+  },
+  "maxkill": 256,
+  "minkill": 8,
+  "minunion": 35,
+  "maxinter": 197,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 256,
+    "d1": 222,
+    "inter": 197,
+    "union": 281,
+    "cls": {
+     "reader": 78,
+     "onlykey": 2,
+     "out": 4,
+     "other": 116,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 235,
+    "d1": 217,
+    "inter": 184,
+    "union": 268,
+    "cls": {
+     "reader": 74,
+     "onlykey": 2,
+     "out": 4,
+     "other": 106,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 8,
+    "d1": 35,
+    "inter": 8,
+    "union": 35,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 6,
+     "other": 0,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keyfix/adv_3_2_3.json",
+  "n": 3,
+  "w": 2,
+  "N": 337,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 260,
+   "0:1": 227,
+   "1:0": 253,
+   "1:1": 234,
+   "2:0": 6,
+   "2:1": 47
+  },
+  "maxkill": 260,
+  "minkill": 6,
+  "minunion": 48,
+  "maxinter": 201,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 260,
+    "d1": 227,
+    "inter": 191,
+    "union": 296,
+    "cls": {
+     "reader": 75,
+     "onlykey": 3,
+     "out": 4,
+     "other": 112,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 253,
+    "d1": 234,
+    "inter": 201,
+    "union": 286,
+    "cls": {
+     "reader": 79,
+     "onlykey": 4,
+     "out": 5,
+     "other": 119,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 6,
+    "d1": 47,
+    "inter": 5,
+    "union": 48,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 3,
+     "other": 0,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keyfix/adv_3_3_0.json",
+  "n": 3,
+  "w": 3,
+  "N": 695,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 426,
+   "0:1": 362,
+   "1:0": 504,
+   "1:1": 491,
+   "2:0": 6,
+   "2:1": 33
+  },
+  "maxkill": 504,
+  "minkill": 6,
+  "minunion": 36,
+  "maxinter": 406,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 426,
+    "d1": 362,
+    "inter": 290,
+    "union": 498,
+    "cls": {
+     "reader": 155,
+     "onlykey": 8,
+     "out": 6,
+     "other": 131,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 504,
+    "d1": 491,
+    "inter": 406,
+    "union": 589,
+    "cls": {
+     "reader": 179,
+     "onlykey": 14,
+     "out": 7,
+     "other": 223,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 6,
+    "d1": 33,
+    "inter": 3,
+    "union": 36,
+    "cls": {
+     "reader": 3,
+     "onlykey": 0,
+     "out": 0,
+     "other": 0,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keyfix/adv_4_2_0.json",
+  "n": 4,
+  "w": 2,
+  "N": 759,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 309,
+   "0:1": 290,
+   "1:0": 339,
+   "1:1": 314,
+   "2:0": 334,
+   "2:1": 362,
+   "3:0": 4,
+   "3:1": 13
+  },
+  "maxkill": 362,
+  "minkill": 4,
+  "minunion": 15,
+  "maxinter": 251,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 309,
+    "d1": 290,
+    "inter": 196,
+    "union": 403,
+    "cls": {
+     "reader": 107,
+     "onlykey": 2,
+     "out": 1,
+     "other": 88,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 339,
+    "d1": 314,
+    "inter": 221,
+    "union": 432,
+    "cls": {
+     "reader": 132,
+     "onlykey": 5,
+     "out": 5,
+     "other": 87,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 334,
+    "d1": 362,
+    "inter": 251,
+    "union": 445,
+    "cls": {
+     "reader": 107,
+     "onlykey": 5,
+     "out": 4,
+     "other": 139,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 3,
+    "d0": 4,
+    "d1": 13,
+    "inter": 2,
+    "union": 15,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 0,
+     "other": 0,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keyfix/gen_2_3_1000_0.json",
+  "n": 2,
+  "w": 3,
+  "N": 291,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 230,
+   "0:1": 234,
+   "1:0": 213,
+   "1:1": 238
+  },
+  "maxkill": 238,
+  "minkill": 213,
+  "minunion": 262,
+  "maxinter": 200,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 230,
+    "d1": 234,
+    "inter": 200,
+    "union": 264,
+    "cls": {
+     "reader": 5,
+     "onlykey": 4,
+     "out": 6,
+     "other": 187,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 213,
+    "d1": 238,
+    "inter": 189,
+    "union": 262,
+    "cls": {
+     "reader": 3,
+     "onlykey": 1,
+     "out": 6,
+     "other": 179,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keyfix/gen_2_3_1000_1.json",
+  "n": 2,
+  "w": 3,
+  "N": 276,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 258,
+   "0:1": 230,
+   "1:0": 220,
+   "1:1": 223
+  },
+  "maxkill": 258,
+  "minkill": 220,
+  "minunion": 251,
+  "maxinter": 224,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 258,
+    "d1": 230,
+    "inter": 224,
+    "union": 264,
+    "cls": {
+     "reader": 4,
+     "onlykey": 0,
+     "out": 6,
+     "other": 214,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 220,
+    "d1": 223,
+    "inter": 192,
+    "union": 251,
+    "cls": {
+     "reader": 8,
+     "onlykey": 5,
+     "out": 6,
+     "other": 176,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keyfix/gen_3_2_1000_0.json",
+  "n": 3,
+  "w": 2,
+  "N": 904,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 226,
+   "0:1": 167,
+   "1:0": 170,
+   "1:1": 209,
+   "2:0": 142,
+   "2:1": 162
+  },
+  "maxkill": 226,
+  "minkill": 142,
+  "minunion": 241,
+  "maxinter": 110,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 226,
+    "d1": 167,
+    "inter": 110,
+    "union": 283,
+    "cls": {
+     "reader": 4,
+     "onlykey": 1,
+     "out": 1,
+     "other": 105,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 170,
+    "d1": 209,
+    "inter": 91,
+    "union": 288,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 1,
+     "other": 88,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 142,
+    "d1": 162,
+    "inter": 63,
+    "union": 241,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 2,
+     "other": 59,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keyfix/gen_3_2_1000_1.json",
+  "n": 3,
+  "w": 2,
+  "N": 863,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 196,
+   "0:1": 184,
+   "1:0": 218,
+   "1:1": 199,
+   "2:0": 148,
+   "2:1": 181
+  },
+  "maxkill": 218,
+  "minkill": 148,
+  "minunion": 259,
+  "maxinter": 115,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 196,
+    "d1": 184,
+    "inter": 89,
+    "union": 291,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 2,
+     "other": 85,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 218,
+    "d1": 199,
+    "inter": 115,
+    "union": 302,
+    "cls": {
+     "reader": 2,
+     "onlykey": 1,
+     "out": 2,
+     "other": 111,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 148,
+    "d1": 181,
+    "inter": 70,
+    "union": 259,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 1,
+     "other": 67,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keyfix/gen_3_2_1000_2.json",
+  "n": 3,
+  "w": 2,
+  "N": 1078,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 239,
+   "0:1": 166,
+   "1:0": 235,
+   "1:1": 204,
+   "2:0": 141,
+   "2:1": 172
+  },
+  "maxkill": 239,
+  "minkill": 141,
+  "minunion": 246,
+  "maxinter": 119,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 239,
+    "d1": 166,
+    "inter": 86,
+    "union": 319,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 0,
+     "other": 84,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 235,
+    "d1": 204,
+    "inter": 119,
+    "union": 320,
+    "cls": {
+     "reader": 2,
+     "onlykey": 1,
+     "out": 0,
+     "other": 117,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 141,
+    "d1": 172,
+    "inter": 67,
+    "union": 246,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 1,
+     "other": 64,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keyfix/gen_3_3_1000_0.json",
+  "n": 3,
+  "w": 3,
+  "N": 1580,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 184,
+   "0:1": 158,
+   "1:0": 53,
+   "1:1": 87,
+   "2:0": 39,
+   "2:1": 50
+  },
+  "maxkill": 184,
+  "minkill": 39,
+  "minunion": 77,
+  "maxinter": 116,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 184,
+    "d1": 158,
+    "inter": 116,
+    "union": 226,
+    "cls": {
+     "reader": 3,
+     "onlykey": 4,
+     "out": 1,
+     "other": 110,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 53,
+    "d1": 87,
+    "inter": 23,
+    "union": 117,
+    "cls": {
+     "reader": 3,
+     "onlykey": 0,
+     "out": 0,
+     "other": 20,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 39,
+    "d1": 50,
+    "inter": 12,
+    "union": 77,
+    "cls": {
+     "reader": 3,
+     "onlykey": 0,
+     "out": 0,
+     "other": 9,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keyfix/gen_4_2_1000_0.json",
+  "n": 4,
+  "w": 2,
+  "N": 1762,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 37,
+   "0:1": 39,
+   "1:0": 57,
+   "1:1": 72,
+   "2:0": 102,
+   "2:1": 101,
+   "3:0": 28,
+   "3:1": 41
+  },
+  "maxkill": 102,
+  "minkill": 28,
+  "minunion": 53,
+  "maxinter": 81,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 37,
+    "d1": 39,
+    "inter": 7,
+    "union": 69,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 1,
+     "other": 4,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 57,
+    "d1": 72,
+    "inter": 37,
+    "union": 92,
+    "cls": {
+     "reader": 21,
+     "onlykey": 0,
+     "out": 1,
+     "other": 15,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 102,
+    "d1": 101,
+    "inter": 81,
+    "union": 122,
+    "cls": {
+     "reader": 12,
+     "onlykey": 1,
+     "out": 2,
+     "other": 67,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 3,
+    "d0": 28,
+    "d1": 41,
+    "inter": 16,
+    "union": 53,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 1,
+     "other": 13,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keyfix/opt_2_2.json",
+  "n": 2,
+  "w": 2,
+  "N": 9,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 7,
+   "0:1": 7,
+   "1:0": 7,
+   "1:1": 7
+  },
+  "maxkill": 7,
+  "minkill": 7,
+  "minunion": 7,
+  "maxinter": 7,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 7,
+    "d1": 7,
+    "inter": 7,
+    "union": 7,
+    "cls": {
+     "reader": 4,
+     "onlykey": 1,
+     "out": 4,
+     "other": 1,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 7,
+    "d1": 7,
+    "inter": 7,
+    "union": 7,
+    "cls": {
+     "reader": 5,
+     "onlykey": 0,
+     "out": 4,
+     "other": 0,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keyfix/plain_2_2.json",
+  "n": 2,
+  "w": 2,
+  "N": 11,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 11,
+   "0:1": 9,
+   "1:0": 9,
+   "1:1": 11
+  },
+  "maxkill": 11,
+  "minkill": 9,
+  "minunion": 11,
+  "maxinter": 9,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 11,
+    "d1": 9,
+    "inter": 9,
+    "union": 11,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 4,
+     "other": 1,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 9,
+    "d1": 11,
+    "inter": 9,
+    "union": 11,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 4,
+     "other": 1,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keyfix/plain_2_3.json",
+  "n": 2,
+  "w": 3,
+  "N": 18,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 18,
+   "0:1": 14,
+   "1:0": 14,
+   "1:1": 18
+  },
+  "maxkill": 18,
+  "minkill": 14,
+  "minunion": 18,
+  "maxinter": 14,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 18,
+    "d1": 14,
+    "inter": 14,
+    "union": 18,
+    "cls": {
+     "reader": 9,
+     "onlykey": 0,
+     "out": 6,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 14,
+    "d1": 18,
+    "inter": 14,
+    "union": 18,
+    "cls": {
+     "reader": 9,
+     "onlykey": 0,
+     "out": 6,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keyfix/plain_3_2.json",
+  "n": 3,
+  "w": 2,
+  "N": 33,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 22,
+   "0:1": 18,
+   "1:0": 20,
+   "1:1": 20,
+   "2:0": 18,
+   "2:1": 21
+  },
+  "maxkill": 22,
+  "minkill": 18,
+  "minunion": 22,
+  "maxinter": 17,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 22,
+    "d1": 18,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 20,
+    "d1": 20,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 18,
+    "d1": 21,
+    "inter": 17,
+    "union": 22,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 6,
+     "other": 7,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keyfix/plain_3_3.json",
+  "n": 3,
+  "w": 3,
+  "N": 54,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 36,
+   "0:1": 28,
+   "1:0": 32,
+   "1:1": 32,
+   "2:0": 28,
+   "2:1": 32
+  },
+  "maxkill": 36,
+  "minkill": 28,
+  "minunion": 34,
+  "maxinter": 26,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 36,
+    "d1": 28,
+    "inter": 14,
+    "union": 50,
+    "cls": {
+     "reader": 9,
+     "onlykey": 0,
+     "out": 0,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 32,
+    "d1": 32,
+    "inter": 14,
+    "union": 50,
+    "cls": {
+     "reader": 9,
+     "onlykey": 0,
+     "out": 0,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 28,
+    "d1": 32,
+    "inter": 26,
+    "union": 34,
+    "cls": {
+     "reader": 9,
+     "onlykey": 0,
+     "out": 9,
+     "other": 11,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keyfix/plain_4_2.json",
+  "n": 4,
+  "w": 2,
+  "N": 55,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 22,
+   "0:1": 18,
+   "1:0": 20,
+   "1:1": 20,
+   "2:0": 20,
+   "2:1": 20,
+   "3:0": 18,
+   "3:1": 22
+  },
+  "maxkill": 22,
+  "minkill": 18,
+  "minunion": 31,
+  "maxinter": 9,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 22,
+    "d1": 18,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 20,
+    "d1": 20,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 20,
+    "d1": 20,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 3,
+    "d0": 18,
+    "d1": 22,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keystep/adv_compose_3_2.json",
+  "n": 3,
+  "w": 2,
+  "N": 27,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 14,
+   "0:1": 15,
+   "1:0": 14,
+   "1:1": 13,
+   "2:0": 14,
+   "2:1": 14
+  },
+  "maxkill": 15,
+  "minkill": 13,
+  "minunion": 15,
+  "maxinter": 12,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 14,
+    "d1": 15,
+    "inter": 7,
+    "union": 22,
+    "cls": {
+     "reader": 5,
+     "onlykey": 0,
+     "out": 0,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 14,
+    "d1": 13,
+    "inter": 12,
+    "union": 15,
+    "cls": {
+     "reader": 5,
+     "onlykey": 0,
+     "out": 6,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 14,
+    "d1": 14,
+    "inter": 7,
+    "union": 21,
+    "cls": {
+     "reader": 4,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keystep/adv_compose_4_2.json",
+  "n": 4,
+  "w": 2,
+  "N": 46,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 14,
+   "0:1": 14,
+   "1:0": 15,
+   "1:1": 14,
+   "2:0": 14,
+   "2:1": 14,
+   "3:0": 14,
+   "3:1": 14
+  },
+  "maxkill": 15,
+  "minkill": 14,
+  "minunion": 21,
+  "maxinter": 7,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 14,
+    "d1": 14,
+    "inter": 7,
+    "union": 21,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 0,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 15,
+    "d1": 14,
+    "inter": 7,
+    "union": 22,
+    "cls": {
+     "reader": 5,
+     "onlykey": 0,
+     "out": 0,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 14,
+    "d1": 14,
+    "inter": 7,
+    "union": 21,
+    "cls": {
+     "reader": 4,
+     "onlykey": 1,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 3,
+    "d0": 14,
+    "d1": 14,
+    "inter": 7,
+    "union": 21,
+    "cls": {
+     "reader": 5,
+     "onlykey": 0,
+     "out": 0,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keystep/sa_2_3_b.json",
+  "n": 2,
+  "w": 3,
+  "N": 17,
+  "exact": false,
+  "valid": true,
+  "kills": {
+   "0:0": 17,
+   "0:1": 17,
+   "1:0": 13,
+   "1:1": 13
+  },
+  "maxkill": 17,
+  "minkill": 13,
+  "minunion": 13,
+  "maxinter": 17,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 17,
+    "d1": 17,
+    "inter": 17,
+    "union": 17,
+    "cls": {
+     "reader": 9,
+     "onlykey": 1,
+     "out": 6,
+     "other": 6,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 13,
+    "d1": 13,
+    "inter": 13,
+    "union": 13,
+    "cls": {
+     "reader": 9,
+     "onlykey": 0,
+     "out": 6,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keystep/sa_2_3_c.json",
+  "n": 2,
+  "w": 3,
+  "N": 17,
+  "exact": false,
+  "valid": true,
+  "kills": {
+   "0:0": 17,
+   "0:1": 17,
+   "1:0": 13,
+   "1:1": 13
+  },
+  "maxkill": 17,
+  "minkill": 13,
+  "minunion": 13,
+  "maxinter": 17,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 17,
+    "d1": 17,
+    "inter": 17,
+    "union": 17,
+    "cls": {
+     "reader": 9,
+     "onlykey": 1,
+     "out": 6,
+     "other": 6,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 13,
+    "d1": 13,
+    "inter": 13,
+    "union": 13,
+    "cls": {
+     "reader": 9,
+     "onlykey": 0,
+     "out": 6,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keystep/sa_3_2_b.json",
+  "n": 3,
+  "w": 2,
+  "N": 27,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 14,
+   "0:1": 15,
+   "1:0": 14,
+   "1:1": 13,
+   "2:0": 14,
+   "2:1": 14
+  },
+  "maxkill": 15,
+  "minkill": 13,
+  "minunion": 15,
+  "maxinter": 12,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 14,
+    "d1": 15,
+    "inter": 7,
+    "union": 22,
+    "cls": {
+     "reader": 5,
+     "onlykey": 0,
+     "out": 0,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 14,
+    "d1": 13,
+    "inter": 12,
+    "union": 15,
+    "cls": {
+     "reader": 5,
+     "onlykey": 0,
+     "out": 6,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 14,
+    "d1": 14,
+    "inter": 7,
+    "union": 21,
+    "cls": {
+     "reader": 4,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "keystep/sa_4_2_b.json",
+  "n": 4,
+  "w": 2,
+  "N": 46,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 14,
+   "0:1": 14,
+   "1:0": 15,
+   "1:1": 14,
+   "2:0": 14,
+   "2:1": 14,
+   "3:0": 14,
+   "3:1": 14
+  },
+  "maxkill": 15,
+  "minkill": 14,
+  "minunion": 21,
+  "maxinter": 7,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 14,
+    "d1": 14,
+    "inter": 7,
+    "union": 21,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 0,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 15,
+    "d1": 14,
+    "inter": 7,
+    "union": 22,
+    "cls": {
+     "reader": 5,
+     "onlykey": 0,
+     "out": 0,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 14,
+    "d1": 14,
+    "inter": 7,
+    "union": 21,
+    "cls": {
+     "reader": 4,
+     "onlykey": 1,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 3,
+    "d0": 14,
+    "d1": 14,
+    "inter": 7,
+    "union": 21,
+    "cls": {
+     "reader": 5,
+     "onlykey": 0,
+     "out": 0,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "layermenu/adv_chain_3_2_c-1.json",
+  "n": 3,
+  "w": 2,
+  "N": 369,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 198,
+   "0:1": 153,
+   "1:0": 138,
+   "1:1": 146,
+   "2:0": 122,
+   "2:1": 152
+  },
+  "maxkill": 198,
+  "minkill": 122,
+  "minunion": 192,
+  "maxinter": 92,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 198,
+    "d1": 153,
+    "inter": 92,
+    "union": 259,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 2,
+     "other": 88,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 138,
+    "d1": 146,
+    "inter": 78,
+    "union": 206,
+    "cls": {
+     "reader": 7,
+     "onlykey": 1,
+     "out": 3,
+     "other": 68,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 122,
+    "d1": 152,
+    "inter": 82,
+    "union": 192,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 4,
+     "other": 76,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "layermenu/adv_top_3_2_c-1.json",
+  "n": 3,
+  "w": 2,
+  "N": 564,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 350,
+   "0:1": 313,
+   "1:0": 334,
+   "1:1": 297,
+   "2:0": 185,
+   "2:1": 224
+  },
+  "maxkill": 350,
+  "minkill": 185,
+  "minunion": 263,
+  "maxinter": 250,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 350,
+    "d1": 313,
+    "inter": 250,
+    "union": 413,
+    "cls": {
+     "reader": 107,
+     "onlykey": 3,
+     "out": 5,
+     "other": 138,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 334,
+    "d1": 297,
+    "inter": 227,
+    "union": 404,
+    "cls": {
+     "reader": 85,
+     "onlykey": 5,
+     "out": 3,
+     "other": 139,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 185,
+    "d1": 224,
+    "inter": 146,
+    "union": 263,
+    "cls": {
+     "reader": 63,
+     "onlykey": 0,
+     "out": 5,
+     "other": 78,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "layermenu/bestZ_3_2.json",
+  "n": 3,
+  "w": 2,
+  "N": 33,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 22,
+   "0:1": 18,
+   "1:0": 20,
+   "1:1": 20,
+   "2:0": 17,
+   "2:1": 22
+  },
+  "maxkill": 22,
+  "minkill": 17,
+  "minunion": 22,
+  "maxinter": 17,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 22,
+    "d1": 18,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 20,
+    "d1": 20,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 17,
+    "d1": 22,
+    "inter": 17,
+    "union": 22,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 6,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "layermenu/bestZ_3_3.json",
+  "n": 3,
+  "w": 3,
+  "N": 57,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 38,
+   "0:1": 30,
+   "1:0": 32,
+   "1:1": 34,
+   "2:0": 25,
+   "2:1": 38
+  },
+  "maxkill": 38,
+  "minkill": 25,
+  "minunion": 38,
+  "maxinter": 25,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 38,
+    "d1": 30,
+    "inter": 15,
+    "union": 53,
+    "cls": {
+     "reader": 9,
+     "onlykey": 0,
+     "out": 0,
+     "other": 6,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 32,
+    "d1": 34,
+    "inter": 13,
+    "union": 53,
+    "cls": {
+     "reader": 7,
+     "onlykey": 0,
+     "out": 0,
+     "other": 6,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 25,
+    "d1": 38,
+    "inter": 25,
+    "union": 38,
+    "cls": {
+     "reader": 7,
+     "onlykey": 0,
+     "out": 9,
+     "other": 9,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "layermenu/bestZ_4_2.json",
+  "n": 4,
+  "w": 2,
+  "N": 55,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 22,
+   "0:1": 18,
+   "1:0": 20,
+   "1:1": 20,
+   "2:0": 20,
+   "2:1": 20,
+   "3:0": 18,
+   "3:1": 22
+  },
+  "maxkill": 22,
+  "minkill": 18,
+  "minunion": 31,
+  "maxinter": 9,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 22,
+    "d1": 18,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 20,
+    "d1": 20,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 20,
+    "d1": 20,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 3,
+    "d0": 18,
+    "d1": 22,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "layermenu/best_3_2.json",
+  "n": 3,
+  "w": 2,
+  "N": 33,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 22,
+   "0:1": 18,
+   "1:0": 20,
+   "1:1": 20,
+   "2:0": 17,
+   "2:1": 22
+  },
+  "maxkill": 22,
+  "minkill": 17,
+  "minunion": 22,
+  "maxinter": 17,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 22,
+    "d1": 18,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 20,
+    "d1": 20,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 17,
+    "d1": 22,
+    "inter": 17,
+    "union": 22,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 6,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "layermenu/best_3_3.json",
+  "n": 3,
+  "w": 3,
+  "N": 57,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 38,
+   "0:1": 30,
+   "1:0": 32,
+   "1:1": 34,
+   "2:0": 25,
+   "2:1": 38
+  },
+  "maxkill": 38,
+  "minkill": 25,
+  "minunion": 38,
+  "maxinter": 25,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 38,
+    "d1": 30,
+    "inter": 15,
+    "union": 53,
+    "cls": {
+     "reader": 9,
+     "onlykey": 0,
+     "out": 0,
+     "other": 6,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 32,
+    "d1": 34,
+    "inter": 13,
+    "union": 53,
+    "cls": {
+     "reader": 7,
+     "onlykey": 0,
+     "out": 0,
+     "other": 6,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 25,
+    "d1": 38,
+    "inter": 25,
+    "union": 38,
+    "cls": {
+     "reader": 7,
+     "onlykey": 0,
+     "out": 9,
+     "other": 9,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "layermenu/best_4_2.json",
+  "n": 4,
+  "w": 2,
+  "N": 55,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 22,
+   "0:1": 18,
+   "1:0": 20,
+   "1:1": 20,
+   "2:0": 20,
+   "2:1": 20,
+   "3:0": 18,
+   "3:1": 22
+  },
+  "maxkill": 22,
+  "minkill": 18,
+  "minunion": 31,
+  "maxinter": 9,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 22,
+    "d1": 18,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 20,
+    "d1": 20,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 20,
+    "d1": 20,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 3,
+    "d0": 18,
+    "d1": 22,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "layermenu/ls_3_2_s0.json",
+  "n": 3,
+  "w": 2,
+  "N": 30,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 17,
+   "0:1": 16,
+   "1:0": 18,
+   "1:1": 18,
+   "2:0": 16,
+   "2:1": 19
+  },
+  "maxkill": 19,
+  "minkill": 16,
+  "minunion": 20,
+  "maxinter": 15,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 17,
+    "d1": 16,
+    "inter": 10,
+    "union": 23,
+    "cls": {
+     "reader": 4,
+     "onlykey": 0,
+     "out": 1,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 18,
+    "d1": 18,
+    "inter": 12,
+    "union": 24,
+    "cls": {
+     "reader": 7,
+     "onlykey": 0,
+     "out": 0,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 16,
+    "d1": 19,
+    "inter": 15,
+    "union": 20,
+    "cls": {
+     "reader": 7,
+     "onlykey": 0,
+     "out": 5,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "layermenu/ls_3_2_s1.json",
+  "n": 3,
+  "w": 2,
+  "N": 31,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 20,
+   "0:1": 17,
+   "1:0": 19,
+   "1:1": 17,
+   "2:0": 14,
+   "2:1": 20
+  },
+  "maxkill": 20,
+  "minkill": 14,
+  "minunion": 22,
+  "maxinter": 12,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 20,
+    "d1": 17,
+    "inter": 9,
+    "union": 28,
+    "cls": {
+     "reader": 7,
+     "onlykey": 0,
+     "out": 2,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 19,
+    "d1": 17,
+    "inter": 8,
+    "union": 28,
+    "cls": {
+     "reader": 4,
+     "onlykey": 0,
+     "out": 1,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 14,
+    "d1": 20,
+    "inter": 12,
+    "union": 22,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 3,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "layermenu/ls_3_2_s2.json",
+  "n": 3,
+  "w": 2,
+  "N": 38,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 26,
+   "0:1": 18,
+   "1:0": 20,
+   "1:1": 22,
+   "2:0": 16,
+   "2:1": 26
+  },
+  "maxkill": 26,
+  "minkill": 16,
+  "minunion": 28,
+  "maxinter": 14,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 26,
+    "d1": 18,
+    "inter": 10,
+    "union": 34,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 4,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 20,
+    "d1": 22,
+    "inter": 11,
+    "union": 31,
+    "cls": {
+     "reader": 4,
+     "onlykey": 0,
+     "out": 0,
+     "other": 7,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 16,
+    "d1": 26,
+    "inter": 14,
+    "union": 28,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 4,
+     "other": 6,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "layermenu/ls_3_3_s1.json",
+  "n": 3,
+  "w": 3,
+  "N": 81,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 63,
+   "0:1": 29,
+   "1:0": 51,
+   "1:1": 42,
+   "2:0": 24,
+   "2:1": 52
+  },
+  "maxkill": 63,
+  "minkill": 24,
+  "minunion": 53,
+  "maxinter": 23,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 63,
+    "d1": 29,
+    "inter": 17,
+    "union": 75,
+    "cls": {
+     "reader": 10,
+     "onlykey": 0,
+     "out": 0,
+     "other": 7,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 51,
+    "d1": 42,
+    "inter": 23,
+    "union": 70,
+    "cls": {
+     "reader": 8,
+     "onlykey": 0,
+     "out": 0,
+     "other": 15,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 24,
+    "d1": 52,
+    "inter": 23,
+    "union": 53,
+    "cls": {
+     "reader": 10,
+     "onlykey": 0,
+     "out": 9,
+     "other": 6,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "layermenu/ls_3_3_s2.json",
+  "n": 3,
+  "w": 3,
+  "N": 55,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 36,
+   "0:1": 28,
+   "1:0": 30,
+   "1:1": 33,
+   "2:0": 23,
+   "2:1": 36
+  },
+  "maxkill": 36,
+  "minkill": 23,
+  "minunion": 36,
+  "maxinter": 23,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 36,
+    "d1": 28,
+    "inter": 14,
+    "union": 50,
+    "cls": {
+     "reader": 10,
+     "onlykey": 0,
+     "out": 0,
+     "other": 4,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 30,
+    "d1": 33,
+    "inter": 13,
+    "union": 50,
+    "cls": {
+     "reader": 8,
+     "onlykey": 0,
+     "out": 0,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 23,
+    "d1": 36,
+    "inter": 23,
+    "union": 36,
+    "cls": {
+     "reader": 9,
+     "onlykey": 0,
+     "out": 9,
+     "other": 7,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "layermenu/ls_4_2_s1.json",
+  "n": 4,
+  "w": 2,
+  "N": 61,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 26,
+   "0:1": 19,
+   "1:0": 25,
+   "1:1": 23,
+   "2:0": 22,
+   "2:1": 23,
+   "3:0": 20,
+   "3:1": 25
+  },
+  "maxkill": 26,
+  "minkill": 19,
+  "minunion": 34,
+  "maxinter": 13,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 26,
+    "d1": 19,
+    "inter": 11,
+    "union": 34,
+    "cls": {
+     "reader": 6,
+     "onlykey": 0,
+     "out": 0,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 25,
+    "d1": 23,
+    "inter": 13,
+    "union": 35,
+    "cls": {
+     "reader": 7,
+     "onlykey": 0,
+     "out": 0,
+     "other": 6,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 22,
+    "d1": 23,
+    "inter": 10,
+    "union": 35,
+    "cls": {
+     "reader": 7,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 3,
+    "d0": 20,
+    "d1": 25,
+    "inter": 10,
+    "union": 35,
+    "cls": {
+     "reader": 5,
+     "onlykey": 0,
+     "out": 0,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "layermenu/ls_4_2_s2.json",
+  "n": 4,
+  "w": 2,
+  "N": 55,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 22,
+   "0:1": 18,
+   "1:0": 20,
+   "1:1": 21,
+   "2:0": 19,
+   "2:1": 21,
+   "3:0": 17,
+   "3:1": 23
+  },
+  "maxkill": 23,
+  "minkill": 17,
+  "minunion": 31,
+  "maxinter": 10,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 22,
+    "d1": 18,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 7,
+     "onlykey": 0,
+     "out": 0,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 20,
+    "d1": 21,
+    "inter": 10,
+    "union": 31,
+    "cls": {
+     "reader": 7,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 19,
+    "d1": 21,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 7,
+     "onlykey": 0,
+     "out": 0,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 3,
+    "d0": 17,
+    "d1": 23,
+    "inter": 9,
+    "union": 31,
+    "cls": {
+     "reader": 7,
+     "onlykey": 0,
+     "out": 0,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "machine/circuits/sort_2_2.json",
+  "n": 2,
+  "w": 2,
+  "N": 9,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 9,
+   "0:1": 8,
+   "1:0": 9,
+   "1:1": 8
+  },
+  "maxkill": 9,
+  "minkill": 8,
+  "minunion": 9,
+  "maxinter": 8,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 9,
+    "d1": 8,
+    "inter": 8,
+    "union": 9,
+    "cls": {
+     "reader": 5,
+     "onlykey": 0,
+     "out": 4,
+     "other": 0,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 9,
+    "d1": 8,
+    "inter": 8,
+    "union": 9,
+    "cls": {
+     "reader": 4,
+     "onlykey": 0,
+     "out": 4,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "machine/circuits/sort_2_3.json",
+  "n": 2,
+  "w": 3,
+  "N": 18,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 18,
+   "0:1": 12,
+   "1:0": 16,
+   "1:1": 18
+  },
+  "maxkill": 18,
+  "minkill": 12,
+  "minunion": 18,
+  "maxinter": 16,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 18,
+    "d1": 12,
+    "inter": 12,
+    "union": 18,
+    "cls": {
+     "reader": 8,
+     "onlykey": 0,
+     "out": 6,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 16,
+    "d1": 18,
+    "inter": 16,
+    "union": 18,
+    "cls": {
+     "reader": 12,
+     "onlykey": 0,
+     "out": 6,
+     "other": 2,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "machine/circuits/sort_3_2.json",
+  "n": 3,
+  "w": 2,
+  "N": 27,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 18,
+   "0:1": 16,
+   "1:0": 18,
+   "1:1": 16,
+   "2:0": 16,
+   "2:1": 16
+  },
+  "maxkill": 18,
+  "minkill": 16,
+  "minunion": 18,
+  "maxinter": 14,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 18,
+    "d1": 16,
+    "inter": 8,
+    "union": 26,
+    "cls": {
+     "reader": 5,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 18,
+    "d1": 16,
+    "inter": 8,
+    "union": 26,
+    "cls": {
+     "reader": 4,
+     "onlykey": 0,
+     "out": 0,
+     "other": 4,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 16,
+    "d1": 16,
+    "inter": 14,
+    "union": 18,
+    "cls": {
+     "reader": 4,
+     "onlykey": 0,
+     "out": 6,
+     "other": 5,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "machine/circuits/sort_3_3.json",
+  "n": 3,
+  "w": 3,
+  "N": 54,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 36,
+   "0:1": 24,
+   "1:0": 34,
+   "1:1": 30,
+   "2:0": 27,
+   "2:1": 36
+  },
+  "maxkill": 36,
+  "minkill": 24,
+  "minunion": 36,
+  "maxinter": 27,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 36,
+    "d1": 24,
+    "inter": 12,
+    "union": 48,
+    "cls": {
+     "reader": 8,
+     "onlykey": 0,
+     "out": 0,
+     "other": 4,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 34,
+    "d1": 30,
+    "inter": 16,
+    "union": 48,
+    "cls": {
+     "reader": 12,
+     "onlykey": 0,
+     "out": 0,
+     "other": 4,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 27,
+    "d1": 36,
+    "inter": 27,
+    "union": 36,
+    "cls": {
+     "reader": 12,
+     "onlykey": 0,
+     "out": 9,
+     "other": 7,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "machine/circuits/sort_4_2.json",
+  "n": 4,
+  "w": 2,
+  "N": 45,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 18,
+   "0:1": 16,
+   "1:0": 18,
+   "1:1": 16,
+   "2:0": 18,
+   "2:1": 16,
+   "3:0": 18,
+   "3:1": 16
+  },
+  "maxkill": 18,
+  "minkill": 16,
+  "minunion": 26,
+  "maxinter": 8,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 18,
+    "d1": 16,
+    "inter": 8,
+    "union": 26,
+    "cls": {
+     "reader": 5,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 18,
+    "d1": 16,
+    "inter": 8,
+    "union": 26,
+    "cls": {
+     "reader": 4,
+     "onlykey": 0,
+     "out": 0,
+     "other": 4,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 18,
+    "d1": 16,
+    "inter": 8,
+    "union": 26,
+    "cls": {
+     "reader": 5,
+     "onlykey": 0,
+     "out": 0,
+     "other": 3,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 3,
+    "d0": 18,
+    "d1": 16,
+    "inter": 8,
+    "union": 26,
+    "cls": {
+     "reader": 4,
+     "onlykey": 0,
+     "out": 0,
+     "other": 4,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "twokey/adv_3_2_0.json",
+  "n": 3,
+  "w": 2,
+  "N": 327,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 256,
+   "0:1": 224,
+   "1:0": 256,
+   "1:1": 226,
+   "2:0": 4,
+   "2:1": 41
+  },
+  "maxkill": 256,
+  "minkill": 4,
+  "minunion": 42,
+  "maxinter": 194,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 256,
+    "d1": 224,
+    "inter": 194,
+    "union": 286,
+    "cls": {
+     "reader": 70,
+     "onlykey": 2,
+     "out": 4,
+     "other": 120,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 256,
+    "d1": 226,
+    "inter": 193,
+    "union": 289,
+    "cls": {
+     "reader": 75,
+     "onlykey": 4,
+     "out": 3,
+     "other": 115,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 4,
+    "d1": 41,
+    "inter": 3,
+    "union": 42,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 1,
+     "other": 0,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "twokey/adv_3_2_1.json",
+  "n": 3,
+  "w": 2,
+  "N": 318,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 256,
+   "0:1": 222,
+   "1:0": 235,
+   "1:1": 217,
+   "2:0": 8,
+   "2:1": 35
+  },
+  "maxkill": 256,
+  "minkill": 8,
+  "minunion": 35,
+  "maxinter": 197,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 256,
+    "d1": 222,
+    "inter": 197,
+    "union": 281,
+    "cls": {
+     "reader": 78,
+     "onlykey": 2,
+     "out": 4,
+     "other": 116,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 235,
+    "d1": 217,
+    "inter": 184,
+    "union": 268,
+    "cls": {
+     "reader": 74,
+     "onlykey": 2,
+     "out": 4,
+     "other": 106,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 8,
+    "d1": 35,
+    "inter": 8,
+    "union": 35,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 6,
+     "other": 0,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "twokey/adv_3_2_3.json",
+  "n": 3,
+  "w": 2,
+  "N": 337,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 260,
+   "0:1": 227,
+   "1:0": 253,
+   "1:1": 234,
+   "2:0": 6,
+   "2:1": 47
+  },
+  "maxkill": 260,
+  "minkill": 6,
+  "minunion": 48,
+  "maxinter": 201,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 260,
+    "d1": 227,
+    "inter": 191,
+    "union": 296,
+    "cls": {
+     "reader": 75,
+     "onlykey": 3,
+     "out": 4,
+     "other": 112,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 253,
+    "d1": 234,
+    "inter": 201,
+    "union": 286,
+    "cls": {
+     "reader": 79,
+     "onlykey": 4,
+     "out": 5,
+     "other": 119,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 6,
+    "d1": 47,
+    "inter": 5,
+    "union": 48,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 3,
+     "other": 0,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "twokey/adv_3_3_0.json",
+  "n": 3,
+  "w": 3,
+  "N": 695,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 426,
+   "0:1": 362,
+   "1:0": 504,
+   "1:1": 491,
+   "2:0": 6,
+   "2:1": 33
+  },
+  "maxkill": 504,
+  "minkill": 6,
+  "minunion": 36,
+  "maxinter": 406,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 426,
+    "d1": 362,
+    "inter": 290,
+    "union": 498,
+    "cls": {
+     "reader": 155,
+     "onlykey": 8,
+     "out": 6,
+     "other": 131,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 504,
+    "d1": 491,
+    "inter": 406,
+    "union": 589,
+    "cls": {
+     "reader": 179,
+     "onlykey": 14,
+     "out": 7,
+     "other": 223,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 6,
+    "d1": 33,
+    "inter": 3,
+    "union": 36,
+    "cls": {
+     "reader": 3,
+     "onlykey": 0,
+     "out": 0,
+     "other": 0,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ },
+ {
+  "file": "twokey/adv_4_2_0.json",
+  "n": 4,
+  "w": 2,
+  "N": 759,
+  "exact": true,
+  "valid": true,
+  "kills": {
+   "0:0": 309,
+   "0:1": 290,
+   "1:0": 339,
+   "1:1": 314,
+   "2:0": 334,
+   "2:1": 362,
+   "3:0": 4,
+   "3:1": 13
+  },
+  "maxkill": 362,
+  "minkill": 4,
+  "minunion": 15,
+  "maxinter": 251,
+  "rows": [
+   {
+    "k": 0,
+    "d0": 309,
+    "d1": 290,
+    "inter": 196,
+    "union": 403,
+    "cls": {
+     "reader": 107,
+     "onlykey": 2,
+     "out": 1,
+     "other": 88,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 1,
+    "d0": 339,
+    "d1": 314,
+    "inter": 221,
+    "union": 432,
+    "cls": {
+     "reader": 132,
+     "onlykey": 5,
+     "out": 5,
+     "other": 87,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 2,
+    "d0": 334,
+    "d1": 362,
+    "inter": 251,
+    "union": 445,
+    "cls": {
+     "reader": 107,
+     "onlykey": 5,
+     "out": 4,
+     "other": 139,
+     "multi_key_support": 0
+    }
+   },
+   {
+    "k": 3,
+    "d0": 4,
+    "d1": 13,
+    "inter": 2,
+    "union": 15,
+    "cls": {
+     "reader": 2,
+     "onlykey": 0,
+     "out": 0,
+     "other": 0,
+     "multi_key_support": 0
+    }
+   }
+  ]
+ }
+]
