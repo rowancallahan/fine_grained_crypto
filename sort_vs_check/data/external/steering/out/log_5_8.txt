@@ -1,0 +1,8 @@
+5 8 netA(9cmp) 765 verify True random+structured 200064 samples
+  measured 2.865081310272217
+5 8 netB(9cmp) 765 verify True random+structured 200064 samples
+  measured 2.2321131229400635
+5 8 bucket_best 22782 verify True random+structured 200064 samples
+  measured 86.43943810462952
+5 8 bucket_fa 22782 verify True random+structured 200064 samples
+  measured 83.94719171524048

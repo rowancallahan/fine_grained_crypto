@@ -1,0 +1,8 @@
+3 5 netA(3cmp) 156 verify True exhaustive 2^15
+  measured 0.4216122627258301
+3 5 netB(3cmp) 156 verify True exhaustive 2^15
+  measured 0.2921009063720703
+3 5 bucket_best 1240 verify True exhaustive 2^15
+  measured 2.441080093383789
+3 5 bucket_fa 1376 verify True exhaustive 2^15
+  measured 2.5369062423706055

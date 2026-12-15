@@ -1,0 +1,8 @@
+4 8 netA(5cmp) 425 verify True random+structured 200064 samples
+  measured 4.602392911911011
+4 8 netB(6cmp) 510 verify True random+structured 200064 samples
+  measured 3.0877740383148193
+4 8 bucket_best 15984 verify True random+structured 200064 samples
+  measured 66.1761703491211
+4 8 bucket_fa 17890 verify True random+structured 200064 samples
+  measured 56.845731258392334
