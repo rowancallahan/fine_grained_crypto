@@ -146,3 +146,16 @@ Planned: move these to `Spec/` and split the proofs out of `Statements.lean`.
 | `SortVsCheck/Feebly.lean` | A linear permutation with forward/inverse gap ratio → 2 | proved, parked |
 | `data/` | Chart, solver and search data, literature reports | not proofs |
 | `ATTEMPTS.md` | Attempts log, techniques, changed statements | |
+
+## Parked pieces: keep, do not delete
+
+These are proved but give no new bound until another bound improves. Each lists what would switch it on.
+
+| Piece | File | Switches on when |
+|---|---|---|
+| Tag reduction, three keys and general n | `SortVsCheck/TagReduction.lean`, `TagReductionN.lean` | a checker lower bound above about 2nW is proved |
+| Comparator-model ladder M0–M3 | `SortVsCheck/Restricted/Ladder.lean`, `Network.lean` | an argument forces whole-key moves in general circuits (rung M4) |
+| Job costs and sharing cap | `SortVsCheck/JobCosts.lean`, `Place3Lower.lean` | job lower bounds for order and move rise from about 3w toward 12w |
+| Two-regime helper | `SortVsCheck/Regimes.lean` (not root-imported) | either regime's optimality Prop is proved |
+| Conditional three-key separations | `Cell35.lean`, `Cell35Bridge.lean`, `MultiStep.lean`, `CoreAnd.lean`, `CoreReuse.lean`, `AstraMuxXor*.lean` | `Five13`, `TightAndPrivateForced` or `XorTightImpossible` is proved |
+| Small-case solver data | `data/core/OVERLAP.md`, `data/chain27/` | used to test conjectures before proving them |
