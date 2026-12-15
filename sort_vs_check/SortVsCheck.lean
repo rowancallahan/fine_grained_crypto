@@ -56,3 +56,4 @@ public import SortVsCheck.Distinct
 public import SortVsCheck.PhiCore
 public import SortVsCheck.Phi
 public import SortVsCheck.PhiSep
+public import SortVsCheck.PhiBase
