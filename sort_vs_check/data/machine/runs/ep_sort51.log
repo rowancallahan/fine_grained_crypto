@@ -4,3 +4,4 @@ L=13
 L=13 (restart after container restart)
 L=13 (restart 2)
 L=13 (restart 3)
+stopped at 2 h background limit (not restarted); L=13 unresolved
