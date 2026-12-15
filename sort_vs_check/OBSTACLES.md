@@ -79,6 +79,8 @@ costs the sum, because one gate may serve several jobs.
 - Sum bound 2nw + c·n·log₂ n: moving and ranking cannot be added (form d) — two-key lead report
   2026-12-15, recorded in `ATTEMPTS.md`.
 - Selector with shared address: `MuxSharedOpen` in `SortVsCheck/MuxBound.lean`.
+- Cut bound stacked on NAND per-bit deaths: cut gates are the same gates the death count already counts (0 extra in 309/309) — `data/external/cut_stack.md`.
+- Spread/clamp residual for long keys: residual is a small circuit (≤ 1.8·nw), so residual size cannot add a growing term — `data/external/longkey_5_8.md`.
 
 **What would get past it.** A measure that charges a gate to one job only (a potential function or
 weighted count), or a restriction that keeps one job costly while making the others free without
@@ -98,6 +100,8 @@ not kill g, it only renames it. So "fix a bit, count what dies" under-counts.
   `data/isomask_h3/`).
 - Sum bound: ranking can be computed inside gates that also carry low bits and cancel later.
 - NAND model coefficient 4: the missing fourth death per bit.
+- Deciding-positions adversary (three keys): under the identification restriction b0 := a0 a masked reader b0 ⊕ ρ survives, so the dead count is unproved — `data/external/comparisons/adversary_pq.md`, referee `adversary_pq_referee.md`.
+- Two keys with advice: `Place2LowerOpen` (4w − 2) needs a fourth class per bit pair; proved 3(w − 1) — `SortVsCheck/Place2.lean`.
 
 **What would get past it.** Count classes of functions rather than gates (done: `N`), plus an
 argument about the second output bits that all pass through the single masked gate (not done).
@@ -112,6 +116,7 @@ never give a factor that grows with n.
 - Sorter coefficient: 2 per bit general, 7 per bit at three keys; need 4 and 8.
 - Any growing ratio: this method cannot produce log n at all.
 - Bit slices: sorting n single bits costs only about n gates, so slices give linear bounds.
+- Reweighting gates (inverters cheaper, classes up to negation) does not help: the provable per-bit drop is 1 + 2α against checker 4–5 per key-bit at every α — `data/external/weighted_mu.md`.
 
 **What would get past it.** A method that is not one-bit-at-a-time: restrictions of many bits at
 once with a structured residual (as in `SortVsCheck/PlaceMux.lean`), or a genuinely global argument.
@@ -137,6 +142,7 @@ comparison network would use are not forced to exist.
 **Where it has stopped us.**
 - "Sorter must do three comparisons": extracting the order costs 8w, more than the gap.
 - Steering functions not forced — `data/external/steering/STEERING.md`.
+- Optimal (3,1) sorters (all 12) and sampled (3,2) sorters contain no full comparison wire — `data/external/comparisons/exact31_32.md`.
 - Restricted families (comparator networks etc.) overlap 60–90%, so bounds for them do not transfer.
 - Sort-then-compare reduction costs 2nw − 1 and gives nothing.
 
