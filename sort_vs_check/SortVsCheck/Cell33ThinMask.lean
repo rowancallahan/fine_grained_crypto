@@ -176,4 +176,72 @@ theorem strictSeparation_three_all_of_isolated (H : IsolatedMaskOpen) (k : ℕ) 
     StrictSeparation 3 (2 + k) :=
   strictSeparation_three_all_of_thin (thinMaskedOpen3_of_cases H) k
 
+/-! ### Splitting the isolated case by the type of the mask gate -/
+
+/-- XOR-type binary operation: `xor` or `xnor`. -/
+def XorType (op : Bool → Bool → Bool) : Prop := ∃ γ : Bool, ∀ a b, op a b = xor γ (xor a b)
+
+/-- AND-type binary operation: `((a ⊕ α) ∧ (b ⊕ β)) ⊕ γ` (the eight "and-type" operations). -/
+def AndType (op : Bool → Bool → Bool) : Prop :=
+  ∃ α β γ : Bool, ∀ a b, op a b = xor γ ((xor α a) && (xor β b))
+
+/-- `Mask.Masked` with the mask operation constrained by `P`. -/
+def MaskedOp {m : ℕ} (P : (Bool → Bool → Bool) → Prop) (t : Fin m) (c : Bool)
+    (S : Finset (BF m)) : Prop :=
+  ∃ g ∈ S, ∃ (op : Bool → Bool → Bool) (h : BF m), P op ∧ IsWire S h ∧ IndepOf t h ∧
+    g = (fun z => op (z t) (h z)) ∧ ¬Triv g ∧ ¬IndepOf t g ∧
+    (∀ f ∈ S, ¬Triv f → Mask.Thru t g f) ∧
+    ((∀ f ∈ S, ¬Triv f → ¬IndepOf t f → norm f = norm g) ∨
+      ¬∃ b, precomp (upd t c) g = fun _ => b)
+
+theorem maskedOp_masked {m : ℕ} {P : (Bool → Bool → Bool) → Prop} {t : Fin m} {c : Bool}
+    {S : Finset (BF m)} (h : MaskedOp P t c S) : Mask.Masked t c S := by
+  obtain ⟨g, hg, op, h, -, r⟩ := h
+  exact ⟨g, hg, op, h, r⟩
+
+/-- The mask operation depends on both arguments, so it is XOR-type or AND-type. -/
+theorem masked_split {m : ℕ} {t : Fin m} {c : Bool} {S : Finset (BF m)}
+    (hM : Mask.Masked t c S) : MaskedOp AndType t c S ∨ MaskedOp XorType t c S := by
+  obtain ⟨g, hg, op, h, hw, hI, hge, hgT, hgI, hth, hdis⟩ := hM
+  have key : ∀ op : Bool → Bool → Bool, ¬(AndType op ∨ XorType op) →
+      (∀ a b, op a b = op a false) ∨ (∀ a b, op a b = op false b) := by
+    unfold AndType XorType
+    decide
+  by_cases hA : AndType op
+  · exact Or.inl ⟨g, hg, op, h, hA, hw, hI, hge, hgT, hgI, hth, hdis⟩
+  by_cases hX : XorType op
+  · exact Or.inr ⟨g, hg, op, h, hX, hw, hI, hge, hgT, hgI, hth, hdis⟩
+  exfalso
+  rcases key op (by tauto) with e | e
+  · apply hgT
+    have : g = fun z => (fun a => op a false) (z t) := by
+      subst hge; funext z; exact e _ _
+    rw [this]
+    exact triv_comp (fun a => op a false) (triv_proj t)
+  · apply hgI
+    subst hge
+    intro z c'
+    simp only [e _ (h _), e _ (h z), hI z c']
+
+/-- **OPEN, AND-type sub-case of the isolated mask.** -/
+def IsolatedMaskAndOpen : Prop :=
+  ThinMaskedOpen3With (fun m S t' => ¬Mask.TwoKill t' false S ∧ MaskedOp AndType t' false S)
+
+/-- **OPEN, XOR-type sub-case of the isolated mask.** -/
+def IsolatedMaskXorOpen : Prop :=
+  ThinMaskedOpen3With (fun m S t' => ¬Mask.TwoKill t' false S ∧ MaskedOp XorType t' false S)
+
+theorem isolatedMaskOpen_of_split (HA : IsolatedMaskAndOpen) (HX : IsolatedMaskXorOpen) :
+    IsolatedMaskOpen :=
+  fun w F S hF hS hW i a b hab hia hib hk S2 e g t t' hg hgT hgP hrel hgc hK hM hn =>
+    (masked_split hM).elim
+      (fun ha => HA w F S hF hS hW i a b hab hia hib hk S2 e g t t' hg hgT hgP hrel hgc hK hM
+        ⟨hn, ha⟩)
+      (fun hx => HX w F S hF hS hW i a b hab hia hib hk S2 e g t t' hg hgT hgP hrel hgc hK hM
+        ⟨hn, hx⟩)
+
+theorem strictSeparation_three_all_of_split (HA : IsolatedMaskAndOpen)
+    (HX : IsolatedMaskXorOpen) (k : ℕ) : StrictSeparation 3 (2 + k) :=
+  strictSeparation_three_all_of_isolated (isolatedMaskOpen_of_split HA HX) k
+
 end SortVsCheck
