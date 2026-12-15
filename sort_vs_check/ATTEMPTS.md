@@ -603,8 +603,56 @@ only 6 (n=3), 10 (n=4), 18 (n=5) column-only members (< 5(n−1)+1); top outputs
 Provable: n threshold outputs + their gate inputs (≈ 2n) — same as nandWidthStep_succ. Measured column drops 21/39/68
 (n=3/4/5, w=2) ≈ 2n², but the deep cascade (semantically constant on col=0 without reading the column) has no proof handle.
 
+## Per-key alive gates and NAND cascade (negative data)
+
+- `data/machine/perkey_alive.md`: with all keys but one fixed to spread constants, every stored
+  sorter family has >= c*w*log2 n alive gates per key (c grows with n), but the pairwise overlap
+  |A_i ∩ A_j|/|A_i| rises with n (Batcher adjacent 0.38 at n=4 -> 0.92 at n=32). The data does
+  not support "joint work saves at most a constant factor" in the alive-set form.
+  Follow-up measurement: exclusive and charged counts.
+- `data/nand/CASCADE.md`: "a NAND sorter contains >= sort_NAND(n,1) top-column-only members"
+  is false on stored circuits (6/10/18 at n=3/4/5 vs 11/16/21). NAND width step has no
+  concrete lemma to aim at.
+- `Max.lean`: sorter >= MAX (`exists_max_of_sorter`), MAX >= (n-1)*w for fan-in 2. Weaker than
+  the existing 2nw+n-3 sorter bound; useful only if a stronger MAX lower bound is found.
+
+## Key-removal lemma for step 1 (open; four routes failed)
+
+Target: in a sorter on n >= 3 keys, fixing one key (all-0 or all-1, adaptive) destroys
+>= 5w-1 (NAND) / 4w-1 (B2) distinct non-atom functions. With the two-key base this gives
+sorter >= 5nw - n - 5w + 1 > checker 5nw - n - 5w - 1 for all n, w.
+Data (`data/nand/KEYKILL.md`, `data/twokey/theory/b2_keyfix.md`): holds with factor >= 2 on
+every stored/annealed sorter (heuristic adversary). Provable part: w forced output deaths
+(+ about w constant fan-ins). Missing: >= 3w-1 "reconvergent constant" deaths.
+Failed routes:
+- selector witnesses (`data/nand/SELECTOR.md`): only 10/12/9/12 selectors die; injective count 4-6.
+- two partners: death in the restricted two-key world does not imply death in the full circuit.
+- 3 -> 2 telescoping (k2 lead): "depends on key 3 on a slice" does not imply "dies when key 3 fixed".
+- layer peel at n = 3: about 8 forced deaths per layer vs 10 needed.
+- MAX (`data/max/MAX.md`): MAX is not larger than the checker at small cells; key-fix kill 1-3.
+NAND two-key step 6 (ratio 6/5): parked; hard case = top bits read only by NAND(x,y), ¬x, ¬y.
 ### NAND key removal under n ≥ 4, 2^w ≥ n: selector / two-partner ideas (data/nand/SELECTOR.md) — neither works
 Selectors: plentiful (21–47) but few die (10/12/9/12 < 5w−1 at w=3); max injective (block,bit)→dying member 4–6 < nw.
 Two partners: true implication is one-way (death in S|ρ ⇒ death in two-key world); k-dependent members mostly SURVIVE
 (worst pair: 0 die; two partners at n=4: 1–4 die vs 9/14). Empirical (unproved): dying ⊆ ∪_{i,σ} A_{i,σ}.
 MAX (data/max/MAX.md): not a separation route; key-fix kills in optimal MAX circuits 0–3.
+
+## PARKED: NAND two-key step 6 (2026-12-15)
+- Data (data/nand2/kill6_*, 893 verified NAND sorters): min top-layer kill 7 (w=2), 9 (w=3,4), 10 (w=5); interior ≥ 11;
+  NAND sorter(2,2) = 13 (SAT, 12 UNSAT). SAT "≤ 5 deaths" at w=2: UNSAT for 13, 14 gates.
+- Candidate 6th deaths under the 00 peel: a further direct reader of x/y; a reader of T_min/T_max; a complementary-pair gate
+  NAND(u, NAND(u,d)) with d → 1. Every collected circuit has one.
+- Hard case (no proof): x, y read only by NAND(x,y), ¬x, ¬y; T's unread; order information only through readers of ¬x, ¬y,
+  which become inverters under 00. The 11 peel kills them but has no clean general count in NAND (no complement duality).
+- Parked by coordinator in favour of separation everywhere (NAND n = 3 → 2 step: target sorter(3,w) ≥ 10w − 2).
+
+## Per-bit key removal deaths (NAND, D1–D5), k2 lead
+
+Task: bit-by-bit key removal x = x_{k,j} := 0 with the prefix of key k already 0. Target was 5 deaths per bit (D1–D5).
+- Proved in `Nand/PerBit.lean`:
+  - `three_deaths` and `nf_perbit_three`: NF drops by ≥ 3. Hypotheses: a non-atom member mo ≤ x, and every x-flip changes some member.
+    The deaths are D1 (= mo) plus either D2/D3 (both inputs of mo's gate), or the inverter input t plus a third member (via `agree`).
+  - `NF_image_merge`: merge-aware counting.
+- Fails: 3 is attained by real 3-key sorters at w = 1, 2, 3 (`data/perbit/PERBIT.md`). So D4 and D5 cannot both be atom deaths.
+  The dead-reader consumer merge brings the worst pool cases only to 4. The total NF drop with merges is ≥ 5 in every pool case.
+- Not a statement change: these are new side lemmas.

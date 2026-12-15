@@ -1,0 +1,4 @@
+start 41 41
+round 0 41
+round 1 39
+round 2 39

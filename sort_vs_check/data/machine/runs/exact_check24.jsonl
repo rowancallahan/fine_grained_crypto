@@ -1,0 +1,2 @@
+{"kind": "check", "n": 2, "k": 4, "s": 12, "result": "TIMEOUT", "time": 1200.2, "timeout": 1200.0}
+{"kind": "check", "n": 2, "k": 4, "s": 11, "result": "TIMEOUT", "time": 1200.1, "timeout": 1200.0}
