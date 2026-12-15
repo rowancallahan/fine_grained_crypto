@@ -27,7 +27,54 @@ def columns():
     return atoms, fixed, outputs
 
 
-def encode(size, projections, single_readers, six_families):
+def positive_control():
+    """Construct a normalized 15-gate comparator and insertion network."""
+    atoms, fixed, _ = columns()
+    a, b, c, high, top = atoms
+    first_guard = high | b
+    first = a & first_guard
+    second_guard = a & ~high
+    second = b | second_guard
+    min_guard = top | c
+    minimum = first & min_guard
+    tail = c & ~fixed[1]
+    head = second & ~top
+    maximum = head | tail
+    ab_parity = a ^ b
+    input_parity = ab_parity ^ c
+    output_parity = minimum ^ maximum
+    median = output_parity ^ input_parity
+    return [*atoms, *fixed, first_guard, first, second_guard, second,
+            min_guard, minimum, tail, head, maximum,
+            ab_parity, input_parity, output_parity, median]
+
+
+def exact_common_freshness(cnf, pool, values):
+    """Mark first occurrences of new classes under both controls fixed to zero."""
+    fresh = []
+    for gate in range(7, len(values)):
+        first = pool.id(("common-first", gate))
+        fresh.append(first)
+        distinct = []
+        for source in range(gate):
+            mismatches = []
+            for row in range(1, 8):
+                left, right = values[source][row], values[gate][row]
+                mismatch = pool.id(("common-mismatch", gate, source, row))
+                mismatches.append(mismatch)
+                cnf.extend([[-mismatch, left, right], [-mismatch, -left, -right],
+                            [mismatch, left, -right], [mismatch, -left, right]])
+            differs = pool.id(("common-differs", gate, source))
+            distinct.append(differs)
+            cnf.append([-differs, *mismatches])
+            cnf.extend([[-mismatch, differs] for mismatch in mismatches])
+        cnf.extend([[-first, differs] for differs in distinct])
+        cnf.append([first, *(-differs for differs in distinct)])
+    return fresh
+
+
+def encode(size, projections, single_readers, six_families,
+           exact_seven=False, nonfresh_slots=None):
     atoms, fixed, outputs = columns()
     pool = IDPool()
     cnf = CNF()
@@ -161,6 +208,15 @@ def encode(size, projections, single_readers, six_families):
             cnf.append([-seven, *clause])
         cnf.append(choices)
 
+    if exact_seven:
+        if size != 11:
+            raise ValueError("The exact-seven consequence is specific to size eleven.")
+        fresh = exact_common_freshness(cnf, pool, values)
+        cnf.extend(CardEnc.equals(fresh, bound=7, vpool=pool).clauses)
+        if nonfresh_slots is not None:
+            for slot, is_fresh in enumerate(fresh, 1):
+                cnf.append([-is_fresh if slot in nonfresh_slots else is_fresh])
+
     return cnf, values
 
 
@@ -170,17 +226,38 @@ def main():
     parser.add_argument("--projections", action="store_true")
     parser.add_argument("--single-readers", action="store_true")
     parser.add_argument("--six-families", action="store_true")
+    parser.add_argument("--positive-control", action="store_true")
+    parser.add_argument("--exact-seven", action="store_true")
+    parser.add_argument("--nonfresh-slots", type=int, nargs=2, metavar=("FIRST", "SECOND"),
+                        help="cube on the two nonfresh slots, numbered 1–9 after q and r")
     parser.add_argument("--budget", type=int, default=50000)
     args = parser.parse_args()
     if args.size < 10:
         parser.error("The eight-gate projection bound plus two fixed gates gives size at least ten.")
     if args.single_readers and args.size != 11:
         parser.error("The single-reader consequence is derived only at size eleven.")
-    cnf, values = encode(args.size, args.projections, args.single_readers, args.six_families)
+    if args.positive_control and args.size != 15:
+        parser.error("The positive control has size fifteen.")
+    if args.exact_seven and args.size != 11:
+        parser.error("The exact-seven consequence is specific to size eleven.")
+    if args.nonfresh_slots is not None and (
+        not args.exact_seven or len(set(args.nonfresh_slots)) != 2
+        or any(not 1 <= slot <= 9 for slot in args.nonfresh_slots)
+    ):
+        parser.error("Choose two distinct slots in 1–9 with --exact-seven.")
+    cnf, values = encode(args.size, args.projections, args.single_readers,
+                         args.six_families, args.exact_seven, args.nonfresh_slots)
+    assumptions = []
+    if args.positive_control:
+        for column, bits in zip(values, positive_control()):
+            assumptions.extend(lit if bits >> row & 1 else -lit
+                               for row, lit in enumerate(column))
     print(f"{cnf.nv} variables, {len(cnf.clauses)} clauses", flush=True)
     with Solver(name="cadical195", bootstrap_with=cnf) as solver:
         solver.conf_budget(args.budget)
-        result = solver.solve_limited()
+        result = solver.solve_limited(assumptions=assumptions)
+        if args.positive_control:
+            assert result
         print(result, solver.accum_stats(), flush=True)
         if result:
             model = set(solver.get_model())
@@ -189,6 +266,17 @@ def main():
             atoms, fixed, outputs = columns()
             assert words[:7] == atoms + fixed
             assert set(outputs) <= set(words)
+            if args.exact_seven:
+                seen = {word & 255 for word in words[:7]}
+                nonfresh = set()
+                for slot, word in enumerate(words[7:], 1):
+                    projected = word & 255
+                    if projected in seen:
+                        nonfresh.add(slot)
+                    seen.add(projected)
+                assert len(nonfresh) == 2
+                if args.nonfresh_slots is not None:
+                    assert nonfresh == set(args.nonfresh_slots)
             for gate, value in enumerate(words[7:], 7):
                 assert any(value in (a & b, a & ~b, ~a & b, a ^ b, a | b)
                            for a, b in combinations(words[:gate], 2))

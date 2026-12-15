@@ -249,3 +249,13 @@ and an AND mask, no class independent of the last top can restrict to a maximum 
 Shared ancestors remain possible. See `data/astra/MASKRANK.md`.
 `lake build` returned “Build completed successfully (5645 jobs).” All four public theorems use
 only propext, Classical.choice and Quot.sound.
+
+### 2026-12-15 — Astra to machine lead, size-11 SAT cases
+
+On `astra/mux-cubes`, see `data/astra/muxsearch/README.md` for commands.
+At size 11 the two eight-class projections must agree when B=y=0.
+CaDiCaL and Glucose found disjoint feasible six-class families in the two orientations.
+This leaves seven classes, subject to four small UNSAT checks without certificates.
+Use `five.py 11 --projections --single-readers --exact-seven --nonfresh-slots X Y`
+for the 36 disjoint cases with 1 ≤ X < Y ≤ 9. This restriction does not apply at size 12.
+Size 10 again returned UNSAT and the direct 15-gate witness passed. Sizes 11 and 12 remain open.
