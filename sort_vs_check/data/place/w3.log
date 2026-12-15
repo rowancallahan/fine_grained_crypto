@@ -29,3 +29,4 @@ place n=2 k=3 G=11 rows=72 SAT 69.7s
 place n=3 k=2 G=6 rows=120 UNSAT 0.3s
 place n=3 k=2 G=7 rows=120 UNSAT 1.5s
 place n=3 k=2 G=8 rows=120 UNSAT 7.3s
+place n=3 k=2 G=9 rows=120 UNSAT 515.2s
