@@ -141,3 +141,4 @@ public import SortVsCheck.CoreAnd
 public import SortVsCheck.AstraL1
 public import SortVsCheck.CoreReuse
 public import SortVsCheck.JobCosts
+public import SortVsCheck.Place3Lower
