@@ -1,0 +1,13 @@
+N 761 gates 770
+top0:=0  kill 2
+    trivial image: ['gate#0 outidx=None support=2vars', 'gate#714 outidx=0 support=3vars']
+top0:=1  kill 2
+    trivial image: ['gate#0 outidx=None support=2vars', 'gate#762 outidx=6 support=3vars']
+top1:=0  kill 2
+    trivial image: ['gate#714 outidx=0 support=3vars', 'gate#2 outidx=None support=2vars']
+top1:=1  kill 2
+    trivial image: ['gate#762 outidx=6 support=3vars', 'gate#2 outidx=None support=2vars']
+top2:=0  kill 2
+    trivial image: ['gate#4 outidx=None support=2vars', 'gate#714 outidx=0 support=3vars']
+top2:=1  kill 2
+    trivial image: ['gate#4 outidx=None support=2vars', 'gate#762 outidx=6 support=3vars']
