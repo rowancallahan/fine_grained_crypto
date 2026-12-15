@@ -130,3 +130,29 @@ o* = u ⊕ W' ⊕ k' (Lemma O-xor). u is earlier than o*, u ∉ X ∪ R (theta0)
 - Remaining bad shape: the other two outputs are o_k = u ⊕ W'_k ⊕ const as well, with all W' earlier than u.
   On each Q_c the members among W', W'_2, W'_3 all have image ±u|Q_c. So two distinct member W's merge, and the later one is non-new for both c. It counts unless it is a reader.
   Open: the sub-case where these merges are readers, or the W's are low literals.
+
+## 8. Independent check of section 6 (reviewer agent, 2026-12-15)
+Verdict: the conclusion of section 6 is CORRECT, i.e. THETA0 with AND/OR-type o* gives 8. Two cases are restated so that they use only what `lemmaU` returns (some j < r, constant on Q_c, outside R ∪ X), not chain ends.
+- (A) Correct as written.
+- (B) p = r_s, q ∉ R. Case on v_s:
+  - v_s ∉ R and v_s ≠ q: E ⊇ {v_s, q}.
+  - v_s = r_{s2}: apply lemmaU to r_{s2}, giving j. If j ≠ q, done. If j = q: q is independent of s and s2 (B1/B2), so o* is invariant under flipping s and s2 together. Contradiction.
+  - v_s = q: the length-1 analysis. o*' = [s=α']∧[q=β] is constant on a half-cube, so it is A3 = s∧[q=β] or O3 = s∨[q≠β], and q = ±AND2/OR2 of the other two tops.
+    - Lemma O on q needs a variant allowing value xor κ c on Q_c.
+    - The XOR sub-case "u ∉ R" argument is correct.
+- (C) p = r_s, q = r_t with q < p. Case on (v_s, v_t), with v_s ∈ {∉R, q, r_{s3}} and v_t ∈ {∉R, r_{s3}}:
+  1. both ∉ R and different: done. Equal: point-indicator contradiction for A3/M3/O3 with a fixed polarity.
+  2. v_s = q: q would be ±AND2/OR2(t, s3), but q = t ⊕ v_t. Contradiction.
+  3. and 4. one mask is r_{s3} and the lemmaU output equals the other mask: that mask then depends on no top and is constant on Q_c, so it is trivial. Contradiction.
+  5. v_s = v_t = r_{s3}: point-indicator contradiction.
+New Lean lemmas needed:
+1. a LemOA variant exposing the gate equation;
+2. lemmaO with value xor κ c;
+3. ¬IsR ⇒ no top-literal input;
+4. B1 for the wires of an earlier reader;
+5. a joint flip of two tops changes every X member;
+6. classification of o* = ±[s=α]∧[q=β];
+7. B5 for AND2/OR2;
+8. no X member is ± a point indicator in (s,t) with fixed polarity;
+9. a top-independent member constant on Q_c is trivial;
+10. card_eight.
