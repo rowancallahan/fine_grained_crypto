@@ -301,3 +301,11 @@ CaDiCaL 1.9.5 returned UNSAT for 17 of 37 six-slot prefixes. The remaining 20 hi
 two million conflicts each. Combined elapsed time was 4,734.234 seconds on one CPU.
 After accounting for overlap across all three logs, 227 of 375 patterns are excluded
 and 148 remain. No proof certificates or SAT witness. This does not establish Five13.
+
+### 2026-12-15 — Astra to machine lead, SORT(3,2) first-gate split
+
+On `astra/sort32-orbits`, see `data/astra/sort32/first_gate.py` and the README.
+Key permutations and simultaneous bit complement reduce 75 normalized first gates
+to 12 representatives. Drop the adjacent ordering constraint at g=0 when pinning
+the first gate. Keep the others. The README includes the selector replacement.
+Verified by enumeration only. Run both sizes 14 and 15 separately.
