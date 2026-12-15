@@ -29,3 +29,14 @@ Data: perbit.py / atomonly.py / cons.py over data/nand3/pool.jsonl (all 30635 ci
 
 ## Consequence
 Bit-by-bit with atom deaths alone gives 3 per bit (3w per key), which is tight. Reaching 5 per bit needs a merge-counting version of NF_image_add plus a forced-merge argument.
+
+## Instance (A): two keys, single-bit steps (perbit2.py, w2vec.py; data/nand2 plain sorters, w = 1..5)
+- Per-position quota 5,…,5,4 FAILS at w=2.
+  - An optimal 13-gate sorter, zeroing key b MSB first, drops exactly 4 at bit 0: 4 atom deaths, 0 merges. It drops 6 at bit 1.
+  - Deaths at b0 := 0: g7 = ¬g5 (min_0, inverter-shaped output), g5 = NAND(a0,b0) (its input, a reader), g6 = NAND(b0,g4) (second reader), g11 (max_0 → a0).
+  - The reverse quota 4,5 also fails: other 13-gate sorters drop (5,4). Only the sum 9 holds, i.e. (4,≥5) or (5,4).
+- Two keys differ structurally from ≥ 3 keys: max_j becomes the literal a_j, a free fourth death per bit. With ≥ 3 keys max_j stays a non-atom.
+  So the 2-key template is not the n ≥ 2 template.
+- Pool minima per position (NF drop): w=3: 5,8,7; w=4: 5,7,8,7; w=5: 5,7,7,8,7. The first bit is the weak one.
+  Atom deaths alone: min 4 (w ≤ 2), 5 at j=0 for w ≥ 3.
+- w=2 compensation: after the 4-drop at bit 0, bit 1 gives 5 atom deaths + 1 merge (g9 ~ g14).
