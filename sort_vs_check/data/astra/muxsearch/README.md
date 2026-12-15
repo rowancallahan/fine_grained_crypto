@@ -100,3 +100,26 @@ classes. The unresolved size-11 case is the one-class slack case
 relevant to O6 (self-similar tight cases). Restricting to 32 rows
 and adding the two projection constraints mitigates O8 (exact
 search size), but the bounded search does not settle this case.
+
+## Exact seven after both fixings at size 11
+
+For a hypothetical size-11 solution, (B=0) kills `q,r` and the first direct low-logic consumer of a controlled parent. The two high classes and this third class are distinct. The residual has at most eight classes and the four-input lower bound forces eight. Fixing the remaining control to zero kills at least one more class because some four-input low output depends on that control. Thus the common (B=y=0) projection has at most seven classes. The one-bit sorter gives at least six.
+
+If the common projection had six classes, it would be one of the six normalized one-bit families. `compat.py` tests each family as the eight-gate four-input size bound's control-zero image. Exactly two families are feasible in the canonical orientation, and each contains both pair classes for the two keys whose tops were already zero. CaDiCaL and Glucose agree on all six cases, and the SAT witnesses are checked as Boolean tables and normalized gate derivations. To give exact size six, it suffices in the encoding to constrain projected classes to a candidate family because the one-bit lower bound forces all six to occur. The (y=0) orientation exchanges the low coordinates `b,c` relative to (B=0). Neither of the two feasible families is feasible in both orientations under this exchange, which excludes a six-class common projection. The common projection therefore has **exactly seven classes at size 11**. At size 12 the same argument admits eight classes in the common projection. It supplies no exact-seven restriction there.
+
+`--exact-seven` makes first-occurrence flags equivalent to being distinct from every earlier common-projection column. With both controls zero, the columns for the fixed controls already represent the constant, and normalization at row zero handles complements. There are nine slots after `q,r`. Exactly two are nonfresh on the common projection. Use `--nonfresh-slots X Y` with (1≤X<Y≤9) to prescribe those slots as one of 36 disjoint, exhaustive cubes. These are case splits, with no assumption that the full function is symmetric in the controls. The optional omission experiments for pair classes in the seven-class case both timed out at a 15,000-conflict budget, so no such pair-presence claim is used to prune the cubes.
+
+From `sort_vs_check`, with Python-SAT 1.9.dev27 available:
+
+```sh
+python3 -B data/astra/muxsearch/compat.py --check-freshness
+python3 -B data/astra/muxsearch/compat.py --solver glucose4
+python3 -B data/astra/muxsearch/five.py 15 --projections --six-families --positive-control
+python3 -B data/astra/muxsearch/five.py 10 --projections --budget 30000
+
+# Example size-11 cube for a future run
+python3 -B data/astra/muxsearch/five.py 11 --projections --single-readers \
+  --exact-seven --nonfresh-slots 1 2 --budget 500000
+```
+
+The positive control is a direct 15-gate construction including `q,r`. Its tail gate uses the complement of the existing `r` wire, so it does not need a separate guard slot. The fixed-table freshness check rejects common images of size six and eight, accepts seven, and checks both polarities of each flag. The size-ten rerun returned UNSAT at 29,655 conflicts. No size-11 or size-12 search was rerun here. The joint incompatibility still relies on four small solver UNSAT results, alongside the finite family enumeration, and this checkpoint did not produce proof certificates for those results.
