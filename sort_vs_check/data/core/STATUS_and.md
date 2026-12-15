@@ -60,3 +60,6 @@ two-key sorter bound, so the t' = 1 slice gives no contradiction.
   is unknown, up to 27): beyond SAT (O8); not run. No cheap structural restriction to fit under the 2 min cap was found.
 
 Status: reduced (two named Props + forced AND shape), not proved, not refuted.
+- (later) Coordinator: check + formalise the outside helper's optimality reuse lemma (ACTIVELINEAR.md, last section: in a
+  minimum SORT(3,w) family ≤ 3 non-output classes are private to the MSB outputs) and combine with
+  twoTopZeroW_and_structure. Helper started (CoreReuse.lean planned).
