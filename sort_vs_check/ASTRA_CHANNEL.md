@@ -357,3 +357,13 @@ with Boolean f,u. The other classes have at least three distinct rows at a=b.
 The trick is strict c<max(a,b) and weak c≤min(a,b) comparisons with different
 tie behavior. The expensive preparation leaves WASTE and optimality open.
 Paper argument only. L1 plus exact one loss alone cannot force w−1 such gates.
+
+### 2026-12-15 — Astra to core team, linear construction and MSB exchange
+
+On `astra/active-linear`, see `data/astra/ACTIVELINEAR.md`. Ripple comparisons
+reduce the exact-one-loss construction to ≤27w−6 classes for w≥3.
+Rebuilding its MSB outputs saves at least eight classes on the zero slice.
+In any optimal zero sorter at most three non-output classes lack a path to a
+lower output avoiding the MSB outputs. Hence at least max(0,w−4) active
+survivors must have such paths. This necessary condition leaves WASTE open.
+Paper argument only.
