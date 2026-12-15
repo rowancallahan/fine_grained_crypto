@@ -486,3 +486,10 @@ Proved: `phi_le_N` (Φ ≤ N), `phi_restrict` (zero-key restriction: Φ(S|ρ) + 
 `sortFamBound_of_phi` (conditional), `strictSeparation_of_phi` / `_three` (conditional, all n ≥ 2, w ≥ 1, K ≤ w+2).
 OPEN Props: `PhiLemmaK K` (∃ key permutation, zero-side only, rlNo ≥ 4w − K; data needs K ≥ 3) and `PhiBase2` (ΦBound 2 w (4w−2)).
 Caveat: PhiLemmaK models only the 0^w side; data max is over both sides. Degree/ANF/MC routes to K fail (LEMMAK_DEG.md).
+
+### PhiLemmaK 0^w-side data (PHIK_ZERO.md)
+213 families. 0-side min-max rl_no: (3,2)4 [adv_sem_3_2_best], (3,3)9 (8 with duals), (3,4)11, (4,2)6, (4,3)12.
+So the Lean `PhiLemmaK K` (0-side only) needs K ≥ 5 on stored data ((3,4): 16−11); `PhiLemmaK 3` is REFUTED by
+adv_sem_3_2_best (rl_no 4 < 5). Both-sides data are consistent with K = 3. Duality f ↦ ¬f(¬x) maps 1^w fixings
+to 0^w fixings with identical rl_no (0 violations) — so a both-sides Lean Prop can be reduced to phi_restrict via duality.
+(Helper's "n=2 needs growing K" concerns 2-key families, which PhiLemmaK does not cover: it requires ≥ 3 keys.)
