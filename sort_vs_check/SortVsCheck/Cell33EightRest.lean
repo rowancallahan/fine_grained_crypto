@@ -2,6 +2,7 @@ module
 
 public import SortVsCheck.Cell33Eight
 public import SortVsCheck.Cell33ThetaM
+public import SortVsCheck.Cell33ThetaO
 
 /-!
 # `L8Theta` narrowed: the AND/OR half of THETA0 is proved
@@ -12,6 +13,9 @@ top has a singleton XOR reader (THETA0) and the first top output is AND/OR-type.
 the OPEN index-level statement `L8Rest`: THETA1 (some top read by both AND and OR) or a first top
 output of XOR type. `l8Theta_of_rest : L8Rest → L8Theta`, hence
 `widthStep_three_eight_of_rest : ThinMaskedOpen3 → L8Rest → WidthStep 3 8`.
+
+Narrower: `theta0_eight` (`Cell33ThetaO.lean`) proves all of THETA0, so only THETA1 is left:
+OPEN `L8Rest1`, `l8Theta_of_rest1`, `widthStep_three_eight_of_rest1`.
 -/
 
 @[expose] public section
@@ -42,6 +46,19 @@ theorem theta_core8 (H : L8Rest) {m : ℕ} (T : Tc m) (hH : HSmall T) :
     · push Not at hao
       exact theta0_and_eight T hH hao ho hand
     · exact H m T hH _ ho (Or.inr hand)
+
+/-- **OPEN.** THETA1 (some top read by both the AND and the OR output) has eight non-new indices
+for some `c`. -/
+def L8Rest1 : Prop :=
+  ∀ (m : ℕ) (T : Tc m), HSmall T → (∃ s ∈ T.Tt, AO T s) →
+    ∃ c, ∃ I : Finset ℕ, I.card = 8 ∧ ∀ i ∈ I, i < T.n ∧ NonNew T.g (Zc T.Tt c) i
+
+theorem rest_of_rest1 (H : L8Rest1) : L8Rest := by
+  intro m T hH o ho hcase
+  by_cases hao : ∃ s ∈ T.Tt, AO T s
+  · exact H m T hH hao
+  · push Not at hao
+    exact theta0_eight T hH hao ho
 
 end Theta
 
@@ -93,5 +110,16 @@ every width `≥ 2`. -/
 theorem strictSeparation_three_all_of_rest (H1 : ThinMaskedOpen3) (H2 : Theta.L8Rest) (k : ℕ) :
     StrictSeparation 3 (2 + k) :=
   strictSeparation_three_all_of H1 (l8Theta_of_rest H2) k
+
+/-- **Conditional** (open: `ThinMaskedOpen3`, `L8Rest1`): a bit layer costs `8` for three keys. -/
+theorem widthStep_three_eight_of_rest1 (H1 : ThinMaskedOpen3) (H2 : Theta.L8Rest1) :
+    WidthStep 3 8 :=
+  widthStep_three_eight_of_rest H1 (Theta.rest_of_rest1 H2)
+
+/-- **Conditional** (open: `ThinMaskedOpen3`, `L8Rest1`): strict separation for three keys at
+every width `≥ 2`. -/
+theorem strictSeparation_three_all_of_rest1 (H1 : ThinMaskedOpen3) (H2 : Theta.L8Rest1) (k : ℕ) :
+    StrictSeparation 3 (2 + k) :=
+  strictSeparation_three_all_of_rest H1 (Theta.rest_of_rest1 H2) k
 
 end SortVsCheck

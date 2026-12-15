@@ -689,3 +689,7 @@ Adaptive-key framework added (Nand/AdaptKey.lean).
 - PROVED: `l8Theta_of_rest : L8Rest → L8Theta` (Cell33EightRest.lean:49), so `widthStep_three_eight_of_rest : ThinMaskedOpen3 → L8Rest → WidthStep 3 8`.
 - Statement change (narrowing, not weakening). The open `L8Theta` is now implied by the strictly smaller open index-level `L8Rest` (Cell33EightRest.lean:28), which covers only THETA1 and THETA0 with a non-AND/OR first output. Nothing previously proved changes.
 - Still open for WidthStep 3 8: `ThinMaskedOpen3` and `L8Rest`.
+- Later the same day: all of THETA0 is PROVED.
+  - `Theta.theta0_eight` (Cell33ThetaO.lean:484) covers every type of first top output. The XOR type is `theta0_xor_eight`; the paper argument is EIGHT.md section 9, refereed.
+  - Further narrowing: `L8Rest` follows from the open `L8Rest1` (THETA1 only, Cell33EightRest.lean:52).
+  - `widthStep_three_eight_of_rest1 : ThinMaskedOpen3 → L8Rest1 → WidthStep 3 8` (:115).
