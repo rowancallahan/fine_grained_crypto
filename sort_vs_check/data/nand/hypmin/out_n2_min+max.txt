@@ -1,0 +1,2 @@
+min+max n=2 K=8 mindrop=4 (0.9s)
+min+max n=2 K=9 mindrop=4 (3.5s)

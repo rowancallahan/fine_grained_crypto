@@ -12,3 +12,5 @@ start 66 (28, 0)
     best obj 24 size 64
     best obj 24 size 63
     best obj 24 size 62
+    best obj 23 size 67
+{"n": 4, "w": 2, "seed": 1, "start_size": 66, "start_obj": [28, 0], "size": 67, "obj": [23, 0], "target": 8, "accepted": 22461}

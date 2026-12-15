@@ -1,0 +1,2768 @@
+[
+{
+"file": "checker_anneal_4_2.json",
+"n": 4,
+"w": 2,
+"size": 23,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 1,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+}
+]
+},
+{
+"file": "checker_anneal_5_2.json",
+"n": 5,
+"w": 2,
+"size": 30,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 1,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 1,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+}
+]
+},
+{
+"file": "checker_anneal_6_2.json",
+"n": 6,
+"w": 2,
+"size": 39,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 1,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 0,
+"merges": 2
+},
+{
+"bit": 1,
+"drop": 5,
+"deaths": 4,
+"merges": 1
+}
+]
+},
+{
+"file": "checker_chain_2_1.json",
+"n": 2,
+"w": 1,
+"size": 2,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 1,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+}
+]
+},
+{
+"file": "checker_chain_2_2.json",
+"n": 2,
+"w": 2,
+"size": 7,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 5,
+"deaths": 5,
+"merges": 0
+}
+]
+},
+{
+"file": "checker_chain_2_3.json",
+"n": 2,
+"w": 3,
+"size": 12,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 5,
+"deaths": 5,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 8,
+"deaths": 8,
+"merges": 0
+}
+]
+},
+{
+"file": "checker_chain_2_4.json",
+"n": 2,
+"w": 4,
+"size": 17,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 3,
+"drop": 7,
+"deaths": 7,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 3,
+"drop": 11,
+"deaths": 11,
+"merges": 0
+}
+]
+},
+{
+"file": "checker_chain_2_5.json",
+"n": 2,
+"w": 5,
+"size": 22,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 3,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 4,
+"drop": 9,
+"deaths": 9,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 3,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 4,
+"drop": 14,
+"deaths": 14,
+"merges": 0
+}
+]
+},
+{
+"file": "checker_chain_3_2.json",
+"n": 3,
+"w": 2,
+"size": 16,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 4,
+"deaths": 3,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 6,
+"deaths": 5,
+"merges": 1
+}
+]
+},
+{
+"file": "checker_chain_3_3.json",
+"n": 3,
+"w": 3,
+"size": 26,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 6,
+"deaths": 5,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 9,
+"deaths": 8,
+"merges": 1
+}
+]
+},
+{
+"file": "checker_chain_4_2.json",
+"n": 4,
+"w": 2,
+"size": 25,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 4,
+"deaths": 3,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 7,
+"deaths": 5,
+"merges": 2
+}
+]
+},
+{
+"file": "checker_chain_4_3.json",
+"n": 4,
+"w": 3,
+"size": 40,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 6,
+"deaths": 5,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 10,
+"deaths": 8,
+"merges": 2
+}
+]
+},
+{
+"file": "checker_tail_3_2.json",
+"n": 3,
+"w": 2,
+"size": 15,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 1,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 0,
+"deaths": 0,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+}
+]
+},
+{
+"file": "checker_tail_3_3.json",
+"n": 3,
+"w": 3,
+"size": 25,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 1,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 5,
+"deaths": 4,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 0,
+"deaths": 0,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 5,
+"deaths": 5,
+"merges": 0
+}
+]
+},
+{
+"file": "checker_tail_3_4.json",
+"n": 3,
+"w": 4,
+"size": 35,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 1,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 3,
+"drop": 7,
+"deaths": 6,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 0,
+"deaths": 0,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 3,
+"drop": 8,
+"deaths": 8,
+"merges": 0
+}
+]
+},
+{
+"file": "checker_tail_4_2.json",
+"n": 4,
+"w": 2,
+"size": 24,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 1,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 7,
+"deaths": 5,
+"merges": 2
+}
+]
+},
+{
+"file": "checker_tail_4_3.json",
+"n": 4,
+"w": 3,
+"size": 39,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 1,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 5,
+"deaths": 4,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 10,
+"deaths": 8,
+"merges": 2
+}
+]
+},
+{
+"file": "checker_tail_5_2.json",
+"n": 5,
+"w": 2,
+"size": 32,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 1,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 0,
+"deaths": 0,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_2_1_BASE.json",
+"n": 2,
+"w": 1,
+"size": 2,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 1,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_2_1_annealed.json",
+"n": 2,
+"w": 1,
+"size": 2,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 1,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_2_1_maj.json",
+"n": 2,
+"w": 1,
+"size": 2,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 1,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_2_1_ripple.json",
+"n": 2,
+"w": 1,
+"size": 2,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 1,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_2_2_BASE.json",
+"n": 2,
+"w": 2,
+"size": 8,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 4,
+"deaths": 4,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_2_2_annealed.json",
+"n": 2,
+"w": 2,
+"size": 7,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 4,
+"deaths": 4,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_2_2_checkertwo.json",
+"n": 2,
+"w": 2,
+"size": 12,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 5,
+"deaths": 2,
+"merges": 3
+},
+{
+"bit": 1,
+"drop": 4,
+"deaths": 4,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 7,
+"deaths": 6,
+"merges": 1
+}
+]
+},
+{
+"file": "circ_check_2_2_maj.json",
+"n": 2,
+"w": 2,
+"size": 8,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 4,
+"deaths": 4,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_2_2_ripple.json",
+"n": 2,
+"w": 2,
+"size": 17,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 8,
+"deaths": 4,
+"merges": 4
+},
+{
+"bit": 1,
+"drop": 7,
+"deaths": 5,
+"merges": 2
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 11,
+"deaths": 5,
+"merges": 6
+},
+{
+"bit": 1,
+"drop": 5,
+"deaths": 5,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_2_3_BASE.json",
+"n": 2,
+"w": 3,
+"size": 14,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 5,
+"deaths": 5,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 6,
+"deaths": 6,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_2_3_annealed.json",
+"n": 2,
+"w": 3,
+"size": 12,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 1,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 6,
+"deaths": 5,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 0,
+"merges": 2
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 7,
+"deaths": 7,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_2_3_maj.json",
+"n": 2,
+"w": 3,
+"size": 14,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 5,
+"deaths": 5,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 6,
+"deaths": 6,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_2_3_ripple.json",
+"n": 2,
+"w": 3,
+"size": 32,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 8,
+"deaths": 4,
+"merges": 4
+},
+{
+"bit": 1,
+"drop": 7,
+"deaths": 4,
+"merges": 3
+},
+{
+"bit": 2,
+"drop": 14,
+"deaths": 10,
+"merges": 4
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 12,
+"deaths": 5,
+"merges": 7
+},
+{
+"bit": 1,
+"drop": 11,
+"deaths": 5,
+"merges": 6
+},
+{
+"bit": 2,
+"drop": 7,
+"deaths": 7,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_2_4_BASE.json",
+"n": 2,
+"w": 4,
+"size": 20,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 3,
+"drop": 7,
+"deaths": 7,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 3,
+"drop": 8,
+"deaths": 8,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_2_4_annealed.json",
+"n": 2,
+"w": 4,
+"size": 17,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 3,
+"drop": 8,
+"deaths": 8,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 2,
+"deaths": 0,
+"merges": 2
+},
+{
+"bit": 3,
+"drop": 7,
+"deaths": 7,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_2_4_maj.json",
+"n": 2,
+"w": 4,
+"size": 20,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 3,
+"drop": 7,
+"deaths": 7,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 3,
+"drop": 8,
+"deaths": 8,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_2_4_ripple.json",
+"n": 2,
+"w": 4,
+"size": 47,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 8,
+"deaths": 4,
+"merges": 4
+},
+{
+"bit": 1,
+"drop": 7,
+"deaths": 4,
+"merges": 3
+},
+{
+"bit": 2,
+"drop": 7,
+"deaths": 4,
+"merges": 3
+},
+{
+"bit": 3,
+"drop": 21,
+"deaths": 15,
+"merges": 6
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 12,
+"deaths": 5,
+"merges": 7
+},
+{
+"bit": 1,
+"drop": 12,
+"deaths": 5,
+"merges": 7
+},
+{
+"bit": 2,
+"drop": 11,
+"deaths": 5,
+"merges": 6
+},
+{
+"bit": 3,
+"drop": 9,
+"deaths": 9,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_3_1_BASE.json",
+"n": 3,
+"w": 1,
+"size": 6,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 1,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+}
+]
+},
+{
+"file": "circ_check_3_1_annealed.json",
+"n": 3,
+"w": 1,
+"size": 5,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 1,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 1,
+"merges": 1
+}
+]
+},
+{
+"file": "circ_check_3_1_maj.json",
+"n": 3,
+"w": 1,
+"size": 6,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 1,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+}
+]
+},
+{
+"file": "circ_check_3_1_ripple.json",
+"n": 3,
+"w": 1,
+"size": 6,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 1,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+}
+]
+},
+{
+"file": "circ_check_3_2_BASE.json",
+"n": 3,
+"w": 2,
+"size": 17,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 4,
+"deaths": 3,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 5,
+"deaths": 4,
+"merges": 1
+}
+]
+},
+{
+"file": "circ_check_3_2_annealed.json",
+"n": 3,
+"w": 2,
+"size": 16,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 5,
+"deaths": 4,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 4,
+"deaths": 3,
+"merges": 1
+}
+]
+},
+{
+"file": "circ_check_3_2_checkertwo.json",
+"n": 3,
+"w": 2,
+"size": 22,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 1,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 6,
+"deaths": 4,
+"merges": 2
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 4,
+"deaths": 2,
+"merges": 2
+},
+{
+"bit": 1,
+"drop": 6,
+"deaths": 5,
+"merges": 1
+}
+]
+},
+{
+"file": "circ_check_3_2_maj.json",
+"n": 3,
+"w": 2,
+"size": 17,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 4,
+"deaths": 3,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 5,
+"deaths": 4,
+"merges": 1
+}
+]
+},
+{
+"file": "circ_check_3_2_ripple.json",
+"n": 3,
+"w": 2,
+"size": 36,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 8,
+"deaths": 4,
+"merges": 4
+},
+{
+"bit": 1,
+"drop": 9,
+"deaths": 5,
+"merges": 4
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 11,
+"deaths": 5,
+"merges": 6
+},
+{
+"bit": 1,
+"drop": 7,
+"deaths": 5,
+"merges": 2
+}
+]
+},
+{
+"file": "circ_check_3_3_BASE.json",
+"n": 3,
+"w": 3,
+"size": 28,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 6,
+"deaths": 5,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 7,
+"deaths": 6,
+"merges": 1
+}
+]
+},
+{
+"file": "circ_check_3_3_annealed.json",
+"n": 3,
+"w": 3,
+"size": 26,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 1,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 6,
+"deaths": 4,
+"merges": 2
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 0,
+"merges": 2
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 7,
+"deaths": 7,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_3_3_maj.json",
+"n": 3,
+"w": 3,
+"size": 28,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 6,
+"deaths": 5,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 7,
+"deaths": 6,
+"merges": 1
+}
+]
+},
+{
+"file": "circ_check_3_3_ripple.json",
+"n": 3,
+"w": 3,
+"size": 66,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 8,
+"deaths": 4,
+"merges": 4
+},
+{
+"bit": 1,
+"drop": 7,
+"deaths": 4,
+"merges": 3
+},
+{
+"bit": 2,
+"drop": 16,
+"deaths": 10,
+"merges": 6
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 12,
+"deaths": 5,
+"merges": 7
+},
+{
+"bit": 1,
+"drop": 11,
+"deaths": 5,
+"merges": 6
+},
+{
+"bit": 2,
+"drop": 9,
+"deaths": 7,
+"merges": 2
+}
+]
+},
+{
+"file": "circ_check_3_4_BASE.json",
+"n": 3,
+"w": 4,
+"size": 39,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 3,
+"drop": 8,
+"deaths": 7,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 3,
+"drop": 9,
+"deaths": 8,
+"merges": 1
+}
+]
+},
+{
+"file": "circ_check_3_4_annealed.json",
+"n": 3,
+"w": 4,
+"size": 39,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 3,
+"drop": 8,
+"deaths": 7,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 3,
+"drop": 9,
+"deaths": 8,
+"merges": 1
+}
+]
+},
+{
+"file": "circ_check_3_4_maj.json",
+"n": 3,
+"w": 4,
+"size": 39,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 3,
+"drop": 8,
+"deaths": 7,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 3,
+"drop": 9,
+"deaths": 8,
+"merges": 1
+}
+]
+},
+{
+"file": "circ_check_3_4_ripple.json",
+"n": 3,
+"w": 4,
+"size": 96,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 8,
+"deaths": 4,
+"merges": 4
+},
+{
+"bit": 1,
+"drop": 7,
+"deaths": 4,
+"merges": 3
+},
+{
+"bit": 2,
+"drop": 7,
+"deaths": 4,
+"merges": 3
+},
+{
+"bit": 3,
+"drop": 23,
+"deaths": 15,
+"merges": 8
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 12,
+"deaths": 5,
+"merges": 7
+},
+{
+"bit": 1,
+"drop": 12,
+"deaths": 5,
+"merges": 7
+},
+{
+"bit": 2,
+"drop": 11,
+"deaths": 5,
+"merges": 6
+},
+{
+"bit": 3,
+"drop": 11,
+"deaths": 9,
+"merges": 2
+}
+]
+},
+{
+"file": "circ_check_4_1_BASE.json",
+"n": 4,
+"w": 1,
+"size": 10,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 1,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 4,
+"deaths": 2,
+"merges": 2
+}
+]
+},
+{
+"file": "circ_check_4_1_annealed.json",
+"n": 4,
+"w": 1,
+"size": 8,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 1,
+"deaths": 0,
+"merges": 1
+}
+]
+},
+{
+"file": "circ_check_4_1_maj.json",
+"n": 4,
+"w": 1,
+"size": 10,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 1,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 4,
+"deaths": 2,
+"merges": 2
+}
+]
+},
+{
+"file": "circ_check_4_1_ripple.json",
+"n": 4,
+"w": 1,
+"size": 10,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 1,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 4,
+"deaths": 2,
+"merges": 2
+}
+]
+},
+{
+"file": "circ_check_4_2_BASE.json",
+"n": 4,
+"w": 2,
+"size": 26,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 4,
+"deaths": 3,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 6,
+"deaths": 4,
+"merges": 2
+}
+]
+},
+{
+"file": "circ_check_4_2_annealed.json",
+"n": 4,
+"w": 2,
+"size": 26,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 4,
+"deaths": 3,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 6,
+"deaths": 4,
+"merges": 2
+}
+]
+},
+{
+"file": "circ_check_4_2_checkertwo.json",
+"n": 4,
+"w": 2,
+"size": 36,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 1,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 6,
+"deaths": 4,
+"merges": 2
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 10,
+"deaths": 6,
+"merges": 4
+}
+]
+},
+{
+"file": "circ_check_4_2_maj.json",
+"n": 4,
+"w": 2,
+"size": 26,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 4,
+"deaths": 3,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 6,
+"deaths": 4,
+"merges": 2
+}
+]
+},
+{
+"file": "circ_check_4_2_ripple.json",
+"n": 4,
+"w": 2,
+"size": 55,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 8,
+"deaths": 4,
+"merges": 4
+},
+{
+"bit": 1,
+"drop": 9,
+"deaths": 5,
+"merges": 4
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 11,
+"deaths": 5,
+"merges": 6
+},
+{
+"bit": 1,
+"drop": 7,
+"deaths": 5,
+"merges": 2
+}
+]
+},
+{
+"file": "circ_check_4_3_BASE.json",
+"n": 4,
+"w": 3,
+"size": 42,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 6,
+"deaths": 5,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 8,
+"deaths": 6,
+"merges": 2
+}
+]
+},
+{
+"file": "circ_check_4_3_annealed.json",
+"n": 4,
+"w": 3,
+"size": 40,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 1,
+"deaths": 1,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 9,
+"deaths": 6,
+"merges": 3
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 2,
+"deaths": 2,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 6,
+"deaths": 6,
+"merges": 0
+}
+]
+},
+{
+"file": "circ_check_4_3_maj.json",
+"n": 4,
+"w": 3,
+"size": 42,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 6,
+"deaths": 5,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 8,
+"deaths": 6,
+"merges": 2
+}
+]
+},
+{
+"file": "circ_check_4_3_ripple.json",
+"n": 4,
+"w": 3,
+"size": 100,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 8,
+"deaths": 4,
+"merges": 4
+},
+{
+"bit": 1,
+"drop": 7,
+"deaths": 4,
+"merges": 3
+},
+{
+"bit": 2,
+"drop": 16,
+"deaths": 10,
+"merges": 6
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 12,
+"deaths": 5,
+"merges": 7
+},
+{
+"bit": 1,
+"drop": 11,
+"deaths": 5,
+"merges": 6
+},
+{
+"bit": 2,
+"drop": 9,
+"deaths": 7,
+"merges": 2
+}
+]
+},
+{
+"file": "circ_check_4_4_BASE.json",
+"n": 4,
+"w": 4,
+"size": 58,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 3,
+"drop": 8,
+"deaths": 7,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 3,
+"drop": 10,
+"deaths": 8,
+"merges": 2
+}
+]
+},
+{
+"file": "circ_check_4_4_annealed.json",
+"n": 4,
+"w": 4,
+"size": 58,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 3,
+"drop": 8,
+"deaths": 7,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 3,
+"drop": 10,
+"deaths": 8,
+"merges": 2
+}
+]
+},
+{
+"file": "circ_check_4_4_maj.json",
+"n": 4,
+"w": 4,
+"size": 58,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 2,
+"drop": 3,
+"deaths": 2,
+"merges": 1
+},
+{
+"bit": 3,
+"drop": 8,
+"deaths": 7,
+"merges": 1
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 1,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 2,
+"drop": 3,
+"deaths": 3,
+"merges": 0
+},
+{
+"bit": 3,
+"drop": 10,
+"deaths": 8,
+"merges": 2
+}
+]
+},
+{
+"file": "circ_check_4_4_ripple.json",
+"n": 4,
+"w": 4,
+"size": 145,
+"key0_zero": [
+{
+"bit": 0,
+"drop": 8,
+"deaths": 4,
+"merges": 4
+},
+{
+"bit": 1,
+"drop": 7,
+"deaths": 4,
+"merges": 3
+},
+{
+"bit": 2,
+"drop": 7,
+"deaths": 4,
+"merges": 3
+},
+{
+"bit": 3,
+"drop": 23,
+"deaths": 15,
+"merges": 8
+}
+],
+"keylast_one": [
+{
+"bit": 0,
+"drop": 12,
+"deaths": 5,
+"merges": 7
+},
+{
+"bit": 1,
+"drop": 12,
+"deaths": 5,
+"merges": 7
+},
+{
+"bit": 2,
+"drop": 11,
+"deaths": 5,
+"merges": 6
+},
+{
+"bit": 3,
+"drop": 11,
+"deaths": 9,
+"merges": 2
+}
+]
+}
+]

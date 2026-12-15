@@ -1,0 +1,212 @@
+[
+{
+"file": "checker_anneal_4_2.json",
+"n": 4,
+"w": 2,
+"size": 23,
+"key0_NFdrop": 3,
+"key0_semkill": 4,
+"keylast_NFdrop": 3,
+"keylast_semkill": 7
+},
+{
+"file": "checker_anneal_5_2.json",
+"n": 5,
+"w": 2,
+"size": 30,
+"key0_NFdrop": 4,
+"key0_semkill": 7,
+"keylast_NFdrop": 2,
+"keylast_semkill": 5
+},
+{
+"file": "checker_anneal_6_2.json",
+"n": 6,
+"w": 2,
+"size": 39,
+"key0_NFdrop": 4,
+"key0_semkill": 4,
+"keylast_NFdrop": 7,
+"keylast_semkill": 9
+},
+{
+"file": "checker_chain_3_2.json",
+"n": 3,
+"w": 2,
+"size": 16,
+"key0_NFdrop": 6,
+"key0_semkill": 9,
+"keylast_NFdrop": 7,
+"keylast_semkill": 9
+},
+{
+"file": "checker_chain_3_3.json",
+"n": 3,
+"w": 3,
+"size": 26,
+"key0_NFdrop": 10,
+"key0_semkill": 14,
+"keylast_NFdrop": 11,
+"keylast_semkill": 14
+},
+{
+"file": "checker_chain_4_2.json",
+"n": 4,
+"w": 2,
+"size": 25,
+"key0_NFdrop": 6,
+"key0_semkill": 9,
+"keylast_NFdrop": 8,
+"keylast_semkill": 9
+},
+{
+"file": "checker_chain_4_3.json",
+"n": 4,
+"w": 3,
+"size": 40,
+"key0_NFdrop": 10,
+"key0_semkill": 14,
+"keylast_NFdrop": 12,
+"keylast_semkill": 14
+},
+{
+"file": "checker_tail_3_2.json",
+"n": 3,
+"w": 2,
+"size": 15,
+"key0_NFdrop": 5,
+"key0_semkill": 7,
+"keylast_NFdrop": 2,
+"keylast_semkill": 2
+},
+{
+"file": "checker_tail_3_3.json",
+"n": 3,
+"w": 3,
+"size": 25,
+"key0_NFdrop": 9,
+"key0_semkill": 12,
+"keylast_NFdrop": 6,
+"keylast_semkill": 7
+},
+{
+"file": "checker_tail_3_4.json",
+"n": 3,
+"w": 4,
+"size": 35,
+"key0_NFdrop": 13,
+"key0_semkill": 17,
+"keylast_NFdrop": 10,
+"keylast_semkill": 12
+},
+{
+"file": "checker_tail_4_2.json",
+"n": 4,
+"w": 2,
+"size": 24,
+"key0_NFdrop": 5,
+"key0_semkill": 7,
+"keylast_NFdrop": 8,
+"keylast_semkill": 9
+},
+{
+"file": "checker_tail_4_3.json",
+"n": 4,
+"w": 3,
+"size": 39,
+"key0_NFdrop": 9,
+"key0_semkill": 12,
+"keylast_NFdrop": 12,
+"keylast_semkill": 14
+},
+{
+"file": "checker_tail_5_2.json",
+"n": 5,
+"w": 2,
+"size": 32,
+"key0_NFdrop": 5,
+"key0_semkill": 7,
+"keylast_NFdrop": 2,
+"keylast_semkill": 2
+},
+{
+"file": "circ_check_3_1_annealed.json",
+"n": 3,
+"w": 1,
+"size": 5,
+"key0_NFdrop": 2,
+"key0_semkill": 3,
+"keylast_NFdrop": 2,
+"keylast_semkill": 3
+},
+{
+"file": "circ_check_3_2_annealed.json",
+"n": 3,
+"w": 2,
+"size": 16,
+"key0_NFdrop": 7,
+"key0_semkill": 9,
+"keylast_NFdrop": 6,
+"keylast_semkill": 9
+},
+{
+"file": "circ_check_3_3_annealed.json",
+"n": 3,
+"w": 3,
+"size": 26,
+"key0_NFdrop": 10,
+"key0_semkill": 14,
+"keylast_NFdrop": 11,
+"keylast_semkill": 12
+},
+{
+"file": "circ_check_3_4_annealed.json",
+"n": 3,
+"w": 4,
+"size": 39,
+"key0_NFdrop": 17,
+"key0_semkill": 19,
+"keylast_NFdrop": 18,
+"keylast_semkill": 19
+},
+{
+"file": "circ_check_4_1_annealed.json",
+"n": 4,
+"w": 1,
+"size": 8,
+"key0_NFdrop": 2,
+"key0_semkill": 3,
+"keylast_NFdrop": 1,
+"keylast_semkill": 3
+},
+{
+"file": "circ_check_4_2_annealed.json",
+"n": 4,
+"w": 2,
+"size": 26,
+"key0_NFdrop": 7,
+"key0_semkill": 9,
+"keylast_NFdrop": 9,
+"keylast_semkill": 9
+},
+{
+"file": "circ_check_4_3_annealed.json",
+"n": 4,
+"w": 3,
+"size": 40,
+"key0_NFdrop": 12,
+"key0_semkill": 14,
+"keylast_NFdrop": 10,
+"keylast_semkill": 12
+},
+{
+"file": "circ_check_4_4_annealed.json",
+"n": 4,
+"w": 4,
+"size": 58,
+"key0_NFdrop": 17,
+"key0_semkill": 19,
+"keylast_NFdrop": 19,
+"keylast_semkill": 19
+}
+]

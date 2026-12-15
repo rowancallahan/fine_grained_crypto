@@ -1,0 +1,3 @@
+w 1 circuits 18275 best pair: per-pos min M drop [4] per-pos min atom deaths [1] min total M drop 4 needed 5w-1 = 4
+w 2 circuits 3642 best pair: per-pos min M drop [5, 5] per-pos min atom deaths [2, 1] min total M drop 13 needed 5w-1 = 9
+w 3 circuits 2827 best pair: per-pos min M drop [7, 11, 8] per-pos min atom deaths [2, 1, 1] min total M drop 28 needed 5w-1 = 14

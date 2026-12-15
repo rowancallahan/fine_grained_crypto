@@ -1,0 +1,7 @@
+all x=y1 nofan n=2 K=6 d<=3:UNSAT(0s) d<=4:UNSAT(0s)
+all x=y1 nofan n=2 K=7 d<=3:UNSAT(0s) d<=4:UNSAT(0s)
+all x=y1 nofan n=2 K=8 d<=3:UNSAT(0s) d<=4:UNSAT(0s)
+all x=y1 nofan n=2 K=9 d<=3:UNSAT(0s) d<=4:UNSAT(0s)
+all x=y1 nofan n=2 K=10 d<=3:UNSAT(1s) d<=4:UNSAT(1s)
+all x=y1 nofan n=2 K=11 d<=3:UNSAT(11s) d<=4:SAT(0s) real=4 ['11110000', '11001111', '11111100', '00111111', '10101011', '11000000', '11101010', '11111110', '01111111', '00010111', '00000001']
+all x=y1 nofan n=2 K=12 d<=3:UNSAT(45s) d<=4:SAT(0s) real=4 ['11110000', '11111100', '11001111', '00111111', '11000000', '10111111', '11101010', '01111111', '00010111', '10000011', '11111110', '00000001']
