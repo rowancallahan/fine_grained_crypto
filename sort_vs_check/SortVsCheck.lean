@@ -92,4 +92,5 @@ public import SortVsCheck.Max
 public import SortVsCheck.Nand.KeyKill
 public import SortVsCheck.Nand.Cell48
 public import SortVsCheck.Nand.BitKill
+public import SortVsCheck.Nand.PerBitM
 public import SortVsCheck.Nand.PerBit
