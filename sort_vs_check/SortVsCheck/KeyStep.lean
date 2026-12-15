@@ -10,6 +10,7 @@ costs every sorter family `c w` more classes.  Everything else here is proved an
 * `strictSeparation_of_keyStepStrong`: `KeyStepStrong (4w-2)` and a row-3 family bound `8w-4`
   give `StrictSeparation n w` (margin exactly `1` at every `n`).
 * `strictSeparation_all_of_strong`: with `ThinMaskedOpen3`, `L8Theta` supplying row 3, all `n ≥ 3`, `w ≥ 2`.
+  `ThinMaskedOpen3` is FALSE; the live versions are `*_small` in `Cell33ThinFix.lean`.
 -/
 @[expose] public section
 namespace SortVsCheck
@@ -58,7 +59,7 @@ theorem sortFamBound_three_of_widthStep (H : WidthStep 3 8) {w : ℕ} (hw : 2 �
   have e : 2 * 3 * 2 + 3 - 3 + (w - 2) * 8 = 8 * w - 4 := by omega
   rwa [e] at this
 
-/-- **Conditional theorem.** `KeyStepStrong (4w-2)` plus the open row-3 inputs give strict
+/-- **ThinMaskedOpen3 is FALSE** (H3 lift, `data/isomask_h3/`; see `Cell33ThinFix.lean`), so this is vacuous. `KeyStepStrong (4w-2)` plus the open row-3 inputs give strict
 separation for all `n ≥ 3`, `w ≥ 2`. -/
 theorem strictSeparation_all_of_strong (hK : KeyStepStrong (fun w => 4 * w - 2))
     (H1 : ThinMaskedOpen3) (H2 : L8Theta) {n w : ℕ} (hn : 3 ≤ n) (hw : 2 ≤ w) :
@@ -88,7 +89,7 @@ theorem strictSeparation_of_lin {a K w0 n0 n w B : ℕ} (h : KeyStepLin a K w0 n
   have := sortFamBound_of_lin h hw hB k
   exact strictSeparation_of_sortFamBound (by omega) hw1 this (by simpa using hm)
 
-/-- **(i)** `a = 4`, slack `K ≤ 2`, from three keys, with the row-3 conditional:
+/-- **ThinMaskedOpen3 is FALSE** (H3 lift, `data/isomask_h3/`; see `Cell33ThinFix.lean`), so this is vacuous. **(i)** `a = 4`, slack `K ≤ 2`, from three keys, with the row-3 conditional:
 exact margin `1 - (n-3)(2-K)`-free: strict separation for all `n ≥ 3`, `w ≥ 2`. -/
 theorem strictSeparation_of_lin_four {K : ℕ} (hK : K ≤ 2) (h : KeyStepLin 4 K 2 3)
     (H1 : ThinMaskedOpen3) (H2 : L8Theta) {n w : ℕ} (hn : 3 ≤ n) (hw : 2 ≤ w) :

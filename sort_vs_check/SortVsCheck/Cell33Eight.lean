@@ -17,7 +17,8 @@ Proved here (see `data/cell33/EIGHT.md`):
 * `widthStep_three_eight_of`, `strictSeparation_three_all_of`: the conditional assembly, which also
   needs `L8Theta`.
 
-Open: `ThinMaskedOpen3`, `L8Theta`.
+`ThinMaskedOpen3` is FALSE (see its docstring); `L8Theta` is proved (`Cell33EightRest.lean`).
+The live conditional route is `Cell33ThinFix.lean`.
 -/
 
 @[expose] public section
@@ -170,7 +171,9 @@ theorem claimB8_kill {w : ℕ} {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w
 
 /-! ### The open thin masked case for three keys -/
 
-/-- **OPEN (thin masked, three keys).**  Let `S` be a family of `3 (w+2)`-bit sorter outputs,
+/-- **FALSE AS STATED** (counterexample: the mux lift `data/isomask_h3/lift_3_3_1_i0.json`, kill `4`;
+its single fixing `top_0 := 0` kills `657`). Corrected, open: `ThinMaskedOpen3S`, `ThinMaskedSmall`
+(`Cell33ThinFix.lean`). Original text: **(thin masked, three keys).**  Let `S` be a family of `3 (w+2)`-bit sorter outputs,
 `i, a, b` the three keys, `S2 = S | top_i := 0`, `x = top_a`, `y = top_b`.  Let `g` be a gate of
 `S2` that is not symmetric in `(x, y)`, reads `t ∈ {x, y}` (`t'` the other) and collapses under
 `t := c` for both `c` (as `first_bad` provides).  If `KSet S2 x y g` has exactly three classes and
@@ -352,7 +355,7 @@ theorem peel_eight_of (H1 : ThinMaskedOpen3) (H2 : L8Theta) {w : ℕ}
       exact peel_eight_of_three H1 hF hS hW i c hk
     · exact peel_eight_of_L8 H2 hF hS hW fun i c h' => h3 ⟨i, c, h'⟩
 
-/-- **Conditional:** `ThinMaskedOpen3` and `L8Theta` give a bit layer cost of `8` for three keys. -/
+/-- **ThinMaskedOpen3 is FALSE** (H3 lift, `data/isomask_h3/`; see `Cell33ThinFix.lean`), so this is vacuous. `ThinMaskedOpen3` and `L8Theta` give a bit layer cost of `8` for three keys. -/
 theorem widthStep_three_eight_of (H1 : ThinMaskedOpen3) (H2 : L8Theta) : WidthStep 3 8 := by
   intro w B hw hB S F hF hS hW
   obtain ⟨v, rfl⟩ : ∃ v, w = v + 1 := ⟨w - 1, by omega⟩
@@ -360,7 +363,7 @@ theorem widthStep_three_eight_of (H1 : ThinMaskedOpen3) (H2 : L8Theta) : WidthSt
   have := hB S' G hG hS' hW'
   omega
 
-/-- **Conditional:** strict separation for three keys at every width `≥ 2`. -/
+/-- **ThinMaskedOpen3 is FALSE** (H3 lift, `data/isomask_h3/`; see `Cell33ThinFix.lean`), so this is vacuous. Strict separation for three keys at every width `≥ 2`. -/
 theorem strictSeparation_three_all_of (H1 : ThinMaskedOpen3) (H2 : L8Theta) (k : ℕ) :
     StrictSeparation 3 (2 + k) :=
   strictSeparation_three_of_step (widthStep_three_eight_of H1 H2) k
