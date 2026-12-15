@@ -1,0 +1,25 @@
+sorter ok True N 1142 n,w 4 3
+c=0 kill(Z)=8 |R|=4 |X|=4 |RuX|=8 |E|=0
+  pair (0, 1) kill(others)= 4 pair step kill= 4 |F_P|= 0
+  pair (0, 2) kill(others)= 4 pair step kill= 4 |F_P|= 0
+  pair (0, 3) kill(others)= 4 pair step kill= 4 |F_P|= 0
+  pair (1, 2) kill(others)= 4 pair step kill= 4 |F_P|= 0
+  pair (1, 3) kill(others)= 4 pair step kill= 4 |F_P|= 0
+  pair (2, 3) kill(others)= 4 pair step kill= 4 |F_P|= 0
+  hit None
+  single top 0 kill 2 |R_i| readers of top 1
+  single top 1 kill 2 |R_i| readers of top 1
+  single top 2 kill 2 |R_i| readers of top 1
+  single top 3 kill 2 |R_i| readers of top 1
+c=1 kill(Z)=31 |R|=4 |X|=4 |RuX|=8 |E|=23
+  pair (0, 1) kill(others)= 14 pair step kill= 17 |F_P|= 13
+  pair (0, 2) kill(others)= 15 pair step kill= 16 |F_P|= 12
+  pair (0, 3) kill(others)= 15 pair step kill= 16 |F_P|= 12
+  pair (1, 2) kill(others)= 15 pair step kill= 16 |F_P|= 12
+  pair (1, 3) kill(others)= 15 pair step kill= 16 |F_P|= 12
+  pair (2, 3) kill(others)= 16 pair step kill= 15 |F_P|= 11
+  hit 1
+  single top 0 kill 8 |R_i| readers of top 1
+  single top 1 kill 8 |R_i| readers of top 1
+  single top 2 kill 7 |R_i| readers of top 1
+  single top 3 kill 7 |R_i| readers of top 1
