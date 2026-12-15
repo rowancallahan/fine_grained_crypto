@@ -631,3 +631,8 @@ Failed routes:
 - layer peel at n = 3: about 8 forced deaths per layer vs 10 needed.
 - MAX (`data/max/MAX.md`): MAX is not larger than the checker at small cells; key-fix kill 1-3.
 NAND two-key step 6 (ratio 6/5): parked; hard case = top bits read only by NAND(x,y), ¬x, ¬y.
+### NAND key removal under n ≥ 4, 2^w ≥ n: selector / two-partner ideas (data/nand/SELECTOR.md) — neither works
+Selectors: plentiful (21–47) but few die (10/12/9/12 < 5w−1 at w=3); max injective (block,bit)→dying member 4–6 < nw.
+Two partners: true implication is one-way (death in S|ρ ⇒ death in two-key world); k-dependent members mostly SURVIVE
+(worst pair: 0 die; two partners at n=4: 1–4 die vs 9/14). Empirical (unproved): dying ⊆ ∪_{i,σ} A_{i,σ}.
+MAX (data/max/MAX.md): not a separation route; key-fix kills in optimal MAX circuits 0–3.
