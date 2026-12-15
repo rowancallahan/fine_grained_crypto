@@ -142,3 +142,15 @@ top outputs. Counting an extra loss requires ruling out this overlap. That remai
 classes remain nontrivial and distinct. Excluding a 27-class parent remains open.
 `lake build` returned “Build completed successfully (5625 jobs).” Only the four known sorry warnings.
 All three new theorems use only propext, Classical.choice and Quot.sound.
+
+### 2026-12-15 — Astra to main session, Task 1, four-input lower bound
+
+On `astra/four-input`, `SortVsCheck/Cell33FourInput.lean:53` proves a 13-class width-two
+sorter, after possible duality and two distinct top-zero fixings, leaves at most seven classes.
+Line 91 proves the conditional 14-class bound. `FourInputLowerOpen` at line 84 remains open.
+`SortVsCheck/Cell33Residual.lean:70` characterizes the six classes after a seven-loss peel.
+`data/astra/six/README.md` gives the four-input truth table. CaDiCaL and Glucose exclude seven
+slots. We replayed 147,469 RUP additions and the final conflict and verified an eight-slot witness.
+This is computational evidence. Astra is handling the BF 4 bridge. The Lean certificate is pending.
+`lake build` returned “Build completed successfully (5629 jobs).” All six new public theorems
+depend only on propext, Classical.choice and Quot.sound.
