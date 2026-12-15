@@ -2,3 +2,4 @@ L=12
 sort(5,1) L=12 flags=255 |G|=240 targets=5 found=0 nsol=0 nodes=1696924 cands=458615775 time=244.89s rej[NT,ORD,SYM,UNREAD,COUNT,SLOT,RESTR,REACH]=65161522,252274130,6187473,0,0,0,9283524,124012203
 L=13
 L=13 (restart after container restart)
+L=13 (restart 2)
