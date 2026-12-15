@@ -108,3 +108,4 @@ public import SortVsCheck.Nand.RankIdentity
 public import SortVsCheck.Cell33PairStep
 public import SortVsCheck.Cell43
 public import SortVsCheck.CompareProps
+public import SortVsCheck.Cell33ThinMaskS
