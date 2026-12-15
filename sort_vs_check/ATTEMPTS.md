@@ -722,3 +722,11 @@ SAT (dropsat.py) for a drop<=3 4-key 1-bit family is out of reach (K=25 weak bou
   `widthStep_three_eight_of_thinS : ThinMaskedOpen3S -> WidthStep 3 8`,
   `strictSeparation_three_all_of_thinS`. The H3 family violates `NoKill4`, so it is not a
   counterexample to `ThinMaskedOpen3S`.
+- Added (coordinator request): `ThinMaskedSmall` = `ThinMaskedOpen3S` + `1 ≤ w` + `N S < 8(w+2) - 4`,
+  the smallness a minimal counterexample to the chain `SortFamBound 3 w (8w-4)` supplies. Proved:
+  `small_of_thinS`, `widthStep3Lin_of_small : ThinMaskedSmall → WidthStep3Lin`,
+  `strictSeparation_three_all_of_small`, `strictSeparation_all_of_strong_small`,
+  `strictSeparation_of_lin_four_small`. Note that `WidthStep3Lin` is the chain step only (base bound
+  `8w-4`), not `WidthStep 3 8` for every base bound `B`. It is all the separation results use.
+- Docstrings of `ThinMaskedOpen3` and of every theorem taking it (Cell33Eight, Cell33EightRest,
+  KeyStep) now say FALSE / vacuous.

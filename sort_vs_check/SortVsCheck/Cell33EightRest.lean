@@ -147,23 +147,23 @@ theorem l8Theta_of_rest (H : Theta.L8Rest) : L8Theta := by
   have := Theta.kill_of_nonnew D (Theta.Zc (Theta.TtS w) c) (Theta.Zc_atom _ c) I hI
   omega
 
-/-- **Conditional** (open: `ThinMaskedOpen3`, `L8Rest`): a bit layer costs `8` for three keys. -/
+/-- **ThinMaskedOpen3 is FALSE** (H3 lift, `data/isomask_h3/`; see `Cell33ThinFix.lean`), so this is vacuous. (`ThinMaskedOpen3`, `L8Rest`): a bit layer costs `8` for three keys. -/
 theorem widthStep_three_eight_of_rest (H1 : ThinMaskedOpen3) (H2 : Theta.L8Rest) :
     WidthStep 3 8 :=
   widthStep_three_eight_of H1 (l8Theta_of_rest H2)
 
-/-- **Conditional** (open: `ThinMaskedOpen3`, `L8Rest`): strict separation for three keys at
+/-- **ThinMaskedOpen3 is FALSE** (H3 lift, `data/isomask_h3/`; see `Cell33ThinFix.lean`), so this is vacuous. (`ThinMaskedOpen3`, `L8Rest`): strict separation for three keys at
 every width `≥ 2`. -/
 theorem strictSeparation_three_all_of_rest (H1 : ThinMaskedOpen3) (H2 : Theta.L8Rest) (k : ℕ) :
     StrictSeparation 3 (2 + k) :=
   strictSeparation_three_all_of H1 (l8Theta_of_rest H2) k
 
-/-- **Conditional** (open: `ThinMaskedOpen3`, `L8Rest1`): a bit layer costs `8` for three keys. -/
+/-- **ThinMaskedOpen3 is FALSE** (H3 lift, `data/isomask_h3/`; see `Cell33ThinFix.lean`), so this is vacuous. (`ThinMaskedOpen3`, `L8Rest1`): a bit layer costs `8` for three keys. -/
 theorem widthStep_three_eight_of_rest1 (H1 : ThinMaskedOpen3) (H2 : Theta.L8Rest1) :
     WidthStep 3 8 :=
   widthStep_three_eight_of_rest H1 (Theta.rest_of_rest1 H2)
 
-/-- **Conditional** (open: `ThinMaskedOpen3`, `L8Rest1`): strict separation for three keys at
+/-- **ThinMaskedOpen3 is FALSE** (H3 lift, `data/isomask_h3/`; see `Cell33ThinFix.lean`), so this is vacuous. (`ThinMaskedOpen3`, `L8Rest1`): strict separation for three keys at
 every width `≥ 2`. -/
 theorem strictSeparation_three_all_of_rest1 (H1 : ThinMaskedOpen3) (H2 : Theta.L8Rest1) (k : ℕ) :
     StrictSeparation 3 (2 + k) :=
@@ -172,11 +172,11 @@ theorem strictSeparation_three_all_of_rest1 (H1 : ThinMaskedOpen3) (H2 : Theta.L
 /-- `L8Theta` is a theorem. -/
 theorem l8Theta : L8Theta := l8Theta_of_rest (Theta.rest_of_rest1 Theta.l8Rest1)
 
-/-- **Conditional** (open: `ThinMaskedOpen3` only): a bit layer costs `8` for three keys. -/
+/-- **ThinMaskedOpen3 is FALSE** (H3 lift, `data/isomask_h3/`; see `Cell33ThinFix.lean`), so this is vacuous. A bit layer costs `8` for three keys. -/
 theorem widthStep_three_eight_of_thin (H1 : ThinMaskedOpen3) : WidthStep 3 8 :=
   widthStep_three_eight_of H1 l8Theta
 
-/-- **Conditional** (open: `ThinMaskedOpen3` only): strict separation for three keys at every width
+/-- **ThinMaskedOpen3 is FALSE** (H3 lift, `data/isomask_h3/`; see `Cell33ThinFix.lean`), so this is vacuous. Strict separation for three keys at every width
 `≥ 2`. -/
 theorem strictSeparation_three_all_of_thin (H1 : ThinMaskedOpen3) (k : ℕ) :
     StrictSeparation 3 (2 + k) :=
