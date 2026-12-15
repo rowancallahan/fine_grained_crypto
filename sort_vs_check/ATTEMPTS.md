@@ -664,3 +664,11 @@ Task: bit-by-bit key removal x = x_{k,j} := 0 with the prefix of key k already 0
   - Old: every x-flip changes some member.
   - New: one point with x = 1, mo = 0 where some wire other than x changes. This is weaker, so the lemma is stronger.
   - Why: easier to discharge from IsSort (bit j of the second output key at the point "key 0 zero, other keys all ones").
+
+### NAND forced 4th per-bit death (Nand/PerBit4.lean, data/nand/bitkill4/) — partial
+PROVED `nf_perbit_four_distinct`: if the min-output gate is NAND(u,v) with u ≠ v distinct non-atoms, 4 members die.
+FAILED in the inverter case (mo = ¬c): only {mo, c, first dead reader d} forced; 3-key counterexample mm_anneal_key_loose
+(key 2, j=0) has exactly 3 deaths + 6 merges (NAND-XOR pattern merges, not forced in general).
+Data: |R| ≥ 3 (members dying to constant 1) on all 673 instances with ≥ 4 keys (fails only at 3 keys); "a consumer of a
+dead-to-1 member other than f0 dies or merges" 0 failures — unproved (consumer NAND(d,k) → ¬k need not merge).
+Bucket sorters (BITKILL_BUCKET.md): last-bit kill ≥ 5 in NAND (B2's 3 does not carry over); c5 consistent everywhere.
