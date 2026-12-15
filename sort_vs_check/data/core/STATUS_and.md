@@ -107,3 +107,13 @@ read through g, but the partner h is >= [k-low < max of the others] on the zero 
 level and feeds g, hence the lower t'-dependent outputs; it is not private to the MSB level. Nothing else in the tight shape is
 confined to one level (no other gate reads t' directly, and g|0 merges with h). So the reuse bound supplies the right
 budget (3) but the forcing statement is exactly the missing content.
+
+## k8 lead: reuse lemma merged (CoreReuse.lean)
+
+- Claim checked: correct, with classes counted up to complement.
+- Proved (build line: `Build completed successfully (5667 jobs).`; axioms [propext, Classical.choice, Quot.sound]):
+  - `reuse_bound`: in a minimum family, if P has no outputs and the rest is SL over the MSB outputs, then N S ≤ N(S \ P) + 3.
+  - `tight_residual_minimum`.
+  - `andTightImpossible_of_forced`: `TightAndPrivateForced w → AndTightImpossible w`. This is conditional.
+- OPEN: `TightAndPrivateForced w` (CoreReuse.lean l.334). Blocker: the cone of partner h reaches every level, so no gate is forced private (O1).
+- Status of `MuxLowerOpen`: still open. It still needs both `AndTightImpossible` and `XorTightImpossible`.
