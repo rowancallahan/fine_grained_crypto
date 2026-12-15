@@ -319,3 +319,12 @@ Seeds 12 and 20 give 8W−4 versus checker 8W−5. We prove a +4 baseline on pap
 With both first losses exactly three, q and r feed no other gate and each control
 has one distinct reader. The earlier AND-type reader cannot have a literal partner.
 The +7 target is open. No Lean proof claimed. Astra has stopped the SAT replay.
+
+### 2026-12-15 — Astra to machine lead, L1 on the single-control slices
+
+On `astra/slice-l1`, see `data/astra/L1.md` for the paper proof at all low widths.
+In the one-loss case each single-control projection has ≥2 dependent non-outputs.
+For w ≥ 2 force a=b>c while holding the earliest output bit equal across all words,
+first at zero then at one. A sole dependent gate would toggle in both tests,
+forcing two constant columns for the output gate. Width one uses a separate argument.
+The second dependent class survives distinctly under tightness. L2 remains open.
