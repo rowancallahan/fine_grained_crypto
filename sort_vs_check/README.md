@@ -24,7 +24,7 @@ Formulas multiplied out; n = keys, w = bits per key. Target range for new theore
 
 | Step | All gates (main statement) | NAND-only (side model, `SortVsCheck/Nand/`) |
 |---|---|---|
-| 1 Separation | proved: w = 1, w = 2 (all n), n = 2 (all w), (3,3). Open elsewhere | proved: n = 2, all w (`Nand/TwoKeyNand.lean:539`). Open for n ≥ 3 |
+| 1 Separation | proved: w = 1, w = 2 (all n), n = 2 (all w), (3,3). Open elsewhere | proved: n = 2, all w (`Nand/TwoKeyNand.lean:539`); w = 1, all n ≥ 2 (`Nand/WidthOne.lean:179`). Open for n ≥ 3, w ≥ 2 |
 | 2 Constant ratio | proved: w = 1 only (→ 1.5) | none |
 | 3 Growing ratio | asymptotic: for every ratio M, ∃ w₀, ∀ w ≥ w₀, n = 2^w keys of 2w bits: sorter ≥ M × checker (`OAIExtMin/ExplicitRatio.lean:18`; ratio 2 at l.31). Shape and ratio explicit, w₀ not (`data/external/explicit_ratio.md`) | asymptotic, no numbers (`OAIExtMin/NandRatio.lean:20`) |
 | 4 Faster | not started | not started |
@@ -50,6 +50,9 @@ The one missing lemma for NAND separation at every n ≥ 2, w ≥ 1: removing a 
 | ⇒ sorter ≥ 5nw − n − 5w + 1, separation all n ≥ 2 | proved (conditional) | `Nand/KeyKill.lean:54, 65` |
 | `NandBitKill c w0` (per-bit quota c(w,j)) ⇒ `NandKeyKill` | proved (conditional) | `Nand/BitKill.lean:39, 95, 118` |
 | Fixing one bit to 0 destroys ≥ 3 functions | proved | `Nand/PerBit.lean:219` |
+| ≥ 4 unless the output gate is an inverter | proved | `Nand/PerBit.lean:239`, `Nand/PerBit4.lean:89` |
+| `NandBitKillAdapt c w0` (some key has per-bit quota c) ⇒ separation | open Prop; implication proved | `Nand/AdaptKey.lean:138, 218` |
+| NAND separation, w = 1, all n ≥ 2 | proved | `Nand/WidthOne.lean:179` |
 | Merge-counting lemma | proved | `Nand/PerBit.lean:42` |
 | NAND sorter ≥ 3nw − w − 1, n ≥ 2, w ≥ 1 | proved | `Nand/PerBitKill.lean:29, 140, 149` |
 | Two more forced deaths (merges) per bit | open, no argument | `data/perbit/PERBIT.md` |

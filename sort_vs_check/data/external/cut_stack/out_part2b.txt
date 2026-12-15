@@ -1,0 +1,6 @@
+3_2 j 1 #circ 17 Pfun (6, 15, 23) X (6, 7, 12) Xfun (6, 7, 12) atomx (0, 3, 6) inpx (0, 3, 3) X\anydeath (1, 1, 2) X\anydeathM (0, 0, 0) X\wall (3, 5, 8) R_j (7, 7, 7) fub 13 #X<log2R 0 #X==0 0 #perkey X\d==0 0
+3_3 j 1 #circ 18 Pfun (6, 14, 23) X (6, 7, 12) Xfun (6, 7, 12) atomx (0, 3, 6) inpx (0, 3, 3) X\anydeath (1, 1, 3) X\anydeathM (0, 0, 0) X\wall (4, 5, 8) R_j (7, 7, 7) fub 13 #X<log2R 0 #X==0 0 #perkey X\d==0 0
+3_3 j 2 #circ 18 Pfun (12, 30, 69) X (12, 15, 24) Xfun (12, 15, 24) atomx (0, 6, 12) inpx (0, 6, 6) X\anydeath (2, 2, 5) X\anydeathM (0, 0, 1) X\wall (9, 12, 16) R_j (13, 13, 13) fub 13 #X<log2R 0 #X==0 0 #perkey X\d==0 0
+4_2 j 1 #circ 26 Pfun (10, 20, 44) X (8, 13, 24) Xfun (8, 13, 24) atomx (0, 2, 8) inpx (0, 2, 4) X\anydeath (2, 5, 8) X\anydeathM (0, 4, 6) X\wall (6, 10, 19) R_j (15, 15, 15) fub 75 #X<log2R 0 #X==0 0 #perkey X\d==0 0
+4_3 j 1 #circ 25 Pfun (10, 20, 44) X (10, 12, 24) Xfun (8, 12, 24) atomx (0, 4, 8) inpx (0, 4, 4) X\anydeath (2, 5, 6) X\anydeathM (0, 3, 4) X\wall (8, 10, 19) R_j (15, 15, 15) fub 75 #X<log2R 0 #X==0 0 #perkey X\d==0 0
+4_3 j 2 #circ 25 Pfun (20, 36, 139) X (20, 24, 48) Xfun (20, 24, 48) atomx (0, 8, 16) inpx (0, 8, 8) X\anydeath (4, 9, 12) X\anydeathM (0, 6, 8) X\wall (17, 19, 38) R_j (75, 75, 75) fub 75 #X<log2R 0 #X==0 0 #perkey X\d==0 0
