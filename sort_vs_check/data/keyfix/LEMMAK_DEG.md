@@ -16,7 +16,7 @@ Notation: aff = span(1,inputs) = all functions of degree <= 1. "rk_aff(X)" = ran
 Let R: U_no -> restrictions; ker R = {u in U_no : u|rho = 0}, dim ker R = rl + w (contains the w literals x_v xor c of key k).
 **Provable:** ker R subset D(U_no) (u in ker R means u = u xor u|rho = D_u), and ker R meets aff exactly in span{x_v xor c} (dim w).  Hence
   rl_no <= rk_aff{D_g : g non-output} = r_dNO <= #{non-output classes g with D_g non-affine} = n_nonaff.      (UPPER bounds)
-Measured pointwise (all fixings): r_dNO >= rl 100% (216/216, 498/498, 152/152, 66/66 at w=1), n_nonaff >= rl 100%, n_drop >= rl 100%; **never equality of n_drop/n_nonaff except w=1** (n_drop<=rl: 0/216, 0/498, 0/152).
+Measured pointwise (all fixings): r_dNO >= rl 100% (216/216, 498/498, 152/152, 150/150 at w=1), n_nonaff >= rl 100%, n_drop >= rl 100%; **never equality of n_drop/n_nonaff except w=1** (n_drop<=rl: 0/216, 0/498, 0/152).
 Best fixing (min over families): r_dNO 10 / 14 / 12 (>= 4w at all three; but rl there is 6/9/6), r_dAll (outputs added) 11/15/12. So the span of the D_g is large (>= 4w) but rl_no is much smaller than it: the ker R ⊂ D(U_no)
 inclusion is far from tight (D_g's are not themselves in U_no|kernel; only the combinations that are literally restriction-null count).
 
