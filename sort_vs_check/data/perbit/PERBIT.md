@@ -48,3 +48,11 @@ Bit-by-bit with atom deaths alone gives 3 per bit (3w per key), which is tight. 
   - w=3: 2827 circuits, min 5.
 - With a fixed key the minimum is 3. So the tight cases are key-specific, and a "best key" argument is a candidate route to 5 per bit (atom deaths only).
 - Lean would need a key-permutation invariance lemma for NandFamBound / BitBound.
+- Correction: the inverter shape does not depend on the key. min_j is the same physical gate for every key.
+  Circuits with some key non-inverter at every bit: w=1 146/18275, w=2 74/3642, w=3 1087/2827 (invkey.py).
+- Best key at inverter-shaped bits (bestcat.py; counts are gates).
+  - The inverter input t is typically NOT a reader of x (category D23, not D23r).
+  - There are ≥ 2 direct readers of x, plus 1–8 further deaths downstream.
+  - The tight fixed-key cases are the opposite: t reads x, plus one other reader.
+- Candidate lemma: if t does not read x directly, at least 5 die. Unproved.
+  t_j reads ≤ 2 inputs, so at each bit at most 2 keys are bad. With n+1 > 2w keys, some key is good at every bit (pigeonhole). In general this is open.
