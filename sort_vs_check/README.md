@@ -24,7 +24,7 @@ Formulas multiplied out; n = keys, w = bits per key. Target range for new theore
 
 | Step | All gates (main statement) | NAND-only (side model, `SortVsCheck/Nand/`) |
 |---|---|---|
-| 1 Separation | proved: w = 1, w = 2 (all n), n = 2 (all w), (3,3). Open elsewhere | proved: n = 2, all w (`Nand/TwoKeyNand.lean:539`). Open for n ≥ 3 |
+| 1 Separation | proved: w = 1, w = 2 (all n), n = 2 (all w), (3,3). Open elsewhere | proved: n = 2, all w (`Nand/TwoKeyNand.lean:539`); w = 1, all n ≥ 2 (`Nand/WidthOne.lean:179`). Open for n ≥ 3, w ≥ 2 |
 | 2 Constant ratio | proved: w = 1 only (→ 1.5) | none |
 | 3 Growing ratio | asymptotic: for every ratio M, ∃ w₀, ∀ w ≥ w₀, n = 2^w keys of 2w bits: sorter ≥ M × checker (`OAIExtMin/ExplicitRatio.lean:18`; ratio 2 at l.31). Shape and ratio explicit, w₀ not (`data/external/explicit_ratio.md`) | asymptotic, no numbers (`OAIExtMin/NandRatio.lean:20`) |
 | 4 Faster | not started | not started |
