@@ -1,9 +1,10 @@
 """Exact B2 synthesis by SAT (Kojevnikov-Kulikov-Yaroslavtsev style) for LE_w and carry-in variant.
 usage: python3 synth.py w s [cin]"""
-import sys, itertools, time
+import sys, itertools, time, os
+DC=bool(os.environ.get('DC'))
 from pysat.solvers import Cadical153
 def target(w, cin):
-    n = 2*w + (1 if cin else 0)
+    n = 2*w + (1 if cin else 0) + (1 if os.environ.get('YOR') else 0)
     rows=[]
     for x in range(1<<n):
         bits=[(x>>i)&1 for i in range(n)]
@@ -13,6 +14,10 @@ def target(w, cin):
         c = bits[2*w] if cin else 1
         # carry-in c: [a<b or (a==b and c)]
         v = int(a<b or (a==b and c==1))
+        if os.environ.get('YOR'):
+            yv=bits[2*w] if not cin else bits[2*w+1]
+            v = v|yv
+        if DC and a==b: v=None
         rows.append((bits,v))
     return n,rows
 def solve(w,s,cin=False):
@@ -77,6 +82,7 @@ def solve(w,s,cin=False):
     neg=new()
     for t in range(R):
         v=rows[t][1]
+        if v is None: continue
         o=X[n+s-1,t]
         # o xor neg == v
         if v: cl += [[o,neg],[-o,-neg]]
@@ -90,6 +96,19 @@ def solve(w,s,cin=False):
     sol=Cadical153(bootstrap_with=cl)
     t0=time.time()
     r=sol.solve()
+    if r and os.environ.get('SHOW'):
+        m=set(x for x in sol.get_model() if x>0)
+        for g in range(s):
+            i=n+g
+            for (gg,j,k),v in sel.items():
+                if gg==g and v in m:
+                    f=[int(op[g,key] in m) for key in ((0,1),(1,0),(1,1))]
+                    print('gate',i,'= f',f,'of',j,k)
+        print('neg',neg in m)
+        # tie-break table for diagonal rows
+        for t in range(R):
+            if rows[t][1] is None:
+                print(rows[t][0], int(X[n+s-1,t] in m)^int(neg in m))
     return r, time.time()-t0
 if __name__=="__main__":
     w=int(sys.argv[1]); s=int(sys.argv[2]); cin=len(sys.argv)>3
