@@ -88,6 +88,7 @@ not kill g, it only renames it. So "fix a bit, count what dies" under-counts.
 
 **What would get past it.** Count classes of functions rather than gates (done: `N`), plus an
 argument about the second output bits that all pass through the single masked gate (not done).
+- k8 (NAND inverter case, data/nand/inverter/, HYPMIN.md): abstract 4-member family {¬y, NAND(x,y), mo, NAND(x,¬y)} meets all per-bit hypotheses with drop 3; the 4th unit needs merges, which XOR-style wiring avoids. Isolated XOR mask g' = t' ⊕ h (Cell33ThinMaskS): sensitive to t' everywhere, so agreement arguments fail.
 
 ## O3. Per-bit counting tops out at a constant
 
@@ -101,6 +102,7 @@ never give a factor that grows with n.
 
 **What would get past it.** A method that is not one-bit-at-a-time: restrictions of many bits at
 once with a structured residual (as in `SortVsCheck/PlaceMux.lean`), or a genuinely global argument.
+- k8 (NAND per-bit key step): proved 3 atom deaths/bit (4 in the non-inverter case, PerBit4); data ≥ 5; Φ rank-loss lemma refuted at K=3 (PhiK2Small); RANKS4/RANKID: three rank outputs force drop ≥ 5 only up to K = 12–13 (search, not proof).
 
 ## O4. Holding information is free
 
@@ -141,6 +143,7 @@ itself one size down. An induction from a small base then never improves the per
 **What would get past it.** A statement at every width, not just the base (`MuxLowerOpen`), or a
 step strictly above the tie (9 per bit from some width on, which needs two lemmas: see
 `ASTRA_CHANNEL.md`).
+- k8 (PIN27.md): exact-size 3-key case is a tower of tight 7-peels 27 → 20 → 13 → 6; with base 14 the induction gives 7W, never 8W − 4; MuxLowerOpen (+2) or a 9-step (+ L9Small for the M ≤ 2 branch) is needed.
 
 ## O7. Finite checks that are true by search but hard to put in Lean
 
@@ -154,6 +157,7 @@ no `native_decide`, so it needs a real case analysis.
 
 **What would get past it.** Elimination proofs in the style of the `Tiny`/`Cell` files, or a checked
 certificate; otherwise list the fact as open.
+- k8: four-input bound (3 columns need 8 classes, 7 UNSAT) checked independently with our own CaDiCaL encoding (PIN27.md); Lean certificate still missing.
 
 ## O8. Search cannot reach the interesting sizes
 
@@ -165,6 +169,7 @@ certificate; otherwise list the fact as open.
 - No sorter with loss exactly 3 at small size found or excluded by search.
 
 **What would get past it.** Structure first (as Astra's exact-size reduction did), search second.
+- k8: exact-model SAT (RANKID.md) finds no feasible family below K = 11–12, so drop ≤ 4 UNSAT is vacuous there; w = 2 whole-key and pair-of-keys searches stuck at n = 1 (HYPMIN_W2/PAIR); N = 27 at W = 4 far below best known 75.
 
 ## O9. Constants are not explicit
 
