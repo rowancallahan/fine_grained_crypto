@@ -500,3 +500,16 @@ to 0^w fixings with identical rl_no (0 violations) — so a both-sides Lean Prop
 - New (`PhiDual.lean:236`, `PhiLemmaK2 K`): there is a key σ and a side c (0^w or, via duality, 1^w) with `rlSide ≥ 4w − K`.
 - Why: the one-sided form is refuted by stored data at K = 3 (`adv_sem_3_2_best`: best 0-side value 4 < 5; see `data/keyfix/PHIK_ZERO.md`); 0-side data need K ≥ 5. Two-sided data are consistent with K = 3. `PhiLemmaK K → PhiLemmaK2 K` is proved, so the new hypothesis is weaker.
 - Effect: `strictSeparation_of_phi_three` rests on a Prop refuted by data; use `strictSeparation_of_phi2_three`. Both `PhiLemmaK2 3` and `PhiBase2` remain open.
+
+## Rank measure D, layer axis (lead/two-key, 2026-12-15)
+
+- PROVED (PhiLayerOut.lean): `layer_drop` — every n-key sorter family's D-drop (D = dim span(1,inputs,S) − (m+1)) under any layer
+  restriction Z(j,c) is ≥ n−1 (output set alone, explicit 2n−1 independent kernel witnesses); `dDrop_mono` (subfamily ≤ family),
+  `dBound_layers`: D ≥ (n−1)w. This is WEAKER than the proved class bound 2nw+n−3 (and than N ≥ nw); it is recorded as the first
+  circuit-independent step in the rank measure, not as a size improvement.
+- Numeric: best-layer D-drop = 4n−6 exactly (n=2..4) on 273+ circuits and under annealing; single layers as low as 1/3/10.
+- Refuted routes to K_layer (∃ layer with D-drop ≥ 4n−6−K): averaging (circular), forced functions (only the output span is shared by
+  all circuits), second-derivative tests (certify ≤ what S already contains). Needed: a circuit-dependent multiplicative-complexity
+  bound of ≈ 3n−5 independent AND classes per layer beyond the outputs.
+- New upper bounds (Lean, decide +kernel): sort(2,4) ≤ 24 (`NewUpper.sort24`), sort(3,3) ≤ 50 (`NewUpper.sort33`); annealed (unformalised):
+  two keys 7w−4 for w = 3..6, (3,4) ≤ 72.
