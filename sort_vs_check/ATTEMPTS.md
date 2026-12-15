@@ -447,3 +447,11 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
 - Old: no hypothesis on the single fixing `top_i := 0`.
 - New: adds the hypothesis that this fixing kills at least 3 gates (`N (S.image …) + 3 ≤ N S`).
 - Why: the old form is false (block-zero masked sorters `sorter_3_3_1/2`, found by the two-key lead), which made the conditional theorems using it vacuous. Its only consumer already has this hypothesis, so the conditional theorems are unchanged in form. The new Prop is weaker and still open.
+- KEY STEP (KeyStep.lean, data/keyfix/STRATEGIES.md): conditionals proved (KeyStepLin 5 8 16 3 ⇒ sorter/checker ≥ 17/16 for
+  n ≥ 12, w ≥ 16; KeyStepStrong(4w−2) + row-3 Props ⇒ all n ≥ 3). Seven proof strategies each stop at a precise step (a ≤ 2 proved).
+  REFUTED (verified): any bound on a FIXED key beyond 2w, even with the 0/1 choice — masked families cap one designated key at
+  exactly 2w under both 0^w and 1^w (two_3_2_42, two_3_3_1, two_4_2_0). The missing piece is an EXPOSURE lemma across keys.
+- ThinMaskedOpen3 restated with the hypothesis kill(top_i := 0) ≥ 3 (unhypothesised form false; blockzero sorters, two-key lead).
+- fam14 tender searches COMPLETE (search-checked, not proofs; data/fam14/MANIFEST.md): (3 keys, 2 bits) no family ≤ 12 classes
+  (38630 chunks, 1.33e10 nodes); (2 keys, 3 bits) no family ≤ 11 (82888 chunks, 1.02e10 nodes). Every chunk verified present exactly
+  once from pushed logs despite ~10 process deaths (30-min background timeout, container restarts).

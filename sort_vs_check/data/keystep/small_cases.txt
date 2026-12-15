@@ -1,0 +1,23 @@
+enum/set_3_1_7.jsonl circuits 114 distinct class-sets 114 N [(6, 4), (7, 110)]
+  min over sets of maxkill 4  distribution [(4, 66), (5, 48)]
+  min over sets of minunion 3  min |D_kc| 2  inter range 1 5
+enum/set_3_1_8.jsonl circuits 2480 distinct class-sets 2480 N [(6, 11), (7, 107), (8, 2362)]
+  min over sets of maxkill 4  distribution [(4, 62), (5, 1703), (6, 715)]
+  min over sets of minunion 3  min |D_kc| 3  inter range 2 6
+enum/s_3_1_6.jsonl circuits 12 distinct class-sets 6 N [(6, 6)]
+  min over sets of maxkill 4  distribution [(4, 6)]
+  min over sets of minunion 4  min |D_kc| 4  inter range 2 4
+enum/set_2_2_9.jsonl circuits 54 distinct class-sets 54 N [(9, 54)]
+  min over sets of maxkill 7  distribution [(7, 6), (8, 42), (9, 6)]
+  min over sets of minunion 7  min |D_kc| 7  inter range 6 8
+enum/set_2_2_10.jsonl circuits 47 distinct class-sets 47 N [(9, 5), (10, 42)]
+  min over sets of maxkill 8  distribution [(8, 5), (9, 15), (10, 27)]
+  min over sets of minunion 8  min |D_kc| 7  inter range 6 10
+enum/set_4_1_10.jsonl circuits 1 distinct class-sets 1 N [(10, 1)]
+  min over sets of maxkill 4  distribution [(4, 1)]
+  min over sets of minunion 6  min |D_kc| 4  inter range 2 2
+../experiments/circs_2_2_9.json circuits 165 distinct class-sets 9 N [(9, 9)]
+  min over sets of maxkill 8  distribution [(8, 3), (9, 6)]
+  min over sets of minunion 8  min |D_kc| 7  inter range 6 8
+L=5 networks 12 distinct class-sets 3 N [(10, 3)] min maxkill 4 dist [(4, 3)] min minunion 6 min|D| 4 inter 2..2
+L=6 networks 900 distinct class-sets 408 N [(10, 3), (12, 405)] min maxkill 4 dist [(4, 3), (6, 405)] min minunion 6 min|D| 4 inter 2..6
