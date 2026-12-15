@@ -461,3 +461,18 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   closure of non-extreme outputs; k-independent). Open: DICH (kill + private-cone deaths ≥ 4w − K for some key/value). Lean:
   KeyStepSem → KeyStepLin; KeyStepLog / KeyStepAmortised with ratio conditionals (KeyStepLog.lean). TS-A (layer) does not
   transfer to keys: a key fixing only makes the two extreme ranks constant, both at their absorbing value.
+
+## Exact values, 2-bit column (data/k2/exact.md, 2026-12-14)
+
+- CHECK(3,2) = 9 (SAT, not proved: 5–7 UNSAT; 8 UNSAT via 15 exhaustive first-gate cubes; relies on Knuth normal form + rewiring
+  clause; tender/k2-check data/check2). Matches the CheckerTwo construction (5n−5−n%2) at n = 2, 3.
+- Single-step kill lemma ("some x_v := c kills ≥ 4 classes") REFUTED by search: n=4 (two 11-class families, all 8 kills = 3,
+  exhaustive set-BFS, Python-verified) and n=5 (17-gate threshold circuit, all 10 kills = 3). Two-step kill ≥ 8 holds on every
+  sampled and on all L = 10 families at n = 4 (complete); unknown beyond. data/slope/.
+- SORT(5,1), SORT(3,2), SORT(2,3): windows unchanged after 30-min SAT runs and C++ BFS (infeasible at n = 5).
+- TwoKill n=4, L=11: COMPLETE (C++ chunked set-BFS, 64/64 chunks, checker OK, data/slope/results_L11): no SL family of 11 classes
+  containing T1..T4 has TwoKill ≤ 7. With L=10 (only the network, TwoKill 8): every family of ≤ 11 classes has TwoKill ≥ 8.
+  L=12 running (512 chunks, data/slope/twokill_dispatch.md). Not a Lean proof.
+- TwoKill n=4, L=12: PARTIAL, stopped by coordinator 01:07 (runner containers restarted every ~10 min). 71/512 chunks COMPLETE,
+  all found=0 (data/slope/results_L12_partial; chunk list in its README). No conclusion for L=12.
+  Complete result stands: every SL family of ≤ 11 classes containing T1..T4 (n=4) has TwoKill ≥ 8 (C++ search, not Lean).

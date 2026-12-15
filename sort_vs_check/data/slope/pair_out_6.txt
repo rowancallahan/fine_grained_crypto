@@ -1,0 +1,4 @@
+12cmp plain	n=6	size=24	N=24	pairKill=14	(i,j,h,e)=(0, 1, 5, 1)	twostep=14
+12cmp mixed	n=6	size=33	N=33	pairKill=17	(i,j,h,e)=(0, 1, 5, 1)	twostep=19
+adder6 style0	n=6	size=25	N=24	pairKill=9	(i,j,h,e)=(0, 1, 11, 0)	twostep=10
+adder6 style1	n=6	size=25	N=24	pairKill=9	(i,j,h,e)=(0, 1, 11, 1)	twostep=10
