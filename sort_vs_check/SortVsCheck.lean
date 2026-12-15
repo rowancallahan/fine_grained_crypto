@@ -50,6 +50,7 @@ public import SortVsCheck.Lift
 public import SortVsCheck.TwoKeyWidth
 public import SortVsCheck.Restricted.Comparison
 public import SortVsCheck.Restricted.Network
+public import SortVsCheck.Restricted.Ladder
 public import SortVsCheck.Tiny.Sort22b
 public import SortVsCheck.Tiny.Sort22c
 public import SortVsCheck.TwoKeyFive
