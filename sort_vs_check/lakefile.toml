@@ -13,3 +13,13 @@ rev = "f95cb53dc35b3de688c8506de7efbc406ec3d2dd"
 
 [[lean_lib]]
 name = "SortVsCheck"
+
+# Ported copy of the openai/math closure of manyList_full (Apache-2.0; see OAI/NOTICE,
+# OAI_PORT_CHANGES.md). Not a default target and not imported by SortVsCheck.
+[[lean_lib]]
+name = "OAI"
+globs = ["OAI.+"]
+
+[[lean_lib]]
+name = "OAIExt"
+globs = ["OAIExt.+"]
