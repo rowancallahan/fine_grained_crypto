@@ -102,6 +102,7 @@ public import SortVsCheck.Cell33ThetaM
 public import SortVsCheck.Cell33EightRest
 public import SortVsCheck.Cell33ThinFix
 public import SortVsCheck.AstraMuxXor
+public import SortVsCheck.AstraMuxXorEq
 public import SortVsCheck.Cell33ThinMask
 public import SortVsCheck.Cell33ThinAdapt
 public import SortVsCheck.Nand.AdaptKey
