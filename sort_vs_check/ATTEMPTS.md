@@ -534,6 +534,18 @@ Restated: OPEN `PhiLemmaK2W K w0` (lemma for w ≥ w0). CONDITIONAL: `strictSepa
 - Refuted in Lean: `not_phiLemmaK2_three`, `not_phiLemmaK2_of_le` (K ≤ 3) in `PhiK2Small.lean`. Counterexample at 3 keys, w = 1: the 7-gate sorter a01=x0⊕x1, a02=x0⊕x2, gg=a01∧a02, mj=gg⊕x0, par=a01⊕x2, an=mj∧par, orr=mj∨par has rlSide = 0 for every key and side.
 - Consequence: `strictSeparation_of_phi2_only`, `sorter_ratio_of_phi2`, `strictSeparation_of_phi2_three`, `strictSeparation_of_phi_three` are vacuous (false hypothesis). Do not cite.
 - New (`PhiWidth.lean:20`): `PhiLemmaK2W K w0` — same statement restricted to w ≥ w0. Open; untested against XOR-hiding gadgets at w ≥ 2. Conditional: `strictSeparation_of_phiW`, `sorter_ratio_of_phiW`.
+
+## SIDE MODEL: AND-count (lead/two-key, 2026-12-15)
+
+Old cost = all B2 gates (main statement, unchanged). New = number of AND-type gates (the 8 non-affine 2-input ops); XOR/XNOR/NOT/constants
+free. Why: user-requested side model; XOR masking is free here so it cannot hide anything.
+- PROVED (AndCount.lean): `andSize`, `andSize_le_size`, `dm_gateSet_le_andSize` (GF(2) rank of the gate span mod affine ≤ #AND),
+  `sorts_andSize_ge`: every B2 sorter has ≥ (n−1)·w AND-type gates. Since size ≥ andSize this is also a (weak) B2 bound.
+- Constructions (machine lead): AND checker (n−1)w + (n−2) (verified on all inputs at 6 cells; not optimal at w = 1), two-key sorter 2w−1.
+- Exact MC by SAT (data/andcount/): check/sort (2,1) 1/1, (3,1) 1/2, (4,1) 3/4, (2,2) 2/3, (2,3) 3/{4,5}; (3,2) check 3–5, sort 4–9.
+  So sort > check wherever both are exact except (2,1); rank and degree bounds alone give only (n−1)w = checker's w at n = 2 (no gap).
+- B2 consequence: an AND-count bound can never give B2 separation (sorter MC ≈ 2w−1 per comparator < checker B2 4w−3 per comparator);
+  B2 separation must count XOR-type gates.
 ### SIDE STATEMENT: NAND basis (SortVsCheck/Nand/)
 Old = B2 basis (main statement, unchanged). New = NAND-only basis, all gates count. Why = user-requested side model.
 PROVED: `StrictSeparationNand` def (Basis.lean:27); decide sanity (5-gate 2-key sorter, 2/6-gate checkers);

@@ -209,4 +209,13 @@ theorem sorts_andSize_ge {n w : ℕ} (C : Circuit (fullSignature 2 Bool) (n * w)
       exact isWire_wireFunction _ _ _)
   exact hb.trans (dm_gateSet_le_andSize C)
 
+/-- **OPEN (SIDE MODEL, AND-count): one AND gate beyond the rank bound for two keys.**
+Every `B₂` circuit sorting two `w`-bit keys (`w ≥ 2`) has at least `w + 1` AND-type gates.
+Data (SAT, `data/andcount/`): true at `w = 2` (exact 3) and `w = 3` (≥ 4); the proved bound
+`sorts_andSize_ge` gives only `w`, which equals the AND-count of the constructed checker, so this
+`+1` is exactly what an AND-count separation for two keys needs. It cannot give `B₂` separation. -/
+def AndPlusOneOpen : Prop :=
+  ∀ w : ℕ, 2 ≤ w → ∀ C : Circuit (fullSignature 2 Bool) (2 * w) (2 * w), Sorts B2 C →
+    w + 1 ≤ andSize C
+
 end SortVsCheck
