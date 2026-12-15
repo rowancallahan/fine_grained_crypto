@@ -615,3 +615,19 @@ Provable: n threshold outputs + their gate inputs (≈ 2n) — same as nandWidth
   concrete lemma to aim at.
 - `Max.lean`: sorter >= MAX (`exists_max_of_sorter`), MAX >= (n-1)*w for fan-in 2. Weaker than
   the existing 2nw+n-3 sorter bound; useful only if a stronger MAX lower bound is found.
+
+## Key-removal lemma for step 1 (open; four routes failed)
+
+Target: in a sorter on n >= 3 keys, fixing one key (all-0 or all-1, adaptive) destroys
+>= 5w-1 (NAND) / 4w-1 (B2) distinct non-atom functions. With the two-key base this gives
+sorter >= 5nw - n - 5w + 1 > checker 5nw - n - 5w - 1 for all n, w.
+Data (`data/nand/KEYKILL.md`, `data/twokey/theory/b2_keyfix.md`): holds with factor >= 2 on
+every stored/annealed sorter (heuristic adversary). Provable part: w forced output deaths
+(+ about w constant fan-ins). Missing: >= 3w-1 "reconvergent constant" deaths.
+Failed routes:
+- selector witnesses (`data/nand/SELECTOR.md`): only 10/12/9/12 selectors die; injective count 4-6.
+- two partners: death in the restricted two-key world does not imply death in the full circuit.
+- 3 -> 2 telescoping (k2 lead): "depends on key 3 on a slice" does not imply "dies when key 3 fixed".
+- layer peel at n = 3: about 8 forced deaths per layer vs 10 needed.
+- MAX (`data/max/MAX.md`): MAX is not larger than the checker at small cells; key-fix kill 1-3.
+NAND two-key step 6 (ratio 6/5): parked; hard case = top bits read only by NAND(x,y), ¬x, ¬y.
