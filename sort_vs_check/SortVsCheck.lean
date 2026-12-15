@@ -78,3 +78,8 @@ public import SortVsCheck.AndCount
 public import SortVsCheck.Nand.Basis
 public import SortVsCheck.Nand.Transfer
 public import SortVsCheck.Nand.Checker
+public import SortVsCheck.Nand.Lower
+public import SortVsCheck.Nand.Fam
+public import SortVsCheck.Basis.Lift
+public import SortVsCheck.Basis.Gates
+public import SortVsCheck.Basis.Degen
