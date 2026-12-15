@@ -1,0 +1,6 @@
+w 1 (t reads x, NF drop): [((False, 5), 464), ((False, 6), 36495), ((True, 5), 403), ((True, 6), 17025)]
+   ex {}
+w 2 (t reads x, NF drop): [((False, 6), 11075), ((True, 6), 1735)]
+   ex {}
+w 3 (t reads x, NF drop): [((False, 6), 5803), ((True, 6), 869)]
+   ex {}

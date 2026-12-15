@@ -1,0 +1,4 @@
+w 2 circuits 3642 per-pos min atom deaths [7, 5] per-pos min M drop [9, 9] min total deaths 14 min total M drop 19 5w-1 9 smallest circuit 38
+w 3 circuits 2827 per-pos min atom deaths [7, 11, 5] per-pos min M drop [10, 16, 9] min total deaths 32 min total M drop 41 5w-1 14 smallest circuit 77
+w 4 circuits 357 per-pos min atom deaths [8, 11, 11, 10] per-pos min M drop [10, 15, 16, 14] min total deaths 40 min total M drop 58 5w-1 19 smallest circuit 110
+w 5 circuits 295 per-pos min atom deaths [9, 12, 12, 12, 10] per-pos min M drop [11, 15, 15, 16, 14] min total deaths 56 min total M drop 74 5w-1 24 smallest circuit 150
