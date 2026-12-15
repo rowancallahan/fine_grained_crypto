@@ -115,3 +115,18 @@ Status: (A), (B) and (C) together close L8 in THETA0 for AND/OR-type o*, on pape
 - (O2b) THETA1;
 - (O1) thin masked.
 Not checked by a second reader and not in Lean. The case (C) chain enumeration is the least careful part.
+
+## 7. k2 lead: THETA0 with XOR-type o* (PAPER sketch, partial)
+o* = u ⊕ W' ⊕ k' (Lemma O-xor). u is earlier than o*, u ∉ X ∪ R (theta0), and u is non-new for both c.
+- If u ∈ C(c) for some c: W' is a member jw in C(c), earlier than u. Then jw (if ∉ R), or its Lemma-U element (if jw ∈ R), together with u gives |E(c)| ≥ 2.
+- Otherwise u is non-constant on both Q_c. Then ANY member of C(c) \ (X ∪ R) differs from u, so a second element comes from any of the following:
+  - a reader in C(c) (Lemma U);
+  - an AND/OR-type X output with an input outside X. Its inputs cannot both be in X, because no X output is a 2-input function of the other two:
+    - O3 from A3, M3: compare the all-zero point with a one-top point;
+    - A3 from M3, O3: compare a two-top point with the all-ones point;
+    - M3 from A3, O3: compare a one-top point with a two-top point;
+  - an XOR-type X output o_k whose merged input u_k lies in X. Then W'_k is constant on both cubes, so W'_k (or its Lemma-U element) lies in C(c);
+  - an XOR-type X output with u_k ∉ X and u_k ≠ u.
+- Remaining bad shape: the other two outputs are o_k = u ⊕ W'_k ⊕ const as well, with all W' earlier than u.
+  On each Q_c the members among W', W'_2, W'_3 all have image ±u|Q_c. So two distinct member W's merge, and the later one is non-new for both c. It counts unless it is a reader.
+  Open: the sub-case where these merges are readers, or the W's are low literals.
