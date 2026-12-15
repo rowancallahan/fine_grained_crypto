@@ -50,6 +50,9 @@ The one missing lemma for NAND separation at every n ≥ 2, w ≥ 1: removing a 
 | ⇒ sorter ≥ 5nw − n − 5w + 1, separation all n ≥ 2 | proved (conditional) | `Nand/KeyKill.lean:54, 65` |
 | `NandBitKill c w0` (per-bit quota c(w,j)) ⇒ `NandKeyKill` | proved (conditional) | `Nand/BitKill.lean:39, 95, 118` |
 | Fixing one bit to 0 destroys ≥ 3 functions | proved | `Nand/PerBit.lean:219` |
+| ≥ 4 unless the output gate is an inverter | proved | `Nand/PerBit.lean:239`, `Nand/PerBit4.lean:89` |
+| `NandBitKillAdapt c w0` (some key has per-bit quota c) ⇒ separation | open Prop; implication proved | `Nand/AdaptKey.lean:138, 218` |
+| NAND separation, w = 1, all n ≥ 2 | proved | `Nand/WidthOne.lean:179` |
 | Merge-counting lemma | proved | `Nand/PerBit.lean:42` |
 | NAND sorter ≥ 3nw − w − 1, n ≥ 2, w ≥ 1 | proved | `Nand/PerBitKill.lean:29, 140, 149` |
 | Two more forced deaths (merges) per bit | open, no argument | `data/perbit/PERBIT.md` |
