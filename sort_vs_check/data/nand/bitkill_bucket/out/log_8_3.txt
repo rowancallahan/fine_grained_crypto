@@ -1,0 +1,17 @@
+bk_best B2 366 NAND 881 random40000+ties(NOT exhaustive) 2.1s
+ analysed 121.6s
+bk_net B2 394 NAND 896 random40000+ties(NOT exhaustive) 2.1s
+ analysed 123.1s
+bk_fa B2 380 NAND 914 random40000+ties(NOT exhaustive) 2.1s
+ analysed 125.0s
+bk_pair B2 380 NAND 868 random40000+ties(NOT exhaustive) 2.0s
+ analysed 119.7s
+bk_best side 0 min over keys per j: [49, 21, 6] sum 76
+bk_best side 1 min over keys per j: [37, 21, 7] sum 65
+bk_net side 0 min over keys per j: [69, 31, 12] sum 112
+bk_net side 1 min over keys per j: [68, 31, 12] sum 111
+bk_fa side 0 min over keys per j: [49, 21, 6] sum 76
+bk_fa side 1 min over keys per j: [37, 21, 7] sum 65
+bk_pair side 0 min over keys per j: [41, 17, 5] sum 63
+bk_pair side 1 min over keys per j: [37, 21, 7] sum 65
+analysis 489.5s
