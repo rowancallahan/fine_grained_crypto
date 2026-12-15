@@ -23,7 +23,7 @@ def candidates(kind, n, w):
     for name in ('batcher', 'bubble', 'insertion', 'oddeven_transposition'):
         net = P.NETWORKS[name](n)
         assert P.check_network(net, n) if n <= 12 else True
-        comp = 'AND/OR' if w == 1 else ('SAT-optimal SORT(2,2) box' if w == 2 else 'shared-xor 7w-3')
+        comp = 'AND/OR' if w == 1 else ('SAT-optimal SORT(2,2) box' if w == 2 else 'tie-trick 7w-4 (cmpx_tie)')
         out.append((f'{name} network ({len(net)} comparators), {comp}', P.sorter_net(n, w, net)))
     if 2 <= w <= 4 and n * (1 << w) <= 4096:
         import tricks

@@ -106,53 +106,53 @@ for nk <= 16, else random + structured tests (3000 random, 3000 sorted/reversed/
 | 6 | 2 | 27 | 90 | open | machine | bucket: per-value indicators [key >= v], one 1-bit sort each, XOR decode (tricks.py) |
 | 7 | 2 | 32 | 109 | open | machine | bucket: per-value indicators [key >= v], one 1-bit sort each, XOR decode (tricks.py) |
 | 8 | 2 | 37 | 134 | open | machine | bucket: per-value indicators [key >= v], one 1-bit sort each, XOR decode (tricks.py) |
-| 2 | 3 | 12 | 18 | open | machine | batcher network (1 comparators), shared-xor 7w-3 |
-| 3 | 3 | 20 | 54 | open | machine | batcher network (3 comparators), shared-xor 7w-3 |
-| 4 | 3 | 25 | 90 | open | machine | batcher network (5 comparators), shared-xor 7w-3 |
-| 5 | 3 | 32 | 162 | open | machine | batcher network (9 comparators), shared-xor 7w-3 |
-| 6 | 3 | 39 | 216 | open | machine | batcher network (12 comparators), shared-xor 7w-3 |
-| 7 | 3 | 46 | 288 | open | machine | batcher network (16 comparators), shared-xor 7w-3 |
-| 8 | 3 | 53 | 342 | open | machine | batcher network (19 comparators), shared-xor 7w-3 |
-| 2 | 4 | 16 | 25 | open | machine | batcher network (1 comparators), shared-xor 7w-3 |
-| 3 | 4 | 27 | 75 | open | machine | batcher network (3 comparators), shared-xor 7w-3 |
-| 4 | 4 | 33 | 125 | open | machine | batcher network (5 comparators), shared-xor 7w-3 |
-| 5 | 4 | 42 | 225 | open | machine | batcher network (9 comparators), shared-xor 7w-3 |
-| 6 | 4 | 51 | 300 | open | machine | batcher network (12 comparators), shared-xor 7w-3 |
-| 7 | 4 | 60 | 400 | open | machine | batcher network (16 comparators), shared-xor 7w-3 |
-| 8 | 4 | 69 | 475 | open | machine | batcher network (19 comparators), shared-xor 7w-3 |
-| 2 | 8 | 32 | 53 | open | machine | batcher network (1 comparators), shared-xor 7w-3 |
-| 3 | 8 | 55 | 159 | open | machine | batcher network (3 comparators), shared-xor 7w-3 |
-| 4 | 8 | 65 | 265 | open | machine | batcher network (5 comparators), shared-xor 7w-3 |
-| 5 | 8 | 82 | 477 | open | machine | batcher network (9 comparators), shared-xor 7w-3 |
-| 6 | 8 | 99 | 636 | open | machine | batcher network (12 comparators), shared-xor 7w-3 |
-| 7 | 8 | 116 | 848 | open | machine | batcher network (16 comparators), shared-xor 7w-3 |
-| 8 | 8 | 133 | 1007 | open | machine | batcher network (19 comparators), shared-xor 7w-3 |
-| 9 | 8 | 150 | 1484 | open | machine | batcher network (28 comparators), shared-xor 7w-3 |
-| 10 | 8 | 167 | 1696 | open | machine | batcher network (32 comparators), shared-xor 7w-3 |
-| 11 | 8 | 184 | 2014 | open | machine | batcher network (38 comparators), shared-xor 7w-3 |
-| 12 | 8 | 201 | 2226 | open | machine | batcher network (42 comparators), shared-xor 7w-3 |
-| 13 | 8 | 218 | 2544 | open | machine | batcher network (48 comparators), shared-xor 7w-3 |
-| 14 | 8 | 235 | 2809 | open | machine | batcher network (53 comparators), shared-xor 7w-3 |
-| 15 | 8 | 252 | 3127 | open | machine | batcher network (59 comparators), shared-xor 7w-3 |
-| 16 | 8 | 269 | 3339 | open | machine | batcher network (63 comparators), shared-xor 7w-3 |
-| 17 | 8 | 286 | 4505 | open | machine | batcher network (85 comparators), shared-xor 7w-3 |
-| 18 | 8 | 303 | 4770 | open | machine | batcher network (90 comparators), shared-xor 7w-3 |
-| 19 | 8 | 320 | 5194 | open | machine | batcher network (98 comparators), shared-xor 7w-3 |
-| 20 | 8 | 337 | 5459 | open | machine | batcher network (103 comparators), shared-xor 7w-3 |
-| 2 | 16 | 63 | 109 | open | machine | batcher network (1 comparators), shared-xor 7w-3 |
-| 3 | 16 | 96 | 327 | open | machine | batcher network (3 comparators), shared-xor 7w-3 |
-| 4 | 16 | 129 | 545 | open | machine | batcher network (5 comparators), shared-xor 7w-3 |
-| 5 | 16 | 162 | 981 | open | machine | batcher network (9 comparators), shared-xor 7w-3 |
-| 6 | 16 | 195 | 1308 | open | machine | batcher network (12 comparators), shared-xor 7w-3 |
-| 7 | 16 | 228 | 1744 | open | machine | batcher network (16 comparators), shared-xor 7w-3 |
-| 8 | 16 | 261 | 2071 | open | machine | batcher network (19 comparators), shared-xor 7w-3 |
-| 2 | 32 | 127 | 221 | open | machine | batcher network (1 comparators), shared-xor 7w-3 |
-| 3 | 32 | 192 | 663 | open | machine | batcher network (3 comparators), shared-xor 7w-3 |
-| 4 | 32 | 257 | 1105 | open | machine | batcher network (5 comparators), shared-xor 7w-3 |
-| 5 | 32 | 322 | 1989 | open | machine | batcher network (9 comparators), shared-xor 7w-3 |
-| 6 | 32 | 387 | 2652 | open | machine | batcher network (12 comparators), shared-xor 7w-3 |
-| 7 | 32 | 452 | 3536 | open | machine | batcher network (16 comparators), shared-xor 7w-3 |
-| 8 | 32 | 517 | 4199 | open | machine | batcher network (19 comparators), shared-xor 7w-3 |
+| 2 | 3 | 12 | 17 | open | machine | batcher network (1 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 3 | 3 | 20 | 51 | open | machine | batcher network (3 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 4 | 3 | 25 | 85 | open | machine | batcher network (5 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 5 | 3 | 32 | 153 | open | machine | batcher network (9 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 6 | 3 | 39 | 204 | open | machine | batcher network (12 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 7 | 3 | 46 | 272 | open | machine | batcher network (16 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 8 | 3 | 53 | 323 | open | machine | batcher network (19 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 2 | 4 | 16 | 24 | open | machine | batcher network (1 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 3 | 4 | 27 | 72 | open | machine | batcher network (3 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 4 | 4 | 33 | 120 | open | machine | batcher network (5 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 5 | 4 | 42 | 216 | open | machine | batcher network (9 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 6 | 4 | 51 | 288 | open | machine | batcher network (12 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 7 | 4 | 60 | 384 | open | machine | batcher network (16 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 8 | 4 | 69 | 456 | open | machine | batcher network (19 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 2 | 8 | 32 | 52 | open | machine | batcher network (1 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 3 | 8 | 55 | 156 | open | machine | batcher network (3 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 4 | 8 | 65 | 260 | open | machine | batcher network (5 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 5 | 8 | 82 | 468 | open | machine | batcher network (9 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 6 | 8 | 99 | 624 | open | machine | batcher network (12 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 7 | 8 | 116 | 832 | open | machine | batcher network (16 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 8 | 8 | 133 | 988 | open | machine | batcher network (19 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 9 | 8 | 150 | 1456 | open | machine | batcher network (28 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 10 | 8 | 167 | 1664 | open | machine | batcher network (32 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 11 | 8 | 184 | 1976 | open | machine | batcher network (38 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 12 | 8 | 201 | 2184 | open | machine | batcher network (42 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 13 | 8 | 218 | 2496 | open | machine | batcher network (48 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 14 | 8 | 235 | 2756 | open | machine | batcher network (53 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 15 | 8 | 252 | 3068 | open | machine | batcher network (59 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 16 | 8 | 269 | 3276 | open | machine | batcher network (63 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 17 | 8 | 286 | 4420 | open | machine | batcher network (85 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 18 | 8 | 303 | 4680 | open | machine | batcher network (90 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 19 | 8 | 320 | 5096 | open | machine | batcher network (98 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 20 | 8 | 337 | 5356 | open | machine | batcher network (103 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 2 | 16 | 63 | 108 | open | machine | batcher network (1 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 3 | 16 | 96 | 324 | open | machine | batcher network (3 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 4 | 16 | 129 | 540 | open | machine | batcher network (5 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 5 | 16 | 162 | 972 | open | machine | batcher network (9 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 6 | 16 | 195 | 1296 | open | machine | batcher network (12 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 7 | 16 | 228 | 1728 | open | machine | batcher network (16 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 8 | 16 | 261 | 2052 | open | machine | batcher network (19 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 2 | 32 | 127 | 220 | open | machine | batcher network (1 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 3 | 32 | 192 | 660 | open | machine | batcher network (3 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 4 | 32 | 257 | 1100 | open | machine | batcher network (5 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 5 | 32 | 322 | 1980 | open | machine | batcher network (9 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 6 | 32 | 387 | 2640 | open | machine | batcher network (12 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 7 | 32 | 452 | 3520 | open | machine | batcher network (16 comparators), tie-trick 7w-4 (cmpx_tie) |
+| 8 | 32 | 517 | 4180 | open | machine | batcher network (19 comparators), tie-trick 7w-4 (cmpx_tie) |
 
 ## Exact-synthesis runs
 
