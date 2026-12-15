@@ -1,0 +1,189 @@
+
+=== isolated_example_xor: n=3 w=2 gates=57 SL=True sort=True
+
+[isolated_example_xor] i=0 t=2 t'=4: N(S3)=13 N(S3|t'=0)=12 loss=1 Masked=True
+  max block outputs: bit0=g50 nontriv=False dep_t'=True after_nontriv=False; bit1=g56 nontriv=True dep_t'=True after_nontriv=True
+  direct readers of t' (gate, op, in1, in2, nontrivial-in-S3): [(2, 'xor', 'x4(key2.bit0)', 'g0', True), (16, 'and', 'g13', 'x4(key2.bit0)', False), (50, 'or', 'g13', 'x4(key2.bit0)', False)]
+  mask g2 = xor(t', g0) partner_trivial=False g@t'=0: collides(=h class)  both_earliest_survive=True  earliest2=[(5, 'survives'), (8, 'survives')]
+      {'gate': 5, 'op': 'and', 'other': 'g4', 'other_dep_tp': False, 'other_trivial': False, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+      {'gate': 8, 'op': 'and', 'other': 'g7', 'other_dep_tp': False, 'other_trivial': False, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+      {'gate': 11, 'op': 'and', 'other': 'g10', 'other_dep_tp': False, 'other_trivial': False, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+
+[isolated_example_xor] i=1 t=0 t'=4: N(S3)=13 N(S3|t'=0)=12 loss=1 Masked=True
+  max block outputs: bit0=g50 nontriv=False dep_t'=True after_nontriv=False; bit1=g56 nontriv=True dep_t'=True after_nontriv=True
+  direct readers of t' (gate, op, in1, in2, nontrivial-in-S3): [(2, 'xor', 'x4(key2.bit0)', 'g0', True), (16, 'and', 'g13', 'x4(key2.bit0)', False), (50, 'or', 'g13', 'x4(key2.bit0)', False)]
+  mask g2 = xor(t', g0) partner_trivial=False g@t'=0: collides(=h class)  both_earliest_survive=True  earliest2=[(5, 'survives'), (8, 'survives')]
+      {'gate': 5, 'op': 'and', 'other': 'g4', 'other_dep_tp': False, 'other_trivial': False, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+      {'gate': 8, 'op': 'and', 'other': 'g7', 'other_dep_tp': False, 'other_trivial': False, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+      {'gate': 11, 'op': 'and', 'other': 'g10', 'other_dep_tp': False, 'other_trivial': False, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+
+--- padded isolated_example_xor kind=extraAND at g2: gates=61 SL+sort ok=True
+
+--- padded isolated_example_xor kind=extraXOR at g2: gates=61 SL+sort ok=True
+
+--- padded isolated_example_xor kind=dupCons at g2: gates=60 SL+sort ok=True
+
+[isolated_example_xor+dupCons@g2] i=0 t=2 t'=4: N(S3)=14 N(S3|t'=0)=13 loss=1 Masked=True
+  max block outputs: bit0=g50 nontriv=False dep_t'=True after_nontriv=False; bit1=g56 nontriv=True dep_t'=True after_nontriv=True
+  direct readers of t' (gate, op, in1, in2, nontrivial-in-S3): [(2, 'xor', 'x4(key2.bit0)', 'g0', True), (16, 'and', 'g13', 'x4(key2.bit0)', False), (50, 'or', 'g13', 'x4(key2.bit0)', False)]
+  mask g2 = xor(t', g0) partner_trivial=False g@t'=0: collides(=h class)  both_earliest_survive=True  earliest2=[(5, 'survives'), (8, 'survives')]
+      {'gate': 5, 'op': 'and', 'other': 'g4', 'other_dep_tp': False, 'other_trivial': False, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+      {'gate': 8, 'op': 'and', 'other': 'g7', 'other_dep_tp': False, 'other_trivial': False, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+      {'gate': 11, 'op': 'and', 'other': 'g10', 'other_dep_tp': False, 'other_trivial': False, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+      {'gate': 57, 'op': 'and', 'other': 'x5(key2.bit1)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+      {'gate': 58, 'op': 'and', 'other': 'x2(key1.bit0)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': True, 'before_dep_tp': False, 'status': 'trivial-before'} 
+      {'gate': 59, 'op': 'and', 'other': 'x5(key2.bit1)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': True} 
+
+[isolated_example_xor+dupCons@g2] i=1 t=0 t'=4: N(S3)=14 N(S3|t'=0)=13 loss=1 Masked=True
+  max block outputs: bit0=g50 nontriv=False dep_t'=True after_nontriv=False; bit1=g56 nontriv=True dep_t'=True after_nontriv=True
+  direct readers of t' (gate, op, in1, in2, nontrivial-in-S3): [(2, 'xor', 'x4(key2.bit0)', 'g0', True), (16, 'and', 'g13', 'x4(key2.bit0)', False), (50, 'or', 'g13', 'x4(key2.bit0)', False)]
+  mask g2 = xor(t', g0) partner_trivial=False g@t'=0: collides(=h class)  both_earliest_survive=True  earliest2=[(5, 'survives'), (8, 'survives')]
+      {'gate': 5, 'op': 'and', 'other': 'g4', 'other_dep_tp': False, 'other_trivial': False, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+      {'gate': 8, 'op': 'and', 'other': 'g7', 'other_dep_tp': False, 'other_trivial': False, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+      {'gate': 11, 'op': 'and', 'other': 'g10', 'other_dep_tp': False, 'other_trivial': False, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+      {'gate': 57, 'op': 'and', 'other': 'x5(key2.bit1)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+      {'gate': 58, 'op': 'and', 'other': 'x2(key1.bit0)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': True, 'before_dep_tp': False, 'status': 'trivial-before'} 
+      {'gate': 59, 'op': 'and', 'other': 'x5(key2.bit1)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': True} 
+
+=== isolated_example_and: n=3 w=2 gates=53 SL=True sort=True
+
+[isolated_example_and] i=0 t=2 t'=4: N(S3)=9 N(S3|t'=0)=8 loss=1 Masked=True
+  max block outputs: bit0=g46 nontriv=False dep_t'=True after_nontriv=False; bit1=g52 nontriv=True dep_t'=True after_nontriv=True
+  direct readers of t' (gate, op, in1, in2, nontrivial-in-S3): [(2, 'a&~b', 'g0', 'x4(key2.bit0)', True), (12, 'and', 'g9', 'x4(key2.bit0)', False), (46, 'or', 'g9', 'x4(key2.bit0)', False)]
+  no XOR-type direct reader of t' with t'-independent partner (mask not a single xor gate at gate level)
+
+[isolated_example_and] i=1 t=0 t'=4: N(S3)=9 N(S3|t'=0)=8 loss=1 Masked=True
+  max block outputs: bit0=g46 nontriv=False dep_t'=True after_nontriv=False; bit1=g52 nontriv=True dep_t'=True after_nontriv=True
+  direct readers of t' (gate, op, in1, in2, nontrivial-in-S3): [(2, 'a&~b', 'g0', 'x4(key2.bit0)', True), (12, 'and', 'g9', 'x4(key2.bit0)', False), (46, 'or', 'g9', 'x4(key2.bit0)', False)]
+  no XOR-type direct reader of t' with t'-independent partner (mask not a single xor gate at gate level)
+
+=== h4_iso: n=3 w=2 gates=94 SL=True sort=True
+
+[h4_iso] i=0 t=2 t'=4: N(S3)=8 N(S3|t'=0)=7 loss=1 Masked=True
+  max block outputs: bit0=g91 nontriv=False dep_t'=True after_nontriv=False; bit1=g93 nontriv=True dep_t'=True after_nontriv=True
+  direct readers of t' (gate, op, in1, in2, nontrivial-in-S3): [(3, 'and', 'x4(key2.bit0)', 'x0(key0.bit0)', False), (56, 'and', 'x2(key1.bit0)', 'x4(key2.bit0)', False), (69, 'or', 'x4(key2.bit0)', 'x5(key2.bit1)', True), (77, 'or', 'x2(key1.bit0)', 'x4(key2.bit0)', False)]
+  no XOR-type direct reader of t' with t'-independent partner (mask not a single xor gate at gate level)
+
+[h4_iso] i=1 t=0 t'=4: N(S3)=8 N(S3|t'=0)=7 loss=1 Masked=True
+  max block outputs: bit0=g91 nontriv=False dep_t'=True after_nontriv=False; bit1=g93 nontriv=True dep_t'=True after_nontriv=True
+  direct readers of t' (gate, op, in1, in2, nontrivial-in-S3): [(3, 'and', 'x4(key2.bit0)', 'x0(key0.bit0)', False), (56, 'and', 'x2(key1.bit0)', 'x4(key2.bit0)', False), (69, 'or', 'x4(key2.bit0)', 'x5(key2.bit1)', True), (77, 'or', 'x2(key1.bit0)', 'x4(key2.bit0)', False)]
+  no XOR-type direct reader of t' with t'-independent partner (mask not a single xor gate at gate level)
+
+=== h4_iso_xor: n=3 w=2 gates=100 SL=True sort=True
+
+[h4_iso_xor] i=0 t=2 t'=4: N(S3)=9 N(S3|t'=0)=8 loss=1 Masked=True
+  max block outputs: bit0=g97 nontriv=False dep_t'=True after_nontriv=False; bit1=g99 nontriv=True dep_t'=True after_nontriv=True
+  direct readers of t' (gate, op, in1, in2, nontrivial-in-S3): [(3, 'and', 'x4(key2.bit0)', 'x0(key0.bit0)', False), (56, 'and', 'x2(key1.bit0)', 'x4(key2.bit0)', False), (70, '(0, 1, 0, 1)', 'x4(key2.bit0)', 'g69', True), (71, 'xor', 'x4(key2.bit0)', 'x5(key2.bit1)', True), (83, 'or', 'x2(key1.bit0)', 'x4(key2.bit0)', False)]
+  mask g71 = xor(t', x5(key2.bit1)) partner_trivial=True g@t'=0: trivial  both_earliest_survive=False  earliest2=[(72, 'trivial'), (76, 'survives')]
+      {'gate': 72, 'op': '(0, 0, 1, 1)', 'other': 'x3(key1.bit1)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': True, 'collides': False, 'status': 'trivial', 'same_class_as_earlier_consumer': False} 
+      {'gate': 76, 'op': 'or', 'other': 'g73', 'other_dep_tp': False, 'other_trivial': False, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+
+[h4_iso_xor] i=1 t=0 t'=4: N(S3)=9 N(S3|t'=0)=8 loss=1 Masked=True
+  max block outputs: bit0=g97 nontriv=False dep_t'=True after_nontriv=False; bit1=g99 nontriv=True dep_t'=True after_nontriv=True
+  direct readers of t' (gate, op, in1, in2, nontrivial-in-S3): [(3, 'and', 'x4(key2.bit0)', 'x0(key0.bit0)', False), (56, 'and', 'x2(key1.bit0)', 'x4(key2.bit0)', False), (70, '(0, 1, 0, 1)', 'x4(key2.bit0)', 'g69', True), (71, 'xor', 'x4(key2.bit0)', 'x5(key2.bit1)', True), (83, 'or', 'x2(key1.bit0)', 'x4(key2.bit0)', False)]
+  mask g71 = xor(t', x5(key2.bit1)) partner_trivial=True g@t'=0: trivial  both_earliest_survive=False  earliest2=[(72, 'trivial'), (76, 'survives')]
+      {'gate': 72, 'op': '(0, 0, 1, 1)', 'other': 'x3(key1.bit1)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': True, 'collides': False, 'status': 'trivial', 'same_class_as_earlier_consumer': False} 
+      {'gate': 76, 'op': 'or', 'other': 'g73', 'other_dep_tp': False, 'other_trivial': False, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+
+--- padded h4_iso_xor kind=extraAND at g71: gates=104 SL+sort ok=True
+
+--- padded h4_iso_xor kind=extraXOR at g71: gates=104 SL+sort ok=True
+
+[h4_iso_xor+extraXOR@g71] i=0 t=2 t'=4: N(S3)=10 N(S3|t'=0)=9 loss=1 Masked=True
+  max block outputs: bit0=g97 nontriv=False dep_t'=True after_nontriv=False; bit1=g99 nontriv=True dep_t'=True after_nontriv=True
+  direct readers of t' (gate, op, in1, in2, nontrivial-in-S3): [(3, 'and', 'x4(key2.bit0)', 'x0(key0.bit0)', False), (56, 'and', 'x2(key1.bit0)', 'x4(key2.bit0)', False), (70, '(0, 1, 0, 1)', 'x4(key2.bit0)', 'g69', True), (71, 'xor', 'x4(key2.bit0)', 'x5(key2.bit1)', True), (83, 'or', 'x2(key1.bit0)', 'x4(key2.bit0)', False), (102, 'xor', 'g71', 'x4(key2.bit0)', False)]
+  mask g71 = xor(t', x5(key2.bit1)) partner_trivial=True g@t'=0: trivial  both_earliest_survive=False  earliest2=[(72, 'trivial'), (76, 'survives')]
+      {'gate': 72, 'op': '(0, 0, 1, 1)', 'other': 'x3(key1.bit1)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': True, 'collides': False, 'status': 'trivial', 'same_class_as_earlier_consumer': False} 
+      {'gate': 76, 'op': 'or', 'other': 'g73', 'other_dep_tp': False, 'other_trivial': False, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+      {'gate': 100, 'op': 'xor', 'other': 'x1(key0.bit1)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+      {'gate': 101, 'op': 'xor', 'other': 'x2(key1.bit0)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': True, 'collides': False, 'status': 'trivial', 'same_class_as_earlier_consumer': True} 
+      {'gate': 102, 'op': 'xor', 'other': 'x4(key2.bit0)', 'other_dep_tp': True, 'other_trivial': True, 'before_trivial': True, 'before_dep_tp': False, 'status': 'trivial-before'} 
+      {'gate': 103, 'op': 'xor', 'other': 'x5(key2.bit1)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': True, 'before_dep_tp': True, 'status': 'trivial-before'} 
+
+[h4_iso_xor+extraXOR@g71] i=1 t=0 t'=4: N(S3)=10 N(S3|t'=0)=9 loss=1 Masked=True
+  max block outputs: bit0=g97 nontriv=False dep_t'=True after_nontriv=False; bit1=g99 nontriv=True dep_t'=True after_nontriv=True
+  direct readers of t' (gate, op, in1, in2, nontrivial-in-S3): [(3, 'and', 'x4(key2.bit0)', 'x0(key0.bit0)', False), (56, 'and', 'x2(key1.bit0)', 'x4(key2.bit0)', False), (70, '(0, 1, 0, 1)', 'x4(key2.bit0)', 'g69', True), (71, 'xor', 'x4(key2.bit0)', 'x5(key2.bit1)', True), (83, 'or', 'x2(key1.bit0)', 'x4(key2.bit0)', False), (102, 'xor', 'g71', 'x4(key2.bit0)', False)]
+  mask g71 = xor(t', x5(key2.bit1)) partner_trivial=True g@t'=0: trivial  both_earliest_survive=False  earliest2=[(72, 'trivial'), (76, 'survives')]
+      {'gate': 72, 'op': '(0, 0, 1, 1)', 'other': 'x3(key1.bit1)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': True, 'collides': False, 'status': 'trivial', 'same_class_as_earlier_consumer': False} 
+      {'gate': 76, 'op': 'or', 'other': 'g73', 'other_dep_tp': False, 'other_trivial': False, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+      {'gate': 100, 'op': 'xor', 'other': 'x1(key0.bit1)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+      {'gate': 101, 'op': 'xor', 'other': 'x2(key1.bit0)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': True, 'collides': False, 'status': 'trivial', 'same_class_as_earlier_consumer': True} 
+      {'gate': 102, 'op': 'xor', 'other': 'x4(key2.bit0)', 'other_dep_tp': True, 'other_trivial': True, 'before_trivial': True, 'before_dep_tp': False, 'status': 'trivial-before'} 
+      {'gate': 103, 'op': 'xor', 'other': 'x5(key2.bit1)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': True, 'before_dep_tp': True, 'status': 'trivial-before'} 
+
+--- padded h4_iso_xor kind=dupCons at g71: gates=102 SL+sort ok=True
+
+[h4_iso_xor+dupCons@g71] i=0 t=2 t'=4: N(S3)=9 N(S3|t'=0)=8 loss=1 Masked=True
+  max block outputs: bit0=g97 nontriv=False dep_t'=True after_nontriv=False; bit1=g99 nontriv=True dep_t'=True after_nontriv=True
+  direct readers of t' (gate, op, in1, in2, nontrivial-in-S3): [(3, 'and', 'x4(key2.bit0)', 'x0(key0.bit0)', False), (56, 'and', 'x2(key1.bit0)', 'x4(key2.bit0)', False), (70, '(0, 1, 0, 1)', 'x4(key2.bit0)', 'g69', True), (71, 'xor', 'x4(key2.bit0)', 'x5(key2.bit1)', True), (83, 'or', 'x2(key1.bit0)', 'x4(key2.bit0)', False), (100, '(0, 0, 1, 1)', 'g71', 'x4(key2.bit0)', True)]
+  mask g71 = xor(t', x5(key2.bit1)) partner_trivial=True g@t'=0: trivial  both_earliest_survive=False  earliest2=[(72, 'trivial'), (76, 'survives')]
+      {'gate': 72, 'op': '(0, 0, 1, 1)', 'other': 'x3(key1.bit1)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': True, 'collides': False, 'status': 'trivial', 'same_class_as_earlier_consumer': False} 
+      {'gate': 76, 'op': 'or', 'other': 'g73', 'other_dep_tp': False, 'other_trivial': False, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+      {'gate': 100, 'op': '(0, 0, 1, 1)', 'other': 'x4(key2.bit0)', 'other_dep_tp': True, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': True, 'collides': False, 'status': 'trivial', 'same_class_as_earlier_consumer': True} 
+      {'gate': 101, 'op': 'or', 'other': 'x2(key1.bit0)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': True, 'collides': False, 'status': 'trivial', 'same_class_as_earlier_consumer': True} 
+
+[h4_iso_xor+dupCons@g71] i=1 t=0 t'=4: N(S3)=9 N(S3|t'=0)=8 loss=1 Masked=True
+  max block outputs: bit0=g97 nontriv=False dep_t'=True after_nontriv=False; bit1=g99 nontriv=True dep_t'=True after_nontriv=True
+  direct readers of t' (gate, op, in1, in2, nontrivial-in-S3): [(3, 'and', 'x4(key2.bit0)', 'x0(key0.bit0)', False), (56, 'and', 'x2(key1.bit0)', 'x4(key2.bit0)', False), (70, '(0, 1, 0, 1)', 'x4(key2.bit0)', 'g69', True), (71, 'xor', 'x4(key2.bit0)', 'x5(key2.bit1)', True), (83, 'or', 'x2(key1.bit0)', 'x4(key2.bit0)', False), (100, '(0, 0, 1, 1)', 'g71', 'x4(key2.bit0)', True)]
+  mask g71 = xor(t', x5(key2.bit1)) partner_trivial=True g@t'=0: trivial  both_earliest_survive=False  earliest2=[(72, 'trivial'), (76, 'survives')]
+      {'gate': 72, 'op': '(0, 0, 1, 1)', 'other': 'x3(key1.bit1)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': True, 'collides': False, 'status': 'trivial', 'same_class_as_earlier_consumer': False} 
+      {'gate': 76, 'op': 'or', 'other': 'g73', 'other_dep_tp': False, 'other_trivial': False, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+      {'gate': 100, 'op': '(0, 0, 1, 1)', 'other': 'x4(key2.bit0)', 'other_dep_tp': True, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': True, 'collides': False, 'status': 'trivial', 'same_class_as_earlier_consumer': True} 
+      {'gate': 101, 'op': 'or', 'other': 'x2(key1.bit0)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': True, 'collides': False, 'status': 'trivial', 'same_class_as_earlier_consumer': True} 
+
+=== machine_sort_3_2: n=3 w=2 gates=27 SL=True sort=True
+
+=== machine_sort_3_3: n=3 w=3 gates=54 SL=True sort=True
+
+=== hls_3_2_all_s22: n=3 w=2 gates=30 SL=True sort=True
+
+=== hls_3_3_all_s25: n=3 w=3 gates=64 SL=True sort=True
+
+=== hls_3_3_all_s26: n=3 w=3 gates=61 SL=True sort=True
+
+=== hls_3_3_all_s27: n=3 w=3 gates=89 SL=True sort=True
+
+=== h3_lift_3_3_1_i0: n=3 w=3 gates=1317 SL=True sort=True
+
+[h3_lift_3_3_1_i0] i=0 t=3 t'=6: N(S3)=633 N(S3|t'=0)=632 loss=1 Masked=None
+  max block outputs: bit0=g1310 nontriv=False dep_t'=True after_nontriv=False; bit1=g1313 nontriv=True dep_t'=True after_nontriv=True; bit2=g1316 nontriv=True dep_t'=True after_nontriv=True
+  direct readers of t' (gate, op, in1, in2, nontrivial-in-S3): [(5, 'and', 'x6(key2.bit0)', 'x0(key0.bit0)', False), (653, 'xor', 'x6(key2.bit0)', 'x1(key0.bit1)', True)]
+  mask g653 = xor(t', x1(key0.bit1)) partner_trivial=True g@t'=0: trivial  both_earliest_survive=False  earliest2=[(654, 'survives')]
+      {'gate': 654, 'op': 'xor', 'other': 'x5(key1.bit2)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+
+[h3_lift_3_3_1_i0] i=0 t=6 t'=3: N(S3)=633 N(S3|t'=0)=632 loss=1 Masked=None
+  max block outputs: bit0=g1310 nontriv=False dep_t'=True after_nontriv=False; bit1=g1313 nontriv=True dep_t'=True after_nontriv=True; bit2=g1316 nontriv=True dep_t'=True after_nontriv=True
+  direct readers of t' (gate, op, in1, in2, nontrivial-in-S3): [(2, 'and', 'x3(key1.bit0)', 'x0(key0.bit0)', False), (651, 'xor', 'x3(key1.bit0)', 'x1(key0.bit1)', True)]
+  mask g651 = xor(t', x1(key0.bit1)) partner_trivial=True g@t'=0: trivial  both_earliest_survive=False  earliest2=[(652, 'survives')]
+      {'gate': 652, 'op': 'xor', 'other': 'x4(key1.bit1)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+
+[h3_lift_3_3_1_i0] i=1 t=0 t'=6: N(S3)=633 N(S3|t'=0)=632 loss=1 Masked=None
+  max block outputs: bit0=g1310 nontriv=False dep_t'=True after_nontriv=False; bit1=g1313 nontriv=True dep_t'=True after_nontriv=True; bit2=g1316 nontriv=True dep_t'=True after_nontriv=True
+  direct readers of t' (gate, op, in1, in2, nontrivial-in-S3): [(5, 'and', 'x6(key2.bit0)', 'x0(key0.bit0)', False), (653, 'xor', 'x6(key2.bit0)', 'x1(key0.bit1)', True)]
+  mask g653 = xor(t', x1(key0.bit1)) partner_trivial=True g@t'=0: trivial  both_earliest_survive=False  earliest2=[(654, 'survives')]
+      {'gate': 654, 'op': 'xor', 'other': 'x5(key1.bit2)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+
+[h3_lift_3_3_1_i0] i=2 t=0 t'=3: N(S3)=633 N(S3|t'=0)=632 loss=1 Masked=None
+  max block outputs: bit0=g1310 nontriv=False dep_t'=True after_nontriv=False; bit1=g1313 nontriv=True dep_t'=True after_nontriv=True; bit2=g1316 nontriv=True dep_t'=True after_nontriv=True
+  direct readers of t' (gate, op, in1, in2, nontrivial-in-S3): [(2, 'and', 'x3(key1.bit0)', 'x0(key0.bit0)', False), (651, 'xor', 'x3(key1.bit0)', 'x1(key0.bit1)', True)]
+  mask g651 = xor(t', x1(key0.bit1)) partner_trivial=True g@t'=0: trivial  both_earliest_survive=False  earliest2=[(652, 'survives')]
+      {'gate': 652, 'op': 'xor', 'other': 'x4(key1.bit1)', 'other_dep_tp': False, 'other_trivial': True, 'before_trivial': False, 'before_dep_tp': True, 'after_trivial': False, 'collides': False, 'status': 'survives', 'same_class_as_earlier_consumer': False} 
+
+=== SUMMARY (name, kind, #loss1 instances, #masks with both earliest consumers surviving, #xor masks)
+('isolated_example_xor', 'base', 2, 2, 2)
+('isolated_example_xor+extraAND@g2', 'pad', 0, 0, 0)
+('isolated_example_xor+extraXOR@g2', 'pad', 0, 0, 0)
+('isolated_example_xor+dupCons@g2', 'pad', 2, 2, 2)
+('isolated_example_and', 'base', 2, 0, 0)
+('h4_iso', 'base', 2, 0, 0)
+('h4_iso_xor', 'base', 2, 0, 2)
+('h4_iso_xor+extraAND@g71', 'pad', 0, 0, 0)
+('h4_iso_xor+extraXOR@g71', 'pad', 2, 0, 2)
+('h4_iso_xor+dupCons@g71', 'pad', 2, 0, 2)
+('machine_sort_3_2', 'base', 0, 0, 0)
+('machine_sort_3_3', 'base', 0, 0, 0)
+('hls_3_2_all_s22', 'base', 0, 0, 0)
+('hls_3_3_all_s25', 'base', 0, 0, 0)
+('hls_3_3_all_s26', 'base', 0, 0, 0)
+('hls_3_3_all_s27', 'base', 0, 0, 0)
+('h3_lift_3_3_1_i0', 'base', 4, 0, 4)
