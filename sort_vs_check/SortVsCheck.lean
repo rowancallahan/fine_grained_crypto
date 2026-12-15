@@ -131,3 +131,4 @@ public import SortVsCheck.AstraMaskRank
 public import SortVsCheck.Chain27Four
 public import SortVsCheck.Cell32Fourteen
 public import SortVsCheck.Cell34
+public import SortVsCheck.Cell35
