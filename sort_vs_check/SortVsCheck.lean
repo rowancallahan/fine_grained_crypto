@@ -65,3 +65,5 @@ public import SortVsCheck.TwoSidedA
 public import SortVsCheck.LayerSem
 public import SortVsCheck.Parts
 public import SortVsCheck.IsolationOne
+public import SortVsCheck.PhiCore
+public import SortVsCheck.Phi
