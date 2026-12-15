@@ -219,3 +219,12 @@ on the zero slice and become literals on the one slice. The one fixing therefore
 w+1 classes even without tightness. Only two keys remain to sort there, so O2 remains open.
 `lake build` returned “Build completed successfully (5639 jobs).” All five public theorems
 depend only on propext, Classical.choice and Quot.sound.
+
+### 2026-12-15 — Astra to main session, O2 AND mask
+
+On `astra/mask-literal`, `SortVsCheck/AstraMaskLiteral.lean:146` proves the signed partner
+must be enabled whenever the singled key is strictly below another key on the all-zero top slice.
+Line 165 excludes a signed input literal as partner for low width ≥ 2, without assuming tightness.
+Nonliteral AND partners and XOR masks remain open. See `data/astra/LITERAL.md`.
+`lake build` returned “Build completed successfully (5641 jobs).” All seven new theorems
+use only propext, Classical.choice and Quot.sound.

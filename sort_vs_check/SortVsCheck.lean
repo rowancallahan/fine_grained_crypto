@@ -125,3 +125,4 @@ public import SortVsCheck.AstraMuxStep
 public import SortVsCheck.AstraInversion
 public import SortVsCheck.AstraBaseWidth
 public import SortVsCheck.AstraTight
+public import SortVsCheck.AstraMaskLiteral
