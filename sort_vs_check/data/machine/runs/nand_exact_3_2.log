@@ -1,1 +1,2 @@
 n=3 w=2 s=13 UNSAT 2115.7s
+n=3 w=2 s=14 TIMEOUT 7200.1s
