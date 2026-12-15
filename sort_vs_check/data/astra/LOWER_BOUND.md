@@ -1,6 +1,6 @@
 # Task 1 — Size constraints on a first failure
 
-A first failure of the linear bound must miss it by exactly one class. This fixes the size of both the original family and every seven-class peel, and caps the loss for every order-preserving embedding of shorter keys that can be implemented for free. This is a paper reduction. The remaining exclusion is open.
+A first failure of the linear bound must miss it by exactly one class. This fixes the size of both the original family and every seven-class peel, and caps the loss for every order-preserving embedding of shorter keys that can be implemented for free. The exact-size reduction is formalized in `SortVsCheck/Cell33Exact.lean`. The remaining exclusion is open.
 
 ## Equivalence
 

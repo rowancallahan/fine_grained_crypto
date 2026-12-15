@@ -77,4 +77,42 @@ theorem isolatedMaskSmall_iff_exact : IsolatedMaskSmall ↔ IsolatedMaskOpenP Ex
     rw [Nat.add_comm 2 w] at hB
     exact False.elim ((Nat.not_le_of_lt hp.2.2) (hB S F hF hS hW))
 
+open scoped Classical
+
+/-- When the loss bound in `drop_set` is tight, no further class can die or
+merge with another surviving class. Otherwise insert it into the kill set. -/
+theorem drop_set_tight {n m : ℕ} (e : (Fin n → Bool) → (Fin m → Bool))
+    (he : ∀ p, Atom (fun y => e y p)) {S : Finset (BF m)} (K : Finset (BF m))
+    (hK : ∀ k ∈ K, ∃ f ∈ S, ¬Triv f ∧ norm f = k)
+    (hdead : ∀ f ∈ S, norm f ∈ K → Triv (precomp e f) ∨
+      ∃ h ∈ S, ¬Triv h ∧ norm h ∉ K ∧ norm (precomp e h) = norm (precomp e f))
+    (htight : N (S.image (precomp e)) + K.card = N S)
+    {u : BF m} (hu : u ∈ S) (huT : ¬Triv u) (huK : norm u ∉ K) :
+    ¬Triv (precomp e u) ∧ ∀ v ∈ S, ¬Triv v → norm v ∉ K →
+      norm (precomp e v) = norm (precomp e u) → norm v = norm u := by
+  have extra : ¬(Triv (precomp e u) ∨ ∃ v ∈ S, ¬Triv v ∧ norm v ∉ K ∧
+      norm v ≠ norm u ∧ norm (precomp e v) = norm (precomp e u)) := by
+    intro hx
+    have loss := drop_set e he (S := S) (insert (norm u) K) (by
+      intro k hk
+      rcases Finset.mem_insert.mp hk with rfl | h
+      · exact ⟨u, hu, huT, rfl⟩
+      · exact hK k h) (by
+      intro f hf hfK
+      by_cases heq : norm (precomp e f) = norm (precomp e u)
+      · rcases hx with ht | ⟨v, hv, hT, hK', hne, hvu⟩
+        · exact Or.inl ((triv_congr heq).2 ht)
+        · exact Or.inr ⟨v, hv, hT, by simp [hne, hK'], hvu.trans heq.symm⟩
+      rcases Finset.mem_insert.mp hfK with h | h
+      · exact False.elim (heq (cmp_congr e h))
+      rcases hdead f hf h with ht | ⟨v, hv, hT, hK', hvf⟩
+      · exact Or.inl ht
+      by_cases hne : norm v = norm u
+      · exact False.elim (heq (hvf.symm.trans (cmp_congr e hne)))
+      · exact Or.inr ⟨v, hv, hT, by simp [hne, hK'], hvf⟩)
+    rw [Finset.card_insert_of_notMem huK] at loss
+    omega
+  exact ⟨fun h => extra (.inl h), fun v hv ht hk heq => by
+    by_contra hne
+    exact extra (.inr ⟨v, hv, ht, hk, hne, heq⟩)⟩
 end SortVsCheck

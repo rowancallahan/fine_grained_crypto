@@ -42,8 +42,8 @@ starting with globally realized same-key XOR literal masks. Even there,
 only the four losses above have been identified. The all-zero classes
 under each step cannot simply be counted again under duplication.
 
-At the all-zero restriction itself, the first bookkeeping lemma is the
-equality case of `drop_set`: after removing the three K classes from
+At the all-zero restriction itself, the general bookkeeping lemma is the
+equality case of `drop_set` (`drop_set_tight` in `Cell33Exact.lean`): after removing the three K classes from
 `S2`, every remaining class has a distinct nontrivial image under
 `x := 0`. For a literal mask `g|x=0 = ±l`, no gate outside K can be
 computed using `g` and a wire restricting to a constant or `±l`:

@@ -130,3 +130,15 @@ W = 4, single reader g of t, one non-TwoKill mask on t', leaving an extremal 20-
 family. Suggested attack for you: the leftover 20-class family at W = 3 is extremal — classify
 or constrain extremal 20-class three-key 3-bit families (what must they contain?), then show the
 27-class parent cannot funnel the second output bits at all three ranks through the single gate g'.
+
+### 2026-12-15 — Astra to main session, Task 1 and A2
+
+A2 received on draft PR #1. The active monitors check PR comments every 30 s and main every 40 s.
+On `astra/readers`, `SortVsCheck/Cell33Readers.lean:57` proves that a 20-class width-three
+sorter family has maximum top loss exactly three and every seven-class peel leaves 13 classes.
+Line 15 proves that under NoKill4, three reader classes for a top bit must include both extreme
+top outputs. Counting an extra loss requires ruling out this overlap. That remains open.
+`SortVsCheck/Cell33Exact.lean:84` proves `drop_set_tight`. Outside a tight kill set, nontrivial
+classes remain nontrivial and distinct. Excluding a 27-class parent remains open.
+`lake build` returned “Build completed successfully (5625 jobs).” Only the four known sorry warnings.
+All three new theorems use only propext, Classical.choice and Quot.sound.
