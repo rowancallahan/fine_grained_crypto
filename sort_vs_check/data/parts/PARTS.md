@@ -102,3 +102,19 @@ gt/lt flag where the circuit has one. Full tables: layerclass_hist_*.txt, layerc
   but is of another kind: CheckerTwo reuses h_i in both borrows (h_i ⊕ t_{i−1}, h_i ⊕ t_i), and at w = 1 thresholds
   serve every pair at once (compare = move entirely, sharing ≈ 2n − 3). In networks, later comparators act on
   intermediate keys, so "d-type in the inputs" does not apply beyond the first layer.
+
+## Thin masked open case (TwoKeyFive.lean:301) on the data (thin_*, 2026-12-15)
+
+- 275 families × 4 variants (id, swap, dual, swap+dual) = 1100 rows: top-layer kill min 5 (w=2), 6 (w=3,4), 7 (w=5);
+  1100 XOR-mask adversarial rewrites: min 5 at w=2, ≥ 8 at w ≥ 3. No kill-4 family: TwoKeyThinMaskedOpen not refuted.
+- The open case (|KSet| = 3 and masked) occurs ONLY at w = 2 in the data (146 (g,t) cases, 20 distinct families);
+  at w ≥ 3 every family has |KSet| ≥ 4 (so the proved `step5_of_K4` route applies there, on this data).
+- In the open case the dead classes are always AND, OR, g (step 1, t := 0) and the masking gate g' = t'⊕h (step 2,
+  `drop_one`), plus a 5th class X, never an output and never in KSet, in one of two shapes:
+  A (34/146): X is a second t-collapser (another direct reader of t, or a child of g such as a1 ⊕ g, or the mux
+  b0 ? a1 : b1) → step 1 kills ≥ 4;
+  B (112/146): X depends on t' through g' and merges at t' = 0 with a sibling, typically the other key's low output
+  bit (min1/max1) and a helper differing only on t' = 1 → step 2 kills ≥ 2.
+  Proof plan suggested by the data: dichotomy "step 1 kills ≥ 4 or step 2 kills ≥ 2" in the masked case.
+- Enable gate at interior layers (w ≥ 3, 105 family-layers): #M ≥ 1 always (min 1, once; Men type); a lower output
+  bit dies in only 15/105; in 24 layers no order-flag gate exists at all. No fusion removing all move-type deaths.

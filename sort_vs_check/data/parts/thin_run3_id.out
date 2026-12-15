@@ -1,0 +1,116 @@
+## 0 /theory/hunts2/w2_z0_B5_XQM_s10.json#0 id t=b0 kill 5 g' typ xor
+     MERGE->a1 + a1*b1 [('indep', 'a1 + a1*b1'), ("g'", 'a1 + a1*b1 + a0')]
+     MERGE->b1 + a1 + a1*b1 [('-', 'b1 + a1 + a1*b1 + a0*b1 + a0*a1'), ('-', 'b1 + a1 + a1*b1 + a0*b1 + a0*a1*b1')]
+## 4 theory/hunts2/w2_h1_B3_XPQM_s10.json#0 id t=b0 kill 5 g' typ xor
+     DEAD->triv [("g'", 'b1 + a0')]
+     MERGE->b1 + a1 + a1*b1 [('-', 'b1 + a1 + a1*b1 + a0 + a0*a1'), ('-', 'b1 + a1 + a1*b1 + a0*b1 + a0*a1*b1')]
+## 5 theory/hunts2/w2_h1_B3_XPQM_s10.json#0 id t=a0 kill 5 g' typ xor
+     DEAD->triv [("g'", 'b0 + a1')]
+     MERGE->b1 + a1 + a1*b1 [('-', 'b1 + b0 + b0*b1 + a1 + a1*b1'), ('-', 'b1 + a1 + a1*b1 + a1*b0 + a1*b0*b1')]
+## 12 /theory/hunts2/w2_h1_B3_XQM_s12.json#0 id t=a0 kill 8 g' typ xor
+     MERGE->a1*b1 [('indep', 'a1*b1'), ('-', 'a1*b1 + a1*b0 + a1*b0*b1')]
+     MERGE->b1 + a1*b1 [('indep', 'b1 + a1*b1'), ('-', 'b1 + b0*b1 + a1*b1 + a1*b0*b1')]
+     DEAD->triv [("g'", 'b0 + a1')]
+     MERGE->b1 + a1 [('indep', 'b1 + a1'), ('-', 'b1 + a1 + a1*b0 + a1*b0*b1')]
+     MERGE->b1 + a1 + a1*b1 [('-', 'b1 + b0 + b0*b1 + a1 + a1*b1 + a1*b0*b1'), ('-', 'b1 + a1 + a1*b1 + a1*b0 + a1*b0*b1')]
+## 13 /theory/hunts2/w2_h1_B3_XQM_s12.json#0 id t=b0 kill 8 g' typ xor
+     MERGE->a1*b1 [('indep', 'a1*b1'), ('-', 'a1*b1 + a0*b1 + a0*a1*b1')]
+     MERGE->b1 + a1*b1 [('indep', 'b1 + a1*b1'), ("g'", 'b1 + a1*b1 + a0'), ('-', 'b1 + a1*b1 + a0 + a0*a1')]
+     MERGE->b1 + a1 [('indep', 'b1 + a1'), ('-', 'b1 + a1 + a0*b1 + a0*a1*b1')]
+     MERGE->b1 + a1 + a1*b1 [('-', 'b1 + a1 + a1*b1 + a0 + a0*a1'), ('-', 'b1 + a1 + a1*b1 + a0*b1 + a0*a1*b1')]
+## 20 /theory/hunts2/w2_h1_B3_XQM_s10.json#0 id t=b0 kill 6 g' typ xor
+     MERGE->b1 + a1 + a1*b1 [('indep', 'b1 + a1 + a1*b1'), ('-', 'b1 + a1 + a1*b1 + a0*b1 + a0*a1*b1')]
+     DEAD->triv [("g'", 'b1 + a0'), ('-', 'a0*b1 + a0*a1*b1')]
+## 21 /theory/hunts2/w2_h1_B3_XQM_s10.json#0 id t=a0 kill 6 g' typ xor
+     DEAD->triv [("g'", 'b1 + b0'), ('-', 'a1*b0 + a1*b0*b1')]
+     MERGE->b1 + a1 + a1*b1 [('indep', 'b1 + a1 + a1*b1'), ('-', 'b1 + a1 + a1*b1 + a1*b0 + a1*b0*b1')]
+## 28 /theory/hunts2/w2_h1_B3_XQM_s11.json#0 id t=a0 kill 7 g' typ xor
+     MERGE->b1 + a1 + a1*b1 [('indep', 'b1 + a1 + a1*b1'), ('-', 'b1 + a1 + a1*b1 + a1*b0 + a1*b0*b1')]
+     DEAD->triv [("g'", 'b0 + a1'), ('-', 'a1*b0 + a1*b0*b1')]
+     MERGE->a1*b1 [('indep', 'a1*b1'), ('-', 'a1*b1 + a1*b0 + a1*b0*b1')]
+## 29 /theory/hunts2/w2_h1_B3_XQM_s11.json#0 id t=b0 kill 7 g' typ xor
+     MERGE->b1 + a1 + a1*b1 [('indep', 'b1 + a1 + a1*b1'), ('-', 'b1 + a1 + a1*b1 + a0*b1 + a0*a1*b1')]
+     DEAD->triv [("g'", 'b1 + a0'), ('-', 'a0*b1 + a0*a1*b1')]
+     MERGE->a1*b1 [('indep', 'a1*b1'), ('-', 'a1*b1 + a0*b1 + a0*a1*b1')]
+## 36 heory/hunts2/w2_z0_B5_XPQaU_s10.json#0 id t=b0 kill 5 g' typ xor
+     MERGE->a1 + a1*b1 [('indep', 'a1 + a1*b1'), ("g'", 'a1 + a1*b1 + a0')]
+## 37 heory/hunts2/w2_z0_B5_XPQaU_s10.json#0 id t=b0 kill 5 g' typ xor
+     MERGE->a1 + a1*b1 [('indep', 'a1 + a1*b1'), ("g'", 'a1 + a1*b1 + a0')]
+## 46 /theory/hunts2/w2_h1_B3_XPQ_s10.json#0 id t=a0 kill 6 g' typ xor
+     MERGE->b1 + a1 + a1*b1 [('indep', 'b1 + a1 + a1*b1'), ('-', 'b1 + a1 + a1*b1 + a1*b0 + a1*b0*b1')]
+     DEAD->triv [("g'", 'b1 + b0'), ('-', 'a1*b0 + a1*b0*b1')]
+## 47 /theory/hunts2/w2_h1_B3_XPQ_s10.json#0 id t=b0 kill 6 g' typ xor
+     DEAD->triv [("g'", 'a1 + a0'), ('-', 'a0*b1 + a0*a1*b1')]
+     MERGE->b1 + a1 + a1*b1 [('indep', 'b1 + a1 + a1*b1'), ('-', 'b1 + a1 + a1*b1 + a0*b1 + a0*a1*b1')]
+## 56 /theory/hunts2/w2_z0_B5_XPQ_s10.json#0 id t=a0 kill 5 g' typ and
+     MERGE->b1 + a1 [('indep', 'b1 + a1'), ("g'", 'b1 + b0*b1 + a1 + a1*b0')]
+     DEAD->triv [('-', 'b1 + b0*b1 + a1*b0')]
+## 57 /theory/hunts2/w2_z0_B5_XPQ_s10.json#0 id t=b0 kill 5 g' typ xor
+     DEAD->triv [("g'", 'a1 + a0')]
+## 58 /theory/hunts2/w2_z0_B5_XPQ_s10.json#0 id t=b0 kill 5 g' typ xor
+     DEAD->triv [("g'", 'a1 + a0')]
+## 66 theory/hunts2/w2_h1_B3_XPQM_s11.json#0 id t=a0 kill 7 g' typ xor
+     MERGE->a1*b1 [('indep', 'a1*b1'), ('-', 'a1*b1 + a1*b0 + a1*b0*b1')]
+     MERGE->b1 + a1 [('indep', 'b1 + a1'), ('-', 'b1 + a1 + a1*b0 + a1*b0*b1')]
+     DEAD->triv [("g'", 'b0 + a1'), ('-', 'a1*b0 + a1*b0*b1')]
+## 67 theory/hunts2/w2_h1_B3_XPQM_s11.json#0 id t=b0 kill 7 g' typ xor
+     MERGE->a1*b1 [('indep', 'a1*b1'), ('-', 'a1*b1 + a0*b1 + a0*a1*b1')]
+     MERGE->b1 + a1 [('indep', 'b1 + a1'), ('-', 'b1 + a1 + a0*b1 + a0*a1*b1')]
+     DEAD->triv [("g'", 'b1 + a0'), ('-', 'a0*b1 + a0*a1*b1')]
+## 74 y/theory/hunts2/w2_h1_B3_XQ_s10.json#0 id t=a0 kill 6 g' typ xor
+     MERGE->b1 + a1 + a1*b1 [('indep', 'b1 + a1 + a1*b1'), ('-', 'b1 + a1 + a1*b1 + a1*b0 + a1*b0*b1')]
+     DEAD->triv [("g'", 'b0 + a1'), ('-', 'a1*b0 + a1*b0*b1')]
+## 75 y/theory/hunts2/w2_h1_B3_XQ_s10.json#0 id t=b0 kill 6 g' typ xor
+     MERGE->b1 + a1 + a1*b1 [('indep', 'b1 + a1 + a1*b1'), ('-', 'b1 + a1 + a1*b1 + a0*b1 + a0*a1*b1')]
+     DEAD->triv [("g'", 'a1 + a0'), ('-', 'a0*b1 + a0*a1*b1')]
+## 82 theory/hunts2/w2_h1_B3_XPQM_s12.json#0 id t=a0 kill 8 g' typ xor
+     DEAD->triv [("g'", 'b0 + a1'), ('-', 'b0 + a1 + a1*b0')]
+     MERGE->b1 + a1 + a1*b1 [('-', 'b1 + b0 + b0*b1 + a1 + a1*b1'), ('-', 'b1 + b0*b1 + a1 + a1*b1 + a1*b0'), ('-', 'b1 + a1 + a1*b1 + a1*b0 + a1*b0*b1')]
+     MERGE->b1 + a1*b1 [('-', 'b1 + b0 + b0*b1 + a1*b1'), ('indep', 'b1 + a1*b1')]
+## 83 theory/hunts2/w2_h1_B3_XPQM_s12.json#0 id t=b0 kill 8 g' typ xor
+     DEAD->triv [("g'", 'a1 + a0'), ('-', 'a1 + a0 + a0*a1')]
+     MERGE->b1 + a1 + a1*b1 [('-', 'b1 + a1 + a1*b1 + a0 + a0*b1'), ('-', 'b1 + a1 + a1*b1 + a0*b1 + a0*a1'), ('-', 'b1 + a1 + a1*b1 + a0*b1 + a0*a1*b1')]
+     MERGE->b1 + a1*b1 [('-', 'b1 + a1*b1 + a0 + a0*b1'), ('-', 'b1 + a1*b1 + a0*b1 + a0*a1')]
+## 90 /theory/hunts2/w2_h1_B3_XPQ_s12.json#0 id t=b0 kill 7 g' typ xor
+     MERGE->a1 + a1*b1 [('indep', 'a1 + a1*b1'), ("g'", 'a1 + a1*b1 + a0'), ('-', 'a1 + a1*b1 + a0 + a0*a1 + a0*a1*b1')]
+     DEAD->triv [('-', 'a0 + a0*a1 + a0*a1*b1'), ('-', 'b1 + a0 + a0*a1 + a0*a1*b1')]
+## 91 /theory/hunts2/w2_h1_B3_XPQ_s12.json#0 id t=a0 kill 7 g' typ xor
+     MERGE->a1 + a1*b1 [('indep', 'a1 + a1*b1'), ("g'", 'b0 + a1 + a1*b1'), ('-', 'b0 + a1 + a1*b1 + a1*b0 + a1*b0*b1')]
+     DEAD->triv [('-', 'a1*b0 + a1*b0*b1'), ('-', 'b1 + a1*b0 + a1*b0*b1')]
+## 98 y/theory/hunts2/w2_h1_B3_XQ_s12.json#0 id t=a0 kill 7 g' typ xor
+     MERGE->b1 + a1*b1 [('indep', 'b1 + a1*b1'), ("g'", 'b1 + b0 + a1*b1'), ('-', 'b1 + b0 + a1*b1 + a1*b0')]
+     MERGE->a1*b1 [('-', 'b0 + a1*b1'), ('-', 'a1*b1 + a1*b0 + a1*b0*b1')]
+     DEAD->triv [('-', 'b1 + a1*b0')]
+## 99 y/theory/hunts2/w2_h1_B3_XQ_s12.json#0 id t=b0 kill 7 g' typ xor
+     MERGE->b1 + a1*b1 [('indep', 'b1 + a1*b1'), ('-', 'b1 + a1*b1 + a0*b1 + a0*a1*b1')]
+     DEAD->triv [("g'", 'a1 + a0'), ('-', 'b1 + a0*b1 + a0*a1*b1')]
+     MERGE->a1*b1 [('indep', 'a1*b1'), ('-', 'a1*b1 + a0*b1 + a0*a1*b1')]
+## 106 y/theory/hunts2/w2_h1_B3_XQ_s11.json#0 id t=b0 kill 6 g' typ xor
+     MERGE->b1 + a1 [('indep', 'b1 + a1'), ('-', 'b1 + a1 + a0*b1 + a0*a1*b1')]
+     DEAD->triv [("g'", 'b1 + a0')]
+     MERGE->a1*b1 [('indep', 'a1*b1'), ('-', 'a1*b1 + a0*b1 + a0*a1*b1')]
+## 107 y/theory/hunts2/w2_h1_B3_XQ_s11.json#0 id t=a0 kill 6 g' typ xor
+     DEAD->triv [("g'", 'b0 + a1')]
+     MERGE->b1 + a1 [('indep', 'b1 + a1'), ('-', 'b1 + a1 + a1*b0 + a1*b0*b1')]
+     MERGE->a1*b1 [('indep', 'a1*b1'), ('-', 'a1*b1 + a1*b0 + a1*b0*b1')]
+## 114 y/theory/hunts2/w2_z0_B5_XQ_s10.json#0 id t=a0 kill 5 g' typ and
+     MERGE->a1 + a1*b1 [('indep', 'a1 + a1*b1'), ("g'", 'a1 + a1*b1 + a1*b0 + a1*b0*b1')]
+## 116 theory/hunts2/w2_z0_B5_XPQM_s10.json#0 id t=a0 kill 5 g' typ xor
+     DEAD->triv [("g'", 'b1 + b0')]
+     MERGE->a1*b1 [('-', 'a1*b1 + a1*b0'), ('-', 'a1*b1 + a1*b0 + a1*b0*b1')]
+## 117 theory/hunts2/w2_z0_B5_XPQM_s10.json#0 id t=b0 kill 5 g' typ xor
+     DEAD->triv [("g'", 'a1 + a0')]
+     MERGE->a1*b1 [('-', 'a1*b1 + a0*b1'), ('-', 'a1*b1 + a0*b1 + a0*a1*b1')]
+## 126 /theory/hunts2/w2_h1_B3_XPQ_s11.json#0 id t=b0 kill 7 g' typ xor
+     DEAD->triv [("g'", 'a1 + a0'), ('-', 'a0 + a0*a1'), ('-', 'a0*b1 + a0*a1*b1')]
+     MERGE->a1*b1 [('indep', 'a1*b1'), ('-', 'a1*b1 + a0*b1 + a0*a1*b1')]
+## 127 /theory/hunts2/w2_h1_B3_XPQ_s11.json#0 id t=a0 kill 7 g' typ xor
+     DEAD->triv [("g'", 'b0 + a1'), ('-', 'a1*b0'), ('-', 'a1*b0 + a1*b0*b1')]
+     MERGE->a1*b1 [('indep', 'a1*b1'), ('-', 'a1*b1 + a1*b0 + a1*b0*b1')]
+## 134 file:experiments/circs_2_2_9.json#7 id t=a0 kill 6 g' typ and
+     MERGE->b1 + a1 [('indep', 'b1 + a1'), ("g'", 'b1 + b0*b1 + a1 + a1*b0')]
+## 135 file:experiments/circs_2_2_9.json#7 id t=b0 kill 6 g' typ and
+     MERGE->b1 + a1 [('indep', 'b1 + a1'), ("g'", 'b1 + a1 + a0*b1 + a0*a1')]
+     DEAD->triv [('-', 'a0*b1 + a0*a1'), ('-', 'b1 + a0*b1 + a0*a1')]
+## 136 file:experiments/circs_2_2_9.json#7 id t=a0 kill 6 g' typ and
+     MERGE->b1 + a1 [('indep', 'b1 + a1'), ("g'", 'b1 + b0*b1 + a1 + a1*b0')]
