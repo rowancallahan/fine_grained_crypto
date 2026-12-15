@@ -1,0 +1,8 @@
+n=2 w=2 jobs=cmp01+sort inputs=4 rows=16 nontrivial target classes=5
+ G=5 UNSAT 0.0s
+ G=6 UNSAT 0.0s
+ G=7 UNSAT 0.2s
+ G=8 UNSAT 1.7s
+ G=9 UNSAT 37.3s
+ G=10 SAT 8.4s
+RESULT 10

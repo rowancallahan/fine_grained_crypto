@@ -1,0 +1,5 @@
+n=2 w=3 jobs=move inputs=7 rows=64 nontrivial target classes=6
+ G=6 UNSAT 0.2s
+ G=7 UNSAT 0.5s
+ G=8 UNSAT 2.1s
+ G=9 UNSAT 43.2s
