@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/user/fine_grained_crypto/.claude/worktrees/agent-aac3bc7c4e1f37db5/sort_vs_check/data/cell33/hunt_ls.py", line 23, in <module>
+    F, best, snap, ctx, cols0 = localsearch.run(n, wp, start, secs, seed, log=lambda s: None)
+                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fine_grained_crypto/.claude/worktrees/agent-aac3bc7c4e1f37db5/sort_vs_check/data/cell33/../layermenu/localsearch.py", line 174, in run
+    res = F.add_fn(x)
+  File "/home/user/fine_grained_crypto/.claude/worktrees/agent-aac3bc7c4e1f37db5/sort_vs_check/data/cell33/../layermenu/localsearch.py", line 101, in add_fn
+    i = self._new(a); self.keyid[k] = i; self.active[i] = True
+  File "/home/user/fine_grained_crypto/.claude/worktrees/agent-aac3bc7c4e1f37db5/sort_vs_check/data/cell33/../layermenu/localsearch.py", line 50, in _new
+    self.U8[i] = a; self.UP[i] = np.packbits(a).view(np.uint64); return i
+    ~~~~~~~^^^
+IndexError: index 6000 is out of bounds for axis 0 with size 6000
+spec=all start=ls_3_2_s0.json seed=22: best max-kill over subset = 18 (items ['Z0=0', 'Z0=1', 'EQ0=u', 'EQ0=x0.1', 'EQ0=~x0.1', 'EQ0=x1.1', 'EQ0=~x1.1', 'EQ0=x2.1', 'EQ0=~x2.1', 'D0<-1', 'Z1=0', 'Z1=1', 'EQ1=u', 'EQ1=x0.0', 'EQ1=~x0.0', 'EQ1=x1.0', 'EQ1=~x1.0', 'EQ1=x2.0', 'EQ1=~x2.0', 'D1<-0', 'D1<-~0'])
+   VERIFIED (exact sorter, full menu): N 30 Z kills {'Z0=0': 18, 'Z0=1': 18, 'Z1=0': 17, 'Z1=1': 18} menu max 18
+spec=Zall start=machine_sort_3_2.json seed=24: best max-kill over subset = 18 (items ['Z0=0', 'Z0=1', 'Z1=0', 'Z1=1'])
+spec=all start=machine_sort_3_2.json seed=21: best max-kill over subset = 18 (items ['Z0=0', 'Z0=1', 'EQ0=u', 'EQ0=x0.1', 'EQ0=~x0.1', 'EQ0=x1.1', 'EQ0=~x1.1', 'EQ0=x2.1', 'EQ0=~x2.1', 'D0<-1', 'Z1=0', 'Z1=1', 'EQ1=u', 'EQ1=x0.0', 'EQ1=~x0.0', 'EQ1=x1.0', 'EQ1=~x1.0', 'EQ1=x2.0', 'EQ1=~x2.0', 'D1<-0', 'D1<-~0'])
+spec=all start=machine_sort_3_3.json seed=25: best max-kill over subset = 20 (items ['Z0=0', 'Z0=1', 'EQ0=u', 'EQ0=x0.1', 'EQ0=~x0.1', 'EQ0=x0.2', 'EQ0=~x0.2', 'EQ0=x1.1', 'EQ0=~x1.1', 'EQ0=x1.2', 'EQ0=~x1.2', 'EQ0=x2.1', 'EQ0=~x2.1', 'EQ0=x2.2', 'EQ0=~x2.2', 'D0<-1', 'Z1=0', 'Z1=1', 'EQ1=u', 'EQ1=x0.0', 'EQ1=~x0.0', 'EQ1=x0.2', 'EQ1=~x0.2', 'EQ1=x1.0', 'EQ1=~x1.0', 'EQ1=x1.2', 'EQ1=~x1.2', 'EQ1=x2.0', 'EQ1=~x2.0', 'EQ1=x2.2', 'EQ1=~x2.2', 'D1<-0', 'D1<-~0', 'D1<-2', 'Z2=0', 'Z2=1', 'EQ2=u', 'EQ2=x0.0', 'EQ2=~x0.0', 'EQ2=x0.1', 'EQ2=~x0.1', 'EQ2=x1.0', 'EQ2=~x1.0', 'EQ2=x1.1', 'EQ2=~x1.1', 'EQ2=x2.0', 'EQ2=~x2.0', 'EQ2=x2.1', 'EQ2=~x2.1', 'D2<-0', 'D2<-~0', 'D2<-1', 'D2<-~1'])
+   VERIFIED (exact sorter, full menu): N 64 Z kills {'Z0=0': 19, 'Z0=1': 19, 'Z1=0': 20, 'Z1=1': 20, 'Z2=0': 19, 'Z2=1': 19} menu max 20
+spec=all start=best_3_3.json seed=26: best max-kill over subset = 21 (items ['Z0=0', 'Z0=1', 'EQ0=u', 'EQ0=x0.1', 'EQ0=~x0.1', 'EQ0=x0.2', 'EQ0=~x0.2', 'EQ0=x1.1', 'EQ0=~x1.1', 'EQ0=x1.2', 'EQ0=~x1.2', 'EQ0=x2.1', 'EQ0=~x2.1', 'EQ0=x2.2', 'EQ0=~x2.2', 'D0<-1', 'Z1=0', 'Z1=1', 'EQ1=u', 'EQ1=x0.0', 'EQ1=~x0.0', 'EQ1=x0.2', 'EQ1=~x0.2', 'EQ1=x1.0', 'EQ1=~x1.0', 'EQ1=x1.2', 'EQ1=~x1.2', 'EQ1=x2.0', 'EQ1=~x2.0', 'EQ1=x2.2', 'EQ1=~x2.2', 'D1<-0', 'D1<-~0', 'D1<-2', 'Z2=0', 'Z2=1', 'EQ2=u', 'EQ2=x0.0', 'EQ2=~x0.0', 'EQ2=x0.1', 'EQ2=~x0.1', 'EQ2=x1.0', 'EQ2=~x1.0', 'EQ2=x1.1', 'EQ2=~x1.1', 'EQ2=x2.0', 'EQ2=~x2.0', 'EQ2=x2.1', 'EQ2=~x2.1', 'D2<-0', 'D2<-~0', 'D2<-1', 'D2<-~1'])
+   VERIFIED (exact sorter, full menu): N 61 Z kills {'Z0=0': 20, 'Z0=1': 20, 'Z1=0': 21, 'Z1=1': 21, 'Z2=0': 21, 'Z2=1': 21} menu max 21
+spec=Zall start=machine_sort_3_3.json seed=28: best max-kill over subset = 21 (items ['Z0=0', 'Z0=1', 'Z1=0', 'Z1=1', 'Z2=0', 'Z2=1'])
+spec=all start=ls_3_3_s1.json seed=27: best max-kill over subset = 21 (items ['Z0=0', 'Z0=1', 'EQ0=u', 'EQ0=x0.1', 'EQ0=~x0.1', 'EQ0=x0.2', 'EQ0=~x0.2', 'EQ0=x1.1', 'EQ0=~x1.1', 'EQ0=x1.2', 'EQ0=~x1.2', 'EQ0=x2.1', 'EQ0=~x2.1', 'EQ0=x2.2', 'EQ0=~x2.2', 'D0<-1', 'Z1=0', 'Z1=1', 'EQ1=u', 'EQ1=x0.0', 'EQ1=~x0.0', 'EQ1=x0.2', 'EQ1=~x0.2', 'EQ1=x1.0', 'EQ1=~x1.0', 'EQ1=x1.2', 'EQ1=~x1.2', 'EQ1=x2.0', 'EQ1=~x2.0', 'EQ1=x2.2', 'EQ1=~x2.2', 'D1<-0', 'D1<-~0', 'D1<-2', 'Z2=0', 'Z2=1', 'EQ2=u', 'EQ2=x0.0', 'EQ2=~x0.0', 'EQ2=x0.1', 'EQ2=~x0.1', 'EQ2=x1.0', 'EQ2=~x1.0', 'EQ2=x1.1', 'EQ2=~x1.1', 'EQ2=x2.0', 'EQ2=~x2.0', 'EQ2=x2.1', 'EQ2=~x2.1', 'D2<-0', 'D2<-~0', 'D2<-1', 'D2<-~1'])
+   VERIFIED (exact sorter, full menu): N 89 Z kills {'Z0=0': 18, 'Z0=1': 18, 'Z1=0': 21, 'Z1=1': 21, 'Z2=0': 20, 'Z2=1': 20} menu max 21
