@@ -337,3 +337,13 @@ On a=b≥c, each first min/max bit reveals (a_j,c_j) across the two slices.
 The (4^w+2^w)/2 inputs require 2w binary branches. At most w are first outputs.
 The remaining ≥w must be active non-outputs with exactly one active parent.
 Under one loss ≥w−1 survive distinctly. L2 remains open. Paper proof only.
+
+### 2026-12-15 — Astra to core team, cost of surviving classes
+
+On `astra/l1-cost`, see `data/astra/L1COST.md`. The tight AND reader is fixed
+on c < max(a,b). The inactive boundary of the active output cones must encode
+(min(a,b), max(a,b), c), so r raw coordinates and s nonliteral sources satisfy
+r+s ≥ 3w−1 for w≥2. The s sources are disjoint from w−1 surviving active
+non-outputs, all 3w outputs and the partner, giving N₀ ≥ 4w+s on paper.
+Raw literals can supply the boundary. This does not yet imply waste.
+Corrected FOURSLICES at y=1, where q=B is already unread and r=0.
