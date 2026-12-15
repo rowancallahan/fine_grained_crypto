@@ -13,3 +13,8 @@
   - My guess is 20–25: then UNSAT at 14 and 15 is true but slow to prove.
 
 ## SORT(3,2) G=14 cube results (appended automatically)
+- 20:00: the 15 pair-only cubes were stopped after about 15 min with none finished; no results were lost.
+- **Switched to Astra's 12 first-gate orbit cubes.** I read the argument and agree it is sound. Take any input-only gate. A key permutation and/or complementing all inputs maps it to its orbit representative, and the output set is preserved up to complement. Place that gate first in topological order, then take the lex-least order among those starting with it. So the adjacent-pair ordering clauses hold from g=1 on. Encoder: `sort32_sat.py` (resid_sat.py plus `first_gate.py`, copied from data/astra/sort32 and read before use).
+- Running G=14: `PROG=sort32_sat.py rcubes.sh 2 "" 14 12 4 7100 orb`, results appended below as cubes finish. G=15 follows.
+
+## SORT(3,2) G=14 orbit-cube results
