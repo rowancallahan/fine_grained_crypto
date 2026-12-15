@@ -1,0 +1,5 @@
+plain_3_3.json w=3 side0 d^(t), t=0..w: [0, 1, 2, 3]  side1: [0, 1, 2, 3]
+adv_3_3_0.json w=3 side0 d^(t), t=0..w: [4, 35, 71, 105]  side1: [4, 8, 11, 16]
+two_3_3_1.json w=3 side0 d^(t), t=0..w: [2, 31, 59, 102]  side1: [2, 32, 53, 101]
+adv_3_2_0.json w=2 side0 d^(t), t=0..w: [5, 17, 46]  side1: [5, 9, 12]
+two_3_2_42.json w=2 side0 d^(t), t=0..w: [3, 21, 45]  side1: [3, 18, 38]

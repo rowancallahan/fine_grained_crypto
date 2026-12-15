@@ -455,3 +455,9 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
 - fam14 tender searches COMPLETE (search-checked, not proofs; data/fam14/MANIFEST.md): (3 keys, 2 bits) no family ≤ 12 classes
   (38630 chunks, 1.33e10 nodes); (2 keys, 3 bits) no family ≤ 11 (82888 chunks, 1.02e10 nodes). Every chunk verified present exactly
   once from pushed logs despite ~10 process deaths (30-min background timeout, container restarts).
+- SEMANTIC KILL kill' (data/keyfix/SEMANTIC.md, SEM_STRATEGIES.md, ADV_SEM.md): count classes killed OR dead (not needed by the
+  residual sorter outputs). Masked capping families: capped key kill' 40–400 (ordinary 2w). Adversary vs kill': none below 4w−2;
+  exact (3,1) min max kill' = 4 = 4w; heuristic (3,2) 18, (3,3) 36, (4,2) 20. Rigorous Lemma OUT (kill' ≥ dead mass outside the
+  closure of non-extreme outputs; k-independent). Open: DICH (kill + private-cone deaths ≥ 4w − K for some key/value). Lean:
+  KeyStepSem → KeyStepLin; KeyStepLog / KeyStepAmortised with ratio conditionals (KeyStepLog.lean). TS-A (layer) does not
+  transfer to keys: a key fixing only makes the two extreme ranks constant, both at their absorbing value.
