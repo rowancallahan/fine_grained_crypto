@@ -1,0 +1,5 @@
+n=3 w=1 jobs=ord+sort inputs=3 rows=8 nontrivial target classes=6
+ G=6 UNSAT 0.0s
+ G=7 UNSAT 0.1s
+ G=8 SAT 0.6s
+RESULT 8

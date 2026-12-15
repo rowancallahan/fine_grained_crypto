@@ -1,0 +1,4 @@
+n=3 w=1 jobs=cmp01+maxw inputs=3 rows=8 nontrivial target classes=2
+ G=2 UNSAT 0.0s
+ G=3 SAT 0.0s
+RESULT 3
