@@ -476,3 +476,27 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
 - TwoKill n=4, L=12: PARTIAL, stopped by coordinator 01:07 (runner containers restarted every ~10 min). 71/512 chunks COMPLETE,
   all found=0 (data/slope/results_L12_partial; chunk list in its README). No conclusion for L=12.
   Complete result stands: every SL family of ≤ 11 classes containing T1..T4 (n=4) has TwoKill ≥ 8 (C++ search, not Lean).
+### Isolation adversary (ISO_ADV.md) — ordinary-N IsolationStep 4 4 10 refuted on masked families
+Masked families (verify_sl.py-checked) cap max-over-fixings ordinary isolation kill at ~2w+2n−2
+((3,3)9, (3,5)11, (4,3)12, (2,6)14) < 4w+4n−10. kill'_dce on the same families stays 92–126.
+Any a ≥ 4 isolation step must use kill' or Φ, not raw N.
+
+### Φ measure in Lean (PhiCore.lean, Phi.lean, PhiSep.lean)
+Proved: `phi_le_N` (Φ ≤ N), `phi_restrict` (zero-key restriction: Φ(S|ρ) + w + rlNo ≤ Φ(S)), `phiBound_step`,
+`sortFamBound_of_phi` (conditional), `strictSeparation_of_phi` / `_three` (conditional, all n ≥ 2, w ≥ 1, K ≤ w+2).
+OPEN Props: `PhiLemmaK K` (∃ key permutation, zero-side only, rlNo ≥ 4w − K; data needs K ≥ 3) and `PhiBase2` (ΦBound 2 w (4w−2)).
+Caveat: PhiLemmaK models only the 0^w side; data max is over both sides. Degree/ANF/MC routes to K fail (LEMMAK_DEG.md).
+
+### PhiLemmaK 0^w-side data (PHIK_ZERO.md)
+213 families. 0-side min-max rl_no: (3,2)4 [adv_sem_3_2_best], (3,3)9 (8 with duals), (3,4)11, (4,2)6, (4,3)12.
+So the Lean `PhiLemmaK K` (0-side only) needs K ≥ 5 on stored data ((3,4): 16−11); `PhiLemmaK 3` is REFUTED by
+adv_sem_3_2_best (rl_no 4 < 5). Both-sides data are consistent with K = 3. Duality f ↦ ¬f(¬x) maps 1^w fixings
+to 0^w fixings with identical rl_no (0 violations) — so a both-sides Lean Prop can be reduced to phi_restrict via duality.
+(Helper's "n=2 needs growing K" concerns 2-key families, which PhiLemmaK does not cover: it requires ≥ 3 keys.)
+
+## Changed statement: `PhiLemmaK` → `PhiLemmaK2`
+
+- Old (`Phi.lean`, `PhiLemmaK K`): for every (n+1)-key sorter wire set there is a key σ whose 0^w fixing has `rlNo ≥ 4w − K`.
+- New (`PhiDual.lean:236`, `PhiLemmaK2 K`): there is a key σ and a side c (0^w or, via duality, 1^w) with `rlSide ≥ 4w − K`.
+- Why: the one-sided form is refuted by stored data at K = 3 (`adv_sem_3_2_best`: best 0-side value 4 < 5; see `data/keyfix/PHIK_ZERO.md`); 0-side data need K ≥ 5. Two-sided data are consistent with K = 3. `PhiLemmaK K → PhiLemmaK2 K` is proved, so the new hypothesis is weaker.
+- Effect: `strictSeparation_of_phi_three` rests on a Prop refuted by data; use `strictSeparation_of_phi2_three`. Both `PhiLemmaK2 3` and `PhiBase2` remain open.

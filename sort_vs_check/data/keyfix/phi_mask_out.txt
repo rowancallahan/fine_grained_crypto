@@ -1,0 +1,24 @@
+../machine/circuits/sort_3_2.json
+  plain                              N=  27 Phi= 17 maxdrop= 10 mindrop=  8
+  mask non-outputs (in)              N=  45 Phi= 17 maxdrop= 10 mindrop=  7
+  mask all incl outputs (in)         N=  47 Phi= 18 maxdrop= 10 mindrop=  8
+  mask non-outputs (and)             N=  59 Phi= 28 maxdrop= 18 mindrop= 14
+  mask all incl outputs (and)        N=  63 Phi= 28 maxdrop= 16 mindrop= 15
+../machine/circuits/sort_3_3.json
+  plain                              N=  54 Phi= 26 maxdrop= 15 mindrop= 10
+  mask non-outputs (in)              N=  98 Phi= 26 maxdrop= 15 mindrop= 10
+  mask all incl outputs (in)         N=  99 Phi= 26 maxdrop= 15 mindrop= 10
+  mask non-outputs (and)             N= 125 Phi= 51 maxdrop= 31 mindrop= 23
+  mask all incl outputs (and)        N= 126 Phi= 52 maxdrop= 31 mindrop= 24
+plain_3_2.json
+  plain                              N=  33 Phi= 18 maxdrop= 10 mindrop=  8
+  mask non-outputs (in)              N=  60 Phi= 18 maxdrop= 10 mindrop=  8
+  mask all incl outputs (in)         N=  62 Phi= 18 maxdrop= 10 mindrop=  8
+  mask non-outputs (and)             N=  79 Phi= 30 maxdrop= 18 mindrop= 17
+  mask all incl outputs (and)        N=  77 Phi= 28 maxdrop= 17 mindrop= 15
+../machine/circuits/sort_4_2.json
+  plain                              N=  45 Phi= 27 maxdrop= 10 mindrop=  8
+  mask non-outputs (in)              N=  81 Phi= 27 maxdrop= 10 mindrop=  8
+  mask all incl outputs (in)         N=  85 Phi= 28 maxdrop= 11 mindrop=  8
+  mask non-outputs (and)             N= 102 Phi= 46 maxdrop= 21 mindrop= 17
+  mask all incl outputs (and)        N= 108 Phi= 50 maxdrop= 22 mindrop= 19
