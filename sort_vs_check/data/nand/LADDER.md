@@ -34,3 +34,10 @@ or per-bit gain > 5(n−1) (checker per bit).
 | `strictSeparationNand_of_keyStep6` | CONDITIONAL on NandKeyStep6: StrictSeparationNand n w, n ≥ 6, w ≥ 3 | Nand/Fam.lean:163 |
 Blocker: a class killed by a key restriction can collapse to a NEW negated literal ¬x_i, which still costs a NAND gate,
 so B2 class kills don't transfer to function kills. Data (KEYDATA.md, non-optimal circuits only): key kills 22–105 functions ≫ 5w−1.
+
+## NAND width step (Nand/Width.lean)
+| result | statement | file |
+|---|---|---|
+| `nandWidthStep_succ` | PROVED: `NandWidthStep n (n+1)`, n ≥ 2 (n top outputs + one input of lowest output gate die under top-column := 0) | Nand/Width.lean |
+| `strictSeparationNand_of_widthStep` | CONDITIONAL on open `NandWidthStep n c`, `5(n-1) < c`: StrictSeparationNand n w, n ≥ 3, w ≥ 4n-5 | Nand/Width.lean |
+B2 `widthStep_layer` (2n classes) does not lift to functions: class merges into a complement and collapse to ¬x_i lose a class but no function. Data: data/nand/width/measure_out.txt (column kills 21-68 functions on annealed circuits vs 5(n-1)+1).

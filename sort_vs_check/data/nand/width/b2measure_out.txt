@@ -1,0 +1,4 @@
+machine/circuits/sort_3_2.json n=3 w=2 b2gates=27 N=27 MSBkill=18 LSBkill=15 4(n-1)=8 2n=6
+machine/circuits/sort_4_2.json n=4 w=2 b2gates=45 N=45 MSBkill=30 LSBkill=25 4(n-1)=12 2n=8
+machine/circuits/sort_5_2.json n=5 w=2 b2gates=68 N=68 MSBkill=52 LSBkill=52 4(n-1)=16 2n=10
+machine/circuits/sort_4_3.json n=4 w=3 b2gates=90 N=90 MSBkill=30 LSBkill=30 4(n-1)=12 2n=8
