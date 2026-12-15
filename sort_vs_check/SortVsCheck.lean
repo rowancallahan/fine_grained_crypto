@@ -84,6 +84,7 @@ public import SortVsCheck.Basis.Lift
 public import SortVsCheck.Basis.Gates
 public import SortVsCheck.Basis.Degen
 public import SortVsCheck.Nand.TwoKeyNand
+public import SortVsCheck.Nand.PairSplit
 public import SortVsCheck.Tagging
 public import SortVsCheck.Nand.Width
 public import SortVsCheck.LongKey
