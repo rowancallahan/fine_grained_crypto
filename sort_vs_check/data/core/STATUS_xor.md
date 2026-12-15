@@ -84,3 +84,8 @@ Reduction. Take a 3-key sorter of width w + 2 and fix the two lowest bits of key
   - `sorter_lower_of_checker_lower`: any checker lower bound L(w) gives SORT(3, w+2) ≥ L(w) − 2.
   - `sorter_ge_check_today`: with the proved L = 3w − 1 this gives SORT(3, w+2) ≥ 3w − 3. That is numerically far weaker than the proved 7w − 1. The point is structural: "sorter ≥ checker" now reduces to checker lower bounds at a cost of 2 bits of width and 2 gates. And the joint order + move job has a precise definition (`TagSorts`), with canonical order wires.
 - **Not done: general n** with ⌈log₂ n⌉ tag bits. The same argument should work, but the n = 3 proof enumerates the 6 permutations (`perm3`), so it does not generalize as written.
+
+## five_xor results (w = 1 Five with an XOR control reader)
+- All six runs timed out at 7000 s each with no decision: G = 13, 14 and 15, for both y and B. There was no SAT and no UNSAT, so there is no evidence either way at w = 1.
+- (Unconstrained Five lies in [13, 15].)
+- Running at G = 16 would only matter if 13–15 were refuted, and those are already beyond reach (O8).
