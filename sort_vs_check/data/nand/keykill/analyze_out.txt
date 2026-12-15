@@ -1,0 +1,16 @@
+== (n=3,w=2) 5w=10 5w-1=9: min over circuits of max-kill = (20, 'kk_a32_2')
+  terms at the argmax-kill (key,side), min over circuits: {'a_out_const': 2, 'b_fanin_of_outconst': 2, 'd_keyonly': 0, 'g_ctrl_reader': 1, 'e_other_const': 4, 'f_atom': 4, 'c_merge': 0, 'kill': 20}
+  terms min over ALL (key,side) and circuits: {'a_out_const': 2, 'b_fanin_of_outconst': 0, 'd_keyonly': 0, 'g_ctrl_reader': 0, 'e_other_const': 1, 'f_atom': 0, 'c_merge': 0, 'kill': 15}
+  per side, min over circuits of (max over keys) of term: {'0:a_out_const': 2, '0:b_fanin_of_outconst': 2, '0:d_keyonly': 0, '0:g_ctrl_reader': 1, '0:e_other_const': 4, '0:f_atom': 4, '0:c_merge': 5, '0:kill': 20, '1:a_out_const': 2, '1:b_fanin_of_outconst': 2, '1:d_keyonly': 0, '1:g_ctrl_reader': 0, '1:e_other_const': 5, '1:f_atom': 2, '1:c_merge': 7, '1:kill': 17}
+== (n=3,w=3) 5w=15 5w-1=14: min over circuits of max-kill = (41, 'kk_a33_1')
+  terms at the argmax-kill (key,side), min over circuits: {'a_out_const': 3, 'b_fanin_of_outconst': 3, 'd_keyonly': 0, 'g_ctrl_reader': 1, 'e_other_const': 11, 'f_atom': 0, 'c_merge': 0, 'kill': 41}
+  terms min over ALL (key,side) and circuits: {'a_out_const': 3, 'b_fanin_of_outconst': 0, 'd_keyonly': 0, 'g_ctrl_reader': 0, 'e_other_const': 1, 'f_atom': 0, 'c_merge': 0, 'kill': 30}
+  per side, min over circuits of (max over keys) of term: {'0:a_out_const': 3, '0:b_fanin_of_outconst': 3, '0:d_keyonly': 0, '0:g_ctrl_reader': 1, '0:e_other_const': 11, '0:f_atom': 4, '0:c_merge': 13, '0:kill': 41, '1:a_out_const': 3, '1:b_fanin_of_outconst': 3, '1:d_keyonly': 0, '1:g_ctrl_reader': 0, '1:e_other_const': 15, '1:f_atom': 2, '1:c_merge': 14, '1:kill': 39}
+== (n=4,w=2) 5w=10 5w-1=9: min over circuits of max-kill = (22, 'kk_a42_1')
+  terms at the argmax-kill (key,side), min over circuits: {'a_out_const': 2, 'b_fanin_of_outconst': 2, 'd_keyonly': 0, 'g_ctrl_reader': 1, 'e_other_const': 6, 'f_atom': 0, 'c_merge': 2, 'kill': 22}
+  terms min over ALL (key,side) and circuits: {'a_out_const': 2, 'b_fanin_of_outconst': 0, 'd_keyonly': 0, 'g_ctrl_reader': 0, 'e_other_const': 2, 'f_atom': 0, 'c_merge': 0, 'kill': 18}
+  per side, min over circuits of (max over keys) of term: {'0:a_out_const': 2, '0:b_fanin_of_outconst': 2, '0:d_keyonly': 0, '0:g_ctrl_reader': 1, '0:e_other_const': 6, '0:f_atom': 2, '0:c_merge': 3, '0:kill': 22, '1:a_out_const': 2, '1:b_fanin_of_outconst': 2, '1:d_keyonly': 0, '1:g_ctrl_reader': 0, '1:e_other_const': 7, '1:f_atom': 2, '1:c_merge': 8, '1:kill': 22}
+== (n=4,w=3) 5w=15 5w-1=14: min over circuits of max-kill = (46, 'kk_a43_2')
+  terms at the argmax-kill (key,side), min over circuits: {'a_out_const': 3, 'b_fanin_of_outconst': 3, 'd_keyonly': 0, 'g_ctrl_reader': 1, 'e_other_const': 13, 'f_atom': 0, 'c_merge': 5, 'kill': 46}
+  terms min over ALL (key,side) and circuits: {'a_out_const': 3, 'b_fanin_of_outconst': 0, 'd_keyonly': 0, 'g_ctrl_reader': 0, 'e_other_const': 5, 'f_atom': 0, 'c_merge': 0, 'kill': 35}
+  per side, min over circuits of (max over keys) of term: {'0:a_out_const': 3, '0:b_fanin_of_outconst': 3, '0:d_keyonly': 0, '0:g_ctrl_reader': 1, '0:e_other_const': 16, '0:f_atom': 2, '0:c_merge': 5, '0:kill': 46, '1:a_out_const': 3, '1:b_fanin_of_outconst': 3, '1:d_keyonly': 0, '1:g_ctrl_reader': 0, '1:e_other_const': 17, '1:f_atom': 2, '1:c_merge': 18, '1:kill': 46}
