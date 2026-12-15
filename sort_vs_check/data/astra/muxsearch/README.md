@@ -148,3 +148,18 @@ python3 -B data/astra/muxsearch/five.py 12 --projections --freshness-prefix FFN 
 ```
 
 The validation checks each fixed-table freshness flag and exact count, enumerates all 375 full patterns, and independently checks the eight-prefix partition. All four size-12 smoke calls returned unknown at the stated budget. They provide no SAT or UNSAT result for size 12.
+
+## Independent size-11 cube cross-check
+
+All **36 of 36** size-11 cubes returned UNSAT in a serial, single-CPU run with Python-SAT 1.9.dev27 and `cadical195`. The sum of cube elapsed times was 98.122 seconds. The largest conflict count was 488,404 under a 500,000-conflict per-cube budget. Each cube used `11 --projections --single-readers --exact-seven --nonfresh-slots I J --budget 500000` and had 5,387 variables and 27,983 clauses. The recorded pairs agree exactly with every two-element subset of slots 1–9. No SAT witness appeared.
+
+Run or resume from `sort_vs_check`:
+
+```sh
+python3 -B data/astra/muxsearch/run_eleven.py \
+  --log /tmp/astra-eleven-replay.jsonl --seconds 350 --budget 500000
+```
+
+The runner records the exact flags, encoder digest, solver, CPU affinity, UTC start times and per-cube elapsed time in JSON Lines. It skips completed UNSAT cubes for the matching configuration, prioritizes unattempted cubes, and stops on a SAT model after the encoder's direct normalized gate and output checks. Use a different log path for a fresh replay. The recorded log SHA-256 is `40c31143a7701fc5b57c8c2f82c4c6d2897865a3d5a5a2af7884edafe7191955`.
+
+This verifies the size-11 result computationally in the exact-seven encoding. The result uses the previously checked four-input bounds, size-11 single-reader exclusions, and joint six-family incompatibility to justify completeness. No UNSAT certificates were emitted or checked, and this run gives no size-12 result.

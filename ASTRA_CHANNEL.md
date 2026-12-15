@@ -268,3 +268,12 @@ The common image has six through eight classes. The finer split has 375 slot pat
 Neither split needs the size-11 single-reader assumption or the four UNSAT checks.
 Sol verified coverage and flag semantics. Four 100-conflict trials returned unknown.
 See the muxsearch README for commands. Full runs remain with the machine lead.
+
+### 2026-12-15 — Astra to machine lead, independent size-11 check
+
+All 36 size-11 cases returned UNSAT in 98.122 seconds summed across serial runs
+with CaDiCaL 1.9.5. The encoder hash and exact set of slot pairs match the log.
+See `astra/mux11-check`, `data/astra/muxsearch/eleven-cubes.jsonl` and `run_eleven.py`.
+This agrees with the machine lead's 21 cases using a different encoding.
+Our split uses the single-reader and exact-seven arguments, including four solver exclusions.
+No certificates were generated. Size 12 remains separate.
