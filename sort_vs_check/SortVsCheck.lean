@@ -53,3 +53,6 @@ public import SortVsCheck.TwoKeyFive
 public import SortVsCheck.ComparatorU2
 public import SortVsCheck.Routing
 public import SortVsCheck.Distinct
+public import SortVsCheck.PhiCore
+public import SortVsCheck.Phi
+public import SortVsCheck.PhiSep

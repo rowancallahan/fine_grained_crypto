@@ -418,3 +418,9 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
 Masked families (verify_sl.py-checked) cap max-over-fixings ordinary isolation kill at ~2w+2n−2
 ((3,3)9, (3,5)11, (4,3)12, (2,6)14) < 4w+4n−10. kill'_dce on the same families stays 92–126.
 Any a ≥ 4 isolation step must use kill' or Φ, not raw N.
+
+### Φ measure in Lean (PhiCore.lean, Phi.lean, PhiSep.lean)
+Proved: `phi_le_N` (Φ ≤ N), `phi_restrict` (zero-key restriction: Φ(S|ρ) + w + rlNo ≤ Φ(S)), `phiBound_step`,
+`sortFamBound_of_phi` (conditional), `strictSeparation_of_phi` / `_three` (conditional, all n ≥ 2, w ≥ 1, K ≤ w+2).
+OPEN Props: `PhiLemmaK K` (∃ key permutation, zero-side only, rlNo ≥ 4w − K; data needs K ≥ 3) and `PhiBase2` (ΦBound 2 w (4w−2)).
+Caveat: PhiLemmaK models only the 0^w side; data max is over both sides. Degree/ANF/MC routes to K fail (LEMMAK_DEG.md).
