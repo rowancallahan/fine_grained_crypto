@@ -1,0 +1,17 @@
+gates 1317 V 9
+SL: (True, '1304 distinct members of 1317 gates')
+IsSort: True
+outputs are wires of S: True
+N(S) = 1293  single-top kills (i,c): {(0, 0): 657, (0, 1): 165, (1, 0): 15, (1, 1): 39, (2, 0): 13, (2, 1): 28}
+i=0 (a,b)=(1,2): N(S2)=636, admissible(g,t)=2, with |K|=3&Masked=2; hyp&conclusion-failing=2; conclusion kills=[4]
+   hyp instances: twokill flags [(3, False), (6, False)] k1 {3}
+i=0 (a,b)=(2,1): N(S2)=636, admissible(g,t)=2, with |K|=3&Masked=2; hyp&conclusion-failing=2; conclusion kills=[4]
+   hyp instances: twokill flags [(3, False), (6, False)] k1 {3}
+i=1 (a,b)=(0,2): N(S2)=1278, admissible(g,t)=184, with |K|=3&Masked=1; hyp&conclusion-failing=0; conclusion kills=[646]
+   hyp instances: twokill flags [(0, False)] k1 {645}
+i=1 (a,b)=(2,0): N(S2)=1278, admissible(g,t)=184, with |K|=3&Masked=1; hyp&conclusion-failing=0; conclusion kills=[646]
+   hyp instances: twokill flags [(0, False)] k1 {645}
+i=2 (a,b)=(0,1): N(S2)=1280, admissible(g,t)=163, with |K|=3&Masked=1; hyp&conclusion-failing=0; conclusion kills=[648]
+   hyp instances: twokill flags [(0, False)] k1 {647}
+i=2 (a,b)=(1,0): N(S2)=1280, admissible(g,t)=163, with |K|=3&Masked=1; hyp&conclusion-failing=0; conclusion kills=[648]
+   hyp instances: twokill flags [(0, False)] k1 {647}
