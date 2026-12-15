@@ -23,3 +23,13 @@ globs = ["OAI.+"]
 [[lean_lib]]
 name = "OAIExt"
 globs = ["OAIExt.+"]
+
+# Trimmed copy of OAI (only declarations used by OAIExt.distinct_lower_bound; see OAIMin/TRIM.md).
+# Not a default target.  Do not `lake build` OAI/OAIMin in memory-limited containers.
+[[lean_lib]]
+name = "OAIMin"
+globs = ["OAIMin.+"]
+
+[[lean_lib]]
+name = "OAIExtMin"
+globs = ["OAIExtMin.+"]

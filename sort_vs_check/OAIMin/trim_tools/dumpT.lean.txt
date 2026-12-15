@@ -1,0 +1,28 @@
+import OAIEXTIMPORT
+open Lean Meta
+
+def norm (s : String) : String :=
+  (s.replace "_private.OAIMin." "_private.OAI.").replace "OAIExtMin" "OAIExt"
+
+#eval show MetaM Unit from do
+  let env ← getEnv
+  let mut out : Array String := #[]
+  for i in [0:env.header.moduleNames.size] do
+    let mod := env.header.moduleNames[i]!
+    let isMin := (`OAIMin).isPrefixOf mod || (`OAIExtMin).isPrefixOf mod
+    let isOrig := (`OAI).isPrefixOf mod || (`OAIExt).isPrefixOf mod
+    if isMin || isOrig then
+      for n in env.header.moduleData[i]!.constNames do
+        match env.find? n with
+        | some ci =>
+          let t := hash (norm (toString ci.type))
+          let v := match ci with
+            | .defnInfo d => hash (norm (toString d.value))
+            | _ => 0
+          let kind := match ci with
+            | .defnInfo _ => "def" | .thmInfo _ => "thm" | .inductInfo _ => "ind" | .ctorInfo _ => "ctor"
+            | .recInfo _ => "rec" | .opaqueInfo _ => "opq" | .axiomInfo _ => "axiom" | .quotInfo _ => "quot"
+          out := out.push s!"{norm (toString n)}\t{kind}\t{t}\t{v}\t{mod}"
+        | none => pure ()
+  IO.FS.writeFile "OUTFILE" ("\n".intercalate out.toList)
+  IO.println s!"{out.size}"
