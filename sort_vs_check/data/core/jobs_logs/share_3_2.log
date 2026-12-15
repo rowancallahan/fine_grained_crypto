@@ -1,0 +1,7 @@
+sort_3_2.json  n=3 w=2  |T|=27  distinct-key rows=24
+  k=3: no index set of 3 gate wires
+  k=4: no index set of 4 gate wires
+  k=5: 22 index sets
+    min |O|      |O|= 10 |M|= 20 shared=  3 order-only=  7 move-only= 17  I=(6, 8, 12, 17, 21)
+    least shared |O|= 10 |M|= 20 shared=  3 order-only=  7 move-only= 17  I=(6, 8, 12, 17, 21)
+    most shared  |O|= 25 |M|= 20 shared= 18 order-only=  7 move-only=  2  I=(8, 9, 11, 21, 32)

@@ -1,0 +1,5 @@
+eq n=2 w=2 s=0: UNSAT (0.1s)
+eq n=2 w=2 s=1: UNSAT (0.0s)
+eq n=2 w=2 s=2: UNSAT (0.0s)
+eq n=2 w=2 s=3: SAT (0.1s)
+MIN 3

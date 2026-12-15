@@ -1,0 +1,5 @@
+ord_E3 n=3 w=1 s=0: UNSAT (0.1s)
+ord_E3 n=3 w=1 s=1: UNSAT (0.0s)
+ord_E3 n=3 w=1 s=2: UNSAT (0.0s)
+ord_E3 n=3 w=1 s=3: SAT (0.0s)
+MIN 3

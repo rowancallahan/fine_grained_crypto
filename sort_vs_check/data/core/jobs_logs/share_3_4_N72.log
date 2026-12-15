@@ -1,0 +1,5 @@
+circ_3_4_N72_s21.json  n=3 w=4  |T|=72  distinct-key rows=3360
+  k=3: 1 index sets
+    min |O|      |O|= 55 |M|= 45 shared= 28 order-only= 27 move-only= 17  I=(25, 48, 72)
+    least shared |O|= 55 |M|= 45 shared= 28 order-only= 27 move-only= 17  I=(25, 48, 72)
+    most shared  |O|= 55 |M|= 45 shared= 28 order-only= 27 move-only= 17  I=(25, 48, 72)

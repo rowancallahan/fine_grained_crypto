@@ -1,0 +1,5 @@
+sort_3_3.json  n=3 w=3  |T|=51  distinct-key rows=336
+  k=3: 1 index sets
+    min |O|      |O|= 38 |M|= 33 shared= 20 order-only= 18 move-only= 13  I=(17, 34, 51)
+    least shared |O|= 38 |M|= 33 shared= 20 order-only= 18 move-only= 13  I=(17, 34, 51)
+    most shared  |O|= 38 |M|= 33 shared= 20 order-only= 18 move-only= 13  I=(17, 34, 51)

@@ -139,3 +139,4 @@ public import SortVsCheck.MultiStep
 public import SortVsCheck.CoreAnd
 public import SortVsCheck.AstraL1
 public import SortVsCheck.CoreReuse
+public import SortVsCheck.JobCosts
