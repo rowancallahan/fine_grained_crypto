@@ -64,3 +64,4 @@ public import SortVsCheck.PhiWidth
 public import SortVsCheck.Nand.Basis
 public import SortVsCheck.Nand.Transfer
 public import SortVsCheck.Nand.Checker
+public import SortVsCheck.Nand.Lower
