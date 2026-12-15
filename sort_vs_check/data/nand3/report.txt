@@ -1,0 +1,55 @@
+===== PLAIN (mask 0) circuits
+--- w=1: 18275 circuits, NF min 11 max 15; targets 10w-2=8 10w-4=6 5w-1=4
+ layer 0: min kill000=11 min kill111=11 min max(000,111)=11 | over all tied prefixes: min max=11 (any of 8 patterns: 11)
+ key removal: min kill per (i,v): {'00': 5, '01': 2, '10': 5, '11': 2, '20': 5, '21': 2}
+   min over circuits of max_v kill (key i): [5, 5, 5]  adaptive best over i,v: 5  max kill seen: 10
+  minimal-NF circuits (126): key min-adaptive 5 layer0 min max(000,111) 11 min k000 11 min k111 11
+--- w=2: 3642 circuits, NF min 38 max 113; targets 10w-2=18 10w-4=16 5w-1=9
+ layer 0: min kill000=21 min kill111=21 min max(000,111)=21 | over all tied prefixes: min max=21 (any of 8 patterns: 31)
+ layer 1: min kill000=13 min kill111=13 min max(000,111)=13 | over all tied prefixes: min max=13 (any of 8 patterns: 13)
+ key removal: min kill per (i,v): {'00': 16, '01': 15, '10': 15, '11': 14, '20': 15, '21': 14}
+   min over circuits of max_v kill (key i): [18, 18, 18]  adaptive best over i,v: 20  max kill seen: 79
+  minimal-NF circuits (155): key min-adaptive 21 layer0 min max(000,111) 21 min k000 21 min k111 21
+--- w=3: 2827 circuits, NF min 77 max 176; targets 10w-2=28 10w-4=26 5w-1=14
+ layer 0: min kill000=25 min kill111=25 min max(000,111)=25 | over all tied prefixes: min max=25 (any of 8 patterns: 46)
+ layer 1: min kill000=33 min kill111=33 min max(000,111)=33 | over all tied prefixes: min max=33 (any of 8 patterns: 41)
+ layer 2: min kill000=14 min kill111=14 min max(000,111)=14 | over all tied prefixes: min max=14 (any of 8 patterns: 14)
+ key removal: min kill per (i,v): {'00': 36, '01': 31, '10': 38, '11': 35, '20': 32, '21': 42}
+   min over circuits of max_v kill (key i): [36, 41, 42]  adaptive best over i,v: 45  max kill seen: 117
+  minimal-NF circuits (1): key min-adaptive 45 layer0 min max(000,111) 30 min k000 29 min k111 30
+--- w=4: 357 circuits, NF min 110 max 235; targets 10w-2=38 10w-4=36 5w-1=19
+ layer 0: min kill000=23 min kill111=25 min max(000,111)=25 | over all tied prefixes: min max=25 (any of 8 patterns: 52)
+ layer 1: min kill000=33 min kill111=33 min max(000,111)=33 | over all tied prefixes: min max=33 (any of 8 patterns: 49)
+ layer 2: min kill000=34 min kill111=34 min max(000,111)=34 | over all tied prefixes: min max=34 (any of 8 patterns: 42)
+ layer 3: min kill000=14 min kill111=14 min max(000,111)=14 | over all tied prefixes: min max=14 (any of 8 patterns: 14)
+ key removal: min kill per (i,v): {'00': 50, '01': 42, '10': 51, '11': 47, '20': 43, '21': 57}
+   min over circuits of max_v kill (key i): [50, 58, 58]  adaptive best over i,v: 66  max kill seen: 156
+  minimal-NF circuits (2): key min-adaptive 66 layer0 min max(000,111) 25 min k000 23 min k111 25
+--- w=5: 295 circuits, NF min 150 max 288; targets 10w-2=48 10w-4=46 5w-1=24
+ layer 0: min kill000=30 min kill111=30 min max(000,111)=30 | over all tied prefixes: min max=30 (any of 8 patterns: 64)
+ layer 1: min kill000=33 min kill111=33 min max(000,111)=33 | over all tied prefixes: min max=33 (any of 8 patterns: 58)
+ layer 2: min kill000=33 min kill111=33 min max(000,111)=33 | over all tied prefixes: min max=33 (any of 8 patterns: 49)
+ layer 3: min kill000=36 min kill111=36 min max(000,111)=36 | over all tied prefixes: min max=36 (any of 8 patterns: 43)
+ layer 4: min kill000=17 min kill111=17 min max(000,111)=17 | over all tied prefixes: min max=17 (any of 8 patterns: 17)
+ key removal: min kill per (i,v): {'00': 72, '01': 53, '10': 64, '11': 59, '20': 54, '21': 72}
+   min over circuits of max_v kill (key i): [72, 81, 74]  adaptive best over i,v: 90  max kill seen: 193
+  minimal-NF circuits (6): key min-adaptive 90 layer0 min max(000,111) 30 min k000 30 min k111 30
+===== RAW TWISTED (mask!=0) circuits (raw 000/111 on twisted)
+--- w=1: 144 circuits, NF min 13 max 17; targets 10w-2=8 10w-4=6 5w-1=4
+ layer 0: min kill000=13 min kill111=13 min max(000,111)=13 | over all tied prefixes: min max=13 (any of 8 patterns: 13)
+ key removal: min kill per (i,v): {'00': 7, '01': 6, '10': 7, '11': 6, '20': 7, '21': 6}
+   min over circuits of max_v kill (key i): [7, 7, 7]  adaptive best over i,v: 8  max kill seen: 11
+  minimal-NF circuits (9): key min-adaptive 8 layer0 min max(000,111) 13 min k000 13 min k111 13
+--- w=2: 2663 circuits, NF min 38 max 53; targets 10w-2=18 10w-4=16 5w-1=9
+ layer 0: min kill000=21 min kill111=22 min max(000,111)=22 | over all tied prefixes: min max=22 (any of 8 patterns: 31)
+ layer 1: min kill000=13 min kill111=13 min max(000,111)=13 | over all tied prefixes: min max=13 (any of 8 patterns: 13)
+ key removal: min kill per (i,v): {'00': 12, '01': 11, '10': 12, '11': 11, '20': 12, '21': 11}
+   min over circuits of max_v kill (key i): [12, 13, 12]  adaptive best over i,v: 14  max kill seen: 34
+  minimal-NF circuits (70): key min-adaptive 14 layer0 min max(000,111) 22 min k000 21 min k111 22
+--- w=3: 2432 circuits, NF min 88 max 176; targets 10w-2=28 10w-4=26 5w-1=14
+ layer 0: min kill000=25 min kill111=25 min max(000,111)=25 | over all tied prefixes: min max=25 (any of 8 patterns: 50)
+ layer 1: min kill000=39 min kill111=39 min max(000,111)=39 | over all tied prefixes: min max=39 (any of 8 patterns: 46)
+ layer 2: min kill000=17 min kill111=17 min max(000,111)=17 | over all tied prefixes: min max=17 (any of 8 patterns: 17)
+ key removal: min kill per (i,v): {'00': 22, '01': 21, '10': 23, '11': 22, '20': 22, '21': 23}
+   min over circuits of max_v kill (key i): [26, 26, 25]  adaptive best over i,v: 28  max kill seen: 116
+  minimal-NF circuits (3): key min-adaptive 28 layer0 min max(000,111) 25 min k000 25 min k111 25
