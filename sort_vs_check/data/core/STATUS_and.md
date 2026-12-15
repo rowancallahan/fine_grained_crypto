@@ -10,6 +10,53 @@ Literal-partner case closed: AstraMaskLiteral.lean (twoTopZeroW_and_mask_no_lite
 - Known relevant facts from earlier k8 work: XORCONS.md (XOR consumers can both survive in non-tight families);
   ISOMASK_AND.md (agreement fails: h = [K' < max(K_i,K_t)] is consistent with all outputs); symmetry check: minimal
   families need not be symmetric under swapping two keys (3×1 comparator network (0,1),(1,2),(0,1)).
-- Redirected helper to the outside helper's four-slice setting (data/astra/FOURSLICES.md): first check its +4 proof and the
-  "exactly three" tight-case analysis, then small-w search for tight four-slice families (d_B = d_y = 3, x_B = x_y = 1,
-  AND non-literal partner or XOR reader).
+
+## Helper report (core-AND angle), 2026-12-15
+
+### New proved facts (SortVsCheck/CoreAnd.lean)
+- `maskedOp_nonconst`: a masked family with two distinct t-dependent nontrivial classes has a mask gate that is NOT
+  constant under t := c (the "only g depends" disjunct of Masked is impossible).
+- `twoTopZeroW_and_structure` (w+1 >= 2): any AND-type mask on the last top of the double-zero residual has the forced
+  shape g = gamma xor (NOT t' AND (beta xor h)): live at t' = 0, constant at t' = 1. The usual multiplexer shape
+  (live at t' = 1, g|0 constant) is excluded: it gives a second kill (the first reader of g collapses at t' = 0).
+  The partner h is a nontrivial member of the family, independent of t', and (beta xor h) = 1 on every zero-top row where
+  the singled key is strictly below another key (lastTop_and_partner_enabled).
+- `muxResidualLower_two_of_cases`, `muxLowerOpen_of_cases`: MuxLowerOpen follows from
+  `AndTightImpossible w` and `XorTightImpossible w` for all w (tight double-zero residual cannot be AND-masked / XOR-masked).
+  These two named Props are the whole remaining content.
+
+### What did NOT close
+No extra killed class from the non-literal partner. Tight shape: U = T|t'=0 has B classes and is an optimal width-(w+1)
+3-key sorter family containing h (nonliteral, h >= [k-low < max of others] after sign, e.g. OR of all bits of the other two keys
+would qualify); g|0 merges with h; no other gate reads t' directly (a second reader collapses at t' = 0).
+A sorter-preserving restriction making h a literal: none found (restricting a low bit column to a constant costs the
+whole per-bit step, i.e. it is the induction itself, O6). Loss at t' = 1 is >= w+1 but B+1-(w+1) still exceeds any
+two-key sorter bound, so the t' = 1 slice gives no contradiction.
+
+### Check of data/astra/FOURSLICES.md (outside paper), step by step
+- Row table (four slices), q = y&B, r = !y&B: VERIFIED (recomputed from prefix sorting).
+- d_B >= 2 + |D_B| >= 3 (B=0: q,r constant; earliest B-dependent non-q,r class reads B,q or r, becomes unary): VERIFIED.
+  Needs "q, r moved to front": fine, replacing a class's derivation by the direct one keeps the class set and acyclicity.
+- d_y >= 2 + |D_y| >= 3 (y=0: q const, r = B literal; a reader of y or q must exist since on B=0 the low rows 00/10 differ and r = 0): VERIFIED.
+- x_B, x_y >= 1 and d >= 4 (hence N(T) >= L(w) + 4, with N(U) >= L(w) for U = joint zero image = sort(a,b,c)): VERIFIED
+  (additivity d = d_i + x_i is exact for the chain T -> P_i -> U).
+- Transfer "two extra fixings cost >= 3" and the L(w)+16 branch bookkeeping: read, plausible, NOT re-derived here (relies on
+  Cell35Bridge two_kill, as stated).
+- Tight analysis d_B = d_y = 3: D_B, D_y singletons; they differ (else for fixed lows <= 2 distinct rows, but a>b>c gives 3-4):
+  VERIFIED. ERROR in wording: "at y = 1 both q and r vanish" is false, q = y&B = B at y = 1. The conclusion survives because
+  q is already shown unread (a reader of q lies in D_B and D_y). r unread: VERIFIED (if G = op(B,r) is sensitive to B at y=0 and y=1
+  then G = +-B, trivial; r can only be read by the B-side gate since a reader of r lies in D_B).
+- Earlier gate has a control-independent partner: VERIFIED. Literal partner excluded for AND-type, w >= 2: VERIFIED
+  (b = 0 or one set bit under an all-ones competitor; at w = 1 the single-bit/all-ones trick fails). This matches
+  twoTopZeroW_and_mask_no_literal.
+- Additional consequence found here (not in the paper): in the tight configuration the earlier gate must be nonconstant at its
+  control = 0 (else its needed reader, not counted in D, adds a loss), so the AND case is the live-at-0 shape of
+  twoTopZeroW_and_structure; the mux shape is excluded.
+
+### Small-w search
+- w = 1 (Five, 5 inputs): `five_sat.py` results already in data/chain27/WIDTHS.md: <= 12 UNSAT, i.e. no four-slice family
+  at L+4..L+6 with L(1) = 6 (true minimum of 3x1 sorter). The tight configuration cannot occur there.
+- w = 2 (8 inputs, 8 low outputs + q, r): needs a family at 14+4..14+6 = 18..20 classes (or the true sorter minimum, which
+  is unknown, up to 27): beyond SAT (O8); not run. No cheap structural restriction to fit under the 2 min cap was found.
+
+Status: reduced (two named Props + forced AND shape), not proved, not refuted.
