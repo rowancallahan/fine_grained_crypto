@@ -121,3 +121,6 @@ public import SortVsCheck.IsoMaskXorH1
 public import SortVsCheck.Place2
 public import SortVsCheck.PlaceRoute
 public import SortVsCheck.PlaceMux
+public import SortVsCheck.AstraMuxStep
+public import SortVsCheck.AstraInversion
+public import SortVsCheck.AstraBaseWidth
