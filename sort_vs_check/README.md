@@ -40,18 +40,26 @@ Proved bounds, general n:
 
 Separation and a constant ratio both follow once the sorter's proved nw coefficient exceeds the checker's (4, or 5 in NAND).
 
-## Current work
+## Current work (step 1 first; scope n ≥ 4, w ≥ log₂ n)
 
-| Owner | Task | Step |
+The one missing lemma for NAND separation at every n ≥ 2, w ≥ 1: removing a key costs ≥ 5w − 1 functions.
+
+| Piece | Status | Where |
 |---|---|---|
-| k2 lead | NAND two keys: step ≥ 6 per bit (ratio 6/5); generalise the peeling step to a bit column of n ≥ 4 keys; tagging lemma (sorter of w + log n bit keys outputs the sorting permutation) | 1, 2; 3 |
-| k8 lead | NAND width step ≥ 5(n−1)+1 per column, n ≥ 4; adversarial test of `NandKeyStep6`; basis lifting layer (`Basis/`) | 1, 2 |
-| machine lead | lower the checker (exact comparison minima, sharing across adjacent pairs, checker lower bound); NAND gate-loss data | 1, 2 |
-| two-key lead | literature: short-key sorters (ratio ceiling), routing/superconcentrator constants, Russian school | 2, 3 |
+| `NandKeyKill 1 w0` (key removal ≥ 5w − 1) | open Prop | `Nand/KeyKill.lean:38` |
+| ⇒ sorter ≥ 5nw − n − 5w + 1, separation all n ≥ 2 | proved (conditional) | `Nand/KeyKill.lean:54, 65` |
+| `NandBitKill c w0` (per-bit quota c(w,j)) ⇒ `NandKeyKill` | proved (conditional) | `Nand/BitKill.lean:39, 95, 118` |
+| Fixing one bit to 0 destroys ≥ 3 functions | proved | `Nand/PerBit.lean:219` |
+| Merge-counting lemma | proved | `Nand/PerBit.lean:42` |
+| Instantiate ⇒ sorter ≥ 3nw − w − 1 | in progress (k8 lead) | |
+| Two more forced deaths (merges) per bit | open, no argument | `data/perbit/PERBIT.md` |
+| Practice cell NAND (4,8): sorter ≥ 71, checker ≤ 115 | proved | `Nand/Cell48.lean:22, 27`; `data/nand/LESSONS_4_8.md` |
 
-Refuted or dead today (details in `ATTEMPTS.md`): `PhiLemmaK2 3` (Lean), `PhiLemmaK2W 3 2` (numeric; `PhiLemmaK2W 3 3` untested conjecture); three per-layer rank arguments; making the OpenAI proof explicit (`data/external/openai_backwards.md`); AND-count as a route to all-gates separation (parked, `AndPlusOneOpen`); all-gates two-key 5w (parked). No published lower bound for comparison exists beyond trivial (`data/literature_comparison.md` on lead/machine-motif).
+Data: key removal destroys ≥ 2× the needed amount on every stored sorter (`data/nand/KEYKILL.md`, `data/twokey/theory/b2_keykill.md`, `BITKILL.md`). B2: flat per-bit quota 4 is refuted on bucket sorters (`data/twokey/theory/b2_perbit.md`); whole-key statement open, 2w provable.
 
-Models: NAND sorter bounds ≥ all-gates sorter bounds (no loss); NAND size ≤ 5 × all-gates size (`Nand/Transfer.lean`, `Basis/Lift.lean`). A NAND separation or small ratio does not imply the all-gates one.
+Failed routes (details in `ATTEMPTS.md`): selector witnesses, two partners, 3→2 telescoping, layer peel, MAX sub-target (`Max.lean`), NAND width-step column lemma (`data/nand/CASCADE.md`), per-key alive/exclusive counts (`data/machine/perkey_alive.md`), `PhiLemmaK2` at w ≤ 2, making the OpenAI proof explicit, AND-count, NAND two-key 6 per bit (parked).
+
+Models: NAND sorter bounds ≥ all-gates sorter bounds; NAND size ≤ 5 × all-gates size (`Nand/Transfer.lean`, `Basis/Lift.lean`). A NAND separation does not imply the all-gates one.
 
 ## Induction structure (how the proofs are organised)
 
