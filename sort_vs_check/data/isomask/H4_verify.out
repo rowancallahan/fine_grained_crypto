@@ -1,0 +1,10 @@
+H4_iso.json sorter True instances 4 isolated (twokill False) 3
+   {'ver': 'c0', 'i': 0, 'kill_i': 54, 't': 2, 'g': 57, 'k1': 20, 'k2': 1, 'conc': 21, 'ndep': 6, 'ncol': 1, 'twokill': False, 'shapes': ['and'], 'm1': False, 'm2': True}
+   {'ver': 'c0', 'i': 0, 'kill_i': 54, 't': 2, 'g': 58, 'k1': 20, 'k2': 1, 'conc': 21, 'ndep': 6, 'ncol': 1, 'twokill': False, 'shapes': ['and'], 'm1': False, 'm2': True}
+   {'ver': 'c0', 'i': 0, 'kill_i': 54, 't': 2, 'g': 59, 'k1': 20, 'k2': 1, 'conc': 21, 'ndep': 6, 'ncol': 1, 'twokill': False, 'shapes': ['and'], 'm1': False, 'm2': True}
+   {'ver': 'c0', 'i': 0, 'kill_i': 54, 't': 4, 'g': 69, 'k1': 10, 'k2': 11, 'conc': 21, 'ndep': 11, 'ncol': 11, 'twokill': True, 'shapes': ['and'], 'm1': False, 'm2': True}
+H4_iso_xor.json sorter True instances 4 isolated (twokill False) 3
+   {'ver': 'c0', 'i': 0, 'kill_i': 54, 't': 2, 'g': 57, 'k1': 20, 'k2': 1, 'conc': 21, 'ndep': 6, 'ncol': 1, 'twokill': False, 'shapes': ['xor'], 'm1': False, 'm2': True}
+   {'ver': 'c0', 'i': 0, 'kill_i': 54, 't': 2, 'g': 58, 'k1': 20, 'k2': 1, 'conc': 21, 'ndep': 6, 'ncol': 1, 'twokill': False, 'shapes': ['xor'], 'm1': False, 'm2': True}
+   {'ver': 'c0', 'i': 0, 'kill_i': 54, 't': 2, 'g': 59, 'k1': 20, 'k2': 1, 'conc': 21, 'ndep': 6, 'ncol': 1, 'twokill': False, 'shapes': ['xor'], 'm1': False, 'm2': True}
+   {'ver': 'c0', 'i': 0, 'kill_i': 54, 't': 4, 'g': 71, 'k1': 10, 'k2': 11, 'conc': 21, 'ndep': 11, 'ncol': 11, 'twokill': True, 'shapes': ['and'], 'm1': False, 'm2': True}
