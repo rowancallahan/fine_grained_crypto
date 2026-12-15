@@ -13,7 +13,7 @@ Tags can overlap (sums over keys in the table).
   n>=3: inter/min(|D0|,|D1|) is ~0.40-0.67 for the bottom keys and ~0.9-1.0 for the top key (the key whose outputs are the max/min bits die under both). Plain/best families: ratio exactly 0.45-0.5 for non-top keys.
   Shared classes are mostly 'reader' classes (touching key-k variables: they die under either constant, Lemma T), plus (top key only) all output classes, plus 'other' = comparator descendants of dead wires. Never a class depending only on key k.
 * Each |D_{k,c}| >= 2w-1 holds in EVERY family (min over all families/keys/c: (2,2):7, (2,3):12, (3,2):4, (3,3):6, (4,2):4). The minima 2w are attained only by masked/adversarial single-key families (adv_*) at the designated key, and there the other keys kill 100s.
-  For sorter-containing minimal-ish families (N <= 100): min |D| = 7 (2,2), 12 (2,3), 14-16 (3,2), 17+ (3,3), 15+ (4,2) -- far above 2w-1.
+  For sorter-containing minimal-ish families (N <= 100): min |D| = 7 (2,2), 12 (2,3), 13 (3,2), 23 (3,3), 14 (4,2) -- far above 2w-1.
 * |D0 u D1| >= 4w-2 holds everywhere (min over family,key: (2,2) 7 [opt 4w-2=6], (2,3) 13 [10], (3,2) 15 (adv_compose; plain 22) [6], (3,3) 34 [10], (4,2) 15 (masked adv_4_2_0) / 21 (compose) [6]).
   It holds NOT because of disjointness but because each death set is already much larger than 2w.
 * min over families of max_{k,c} kill: (2,2) 7 (opt, exhaustive), (2,3) 17 (sa_2_3, N=17), (3,2) 15 (adv_compose/sa), (3,3) 36 (hls_3_3_top_s10 / machine), (4,2) 15 (adv_compose_4_2); vs 4w-3: 5, 9, 5, 9, 5.
