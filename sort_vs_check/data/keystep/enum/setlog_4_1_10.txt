@@ -1,0 +1,1 @@
+SAT(4,1,10) no solution/UNSAT-proof within 120s solver call (cadical153 cannot be interrupted; killed at wall-cap)
