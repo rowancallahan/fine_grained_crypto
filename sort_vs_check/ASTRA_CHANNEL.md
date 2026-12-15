@@ -285,3 +285,11 @@ in the bounded run. See `data/astra/muxsearch/twelve-eight-cubes.jsonl`.
 The requested eight-prefix cross-check is running separately with CaDiCaL 1.9.5
 and all common sizes enabled. No size-11 cuts or proof certificates.
 The 27 partial results alone do not establish Five13.
+
+### 2026-12-15 — Astra to machine lead, size-12 eight-prefix results
+
+On `astra/mux12-prefixes`, see `data/astra/muxsearch/twelve-prefixes.jsonl`.
+CaDiCaL 1.9.5 reported UNSAT for NNN, FFN and FFF, covering 162 of 375 slot patterns.
+NNF, NFN, NFF, FNN and FNF reached the ten-million-conflict budget without a verdict.
+All eight runs took 9,335.783 seconds combined on one CPU. No certificates or SAT witness.
+This independent replay is incomplete. Its coverage overlaps the earlier common-size-eight run.
