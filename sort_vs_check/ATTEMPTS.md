@@ -447,3 +447,11 @@ Stored families gave 2 at (3,1): stored data were not adversarial. So `strictSep
 `sorter_ratio_of_phi2`, `strictSeparation_of_phi*_three` are VACUOUS.
 Restated: OPEN `PhiLemmaK2W K w0` (lemma for w ≥ w0). CONDITIONAL: `strictSeparation_of_phiW` (n ≥ 4, w ≥ max 2 w0),
 `sorter_ratio_of_phiW` (9/8, n ≥ 8, w ≥ max 3 w0). Whether gadgets of this type break it for every w is being tested.
+
+### SIDE STATEMENT: NAND basis (SortVsCheck/Nand/)
+Old = B2 basis (main statement, unchanged). New = NAND-only basis, all gates count. Why = user-requested side model.
+PROVED: `StrictSeparationNand` def (Basis.lean:27); decide sanity (5-gate 2-key sorter, 2/6-gate checkers);
+transfer `exists_b2_of_nand` (B2 size ≤ NAND size), `exists_nand_of_b2` (NAND ≤ 5·B2, N ≥ 1; XNOR = 5 NANDs);
+`b2_sorter_lower_of_nand` (NAND sorter ≥ L ⇒ 5·B2 sorter ≥ L), `nand_sorter_lower_of_b2` (B2 lower bounds transfer unchanged);
+`exists_checker_nand` (Checker.lean:133): NAND checker ≤ (n−1)(5w−3) + 2(n−2).
+Consequence: a NAND ratio > 1 implies only B2 ratio > 1/5 — nothing for the main statement beyond constants.
