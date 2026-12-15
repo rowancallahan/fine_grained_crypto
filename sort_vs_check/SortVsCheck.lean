@@ -56,3 +56,4 @@ public import SortVsCheck.Monotone
 public import SortVsCheck.TwoKeyAM0
 public import SortVsCheck.TwoKeyAdaptive
 public import SortVsCheck.TwoSidedA
+public import SortVsCheck.LayerSem
