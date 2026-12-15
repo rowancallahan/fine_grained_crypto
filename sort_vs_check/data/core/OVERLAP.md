@@ -90,3 +90,39 @@ Readings:
   - ord + sort = sort + 2 (3 keys, w=1);
   - cmp + sort = sort + 1 (2 keys, w=2).
   - As a lemma candidate: cost(sort + cmp) ≥ cost(sort) + 1 for all w, i.e. an optimal sorter contains no wire equal to a comparison bit. It is exact at (2,1), (2,2), (3,1). At (2,1): sort = 2 = {a∧b, a∨b}, and a ≤ b, i.e. ¬a∨b, is not among them; cmp + sort = 3 (not run separately; obvious).
+
+## 4. Ordering only (no moving): three keys, B2, measure N
+
+Jobs:
+- (a) one comparison [a≤b];
+- (b) {[a≤b], [b≤c]} as two outputs (a shared key);
+- (c) the checker [a≤b ∧ b≤c];
+- (d) all three comparisons;
+- (e) order type: only the E3 encoding (= d) was run; "cheapest 3-wire code" is not encoded;
+- (f) rank of key a: "a is min", "a is max", "a is median" (one wire each), and {[a≤b], [a≤c]} (2 wires, the rank of a);
+- (g) control: {[a≤b], [c≤d]} on four keys (disjoint).
+
+Values are exact unless marked ≥ (≥ s means sizes < s refuted, s timed out at 900 s).
+
+| job | w=1 | w=2 | w=3 |
+|---|---|---|---|
+| (a) [a≤b] | 1 | 5 | 9 (data/compare) |
+| (b) {[a≤b],[b≤c]} | 2 | ≥ 9 (≤ 10); size 9 cube-split running | ≥ 8 (≤ 18) |
+| (c) checker | 3 | [8, 9] (9 = CheckerTwo, Lean) | ≥ 8 (≤ 19; resynthesis found nothing below 19) |
+| (d) all three | 3 | ≥ 9 (≤ 15) | – |
+| (f) a is min / max / median | 2 / 2 / 3 | ≥ 8 (min), ≥ 8 (median) | – |
+| (f) {[a≤b],[a≤c]} | 2 | ≥ 9 (≤ 10) | – |
+| (g) disjoint {[a≤b],[c≤d]} | 2 | ≥ 9 (≤ 10) | – |
+
+Sharing = sum of the single costs − joint cost:
+- **w=1:** zero everywhere. (b) 1+1−2 = 0; (d) 3·1−3 = 0; (g) 0. The checker costs one MORE than the two comparisons (3 = 2 + the AND), so at w=1 checking is not cheaper than finding both comparisons.
+- **w=2:**
+  - Checker: 5+5+1 − 9 = **≥ 2** (CheckerTwo: CHECK(3,2) ≤ 9 < 11). The checker is cheaper than computing both comparisons, which needs ≥ 9.
+  - Two comparisons as outputs: sharing ∈ {0, 1}, open. A size-9 cube split is running; it decides whether two comparisons on a shared key can save a gate at w=2.
+- **w=3:** no sharing found by resynthesis (CHECK(3,3) = 19 = 2·9 + 1, CHECK(4,3) = 29; checker_lowering.md). It is not excluded.
+
+On "cost{[a≤b],[b≤c]} ≥ 2·CMP(w) − c":
+- The data are consistent with c ≤ 1 at w ≤ 2. Exact: w=1, c=0. At w=2 it is open between c=0 and c=1.
+- The checker version (a single output) saves 2 at w=2 and nothing found at w=3. So all sharing seen comes from merging the two ANDs in the checker, not from the comparisons themselves.
+- **This is the smallest open instance:** cost{[a≤b],[b≤c]} at w=2 is 9 or 10. It is SAT-decidable: the cube run is in progress.
+- Bounded versus growing with w: everything seen is bounded (≤ 2), but we have exact data only at w ≤ 2. Growth is not excluded.

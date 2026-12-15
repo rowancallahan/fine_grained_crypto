@@ -1,0 +1,10 @@
+n=3 w=3 jobs=chk inputs=9 rows=512 nontrivial target classes=1
+ G=1 UNSAT 0.2s
+ G=2 UNSAT 0.4s
+ G=3 UNSAT 0.8s
+ G=4 UNSAT 1.1s
+ G=5 UNSAT 2.7s
+ G=6 UNSAT 19.5s
+ G=7 UNSAT 391.4s
+ G=8 TIMEOUT 900.0s
+RESULT unknown >= 8
