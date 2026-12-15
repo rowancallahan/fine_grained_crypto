@@ -1,0 +1,9 @@
+cell  #fam | target 4w-2 / 4w+4n-10 | min_fam max_{k,s} kill (family) | min_fam max kdce | min_fam min_{k,s} kill | min_fam min kdce
+(2,2)   2 |  6 /  6 | 7 (opt_2_2.json) | 9 (opt_2_2.json) | 7 (opt_2_2.json) | 9 (opt_2_2.json)
+(2,3)   4 | 10 / 10 | 12 (plain_2_3.json) | 18 (plain_2_3.json) | 12 (plain_2_3.json) | 18 (plain_2_3.json)
+(2,4)   1 | 14 / 14 | 15 (nat_2_4.json) | 25 (nat_2_4.json) | 15 (nat_2_4.json) | 25 (nat_2_4.json)
+(3,2)  20 |  6 / 10 | 23 (adv_sem_3_2_best.json) | 24 (adv_sem_3_2_best.json) | 21 (adv_sem_3_2_best.json) | 22 (ls_3_2_s0.json)
+(3,3)  62 | 10 / 14 | 32 (ls_3_3_s2.json) | 42 (adv_sem_3_3_best.json) | 27 (hunt_top_3_3_top_cap30_s110.json) | 42 (adv_sem_3_3_best.json)
+(3,4)   1 | 14 / 18 | 41 (nat_3_4.json) | 57 (nat_3_4.json) | 37 (nat_3_4.json) | 57 (nat_3_4.json)
+(4,2)   9 |  6 / 14 | 36 (adv_sem_4_2_best.json) | 38 (adv_sem_4_2_best.json) | 36 (adv_sem_4_2_best.json) | 38 (adv_sem_4_2_best.json)
+(4,3)   5 | 10 / 18 | 45 (ls_4_3_s1.json) | 57 (ls_4_3_s1.json) | 29 (sorter_4_3_1.json) | 57 (ls_4_3_s1.json)
