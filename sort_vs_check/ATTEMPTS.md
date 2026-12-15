@@ -534,3 +534,10 @@ Restated: OPEN `PhiLemmaK2W K w0` (lemma for w ≥ w0). CONDITIONAL: `strictSepa
 - Refuted in Lean: `not_phiLemmaK2_three`, `not_phiLemmaK2_of_le` (K ≤ 3) in `PhiK2Small.lean`. Counterexample at 3 keys, w = 1: the 7-gate sorter a01=x0⊕x1, a02=x0⊕x2, gg=a01∧a02, mj=gg⊕x0, par=a01⊕x2, an=mj∧par, orr=mj∨par has rlSide = 0 for every key and side.
 - Consequence: `strictSeparation_of_phi2_only`, `sorter_ratio_of_phi2`, `strictSeparation_of_phi2_three`, `strictSeparation_of_phi_three` are vacuous (false hypothesis). Do not cite.
 - New (`PhiWidth.lean:20`): `PhiLemmaK2W K w0` — same statement restricted to w ≥ w0. Open; untested against XOR-hiding gadgets at w ≥ 2. Conditional: `strictSeparation_of_phiW`, `sorter_ratio_of_phiW`.
+### SIDE STATEMENT: NAND basis (SortVsCheck/Nand/)
+Old = B2 basis (main statement, unchanged). New = NAND-only basis, all gates count. Why = user-requested side model.
+PROVED: `StrictSeparationNand` def (Basis.lean:27); decide sanity (5-gate 2-key sorter, 2/6-gate checkers);
+transfer `exists_b2_of_nand` (B2 size ≤ NAND size), `exists_nand_of_b2` (NAND ≤ 5·B2, N ≥ 1; XNOR = 5 NANDs);
+`b2_sorter_lower_of_nand` (NAND sorter ≥ L ⇒ 5·B2 sorter ≥ L), `nand_sorter_lower_of_b2` (B2 lower bounds transfer unchanged);
+`exists_checker_nand` (Checker.lean:133): NAND checker ≤ (n−1)(5w−3) + 2(n−2).
+Consequence: a NAND ratio > 1 implies only B2 ratio > 1/5 — nothing for the main statement beyond constants.
