@@ -7,8 +7,8 @@ public import SortVsCheck.Cell32Fourteen
 # Cell `(3, 5)`, conditional on the width-three two-top-zero residual
 
 `MuxResidualLower 1 2` (OPEN in Lean; reduced by Astra's paper argument,
-`data/astra/muxsearch/README.md`, to a five-input bound of `13` classes, which is SAT-verified
-in `data/chain27/WIDTHS.md`) gives `SortFamBound 3 3 22`, hence `36` classes at width `5`,
+`data/astra/muxsearch/README.md`, to a five-input bound of `13` classes; SAT so far: sizes 10 and 11 UNSAT, 12 running,
+`data/chain27/WIDTHS.md`) gives `SortFamBound 3 3 22`, hence `36` classes at width `5`,
 above the checker's `35`.
 -/
 
