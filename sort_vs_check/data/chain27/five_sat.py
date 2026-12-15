@@ -1,12 +1,15 @@
 """Min class count N (= B2 gates, outputs up to complement, literals free) of Astra's five-input
 residual (data/astra/muxsearch/README.md): inputs (y,B,a,b,c); outputs q=y&B, r=!y&B and the three
-low outputs of the table there. usage: five_sat.py G [nohigh]
+low outputs of the table there. usage: five_sat.py G [nohigh] [qr] [cube=K]
+qr: WLOG gates 0,1 are q=y&B, r=!y&B read directly from inputs (a gate computing q can always be
+replaced by one reading y,B). cube=K: gate 2 uses pair number K (cube split for parallel runs).
 Symmetry breaking (WLOG): normal gates, nondegenerate, every gate read or an output, canonical order."""
 import sys, time
 from pysat.solvers import Cadical153
 from pysat.formula import IDPool
 from pysat.card import CardEnc
-G=int(sys.argv[1]); nohigh=len(sys.argv)>2; NI=5
+G=int(sys.argv[1]); args=sys.argv[2:]; nohigh='nohigh' in args; QR='qr' in args; NI=5
+cube=[int(a[5:]) for a in args if a.startswith('cube=')]
 def F(y,B,a,b,c):
     if (y,B)==(0,0): low=[a&b&c,(a&b)|(a&c)|(b&c),a|b|c]
     elif (y,B)==(0,1): low=[a&c,a|c,b]
@@ -52,8 +55,14 @@ for g in range(G-1):
     for (a,c) in pairs[x]:
         for (d,e_) in pairs[x+1]:
             if (d,e_)<(a,c) and x not in (d,e_): cl.append([-V('s',x,a,c),-V('s',x+1,d,e_)])
+if QR:
+    y,B=0,1
+    cl.append([V('s',NI,y,B)]); cl+=[[-V('f',NI,0,0)],[-V('f',NI,0,1)],[-V('f',NI,1,0)],[V('f',NI,1,1)]]
+    cl.append([V('s',NI+1,y,B)]); cl+=[[-V('f',NI+1,0,0)],[V('f',NI+1,0,1)],[-V('f',NI+1,1,0)],[-V('f',NI+1,1,1)]]
+for K in cube:
+    cl.append([V('s',NI+2,*pairs[NI+2][K])])
 t0=time.time(); s=Cadical153(bootstrap_with=cl); res=s.solve()
-print('five','nohigh' if nohigh else 'full','G=',G,'SAT' if res else 'UNSAT',f'{time.time()-t0:.1f}s',flush=True)
+print('five',' '.join(args) or 'full','G=',G,'SAT' if res else 'UNSAT',f'{time.time()-t0:.1f}s',flush=True)
 if res:
     m=set(v for v in s.get_model() if v>0)
     for g in range(G):
