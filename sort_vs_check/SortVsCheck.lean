@@ -105,3 +105,4 @@ public import SortVsCheck.Nand.RankIdentity
 public import SortVsCheck.Cell43
 public import SortVsCheck.CompareProps
 public import SortVsCheck.WeakNoShare
+public import SortVsCheck.Place
