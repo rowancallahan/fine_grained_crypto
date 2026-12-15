@@ -107,7 +107,7 @@ Values are exact unless marked ≥ (≥ s means sizes < s refuted, s timed out a
 | job | w=1 | w=2 | w=3 |
 |---|---|---|---|
 | (a) [a≤b] | 1 | 5 | 9 (data/compare) |
-| (b) {[a≤b],[b≤c]} | 2 | ≥ 9 (≤ 10); size 9 cube-split running | ≥ 8 (≤ 18) |
+| (b) {[a≤b],[b≤c]} | 2 | **10 exact** (≤ 8 UNSAT; 9 UNSAT in all 15 first-gate cubes, 50–964 s each) | ≥ 8 (≤ 18) |
 | (c) checker | 3 | [8, 9] (9 = CheckerTwo, Lean) | ≥ 8 (≤ 19; resynthesis found nothing below 19) |
 | (d) all three | 3 | ≥ 9 (≤ 15) | – |
 | (f) a is min / max / median | 2 / 2 / 3 | ≥ 8 (min), ≥ 8 (median) | – |
@@ -118,11 +118,11 @@ Sharing = sum of the single costs − joint cost:
 - **w=1:** zero everywhere. (b) 1+1−2 = 0; (d) 3·1−3 = 0; (g) 0. The checker costs one MORE than the two comparisons (3 = 2 + the AND), so at w=1 checking is not cheaper than finding both comparisons.
 - **w=2:**
   - Checker: 5+5+1 − 9 = **≥ 2** (CheckerTwo: CHECK(3,2) ≤ 9 < 11). The checker is cheaper than computing both comparisons, which needs ≥ 9.
-  - Two comparisons as outputs: sharing ∈ {0, 1}, open. A size-9 cube split is running; it decides whether two comparisons on a shared key can save a gate at w=2.
+  - Two comparisons as outputs: sharing **0** (exact: 10 = 5 + 5). Two comparisons on a shared key save nothing at w=2.
 - **w=3:** no sharing found by resynthesis (CHECK(3,3) = 19 = 2·9 + 1, CHECK(4,3) = 29; checker_lowering.md). It is not excluded.
 
 On "cost{[a≤b],[b≤c]} ≥ 2·CMP(w) − c":
-- The data are consistent with c ≤ 1 at w ≤ 2. Exact: w=1, c=0. At w=2 it is open between c=0 and c=1.
+- Exact data give c = 0 at w = 1 and at w = 2: two comparisons sharing a key cost exactly 2·CMP.
 - The checker version (a single output) saves 2 at w=2 and nothing found at w=3. So all sharing seen comes from merging the two ANDs in the checker, not from the comparisons themselves.
-- **This is the smallest open instance:** cost{[a≤b],[b≤c]} at w=2 is 9 or 10. It is SAT-decidable: the cube run is in progress.
+- **Settled at w=2:** cost{[a≤b],[b≤c]} = 10 = 2·CMP(2), so c = 0 at w = 1, 2 (SAT only). The smallest open instance moves to w=3: is it 18?
 - Bounded versus growing with w: everything seen is bounded (≤ 2), but we have exact data only at w ≤ 2. Growth is not excluded.

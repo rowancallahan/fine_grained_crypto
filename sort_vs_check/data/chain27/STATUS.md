@@ -96,3 +96,9 @@ At Four8, WASTE is equivalent to `four8` and holds. The data identify the wasted
   - Per bit level: at most 8 shared gates. The comparator network gives 8w − 4.
   - Only one shared gate per level is a pair XOR a_j ⊕ b_j; the rest are multi-level prefix-chain gates.
   - The data support shared ≤ 8w + O(1) over the measured circuits (data only).
+
+### 2026-12-15 ~23:45 — ordering only (data/core/OVERLAP.md §4)
+- **w=2, two comparisons sharing a key: cost{[a≤b], [b≤c]} = 10 = 2·CMP(2), exact.** Sizes ≤ 8 are refuted; size 9 is UNSAT in all 15 first-gate cubes (50–964 s each). Sharing 0. SAT only, no certificate.
+- **w=1:** zero sharing everywhere: two comparisons cost 2, the checker 3, all three comparisons 3. "a is min / max / median" cost 2 / 2 / 3.
+- **The only sharing seen is inside the checker:** CHECK(3,2) ≤ 9 < 2·5 + 1. The two ANDs merge, not the comparisons.
+- **The smallest open instance of cost{[a≤b], [b≤c]} ≥ 2·CMP(w) − c** is now w=3: is it 18? Lower bound 8 so far.
