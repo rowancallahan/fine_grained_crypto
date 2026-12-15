@@ -101,6 +101,7 @@ public import SortVsCheck.Nand.CheckerBest
 public import SortVsCheck.Cell33ThetaM
 public import SortVsCheck.Cell33EightRest
 public import SortVsCheck.Cell33ThinMask
+public import SortVsCheck.Cell33ThinAdapt
 public import SortVsCheck.Nand.AdaptKey
 public import SortVsCheck.Nand.RankIdentity
 public import SortVsCheck.Cell43
