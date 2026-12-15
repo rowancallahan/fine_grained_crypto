@@ -62,3 +62,4 @@ public import SortVsCheck.TwoKeyAdaptive
 public import SortVsCheck.TwoSidedA
 public import SortVsCheck.LayerSem
 public import SortVsCheck.Parts
+public import SortVsCheck.IsolationOne
