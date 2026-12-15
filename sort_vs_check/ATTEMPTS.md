@@ -431,3 +431,10 @@ So the Lean `PhiLemmaK K` (0-side only) needs K ≥ 5 on stored data ((3,4): 16�
 adv_sem_3_2_best (rl_no 4 < 5). Both-sides data are consistent with K = 3. Duality f ↦ ¬f(¬x) maps 1^w fixings
 to 0^w fixings with identical rl_no (0 violations) — so a both-sides Lean Prop can be reduced to phi_restrict via duality.
 (Helper's "n=2 needs growing K" concerns 2-key families, which PhiLemmaK does not cover: it requires ≥ 3 keys.)
+
+### PhiBase (PhiBase.lean) and PhiSepBase.lean
+PROVED: `phiBound_two_outputs : PhiBound 2 w (2w)` (2w distinct non-trivial output classes). `phi_step_two` (top-bit-pair
+restriction instance of phi_restrict_abs). CONDITIONAL on open `PhiKer3`: `phiBound_two_of_ker3 : PhiBound 2 w (3w−1)`.
+FAILED: slope-4 base by peeling one bit pair — kernel is exactly 3 on opt_2_2, sa_2_3_b (Φ drops only 3; restricted family not optimal).
+NEW: `strictSeparation_of_phi2_only` — StrictSeparation n w for all n ≥ 4, w ≥ 2, conditional ONLY on `PhiLemmaK2 3`
+(uses the proved 2w base; PhiBase2 no longer needed).
