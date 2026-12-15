@@ -1,0 +1,4 @@
+all n=2 required non-atom outputs: 3
+all n=2 K=12 drop<=4 deaths<=3 TIMEOUT 115s
+all n=2 K=13 drop<=4 deaths<=3 TIMEOUT 115s
+all n=2 K=14 drop<=4 deaths<=3 TIMEOUT 115s
