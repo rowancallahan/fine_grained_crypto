@@ -1,0 +1,14 @@
+R1 promise satisfiable and identifications hold on all samples: True
+exhaustive n=4 w=3: all 1024 (s,low) points have a promise advice
+half_mux 4 2 valid on R1 family: True | valid on general PLACE promise: False
+half_mux 4 3 valid on R1 family: True | valid on general PLACE promise: False
+half_mux 4 4 valid on R1 family: True | valid on general PLACE promise: False
+half_mux 8 2 valid on R1 family: True | valid on general PLACE promise: False
+half_mux 8 3 valid on R1 family: True | valid on general PLACE promise: False
+half_mux 8 4 valid on R1 family: True | valid on general PLACE promise: False
+half_rank 4 2 valid on R1 family: True | valid on general PLACE promise: False
+half_rank 4 3 valid on R1 family: True | valid on general PLACE promise: False
+half_rank 4 4 valid on R1 family: True | valid on general PLACE promise: False
+half_rank 8 2 valid on R1 family: True | valid on general PLACE promise: False
+half_rank 8 3 valid on R1 family: True | valid on general PLACE promise: False
+half_rank 8 4 valid on R1 family: True | valid on general PLACE promise: False
