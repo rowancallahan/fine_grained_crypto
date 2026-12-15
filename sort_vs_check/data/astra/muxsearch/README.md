@@ -189,3 +189,15 @@ python3 -B data/astra/muxsearch/run_twelve.py \
 ```
 
 Resume from the same JSON Lines file after the existing process exits. The run does not generate proof certificates.
+
+### Refining the five unknown prefixes
+
+The initial run returned UNSAT for NNN, FFN and FFF, and unknown for NNF, NFN, NFF, FNN and FNF. Its original log is unchanged. The refinement enumerates 37 feasible length-six prefixes under only those five unknown prefixes, ordered by the number of possible suffixes. Exhaustive enumeration verifies that they partition exactly the 213 remaining freshness patterns. The search uses only the size-12 projection constraints and the chosen prefix.
+
+```sh
+python3 -B data/astra/muxsearch/run_twelve.py \
+  --refine-unknown --log data/astra/muxsearch/twelve-refined.jsonl \
+  --seconds 14400 --budget 2000000
+```
+
+Resume with the same log after the process exits. The 213 patterns include three FNF patterns already excluded by the earlier common-size-eight run. The union of both initial runs covers 165 distinct patterns. No certificates were checked.
