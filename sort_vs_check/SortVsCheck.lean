@@ -146,3 +146,4 @@ public import SortVsCheck.JobCosts
 public import SortVsCheck.Place3Lower
 public import SortVsCheck.TagReductionN
 public import SortVsCheck.NoShareDisjoint
+import SortVsCheck.CmpU2
