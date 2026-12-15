@@ -49,3 +49,15 @@ B2 `widthStep_layer` (2n classes) does not lift to functions: class merges into 
 | `NandKeyKill K w0` | OPEN: n ≥ 2, w ≥ w0: NandFamBound n w B → NandFamBound (n+1) w (B + 5w − K) | Nand/KeyKill.lean:38 |
 | `nand_sorter_of_keyKill` | CONDITIONAL (NandKeyKill 1 w0): NAND sorter ≥ 5nw − n − 5w + 1, n ≥ 2, w ≥ max 1 w0 | Nand/KeyKill.lean:54 |
 | `strictSeparationNand_of_keyKill` | CONDITIONAL (NandKeyKill 1 w0): StrictSeparationNand n w, n ≥ 2, w ≥ max 1 w0 | Nand/KeyKill.lean:65 |
+
+## Unconditional per-bit key step (Nand/PerBitM.lean) — n·w coefficient 3
+| result | statement | file:line |
+|---|---|---|
+| `M_kill_three` | fixing t := 0 kills ≥ 3 non-atom members (f0 → 0, plus two distinct members → 1, via `conduit`) | Nand/PerBitM.lean:86 |
+| `nandBitKill_three_M` | PROVED (duplicate of main's PerBitKill.nandBitKill_three): NandBitKill (fun _ _ => 3) 0 | Nand/PerBitM.lean:289 |
+| `nandFamBound_succ_of_bitKill` | general telescoping: NandFamBound n w B → NandFamBound (n+1) w (B + Σ_j c w j) | Nand/PerBitM.lean:309 |
+| `nandKeyStep` | PROVED: n ≥ 2: NandFamBound n w B → NandFamBound (n+1) w (B + 3w) | Nand/PerBitM.lean:317 |
+| `nand_sorter_perbit_M` | PROVED (= main's PerBitKill.nand_sorter_perbit): every NAND sorter, n ≥ 2, w ≥ 1: 3nw ≤ size + w + 1 | Nand/PerBitM.lean:333 |
+| `nand_sorter_four_eight_87` | PROVED: NAND sorter (4,8) ≥ 87 (checker ≤ 115) | Nand/PerBitM.lean:347 |
+Margin vs checker (5nw − n − 5w − 1): (3nw − w − 1) − checker = −2nw + n + 4w — still negative for n ≥ 3; need +2w per key (5w − 1 total).
+| `nand_sorter_four_eight_perbit` | PROVED: NAND sorter (4,8) ≥ 87 via PerBitKill.nand_sorter_perbit | Nand/Cell48.lean |
