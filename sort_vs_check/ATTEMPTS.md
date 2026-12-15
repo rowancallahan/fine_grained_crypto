@@ -476,3 +476,13 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
 - TwoKill n=4, L=12: PARTIAL, stopped by coordinator 01:07 (runner containers restarted every ~10 min). 71/512 chunks COMPLETE,
   all found=0 (data/slope/results_L12_partial; chunk list in its README). No conclusion for L=12.
   Complete result stands: every SL family of ≤ 11 classes containing T1..T4 (n=4) has TwoKill ≥ 8 (C++ search, not Lean).
+### Isolation adversary (ISO_ADV.md) — ordinary-N IsolationStep 4 4 10 refuted on masked families
+Masked families (verify_sl.py-checked) cap max-over-fixings ordinary isolation kill at ~2w+2n−2
+((3,3)9, (3,5)11, (4,3)12, (2,6)14) < 4w+4n−10. kill'_dce on the same families stays 92–126.
+Any a ≥ 4 isolation step must use kill' or Φ, not raw N.
+
+### Φ measure in Lean (PhiCore.lean, Phi.lean, PhiSep.lean)
+Proved: `phi_le_N` (Φ ≤ N), `phi_restrict` (zero-key restriction: Φ(S|ρ) + w + rlNo ≤ Φ(S)), `phiBound_step`,
+`sortFamBound_of_phi` (conditional), `strictSeparation_of_phi` / `_three` (conditional, all n ≥ 2, w ≥ 1, K ≤ w+2).
+OPEN Props: `PhiLemmaK K` (∃ key permutation, zero-side only, rlNo ≥ 4w − K; data needs K ≥ 3) and `PhiBase2` (ΦBound 2 w (4w−2)).
+Caveat: PhiLemmaK models only the 0^w side; data max is over both sides. Degree/ANF/MC routes to K fail (LEMMAK_DEG.md).
