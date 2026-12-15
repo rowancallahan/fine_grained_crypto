@@ -71,3 +71,50 @@ minimum. Relation to `Relative.LowLevel n` (sorter at w+1 bits ≥ checker at w 
 compares different widths and gives separation via `CheckStep`; `SortGeCheckPlus` is same-width and needs
 no CheckStep. By the w = 1 data, `SortGeCheckPlus r n 1` holds with r = SORT − CHECK ≥ n (proved:
 `margin_one_bit`), but a parts-additive form with r ≈ ROUTE would be false there.
+
+## Two-key "conditional flip" trick: classification of per-layer kills (layerclass_*, 2026-12-15)
+
+Families: 275 rebuilt two-key sorter families (166 minimal (2,2), 41 other w=2, 36 w=3, 27 w=4, 5 w=5); the
+"383 families" are not stored as a collection on lead/two-key, so w ≥ 3 rests on 36/27/5 families. Peel = fix the
+top layer (a_j, b_j) := 0 (c = 1 gives identical numbers). Types: T = layer output (AND/OR of a_j, b_j); D =
+symmetric function of position j only (d_j); C = asymmetric position-j function or function of the comparison
+state; M = everything else depending on layer j (enable s∧d_p, lower output bits); S-rule = cone of an explicit
+gt/lt flag where the circuit has one. Full tables: layerclass_hist_*.txt, layerclass_gates.txt.
+
+- Per layer always: 2 T die (both layer outputs). Functional rule: #M ≥ 1–2, #C+#D ≥ 1 (min over families).
+  S-rule (flagged families, 22–23 per w): #C+#D ≥ 4 on every layer, #M ≥ 1 (0 once).
+- Natural circuits (ripple-xor, prefix, 18-gate LSB-first): per layer T/D/C/M = 2/1/3/1 → 7. So the "7 = 4
+  compare + 3 move" reading holds with move = {min_j, max_j (T), enable p_j = s∧d_j (M)}; strict "≥ 3 M-type
+  die" is not the right test (true in only ~1/3 of families at w=2).
+- Shared gates: sort22 (9 gates) has no explicit flag; the bit-1 compare and move fuse into one mux
+  (max1 = a1∧¬lt0 ∨ b1∧¬gt0, min1 = d1 ⊕ max1); d1 feeds the move only. The 17-gate MSB-first (2,3) circuit
+  has no d_i at all (max_j = a_j ⊕ b_j ⊕ min_j, state updates reuse moved-bit gates). The 18-gate LSB-first one
+  shares the flag and d1 only.
+- So the savings below 7w−3 are NOT just "one shared XOR per bit + top AND/OR": the last-bit compare/move fuse
+  and the identity max = a⊕b⊕min lets the comparison state reuse moved bits. Per pair this saved 2 at w=2, 1 at
+  w=3 (17 vs 18); data does not show per-bit growth, but w ≥ 3 has few families.
+- Bound to aim at: per layer kill ≥ 2 (T) + 4 (compare, S-rule) + 1 (enable) = 7, i.e. SORT(2,w) ≥ 7w − K.
+  Proved lemmas see: G1/G5 the 2 T; reader_drop/first-reader 1 compare gate; Lemma O/U one more. Nobody counts
+  the 3 interior compare gates (masked chain) or the enable. Data supports 6 per layer as the minimum at the last
+  peeled layer and ≥ 7 elsewhere on the families available.
+- (3) n keys: a d-type gate is a function of one bit position of TWO keys, so it serves one pair only; a key in
+  two adjacent pairs needs two different d's (k_{i−1,j} ⊕ k_{i,j}, k_{i,j} ⊕ k_{i+1,j}). Cross-pair sharing exists
+  but is of another kind: CheckerTwo reuses h_i in both borrows (h_i ⊕ t_{i−1}, h_i ⊕ t_i), and at w = 1 thresholds
+  serve every pair at once (compare = move entirely, sharing ≈ 2n − 3). In networks, later comparators act on
+  intermediate keys, so "d-type in the inputs" does not apply beyond the first layer.
+
+## Thin masked open case (TwoKeyFive.lean:301) on the data (thin_*, 2026-12-15)
+
+- 275 families × 4 variants (id, swap, dual, swap+dual) = 1100 rows: top-layer kill min 5 (w=2), 6 (w=3,4), 7 (w=5);
+  1100 XOR-mask adversarial rewrites: min 5 at w=2, ≥ 8 at w ≥ 3. No kill-4 family: TwoKeyThinMaskedOpen not refuted.
+- The open case (|KSet| = 3 and masked) occurs ONLY at w = 2 in the data (146 (g,t) cases, 20 distinct families);
+  at w ≥ 3 every family has |KSet| ≥ 4 (so the proved `step5_of_K4` route applies there, on this data).
+- In the open case the dead classes are always AND, OR, g (step 1, t := 0) and the masking gate g' = t'⊕h (step 2,
+  `drop_one`), plus a 5th class X, never an output and never in KSet, in one of two shapes:
+  A (34/146): X is a second t-collapser (another direct reader of t, or a child of g such as a1 ⊕ g, or the mux
+  b0 ? a1 : b1) → step 1 kills ≥ 4;
+  B (112/146): X depends on t' through g' and merges at t' = 0 with a sibling, typically the other key's low output
+  bit (min1/max1) and a helper differing only on t' = 1 → step 2 kills ≥ 2.
+  Proof plan suggested by the data: dichotomy "step 1 kills ≥ 4 or step 2 kills ≥ 2" in the masked case.
+- Enable gate at interior layers (w ≥ 3, 105 family-layers): #M ≥ 1 always (min 1, once; Men type); a lower output
+  bit dies in only 15/105; in 24 layers no order-flag gate exists at all. No fusion removing all move-type deaths.

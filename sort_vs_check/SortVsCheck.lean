@@ -83,4 +83,17 @@ public import SortVsCheck.Nand.Fam
 public import SortVsCheck.Basis.Lift
 public import SortVsCheck.Basis.Gates
 public import SortVsCheck.Basis.Degen
+public import SortVsCheck.Nand.TwoKeyNand
+public import SortVsCheck.Nand.PairSplit
+public import SortVsCheck.Tagging
+public import SortVsCheck.Nand.Width
 public import SortVsCheck.LongKey
+public import SortVsCheck.Max
+public import SortVsCheck.Nand.KeyKill
+public import SortVsCheck.Nand.Cell48
+public import SortVsCheck.Nand.BitKill
+public import SortVsCheck.Nand.PerBitM
+public import SortVsCheck.Nand.PerBit
+public import SortVsCheck.Nand.PerBitKill
+public import SortVsCheck.Nand.PerBit4
+public import SortVsCheck.Nand.WidthOne

@@ -1,0 +1,113 @@
+width/init/3_2__layermenu_bestZ_3_2.txt              n=3 w=2 gates=108 M= 75 | col0: colonly=27 neg= 4 pos= 0 constother= 3 merges=21 drop=51 | col1: colonly=27 neg= 4 drop=51 | 5(n-1)+1=11
+width/init/3_2__machine_circuits_sort_3_2.txt        n=3 w=2 gates= 77 M= 56 | col0: colonly=26 neg= 3 pos= 0 constother= 3 merges= 1 drop=30 | col1: colonly=26 neg= 3 drop=30 | 5(n-1)+1=11
+width/init/3_2__net13.txt                            n=3 w=2 gates= 39 M= 38 | col0: colonly=17 neg= 1 pos= 1 constother= 3 merges= 3 drop=24 | col1: colonly=17 neg= 1 drop=24 | 5(n-1)+1=11
+width/init/3_2__netrip.txt                           n=3 w=2 gates= 57 M= 51 | col0: colonly= 6 neg= 2 pos= 0 constother=18 merges=10 drop=34 | col1: colonly= 6 neg= 2 drop=34 | 5(n-1)+1=11
+width/init/3_3__layermenu_bestZ_3_3.txt              n=3 w=3 gates=195 M=162 | col0: colonly=24 neg= 4 pos= 0 constother=21 merges=21 drop=66 | col1: colonly=24 neg= 4 drop=66 | 5(n-1)+1=11
+width/init/3_3__machine_circuits_sort_3_3.txt        n=3 w=3 gates=182 M=167 | col0: colonly=26 neg= 4 pos= 0 constother=15 merges=24 drop=65 | col1: colonly=26 neg= 4 drop=65 | 5(n-1)+1=11
+width/init/3_3__netrip.txt                           n=3 w=3 gates= 90 M= 84 | col0: colonly= 6 neg= 0 pos= 0 constother=15 merges= 9 drop=30 | col1: colonly= 6 neg= 0 drop=30 | 5(n-1)+1=11
+width/init/3_3__twokey_newupper_circ_3_3_N50_s4.txt  n=3 w=3 gates=185 M=171 | col0: colonly=22 neg= 2 pos= 0 constother=19 merges=30 drop=71 | col1: colonly=22 neg= 2 drop=71 | 5(n-1)+1=11
+width/init/4_2__layermenu_bestZ_4_2.txt              n=4 w=2 gates=180 M=124 | col0: colonly=44 neg= 4 pos= 0 constother= 5 merges=36 drop=85 | col1: colonly=44 neg= 4 drop=85 | 5(n-1)+1=16
+width/init/4_2__machine_circuits_sort_4_2.txt        n=4 w=2 gates=127 M= 92 | col0: colonly=42 neg= 4 pos= 0 constother= 5 merges= 3 drop=50 | col1: colonly=42 neg= 4 drop=50 | 5(n-1)+1=16
+width/init/4_2__net13.txt                            n=4 w=2 gates= 65 M= 63 | col0: colonly=28 neg= 2 pos= 2 constother= 5 merges= 5 drop=40 | col1: colonly=28 neg= 2 drop=40 | 5(n-1)+1=16
+width/init/4_2__netrip.txt                           n=4 w=2 gates= 95 M= 85 | col0: colonly=10 neg= 2 pos= 0 constother=30 merges=16 drop=56 | col1: colonly=10 neg= 2 drop=56 | 5(n-1)+1=16
+width/init/4_3__netrip.txt                           n=4 w=3 gates=150 M=140 | col0: colonly=10 neg= 0 pos= 0 constother=25 merges=15 drop=50 | col1: colonly=10 neg= 0 drop=50 | 5(n-1)+1=16
+width/init/5_2__net13.txt                            n=5 w=2 gates=117 M=112 | col0: colonly=49 neg= 3 pos= 3 constother= 9 merges=11 drop=72 | col1: colonly=49 neg= 3 drop=72 | 5(n-1)+1=21
+width/init/5_2__netrip.txt                           n=5 w=2 gates=171 M=153 | col0: colonly=18 neg= 2 pos= 0 constother=54 merges=29 drop=101 | col1: colonly=18 neg= 2 drop=101 | 5(n-1)+1=21
+width/out/3_2__net13.s1.txt                          n=3 w=2 gates= 35 M= 35 | col0: colonly= 8 neg= 4 pos= 2 constother= 8 merges= 3 drop=21 | col1: colonly= 8 neg= 6 drop=21 | 5(n-1)+1=11
+width/out/4_2__net13.s1.txt                          n=4 w=2 gates= 62 M= 62 | col0: colonly=27 neg= 4 pos= 2 constother= 5 merges= 5 drop=39 | col1: colonly=27 neg= 4 drop=39 | 5(n-1)+1=16
+width/out/4_3__netrip.s1.txt                         n=4 w=3 gates=122 M=122 | col0: colonly=18 neg= 3 pos= 0 constother= 9 merges=15 drop=42 | col1: colonly=18 neg= 1 drop=41 | 5(n-1)+1=16
+width/out/5_2__net13.s1.txt                          n=5 w=2 gates=107 M=107 | col0: colonly=43 neg= 5 pos= 3 constother=10 merges=12 drop=68 | col1: colonly=43 neg= 5 drop=68 | 5(n-1)+1=21
+results.jsonl:5:0                                    n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:1                                    n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:2                                    n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:3                                    n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:4                                    n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:5                                    n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:6                                    n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:7                                    n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:8                                    n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:9                                    n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:10                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:11                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:12                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:13                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:14                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:15                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:16                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:17                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:18                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:19                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:20                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:21                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:22                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:23                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:24                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:25                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:26                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:27                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:28                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:29                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:30                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:31                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:32                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:33                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:34                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:35                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:36                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:37                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:38                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:5:39                                   n=3 w=1 gates= 11 M= 11 | col0: colonly=11 neg= 0 pos= 0 constother= 0 merges= 0 drop=11 | col1: colonly=11 neg= 0 drop=11 | 5(n-1)+1=11
+results.jsonl:6:0                                    n=2 w=2 gates= 13 M= 13 | col0: colonly= 6 neg= 1 pos= 1 constother= 1 merges= 0 drop= 8 | col1: colonly= 6 neg= 1 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:1                                    n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 1 pos= 1 constother= 4 merges= 0 drop= 8 | col1: colonly= 3 neg= 3 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:2                                    n=2 w=2 gates= 13 M= 13 | col0: colonly= 4 neg= 2 pos= 1 constother= 3 merges= 0 drop= 8 | col1: colonly= 4 neg= 2 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:3                                    n=2 w=2 gates= 13 M= 13 | col0: colonly= 6 neg= 2 pos= 1 constother= 1 merges= 0 drop= 8 | col1: colonly= 6 neg= 2 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:4                                    n=2 w=2 gates= 13 M= 13 | col0: colonly= 4 neg= 2 pos= 1 constother= 3 merges= 0 drop= 8 | col1: colonly= 4 neg= 2 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:5                                    n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 1 pos= 1 constother= 4 merges= 0 drop= 8 | col1: colonly= 3 neg= 3 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:6                                    n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 1 pos= 1 constother= 4 merges= 0 drop= 8 | col1: colonly= 3 neg= 3 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:7                                    n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 1 pos= 1 constother= 4 merges= 0 drop= 8 | col1: colonly= 3 neg= 4 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:8                                    n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 2 pos= 0 constother= 4 merges= 0 drop= 7 | col1: colonly= 3 neg= 3 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:9                                    n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 2 pos= 0 constother= 4 merges= 0 drop= 7 | col1: colonly= 3 neg= 4 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:10                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 2 pos= 0 constother= 4 merges= 0 drop= 7 | col1: colonly= 3 neg= 3 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:11                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 2 pos= 0 constother= 4 merges= 0 drop= 7 | col1: colonly= 3 neg= 4 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:12                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 1 pos= 1 constother= 4 merges= 0 drop= 8 | col1: colonly= 3 neg= 4 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:13                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 2 pos= 1 constother= 4 merges= 0 drop= 8 | col1: colonly= 3 neg= 4 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:14                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 2 pos= 1 constother= 4 merges= 0 drop= 8 | col1: colonly= 3 neg= 3 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:15                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 6 neg= 2 pos= 0 constother= 1 merges= 0 drop= 7 | col1: colonly= 6 neg= 2 drop= 7 | 5(n-1)+1=6
+results.jsonl:6:16                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 2 pos= 0 constother= 4 merges= 0 drop= 7 | col1: colonly= 3 neg= 4 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:17                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 4 neg= 2 pos= 1 constother= 3 merges= 0 drop= 8 | col1: colonly= 4 neg= 2 drop= 7 | 5(n-1)+1=6
+results.jsonl:6:18                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 4 neg= 2 pos= 1 constother= 3 merges= 0 drop= 8 | col1: colonly= 4 neg= 2 drop= 7 | 5(n-1)+1=6
+results.jsonl:6:19                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 6 neg= 2 pos= 0 constother= 1 merges= 0 drop= 7 | col1: colonly= 6 neg= 2 drop= 7 | 5(n-1)+1=6
+results.jsonl:6:20                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 4 neg= 2 pos= 0 constother= 3 merges= 0 drop= 7 | col1: colonly= 4 neg= 2 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:21                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 4 neg= 2 pos= 0 constother= 3 merges= 0 drop= 7 | col1: colonly= 4 neg= 3 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:22                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 4 neg= 2 pos= 1 constother= 3 merges= 0 drop= 8 | col1: colonly= 4 neg= 3 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:23                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 2 pos= 1 constother= 4 merges= 0 drop= 8 | col1: colonly= 3 neg= 3 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:24                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 4 neg= 2 pos= 0 constother= 3 merges= 0 drop= 7 | col1: colonly= 4 neg= 3 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:25                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 1 pos= 1 constother= 4 merges= 0 drop= 8 | col1: colonly= 3 neg= 4 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:26                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 6 neg= 2 pos= 1 constother= 1 merges= 0 drop= 8 | col1: colonly= 6 neg= 2 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:27                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 2 pos= 1 constother= 4 merges= 0 drop= 8 | col1: colonly= 3 neg= 4 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:28                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 2 pos= 1 constother= 4 merges= 0 drop= 8 | col1: colonly= 3 neg= 3 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:29                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 4 neg= 2 pos= 0 constother= 3 merges= 0 drop= 7 | col1: colonly= 4 neg= 2 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:30                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 6 neg= 1 pos= 1 constother= 1 merges= 0 drop= 8 | col1: colonly= 6 neg= 1 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:31                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 1 pos= 1 constother= 4 merges= 0 drop= 8 | col1: colonly= 3 neg= 3 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:32                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 6 neg= 2 pos= 0 constother= 1 merges= 0 drop= 7 | col1: colonly= 6 neg= 2 drop= 7 | 5(n-1)+1=6
+results.jsonl:6:33                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 4 neg= 2 pos= 1 constother= 3 merges= 0 drop= 8 | col1: colonly= 4 neg= 3 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:34                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 2 pos= 0 constother= 4 merges= 0 drop= 7 | col1: colonly= 3 neg= 3 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:35                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 2 pos= 0 constother= 4 merges= 0 drop= 7 | col1: colonly= 3 neg= 4 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:36                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 6 neg= 2 pos= 0 constother= 1 merges= 0 drop= 7 | col1: colonly= 6 neg= 2 drop= 7 | 5(n-1)+1=6
+results.jsonl:6:37                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 6 neg= 2 pos= 0 constother= 1 merges= 0 drop= 7 | col1: colonly= 6 neg= 2 drop= 7 | 5(n-1)+1=6
+results.jsonl:6:38                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 2 pos= 1 constother= 4 merges= 0 drop= 8 | col1: colonly= 3 neg= 4 drop= 8 | 5(n-1)+1=6
+results.jsonl:6:39                                   n=2 w=2 gates= 13 M= 13 | col0: colonly= 3 neg= 2 pos= 1 constother= 4 merges= 0 drop= 8 | col1: colonly= 3 neg= 3 drop= 8 | 5(n-1)+1=6
+keystep_adv/anneal_4_1_b2map_3.json                  n=4 w=1 gates= 22 M= 20 | col0: colonly=20 neg= 0 pos= 0 constother= 0 merges= 0 drop=20 | col1: colonly=20 neg= 0 drop=20 | 5(n-1)+1=16
+keystep_adv/anneal_4_1_net-opt1_1.json               n=4 w=1 gates= 22 M= 20 | col0: colonly=20 neg= 0 pos= 0 constother= 0 merges= 0 drop=20 | col1: colonly=20 neg= 0 drop=20 | 5(n-1)+1=16
+keystep_adv/anneal_4_2_b2map_3.json                  n=4 w=2 gates= 77 M= 74 | col0: colonly=21 neg= 8 pos= 0 constother=11 merges=17 drop=49 | col1: colonly=21 neg= 7 drop=49 | 5(n-1)+1=16
+keystep_adv/anneal_4_2_best_11.json                  n=4 w=2 gates= 75 M= 75 | col0: colonly=20 neg= 8 pos= 0 constother=11 merges=19 drop=50 | col1: colonly=20 neg= 7 drop=50 | 5(n-1)+1=16
+keystep_adv/anneal_4_2_net-opt1_1.json               n=4 w=2 gates= 66 M= 62 | col0: colonly=18 neg= 4 pos= 2 constother=14 merges= 5 drop=39 | col1: colonly=18 neg= 7 drop=39 | 5(n-1)+1=16
+keystep_adv/anneal_4_2_net-opt1_4_mask.json          n=4 w=2 gates= 70 M= 62 | col0: colonly=15 neg= 4 pos= 2 constother=17 merges= 6 drop=40 | col1: colonly=15 neg= 6 drop=39 | 5(n-1)+1=16
+keystep_adv/anneal_4_3_b2map_3.json                  n=4 w=3 gates=215 M=158 | col0: colonly=22 neg= 3 pos= 0 constother=14 merges=32 drop=68 | col1: colonly=22 neg= 3 drop=68 | 5(n-1)+1=16
+keystep_adv/anneal_4_3_best_11.json                  n=4 w=3 gates=123 M=122 | col0: colonly=18 neg= 3 pos= 0 constother= 9 merges=13 drop=40 | col1: colonly=18 neg= 0 drop=43 | 5(n-1)+1=16
+keystep_adv/anneal_4_3_net-opt1_1.json               n=4 w=3 gates=128 M=126 | col0: colonly=15 neg= 2 pos= 0 constother=16 merges=15 drop=46 | col1: colonly=15 neg= 0 drop=49 | 5(n-1)+1=16
+keystep_adv/anneal_4_3_net-opt1_2_mask.json          n=4 w=3 gates=127 M=125 | col0: colonly=16 neg= 2 pos= 0 constother=14 merges=14 drop=44 | col1: colonly=16 neg= 0 drop=48 | 5(n-1)+1=16
+keystep_adv/anneal_5_1_b2map_1.json                  n=5 w=1 gates= 31 M= 30 | col0: colonly=30 neg= 0 pos= 0 constother= 0 merges= 0 drop=30 | col1: colonly=30 neg= 0 drop=30 | 5(n-1)+1=21
+keystep_adv/anneal_5_1_net-opt1_5_mask.json          n=5 w=1 gates= 33 M= 30 | col0: colonly=30 neg= 0 pos= 0 constother= 0 merges= 0 drop=30 | col1: colonly=30 neg= 0 drop=30 | 5(n-1)+1=21
+keystep_adv/anneal_5_2_b2map_2.json                  n=5 w=2 gates=132 M=121 | col0: colonly=33 neg= 5 pos= 5 constother=27 merges=19 drop=84 | col1: colonly=33 neg=10 drop=86 | 5(n-1)+1=21
+keystep_adv/anneal_5_2_net-opt1_1.json               n=5 w=2 gates=123 M=115 | col0: colonly=28 neg= 4 pos= 3 constother=24 merges=15 drop=70 | col1: colonly=28 neg= 5 drop=71 | 5(n-1)+1=21

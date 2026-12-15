@@ -554,8 +554,121 @@ transfer `exists_b2_of_nand` (B2 size ≤ NAND size), `exists_nand_of_b2` (NAND 
 `exists_checker_nand` (Checker.lean:133): NAND checker ≤ (n−1)(5w−3) + 2(n−2).
 Consequence: a NAND ratio > 1 implies only B2 ratio > 1/5 — nothing for the main statement beyond constants.
 
+### NAND reader-kill (data/nand/fanout/) — dead end for the width step
+Readers per input bit: min 2 (1 in some optimal circuits: lone reader is NAND(x,x) = ¬x — the only way). Column-0 fixing
+kills ≈ 2n direct readers + n outputs ≪ 5(n−1)+1; the measured M-drops (21–68) come mostly from cascades to atoms.
+Open: bound the cascade (members whose column-0 restriction becomes an atom).
+## `PhiLemmaK2W 3 2` refuted numerically (not in Lean); candidate is now `PhiLemmaK2W 3 3`
+
+- Two-key lead, `data/twokey/theory/phik2_adv.md` (branch lead/two-key): a counting sorter at (3,2), 33 gates, has max over key and side of rlSide = 4 < 4w−3 = 5. Same at (5,2).
+- The counting family grows like 2^(w+1), so it only wins at w ≤ 2. Best found at 3 keys: 0, 4, 9 for w = 1, 2, 3 (need 1, 5, 9).
+- `PhiLemmaK2W 3 3` (w ≥ 3) is consistent with data, zero slack at (3,3), weak search; hybrid gadgets untested.
+- Consequence if `PhiLemmaK2W 3 3` held: `strictSeparation_of_phiW` for n ≥ 4, w ≥ 3; `sorter_ratio_of_phiW` 9/8 for n ≥ 8, w ≥ 3.
+## NAND two-key row: separation for all w ≥ 1 (Nand/TwoKeyNand.lean, 2026-12-15). PROVED
+
+- Model: every gate a 2-input NAND (k8 lead's Nand/Basis, Transfer, Checker copied unchanged from lead/k8-column).
+- Count `NF` = members of a NAND straight-line family (`NSL`) that are not atoms (constants, positive literals);
+  complements are NOT identified (an inverter is a gate).
+- `nf_step` (line 395): peeling the top bit pair x = a0, y = b0 := 0 kills ≥ 5: the outputs x∧y, x∨y (→ 0); two distinct
+  non-constant inputs of those output gates (r∧s = ¬(x∧y), p∧q = ¬(x∨y), → 1); the first member not symmetric in
+  (x, y), which reads x or y directly (→ 1). Key facts: a function constant on {x ≠ y} is symmetric (`sym_of_off`), so
+  the AND-gate inputs differ from the non-symmetric member; the case analysis is `two_inputs`.
+- `nf_base` (line 349): ≥ 4 (outputs + two inputs). `twoKeyNF_all`: NF ≥ 5w − 1.
+- `nand_sorter_two_5w` (511): NAND sorters of two w-bit keys need ≥ 5w − 1 gates (w ≥ 1).
+  `margin_nand_two` (529): every NAND sorter ≥ checker + 2 (checker `exists_checker_nand`, 5w − 3).
+  `strictSeparationNand_two` (539): StrictSeparationNand 2 w for all w ≥ 1. Axioms: propext, Classical.choice, Quot.sound.
+- Exact NAND data (SAT, data/nand2/nandsat.py): sorter(2,1) = 5, checker(2,1) = 2, checker(2,2) = 7, sorter(2,2) ≥ 12.
+
+## PARKED: TwoKeyThinMaskedOpen (B2, two keys, 5 per layer)
+- Data: no counterexample (1100 rows + 1100 masked rewrites); open case only at w = 2 in the data; 5th dead class has
+  two shapes (data/parts/PARTS.md). "w ≥ 3 ⇒ |KSet| ≥ 4" not proved; SAT probe (data/parts/noK4.py) finds a 9-gate
+  w = 2 sorter with KSet = {AND, OR, g} (so |KSet| = 3 is realised at optimal size); w = 3 runs timed out.
+  Parked in favour of the NAND row.
 ### CONDITIONAL: long-key sorter bound (SortVsCheck/LongKey.lean)
 Old = nothing for w >= log2 n beyond 2nw+n-3. New = OPEN Prop `LongKeySortBound κnum κden n0` (sorter >= κ n w ⌊log2 n⌋ for n >= n0, w >= ⌊log2 n⌋, B2).
 Chosen κ = 2, n0 = 4: consistent with every stored upper bound (min over cells with w >= ⌊log2 n⌋ of best size/(n w ⌊log2 n⌋) is 2.8125 at (4,2); data/external/long_key_regime.md).
 PROVED (conditional on the Prop): `longKey_ratio` (ratio >= κ log2 n / 4), `longKey_ratio_unbounded`, `Nand.longKey_ratio_nand` (5 instead of 4). Axioms: propext, Classical.choice, Quot.sound.
 Not refuted, not proved; OAIExt (w^eta growth) neither proves nor contradicts it.
+
+### NAND pair-restriction accounting (Nand/PairSplit.lean, data/nand/pairsplit_out.txt) — cannot beat the checker
+PROVED: `nfb_step`, `twoKeyNFB_all`, `nand_sorter_two_both`: two-key NAND sorter families have ≥ 3w members depending on BOTH keys
+(outputs x∧y, x∨y and a non-constant input of the AND output gate per peeled layer).
+FAILED: disjointness of both-key sets across adjacent pairs is false in every measured circuit (outputs are shared:
+key i's output is max of pair (i−1,i) and min of (i,i+1)); forced counts give ≈ 4w per key < checker 5w.
+Data: optimal two-key sorters have far more both-key members than forced (w=2: 12–13 of 13), but only 3w is provable.
+
+### NAND cascade (data/nand/CASCADE.md) — column-only conjecture FALSE
+Conjecture "every NAND sorter has ≥ sort_NAND(n,1) members depending only on the top column" fails: netrip circuits have
+only 6 (n=3), 10 (n=4), 18 (n=5) column-only members (< 5(n−1)+1); top outputs computed from mixed comparator signals.
+Provable: n threshold outputs + their gate inputs (≈ 2n) — same as nandWidthStep_succ. Measured column drops 21/39/68
+(n=3/4/5, w=2) ≈ 2n², but the deep cascade (semantically constant on col=0 without reading the column) has no proof handle.
+
+## Per-key alive gates and NAND cascade (negative data)
+
+- `data/machine/perkey_alive.md`: with all keys but one fixed to spread constants, every stored
+  sorter family has >= c*w*log2 n alive gates per key (c grows with n), but the pairwise overlap
+  |A_i ∩ A_j|/|A_i| rises with n (Batcher adjacent 0.38 at n=4 -> 0.92 at n=32). The data does
+  not support "joint work saves at most a constant factor" in the alive-set form.
+  Follow-up measurement: exclusive and charged counts.
+- `data/nand/CASCADE.md`: "a NAND sorter contains >= sort_NAND(n,1) top-column-only members"
+  is false on stored circuits (6/10/18 at n=3/4/5 vs 11/16/21). NAND width step has no
+  concrete lemma to aim at.
+- `Max.lean`: sorter >= MAX (`exists_max_of_sorter`), MAX >= (n-1)*w for fan-in 2. Weaker than
+  the existing 2nw+n-3 sorter bound; useful only if a stronger MAX lower bound is found.
+
+## Key-removal lemma for step 1 (open; four routes failed)
+
+Target: in a sorter on n >= 3 keys, fixing one key (all-0 or all-1, adaptive) destroys
+>= 5w-1 (NAND) / 4w-1 (B2) distinct non-atom functions. With the two-key base this gives
+sorter >= 5nw - n - 5w + 1 > checker 5nw - n - 5w - 1 for all n, w.
+Data (`data/nand/KEYKILL.md`, `data/twokey/theory/b2_keyfix.md`): holds with factor >= 2 on
+every stored/annealed sorter (heuristic adversary). Provable part: w forced output deaths
+(+ about w constant fan-ins). Missing: >= 3w-1 "reconvergent constant" deaths.
+Failed routes:
+- selector witnesses (`data/nand/SELECTOR.md`): only 10/12/9/12 selectors die; injective count 4-6.
+- two partners: death in the restricted two-key world does not imply death in the full circuit.
+- 3 -> 2 telescoping (k2 lead): "depends on key 3 on a slice" does not imply "dies when key 3 fixed".
+- layer peel at n = 3: about 8 forced deaths per layer vs 10 needed.
+- MAX (`data/max/MAX.md`): MAX is not larger than the checker at small cells; key-fix kill 1-3.
+NAND two-key step 6 (ratio 6/5): parked; hard case = top bits read only by NAND(x,y), ¬x, ¬y.
+### NAND key removal under n ≥ 4, 2^w ≥ n: selector / two-partner ideas (data/nand/SELECTOR.md) — neither works
+Selectors: plentiful (21–47) but few die (10/12/9/12 < 5w−1 at w=3); max injective (block,bit)→dying member 4–6 < nw.
+Two partners: true implication is one-way (death in S|ρ ⇒ death in two-key world); k-dependent members mostly SURVIVE
+(worst pair: 0 die; two partners at n=4: 1–4 die vs 9/14). Empirical (unproved): dying ⊆ ∪_{i,σ} A_{i,σ}.
+MAX (data/max/MAX.md): not a separation route; key-fix kills in optimal MAX circuits 0–3.
+
+## PARKED: NAND two-key step 6 (2026-12-15)
+- Data (data/nand2/kill6_*, 893 verified NAND sorters): min top-layer kill 7 (w=2), 9 (w=3,4), 10 (w=5); interior ≥ 11;
+  NAND sorter(2,2) = 13 (SAT, 12 UNSAT). SAT "≤ 5 deaths" at w=2: UNSAT for 13, 14 gates.
+- Candidate 6th deaths under the 00 peel: a further direct reader of x/y; a reader of T_min/T_max; a complementary-pair gate
+  NAND(u, NAND(u,d)) with d → 1. Every collected circuit has one.
+- Hard case (no proof): x, y read only by NAND(x,y), ¬x, ¬y; T's unread; order information only through readers of ¬x, ¬y,
+  which become inverters under 00. The 11 peel kills them but has no clean general count in NAND (no complement duality).
+- Parked by coordinator in favour of separation everywhere (NAND n = 3 → 2 step: target sorter(3,w) ≥ 10w − 2).
+
+## Per-bit key removal deaths (NAND, D1–D5), k2 lead
+
+Task: bit-by-bit key removal x = x_{k,j} := 0 with the prefix of key k already 0. Target was 5 deaths per bit (D1–D5).
+- Proved in `Nand/PerBit.lean`:
+  - `three_deaths` and `nf_perbit_three`: NF drops by ≥ 3. Hypotheses: a non-atom member mo ≤ x, and every x-flip changes some member.
+    The deaths are D1 (= mo) plus either D2/D3 (both inputs of mo's gate), or the inverter input t plus a third member (via `agree`).
+  - `NF_image_merge`: merge-aware counting.
+- Fails: 3 is attained by real 3-key sorters at w = 1, 2, 3 (`data/perbit/PERBIT.md`). So D4 and D5 cannot both be atom deaths.
+  The dead-reader consumer merge brings the worst pool cases only to 4. The total NF drop with merges is ≥ 5 in every pool case.
+- Not a statement change: these are new side lemmas.
+- Plugged into k8's interface (`Nand/PerBitKill.lean`), all proved:
+  - `nandBitKill_three : NandBitKill (fun _ _ => 3) 0`, for every n ≥ 2 (≥ 3 keys) and every w.
+  - `nandFamBound_three_bits`: adding a key costs 3w.
+  - `nand_sorter_perbit`: every NAND sorter with n ≥ 2, w ≥ 1 has ≥ 3nw − w − 1 gates. The old general bound was 2nw + n − 3. At (4,8): 87 vs 71.
+- `three_deaths` hypothesis changed (same commit series, before anyone used it).
+  - Old: every x-flip changes some member.
+  - New: one point with x = 1, mo = 0 where some wire other than x changes. This is weaker, so the lemma is stronger.
+  - Why: easier to discharge from IsSort (bit j of the second output key at the point "key 0 zero, other keys all ones").
+
+### NAND forced 4th per-bit death (Nand/PerBit4.lean, data/nand/bitkill4/) — partial
+PROVED `nf_perbit_four_distinct`: if the min-output gate is NAND(u,v) with u ≠ v distinct non-atoms, 4 members die.
+FAILED in the inverter case (mo = ¬c): only {mo, c, first dead reader d} forced; 3-key counterexample mm_anneal_key_loose
+(key 2, j=0) has exactly 3 deaths + 6 merges (NAND-XOR pattern merges, not forced in general).
+Data: |R| ≥ 3 (members dying to constant 1) on all 673 instances with ≥ 4 keys (fails only at 3 keys); "a consumer of a
+dead-to-1 member other than f0 dies or merges" 0 failures — unproved (consumer NAND(d,k) → ¬k need not merge).
+Bucket sorters (BITKILL_BUCKET.md): last-bit kill ≥ 5 in NAND (B2's 3 does not carry over); c5 consistent everywhere.

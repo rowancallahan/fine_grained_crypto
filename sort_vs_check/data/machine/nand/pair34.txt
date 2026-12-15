@@ -1,0 +1,5 @@
+w=3 s=9 UNSAT 2.0s
+w=3 s=8 UNSAT 0.3s
+w=3 s=7 UNSAT 0.1s
+w=3 s=6 UNSAT 0.1s
+w=4 s=17 TIMEOUT 300.1s

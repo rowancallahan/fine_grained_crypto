@@ -1,0 +1,11 @@
+start 129 (50, 0)
+    best obj 49 size 135
+    best obj 49 size 133
+    best obj 49 size 132
+    best obj 49 size 131
+    best obj 49 size 128
+    best obj 48 size 131
+    best obj 48 size 127
+    best obj 48 size 123
+    best obj 48 size 122
+{"n": 4, "w": 3, "seed": 1, "start_size": 129, "start_obj": [50, 0], "size": 122, "obj": [48, 2], "target": 13, "accepted": 13429}

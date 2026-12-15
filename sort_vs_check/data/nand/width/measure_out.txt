@@ -1,0 +1,6 @@
+3_2__net13.s1.txt n=3 w=2 gates=35 ok=True M=35 N=34 MSB(func,class,pat)=(21, 27, (0, 0, 0)) LSB=(21, 25, (0, 0, 0)) MSBsep0/1=[(21, 27), (21, 24)] 5(n-1)+1=11
+4_2__net13.s1.txt n=4 w=2 gates=62 ok=True M=62 N=55 MSB(func,class,pat)=(39, 44, (0, 0, 0, 0)) LSB=(30, 35, (0, 0, 0, 0)) MSBsep0/1=[(39, 44), (39, 44)] 5(n-1)+1=16
+5_2__net13.s1.txt n=5 w=2 gates=107 ok=True M=107 N=100 MSB(func,class,pat)=(68, 79, (0, 0, 0, 0, 0)) LSB=(54, 64, (0, 0, 0, 0, 0)) MSBsep0/1=[(68, 79), (68, 79)] 5(n-1)+1=21
+4_3__netrip.s1.txt n=4 w=3 gates=122 ok=True M=122 N=117 MSB(func,class,pat)=(42, 46, (0, 0, 0, 0)) LSB=(47, 54, (0, 0, 0, 0)) MSBsep0/1=[(42, 46), (41, 44)] 5(n-1)+1=16
+4_3__netrip.txt n=4 w=3 gates=150 ok=True M=140 N=140 MSB(func,class,pat)=(50, 55, (0, 0, 0, 0)) LSB=(50, 60, (0, 0, 0, 0)) MSBsep0/1=[(50, 55), (50, 55)] 5(n-1)+1=16
+5_2__net13.txt n=5 w=2 gates=117 ok=True M=112 N=99 MSB(func,class,pat)=(72, 72, (0, 0, 0, 0, 0)) LSB=(54, 63, (0, 0, 0, 0, 0)) MSBsep0/1=[(72, 72), (72, 72)] 5(n-1)+1=21

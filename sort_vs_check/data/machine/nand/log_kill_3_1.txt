@@ -1,0 +1,11 @@
+04:05:31 (3,1) sort baseline best insertion+tie 13
+04:05:31 (3,1) check baseline best ripple 6
+04:05:44 (3,1) checker 6 -> 5
+04:06:02 (3,1) sorter 13 -> 11
+04:06:12 (3,1) anneal_bit_tight: size 11 kill 6
+04:06:22 (3,1) anneal_bit_loose: size 11 kill 6
+04:06:33 (3,1) anneal_key_tight: size 11 kill 6
+04:06:43 (3,1) anneal_key_loose: size 11 kill 6
+04:06:53 (3,1) anneal_layer_tight: size 11 kill 11
+04:07:04 (3,1) anneal_layer_loose: size 11 kill 11
+04:07:04 (3,1) kill done

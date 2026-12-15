@@ -1,0 +1,11 @@
+04:09:03 (2,1) sort baseline best batcher+tie 5
+04:09:03 (2,1) check baseline best ripple 2
+04:09:15 (2,1) checker 2 -> 2
+04:09:31 (2,1) sorter 5 -> 5
+04:09:41 (2,1) anneal_bit_tight: size 5 kill 5
+04:09:51 (2,1) anneal_bit_loose: size 5 kill 5
+04:10:00 (2,1) anneal_key_tight: size 5 kill 5
+04:10:10 (2,1) anneal_key_loose: size 5 kill 5
+04:10:19 (2,1) anneal_layer_tight: size 5 kill 5
+04:10:29 (2,1) anneal_layer_loose: size 5 kill 5
+04:10:29 (2,1) kill done
