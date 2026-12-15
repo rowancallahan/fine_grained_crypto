@@ -95,3 +95,4 @@ public import SortVsCheck.Nand.BitKill
 public import SortVsCheck.Nand.PerBitM
 public import SortVsCheck.Nand.PerBit
 public import SortVsCheck.Nand.PerBitKill
+public import SortVsCheck.Nand.PerBit4
