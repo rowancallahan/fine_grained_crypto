@@ -1,0 +1,7 @@
+n=2 w=2 jobs=maxw inputs=4 rows=16 nontrivial target classes=2
+ G=2 UNSAT 0.0s
+ G=3 UNSAT 0.0s
+ G=4 UNSAT 0.0s
+ G=5 UNSAT 0.1s
+ G=6 SAT 0.2s
+RESULT 6

@@ -1,0 +1,7 @@
+n=2 w=3 jobs=minw inputs=6 rows=64 nontrivial target classes=3
+ G=3 UNSAT 0.0s
+ G=4 UNSAT 0.1s
+ G=5 UNSAT 0.2s
+ G=6 UNSAT 1.2s
+ G=7 UNSAT 7.7s
+ G=8 UNSAT 106.7s
