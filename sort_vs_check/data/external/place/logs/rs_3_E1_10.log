@@ -1,0 +1,2 @@
+  ROUTE(3) E1 s=10: TIMEOUT (120.2s)
+RESULT 3 E1 timeout at 10

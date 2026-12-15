@@ -1,0 +1,6 @@
+  PLACE(3,1) E2 stable s=0: UNSAT (0.1s)
+  PLACE(3,1) E2 stable s=1: UNSAT (0.1s)
+  PLACE(3,1) E2 stable s=2: UNSAT (0.2s)
+  PLACE(3,1) E2 stable s=3: UNSAT (0.2s)
+  PLACE(3,1) E2 stable s=4: SAT (0.4s)
+RESULT 3 1 E2 stable min 4 [[0, "UNSAT", 0.1], [1, "UNSAT", 0.1], [2, "UNSAT", 0.2], [3, "UNSAT", 0.2], [4, "SAT", 0.4]]
