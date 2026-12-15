@@ -17,3 +17,11 @@
 3. Open, named: `Place3SliceOpen 8` (= `Place3LowerOpen (fun w => 8*(w-2))` by `Iff.rfl`, data value of the marginal routing slice with free controls); conditional `place3_lower_of_slice`: PLACE(3,w) >= max(3(w-1), 8(w-2)).
 4. Comparison with `Place3LowerOpen` target: needed for strict separation PLACE(3,w) > 8w-5 (place3.md); proved 3w-3 is 5w-2 short, conditional 8w-16 is still 11 short at all w (slope ties the checker); the upper bound 12w-2 leaves slope gap 3 vs 12.
 5. Build: `cd sort_vs_check && lake build SortVsCheck.Place3Lower` (about 10 s over the existing build).
+
+## (3) Regimes (helper line)
+
+1. `data/core/REGIMES.md`: explicit B2 upper bounds (checker 4nw-2n-4w+1, plain bucket ~10.9 n 2^w, KK/ALS n w^2 symbolic, Batcher S(p)(7w-4), AKS symbolic) and a crossover table n = 2^4..2^20.
+2. Plain bucket vs Batcher crosses at w* = 4, 7, 10 for n = 2^4, 2^10, 2^20, i.e. about 2 log2 log2 n + O(1), NOT log2 n (this corrects the sign in `long_key_regime.md`); the log2 n boundary is only the n w^2 vs n w log n shape. Tags cost log2 n per key per pass, too expensive for w < log2 n.
+3. Proved (Lean, `SortVsCheck/Regimes.lean`, formula arithmetic only): Batcher closed form, checker <= network for n = 2^p, three crossover facts, unified Prop implies the two regime Props.
+4. Open, named: `CountingOptimalOpen`, `NetworkOptimalOpen` (= `LongKeySortBound 1 c n0` at beta = 1), `SortUnifiedOpen`; regime B optimality is not based on the (reportedly disproved) network coding conjecture. OAI gain (n = 2^w, k = 2w) is a distinctness description-length argument, not rank computation, and is w^eta only.
+5. n = 3: nothing beyond constants.
