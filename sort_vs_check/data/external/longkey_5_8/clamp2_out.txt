@@ -1,0 +1,6 @@
+3 3 [2] clamp2 construction NF 31 outputs LB 8 nw 9
+4 3 [2, 3] clamp2 construction NF 44 outputs LB 10 nw 12
+5 8 [90, 174, 191] clamp2 construction NF 218 outputs LB 36 nw 40
+5 8 [64, 128, 191] clamp2 construction NF 170 outputs LB 36 nw 40
+8 8 [58, 94, 128, 138, 173, 185] clamp2 construction NF 303 outputs LB 54 nw 64
+8 8 [36, 73, 109, 146, 182, 219] clamp2 construction NF 336 outputs LB 54 nw 64

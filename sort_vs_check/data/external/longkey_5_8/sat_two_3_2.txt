@@ -1,0 +1,2 @@
+(1,) outputs 5 {'b2': (5, 9, None), 'nand': (5, 12, None)}
+(2,) outputs 5 {'b2': (5, 9, None), 'nand': (5, 13, None)}

@@ -1,0 +1,1 @@
+(2,) outputs 8 {'b2': (8, 11, None), 'nand': (8, 14, None)}
