@@ -1,0 +1,39 @@
+doubling/plain_3_2.json                          wp=2 N=   33 best=  21 [Z1=1] zmax=  21 top=  21 perlayer={0: 21, 1: 21} minitem=18
+doubling/plain_3_3.json                          wp=3 N=   54 best=  21 [Z2=1] zmax=  21 top=  21 perlayer={0: 21, 1: 21, 2: 21} minitem=12
+keyfix/adv_3_2_0.json                            wp=2 N=  327 best= 284 [Z0=0] zmax= 284 top= 284 perlayer={0: 284, 1: 281} minitem=140
+keyfix/adv_3_2_1.json                            wp=2 N=  318 best= 279 [Z1=0] zmax= 279 top= 273 perlayer={0: 273, 1: 279} minitem=128
+keyfix/adv_3_2_3.json                            wp=2 N=  337 best= 295 [Z1=1] zmax= 295 top= 283 perlayer={0: 283, 1: 295} minitem=139
+keyfix/adv_3_3_0.json                            wp=3 N=  695 best= 342 [Z2=0] zmax= 342 top= 339 perlayer={0: 339, 1: 307, 2: 342} minitem=85
+keyfix/gen_3_2_1000_0.json                       wp=2 N=  904 best= 785 [Z1=1] zmax= 785 top= 782 perlayer={0: 782, 1: 785} minitem=136
+keyfix/gen_3_2_1000_1.json                       wp=2 N=  863 best= 745 [Z0=0] zmax= 745 top= 745 perlayer={0: 745, 1: 744} minitem=140
+keyfix/gen_3_2_1000_2.json                       wp=2 N= 1078 best= 957 [EQ1=~x0.0] zmax= 956 top= 956 perlayer={0: 956, 1: 955} minitem=149
+keyfix/gen_3_3_1000_0.json                       wp=3 N= 1580 best= 142 [EQ1=~x0.2] zmax= 103 top=  65 perlayer={0: 65, 1: 103, 2: 80} minitem=11
+keyfix/plain_3_2.json                            wp=2 N=   33 best=  21 [Z1=1] zmax=  21 top=  21 perlayer={0: 21, 1: 21} minitem=18
+keyfix/plain_3_3.json                            wp=3 N=   54 best=  21 [Z2=1] zmax=  21 top=  21 perlayer={0: 21, 1: 21, 2: 21} minitem=12
+layermenu/adv_chain_3_2_c-1.json                 wp=2 N=  369 best= 299 [EQ1=~x0.0] zmax= 295 top= 275 perlayer={0: 275, 1: 295} minitem=81
+layermenu/adv_top_3_2_c-1.json                   wp=2 N=  564 best= 483 [Z1=0] zmax= 483 top= 482 perlayer={0: 482, 1: 483} minitem=196
+layermenu/bestZ_3_2.json                         wp=2 N=   33 best=  21 [Z1=1] zmax=  21 top=  21 perlayer={0: 21, 1: 21} minitem=18
+layermenu/bestZ_3_3.json                         wp=3 N=   57 best=  21 [Z2=1] zmax=  21 top=  21 perlayer={0: 21, 1: 21, 2: 21} minitem=12
+layermenu/best_3_2.json                          wp=2 N=   33 best=  21 [Z1=1] zmax=  21 top=  21 perlayer={0: 21, 1: 21} minitem=18
+layermenu/best_3_3.json                          wp=3 N=   57 best=  21 [Z2=1] zmax=  21 top=  21 perlayer={0: 21, 1: 21, 2: 21} minitem=12
+layermenu/ls_3_2_s0.json                         wp=2 N=   30 best=  18 [Z1=1] zmax=  18 top=  18 perlayer={0: 18, 1: 18} minitem=14
+layermenu/ls_3_2_s1.json                         wp=2 N=   31 best=  19 [Z1=1] zmax=  19 top=  18 perlayer={0: 18, 1: 19} minitem=15
+layermenu/ls_3_2_s2.json                         wp=2 N=   38 best=  19 [Z1=1] zmax=  19 top=  17 perlayer={0: 17, 1: 19} minitem=13
+layermenu/ls_3_3_s1.json                         wp=3 N=   81 best=  21 [Z2=1] zmax=  21 top=  18 perlayer={0: 18, 1: 21, 2: 21} minitem=8
+layermenu/ls_3_3_s2.json                         wp=3 N=   55 best=  21 [Z2=1] zmax=  21 top=  18 perlayer={0: 18, 1: 21, 2: 21} minitem=9
+/home/user/fine_grained_crypto/.claude/worktrees/agent-aac3bc7c4e1f37db5/sort_vs_check/data/cell33/../machine/circuits/check_3_2.json ERR TypeError("'int' object is not iterable")
+/home/user/fine_grained_crypto/.claude/worktrees/agent-aac3bc7c4e1f37db5/sort_vs_check/data/cell33/../machine/circuits/check_3_3.json ERR TypeError("'int' object is not iterable")
+/home/user/fine_grained_crypto/.claude/worktrees/agent-aac3bc7c4e1f37db5/sort_vs_check/data/cell33/../machine/circuits/sort_3_2.json ERR TypeError("'int' object is not iterable")
+/home/user/fine_grained_crypto/.claude/worktrees/agent-aac3bc7c4e1f37db5/sort_vs_check/data/cell33/../machine/circuits/sort_3_3.json ERR TypeError("'int' object is not iterable")
+twokey/adv_3_2_0.json                            wp=2 N=  327 best= 284 [Z0=0] zmax= 284 top= 284 perlayer={0: 284, 1: 281} minitem=140
+twokey/adv_3_2_1.json                            wp=2 N=  318 best= 279 [Z1=0] zmax= 279 top= 273 perlayer={0: 273, 1: 279} minitem=128
+twokey/adv_3_2_3.json                            wp=2 N=  337 best= 295 [Z1=1] zmax= 295 top= 283 perlayer={0: 283, 1: 295} minitem=139
+twokey/adv_3_3_0.json                            wp=3 N=  695 best= 342 [Z2=0] zmax= 342 top= 339 perlayer={0: 339, 1: 307, 2: 342} minitem=85
+cell33/circuits/hls_3_2_top_s3.json              wp=2 N=   30 best=  19 [Z1=1] zmax=  19 top=  17 perlayer={0: 17, 1: 19} minitem=15
+cell33/circuits/hls_3_3_top_s10.json             wp=3 N=   55 best=  22 [Z1=1] zmax=  22 top=  18 perlayer={0: 18, 1: 22, 2: 21} minitem=9
+cell33/circuits/hunt_top_3_3_top_cap12_s14.json  wp=3 N= 1225 best= 360 [Z2=1] zmax= 360 top=  58 perlayer={0: 58, 1: 327, 2: 360} minitem=16
+cell33/circuits/hunt_top_3_3_top_cap4_s2.json    wp=3 N= 1263 best= 387 [Z2=0] zmax= 387 top=  57 perlayer={0: 57, 1: 288, 2: 387} minitem=16
+cell33/machine_sort_3_2.json                     wp=2 N=   27 best=  18 [Z0=1] zmax=  18 top=  18 perlayer={0: 18, 1: 15} minitem=9
+cell33/machine_sort_3_3.json                     wp=3 N=   54 best=  21 [Z1=1] zmax=  21 top=  18 perlayer={0: 18, 1: 21, 2: 18} minitem=9
+MIN best-kill over 20 families at wp=2: 18  (layermenu/ls_3_2_s0.json)
+MIN best-kill over 13 families at wp=3: 21  (doubling/plain_3_3.json)
