@@ -113,6 +113,7 @@ not kill g, it only renames it. So "fix a bit, count what dies" under-counts.
 - Deciding-positions adversary (three keys): under the identification restriction b0 := a0 a masked reader b0 ⊕ ρ survives, so the dead count is unproved — `data/external/comparisons/adversary_pq.md`, referee `adversary_pq_referee.md`.
 - Two keys with advice: `Place2LowerOpen` (4w − 2) needs a fourth class per bit pair; proved 3(w − 1) — `SortVsCheck/Place2.lean`.
 - B2 comparator slope 3 (`CmpLowerOpen (3w−c)`): top bit read only through g = t⊕h; Paul's substitution kills 2 but leaves a non-comparator (y∧R ≤ T ≤ y∨R) — `data/compare/elim_notes.md` (machine lead).
+- XOR-masked last top of the two-top-zero residual (`MuxXorOpen`, `SortVsCheck/AstraMuxXor.lean`; k2 lead). At w=0 an XOR mask costs N ≥ B+3 (SAT). At w ≥ 1: the substitution normal form, the hybrid restriction, the monotone outputs and t := 1 all fail to give the second class — `data/core/STATUS_xor.md`.
 
 - AND-masked last top, nonliteral partner (`SortVsCheck/CoreAnd.lean`, `data/core/STATUS_and.md`): proved the mask must be live at t'=0 (g = c xor (not t' and (b xor h))) and h is a nontrivial class enabled on all rows where the key is strictly below another; no extra kill from h found (restricting a low column to make h a literal costs the induction step itself).
 
