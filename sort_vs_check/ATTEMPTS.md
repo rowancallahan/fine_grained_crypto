@@ -376,3 +376,6 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
 - TwoKill n=4, L=11: COMPLETE (C++ chunked set-BFS, 64/64 chunks, checker OK, data/slope/results_L11): no SL family of 11 classes
   containing T1..T4 has TwoKill ≤ 7. With L=10 (only the network, TwoKill 8): every family of ≤ 11 classes has TwoKill ≥ 8.
   L=12 running (512 chunks, data/slope/twokill_dispatch.md). Not a Lean proof.
+- TwoKill n=4, L=12: PARTIAL, stopped by coordinator 01:07 (runner containers restarted every ~10 min). 71/512 chunks COMPLETE,
+  all found=0 (data/slope/results_L12_partial; chunk list in its README). No conclusion for L=12.
+  Complete result stands: every SL family of ≤ 11 classes containing T1..T4 (n=4) has TwoKill ≥ 8 (C++ search, not Lean).
