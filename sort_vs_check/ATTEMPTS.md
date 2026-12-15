@@ -596,3 +596,9 @@ PROVED: `nfb_step`, `twoKeyNFB_all`, `nand_sorter_two_both`: two-key NAND sorter
 FAILED: disjointness of both-key sets across adjacent pairs is false in every measured circuit (outputs are shared:
 key i's output is max of pair (i−1,i) and min of (i,i+1)); forced counts give ≈ 4w per key < checker 5w.
 Data: optimal two-key sorters have far more both-key members than forced (w=2: 12–13 of 13), but only 3w is provable.
+
+### NAND cascade (data/nand/CASCADE.md) — column-only conjecture FALSE
+Conjecture "every NAND sorter has ≥ sort_NAND(n,1) members depending only on the top column" fails: netrip circuits have
+only 6 (n=3), 10 (n=4), 18 (n=5) column-only members (< 5(n−1)+1); top outputs computed from mixed comparator signals.
+Provable: n threshold outputs + their gate inputs (≈ 2n) — same as nandWidthStep_succ. Measured column drops 21/39/68
+(n=3/4/5, w=2) ≈ 2n², but the deep cascade (semantically constant on col=0 without reading the column) has no proof handle.
