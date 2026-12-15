@@ -10,3 +10,4 @@ slice n=2 k=1 G=6 nopromise rows=16 SAT 0.4s
 slice n=3 k=1 G=4 rows=48 UNSAT 0.1s
 slice n=3 k=1 G=5 rows=48 UNSAT 0.2s
 slice n=3 k=1 G=6 rows=48 UNSAT 5.0s
+slice n=3 k=1 G=7 rows=48 UNSAT 68.9s
