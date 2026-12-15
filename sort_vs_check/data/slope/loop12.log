@@ -103,3 +103,13 @@ CHUNK 136/512 L=12 D=5 states=596 found=0 COMPLETE
 FRONTIER count=304865 checksum=fd996328414ef862 cap=7; mine=596
 depth 6 states 52170 t=0.1
 depth 7 states 3239723 t=13.6
+depth 8 states 19619308 t=527.5
+depth 9 states 92642 t=579.5
+depth 10 states 2 t=579.7
+depth 11 states 0 t=579.7
+depth 12 states 0 t=579.7
+time=579.7s
+FRONTIER count=304865 checksum=fd996328414ef862 cap=7
+CHUNK 152/512 L=12 D=5 states=596 found=0 COMPLETE
+FRONTIER count=304865 checksum=fd996328414ef862 cap=7; mine=596
+depth 6 states 52177 t=0.1
