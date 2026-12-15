@@ -36,18 +36,18 @@ def IsAffine2 (op : Bool → Bool → Bool) : Prop :=
 `±(p ⊕ q)`); these are the 8 operations with an odd number of ones in the truth table. -/
 def IsAndType (op : Bool → Bool → Bool) : Prop := ¬ IsAffine2 op
 
-/-- Number of ones in the truth table. -/
-def ones (op : Bool → Bool → Bool) : ℕ :=
+/-- Number of tableOnes in the truth table. -/
+def tableOnes (op : Bool → Bool → Bool) : ℕ :=
   (op false false).toNat + (op false true).toNat + (op true false).toNat + (op true true).toNat
 
-theorem isAndType_iff_odd (op : Bool → Bool → Bool) : IsAndType op ↔ Odd (ones op) := by
-  unfold IsAndType IsAffine2 ones
+theorem isAndType_iff_odd (op : Bool → Bool → Bool) : IsAndType op ↔ Odd (tableOnes op) := by
+  unfold IsAndType IsAffine2 tableOnes
   revert op
   decide +revert
 
 theorem isAndType_card : (Finset.univ.filter fun op : Bool → Bool → Bool => IsAndType op).card = 8 := by
   have : (Finset.univ.filter fun op : Bool → Bool → Bool => IsAndType op) =
-      Finset.univ.filter fun op : Bool → Bool → Bool => Odd (ones op) := by
+      Finset.univ.filter fun op : Bool → Bool → Bool => Odd (tableOnes op) := by
     ext op; simp [isAndType_iff_odd]
   rw [this]
   decide +revert
