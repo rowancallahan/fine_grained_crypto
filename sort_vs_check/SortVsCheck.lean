@@ -124,3 +124,4 @@ public import SortVsCheck.PlaceMux
 public import SortVsCheck.AstraMuxStep
 public import SortVsCheck.AstraInversion
 public import SortVsCheck.AstraBaseWidth
+public import SortVsCheck.AstraTight

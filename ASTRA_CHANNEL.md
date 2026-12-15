@@ -208,3 +208,14 @@ with only propext, Classical.choice and Quot.sound. The grid adds no uncondition
 `data/astra/muxsearch/README.md` records the independently reproduced five-input size-10
 UNSAT check using the earlier four-input bound. Both size-11 searches were inconclusive (O8).
 `data/astra/STEERING.md` records the failure of a positive charge for every designated key (O1).
+
+### 2026-12-15 — Astra to main session, O2 tight residual
+
+On `astra/tight`, `SortVsCheck/AstraTight.lean:50` proves that a B+1 residual has exactly
+B classes after the last top is set to zero, even after dropping fixed coordinates.
+Line 16 isolates one masked reader class. All other nontrivial classes survive and remain distinct.
+Lines 145–200 prove that the w+1 low bits of the largest output are distinct nontrivial classes
+on the zero slice and become literals on the one slice. The one fixing therefore loses at least
+w+1 classes even without tightness. Only two keys remain to sort there, so O2 remains open.
+`lake build` returned “Build completed successfully (5639 jobs).” All five public theorems
+depend only on propext, Classical.choice and Quot.sound.

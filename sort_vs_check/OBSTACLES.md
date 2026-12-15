@@ -93,6 +93,7 @@ making the first one free too.
 not kill g, it only renames it. So "fix a bit, count what dies" under-counts.
 
 **Where it has stopped us.**
+- The opposite fixing loses at least w+1 classes but leaves only two keys to sort. The three-key bound B does not transfer. See `data/astra/TIGHT.md`.
 - Astra double-zero restriction, `SortVsCheck/AstraMuxStep.lean:178`. The last top gives one extra class in general and two when unmasked. The masked case still needs a second class.
 - Three keys, loss exactly 3: the whole open lemma — `IsolatedMaskSmall`,
   `SortVsCheck/Cell33ThinMaskS.lean`; history in `data/cell33/THINMASK.md`, `data/isomask/`.

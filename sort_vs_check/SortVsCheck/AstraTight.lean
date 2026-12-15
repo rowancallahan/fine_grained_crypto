@@ -1,0 +1,237 @@
+module
+
+public import SortVsCheck.AstraMuxStep
+public import SortVsCheck.Relative
+
+/-! # Rigidity of an exact one-class loss at the last top bit -/
+
+@[expose] public section
+
+namespace SortVsCheck
+open scoped Classical
+
+/-- In a masked family with exact loss one, the masking reader is a valid singleton
+kill set. Every nontrivial class outside that set survives, and restriction is
+injective on those surviving classes. -/
+theorem Mask.Masked.tight_singleton {m : ℕ} {t : Fin m} {c : Bool} {T : Finset (BF m)}
+    (hm : Mask.Masked t c T)
+    (htight : N (T.image (precomp (upd t c))) + 1 = N T) :
+    ∃ g ∈ T, ¬Triv g ∧ ¬IndepOf t g ∧
+      (∀ f ∈ T, ¬Triv f → Mask.Thru t g f) ∧
+      (Triv (precomp (upd t c) g) ∨ ∃ h ∈ T, ¬Triv h ∧ IndepOf t h ∧
+        norm (precomp (upd t c) h) = norm (precomp (upd t c) g)) ∧
+      ∀ u ∈ T, ¬Triv u → norm u ≠ norm g →
+        ¬Triv (precomp (upd t c) u) ∧
+        ∀ v ∈ T, ¬Triv v → norm v ≠ norm g →
+          norm (precomp (upd t c) v) = norm (precomp (upd t c) u) → norm v = norm u := by
+  obtain ⟨g, hg, op, h, hw, hI, hge, hgT, hgI, hthru, _⟩ := hm
+  have hk := Mask.kill_g c hw hI hge
+  refine ⟨g, hg, hgT, hgI, hthru, hk, fun u hu huT hne => ?_⟩
+  have hK : ∀ k ∈ ({norm g} : Finset (BF m)), ∃ f ∈ T, ¬Triv f ∧ norm f = k := by
+    intro k hk'
+    exact ⟨g, hg, hgT, (Finset.mem_singleton.mp hk').symm⟩
+  have hdead : ∀ f ∈ T, norm f ∈ ({norm g} : Finset (BF m)) →
+      Triv (precomp (upd t c) f) ∨
+      ∃ v ∈ T, ¬Triv v ∧ norm v ∉ ({norm g} : Finset (BF m)) ∧
+        norm (precomp (upd t c) v) = norm (precomp (upd t c) f) := by
+    intro f _ hf
+    have he := cmp_congr (upd t c) (Finset.mem_singleton.mp hf)
+    rcases hk with ht | ⟨v, hv, hvT, hvI, hve⟩
+    · exact Or.inl ((triv_congr he).2 ht)
+    · exact Or.inr ⟨v, hv, hvT,
+        fun hvK => hgI (Mask.indepOf_congr (Finset.mem_singleton.mp hvK) hvI),
+        hve.trans he.symm⟩
+  have h := drop_set_tight (upd t c) (upd_atom t c) {norm g} hK hdead
+    (by simpa using htight) hu huT (by simpa using hne)
+  simpa only [Finset.mem_singleton] using h
+
+/-- If the double-zero residual attains `B+1`, the last zero fixing attains
+`B`, including after dropping the fixed coordinates, and the family before that fixing is masked. -/
+theorem muxResidual_tight {w B : ℕ} (hB : SortFamBound 3 (w + 1) B)
+    {S : Finset (BF (3 * (w + 2)))} {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
+    (hF : IsSort (n := 3) (w := w + 2) F) (hS : SL S)
+    (hW : ∀ p, IsWire S (fun z => F z p))
+    {i j k : Fin 3} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
+    (hN : N (twoTopZeroW S i j) = B + 1) :
+    let T := twoTopZeroW S i j
+    let U := T.image (precomp (upd (pos k 0) false))
+    N U = B ∧ N U + 1 = N T ∧ N (U.image (precomp (emb0n 3 (w + 1)))) = B ∧
+      Mask.Masked (pos k 0) false T := by
+  let T := twoTopZeroW S i j
+  let U := T.image (precomp (upd (pos k 0) false))
+  change N U = B ∧ N U + 1 = N T ∧ N (U.image (precomp (emb0n 3 (w + 1)))) = B ∧
+      Mask.Masked (pos k 0) false T
+  change N T = B + 1 at hN
+  have hR := univ_erase_pair i j k hjk hij hik
+  obtain ⟨_, _, _, _, hex⟩ := two_data hF hS hW hjk hR
+  have hT : SL T := sl_cmp _ (upd_atom (pos j 0) false) (sl_cmp _ (upd_atom (pos i 0) false) hS)
+  have hU : U = S.image (precomp (zero (∅ : Finset (Fin 3)))) := by
+    have hz : (({j, k} : Finset (Fin 3)).erase j).erase k = ∅ := by
+      ext a
+      simp
+      tauto
+    rw [← hz, ← image_zero_upd, ← image_zero_upd, zero_pair_eq S hR]
+    rfl
+  let e := emb0n 3 (w + 1)
+  have hEq : U.image (precomp e) = S.image (precomp e) := by
+    rw [hU, Finset.image_image]
+    congr 1
+    funext f z
+    change f (zero ∅ (emb0n 3 (w + 1) z)) = f (emb0n 3 (w + 1) z)
+    rw [zero_emb0n]
+  have hV : ∀ p, IsWire (S.image (precomp e)) (fun z => lowSort F z p) := by
+    intro p
+    obtain ⟨r, s, rfl⟩ := pos_surjective p
+    rw [lowSort_pos]
+    exact isWire_cmp e (emb0n_atom 3 (w + 1)) (hW _)
+  have lower := hB _ _ hF.lowSort (sl_cmp e (emb0n_atom 3 (w + 1)) hS) hV
+  rw [← hEq] at lower
+  have hcmp := N_cmp_le e (emb0n_atom 3 (w + 1)) U
+  have hBU := lower.trans hcmp
+  change B ≤ N (U.image (precomp (emb0n 3 (w + 1)))) at lower
+  change N (U.image (precomp (emb0n 3 (w + 1)))) ≤ N U at hcmp
+  rcases Mask.masking_dichotomy hT (pos k 0) false hex with h2 | hm
+  · change N U + 2 ≤ N T at h2
+    omega
+  · have h1 := hm.drop_one
+    change N U + 1 ≤ N T at h1
+    exact ⟨by omega, by omega, by omega, hm⟩
+
+/-- Maximum-rank low output after fixing the top bits of the other keys to zero. -/
+def maxLowResidual {w : ℕ}
+    (F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool)
+    (k : Fin 3) (l : Fin (w + 1)) : BF (3 * (w + 2)) :=
+  precomp (zero {k}) (fun z => F z (pos 2 l.succ))
+
+private theorem maxLow_zero_spike {w : ℕ}
+    {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
+    (hF : IsSort (n := 3) (w := w + 2) F) (k a : Fin 3) (l s : Fin (w + 1)) :
+    precomp (upd (pos k 0) false) (maxLowResidual F k l)
+      (fun p => decide (p = pos a s.succ)) = decide (l = s) := by
+  let z : Fin (3 * (w + 2)) → Bool := fun p => decide (p = pos a s.succ)
+  have ht (b : Fin 3) : z (pos b 0) = false := by simp [z, pos_eq_iff, (Fin.succ_ne_zero s).symm]
+  have hz : zero ({k} : Finset (Fin 3)) z = z := by
+    funext p
+    obtain ⟨b, r, rfl⟩ := pos_surjective p
+    by_cases hr : r = 0
+    · subst r
+      simp [ht]
+    · simp [hr]
+  change F (zero {k} (upd (pos k 0) false z)) (pos 2 l.succ) = _
+  rw [upd_eq_self (ht k), hz]
+  have ha : 0 < val (key z a) := val_pos (j := s.succ) (by simp [key, z])
+  have hm (b : Fin 3) (hb : b ≠ a) : val (key z b) < val (key z a) := by
+    have hv : val (key z b) = 0 := val_eq_zero (fun r => by simp [key, z, pos_eq_iff, hb])
+    omega
+  have he := congrFun (hF.last_of_max hm 2 (by decide)) l.succ
+  simpa [key, z, pos_eq_iff] using he
+
+private theorem maxLow_zero_zero {w : ℕ}
+    {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
+    (hF : IsSort (n := 3) (w := w + 2) F) (k : Fin 3) (l : Fin (w + 1)) :
+    precomp (upd (pos k 0) false) (maxLowResidual F k l) (fun _ => false) = false := by
+  let z : Fin (3 * (w + 2)) → Bool := fun _ => false
+  have hz : zero ({k} : Finset (Fin 3)) z = z := by
+    funext p
+    obtain ⟨b, r, rfl⟩ := pos_surjective p
+    simp [z]
+  change F (zero {k} (upd (pos k 0) false z)) (pos 2 l.succ) = _
+  rw [upd_eq_self (show z (pos k 0) = false from rfl), hz]
+  obtain ⟨π, hπ⟩ := (hF z).1
+  exact congrFun (hπ 2) l.succ
+
+/-- Each maximum-rank low output is nontrivial under last-top zero, and its
+class is distinct from every other maximum-rank low output class on that slice. -/
+theorem maxLowResidual_zero_classes {w : ℕ}
+    {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
+    (hF : IsSort (n := 3) (w := w + 2) F) (k : Fin 3) :
+    let f := fun l => precomp (upd (pos k 0) false) (maxLowResidual F k l)
+    (∀ l, ¬Triv (f l)) ∧ Function.Injective (fun l => norm (f l)) := by
+  let f := fun l => precomp (upd (pos k 0) false) (maxLowResidual F k l)
+  change (∀ l, ¬Triv (f l)) ∧ Function.Injective (fun l => norm (f l))
+  have hzero (l : Fin (w + 1)) : f l (fun _ => false) = false := maxLow_zero_zero hF k l
+  have hone (l : Fin (w + 1)) (a : Fin 3) :
+      f l (fun p => decide (p = pos a l.succ)) = true := by
+    simpa [f] using maxLow_zero_spike hF k a l l
+  constructor
+  · intro l h
+    rcases h with ⟨b, hb⟩ | ⟨p, b, hb⟩
+    · exact Bool.false_ne_true ((hzero l).symm.trans
+        ((congrFun hb _).trans ((congrFun hb _).symm.trans (hone l 0))))
+    · have hz := congrFun hb (fun _ => false)
+      rw [hzero] at hz
+      have hb0 : b = false := by simpa using hz.symm
+      subst b
+      have h0 := congrFun hb (fun q => decide (q = pos (0 : Fin 3) l.succ))
+      have h1 := congrFun hb (fun q => decide (q = pos (1 : Fin 3) l.succ))
+      rw [hone l 0] at h0
+      rw [hone l 1] at h1
+      have e0 : p = pos (0 : Fin 3) l.succ := by simpa using h0.symm
+      have e1 : p = pos (1 : Fin 3) l.succ := by simpa using h1.symm
+      exact (by decide : (0 : Fin 3) ≠ 1) (pos_injective (e0.symm.trans e1)).1
+  · intro l s hl
+    rcases norm_eq_cases hl with he | he
+    · have h := congrFun he (fun p => decide (p = pos (0 : Fin 3) l.succ))
+      rw [hone l 0] at h
+      change true = precomp (upd (pos k 0) false) (maxLowResidual F k s) _ at h
+      rw [maxLow_zero_spike hF k 0 s l] at h
+      exact (by simpa using h.symm : s = l).symm
+    · have h := congrFun he (fun _ => false)
+      change f l (fun _ => false) = !(f s (fun _ => false)) at h
+      rw [hzero, hzero] at h
+      contradiction
+
+/-- On the last-top-one slice, the remaining key is the unique maximum. -/
+theorem maxLowResidual_one_literal {w : ℕ}
+    {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
+    (hF : IsSort (n := 3) (w := w + 2) F) (k : Fin 3) (l : Fin (w + 1)) :
+    precomp (upd (pos k 0) true) (maxLowResidual F k l) = fun z => z (pos k l.succ) := by
+  funext z
+  let x := zero ({k} : Finset (Fin 3)) (upd (pos k 0) true z)
+  have ht : x (pos k 0) = true := by simp [x]
+  have hf (a : Fin 3) (ha : a ≠ k) : x (pos a 0) = false := by simp [x, ha]
+  have h := congrFun (hF.max_unique ht hf 2 (by decide)) l.succ
+  change F x (pos 2 l.succ) = _
+  rw [show F x (pos 2 l.succ) = x (pos k l.succ) from h]
+  simp [x, upd_ne, pos_eq_iff]
+
+/-- The last-top-one restriction kills the `w+1` distinct maximum-rank low classes.
+No assumption on the class count of the zero slice is needed. -/
+theorem twoTopZeroW_lastTopOne_loss {w : ℕ}
+    {S : Finset (BF (3 * (w + 2)))} {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
+    (hF : IsSort (n := 3) (w := w + 2) F)
+    (hW : ∀ p, IsWire S (fun z => F z p))
+    {i j k : Fin 3} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
+    N ((twoTopZeroW S i j).image (precomp (upd (pos k 0) true))) + (w + 1) ≤
+      N (twoTopZeroW S i j) := by
+  let T := twoTopZeroW S i j
+  let g := maxLowResidual F k
+  have hT : T = S.image (precomp (zero ({k} : Finset (Fin 3)))) := by
+    have hR := univ_erase_pair i j k hjk hij hik
+    have hz : ({j, k} : Finset (Fin 3)).erase j = {k} := by ext a; simp [hjk]
+    rw [← hz, ← image_zero_upd, zero_pair_eq S hR]
+    rfl
+  have hzero := maxLowResidual_zero_classes hF k
+  have hgT (l : Fin (w + 1)) : ¬Triv (g l) :=
+    fun h => hzero.1 l (triv_cmp _ (upd_atom (pos k 0) false) h)
+  have hg (l : Fin (w + 1)) : g l ∈ T := by
+    rw [hT]
+    exact (isWire_cmp _ (zero_atom {k}) (hW (pos 2 l.succ))).resolve_left
+      (fun h => hgT l (atom_triv h))
+  have hinj : Function.Injective (fun l => norm (g l)) :=
+    fun _ _ h => hzero.2 (cmp_congr (upd (pos k 0) false) h)
+  let K := Finset.univ.image (fun l => norm (g l))
+  have hc : K.card = w + 1 := by
+    rw [Finset.card_image_of_injective _ hinj, Finset.card_univ, Fintype.card_fin]
+  have h := drop_set (upd (pos k 0) true) (upd_atom (pos k 0) true) (S := T) K (by
+    intro n hn
+    obtain ⟨l, _, rfl⟩ := Finset.mem_image.mp hn
+    exact ⟨g l, hg l, hgT l, rfl⟩) (by
+    intro f _ hf
+    obtain ⟨l, _, hl⟩ := Finset.mem_image.mp hf
+    refine Or.inl ((triv_congr (cmp_congr _ hl)).1 ?_)
+    rw [show precomp (upd (pos k 0) true) (g l) = _ from maxLowResidual_one_literal hF k l]
+    exact atom_triv (.inr ⟨pos k l.succ, rfl⟩))
+  rwa [hc] at h
+
+end SortVsCheck
