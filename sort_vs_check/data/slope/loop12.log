@@ -135,3 +135,4 @@ FRONTIER count=304865 checksum=fd996328414ef862 cap=7
 CHUNK 184/512 L=12 D=5 states=596 found=0 COMPLETE
 FRONTIER count=304865 checksum=fd996328414ef862 cap=7; mine=596
 depth 6 states 51772 t=0.1
+depth 7 states 3202052 t=12.0
