@@ -1,0 +1,4 @@
+m2M n=2 K=9 drop<=5 deaths<=3 UNSAT 0s
+m2M n=2 K=10 drop<=5 deaths<=3 UNSAT 1s
+m2M n=2 K=11 drop<=5 deaths<=3 UNSAT 7s
+m2M n=2 K=12 drop<=5 deaths<=3 UNSAT 53s
