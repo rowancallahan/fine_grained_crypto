@@ -117,4 +117,27 @@ theorem strictSeparation_three_all_of_isolatedSmall (H : IsolatedMaskSmall) (k :
     StrictSeparation 3 (2 + k) :=
   strictSeparation_three_all_of_small (thinMaskedOpen3P_of_cases H) k
 
+
+/-- **OPEN, AND-type isolated sub-case (side hypothesis `P`).** -/
+def IsolatedMaskAndOpenP (P : (w : ℕ) → Finset (BF (3 * (w + 2))) → Prop) : Prop :=
+  ThinMaskedOpen3PWith P (fun m S t' => ¬Mask.TwoKill t' false S ∧ MaskedOp AndType t' false S)
+
+/-- **OPEN, XOR-type isolated sub-case (side hypothesis `P`).** -/
+def IsolatedMaskXorOpenP (P : (w : ℕ) → Finset (BF (3 * (w + 2))) → Prop) : Prop :=
+  ThinMaskedOpen3PWith P (fun m S t' => ¬Mask.TwoKill t' false S ∧ MaskedOp XorType t' false S)
+
+theorem isolatedMaskOpenP_of_split {P : (w : ℕ) → Finset (BF (3 * (w + 2))) → Prop}
+    (HA : IsolatedMaskAndOpenP P) (HX : IsolatedMaskXorOpenP P) : IsolatedMaskOpenP P :=
+  fun w F S hF hS hW i a b hab hia hib hk hP S2 e g t t' hg hgT hgP hrel hgc hK hM hn =>
+    (masked_split hM).elim
+      (fun ha => HA w F S hF hS hW i a b hab hia hib hk hP S2 e g t t' hg hgT hgP hrel hgc hK hM
+        ⟨hn, ha⟩)
+      (fun hx => HX w F S hF hS hW i a b hab hia hib hk hP S2 e g t t' hg hgT hgP hrel hgc hK hM
+        ⟨hn, hx⟩)
+
+/-- **Conditional** (open: the two small-family sub-cases). -/
+theorem strictSeparation_three_all_of_splitSmall (HA : IsolatedMaskAndOpenP SmallP)
+    (HX : IsolatedMaskXorOpenP SmallP) (k : ℕ) : StrictSeparation 3 (2 + k) :=
+  strictSeparation_three_all_of_isolatedSmall (isolatedMaskOpenP_of_split HA HX) k
+
 end SortVsCheck
