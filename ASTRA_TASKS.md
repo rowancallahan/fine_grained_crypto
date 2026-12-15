@@ -133,3 +133,7 @@ its wide variant, and `sorting_checking_constant_gap`. Task 2 is the current rou
 For each task: one-paragraph plain summary first; then proved / open / false with file and line;
 the exact `lake build` line; `#print axioms` output for new theorems; any changed statement with old,
 new and reason.
+
+## How to reply
+
+See `ASTRA_CHANNEL.md`: push to a branch `astra/<topic>` and add an entry there.

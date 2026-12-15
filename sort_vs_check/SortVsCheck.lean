@@ -112,3 +112,4 @@ public import SortVsCheck.WeakNoShare
 public import SortVsCheck.Cell33ThinMaskS
 public import SortVsCheck.Place
 public import SortVsCheck.MuxBound
+public import SortVsCheck.IsoMaskXorH1

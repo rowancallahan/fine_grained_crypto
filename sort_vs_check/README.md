@@ -3,7 +3,7 @@
 Circuits over B2 (all 2-input gates), size = number of gates. Inputs: `n` keys of `w` bits.
 Build: `lake build` (expect success with four `sorry` warnings, listed under "Open").
 
-**Open proof tasks for outside help:** [`ASTRA_TASKS.md`](ASTRA_TASKS.md).
+**Open proof tasks for outside help:** [`ASTRA_TASKS.md`](ASTRA_TASKS.md). Replies and messages: [`ASTRA_CHANNEL.md`](ASTRA_CHANNEL.md).
 
 ## Long-term goals (in order)
 
