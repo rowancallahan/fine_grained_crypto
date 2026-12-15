@@ -1,0 +1,1 @@
+n=3 w=2 B=12 d=3 range=[22540,25760) want=3220 got=3220 found=0 nodes=1069917887 (combined from logs/T_3x2_B12_d3_22540_25760.log [22540,22860) and logs/T_3x2_B12_d3_22860_25760.log [22860,25760); first run killed at 30-min timeout, relaunched)
