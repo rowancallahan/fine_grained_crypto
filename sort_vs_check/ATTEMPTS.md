@@ -399,3 +399,8 @@ Model B2, worst-case inversion, linear permutations of {0,1}^n. No sorry, standa
   with an unmasking recursion). c = 1 via a proved duality f ↦ ¬f∘¬.
 - Open toward all widths: an 8th kill per layer (checker slope). PROOF.md §11: TwoKeyFive's 5-kill step would give 3 + 5 = 8,
   conditional on the analogue of TwoKeyThinMaskedOpen. §12: the mechanism scales as 2n + 1 vs 4(n−1), so it is a base-cell tool.
+- KEY STEP (KeyStep.lean, data/keyfix/STRATEGIES.md): conditionals proved (KeyStepLin 5 8 16 3 ⇒ sorter/checker ≥ 17/16 for
+  n ≥ 12, w ≥ 16; KeyStepStrong(4w−2) + row-3 Props ⇒ all n ≥ 3). Seven proof strategies each stop at a precise step (a ≤ 2 proved).
+  REFUTED (verified): any bound on a FIXED key beyond 2w, even with the 0/1 choice — masked families cap one designated key at
+  exactly 2w under both 0^w and 1^w (two_3_2_42, two_3_3_1, two_4_2_0). The missing piece is an EXPOSURE lemma across keys.
+- ThinMaskedOpen3 restated with the hypothesis kill(top_i := 0) ≥ 3 (unhypothesised form false; blockzero sorters, two-key lead).
