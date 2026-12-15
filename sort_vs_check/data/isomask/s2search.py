@@ -65,14 +65,38 @@ def check(gs, full=False):
         if full: print(' t',t,'g_ok',gok,'masked',mk,'twokill',tk,'collapsing',len(Cc))
     return miss*100+kbad*30+best, miss, kbad, best
 random.seed(int(sys.argv[1])); n=int(sys.argv[2]); iters=int(sys.argv[3]) if len(sys.argv)>3 else 6000
+def sorter_core():
+    gs=[]
+    def g(o,a,b): gs.append((o,a,b)); return 5+len(gs)-1
+    # input indices into v: 0->var1(i1),1->var2(x),2->var3(a1),3->var4(y),4->var5(b1); key0 top is constant 0
+    def cmpex(k1,k2):
+        (h1,l1),(h2,l2)=k1,k2
+        if h1 is None:   # top 0: k1 > k2 iff h2==0 and l1>l2
+            nb=g((1,0,0,0),h2,h2) if False else None
+            b=g((0,0,1,0),l1,l2); sw=g((0,0,1,0),b,h2)    # l1&~l2 & ~h2
+            lo_h=None; hi_h=h2
+            def mux(s_,x_,y_):
+                p_=g((0,0,1,0),x_,s_); q_=g((0,0,0,1),s_,y_); return g((0,1,1,1),p_,q_)
+            return (None,mux(sw,l1,l2)),(h2,mux(sw,l2,l1))
+        a=g((0,0,1,0),h1,h2); e=g((1,0,0,1),h1,h2); b=g((0,0,1,0),l1,l2); c=g((0,0,0,1),e,b); sw=g((0,1,1,1),a,c)
+        def mux(s_,x_,y_):
+            p_=g((0,0,1,0),x_,s_); q_=g((0,0,0,1),s_,y_); return g((0,1,1,1),p_,q_)
+        return (mux(sw,h1,h2),mux(sw,l1,l2)),(mux(sw,h2,h1),mux(sw,l2,l1))
+    K=[(None,0),(1,2),(3,4)]
+    K[1],K[2]=cmpex(K[1],K[2]); K[0],K[1]=cmpex(K[0],K[1]); K[1],K[2]=cmpex(K[1],K[2])
+    return gs
+core=sorter_core()
+print('core size',len(core),'check',check(core)[:3],flush=True)
 bestall=None
 for rs in range(4):
-    gs=[(random.choice(OPS),random.randrange(5+k),random.randrange(5+k)) for k in range(n)]
+    gs=list(core)+[(random.choice(OPS),random.randrange(5+len(core)+k),random.randrange(5+len(core)+k)) for k in range(n)]
+    n=len(gs)
     sc=check(gs); temp=5.0
     for it in range(iters):
         k=random.randrange(n); old=gs[k]
         gs[k]=(random.choice(OPS),random.randrange(5+k),random.randrange(5+k))
         s2=check(gs)
+        if s2[1]>0: gs[k]=old; continue
         if s2[0]<=sc[0] or random.random()<np.exp((sc[0]-s2[0])/temp): sc=s2
         else: gs[k]=old
         temp=max(0.1,temp*0.999)
