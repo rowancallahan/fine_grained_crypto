@@ -204,3 +204,38 @@ Numerical verdict: no counterexample to AM-0/AM-1/AM-2; all three are vacuous-lo
 than the masks; candidates: the non-reader extra death itself (present in all 300 layers, with the three kinds above) -> try to prove "extra death exists" by case analysis on its kind
 (const-on-Q, literal image, merge), where the literal-image kind (180 layers) corresponds to a member f with f(x_j=y_j=0) = a lower literal, e.g. f = x ^ y ^ lit or lit & (x|y) patterns.
 Annealing with peel objectives (ls_peel.py, cap 85 s, w=3): best total 14 (7+7); w=4 runs did not finish within the cap.
+
+## 12. AM-0 at the top layer: contraction view, second-order deaths, case table  (scripts: test_so.py, peel.py)
+Notation: S canonical SL family, Z = Z(0,c) (c=0 below; c=1 is the mirror), D = dying classes, K = R u {A,O} (readers of a top literal, plus the two top outputs), E = other members,
+image(f) = f|Z.  Gate-elimination view (paper): S|Z is S with the members of D "contracted": a reader op(+-t,w) becomes +-w or a constant, so AM-0 says Z contracts >= 5 members.
+**SL3 (second-order death; PROVED on paper, checked: 303 families, 1750 instances, 0 violations).**  Let g = op(p,q) be a member of E whose two inputs have images in {const} u {+-U} for one common
+function U (U the image of an earlier member, or a literal).  Then image(g) in {const, +-U}, hence g is trivial-image or merges with the earlier class of U: g in D.
+ Corollaries (SL1) g in E reading A or O dies (image(A)=image(O)=const).  (SL2) g in E reading any member with constant image dies.  (SL3') g = op(r1,r2) with r1 = op1(+-t1,w), r2 = op2(+-t2,w)
+ two readers sharing their non-literal input w dies;  in the doubly masked shape: a member reading both X = x^h1 and Y = y^h2 dies when h1 = +-h2.
+**No-extra-death structure (NX), PAPER.**  If D = K then: (a) every member with constant image lies in K, and is read only by members of K (SL2);  (b) for EVERY gate g in E the images of its two
+inputs are distinct up to complement and non-constant (SL3);  (c) all images of E are non-trivial, pairwise distinct and distinct from the images of everything earlier.  So S|Z is isomorphic to S with
+exactly the members of K contracted; N(S|Z) = N(S) - |K|.
+**Affine calculus (PAPER).**  Write f = (f00,f01,f10,f11) in BF(u).  Gamma_x, Gamma_y, Gamma_0 (functions of (x,u), (y,u), u) and their XOR-combinations are affine in (x,y):
+f = alpha ^ beta x ^ gamma y, Delta(f) := f00^f01^f10^f11 = 0.  The sorter outputs have Delta(m_i) = Delta(M_i) = a_i ^ b_i != 0 (m_i = (lo_i, a_i, b_i, lo_i)).  So there is a FIRST non-affine member f1 = op(p,q),
+p,q affine, op AND-type, Delta(f1) = beta1*gamma2 ^ gamma1*beta2.  Its image is op(p00,q00): by SL3, in NX we need p00 != +-q00 and both non-constant.  If f1 is not a reader then f1 in E
+has a forced-death trigger exactly when the images of its inputs coincide; if f1 is A or O (direct reader) nothing is forced.  This is the precise gap: AM-0 holds unless (a) A and O are the first non-affine
+members (direct readers), and (b) the next non-affine member f2 in E has inputs with unrelated non-constant images.
+**Case table for the forced extra death (hypotheses only in terms of shapes/images; data = every top layer of the 300+ families, kinds of extra deaths outside K):**
+| kind of the death outside K | forced when (proved sub-lemma) | observed (top layer) |
+|---|---|---|
+| constant image | SL1/SL2: some member of E reads A, O or any constant-image member | const appears together with a merge, never alone (w>=2) |
+| merge with an earlier class | SL3: inputs of some g in E have equal/complementary images | merge alone: 35 top layers; with const: 105 |
+| literal image | g in E with image a lower literal (e.g. g = b1 ^ (active reader)); needs a lower literal as input | literal-only: the 165 minimal 2-bit circuits (their single extra death); NEVER at w>=3 |
+ Hence at w>=3 the AM-0 extra death is const and/or merge in all data; the literal-kind is a 2-bit phenomenon (one lower bit a1,b1 available as literal masks), so AM-0 for w>=3 can be attacked with kinds {const,merge} only.
+**Sub-lemmas that survived (ready to state in Lean), all about a canonical list L and Z = (upd t c) for the two tops:**
+ (SL3) members g,p,q of S, g = op(p,q), g not a reader of a top literal and not AND/OR; norm(p|Z) = norm(q|Z) or p|Z constant or q|Z constant => N(S|Z) + (number of such g's) <= ... i.e. g contributes a drop_set element
+        (use `drop_set` with K := K u {g}: g becomes trivial or merges with p's/q's earlier class; the class of U must be outside K).  Side condition to track: the merge target (class of U) must not itself be in the dropped set.
+ (NX-const) if D = K then every constant-image member is in K and read only inside K.
+ (AM-0 reduction) AM-0 holds unless: (i) A, O have no reader in E; (ii) every reader of a constant-image member is in K; (iii) every gate of E has inputs with distinct non-constant images (NX-b);
+        (iv) the first non-affine member of E has unrelated input images.   Conditions (i)-(iv) are all checked true on the thin families found (they are consequences of "exactly |K| deaths").
+**AM-0' (+2) and "top-layer Z(0,c) >= 6 for w >= 3": precise statements and data.**
+ AM-0': for the top layer of any sort(2,w+2) family, kill(Z(0,c)) >= |K| + 2.  Data: FALSE at 2-bit keys (8 N=10 circuits with slack 1, tight with the counting bound), true with slack >= 2 on every w>=3 family
+ (top layers: R+AO=4 with kills 6 [annealed N=17: extras = 1 const + 1 merge], 8 [prefix: 4 merges], 10 [ripple xor mask-rewrites: 5 const + 1 merge], R+AO=5 with kills 7, 6 with 10/12).
+ So for "kills >= 6 at w>=3" one would have to force TWO deaths outside K when |K| = 4: the annealed minimiser realises them as (const, merge); the natural ones as merges.  The hypotheses that force one
+ const death are SL1/SL2 (A or O read in E, or an active-AND reader read in E); a second forced merge would come from SL3 applied to the SECOND non-affine member.  Not proved.
+ Note the 2-bit obstruction: at w = 2 the 8 families with slack exactly 1 are N=10 and kills = N - 5 (counting bound), so any proof of AM-0' must use w >= 3 (a lower bit beyond the first must be available).
