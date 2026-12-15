@@ -1,0 +1,49 @@
+=== cell (4,2): 29 circuits, 116 (circuit,key) pairs; thresholds [5, 4], sum target 9
+  min kill at j=0: 8 (ks_anneal_4_2_best_11, key 0) cats {'D1': 1, 'D2': 1, 'D4': 2, 'D5': 4}
+  min kill at j=1: 8 (mm_BASE, key 0) cats {'D1': 1, 'D2': 1, 'D4': 2, 'D5': 2, 'rc': 1, 'rm': 1}
+  j=0 min per category over all: {'D1': 1, 'D2': 0, 'D3': 0, 'D4': 1, 'D5': 2, 'rc': 0, 'ra': 0, 'rm': 0}
+  j=1 min per category over all: {'D1': 1, 'D2': 0, 'D3': 0, 'D4': 0, 'D5': 2, 'rc': 1, 'ra': 0, 'rm': 0}
+  min total over (circuit,key): (19, 'ks_anneal_4_2_net-opt1_4_mask', 1) target 9 ; violations of thresholds: 0 []
+  circuits where best key satisfies thresholds: 29 / 29 ; min over circuits of worst-key min kill: 8
+  c(j) data: [8, 8]
+  j=0 min 8 attained by ['ks_anneal_4_2_best_11', 'ks_best_4_2']
+  j=1 min 8 attained by ['kk_a42_1', 'kk_a42_2', 'ks_anneal_4_2_net-opt1_1', 'ks_anneal_4_2_net-opt1_4_mask', 'mm_BASE', 'mm_anneal_bit_loose', 'mm_anneal_bit_tight', 'mm_anneal_key_loose']
+=== cell (4,3): 28 circuits, 112 (circuit,key) pairs; thresholds [5, 5, 4], sum target 14
+  min kill at j=0: 9 (mm_anneal_bit_loose, key 0) cats {'D1': 1, 'D2': 1, 'D4': 2, 'D5': 4, 'rc': 1}
+  min kill at j=1: 15 (mm_anneal_layer_loose, key 3) cats {'D1': 1, 'D2': 1, 'D3': 1, 'D4': 3, 'D5': 2, 'rc': 3, 'ra': 1, 'rm': 3}
+  min kill at j=2: 8 (mm_BASE, key 0) cats {'D1': 1, 'D2': 1, 'D4': 2, 'D5': 2, 'rc': 1, 'rm': 1}
+  j=0 min per category over all: {'D1': 1, 'D2': 0, 'D3': 0, 'D4': 0, 'D5': 2, 'rc': 0, 'ra': 0, 'rm': 0}
+  j=1 min per category over all: {'D1': 1, 'D2': 0, 'D3': 0, 'D4': 1, 'D5': 2, 'rc': 2, 'ra': 0, 'rm': 2}
+  j=2 min per category over all: {'D1': 1, 'D2': 0, 'D3': 0, 'D4': 0, 'D5': 2, 'rc': 1, 'ra': 0, 'rm': 0}
+  min total over (circuit,key): (38, 'ks_anneal_4_3_best_11', 0) target 14 ; violations of thresholds: 0 []
+  circuits where best key satisfies thresholds: 28 / 28 ; min over circuits of worst-key min kill: 8
+  c(j) data: [9, 15, 8]
+  j=0 min 9 attained by ['kk_a43_1', 'ks_anneal_4_3_best_11', 'ks_best_4_3', 'mm_anneal_bit_loose', 'mm_anneal_bit_tight', 'mm_anneal_key_loose', 'mm_anneal_key_tight', 'mm_anneal_layer_loose']
+  j=1 min 15 attained by ['mm_anneal_layer_loose', 'mm_anneal_layer_tight', 'mm_anneal_size']
+  j=2 min 8 attained by ['kk_a43_1', 'kk_a43_2', 'ks_anneal_4_3_b2map_3', 'ks_anneal_4_3_best_11', 'ks_anneal_4_3_net-opt1_1', 'ks_anneal_4_3_net-opt1_2_mask', 'ks_best_4_3', 'mm_BASE']
+=== cell (5,3): 7 circuits, 35 (circuit,key) pairs; thresholds [5, 5, 4], sum target 14
+  min kill at j=0: 11 (ks_anneal_5_3_best_11, key 0) cats {'D1': 1, 'D3': 1, 'D4': 2, 'D5': 4, 'rc': 2, 'rm': 1}
+  min kill at j=1: 24 (ks_anneal_5_3_net-opt1_1, key 4) cats {'D1': 1, 'D2': 1, 'D3': 1, 'D4': 3, 'D5': 2, 'rc': 12, 'rm': 4}
+  min kill at j=2: 12 (ks_anneal_5_3_best_11, key 2) cats {'D1': 1, 'D3': 1, 'D4': 2, 'D5': 2, 'rc': 4, 'rm': 2}
+  j=0 min per category over all: {'D1': 1, 'D2': 0, 'D3': 0, 'D4': 2, 'D5': 2, 'rc': 2, 'ra': 0, 'rm': 1}
+  j=1 min per category over all: {'D1': 1, 'D2': 1, 'D3': 0, 'D4': 3, 'D5': 2, 'rc': 0, 'ra': 0, 'rm': 3}
+  j=2 min per category over all: {'D1': 1, 'D2': 0, 'D3': 0, 'D4': 2, 'D5': 2, 'rc': 0, 'ra': 0, 'rm': 0}
+  min total over (circuit,key): (53, 'ks_anneal_5_3_net-opt1_1', 0) target 14 ; violations of thresholds: 0 []
+  circuits where best key satisfies thresholds: 7 / 7 ; min over circuits of worst-key min kill: 11
+  c(j) data: [11, 24, 12]
+  j=0 min 11 attained by ['ks_anneal_5_3_best_11', 'ks_best_5_3']
+  j=1 min 24 attained by ['ks_anneal_5_3_net-opt1_1']
+  j=2 min 12 attained by ['ks_anneal_5_3_best_11', 'ks_best_5_3']
+=== cell (8,3): 2 circuits, 16 (circuit,key) pairs; thresholds [5, 5, 4], sum target 14
+  min kill at j=0: 16 (net_oem19, key 0) cats {'D1': 1, 'D2': 1, 'D3': 1, 'D4': 2, 'D5': 3, 'rc': 6, 'rm': 2}
+  min kill at j=1: 25 (net_oem19, key 7) cats {'D1': 1, 'D2': 1, 'D3': 1, 'D4': 4, 'D5': 3, 'rc': 10, 'ra': 1, 'rm': 4}
+  min kill at j=2: 22 (net_oem19, key 7) cats {'D1': 1, 'D2': 1, 'D3': 1, 'D4': 3, 'D5': 3, 'rc': 8, 'ra': 1, 'rm': 4}
+  j=0 min per category over all: {'D1': 1, 'D2': 1, 'D3': 1, 'D4': 2, 'D5': 3, 'rc': 6, 'ra': 0, 'rm': 2}
+  j=1 min per category over all: {'D1': 1, 'D2': 1, 'D3': 1, 'D4': 3, 'D5': 3, 'rc': 10, 'ra': 1, 'rm': 4}
+  j=2 min per category over all: {'D1': 1, 'D2': 1, 'D3': 0, 'D4': 3, 'D5': 3, 'rc': 8, 'ra': 1, 'rm': 4}
+  min total over (circuit,key): (66, 'net_oem19', 7) target 14 ; violations of thresholds: 0 []
+  circuits where best key satisfies thresholds: 2 / 2 ; min over circuits of worst-key min kill: 16
+  c(j) data: [16, 25, 22]
+  j=0 min 16 attained by ['net_oem19', 'net_opt19']
+  j=1 min 25 attained by ['net_oem19', 'net_opt19']
+  j=2 min 22 attained by ['net_oem19', 'net_opt19']
