@@ -6,7 +6,7 @@ residual N ≥ B(w+1) + 2) gives the 8-class width step at width w+2.
 | w | width | residual | needed | status |
 |---|---|---|---|---|
 | 0 | 2 | Four8: 4 inputs (t,a,b,c), 3 outputs | ≥ 8 = 6 + 2 | **Lean** (`four8`, Chain27Four.lean) |
-| 1 | 3 | 7 inputs; Astra's reduction (A=C=0, ≥ 3 kills, paper argument) → 5 inputs (y,B,a,b,c), 5 outputs | 5-input ≥ 13 ⇒ 7-input ≥ 16 = 14 + 2 | SAT only (below) |
+| 1 | 3 | 7 inputs (Lean bridge: `Five13 → StrictSeparation 3 5`, Cell35Bridge.lean); Astra's reduction (A=C=0, ≥ 3 kills, paper argument) → 5 inputs (y,B,a,b,c), 5 outputs | 5-input ≥ 13 ⇒ 7-input ≥ 16 = 14 + 2 | **Five13 SAT-verified** (≤ 12 UNSAT), open in Lean |
 | 2 | 4 | 10 inputs | ≥ B(3,3) + 2 | no reduction yet |
 
 What each gives:
@@ -42,7 +42,8 @@ WLOG constraints:
 | 9 | UNSAT | `five_sat.py 9 qr` | 4 s |
 | 10 | UNSAT | `five_sat.py 10 qr` | 34 s |
 | 11 | UNSAT | `cubes.sh 11 21 3 7000` (21 cubes, all UNSAT) | 17–70 s each |
-| 12 | running | `cubes.sh 12 21 3 7000` | |
+| 12 | UNSAT | `cubes.sh 12 21 3 7000` (21 cubes, all UNSAT) | 102–2041 s each, total ≈ 3.8 h CPU |
+| 13 | running (upper bound) | `five_sat.py 13 qr` | |
 
 No DRAT/LRAT certificates are saved yet; python-sat's CaDiCaL binding does not emit them. Re-running with the standalone cadical/kissat binary plus drat-trim is the cleanup step.
 
