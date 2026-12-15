@@ -22,7 +22,7 @@ against the NAND checker's `5w − 3` (`exists_checker_nand`): `strictSeparation
 
 @[expose] public section
 
-namespace SortVsCheck.Nand
+namespace SortVsCheck.Nand.TwoKey
 open Cslib.Circuits SortVsCheck
 
 open scoped Classical
@@ -540,4 +540,4 @@ theorem strictSeparationNand_two {w : ℕ} (hw : 1 ≤ w) : StrictSeparationNand
   obtain ⟨K, hK, h⟩ := margin_nand_two hw
   exact ⟨K, hK, fun S hS => by have := h S hS; omega⟩
 
-end SortVsCheck.Nand
+end SortVsCheck.Nand.TwoKey

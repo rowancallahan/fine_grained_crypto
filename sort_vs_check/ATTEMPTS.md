@@ -535,6 +535,31 @@ Restated: OPEN `PhiLemmaK2W K w0` (lemma for w ≥ w0). CONDITIONAL: `strictSepa
 - Consequence: `strictSeparation_of_phi2_only`, `sorter_ratio_of_phi2`, `strictSeparation_of_phi2_three`, `strictSeparation_of_phi_three` are vacuous (false hypothesis). Do not cite.
 - New (`PhiWidth.lean:20`): `PhiLemmaK2W K w0` — same statement restricted to w ≥ w0. Open; untested against XOR-hiding gadgets at w ≥ 2. Conditional: `strictSeparation_of_phiW`, `sorter_ratio_of_phiW`.
 
+## SIDE MODEL: AND-count (lead/two-key, 2026-12-15)
+
+Old cost = all B2 gates (main statement, unchanged). New = number of AND-type gates (the 8 non-affine 2-input ops); XOR/XNOR/NOT/constants
+free. Why: user-requested side model; XOR masking is free here so it cannot hide anything.
+- PROVED (AndCount.lean): `andSize`, `andSize_le_size`, `dm_gateSet_le_andSize` (GF(2) rank of the gate span mod affine ≤ #AND),
+  `sorts_andSize_ge`: every B2 sorter has ≥ (n−1)·w AND-type gates. Since size ≥ andSize this is also a (weak) B2 bound.
+- Constructions (machine lead): AND checker (n−1)w + (n−2) (verified on all inputs at 6 cells; not optimal at w = 1), two-key sorter 2w−1.
+- Exact MC by SAT (data/andcount/): check/sort (2,1) 1/1, (3,1) 1/2, (4,1) 3/4, (2,2) 2/3, (2,3) 3/{4,5}; (3,2) check 3–5, sort 4–9.
+  So sort > check wherever both are exact except (2,1); rank and degree bounds alone give only (n−1)w = checker's w at n = 2 (no gap).
+- B2 consequence: an AND-count bound can never give B2 separation (sorter MC ≈ 2w−1 per comparator < checker B2 4w−3 per comparator);
+  B2 separation must count XOR-type gates.
+### SIDE STATEMENT: NAND basis (SortVsCheck/Nand/)
+Old = B2 basis (main statement, unchanged). New = NAND-only basis, all gates count. Why = user-requested side model.
+PROVED: `StrictSeparationNand` def (Basis.lean:27); decide sanity (5-gate 2-key sorter, 2/6-gate checkers);
+transfer `exists_b2_of_nand` (B2 size ≤ NAND size), `exists_nand_of_b2` (NAND ≤ 5·B2, N ≥ 1; XNOR = 5 NANDs);
+`b2_sorter_lower_of_nand` (NAND sorter ≥ L ⇒ 5·B2 sorter ≥ L), `nand_sorter_lower_of_b2` (B2 lower bounds transfer unchanged);
+`exists_checker_nand` (Checker.lean:133): NAND checker ≤ (n−1)(5w−3) + 2(n−2).
+Consequence: a NAND ratio > 1 implies only B2 ratio > 1/5 — nothing for the main statement beyond constants.
+
+## `PhiLemmaK2W 3 2` refuted numerically (not in Lean); candidate is now `PhiLemmaK2W 3 3`
+
+- Two-key lead, `data/twokey/theory/phik2_adv.md` (branch lead/two-key): a counting sorter at (3,2), 33 gates, has max over key and side of rlSide = 4 < 4w−3 = 5. Same at (5,2).
+- The counting family grows like 2^(w+1), so it only wins at w ≤ 2. Best found at 3 keys: 0, 4, 9 for w = 1, 2, 3 (need 1, 5, 9).
+- `PhiLemmaK2W 3 3` (w ≥ 3) is consistent with data, zero slack at (3,3), weak search; hybrid gadgets untested.
+- Consequence if `PhiLemmaK2W 3 3` held: `strictSeparation_of_phiW` for n ≥ 4, w ≥ 3; `sorter_ratio_of_phiW` 9/8 for n ≥ 8, w ≥ 3.
 ## NAND two-key row: separation for all w ≥ 1 (Nand/TwoKeyNand.lean, 2026-12-15). PROVED
 
 - Model: every gate a 2-input NAND (k8 lead's Nand/Basis, Transfer, Checker copied unchanged from lead/k8-column).
