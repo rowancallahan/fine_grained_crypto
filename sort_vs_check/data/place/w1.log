@@ -14,3 +14,4 @@ slice n=3 k=1 G=7 rows=48 UNSAT 68.9s
 slice n=3 k=1 G=8 rows=48 UNSAT 841.7s
 slice 3 1 G=9 TIMEOUT 1800s
 slice 3 1 G=10 TIMEOUT 1800s
+slice 3 1 G=11 TIMEOUT 1800s

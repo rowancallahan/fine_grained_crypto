@@ -30,3 +30,4 @@ place n=3 k=2 G=6 rows=120 UNSAT 0.3s
 place n=3 k=2 G=7 rows=120 UNSAT 1.5s
 place n=3 k=2 G=8 rows=120 UNSAT 7.3s
 place n=3 k=2 G=9 rows=120 UNSAT 515.2s
+place 3 2 G=10 TIMEOUT 3600s
