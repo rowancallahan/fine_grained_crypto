@@ -1,0 +1,6 @@
+n=3 w=2 B=12 d=3 range=[30790,32200) want=1410 got=1410 found=0 nodes=390655381 missing_sample=
+
+real	24m32.349s
+user	95m24.804s
+sys	0m2.426s
+EXIT=0

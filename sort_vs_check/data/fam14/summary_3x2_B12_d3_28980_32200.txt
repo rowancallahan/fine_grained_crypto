@@ -1,0 +1,1 @@
+n=3 w=2 B=12 d=3 range=[28980,32200) want=3220 got=3220 found=0 nodes=1006466760 (merged from 3 runs: 28980-30599 killed-run log, 30600-32199 killed-run + relaunch dedupe; see logs/)
