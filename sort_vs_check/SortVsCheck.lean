@@ -110,3 +110,4 @@ public import SortVsCheck.Cell43
 public import SortVsCheck.CompareProps
 public import SortVsCheck.WeakNoShare
 public import SortVsCheck.Cell33ThinMaskS
+public import SortVsCheck.Place
