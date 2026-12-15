@@ -1,0 +1,3 @@
+n=2 w=3 B=11 d=3 range=[41444,82888) want=41444 got=41444 unique missing=0 found=0 nodes=5403592228
+parts: logs/T_2x3_B11_d3_41444_52143_part1.log (10699, complete), logs/T_2x3_B11_d3_52143_61482_part2a.log (9352, gap 61482), logs/T_2x3_B11_d3_61482_82888.log (21406, resumed; 13 chunks 61482-61495 duplicated with part2a)
+INCOMPLETE: none
