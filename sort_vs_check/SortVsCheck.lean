@@ -98,4 +98,5 @@ public import SortVsCheck.Nand.PerBitKill
 public import SortVsCheck.Nand.PerBit4
 public import SortVsCheck.Nand.WidthOne
 public import SortVsCheck.Cell33ThetaM
+public import SortVsCheck.Cell33EightRest
 public import SortVsCheck.Nand.AdaptKey
