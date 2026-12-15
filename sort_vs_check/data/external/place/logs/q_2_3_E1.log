@@ -1,0 +1,12 @@
+ROUTE n=2 m=3 E1 perms=all free=False s=0: UNSAT (0.0s)
+ROUTE n=2 m=3 E1 perms=all free=False s=1: UNSAT (0.0s)
+ROUTE n=2 m=3 E1 perms=all free=False s=2: UNSAT (0.0s)
+ROUTE n=2 m=3 E1 perms=all free=False s=3: UNSAT (0.1s)
+ROUTE n=2 m=3 E1 perms=all free=False s=4: UNSAT (0.2s)
+ROUTE n=2 m=3 E1 perms=all free=False s=5: UNSAT (0.1s)
+ROUTE n=2 m=3 E1 perms=all free=False s=6: UNSAT (0.3s)
+ROUTE n=2 m=3 E1 perms=all free=False s=7: UNSAT (0.9s)
+ROUTE n=2 m=3 E1 perms=all free=False s=8: UNSAT (1.8s)
+ROUTE n=2 m=3 E1 perms=all free=False s=9: UNSAT (9.4s)
+ROUTE n=2 m=3 E1 perms=all free=False s=10: TIMEOUT (120.1s)
+RESULT timeout 10

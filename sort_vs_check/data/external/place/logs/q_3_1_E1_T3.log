@@ -1,0 +1,10 @@
+ROUTE n=3 m=1 E1 perms=012,102,021 free=False s=0: UNSAT (0.0s)
+ROUTE n=3 m=1 E1 perms=012,102,021 free=False s=1: UNSAT (0.0s)
+ROUTE n=3 m=1 E1 perms=012,102,021 free=False s=2: UNSAT (0.0s)
+ROUTE n=3 m=1 E1 perms=012,102,021 free=False s=3: UNSAT (0.0s)
+ROUTE n=3 m=1 E1 perms=012,102,021 free=False s=4: UNSAT (0.1s)
+ROUTE n=3 m=1 E1 perms=012,102,021 free=False s=5: UNSAT (0.1s)
+ROUTE n=3 m=1 E1 perms=012,102,021 free=False s=6: UNSAT (0.5s)
+ROUTE n=3 m=1 E1 perms=012,102,021 free=False s=7: UNSAT (4.1s)
+ROUTE n=3 m=1 E1 perms=012,102,021 free=False s=8: SAT (4.2s)
+RESULT min 8
