@@ -1,0 +1,2 @@
+min+2nd n=2 K=8 mindrop=5 (3.3s)
+min+2nd n=2 K=9 mindrop=4 (3.4s)

@@ -1,0 +1,2 @@
+min+2nd+max n=3 K=11 d<=3:UNSAT(79s) d<=4:UNSAT(21s)
+min+2nd+max n=3 K=12 d<=3:UNSAT(41s) d<=4:UNSAT(14s)

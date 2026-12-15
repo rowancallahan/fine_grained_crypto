@@ -1,0 +1,6 @@
+all n=2 K=8 d<=3:UNSAT(0s) d<=4:UNSAT(0s)
+all n=2 K=9 d<=3:UNSAT(2s) d<=4:UNSAT(1s)
+all n=2 K=10 d<=3:UNSAT(1s) d<=4:UNSAT(2s)
+all n=2 K=11 d<=3:UNSAT(5s) d<=4:UNSAT(12s)
+all n=2 K=12 d<=3:UNSAT(15s) d<=4:UNSAT(97s)
+all n=2 K=13 d<=3:UNSAT(47s) d<=4:TIMEOUT(111s)
