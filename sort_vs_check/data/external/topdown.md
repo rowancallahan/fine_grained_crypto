@@ -9,7 +9,7 @@ N = n*w input bits. Checker: B2 (n-1)(4w-3)+(n-2) ~ 4N; NAND <= (n-1)(5w-3)+2(n-
 
 | # | Technique | Explicit bound for sorting (or what it gives) | Cells (n,w) | Basis | Status |
 |---|---|---|---|---|---|
-| T1 | Class counting / gate elimination per fixed bit (project) | sorter >= 2nw+n-4 (general); n=2: 4w-1 (w>=2); w=2: 5n-3; n=3: 7w-1 | all n,w (first); n=2 w>=2; w=2 all n; n=3 all w | B2 (NAND by transfer: same numbers) | VERIFIED (repo) |
+| T1 | Class counting / gate elimination per fixed bit (project) | sorter >= 2nw+n-4 (general); n=2: 4w (w>=2, sort22_N8); w=2: 5n-3; n=3: 7w-1 | all n,w (first); n=2 w>=2; w=2 all n; n=3 all w | B2 (NAND by transfer: same numbers) | VERIFIED (repo) |
 | T2 | Same, NAND transfer | NAND sorter >= B2 sorter bound; NAND checker 5N-ish | as T1 | NAND | VERIFIED (Transfer.lean statements) |
 | T3 | Published single-output gate elimination (affine dispersers) | 3.1N / 3.5N / (4N rev. 1?) for a disperser | not applicable to sorters | B2 | VERIFIED-2ND (lit file; MS26 revision unclear) |
 | T4 | Mixed-function method (Zwick, Lachish-Raz, Iwama-Morizumi) | 5N - o(N) for an explicit (N-o(N))-mixed function | none (no sorter reduction, see 3) | U2 (hence NAND, since NAND circuits are U2 circuits) | UNVERIFIED (search snippet; Amano-Tarui 5n+o(n) shows barrier) |
@@ -84,8 +84,8 @@ Top-down, largest explicit statements:
   5N - o(N) vs checker 5N - 3n - 5w + ...: with o(N) slack the NAND comparison would need o(N) < ~3n = 3N/w, so explicit sub-linear overhead control. No such embedding
   exists: sorter output bits are not mixed (fixing most variables makes them constant), and a mixed function is not g(sort(x)) with |g| small.
 
-Bottom-up (project): two keys B2 sorter >= 4w-1 (w >= 2) vs checker 4w-3, i.e. margin 2 (n=2); NAND: sorter >= 4w-1 (via transfer) vs checker <= 5w-3 (n=2), **no
-separation** since 4w-1 < 5w-3 for w > 2. Per key-bit: sorter 2 vs checker 4 (B2)/5 (NAND), top-down 5 at best (U2, unreached).
+Bottom-up (project): two keys B2 sorter >= 4w (w >= 2, two_key_lower_bound_4w) vs checker 4w-3, i.e. margin 3 (n=2); NAND: sorter >= 4w (via transfer) vs checker <= 5w-3 (n=2), **no
+separation** since 4w < 5w-3 for w > 3. Per key-bit: sorter 2 vs checker 4 (B2)/5 (NAND), top-down 5 at best (U2, unreached).
 
 What it would take to meet:
 1. NAND two-key sorter >= 5w-2: i.e. a class-count base lifted at slope 5 per bit (ATTEMPTS: slope-5 step `TwoKeyFive`, conditional on `TwoKeyThinMaskedOpen`, gives 5w-3, one short).
@@ -100,6 +100,6 @@ Nothing in T7, T10, T11 meets them.
 4. (c) Best explicit linear constants: 5 in U2 (Iwama-Morizumi, 5N-o(N); UNVERIFIED snippet), 3.5-4 in B2, adder 2.5/input, multi-output gives nothing above 5.
 5. NAND circuits are U2 circuits, so 5N-o(N) transfers to NAND for that function; NAND checker ~5N sits exactly at that barrier.
 6. (d) monotone and bounded-depth separations exist (n log n bit sorting; AC0) but are different models; formula (fan-out 1) separation exists via Nechiporuk.
-7. Seam: top-down circuit statement = two-scale disjunction at astronomical scale; bottom-up = B2 two keys 4w-1 vs checker 4w-3 (margin 2), NAND no separation (4w-1 < 5w-3).
+7. Seam: top-down circuit statement = two-scale disjunction at astronomical scale; bottom-up = B2 two keys 4w vs checker 4w-3 (margin 3), NAND no separation for w > 3 (4w < 5w-3).
 8. To meet: NAND two-key slope-5 base with 5w-2 (TwoKeyFive conditional gives 5w-3), or a sorter -> mixed-function reduction (does not exist; sorter outputs are not mixed).
 9. Caveats: no paper full text read for Iwama-Morizumi, Demenkov et al., Amano-Tarui; sec 2 arithmetic is by hand.
