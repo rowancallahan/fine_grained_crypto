@@ -1,0 +1,11 @@
+sanity: clamp formula == sorted merge for spreads:
+3 True
+5 True
+8 True
+m | max over 40 random spreads of construction NF (clamp1) | LB outputs (same a) | 3mw-w-1
+2 21 14 39 ratio 1.31
+3 39 20 63 ratio 1.62
+4 54 26 87 ratio 1.69
+5 72 31 111 ratio 1.8
+8 110 42 183 ratio 1.72
+16 199 67 375 ratio 1.55
