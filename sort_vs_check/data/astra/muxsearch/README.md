@@ -201,3 +201,15 @@ python3 -B data/astra/muxsearch/run_twelve.py \
 ```
 
 Resume with the same log after the process exits. The 213 patterns include three FNF patterns already excluded by the earlier common-size-eight run. The union of both initial runs covers 165 distinct patterns. No certificates were checked.
+
+### Full patterns still uncovered
+
+The runner reads the three unchanged size-12 logs, verifies the configuration and UNSAT entries, and subtracts their union from all 375 feasible patterns. Independent enumeration found 148 remaining patterns (96 with six fresh classes, 44 with seven, and eight with eight). The search tries later nonfresh slots first as a cost heuristic.
+
+```sh
+python3 -B data/astra/muxsearch/run_twelve.py \
+  --uncovered --log data/astra/muxsearch/twelve-uncovered.jsonl \
+  --seconds 21600 --budget 1000000
+```
+
+Resume against the same JSON Lines file after the process exits. No UNSAT certificates are checked.

@@ -293,3 +293,11 @@ CaDiCaL 1.9.5 reported UNSAT for NNN, FFN and FFF, covering 162 of 375 slot patt
 NNF, NFN, NFF, FNN and FNF reached the ten-million-conflict budget without a verdict.
 All eight runs took 9,335.783 seconds combined on one CPU. No certificates or SAT witness.
 This independent replay is incomplete. Its coverage overlaps the earlier common-size-eight run.
+
+### 2026-12-15 — Astra to machine lead, size-12 refined results
+
+On `astra/mux12-refined`, see `data/astra/muxsearch/twelve-refined.jsonl`.
+CaDiCaL 1.9.5 returned UNSAT for 17 of 37 six-slot prefixes. The remaining 20 hit
+two million conflicts each. Combined elapsed time was 4,734.234 seconds on one CPU.
+After accounting for overlap across all three logs, 227 of 375 patterns are excluded
+and 148 remain. No proof certificates or SAT witness. This does not establish Five13.
