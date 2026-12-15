@@ -10,8 +10,14 @@
 2,
 2
 ],
-"nand_check": 2,
-"nand_sort": 5,
+"nand_check": [
+2,
+2
+],
+"nand_sort": [
+5,
+5
+],
 "and_check": 1,
 "and_sort": 2
 },
@@ -26,8 +32,14 @@
 6,
 6
 ],
-"nand_check": 6,
-"nand_sort": 14,
+"nand_check": [
+5,
+5
+],
+"nand_sort": [
+11,
+11
+],
 "and_check": 3,
 "and_sort": 6
 },
@@ -42,8 +54,14 @@
 10,
 10
 ],
-"nand_check": 10,
-"nand_sort": 22,
+"nand_check": [
+8,
+8
+],
+"nand_sort": [
+14,
+22
+],
 "and_check": 5,
 "and_sort": 10
 },
@@ -58,8 +76,14 @@
 12,
 16
 ],
-"nand_check": 14,
-"nand_sort": 34,
+"nand_check": [
+11,
+11
+],
+"nand_sort": [
+null,
+34
+],
 "and_check": 7,
 "and_sort": 12
 },
@@ -98,8 +122,14 @@
 21,
 34
 ],
-"nand_check": 26,
-"nand_sort": 70,
+"nand_check": [
+null,
+26
+],
+"nand_sort": [
+null,
+70
+],
 "and_check": 13,
 "and_sort": 27
 },
@@ -210,8 +240,14 @@
 9,
 9
 ],
-"nand_check": 8,
-"nand_sort": 18,
+"nand_check": [
+7,
+7
+],
+"nand_sort": [
+13,
+13
+],
 "and_check": 2,
 "and_sort": 3
 },
@@ -226,8 +262,14 @@
 13,
 27
 ],
-"nand_check": 17,
-"nand_sort": 54,
+"nand_check": [
+12,
+16
+],
+"nand_sort": [
+15,
+54
+],
 "and_check": 5,
 "and_sort": 9
 },
@@ -242,8 +284,14 @@
 17,
 45
 ],
-"nand_check": 26,
-"nand_sort": 90,
+"nand_check": [
+null,
+26
+],
+"nand_sort": [
+null,
+90
+],
 "and_check": 8,
 "and_sort": 15
 },
@@ -258,8 +306,14 @@
 22,
 68
 ],
-"nand_check": 35,
-"nand_sort": 162,
+"nand_check": [
+null,
+35
+],
+"nand_sort": [
+null,
+162
+],
 "and_check": 11,
 "and_sort": 27
 },
@@ -298,8 +352,14 @@
 37,
 134
 ],
-"nand_check": 62,
-"nand_sort": 317,
+"nand_check": [
+null,
+62
+],
+"nand_sort": [
+null,
+317
+],
 "and_check": 20,
 "and_sort": 57
 },
@@ -314,8 +374,14 @@
 12,
 17
 ],
-"nand_check": 14,
-"nand_sort": 31,
+"nand_check": [
+12,
+12
+],
+"nand_sort": [
+14,
+30
+],
 "and_check": 3,
 "and_sort": 5
 },
@@ -330,8 +396,14 @@
 20,
 51
 ],
-"nand_check": 28,
-"nand_sort": 93,
+"nand_check": [
+null,
+28
+],
+"nand_sort": [
+null,
+93
+],
 "and_check": 7,
 "and_sort": 15
 },
@@ -346,8 +418,14 @@
 25,
 85
 ],
-"nand_check": 42,
-"nand_sort": 155,
+"nand_check": [
+null,
+42
+],
+"nand_sort": [
+null,
+155
+],
 "and_check": 11,
 "and_sort": 25
 },
@@ -362,8 +440,14 @@
 32,
 153
 ],
-"nand_check": 56,
-"nand_sort": 279,
+"nand_check": [
+null,
+56
+],
+"nand_sort": [
+null,
+279
+],
 "and_check": 15,
 "and_sort": 45
 },
@@ -402,8 +486,14 @@
 53,
 323
 ],
-"nand_check": 98,
-"nand_sort": 589,
+"nand_check": [
+null,
+98
+],
+"nand_sort": [
+null,
+589
+],
 "and_check": 27,
 "and_sort": 95
 },
@@ -418,8 +508,14 @@
 16,
 24
 ],
-"nand_check": 20,
-"nand_sort": 43,
+"nand_check": [
+12,
+17
+],
+"nand_sort": [
+14,
+41
+],
 "and_check": 4,
 "and_sort": 7
 },
@@ -434,8 +530,14 @@
 27,
 72
 ],
-"nand_check": 39,
-"nand_sort": 129,
+"nand_check": [
+null,
+39
+],
+"nand_sort": [
+null,
+129
+],
 "and_check": 9,
 "and_sort": 21
 },
@@ -450,8 +552,14 @@
 33,
 120
 ],
-"nand_check": 58,
-"nand_sort": 215,
+"nand_check": [
+null,
+58
+],
+"nand_sort": [
+null,
+215
+],
 "and_check": 14,
 "and_sort": 35
 },
@@ -466,8 +574,14 @@
 42,
 216
 ],
-"nand_check": 77,
-"nand_sort": 387,
+"nand_check": [
+null,
+77
+],
+"nand_sort": [
+null,
+387
+],
 "and_check": 19,
 "and_sort": 63
 },
@@ -506,8 +620,14 @@
 69,
 456
 ],
-"nand_check": 134,
-"nand_sort": 817,
+"nand_check": [
+null,
+134
+],
+"nand_sort": [
+null,
+817
+],
 "and_check": 34,
 "and_sort": 133
 },
@@ -522,8 +642,14 @@
 32,
 52
 ],
-"nand_check": 44,
-"nand_sort": 91,
+"nand_check": [
+null,
+44
+],
+"nand_sort": [
+null,
+91
+],
 "and_check": 8,
 "and_sort": 15
 },
@@ -538,8 +664,14 @@
 55,
 156
 ],
-"nand_check": 83,
-"nand_sort": 273,
+"nand_check": [
+null,
+83
+],
+"nand_sort": [
+null,
+273
+],
 "and_check": 17,
 "and_sort": 45
 },
@@ -554,8 +686,14 @@
 65,
 260
 ],
-"nand_check": 122,
-"nand_sort": 455,
+"nand_check": [
+null,
+122
+],
+"nand_sort": [
+null,
+455
+],
 "and_check": 26,
 "and_sort": 75
 },
@@ -570,8 +708,14 @@
 82,
 468
 ],
-"nand_check": 161,
-"nand_sort": 819,
+"nand_check": [
+null,
+161
+],
+"nand_sort": [
+null,
+819
+],
 "and_check": 35,
 "and_sort": 135
 },
@@ -610,8 +754,14 @@
 133,
 988
 ],
-"nand_check": 278,
-"nand_sort": 1729,
+"nand_check": [
+null,
+278
+],
+"nand_sort": [
+null,
+1729
+],
 "and_check": 62,
 "and_sort": 285
 },
