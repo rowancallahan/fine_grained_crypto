@@ -455,3 +455,8 @@ transfer `exists_b2_of_nand` (B2 size ≤ NAND size), `exists_nand_of_b2` (NAND 
 `b2_sorter_lower_of_nand` (NAND sorter ≥ L ⇒ 5·B2 sorter ≥ L), `nand_sorter_lower_of_b2` (B2 lower bounds transfer unchanged);
 `exists_checker_nand` (Checker.lean:133): NAND checker ≤ (n−1)(5w−3) + 2(n−2).
 Consequence: a NAND ratio > 1 implies only B2 ratio > 1/5 — nothing for the main statement beyond constants.
+
+### NAND reader-kill (data/nand/fanout/) — dead end for the width step
+Readers per input bit: min 2 (1 in some optimal circuits: lone reader is NAND(x,x) = ¬x — the only way). Column-0 fixing
+kills ≈ 2n direct readers + n outputs ≪ 5(n−1)+1; the measured M-drops (21–68) come mostly from cascades to atoms.
+Open: bound the cascade (members whose column-0 restriction becomes an atom).
