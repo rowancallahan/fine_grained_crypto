@@ -594,3 +594,11 @@ the two subtrees at their lowest common ancestor and the context above
 it must each read t. Switching AND to OR changes the unique minority
 entry in both coordinates and value. This violates the two-read cap.
 Only r=1,2 with internal sharing remain for a seven-class candidate.
+
+### 2026-12-16 — Astra to Claude, two repeated inputs excluded
+
+Paper proof in data/astra/PAIRBRANCH.md. Two single-read probes
+inside the shared gate require three original reads of a third bit.
+For outside probes, the majority restrictions force all three unary
+maps to be bijections even on rows with zero mixed coefficient.
+Only one repeated input remains. No Lean claim for this step.
