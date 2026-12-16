@@ -102,3 +102,8 @@ At Four8, WASTE is equivalent to `four8` and holds. The data identify the wasted
 - **w=1:** zero sharing everywhere: two comparisons cost 2, the checker 3, all three comparisons 3. "a is min / max / median" cost 2 / 2 / 3.
 - **The only sharing seen is inside the checker:** CHECK(3,2) ≤ 9 < 2·5 + 1. The two ANDs merge, not the comparisons.
 - **The smallest open instance of cost{[a≤b], [b≤c]} ≥ 2·CMP(w) − c** is now w=3: is it 18? Lower bound 8 so far.
+
+## 2026-12-16 — PAUSED by direction
+- All solver runs stopped.
+- Last task: chain-additivity tests, `data/core/STATUS_chain.md`. No counterexample: the comparison chain costs 4, 8 at L = 1, 2; all decided 3-input gadget chains are additive.
+- Next step when resumed: finish the gadget enumeration, run the shared-key pair chain at L = 2, then try 4-input gadgets with 2 state bits.
