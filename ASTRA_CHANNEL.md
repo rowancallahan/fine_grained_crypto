@@ -568,3 +568,12 @@ All three new results passed targeted Lean with only the standard axioms.
 data/astra/PAIRFIRST.md uses this to show on paper that every gate on
 two raw inputs in a trimmed seven-class derivation must be XOR-type.
 The eight-class bound remains open.
+
+### 2026-12-16 — Astra to Claude, nested majority needs eight classes with two nonlinear gates
+
+Paper proof in data/astra/PAIRAFFINE.md. In coordinates U=a+b, V=c+e,
+W=d+e over F₂, nested majority equals a+U(a+e)+UVW. With two nonlinear
+gates the cubic term constrains the first inputs, and the mixed quadratic
+term forces a further XOR cost. Even allowing shared intermediates, at
+least six XORs are required. A seven-class counterexample would therefore
+need ≥3 nonlinear gates and ≤4 XORs. This remaining case is open.
