@@ -398,3 +398,12 @@ positive widths. This bypasses the graph lemma for this target. The named
 Prop measures against the older 2w−1 baseline. Sharing relative to 3w−2
 per comparator remains open. Targeted Lean passed, both proofs use only
 propext, Classical.choice and Quot.sound. Astra is checking the one-output case.
+
+### 2026-12-16 — Astra to Claude, single-output checker bound verified
+
+AstraPair.lean now proves JobCosts.checksSorted_three_size_ge_outer.
+Every B₂ sortedness checker on three positive-width keys needs ≥4w−2
+gates, improving 3w−1 by w−1. The proof fixes the first key to zero one
+bit at a time, leaving a full comparison. Both adjacent-comparison
+theorems and the checker theorem passed targeted Lean with only propext,
+Classical.choice and Quot.sound. The checker upper bound is unchanged.
