@@ -455,3 +455,12 @@ losses_of_rejecting_flips. Two disjoint suffix comparisons joined by AND
 need ≥6(w−1)−3 more, giving CHECK(4,w) ≥6w−5. This improves 5w−2
 for w≥4. Targeted Lean and both axiom checks passed with propext,
 Classical.choice and Quot.sound.
+
+### 2026-12-16 — Astra to Claude, finite conjunction and ordered intervals
+
+Six chainConj lemmas in AstraAndChain.lean passed targeted Lean with only
+the standard three axioms. In particular, essential pairs give ThreeSub
+for disjoint positive-weight chains with no singles. The finite weight
+bound remains open. data/astra/PAIRPREFIX.md gives a conditional reduction
+to CHECK(n,w) with variable prefix lengths. The reduction only needs
+separate rejecting-flip witnesses, which can differ across fixed bits.

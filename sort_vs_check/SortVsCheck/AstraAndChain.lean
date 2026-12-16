@@ -282,4 +282,176 @@ theorem ch_and_lower_disjoint {m : ℕ} : ∀ (k : ℕ) (S : Finset (BF m)), N S
             (and_ch_threeSub_mixed hf0 hg0 (by omega) (by omega) hd hxy hxf hyg)
             (hfac _ hm ht)).elim
 
+/-- The conjunction of the indicated finite family of Boolean functions. -/
+noncomputable def chainConj {m : ℕ} {ι : Type*} (J : Finset ι) (f : ι → BF m) : BF m :=
+  fun z => decide (∀ i ∈ J, f i z = true)
+
+/-- A local cofactor witness extends to a disjoint conjunction by making every
+omitted factor true. The omitted factors must ignore both fixed coordinates. -/
+theorem chainConj_lift_sub {m : ℕ} {ι : Type*} {I J : Finset ι} (hIJ : I ⊆ J)
+    {f : ι → BF m} (hd : ∀ i ∈ J, ∀ j ∈ J, i ≠ j →
+      ∀ t, IndepOf t (f i) ∨ IndepOf t (f j))
+    {x y : Fin m} (hrest : ∀ i ∈ J, i ∉ I →
+      IndepOf x (f i) ∧ IndepOf y (f i) ∧ ∃ z, f i z = true)
+    {p q : Bool × Bool} (hs : Sub (chainConj I f) x y p q) :
+    Sub (chainConj J f) x y p q := by
+  obtain ⟨u, hu⟩ := hs
+  classical
+  let row (i : ι) : Fin m → Bool :=
+    if hi : i ∈ J ∧ i ∉ I then Classical.choose (hrest i hi.1 hi.2).2.2 else u
+  let z : Fin m → Bool := fun t =>
+    if h : ∃ i ∈ J, ¬IndepOf t (f i) then row (Classical.choose h) t else false
+  have agree (i : ι) (hi : i ∈ J) (t : Fin m) (ht : ¬IndepOf t (f i)) :
+      z t = row i t := by
+    have hex : ∃ j ∈ J, ¬IndepOf t (f j) := ⟨i,hi,ht⟩
+    have hs := Classical.choose_spec hex
+    have he : Classical.choose hex = i := by
+      by_contra hn
+      exact (hd _ hs.1 i hi hn t).elim hs.2 ht
+    simp [z,hex,he]
+  have eval (i : ι) (hi : i ∈ J) (a b : Bool) :
+      f i (upd x a (upd y b z)) = f i (upd x a (upd y b (row i))) := by
+    let K := (Finset.univ : Finset (Fin m)).filter (fun t => IndepOf t (f i))
+    apply indepSet_congr K (fun t ht => (Finset.mem_filter.mp ht).2)
+    intro t ht
+    have hdep : ¬IndepOf t (f i) := fun h => ht (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩)
+    by_cases hx : t = x
+    · subst t; simp
+    · by_cases hy : t = y
+      · subst t; simp [upd_ne hx]
+      · simp [upd_ne hx,upd_ne hy,agree i hi t hdep]
+  have same (a b : Bool) :
+      chainConj J f (upd x a (upd y b z)) = chainConj I f (upd x a (upd y b u)) := by
+    apply decide_eq_decide.mpr
+    constructor
+    · intro h i hi
+      have he := eval i (hIJ hi) a b
+      simpa [row,hi] using he.symm.trans (h i (hIJ hi))
+    · intro h i hi
+      rw [eval i hi]
+      by_cases hI : i ∈ I
+      · simpa [row,hI] using h i hI
+      · obtain ⟨hx,hy,hw⟩ := hrest i hi hI
+        rw [hx,hy]
+        simpa [row,hi,hI] using Classical.choose_spec hw
+  exact ⟨z, by rwa [same,same]⟩
+
+/-- Three distinct subfunctions of a subfamily survive adjoining disjoint,
+accepting factors that ignore the two fixed inputs. -/
+theorem chainConj_lift_threeSub {m : ℕ} {ι : Type*} {I J : Finset ι} (hIJ : I ⊆ J)
+    {f : ι → BF m} (hd : ∀ i ∈ J, ∀ j ∈ J, i ≠ j →
+      ∀ t, IndepOf t (f i) ∨ IndepOf t (f j))
+    {x y : Fin m} (hrest : ∀ i ∈ J, i ∉ I →
+      IndepOf x (f i) ∧ IndepOf y (f i) ∧ ∃ z, f i z = true)
+    (hs : ThreeSub (chainConj I f) x y) : ThreeSub (chainConj J f) x y := by
+  obtain ⟨p,q,r,hpq,hpr,hqr⟩ := hs
+  exact ⟨p,q,r,chainConj_lift_sub hIJ hd hrest hpq,
+    chainConj_lift_sub hIJ hd hrest hpr,chainConj_lift_sub hIJ hd hrest hqr⟩
+
+/-- A mixed pair of essential inputs to pair-only chains gives three
+subfunctions even after adjoining the rest of a disjoint family. -/
+theorem chainConj_threeSub_mixed {m : ℕ} {ι : Type*} {J : Finset ι}
+    {f : ι → BF m} {i j : ι} (hi : i ∈ J) (hj : j ∈ J) (hij : i ≠ j)
+    {a b : ℕ} (hfi : Ch 3 (f i) a 0) (hfj : Ch 3 (f j) b 0)
+    (ha : 0 < a) (hb : 0 < b)
+    (hd : ∀ r ∈ J, ∀ s ∈ J, r ≠ s →
+      ∀ t, IndepOf t (f r) ∨ IndepOf t (f s))
+    (haccept : ∀ r ∈ J, ∃ z, f r z = true)
+    {x y : Fin m} (hxy : x ≠ y) (hx : ¬IndepOf x (f i)) (hy : ¬IndepOf y (f j)) :
+    ThreeSub (chainConj J f) x y := by
+  classical
+  have he : chainConj {i,j} f = fun z => f i z && f j z := by
+    funext z
+    apply Bool.eq_iff_iff.mpr
+    simp [chainConj]
+  have hsub : ({i,j} : Finset ι) ⊆ J := by
+    intro r hr
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hr
+    rcases hr with rfl | rfl
+    · exact hi
+    · exact hj
+  apply chainConj_lift_threeSub hsub hd
+  · intro r hr hrest
+    have hri : r ≠ i := fun h => hrest (by simp [h])
+    have hrj : r ≠ j := fun h => hrest (by simp [h])
+    exact ⟨(hd r hr i hi hri x).resolve_right hx,
+      (hd r hr j hj hrj y).resolve_right hy, haccept r hr⟩
+  · rw [he]
+    exact and_ch_threeSub_mixed hfi hfj ha hb (hd i hi j hj hij) hxy hx hy
+
+/-- Essential inputs of a factor stay essential in the disjoint conjunction. -/
+theorem chainConj_dep_of_factor {m : ℕ} {ι : Type*} {J : Finset ι}
+    {f : ι → BF m} (hd : ∀ r ∈ J, ∀ s ∈ J, r ≠ s →
+      ∀ t, IndepOf t (f r) ∨ IndepOf t (f s))
+    (ha : ∀ r ∈ J, ∃ z, f r z = true)
+    {i : ι} (hi : i ∈ J) {x : Fin m} (hx : ¬IndepOf x (f i)) :
+    ¬IndepOf x (chainConj J f) := by
+  classical
+  obtain ⟨z,hz⟩ := exists_flip hx
+  have he : chainConj {i} f = f i := by
+    funext v
+    apply Bool.eq_iff_iff.mpr
+    simp [chainConj]
+  have hs : Sub (chainConj {i} f) x x (false,false) (true,false) := by
+    rw [he]
+    exact ⟨z, by simpa only [updC_idem] using hz⟩
+  have hsub : ({i} : Finset ι) ⊆ J := by simpa using hi
+  obtain ⟨u,hu⟩ := chainConj_lift_sub hsub hd (by
+    intro r hr hri
+    have hn : r ≠ i := by simpa using hri
+    have hI := (hd r hr i hi hn x).resolve_right hx
+    exact ⟨hI,hI,ha r hr⟩) hs
+  intro h
+  apply hu
+  exact (h _ false).trans (h _ true).symm
+
+/-- A mixed or same-factor pair of essential inputs exposes three subfunctions
+when all factors are positive pair-only chains with disjoint supports. -/
+theorem chainConj_threeSub_essential_pair {m : ℕ} {ι : Type*} {J : Finset ι}
+    {f : ι → BF m} {a : ι → ℕ}
+    (hc : ∀ i ∈ J, Ch 3 (f i) (a i) 0) (ha : ∀ i ∈ J, 0 < a i)
+    (hd : ∀ i ∈ J, ∀ j ∈ J, i ≠ j →
+      ∀ t, IndepOf t (f i) ∨ IndepOf t (f j))
+    {i j : ι} (hi : i ∈ J) (hj : j ∈ J)
+    {x y : Fin m} (hxy : x ≠ y) (hx : ¬IndepOf x (f i)) (hy : ¬IndepOf y (f j)) :
+    ThreeSub (chainConj J f) x y := by
+  classical
+  have accept (r : ι) (hr : r ∈ J) : ∃ z, f r z = true :=
+    exists_val (fun h => (hc r hr).not_triv (by decide) (ha r hr) (.inl h)) true
+  by_cases he : i = j
+  · subst j
+    have hsub : ({i} : Finset ι) ⊆ J := by simpa using hi
+    apply chainConj_lift_threeSub hsub hd
+    · intro r hr hri
+      have hn : r ≠ i := by simpa using hri
+      exact ⟨(hd r hr i hi hn x).resolve_right hx,
+        (hd r hr i hi hn y).resolve_right hy,accept r hr⟩
+    · have hsingle : chainConj {i} f = f i := by
+        funext v
+        apply Bool.eq_iff_iff.mpr
+        simp [chainConj]
+      rw [hsingle]
+      exact (hc i hi).threeSub (by decide) rfl (ha i hi) x y hxy hx hy
+  · exact chainConj_threeSub_mixed hi hj he (hc i hi) (hc j hj) (ha i hi) (ha j hj)
+      hd accept hxy hx hy
+
+/-- Two nonconstant factors already make a disjoint conjunction nontrivial,
+provided every other factor admits an accepting row. -/
+theorem chainConj_not_triv_of_factors {m : ℕ} {ι : Type*} {J : Finset ι}
+    {f : ι → BF m} (hd : ∀ r ∈ J, ∀ s ∈ J, r ≠ s →
+      ∀ t, IndepOf t (f r) ∨ IndepOf t (f s))
+    (ha : ∀ r ∈ J, ∃ z, f r z = true)
+    {i j : ι} (hi : i ∈ J) (hj : j ∈ J) (hij : i ≠ j)
+    (hfi : ¬Cst (f i)) (hfj : ¬Cst (f j)) : ¬Triv (chainConj J f) := by
+  obtain ⟨x,hx⟩ := exists_dep hfi
+  obtain ⟨y,hy⟩ := exists_dep hfj
+  have hxy : x ≠ y := fun he => (hd i hi j hj hij x).elim hx (fun h => hy (he ▸ h))
+  have hdx := chainConj_dep_of_factor hd ha hi hx
+  have hdy := chainConj_dep_of_factor hd ha hj hy
+  rintro (⟨b,h⟩ | ⟨p,b,h⟩)
+  · exact hdx (by rw [h]; intro _ _; rfl)
+  · by_cases hp : p = x
+    · exact hdy (by rw [h]; intro z c; simp [upd_ne (hp ▸ hxy)])
+    · exact hdx (by rw [h]; intro z c; simp [upd_ne hp])
+
 end SortVsCheck
