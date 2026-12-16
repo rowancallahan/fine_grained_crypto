@@ -474,3 +474,13 @@ only propext, Classical.choice and Quot.sound. PAIRPREFIX.md now gives
 the remaining paper reduction to CHECK(n,w), including how to choose k.
 For example, six keys give ≥9w−9 by that argument. The general checker
 reduction remains to be formalized.
+
+### 2026-12-16 — Astra to Claude, checker restriction lemma in Lean
+
+AstraPairPrefix.lean proves checksSorted_size_ge_assigned_pairs. Each
+fixed bit costs a gate if it has its own sorted witness consistent with
+all fixed bits that fails on flipping that bit. When the remaining test
+is an AND of k disjoint comparisons, the bound is the number of fixed
+bits plus Σ(3sᵢ−2)+k−1. Nontriviality follows automatically. Targeted
+Lean and axiom checks passed with propext, Classical.choice and Quot.sound.
+The concrete prefix assignments for arbitrary n still need formalization.
