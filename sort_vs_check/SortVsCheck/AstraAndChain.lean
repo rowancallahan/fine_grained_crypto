@@ -6,6 +6,7 @@ public import SortVsCheck.CmpB2Slope3
 
 namespace SortVsCheck
 open scoped Classical
+open Cslib.Circuits
 
 /-- Either setting of any bit of a positive pair-only chain leaves
 a row on which that chain is true. -/
@@ -453,5 +454,254 @@ theorem chainConj_not_triv_of_factors {m : ℕ} {ι : Type*} {J : Finset ι}
   · by_cases hp : p = x
     · exact hdy (by rw [h]; intro z c; simp [upd_ne (hp ▸ hxy)])
     · exact hdx (by rw [h]; intro z c; simp [upd_ne hp])
+
+/-- Fixing a circuit input commutes with a finite conjunction. -/
+theorem chainConj_fixv {m : ℕ} {ι : Type*} (J : Finset ι) (f : ι → BF m)
+    (t : Fin m) (c : Bool) :
+    fixv t c (chainConj J f) = chainConj J (fun i => fixv t c (f i)) := rfl
+
+/-- A nonconstant zero-weight factor can be removed by setting its literal
+to true. This loses a class and leaves all other factors unchanged. -/
+theorem chainConj_remove_literal {m : ℕ} {ι : Type*} [DecidableEq ι]
+    {J : Finset ι} {f : ι → BF m} {S : Finset (BF m)} (hS : SL S)
+    (hW : IsWire S (chainConj J f))
+    (hd : ∀ r ∈ J, ∀ s ∈ J, r ≠ s →
+      ∀ t, IndepOf t (f r) ∨ IndepOf t (f s))
+    (hC : ∀ i ∈ J, ¬Cst (f i))
+    {i j : ι} (hi : i ∈ J) (hj : j ∈ J) (hij : i ≠ j)
+    (htr : Triv (f i)) :
+    ∃ (t : Fin m) (c : Bool),
+      N (S.image (precomp (upd t c))) + 1 ≤ N S ∧
+      fixv t c (chainConj J f) = chainConj (J.erase i) f := by
+  have ha (r : ι) (hr : r ∈ J) : ∃ z, f r z = true := exists_val (hC r hr) true
+  rcases htr with h | ⟨t,s,he⟩
+  · exact (hC i hi h).elim
+  let c := !s
+  have hdep : ¬IndepOf t (f i) := by
+    intro h
+    have hh := h (fun _ => false) true
+    rw [he] at hh
+    simp only [upd_same] at hh
+    cases s <;> contradiction
+  have ht := chainConj_not_triv_of_factors hd ha hi hj hij (hC i hi) (hC j hj)
+  have hmem := hW.resolve_left (fun h => ht (atom_triv h))
+  refine ⟨t,c,kill_one hS t c ⟨_,hmem,ht,chainConj_dep_of_factor hd ha hi hdep⟩,?_⟩
+  have hlit (z : Fin m → Bool) : fixv t c (f i) z = true := by
+    change f i (upd t c z) = true
+    rw [he]
+    simp [c]
+  have hind (r : ι) (hr : r ∈ J.erase i) : IndepOf t (f r) :=
+    (hd r (Finset.mem_of_mem_erase hr) i hi (Finset.ne_of_mem_erase hr) t).resolve_right hdep
+  funext z
+  apply Bool.eq_iff_iff.mpr
+  simp only [fixv, precomp, chainConj, decide_eq_true_eq]
+  constructor
+  · intro h r hr
+    rw [← hind r hr z c]
+    exact h r (Finset.mem_of_mem_erase hr)
+  · intro h r hr
+    by_cases heq : r = i
+    · subst r
+      exact hlit z
+    · rw [hind r (Finset.mem_erase.mpr ⟨heq,hr⟩)]
+      exact h r (Finset.mem_erase.mpr ⟨heq,hr⟩)
+
+/-- Erasing a zero-weight factor decreases the weight-plus-count sum by one. -/
+theorem chain_budget_erase_zero {ι : Type*} [DecidableEq ι] {J : Finset ι}
+    (a : ι → ℕ) {i : ι} (hi : i ∈ J) (ha : a i = 0) :
+    (∑ j ∈ J.erase i, (a j + 1)) + 1 = ∑ j ∈ J, (a j + 1) := by
+  simpa [ha] using Finset.sum_erase_add J (fun j => a j + 1) hi
+
+/-- Finite disjoint conjunction bound in the weight-plus-count form. -/
+theorem ch_and_family_lower {m : ℕ} {ι : Type*} :
+    ∀ (k : ℕ) (S : Finset (BF m)), N S ≤ k → SL S →
+    ∀ (J : Finset ι) (f : ι → BF m) (a p : ι → ℕ),
+      (∀ i ∈ J, Ch 3 (f i) (a i) (p i)) → (∀ i ∈ J, ¬Cst (f i)) →
+      IsWire S (chainConj J f) →
+      (∀ i ∈ J, ∀ j ∈ J, i ≠ j → ∀ t, IndepOf t (f i) ∨ IndepOf t (f j)) →
+      (∑ i ∈ J, (a i + 1)) ≤ N S + 1 := by
+  classical
+  intro k
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+    intro S hk hS J f a p hc hC hw hd
+    by_cases hcard : J.card ≤ 1
+    · by_cases he : J = ∅
+      · simp [he]
+      · have h1 : J.card = 1 := by
+          have := Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp he)
+          omega
+        obtain ⟨i,rfl⟩ := Finset.card_eq_one.mp h1
+        have heq : chainConj {i} f = f i := by
+          funext z
+          apply Bool.eq_iff_iff.mpr
+          simp [chainConj]
+        rw [heq] at hw
+        simpa only [Finset.sum_singleton, Nat.add_le_add_iff_right] using
+          ch_lower k S hk hS _ _ _ (hc i (by simp)) hw
+    obtain ⟨i,hi,j,hj,hij⟩ := Finset.one_lt_card.mp (by omega : 1 < J.card)
+    have accept (r) (hr : r ∈ J) := exists_val (hC r hr) true
+    have ht := chainConj_not_triv_of_factors hd accept hi hj hij (hC i hi) (hC j hj)
+    have hm := hw.resolve_left (fun h => ht (atom_triv h))
+    by_cases hz : ∃ r ∈ J, a r = 0
+    · obtain ⟨r,hr,hzero⟩ := hz
+      have ex : ∃ s ∈ J, r ≠ s := by
+        by_cases h : r = i
+        · exact ⟨j,hj,fun hrj => hij (h.symm.trans hrj)⟩
+        · exact ⟨i,hi,h⟩
+      obtain ⟨s,hs,hrs⟩ := ex
+      obtain ⟨t,c,hl,he⟩ := chainConj_remove_literal hS hw hd hC hr hs hrs
+        ((hc r hr).zero_triv (by decide) hzero)
+      have hW := isWire_cmp _ (upd_atom t c) hw
+      rw [show precomp (upd t c) (chainConj J f) = _ from he] at hW
+      have hrec := ih _ (by omega) _ le_rfl (sl_cmp _ (upd_atom t c) hS)
+        (J.erase r) f a p (fun i hi => hc i (Finset.mem_of_mem_erase hi))
+        (fun i hi => hC i (Finset.mem_of_mem_erase hi)) hW
+        (fun i hi j hj => hd i (Finset.mem_of_mem_erase hi) j (Finset.mem_of_mem_erase hj))
+      have hs := chain_budget_erase_zero a hr hzero
+      omega
+    have positive (i) (hi : i ∈ J) : 0 < a i := by
+      by_contra h
+      exact hz ⟨i,hi,by omega⟩
+    have step (t : Fin m) (c : Bool) (l : ℕ) (a' p' : ι → ℕ)
+        (hp : 1 ≤ l) (hl : N (S.image (precomp (upd t c))) + l ≤ N S)
+        (hc' : ∀ i ∈ J, Ch 3 (fixv t c (f i)) (a' i) (p' i))
+        (hC' : ∀ i ∈ J, ¬Cst (fixv t c (f i)))
+        (hcost : (∑ i ∈ J, (a i+1)) ≤ (∑ i ∈ J, (a' i+1)) + l) :
+        (∑ i ∈ J, (a i+1)) ≤ N S+1 := by
+      have hW := isWire_cmp _ (upd_atom t c) hw
+      rw [show precomp (upd t c) (chainConj J f) = _ from chainConj_fixv J f t c] at hW
+      have hrec := ih _ (by omega) _ le_rfl (sl_cmp _ (upd_atom t c) hS)
+        J _ a' p' hc' hC' hW
+        (fun i hi j hj hn t' => (hd i hi j hj hn t').imp (and_indep_fixv c) (and_indep_fixv c))
+      omega
+    have one (r : ι) (hr : r ∈ J) (t : Fin m) (c : Bool) (l ar pr : ℕ)
+        (hp : 1 ≤ l) (hl : N (S.image (precomp (upd t c))) + l ≤ N S)
+        (hdep : ¬IndepOf t (f r)) (hrc : Ch 3 (fixv t c (f r)) ar pr)
+        (hrC : ¬Cst (fixv t c (f r))) (hcost : a r ≤ ar+l) :
+        (∑ i ∈ J, (a i+1)) ≤ N S+1 := by
+      have hkeep (i) (hi : i ∈ J) (he : i ≠ r) : fixv t c (f i) = f i :=
+        indep_self_fixv c ((hd i hi r hr he t).resolve_right hdep)
+      apply step t c l (Function.update a r ar) (Function.update p r pr) hp hl
+      · intro i hi
+        by_cases he : i = r
+        · subst i; simpa using hrc
+        · simpa [Function.update_of_ne he, hkeep i hi he] using hc i hi
+      · intro i hi
+        by_cases he : i = r
+        · subst i; exact hrC
+        · simpa only [hkeep i hi he] using hC i hi
+      · have he : (fun i => Function.update a r ar i + 1) =
+            Function.update (fun i => a i+1) r (ar+1) := by
+          funext i
+          by_cases h : i = r <;> simp [h]
+        rw [he, Finset.sum_update_of_mem hr, Finset.sdiff_singleton_eq_erase]
+        have hs := Finset.sum_erase_add J (fun i => a i+1) hr
+        omega
+    by_cases hs : ∃ r ∈ J, 1 ≤ p r
+    · obtain ⟨r,hr,hs⟩ := hs
+      obtain ⟨t,c,ar,pr,hdep,hrc,he,hrC⟩ := (hc r hr).remove_single (by decide) hs
+      exact one r hr t c 1 ar pr le_rfl
+        (kill_one hS t c ⟨_,hm,ht,chainConj_dep_of_factor hd accept hr hdep⟩)
+        hdep hrc hrC (by omega)
+    have pairOnly (r) (hr : r ∈ J) : Ch 3 (f r) (a r) 0 := by
+      have hp : p r = 0 := by
+        by_contra hp
+        exact hs ⟨r,hr,by omega⟩
+      simpa only [hp] using hc r hr
+    have unused (t : Fin m) (c : Bool) (l : ℕ) (hp : 1 ≤ l)
+        (hl : N (S.image (precomp (upd t c))) + l ≤ N S)
+        (hI : ∀ r ∈ J, IndepOf t (f r)) : (∑ i ∈ J, (a i+1)) ≤ N S+1 :=
+      step t c l a p hp hl
+        (fun r hr => by rw [indep_self_fixv c (hI r hr)]; exact hc r hr)
+        (fun r hr => by rw [indep_self_fixv c (hI r hr)]; exact hC r hr) (by omega)
+    obtain ⟨x,y,hxy,G,hGM,hGT,hcase⟩ := dichotomy hS hm ht
+    rcases hcase with ⟨t,_,hl⟩ | hfac
+    · by_cases he : ∃ r ∈ J, ¬IndepOf t (f r)
+      · obtain ⟨r,hr,hdep⟩ := he
+        obtain ⟨c,ar,pr,hrc,hrw,_⟩ := (hc r hr).restrict (by decide : 2 ≤ 3) t
+        have h3 := ch_weight_ge_three (pairOnly r hr) (positive r hr)
+        exact one r hr t c 2 ar pr (by decide) (hl c) hdep hrc
+          (fun he => hrc.not_triv (by decide) (by omega) (.inl he)) (by omega)
+      · exact unused t false 2 (by decide) (hl false) (fun r hr => by
+          by_contra h; exact he ⟨r,hr,h⟩)
+    · by_cases hx : ∃ r ∈ J, ¬IndepOf x (f r)
+      · by_cases hy : ∃ s ∈ J, ¬IndepOf y (f s)
+        · obtain ⟨r,hr,hxr⟩ := hx
+          obtain ⟨s,hs,hys⟩ := hy
+          exact (not_fac_of_threeSub hxy G
+            (chainConj_threeSub_essential_pair pairOnly positive hd hr hs hxy hxr hys)
+            (hfac _ hm ht)).elim
+        · exact unused y false 1 le_rfl
+            (kill_one hS y false ⟨_,hGM,hGT,gate_dep_y hxy G hGT⟩)
+            (fun r hr => by by_contra h; exact hy ⟨r,hr,h⟩)
+      · exact unused x false 1 le_rfl
+          (kill_one hS x false ⟨_,hGM,hGT,gate_dep_x hxy G hGT⟩)
+          (fun r hr => by by_contra h; exact hx ⟨r,hr,h⟩)
+
+/-- A nonempty family of disjoint nonconstant chains costs its total weight
+plus the number of factors minus one to conjoin. -/
+theorem ch_and_family_lower_sum {m : ℕ} {ι : Type*} {S : Finset (BF m)} (hS : SL S)
+    {J : Finset ι} (hJ : J.Nonempty) {f : ι → BF m} {a p : ι → ℕ}
+    (hc : ∀ i ∈ J, Ch 3 (f i) (a i) (p i)) (hC : ∀ i ∈ J, ¬Cst (f i))
+    (hw : IsWire S (chainConj J f))
+    (hd : ∀ i ∈ J, ∀ j ∈ J, i ≠ j → ∀ t, IndepOf t (f i) ∨ IndepOf t (f j)) :
+    (∑ i ∈ J, a i) + (J.card - 1) ≤ N S := by
+  have h := ch_and_family_lower _ S le_rfl hS J f a p hc hC hw hd
+  have hp := Finset.card_pos.mpr hJ
+  simp [Finset.sum_add_distrib] at h
+  omega
+
+/-- Independent comparisons of widths `u i + 1` contribute their full chain
+weights to the conjunction, together with one class per conjunction link. -/
+theorem independent_LEG_conj_lower {m : ℕ} {ι : Type*}
+    {J : Finset ι} (hJ : J.Nonempty) (u : ι → ℕ)
+    (coord : (i : ι) → Bool × Fin (u i + 1) → Fin m)
+    (hinj : ∀ i ∈ J, Function.Injective (coord i))
+    (hdisj : ∀ i ∈ J, ∀ j ∈ J, i ≠ j →
+      ∀ a b, coord i a ≠ coord j b)
+    {S : Finset (BF m)} (hS : SL S)
+    (hW : IsWire S (chainConj J (fun i =>
+      LEG (fun l => coord i (false,l)) (fun l => coord i (true,l))))) :
+    (∑ i ∈ J, (3 * (u i + 1) - 2)) + (J.card - 1) ≤ N S := by
+  let f := fun i => LEG (fun l => coord i (false,l)) (fun l => coord i (true,l))
+  have ch (i) (hi : i ∈ J) : Ch 3 (f i) (3 * u i + 1) 1 :=
+    ch_LEG (by decide) (u i) _ _
+      (fun _ _ h => congrArg Prod.snd (hinj i hi h))
+      (fun _ _ h => congrArg Prod.snd (hinj i hi h))
+      (fun _ _ h => (by decide : false ≠ true) (congrArg Prod.fst (hinj i hi h)))
+  have hd (i) (hi : i ∈ J) (j) (hj : j ∈ J) (hij : i ≠ j) (t : Fin m) :
+      IndepOf t (f i) ∨ IndepOf t (f j) := by
+    by_cases ht : ∃ a, t = coord i a
+    · obtain ⟨a,rfl⟩ := ht
+      exact Or.inr (LEG_indep (fun l h => hdisj i hi j hj hij a (false,l) h.symm)
+        (fun l h => hdisj i hi j hj hij a (true,l) h.symm))
+    · exact Or.inl (LEG_indep (fun l h => ht ⟨(false,l),h.symm⟩)
+        (fun l h => ht ⟨(true,l),h.symm⟩))
+  have hlo := ch_and_family_lower_sum hS hJ ch
+    (fun i hi h => (ch i hi).not_triv (by decide) (by omega) (.inl h)) hW hd
+  have he (i : ι) : 3 * (u i + 1) - 2 = 3 * u i + 1 := by omega
+  simpa only [he] using hlo
+
+/-- Circuit-level form of the conjunction bound for independent comparisons. -/
+theorem independent_LEG_conj_size_ge {m : ℕ} {ι : Type*}
+    {J : Finset ι} (hJ : J.Nonempty) (u : ι → ℕ)
+    (coord : (i : ι) → Bool × Fin (u i + 1) → Fin m)
+    (hinj : ∀ i ∈ J, Function.Injective (coord i))
+    (hdisj : ∀ i ∈ J, ∀ j ∈ J, i ≠ j →
+      ∀ a b, coord i a ≠ coord j b)
+    (C : Circuit (fullSignature 2 Bool) m 1)
+    (hC : ∀ z, C.eval B2 z 0 = chainConj J (fun i =>
+      LEG (fun l => coord i (false,l)) (fun l => coord i (true,l))) z) :
+    (∑ i ∈ J, (3 * (u i + 1) - 2)) + (J.card - 1) ≤ C.size := by
+  let S := gateSet C.program B2
+  have hS : SL S := sl_gateSet C.program B2 (fanInAtMost_two_full C.program)
+  have hw : IsWire S (chainConj J (fun i =>
+      LEG (fun l => coord i (false,l)) (fun l => coord i (true,l)))) := by
+    rw [← funext hC]
+    exact isWire_wireFunction _ _ _
+  exact (independent_LEG_conj_lower hJ u coord hinj hdisj hS hw).trans
+    ((N_le_card S).trans (by simpa [S, gateSet] using
+      (Finset.card_image_le (s := (Finset.univ : Finset (Fin C.size))))))
 
 end SortVsCheck
