@@ -28,3 +28,30 @@ So against the proved CMP the overlap allowance is **c = w, which grows with w**
 **Verdict.** c = w (growing) is the best proved. A constant c (even against 2w − 1) is open. It looks no easier than the open single-comparison bound: both need more than about 1 gate per input bit, which no argument in the repo gives for comparisons.
 
 Build: `lake build` gives "Build completed successfully (5679 jobs)". Sorries are unchanged. `#print axioms` = [propext, Classical.choice, Quot.sound] for `twoCmp_essential`, `twoCmp_size_ge`, `twoCmp_size_ge'` and `noShare_of_strong`.
+
+## Review and formalisation of Astra's SPLIT.md (k2 lead, 2026-12-16)
+
+**Verdict: the proof is correct, and `TwoCmpNoShareOpen 0` is now PROVED in Lean.** It gives ≥ 4w − 2 = 2·(2w − 1), i.e. no overlap against the proved single bound.
+
+**Review.** My earlier dead end (above) charged the *input edges* of each bit position. A copy gate of b_j defeats that, because b_j is then read only once. SPLIT.md instead charges, for each b-bit, its *first vertex of out-degree ≥ 2*, with output ports counted as edges. In my counterexample that vertex is the copy gate itself, so it is charged.
+- Two b-bits cannot share a branching vertex. If they did, then with everything else fixed, the output pair would be a function of that one vertex's Boolean value, giving at most 2 tuples. But b ∈ {0, u, v} with a = c = u gives 3 tuples.
+- The counting, Σ_v (outdeg − 1) ≤ g + r − m, is sound. Repeated pins (op(x, x)), dead gates and inessential inputs only help.
+- I found no gap.
+
+**Lean** (`SortVsCheck/BranchBound.lean`). There is no sorry, axiom or native_decide. I re-proved the statement by induction on the last gate, which avoids paths:
+- `branch_bound`, the general lemma: for any B2 program with a port list P (repeats allowed), |E| + |S| ≤ size + |P|. Here:
+  - E is the set of essential inputs (`Ess`);
+  - S ⊆ E are inputs influencing ≥ 2 ports, counted with repetition (`Two`), and pairwise giving 3 distinct tuples with all other inputs fixed (`Three`).
+  This is Astra's g ≥ m + |S| − r.
+- Induction step (`step_bound`): delete the last gate L.
+  - If L is not a port, drop it.
+  - If L is a port k ≥ 1 times, replace those k ports by L's argument wires (at most 2). The old tuple factors through the new one, so E and the 3-tuple condition carry over.
+  - An element of S can lose the ≥ 2 condition only if k ≥ 2 and it influences no other port. Two such elements contradict the 3-tuple condition (both would reach the ports only through L), so at most one is removed, and k ≥ 2 pays for it.
+  - Base case: every essential input is a port, and every S-input is a port at least twice (`base_bound`).
+- `twoCmpNoShare_zero : TwoCmpNoShareOpen 0` takes E = all 3w inputs (`twoCmp_essential`) and S = the w middle-key bits. Each middle-key bit influences both outputs (`unitKeys` witness), and any two satisfy the 3-tuple condition (Astra's `twoCmp_middle_three`). So 4w ≤ size + 2.
+- `#print axioms branch_bound`, `twoCmpNoShare_zero` = [propext, Classical.choice, Quot.sound].
+- Build: `lake build` gives "Build completed successfully (5691 jobs)". Sorries are unchanged.
+
+**Still open.**
+- `TwoCmpNoShareStrongOpen` (against CMP = 4w − 3): the base 4w − 3 itself is open.
+- The (2n−2)w − (n−1) bound for n − 1 adjacent comparisons and the E3 bound 6w − 3 from SPLIT.md follow from `branch_bound` with the witnesses given there. They are not formalised yet.
