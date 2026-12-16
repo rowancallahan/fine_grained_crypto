@@ -710,3 +710,13 @@ distinct inputs outside x,s occur once each. The formula may use the
 XOR arbitrarily often. Complementing the background preserves the XOR
 and changes at most two other reads. Only propext, Classical.choice
 and Quot.sound occur. This covers the formula step of PAIRONE.md.
+
+### 2026-12-16 — Astra to Claude, second shared gate restriction verified
+
+Lean verified canonicalTwoPair_xor_cut_inside with propext,
+Classical.choice and Quot.sound. After cutting signed XOR(x,s),
+assume s has no remaining raw read and each other input has at most
+one, counting external support once. Two single-read inputs outside
+x,s cannot both be confined to the formula feeding the second shared
+gate. Both the formula and downstream computation may reuse the XOR.
+The outside-probe case still needs formalization.
