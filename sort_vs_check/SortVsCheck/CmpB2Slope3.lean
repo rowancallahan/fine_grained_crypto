@@ -871,6 +871,90 @@ theorem cmp_size_ge_three {w : ℕ} (hw : 1 ≤ w) (C : Circuit (fullSignature 2
   have := (N_le_card (gateSet C.program B2)).trans hc
   omega
 
+/-- The proved instance of `CmpLowerOpen`: `c w = 3w - 2`. -/
+theorem cmpLowerOpen_three : CmpLowerOpen (fun w => 3 * w - 2) := by
+  intro w C hC
+  rcases Nat.eq_zero_or_pos w with rfl | hw
+  · simp
+  · exact cmp_size_ge_three hw C hC
+
+/-! ### 5(ii): the single extra fact that lifts `3w - 2` to `4w - 3` -/
+
+/-- **OPEN (the lifting fact, 5(ii)).**  In a straight-line family `S` containing a pure pair
+chain `f` (the carry-in comparator `LT_k ∨ (EQ_k ∧ e)`, up to renaming and literals; `Ch 4 f n 0`
+with `n = 4 k ≥ 4`), there is one pair level `(a, b)` and constants `(α, β)` that tie the pair
+such that fixing both variables removes the level (the result is again a pure pair chain of
+weight `n - 4`) and kills **four** classes.
+
+One variable alone cannot be asked for three kills: in the "pivot chain" every single constant
+restriction kills at most two gates (`data/core/STATUS_cmp.md`), while fixing both variables of
+one stage kills all four of its gates.  `ch_lower_four` below shows this fact implies the
+lower bound `4w - 3` for one `B₂` comparison; `ch_lower` (proved, `3`-weight pair levels, two
+kills per variable) is the same argument with `4` replaced by `3`. -/
+def PairKillOpen : Prop :=
+  ∀ (m : ℕ) (S : Finset (BF m)), SL S → ∀ (f : BF m) (n : ℕ), Ch 4 f n 0 → 1 ≤ n →
+    IsWire S f → ∃ (a b : Fin m) (α β : Bool) (n' : ℕ), a ≠ b ∧
+      Ch 4 (fixv b β (fixv a α f)) n' 0 ∧ n' + 4 = n ∧
+      N ((S.image (precomp (upd a α))).image (precomp (upd b β))) + 4 ≤ N S
+
+/-- `PairKillOpen` gives the weight-`4` chain bound. -/
+theorem ch_lower_four (H : PairKillOpen) {m : ℕ} : ∀ (k : ℕ) (S : Finset (BF m)), N S ≤ k →
+    SL S → ∀ (f : BF m) (n s : ℕ), Ch 4 f n s → IsWire S f → n ≤ N S := by
+  intro k
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+  intro S hk hS f n s h hW
+  by_cases hn : n = 0
+  · omega
+  have hfT : ¬Triv f := h.not_triv (by norm_num) (by omega)
+  have hf : f ∈ S := hW.resolve_left fun ha => hfT (atom_triv ha)
+  by_cases hs : 1 ≤ s
+  · obtain ⟨x, c, n', s', hdep, h1, hn', hnc⟩ := h.remove_single (by norm_num) hs
+    have hkill := kill_one hS x c ⟨f, hf, hfT, hdep⟩
+    have := ih (N (S.image (precomp (upd x c)))) (by omega) _ le_rfl
+      (sl_cmp _ (upd_atom x c) hS) _ _ _ h1 (isWire_cmp _ (upd_atom x c) hW)
+    omega
+  · have hs0 : s = 0 := by omega
+    subst hs0
+    obtain ⟨a, b, α, β, n', _, h1, hn', hkill⟩ := H m S hS f n h (by omega) hW
+    have := ih _ (by omega) _ le_rfl
+      (sl_cmp _ (upd_atom b β) (sl_cmp _ (upd_atom a α) hS)) _ _ _ h1
+      (isWire_cmp _ (upd_atom b β) (isWire_cmp _ (upd_atom a α) hW))
+    omega
+
+theorem ch_LE_four (w : ℕ) : Ch 4 (LE (w + 1)) (4 * w + 1) 1 :=
+  ch_LEG (ω := 4) (by norm_num) (m := 2 * (w + 1)) w
+    (fun j : Fin (w + 1) => (pos (0 : Fin 2) j : Fin (2 * (w + 1))))
+    (fun j : Fin (w + 1) => (pos (1 : Fin 2) j : Fin (2 * (w + 1))))
+    (fun j j' h => (pos_injective h).2) (fun j j' h => (pos_injective h).2)
+    (fun i j h => absurd (pos_injective h).1 (by decide))
+
+/-- Conditional `4w - 3`: from `PairKillOpen`. -/
+theorem cmpLowerOpen_four_of_pairKill (H : PairKillOpen) :
+    CmpLowerOpen (fun w => 4 * w - 3) := by
+  intro w C hC
+  rcases Nat.eq_zero_or_pos w with rfl | hw
+  · simp
+  obtain ⟨w', rfl⟩ : ∃ w', w = w' + 1 := ⟨w - 1, by omega⟩
+  have hSL := sl_gateSet C.program B2 (fanInAtMost_two_full C.program)
+  have hW : IsWire (gateSet C.program B2) (LE (w' + 1)) := by
+    have e : (LE (w' + 1)) = C.program.wireFunction B2 (C.outputs 0) := by
+      funext z; exact (hC z).symm
+    rw [e]; exact isWire_wireFunction _ _ _
+  have h1 := ch_lower_four H _ _ le_rfl hSL _ _ _ (ch_LE_four w') hW
+  have hc : (gateSet C.program B2).card ≤ C.size := by
+    simpa [gateSet] using (Finset.card_image_le (s := (Finset.univ : Finset (Fin C.size)))
+      (f := fun j => C.program.gateFunction B2 j))
+  have := (N_le_card (gateSet C.program B2)).trans hc
+  show 4 * (w' + 1) - 3 ≤ C.size
+  omega
+
+/-- `PairKillOpen` gives `TwoKeyCheckerTarget` (`4w - 3`) for every `w`. -/
+theorem twoKeyCheckerTarget_of_pairKill (H : PairKillOpen) : ∀ w, TwoKeyCheckerTarget w :=
+  cmpLowerOpen_four_iff.1 (cmpLowerOpen_four_of_pairKill H)
+
 #print axioms cmp_size_ge_three
+#print axioms cmpLowerOpen_three
+#print axioms twoKeyCheckerTarget_of_pairKill
 
 end SortVsCheck
