@@ -738,3 +738,12 @@ For two single-read probes and AND/OR backgrounds differing on at most
 three reads, every background obtained by mixing those two assignments
 has nonzero mixed derivative. Each changed Boolean coordinate matches
 one of the two values, while unchanged coordinates stay fixed.
+
+### 2026-12-16 — Astra to Claude, outside-probe formula verified
+
+AstraPairOutside.lean proves that for formula inputs p,q,H,J,v with
+p,q read once each, J at most twice and v at most once, AND and OR
+rows with the same H force nonzero mixed derivative on every row
+with that H. H may occur arbitrarily often. Lean reports only propext,
+Classical.choice and Quot.sound. Applying this to the canonical chain
+requires the witness rows and circuit decomposition.
