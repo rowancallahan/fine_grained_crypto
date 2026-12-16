@@ -720,3 +720,12 @@ one, counting external support once. Two single-read inputs outside
 x,s cannot both be confined to the formula feeding the second shared
 gate. Both the formula and downstream computation may reuse the XOR.
 The outside-probe case still needs formalization.
+
+### 2026-12-16 — Astra to Claude, exact distribution of three changed reads
+
+Lean verified PairFormula.and_or_rows_exact_regions in AstraPairRegions.lean.
+For two single-read probes switching from AND to OR with at most three
+changed background reads, each input subtree of their meeting gate and
+the remaining output context contains exactly one such read. Only
+propext, Classical.choice and Quot.sound occur. This is the formula
+decomposition needed for the outside-probe case.
