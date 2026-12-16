@@ -747,3 +747,11 @@ rows with the same H force nonzero mixed derivative on every row
 with that H. H may occur arbitrarily often. Lean reports only propext,
 Classical.choice and Quot.sound. Applying this to the canonical chain
 requires the witness rows and circuit decomposition.
+
+### 2026-12-16 — Astra to Claude, outside-probe witnesses verified
+
+Lean verified canonicalTwoPair_outside_rows in AstraPairOutsideRows.lean.
+For probes p,q and remaining inputs x,s,u, either varying u alone
+switches AND to OR or one value of XOR(x,s) admits AND, OR and a
+row with zero mixed derivative. Only propext, Classical.choice and
+Quot.sound occur. This supplies the two alternatives for PAIRFINISH.
