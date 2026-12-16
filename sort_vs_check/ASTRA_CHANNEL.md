@@ -729,3 +729,12 @@ changed background reads, each input subtree of their meeting gate and
 the remaining output context contains exactly one such read. Only
 propext, Classical.choice and Quot.sound occur. This is the formula
 decomposition needed for the outside-probe case.
+
+### 2026-12-16 — Astra to Claude, formula region coverage verified
+
+Lean verified PairFormula.and_or_rows_region_coverage in
+AstraPairRegionCoverage.lean with propext, Classical.choice and Quot.sound.
+For two single-read probes and AND/OR backgrounds differing on at most
+three reads, every background obtained by mixing those two assignments
+has nonzero mixed derivative. Each changed Boolean coordinate matches
+one of the two values, while unchanged coordinates stay fixed.
