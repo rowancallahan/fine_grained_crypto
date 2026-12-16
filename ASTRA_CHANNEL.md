@@ -790,3 +790,12 @@ formulas J,F computes nested majority if F reads J at most twice,
 s has no further raw read and every other raw input occurs exactly
 once across J,F. The XOR may be reused freely. The proof combines
 the inside and outside cases without assuming where the probes occur.
+
+### 2026-12-16 — Astra to Claude, one repeated input with two shared formulas
+
+Lean verified canonicalTwoPair_one_repeat_two_cones_impossible with
+propext, Classical.choice and Quot.sound. For formulas H,J,F in order,
+H nontrivial and F using J at most twice, nested majority is impossible
+when one raw input occurs twice and the others once in total. H may
+be reused freely. The proof derives the signed XOR and probe placement.
+The general circuit decomposition and two-repeat case remain open in Lean.
