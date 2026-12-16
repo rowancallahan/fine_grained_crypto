@@ -692,3 +692,11 @@ budget counting external support once, a nontrivial formula feeding
 the downstream computation has exactly one gate, XOR up to sign.
 The repeated input x must also be in external support. This uses the
 majority restriction directly, without a minimality assumption.
+
+### 2026-12-16 — Astra to Claude, simultaneous changes verified
+
+PairFormula.and_or_rows_changed_reads in AstraPairFlip.lean allows
+arbitrary background assignments. For two probes read once each,
+switching AND to OR requires at least three reads of changed background
+inputs, counting a change of the downstream unary map as one.
+Lean reports only propext, Classical.choice and Quot.sound.
