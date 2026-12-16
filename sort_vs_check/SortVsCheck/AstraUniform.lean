@@ -3,11 +3,12 @@ module
 public import SortVsCheck.Relative
 public import SortVsCheck.Monotone
 public import SortVsCheck.AstraPairPrefix
+public import SortVsCheck.AstraCheckN
 
 @[expose] public section
 
 namespace SortVsCheck
-open Cslib.Circuits
+open Cslib.Circuits BlockZero
 open scoped Classical
 
 /-- The earlier and later key in a block of two keys. -/
@@ -239,12 +240,11 @@ theorem uniform_prefix_rejecting_flip {h s : ℕ} (hs : 1 ≤ s)
         simp [hd,hb,val_const_false] at hl
         omega
 
-/-- The uniform pair-prefix restriction gives the fixed-bit loss plus the
-weight of the conjunction of independent suffix comparisons. -/
-theorem checksSorted_uniform_size_ge {h s : ℕ} (hs : 1 ≤ s)
-    {C : Circuit (fullSignature 2 Bool) ((2*2^h)*(h+s)) 1}
-    (hC : ChecksSorted B2 C) :
-    (2*2^h)*h + 2^h*(3*s-2) + (2^h-1) ≤ C.size := by
+/-- The uniform restriction in the straight-line family model. -/
+theorem checkUniform_family_lower {h s : ℕ} (hs : 1 ≤ s)
+    {S : Finset (BF ((2*2^h)*(h+s)))} {F : BF ((2*2^h)*(h+s))}
+    (hS : SL S) (hW : IsWire S F) (hF : ∀ z, F z = true ↔ SortedKeys z) :
+    (2*2^h)*h + 2^h*(3*s-2) + (2^h-1) ≤ N S := by
   obtain ⟨v,rfl⟩ : ∃ v, s = v+1 := ⟨s-1,by omega⟩
   let pref := fun p : Fin (2*2^h) × Fin h => pos p.1 (Fin.castAdd (v+1) p.2)
   let T := Finset.univ.image pref
@@ -297,7 +297,7 @@ theorem checksSorted_uniform_size_ge {h s : ℕ} (hs : 1 ≤ s)
     fun eq => hij (pair_inj (pos_injective eq).1).1
   have hJ : (Finset.univ : Finset (Fin (2^h))).Nonempty :=
     ⟨⟨0,by positivity⟩,Finset.mem_univ _⟩
-  have hlo := checksSorted_size_ge_assigned_pairs hC T d (by
+  have hlo := checkFamily_size_ge_assigned_pairs hS hW hF T d (by
     intro t ht
     obtain ⟨⟨i,j⟩,_,rfl⟩ := Finset.mem_image.mp ht
     obtain ⟨z,hz,hacc,hrej⟩ := uniform_prefix_rejecting_flip (s := v+1) (by omega) i j
@@ -316,5 +316,125 @@ theorem checksSorted_uniform_size_ge {h s : ℕ} (hs : 1 ≤ s)
       simp [coord,LEG]
       rfl)
   simpa [hcard,Finset.sum_const, Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] using hlo
+
+/-- The uniform pair-prefix lower bound for circuits. -/
+theorem checksSorted_uniform_size_ge {h s : ℕ} (hs : 1 ≤ s)
+    {C : Circuit (fullSignature 2 Bool) ((2*2^h)*(h+s)) 1}
+    (hC : ChecksSorted B2 C) :
+    (2*2^h)*h + 2^h*(3*s-2) + (2^h-1) ≤ C.size := by
+  let S := gateSet C.program B2
+  have hS : SL S := sl_gateSet C.program B2 (fanInAtMost_two_full C.program)
+  have hW : IsWire S (fun z => C.eval B2 z 0) := isWire_wireFunction _ _ _
+  exact (checkUniform_family_lower hs hS hW hC).trans ((N_le_card S).trans
+    (by simpa [S,gateSet] using (Finset.card_image_le (s := (Finset.univ : Finset (Fin C.size))))))
+
+/-- Padding a checker with leading zero keys charges one class per fixed bit. -/
+theorem checkFamily_prefix_padding {m n w B : ℕ} (hm : 2 ≤ m) (hmn : m ≤ n)
+    (lower : ∀ {S : Finset (BF (m*w))} {f : BF (m*w)}, SL S → IsWire S f →
+      (∀ z, f z = true ↔ SortedKeys z) → B ≤ N S)
+    {S : Finset (BF (n*w))} {f : BF (n*w)} (hS : SL S) (hf : IsWire S f)
+    (hspec : ∀ z, f z = true ↔ SortedKeys z) :
+    (n-m)*w + B ≤ N S := by
+  obtain ⟨a,rfl⟩ : ∃ a, n = a+2 := ⟨n-2,by omega⟩
+  let k := a+2-m
+  let T := Finset.univ.image (fun p : Fin k × Fin w =>
+    pos (⟨p.1.val,by have := p.1.isLt; dsimp [k] at *; omega⟩ : Fin (a+2)) p.2)
+  have ht (i : Fin (a+2)) (l : Fin w) : pos i l ∈ T ↔ i.val < k := by
+    constructor
+    · intro h
+      obtain ⟨⟨j,b⟩,_,he⟩ := Finset.mem_image.mp h
+      have hval := congrArg Fin.val (pos_injective he).1
+      change j.val = i.val at hval
+      exact hval ▸ j.isLt
+    · intro hi
+      exact Finset.mem_image.mpr ⟨(⟨i.val,hi⟩,l),Finset.mem_univ _,rfl⟩
+  have hc : T.card = k*w := by
+    dsimp [T]
+    rw [Finset.card_image_of_injective _ ?_,Finset.card_univ,Fintype.card_prod,
+      Fintype.card_fin,Fintype.card_fin]
+    intro x y he
+    obtain ⟨hx,hy⟩ := pos_injective he
+    exact Prod.ext (Fin.ext (congrArg (fun i : Fin (a+2) => i.val) hx)) hy
+  have loss := checkN_prefix_losses hS hf hspec T (by
+    intro p hp
+    obtain ⟨i,l,rfl⟩ := pos_surjective p
+    have := (ht i l).mp hp
+    exact ⟨i,l,by dsimp [k] at *; omega,rfl⟩)
+  rw [hc] at loss
+  let idx (i : Fin (a+2)) (hi : k ≤ i.val) : Fin m :=
+    ⟨i.val-k,by have := i.isLt; dsimp [k] at *; omega⟩
+  let E (z : Fin (m*w) → Bool) := ofKeys fun (i : Fin (a+2)) (l : Fin w) =>
+    if hi : k ≤ i.val then key z (idx i hi) l else false
+  have hE (p : Fin ((a+2)*w)) : Atom (fun z => E z p) := by
+    obtain ⟨i,l,rfl⟩ := pos_surjective p
+    by_cases hi : k ≤ i.val
+    · exact Or.inr ⟨pos (idx i hi) l,by funext z; simp [E,hi,key]⟩
+    · exact Or.inl ⟨false,by funext z; simp [E,hi]⟩
+  have hz (z : Fin (m*w) → Bool) : zeroOn T (E z) = E z := by
+    funext p
+    obtain ⟨i,l,rfl⟩ := pos_surjective p
+    by_cases hi : i.val < k
+    · simp [zeroOn,ht,hi,E,show ¬ k ≤ i.val by omega]
+    · simp [zeroOn,ht,hi]
+  have hk (z : Fin (m*w) → Bool) (i : Fin (a+2)) (hi : k ≤ i.val) :
+      key (E z) i = key z (idx i hi) := by
+    funext l
+    simp [E,hi]
+  have hsort (z : Fin (m*w) → Bool) : SortedKeys (E z) ↔ SortedKeys z := by
+    constructor
+    · intro h i j hij
+      let i' : Fin (a+2) := ⟨k+i.val,by have := i.isLt; dsimp [k] at *; omega⟩
+      let j' : Fin (a+2) := ⟨k+j.val,by have := j.isLt; dsimp [k] at *; omega⟩
+      have hh := h i' j' (show k+i.val ≤ k+j.val by exact Nat.add_le_add_left hij k)
+      have hi : k ≤ i'.val := by dsimp [i']; omega
+      have hj : k ≤ j'.val := by dsimp [j']; omega
+      rw [hk z i' hi,hk z j' hj] at hh
+      have ei : idx i' hi = i := Fin.ext (by dsimp [idx,i']; omega)
+      have ej : idx j' hj = j := Fin.ext (by dsimp [idx,j']; omega)
+      simpa [ei,ej] using hh
+    · intro h i j hij
+      by_cases hi : k ≤ i.val
+      · have hj : k ≤ j.val := hi.trans hij
+        rw [hk z i hi,hk z j hj]
+        exact h _ _ (Nat.sub_le_sub_right hij k)
+      · have hv : val (key (E z) i) = 0 := val_eq_zero (by intro l; simp [E,hi])
+        rw [hv]
+        exact Nat.zero_le _
+  have hl := lower (sl_cmp E hE (sl_cmp _ (zeroOn_atom T) hS))
+    (isWire_cmp E hE (isWire_cmp _ (zeroOn_atom T) hf)) (by
+      intro z
+      change f (zeroOn T (E z)) = true ↔ _
+      rw [hz,hspec,hsort])
+  have he := N_cmp_le E hE (S.image (precomp (zeroOn T)))
+  change k*w + B ≤ N S
+  omega
+
+/-- The uniform bound extends to any arity containing the uniform block. -/
+theorem checksSorted_uniform_padded_size_ge {n h s : ℕ} (hs : 1 ≤ s) (hn : 2*2^h ≤ n)
+    {C : Circuit (fullSignature 2 Bool) (n*(h+s)) 1} (hC : ChecksSorted B2 C) :
+    n*(h+s) + 2^h*(s-1) - 1 ≤ C.size := by
+  let S := gateSet C.program B2
+  have hS : SL S := sl_gateSet C.program B2 (fanInAtMost_two_full C.program)
+  have hW : IsWire S (fun z => C.eval B2 z 0) := isWire_wireFunction _ _ _
+  have hp : 0 < 2^h := by positivity
+  have hm : 2 ≤ 2*2^h := by omega
+  have hlo := checkFamily_prefix_padding hm hn (fun hS hW hF =>
+    checkUniform_family_lower hs hS hW hF) hS hW hC
+  have hsize : N S ≤ C.size := (N_le_card S).trans
+    (by simpa [S,gateSet] using (Finset.card_image_le (s := (Finset.univ : Finset (Fin C.size)))))
+  refine le_trans ?_ (hlo.trans hsize)
+  have hc : 2^h*(3*s-2) = (2*2^h)*s + 2^h*(s-1) - 2^h := by
+    rw [show 3*s-2 = 2*s+(s-1)-1 by omega]
+    rw [Nat.mul_sub_left_distrib, Nat.mul_add, Nat.mul_one]
+    have hh : 2^h*(2*s) = (2*2^h)*s := by ac_rfl
+    omega
+  have ha := Nat.mul_le_mul_right (h+s) hn
+  rw [Nat.sub_mul, Nat.mul_add (2*2^h), hc]
+  have hb : 2^h ≤ (2*2^h)*s := by
+    have hh := Nat.mul_le_mul_left (2*2^h) hs
+    simp only [Nat.mul_one] at hh
+    omega
+  rw [Nat.mul_add] at ha
+  omega
 
 end SortVsCheck

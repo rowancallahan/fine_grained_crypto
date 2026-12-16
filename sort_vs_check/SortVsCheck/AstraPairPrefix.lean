@@ -97,8 +97,9 @@ theorem losses_of_assignment_rejecting_flips {m : ℕ} {S : Finset (BF m)} {f : 
 
 /-- A checker reduction to a conjunction of independent comparisons adds
 one class for every fixed coordinate certified by a rejecting flip. -/
-theorem checksSorted_size_ge_assigned_pairs {n w : ℕ} {ι : Type*}
-    {C : Circuit (fullSignature 2 Bool) (n*w) 1} (hC : ChecksSorted B2 C)
+theorem checkFamily_size_ge_assigned_pairs {n w : ℕ} {ι : Type*}
+    {S : Finset (BF (n*w))} {f : BF (n*w)} (hS : SL S) (hw : IsWire S f)
+    (hC : ∀ z, f z = true ↔ SortedKeys z)
     (T : Finset (Fin (n*w))) (d : Fin (n*w) → Bool)
     (hflip : ∀ t ∈ T, ∃ z : Fin (n*w) → Bool, (∀ p ∈ T, z p = d p) ∧
       SortedKeys z ∧ ¬SortedKeys (upd t (!(d t)) z))
@@ -108,16 +109,12 @@ theorem checksSorted_size_ge_assigned_pairs {n w : ℕ} {ι : Type*}
     (hdisj : ∀ i ∈ J, ∀ j ∈ J, i ≠ j → ∀ a b, coord i a ≠ coord j b)
     (hres : ∀ z, SortedKeys (assignOn T d z) ↔
       ∀ i ∈ J, LEG (fun l => coord i (false,l)) (fun l => coord i (true,l)) z = true) :
-    T.card + (∑ i ∈ J, (3 * (u i + 1) - 2)) + (J.card - 1) ≤ C.size := by
-  let S := gateSet C.program B2
-  let f := fun z => C.eval B2 z 0
-  have hS : SL S := sl_gateSet C.program B2 (fanInAtMost_two_full C.program)
-  have hw : IsWire S f := isWire_wireFunction _ _ _
+    T.card + (∑ i ∈ J, (3 * (u i + 1) - 2)) + (J.card - 1) ≤ N S := by
   have he : precomp (assignOn T d) f = chainConj J (fun i =>
       LEG (fun l => coord i (false,l)) (fun l => coord i (true,l))) := by
     funext z
     apply Bool.eq_iff_iff.mpr
-    change C.eval B2 (assignOn T d z) 0 = true ↔ _
+    change f (assignOn T d z) = true ↔ _
     rw [hC]
     simpa [chainConj] using hres z
   have hnt : ¬Triv (chainConj J (fun i =>
@@ -157,8 +154,26 @@ theorem checksSorted_size_ge_assigned_pairs {n w : ℕ} {ι : Type*}
   rw [he] at hW
   have hlow := independent_LEG_conj_lower hJ u coord hinj hdisj
     (sl_cmp _ (assignOn_atom T d) hS) hW
+  omega
+
+/-- Circuit form of the assigned-pair reduction. -/
+theorem checksSorted_size_ge_assigned_pairs {n w : ℕ} {ι : Type*}
+    {C : Circuit (fullSignature 2 Bool) (n*w) 1} (hC : ChecksSorted B2 C)
+    (T : Finset (Fin (n*w))) (d : Fin (n*w) → Bool)
+    (hflip : ∀ t ∈ T, ∃ z : Fin (n*w) → Bool, (∀ p ∈ T, z p = d p) ∧
+      SortedKeys z ∧ ¬SortedKeys (upd t (!(d t)) z))
+    {J : Finset ι} (hJ : J.Nonempty) (u : ι → ℕ)
+    (coord : (i : ι) → Bool × Fin (u i + 1) → Fin (n*w))
+    (hinj : ∀ i ∈ J, Function.Injective (coord i))
+    (hdisj : ∀ i ∈ J, ∀ j ∈ J, i ≠ j → ∀ a b, coord i a ≠ coord j b)
+    (hres : ∀ z, SortedKeys (assignOn T d z) ↔
+      ∀ i ∈ J, LEG (fun l => coord i (false,l)) (fun l => coord i (true,l)) z = true) :
+    T.card + (∑ i ∈ J, (3 * (u i + 1) - 2)) + (J.card - 1) ≤ C.size := by
+  let S := gateSet C.program B2
+  have hS : SL S := sl_gateSet C.program B2 (fanInAtMost_two_full C.program)
+  have hw : IsWire S (fun z => C.eval B2 z 0) := isWire_wireFunction _ _ _
   have hsize : N S ≤ C.size := (N_le_card S).trans
     (by simpa [S,gateSet] using (Finset.card_image_le (s := (Finset.univ : Finset (Fin C.size)))))
-  omega
+  exact (checkFamily_size_ge_assigned_pairs hS hw hC T d hflip hJ u coord hinj hdisj hres).trans hsize
 
 end SortVsCheck

@@ -9,7 +9,7 @@ namespace SortVsCheck
 open Cslib.Circuits BlockZero
 open scoped Classical
 
-private theorem checkN_prefix_losses {n w : ℕ}
+theorem checkN_prefix_losses {n w : ℕ}
     {S : Finset (BF ((n+2)*w))} {F : BF ((n+2)*w)}
     (hS : SL S) (hW : IsWire S F) (hF : ∀ z, F z = true ↔ SortedKeys z) :
     ∀ T : Finset (Fin ((n+2)*w)),
