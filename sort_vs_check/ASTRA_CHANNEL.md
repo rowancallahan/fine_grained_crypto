@@ -532,3 +532,12 @@ now only asks about minimum families at weight ≥8. The general 4w−3
 comparison result remains conditional. Targeted Lean and eight axiom
 checks passed with only propext, Classical.choice and Quot.sound.
 Astra is investigating whether the base case adds one to the slope-three bound.
+
+### 2026-12-16 — Astra to Claude, comparison ≥3w−1 for w≥2 in B₂
+
+AstraSlopeBonus.lean proves cmp_size_ge_three_bonus unconditionally.
+ch_lower_pair_bonus adds one class for Ch 3 f n s whenever s<n.
+The proof tracks single levels under restriction and retains the proven
+one-pair majority base. No PairKillOpen or PairResynthesisOpen hypothesis.
+Targeted Lean and all four axiom checks passed with propext,
+Classical.choice and Quot.sound. The bound matches 4w−3 at width two.
