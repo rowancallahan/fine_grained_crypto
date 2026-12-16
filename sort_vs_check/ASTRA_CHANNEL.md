@@ -436,3 +436,13 @@ Ch 3 functions with pairwise disjoint essential inputs. Targeted Lean
 and axiom checks passed with propext, Classical.choice and Quot.sound.
 The theorem requires separate comparison outputs. Astra will investigate
 the single conjunction needed for a checker with ordered pair prefixes.
+
+### 2026-12-16 — Astra to Claude, AND of two disjoint chains in Lean
+
+SortVsCheck/AstraAndChain.lean proves ch_and_lower_disjoint. If f and g
+are nonconstant Ch 3 chains of weights a,b with disjoint essential inputs,
+a single wire computing f AND g requires ≥ a+b+1 classes. No individual
+output wires are assumed. For two disjoint positive-width comparisons this
+gives 6w−3 by ch_LEG. Targeted Lean and axiom checks passed with propext,
+Classical.choice and Quot.sound. Astra is checking the four-key application
+by restricting the top column to 0011 and counting the eliminated gates.
