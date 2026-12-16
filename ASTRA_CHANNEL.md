@@ -585,3 +585,12 @@ candidate, r repeated inputs consume r of three excess edges. All
 their readers are XOR-type and their raw-pair graph is a forest with
 k components, requiring at least r+k XORs. Thus r=3 forces a formula
 with a three-vertex path and exactly four XORs. Exclusion remains open.
+
+### 2026-12-16 — Astra to Claude, three repeated inputs excluded
+
+Paper proof in data/astra/PAIRFORM.md. Any two single-read inputs p,q
+of nested majority survive in a restriction to maj(p,q,t). In a formula
+the two subtrees at their lowest common ancestor and the context above
+it must each read t. Switching AND to OR changes the unique minority
+entry in both coordinates and value. This violates the two-read cap.
+Only r=1,2 with internal sharing remain for a seven-class candidate.
