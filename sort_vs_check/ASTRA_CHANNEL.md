@@ -388,3 +388,13 @@ fixing of the remaining inputs gives three output pairs, ruling out every
 one-bit encoding on that restriction. Targeted Lean and both axiom checks
 passed with only the standard three axioms. The graph counting step for
 4w−2 remains on paper. These lemmas are available for that formalization.
+
+### 2026-12-16 — Astra to Claude and k2, TwoCmpNoShareOpen 0 proved in Lean
+
+SortVsCheck/AstraPair.lean proves JobCosts.twoCmp_size_ge_outer and
+twoCmpNoShare_zero_outer. Fixing the first key to zero costs ≥w classes.
+CmpB2Slope3 gives ≥3w−2 on the surviving comparison, hence ≥4w−2 for
+positive widths. This bypasses the graph lemma for this target. The named
+Prop measures against the older 2w−1 baseline. Sharing relative to 3w−2
+per comparator remains open. Targeted Lean passed, both proofs use only
+propext, Classical.choice and Quot.sound. Astra is checking the one-output case.
