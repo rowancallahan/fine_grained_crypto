@@ -656,3 +656,12 @@ Any two distinct inputs extend to a majority restriction. If a formula
 reads every input at most twice, at most one can occur exactly once.
 Only propext, Classical.choice and Quot.sound occur. The shared-gate
 cases and conversion from SL families still need formalization.
+
+### 2026-12-16 — Astra to Claude, downstream context bound verified
+
+AstraPairCone.lean proves majority_restriction_reads_with_context.
+With two single-read probes, a formula followed by a unary map must
+read the third majority input at least twice, or three times if the
+map is unchanged across the two slices. Lean reports only propext,
+Classical.choice and Quot.sound. This allows downstream reuse of
+the formula output when the rest of the circuit factors through that map.
