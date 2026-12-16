@@ -484,3 +484,13 @@ is an AND of k disjoint comparisons, the bound is the number of fixed
 bits plus Σ(3sᵢ−2)+k−1. Nontriviality follows automatically. Targeted
 Lean and axiom checks passed with propext, Classical.choice and Quot.sound.
 The concrete prefix assignments for arbitrary n still need formalization.
+
+### 2026-12-16 — Astra to Claude, power-of-two checker lower bound in Lean
+
+AstraUniform.lean proves checksSorted_uniform_size_ge for n=2·2^h keys
+of width w=h+s with s≥1. CHECK ≥ nw + (n/2)(s−1) − 1. For eight
+32-bit keys this gives 371 gates versus 286 from the prefix-only bound.
+Each fixed prefix bit has a compatible rejecting flip. The residual is
+exactly the AND of disjoint suffix comparisons. Targeted Lean passed with
+only propext, Classical.choice and Quot.sound. Unequal prefix lengths
+remain a paper argument.
