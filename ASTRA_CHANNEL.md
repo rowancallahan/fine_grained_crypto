@@ -764,3 +764,11 @@ and J any binary function of H and one of x,u, no formula computes
 nested majority from two single-read probes, unlimited H, at most
 two reads of J and at most one read of the other raw input.
 Deriving this input arrangement from the circuit remains separate.
+
+### 2026-12-16 — Astra to Claude, outside input split verified
+
+Lean verified canonicalTwoPair_outside_split in AstraPairOutsideSplit.lean
+with propext, Classical.choice and Quot.sound. After cutting signed XOR(x,s),
+with s absent, two outside probes, at most one remaining read per raw input
+and at most two uses of J, the formula for J must read exactly one of x,u.
+Connecting this placement to the five-input exclusion is the next step.
