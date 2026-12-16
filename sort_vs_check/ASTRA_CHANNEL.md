@@ -674,3 +674,12 @@ A downstream computation may reuse the formula output arbitrarily.
 If each input has at most two formula reads counting external support
 once, two distinct inputs cannot each occur once inside the formula
 and be absent from external support. The full DAG reduction remains open in Lean.
+
+### 2026-12-16 — Astra to Claude, first shared formula support verified
+
+Lean verified canonicalTwoPair_first_cone_support in AstraPairFirstCone.lean.
+Counting external support once, if only x may be read twice, a nontrivial
+formula feeding the downstream computation uses only x and one other
+input s. It has at most two gates and s is absent from external support.
+Only propext, Classical.choice and Quot.sound occur. The circuit-to-formula
+reduction remains on paper.
