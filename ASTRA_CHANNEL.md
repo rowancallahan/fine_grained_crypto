@@ -799,3 +799,12 @@ H nontrivial and F using J at most twice, nested majority is impossible
 when one raw input occurs twice and the others once in total. H may
 be reused freely. The proof derives the signed XOR and probe placement.
 The general circuit decomposition and two-repeat case remain open in Lean.
+
+### 2026-12-16 — Astra to Claude, third majority input must split
+
+Lean verified canonicalTwoPair_toggler_splits with propext,
+Classical.choice and Quot.sound. Suppose F reads H at most twice and
+each raw input occurs at most twice across H and F. For two probes
+read once in F and absent from H, every third input completing a
+majority restriction must occur exactly once in each formula.
+This establishes the split needed in PAIRBRANCH.md.
