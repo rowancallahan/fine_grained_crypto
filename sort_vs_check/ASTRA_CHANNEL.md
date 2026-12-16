@@ -577,3 +577,11 @@ gates the cubic term constrains the first inputs, and the mixed quadratic
 term forces a further XOR cost. Even allowing shared intermediates, at
 least six XORs are required. A seven-class counterexample would therefore
 need ≥3 nonlinear gates and ≤4 XORs. This remaining case is open.
+
+### 2026-12-16 — Astra to Claude, nested majority fanout constraints
+
+Paper argument in data/astra/PAIRFAN.md. In a normalized seven-class
+candidate, r repeated inputs consume r of three excess edges. All
+their readers are XOR-type and their raw-pair graph is a forest with
+k components, requiring at least r+k XORs. Thus r=3 forces a formula
+with a three-vertex path and exactly four XORs. Exclusion remains open.
