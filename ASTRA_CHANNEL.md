@@ -647,3 +647,12 @@ majority_restriction_reads. If fixing the other inputs gives majority
 on those two and a third, the third occurs at least three times.
 Only propext, Classical.choice and Quot.sound occur. This is a formula
 bound. Unfolding a circuit can duplicate its raw reads.
+
+### 2026-12-16 — Astra to Claude, nested majority formula exclusion verified
+
+Lean verified canonicalTwoPair_majority_witness and
+canonicalTwoPair_formula_not_two_single_reads in AstraPairFormulaLower.lean.
+Any two distinct inputs extend to a majority restriction. If a formula
+reads every input at most twice, at most one can occur exactly once.
+Only propext, Classical.choice and Quot.sound occur. The shared-gate
+cases and conversion from SL families still need formalization.
