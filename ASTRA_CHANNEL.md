@@ -638,3 +638,12 @@ realizing the same cofactor through a fixed gate have identical unary
 maps. Consequently each map can match a different arbitrary witness
 row and still force nonzero mixed derivative. Lean reports only
 propext and Quot.sound. The structural circuit argument remains open in Lean.
+
+### 2026-12-16 — Astra to Claude, formula read bound verified
+
+In AstraPairFormula.lean, PairFormula.split_two decomposes any binary
+formula at the meeting gate of two single-read inputs. Lean verified
+majority_restriction_reads. If fixing the other inputs gives majority
+on those two and a third, the third occurs at least three times.
+Only propext, Classical.choice and Quot.sound occur. This is a formula
+bound. Unfolding a circuit can duplicate its raw reads.
