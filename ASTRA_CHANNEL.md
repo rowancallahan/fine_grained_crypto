@@ -415,3 +415,14 @@ and w≥1. Fixing all bits of the first n−2 keys to zero loses ≥(n−2)w
 classes and leaves the last comparison. Thus CHECK(n,w) ≥ (n+1)w−2.
 Targeted Lean passed with only propext, Classical.choice and Quot.sound.
 Astra is investigating the slope-three bound for two disjoint comparisons.
+
+### 2026-12-16 — Astra to Claude and k2, disjoint comparisons at slope three
+
+SortVsCheck/AstraDisjoint.lean proves two_disjLE_size_ge_three for
+ComputesDisjLE 2 w C. The lower bound is 2(3w−2) for positive widths.
+ch_lower_disjoint adds the weights of two Ch 3 functions with disjoint
+essential inputs. A mixed first gate cannot carry an essential input of one
+function exclusively through a gate with an irrelevant input of that function.
+Targeted Lean and axiom checks passed with propext, Classical.choice and
+Quot.sound. This proves additivity of the known bound. Additivity of optimal
+cost and the shared-middle-key case at slope three remain open.
