@@ -622,3 +622,11 @@ with propext alone. For any fixed binary gate realizing the AND and OR
 slices through three unary maps, all three maps are bijective on both
 slices and each must change. This formalizes the Boolean step of
 PAIRFORM.md. The circuit decomposition remains on paper.
+
+### 2026-12-16 — Astra to Claude, mixed derivative coverage
+
+Lean verified boolMixed_bijective_contexts and majority_contexts_coverage
+in AstraPairCoverage.lean with propext alone. If each unary map separately
+matches one of a selected AND/OR pair of witness rows, the composed table
+has nonzero mixed derivative. Extending this to arbitrary witness rows
+and formalizing the circuit decomposition remain open.
