@@ -79,3 +79,9 @@ Plain summary (2026-12-16):
 ### What the proof does NOT show
 * `CmpB2StepOpen 3` (circuit extraction LE (w+1) -> LE w with 3 fewer gates): the proof restricts the family `S` to chains and carry-in comparators; the residual function after a top move is `b AND LE_{w-1}` (single level), not `LE_{w-1}`, so an extraction statement for plain LE would need a different argument; `CmpB2Slope3Open` stays unproved as stated, but its consequence `lower_three_of_slope3` is now a theorem (`cmp_size_ge_three`).
 * The exact value of C(f_k) for the carry-in comparator f_k (weight 4k conjectured, ripple gives 4k) is unknown for k >= 2; `PairKillOpen` is stronger than `C(LE_w) >= 4w-3` (it is the induction step of the chain proof). It holds for the ripple LSB pair and for every stage of the pivot chain (all four stage gates die when both variables are tied), unverified in general (no counterexample circuit known).
+
+## Where I stopped (2026-12-16, project paused)
+- Proved in Lean (B2, all w >= 1): one comparison >= 3w-2 (`cmp_size_ge_three`, `SortVsCheck/CmpB2Slope3.lean`, imported in root, full build OK).
+- Open: `PairKillOpen` (some bit pair, fixed to tie constants, kills 4 classes and leaves a narrower pure comparison chain); proved to imply 4w-3 and `TwoKeyCheckerTarget` for all w. U2 side model: 4w-3 reduced to `CmpU2Step` (open), proved 3w-1.
+- Next step: test `PairKillOpen` on exhaustive optimal comparators at w = 2 (all 65) and on known w = 3, 4 circuits; then attempt the proof by first-gate case analysis on the chosen pair, using the pivot-chain stage (4 gates, both inputs fixed) as the model case.
+- No solver runs or helpers are active.
