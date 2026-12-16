@@ -49,3 +49,33 @@ Open, stated as Props: `CmpB2StepOpen k` (extract from a circuit for LE (w+1) a 
 
 ### 5. What would close A
 (i) Prove the game value 3w - 2 for all w (closed class: subcube restrictions of LE and carry-in comparators G_k(h); they are finite per w, with the recursion L(l AND R) = L(R) + 1, L(G_k) from the merge) to get slope 3 in Lean; (ii) for 4: a fourth kill at the fan-out-2 XOR-read variable, i.e. a global argument for the pivot chain (the two readers g, h of x are both XOR and feed the same AND-type gate downstream; after x := c both become literals of wires that reconverge). Nothing here proves (ii).
+
+
+## 5(i) slope 3 in Lean, 5(ii) lifting fact
+
+Plain summary (2026-12-16):
+1. PROVED in Lean (`SortVsCheck/CmpB2Slope3.lean`, builds; axioms propext, Classical.choice, Quot.sound only; no sorry/native_decide): `cmp_size_ge_three : 1 <= w -> ComputesLE w C -> 3*w - 2 <= C.size` for every B2 circuit, all w; also `cmpLowerOpen_three : CmpLowerOpen (fun w => 3*w - 2)`. This closes (i) of "What would close A" and makes `CmpB2Slope3Open` unnecessary as a bound (the extraction form `CmpB2StepOpen 3` itself is NOT derived: the induction passes through carry-in comparators and chains, not through `LE w`; only the class form is proved).
+2. Method: gate elimination on straight-line families (`SL`, `N`, `drop_set`, `first_bad`, `sl_first` of TwoKey/Threshold52). Invariant class `Ch w f n s` (chains: single levels `if lit = d then R else lit`, pair levels `if a' = b' then R else b'`, weight 1 and 3, `s` = number of single levels). `LE (w+1)` is in the class with `n = 3w+1`, `s = 1` (`ch_LE`); lower bound `ch_lower : Ch 3 f n s -> IsWire S f -> n <= N S`.
+3. No merges are needed (they are in the game, not in the Lean proof): a chain with a single level has a single-level variable whose constant restriction kills >= 1 and loses weight 1 (`Ch.remove_single`, `kill_one`); a pure pair chain (carry-in comparator) has NO pair of variables with <= 2 subfunctions (`Ch.threeSub`, `not_fac_of_threeSub`), so by the first-gate dichotomy (`dichotomy`, `two_kill_core`) one of the two variables of the first gate kills 2 and loses weight <= 2 (`Ch.restrict`), or the gate is junk for f (kill 1, f unchanged).
+4. LE_w bottom pair is a single level over a literal, so LE_w = (w-1) pair levels + one single level = 3(w-1) + 1.
+5. 5(ii): ONE named open Prop `PairKillOpen`: in any SL family containing a pure pair chain of weight n = 4k >= 4 there are a pair level (a,b) and tie constants (alpha,beta) such that fixing BOTH variables kills 4 classes and leaves a pure pair chain of weight n - 4. PROVED: `PairKillOpen -> CmpLowerOpen (4w-3)` (`cmpLowerOpen_four_of_pairKill`) and `PairKillOpen -> forall w, TwoKeyCheckerTarget w` (`twoKeyCheckerTarget_of_pairKill`). The one-variable form ("some variable kills 3") is NOT the right statement: in the pivot chain every single constant restriction kills <= 2 (chains.py), whereas fixing the two variables of one stage kills all 4 of its gates (d, e, f, c').
+
+## Details (5(i), 5(ii))
+
+### Definitions (all in `CmpB2Slope3.lean`)
+* `fixv x c f = precomp (upd x c) f` (restriction keeping arity), `litv x b`, `Cst f`.
+* `sgl x b d R z = if xor b (z x) = d then R z else xor b (z x)` (AND for d = true, OR for d = false, with literal `b xor x`), `prl a b pa pb R z = if xor pa (z a) = xor pb (z b) then R z else xor pb (z b)` (that is `[a' < b'] or ([a' = b'] and R)`).
+* `Ch w f n s` (inductive): `triv` (f trivial: n = s = 0); `single` (R non-constant, independent of x: (n+1, s+1)); `pair` (a != b, R non-constant, independent of a, b: (n + w, s)). `LEG ka kb` = `[a <= b]` read at position maps; `LEG_succ : LEG = prl (ka 0) (kb 0) false false (LEG tails)`; `ch_LEG`, `ch_LE : Ch 3 (LE (w+1)) (3w+1) 1`, `ch_LE_four : Ch 4 (LE (w+1)) (4w+1) 1`.
+
+### SL-level lemmas
+* `kill_one`: fixing a variable (any constant) that a non-trivial member depends on kills >= 1 class (stepB with arbitrary constant).
+* `two_kill_core`: if the first non-factoring gate reads the literal of `x`, then `x := c` kills 2 classes (the first gate `G (z x) (z y)` and that reader; classes merging into a class already killed are handled).
+* `dichotomy`: for f in S non-trivial: the first non-trivial gate is `G (z x) (z y)`, x != y (`two_var`), and either some t in {x,y} kills 2 classes for every constant, or every non-trivial member of S factors through `G (z x) (z y)` (`Fac`).
+
+### Chain lemmas
+* `Ch.not_triv` (n >= 1 => not Triv), `Ch.restrict` (for every variable v there is c with Ch (fixv v c f) n' s', n <= n' + (w - 1), and if the restriction is constant then all restrictions are), `Ch.remove_single` (s >= 1: some variable, some c, weight n-1, s-1, f depends on the variable), `Ch.threeSub` (s = 0, n >= 1: any two distinct essential variables have three pairwise different subfunctions, hence no `Fac`).
+* `ch_lower` (the induction on N S): weight 3.
+
+### What the proof does NOT show
+* `CmpB2StepOpen 3` (circuit extraction LE (w+1) -> LE w with 3 fewer gates): the proof restricts the family `S` to chains and carry-in comparators; the residual function after a top move is `b AND LE_{w-1}` (single level), not `LE_{w-1}`, so an extraction statement for plain LE would need a different argument; `CmpB2Slope3Open` stays unproved as stated, but its consequence `lower_three_of_slope3` is now a theorem (`cmp_size_ge_three`).
+* The exact value of C(f_k) for the carry-in comparator f_k (weight 4k conjectured, ripple gives 4k) is unknown for k >= 2; `PairKillOpen` is stronger than `C(LE_w) >= 4w-3` (it is the induction step of the chain proof). It holds for the ripple LSB pair and for every stage of the pivot chain (all four stage gates die when both variables are tied), unverified in general (no counterexample circuit known).
