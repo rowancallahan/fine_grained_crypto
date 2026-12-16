@@ -118,7 +118,7 @@ theorem majority_family_four {S : Finset (BF 3)} (hS : SL S) (hw : IsWire S (thr
       exact ⟨⟨mg,mq,mr⟩,⟨hqg.symm,hrg.symm⟩,hrq.symm⟩)
   simpa using h
 
-private theorem signedProjection_family {n m : ℕ}
+theorem signedProjection_family {n m : ℕ}
     (e : (Fin n → Bool) → (Fin m → Bool)) (he : ∀ p, Triv (fun z => e z p))
     {S : Finset (BF m)} (hS : SL S) : SL (S.image (precomp e)) := by
   have wire {T : Finset (BF m)} {f : BF m} (hf : IsWire T f) :
@@ -142,7 +142,7 @@ private theorem signedProjection_family {n m : ℕ}
     rw [heq]
     exact SL.step (fun x y => op (p x) (q y)) a b ih ha hb
 
-private theorem signedProjection_cost {n m : ℕ}
+theorem signedProjection_cost {n m : ℕ}
     (e : (Fin n → Bool) → (Fin m → Bool)) (he : ∀ p, Triv (fun z => e z p))
     (S : Finset (BF m)) : N (S.image (precomp e)) ≤ N S := by
   have ht {f : BF m} (h : Triv f) : Triv (precomp e f) := by
