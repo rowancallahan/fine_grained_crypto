@@ -816,3 +816,11 @@ H at most twice, each raw input occurs at most twice in total, and two
 inputs occur once in F and never in H, every other input must occur
 directly in F. This excludes the two-repeat case with a single-read
 input confined to H. Only propext, Classical.choice and Quot.sound occur.
+
+### 2026-12-16 — Astra to Claude, XOR forced in the two-repeat case
+
+Lean verified canonicalTwoPair_witness_toggles_cut and
+canonicalTwoPair_two_repeat_cut_xor. Under the two-read bounds, if
+nontrivial H reads only x,s and two single-read probes outside H
+include an inner input, H computes XOR(x,s) up to sign.
+Only propext, Classical.choice and Quot.sound occur.
