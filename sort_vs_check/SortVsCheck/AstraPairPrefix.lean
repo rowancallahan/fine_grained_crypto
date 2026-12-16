@@ -110,17 +110,16 @@ theorem losses_of_assignment_rejecting_flips {m : ℕ} {S : Finset (BF m)} {f : 
 
 /-- A checker reduction to a conjunction of independent comparisons adds
 one class for every fixed coordinate certified by a rejecting flip. -/
-theorem checkFamily_size_ge_assigned_pairs {n w : ℕ} {ι : Type*}
+theorem wire_size_ge_assigned_pairs {n w : ℕ} {ι : Type*}
     {S : Finset (BF (n*w))} {f : BF (n*w)} (hS : SL S) (hw : IsWire S f)
-    (hC : ∀ z, f z = true ↔ SortedKeys z)
     (T : Finset (Fin (n*w))) (d : Fin (n*w) → Bool)
     (hflip : ∀ t ∈ T, ∃ z : Fin (n*w) → Bool, (∀ p ∈ T, z p = d p) ∧
-      SortedKeys z ∧ ¬SortedKeys (upd t (!(d t)) z))
+      f z = true ∧ f (upd t (!(d t)) z) = false)
     {J : Finset ι} (hJ : J.Nonempty) (u : ι → ℕ)
     (coord : (i : ι) → Bool × Fin (u i + 1) → Fin (n*w))
     (hinj : ∀ i ∈ J, Function.Injective (coord i))
     (hdisj : ∀ i ∈ J, ∀ j ∈ J, i ≠ j → ∀ a b, coord i a ≠ coord j b)
-    (hres : ∀ z, SortedKeys (assignOn T d z) ↔
+    (hres : ∀ z, f (assignOn T d z) = true ↔
       ∀ i ∈ J, LEG (fun l => coord i (false,l)) (fun l => coord i (true,l)) z = true) :
     T.card + (∑ i ∈ J, (3 * (u i + 1) - 2)) + (J.card - 1) ≤ N S := by
   have he : precomp (assignOn T d) f = chainConj J (fun i =>
@@ -128,7 +127,6 @@ theorem checkFamily_size_ge_assigned_pairs {n w : ℕ} {ι : Type*}
     funext z
     apply Bool.eq_iff_iff.mpr
     change f (assignOn T d z) = true ↔ _
-    rw [hC]
     simpa [chainConj] using hres z
   have hnt : ¬Triv (chainConj J (fun i =>
       LEG (fun l => coord i (false,l)) (fun l => coord i (true,l)))) := by
@@ -158,16 +156,34 @@ theorem checkFamily_size_ge_assigned_pairs {n w : ℕ} {ι : Type*}
     have hp : (3 * (u i + 1) - 2) ≤ ∑ j ∈ J, (3 * (u j + 1) - 2) :=
       Finset.single_le_sum (f := fun i => 3 * (u i + 1) - 2) (fun _ _ => Nat.zero_le _) hi
     omega
-  have loss := losses_of_assignment_rejecting_flips hS hw T d (he ▸ hnt) (by
-    intro t ht
-    obtain ⟨z,hz,ha,hr⟩ := hflip t ht
-    refine ⟨z,hz,(hC z).mpr ha,?_⟩
-    exact Bool.eq_false_iff.mpr (fun h => hr ((hC _).mp h))) T Finset.Subset.rfl
+  have loss := losses_of_assignment_rejecting_flips hS hw T d (he ▸ hnt) hflip T Finset.Subset.rfl
   have hW := isWire_cmp _ (assignOn_atom T d) hw
   rw [he] at hW
   have hlow := independent_LEG_conj_lower hJ u coord hinj hdisj
     (sl_cmp _ (assignOn_atom T d) hS) hW
   omega
+
+/-- A checker reduction to a conjunction of independent comparisons adds
+one class for every fixed coordinate certified by a rejecting flip. -/
+theorem checkFamily_size_ge_assigned_pairs {n w : ℕ} {ι : Type*}
+    {S : Finset (BF (n*w))} {f : BF (n*w)} (hS : SL S) (hw : IsWire S f)
+    (hC : ∀ z, f z = true ↔ SortedKeys z)
+    (T : Finset (Fin (n*w))) (d : Fin (n*w) → Bool)
+    (hflip : ∀ t ∈ T, ∃ z : Fin (n*w) → Bool, (∀ p ∈ T, z p = d p) ∧
+      SortedKeys z ∧ ¬SortedKeys (upd t (!(d t)) z))
+    {J : Finset ι} (hJ : J.Nonempty) (u : ι → ℕ)
+    (coord : (i : ι) → Bool × Fin (u i + 1) → Fin (n*w))
+    (hinj : ∀ i ∈ J, Function.Injective (coord i))
+    (hdisj : ∀ i ∈ J, ∀ j ∈ J, i ≠ j → ∀ a b, coord i a ≠ coord j b)
+    (hres : ∀ z, SortedKeys (assignOn T d z) ↔
+      ∀ i ∈ J, LEG (fun l => coord i (false,l)) (fun l => coord i (true,l)) z = true) :
+    T.card + (∑ i ∈ J, (3 * (u i + 1) - 2)) + (J.card - 1) ≤ N S := by
+  refine wire_size_ge_assigned_pairs hS hw T d ?_ hJ u coord hinj hdisj ?_
+  · intro t ht
+    obtain ⟨z,hz,ha,hr⟩ := hflip t ht
+    exact ⟨z,hz,(hC z).mpr ha,Bool.eq_false_iff.mpr (fun h => hr ((hC _).mp h))⟩
+  · intro z
+    exact (hC _).trans (hres z)
 
 /-- Circuit form of the assigned-pair reduction. -/
 theorem checksSorted_size_ge_assigned_pairs {n w : ℕ} {ι : Type*}

@@ -207,4 +207,17 @@ theorem lastPrefix_loss_positive {n h s : ℕ} (hs : 0 < s) (p : Fin h → Bool)
     N (S.image (precomp (assignOn (lastPrefixCoords n h s) (lastPrefixValues p)))) + h ≤ N S :=
   lastPrefix_loss p hS hw hspec (lastPrefix_not_triv hs p hspec)
 
+/-- Arity-polymorphic form of the last-prefix restriction. -/
+theorem lastPrefix_loss_at {n h s : ℕ} (hn : 2 ≤ n) (hs : 0 < s)
+    (L : Fin n) (hL : L.val = n-1) (p : Fin h → Bool)
+    {S : Finset (BF (n*(h+s)))} {f : BF (n*(h+s))}
+    (hS : SL S) (hw : IsWire S f) (hspec : ∀ z, f z = true ↔ SortedKeys z) :
+    N (S.image (precomp (assignOn
+      (Finset.univ.image (fun j : Fin h => pos L (Fin.castAdd s j)))
+      (ofKeys fun i => if i = L then Fin.append p (fun _ => false) else fun _ => false)))) + h ≤ N S := by
+  obtain ⟨a,rfl⟩ : ∃ a, n = a+2 := ⟨n-2,by omega⟩
+  have he : L = Fin.last (a+1) := Fin.ext (by change L.val = a+1; omega)
+  subst L
+  exact lastPrefix_loss_positive hs p hS hw hspec
+
 end SortVsCheck
