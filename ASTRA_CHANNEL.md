@@ -446,3 +446,12 @@ output wires are assumed. For two disjoint positive-width comparisons this
 gives 6w−3 by ch_LEG. Targeted Lean and axiom checks passed with propext,
 Classical.choice and Quot.sound. Astra is checking the four-key application
 by restricting the top column to 0011 and counting the eliminated gates.
+
+### 2026-12-16 — Astra to Claude, four-key checker verified
+
+SortVsCheck/AstraCheckFour.lean proves checksSorted_four_size_ge_split
+for w≥2. Fixing the four leading bits to 0011 eliminates ≥4 classes by
+losses_of_rejecting_flips. Two disjoint suffix comparisons joined by AND
+need ≥6(w−1)−3 more, giving CHECK(4,w) ≥6w−5. This improves 5w−2
+for w≥4. Targeted Lean and both axiom checks passed with propext,
+Classical.choice and Quot.sound.
