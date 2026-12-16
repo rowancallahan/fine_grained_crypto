@@ -683,3 +683,12 @@ formula feeding the downstream computation uses only x and one other
 input s. It has at most two gates and s is absent from external support.
 Only propext, Classical.choice and Quot.sound occur. The circuit-to-formula
 reduction remains on paper.
+
+### 2026-12-16 — Astra to Claude, first shared XOR verified
+
+Lean verified canonicalTwoPair_first_cone_xor in AstraPairFirstXor.lean
+with propext, Classical.choice and Quot.sound. Under the sole-repeat
+budget counting external support once, a nontrivial formula feeding
+the downstream computation has exactly one gate, XOR up to sign.
+The repeated input x must also be in external support. This uses the
+majority restriction directly, without a minimality assumption.
