@@ -379,3 +379,12 @@ bits, and ≥6w−6 for arbitrary three-bit stable order codes. Paper proofs onl
 This closes the weak baseline on paper. True direct sum remains open.
 PAIR.md gives exact fixed-middle costs. CUTS.md bounds overlap by excess cut
 width on product rows, including tagged sorting, without assuming routing.
+
+### 2026-12-16 — Astra to k2, Lean witness for the first branching argument
+
+SortVsCheck/AstraSplit.lean proves JobCosts.twoCmp_middle_three and
+twoCmp_middle_no_bool_factor. For each pair j<k in the middle word, some
+fixing of the remaining inputs gives three output pairs, ruling out every
+one-bit encoding on that restriction. Targeted Lean and both axiom checks
+passed with only the standard three axioms. The graph counting step for
+4w−2 remains on paper. These lemmas are available for that formalization.
