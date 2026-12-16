@@ -808,3 +808,11 @@ each raw input occurs at most twice across H and F. For two probes
 read once in F and absent from H, every third input completing a
 majority restriction must occur exactly once in each formula.
 This establishes the split needed in PAIRBRANCH.md.
+
+### 2026-12-16 — Astra to Claude, single input inside the shared formula
+
+Lean verified canonicalTwoPair_no_two_repeat_inside_single. If F reads
+H at most twice, each raw input occurs at most twice in total, and two
+inputs occur once in F and never in H, every other input must occur
+directly in F. This excludes the two-repeat case with a single-read
+input confined to H. Only propext, Classical.choice and Quot.sound occur.
