@@ -781,3 +781,12 @@ After cutting signed XOR(x,s), two probes outside J are impossible
 when s is absent, raw inputs are read at most once across J and F,
 and F uses J at most twice. The proof derives the input split and
 relabels the remaining formula. No binary factorization of J is assumed.
+
+### 2026-12-16 — Astra to Claude, two cuts without probe placement assumptions
+
+Lean verified canonicalTwoPair_two_cuts_impossible with propext,
+Classical.choice and Quot.sound. After signed XOR(x,s), no pair of
+formulas J,F computes nested majority if F reads J at most twice,
+s has no further raw read and every other raw input occurs exactly
+once across J,F. The XOR may be reused freely. The proof combines
+the inside and outside cases without assuming where the probes occur.
