@@ -139,19 +139,26 @@ private theorem ch_three_one_pair {m : ℕ} {f : BF m} (h : Ch 3 f 3 0) :
     cases hR with
     | triv ht => exact Ch.pair hab hC ha hb (Ch.triv ht)
 
-theorem ch_lower_pair_bonus {m : ℕ} : ∀ (k : ℕ) (S : Finset (BF m)), N S ≤ k → SL S →
-    ∀ (f : BF m) (n s : ℕ), Ch 3 f n s → IsWire S f → s < n → n + 1 ≤ N S := by
+/-- Any lower bound on a pure base with `r` pairs propagates its additive
+bonus to all chains containing at least `r` pairs. -/
+theorem ch_lower_of_pure_pair_base {r d : ℕ}
+    (base : ∀ {m : ℕ} {f : BF m} {S : Finset (BF m)},
+      Ch 3 f (3*r) 0 → SL S → IsWire S f → 3*r+d ≤ N S) {m : ℕ} : ∀ (k : ℕ) (S : Finset (BF m)), N S ≤ k → SL S →
+    ∀ (f : BF m) (n s : ℕ), Ch 3 f n s → IsWire S f → s + 3*r ≤ n → n + d ≤ N S := by
   intro k
   induction k using Nat.strong_induction_on with
   | _ k ih =>
   intro S hk hS f n s h hW hsn
   by_cases hn : n = 0
-  · omega
+  · have h0 : s = 0 ∧ r = 0 := by omega
+    obtain ⟨rfl,rfl⟩ := h0
+    subst n
+    exact base h hS hW
   have hfT : ¬Triv f := h.not_triv (by norm_num) (by omega)
   have hf : f ∈ S := hW.resolve_left fun ha => hfT (atom_triv ha)
   have step : ∀ (t : Fin m) (c : Bool) (j n' s' : ℕ), 1 ≤ j →
-      N (S.image (precomp (upd t c))) + j ≤ N S → Ch 3 (fixv t c f) n' s' → n ≤ n' + j → s' < n' →
-      n + 1 ≤ N S := by
+      N (S.image (precomp (upd t c))) + j ≤ N S → Ch 3 (fixv t c f) n' s' → n ≤ n' + j → s' + 3*r ≤ n' →
+      n + d ≤ N S := by
     intro t c j n' s' hj hkill h' hnj hpair
     have := ih (N (S.image (precomp (upd t c)))) (by omega) _ le_rfl
       (sl_cmp _ (upd_atom t c) hS) _ _ _ h' (isWire_cmp _ (upd_atom t c) hW) hpair
@@ -160,11 +167,11 @@ theorem ch_lower_pair_bonus {m : ℕ} : ∀ (k : ℕ) (S : Finset (BF m)), N S �
   · obtain ⟨x, c, n', s', hdep, h1, hn', hs', hnc⟩ := h.remove_single_count (by norm_num) hs
     exact step x c 1 n' s' le_rfl (kill_one hS x c ⟨f, hf, hfT, hdep⟩) h1 (by omega) (by omega)
   have hs0 : s = 0 := by omega
-  by_cases hn3 : n = 3
+  by_cases hn3 : n = 3*r
   · subst n s
-    exact ch_one_pair_four (ch_three_one_pair h) hS hW
+    exact base h hS hW
   have hm := ch_three_weight_mod h
-  have hn6 : 6 ≤ n := by omega
+  have hn6 : 3*r+3 ≤ n := by omega
   obtain ⟨x, y, hxy, G, hg, hgT, hd⟩ := dichotomy hS hf hfT
   rcases hd with ⟨t, _, hk2⟩ | hfac
   · obtain ⟨c, n', s', h1, h2, hcount, _⟩ := h.restrict_single_count (by norm_num : 2 ≤ 3) t
@@ -179,6 +186,15 @@ theorem ch_lower_pair_bonus {m : ℕ} : ∀ (k : ℕ) (S : Finset (BF m)), N S �
         exact step y false 1 n s le_rfl hkill (by rw [e]; exact h) (by omega) hsn
       · exact absurd (hfac f hf hfT)
           (not_fac_of_threeSub hxy G (h.threeSub (by norm_num) hs0 (by omega) x y hxy hIx hIy))
+
+/-- The one-pair base adds one class to every chain containing a pair. -/
+theorem ch_lower_pair_bonus {m : ℕ} (k : ℕ) (S : Finset (BF m)) (hk : N S ≤ k)
+    (hS : SL S) (f : BF m) (n s : ℕ) (h : Ch 3 f n s) (hW : IsWire S f)
+    (hsn : s < n) : n + 1 ≤ N S := by
+  have hm := ch_three_weight_mod h
+  exact ch_lower_of_pure_pair_base (r := 1) (d := 1)
+    (fun hf hs hw => ch_one_pair_four (ch_three_one_pair hf) hs hw)
+    k S hk hS f n s h hW (by omega)
 
 /-- Every comparator of width at least two needs one class beyond the
 weight-three chain bound. -/
@@ -195,6 +211,28 @@ theorem cmp_size_ge_three_bonus {w : ℕ} (hw : 2 ≤ w) (C : Circuit (fullSigna
     simpa [gateSet] using (Finset.card_image_le (s := (Finset.univ : Finset (Fin C.size)))
       (f := fun j => C.program.gateFunction B2 j))
   have := (N_le_card (gateSet C.program B2)).trans hc
+  omega
+
+/-- A pure two-pair lower bound of eight classes implies a `3*w` bound
+at every comparator width at least three. -/
+theorem cmp_size_ge_three_of_two_pair_base
+    (base : ∀ {m : ℕ} {f : BF m} {S : Finset (BF m)},
+      Ch 3 f 6 0 → SL S → IsWire S f → 8 ≤ N S)
+    {w : ℕ} (hw : 3 ≤ w) (C : Circuit (fullSignature 2 Bool) (2*w) 1)
+    (hC : ComputesLE w C) : 3*w ≤ C.size := by
+  obtain ⟨v,rfl⟩ : ∃ v, w = v+1 := ⟨w-1,by omega⟩
+  let S := gateSet C.program B2
+  have hS : SL S := sl_gateSet C.program B2 (fanInAtMost_two_full C.program)
+  have hW : IsWire S (LE (v+1)) := by
+    have e : LE (v+1) = C.program.wireFunction B2 (C.outputs 0) := by
+      funext z
+      exact (hC z).symm
+    rw [e]
+    exact isWire_wireFunction _ _ _
+  have h := ch_lower_of_pure_pair_base (r := 2) (d := 2)
+    (fun hf hs hw => base hf hs hw) _ _ le_rfl hS _ _ _ (ch_LE v) hW (by omega)
+  have hsize : N S ≤ C.size := (N_le_card S).trans
+    (by simpa [S,gateSet] using (Finset.card_image_le (s := (Finset.univ : Finset (Fin C.size)))))
   omega
 
 end SortVsCheck
