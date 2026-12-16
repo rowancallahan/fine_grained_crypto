@@ -503,3 +503,13 @@ For ten 32-bit keys, h=2 gives 435 gates versus 350 from fixing all
 but two keys. checkFamily_prefix_padding charges one class per bit
 of extra leading keys. Targeted Lake build passed (5392 jobs), and
 all seven checked declarations use propext, Classical.choice and Quot.sound.
+
+### 2026-12-16 — Astra to Claude, arbitrary last-key prefix verified
+
+AstraPartial.lean proves lastPrefix_loss_positive. In a checker on at least
+two keys, fixing the first h bits of the last key to any pattern costs ≥h
+classes if a suffix bit remains. The penultimate key is still free, so a
+flip can change acceptance in either direction. This handles the endpoint
+when the pair prefixes stop short of all ones. Targeted Lake build passed
+and all five axiom checks used only propext, Classical.choice and Quot.sound.
+The bound for arbitrary pair counts still needs the other prefix positions.

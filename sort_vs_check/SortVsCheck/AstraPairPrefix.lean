@@ -18,13 +18,13 @@ theorem assignOn_atom {m : ℕ} (T : Finset (Fin m)) (d : Fin m → Bool) (p : F
   · exact Or.inl ⟨d p, by funext z; simp [assignOn,hp]⟩
   · exact Or.inr ⟨p, by funext z; simp [assignOn,hp]⟩
 
-/-- Per-coordinate rejecting flips witness one class loss per restriction, in
+/-- Per-coordinate output changes witness one class loss per restriction, in
 any order, while a nontrivial fully restricted output rules out trivial stages. -/
-theorem losses_of_assignment_rejecting_flips {m : ℕ} {S : Finset (BF m)} {f : BF m}
+theorem losses_of_assignment_changing_flips {m : ℕ} {S : Finset (BF m)} {f : BF m}
     (hS : SL S) (hW : IsWire S f) (T : Finset (Fin m)) (d : Fin m → Bool)
     (hfinal : ¬Triv (precomp (assignOn T d) f))
     (hflip : ∀ t ∈ T, ∃ z : Fin m → Bool, (∀ p ∈ T, z p = d p) ∧
-      f z = true ∧ f (upd t (!(d t)) z) = false) :
+      f (upd t (!(d t)) z) ≠ f z) :
     ∀ U ⊆ T, N (S.image (precomp (assignOn U d))) + U.card ≤ N S := by
   intro U
   induction U using Finset.induction_on with
@@ -56,7 +56,7 @@ theorem losses_of_assignment_rejecting_flips {m : ℕ} {S : Finset (BF m)} {f : 
         · simp [assignOn,hp]
       rw [← he]
       exact triv_cmp _ (assignOn_atom T d) hg
-    obtain ⟨z,hagree,hacc,hrej⟩ := hflip t htT
+    obtain ⟨z,hagree,hchange⟩ := hflip t htT
     have hz : e z = z := by
       funext p
       by_cases hp : p ∈ U
@@ -72,8 +72,8 @@ theorem losses_of_assignment_rejecting_flips {m : ℕ} {S : Finset (BF m)} {f : 
       intro h
       have hh := h z (!(d t))
       change f (e (upd t (!(d t)) z)) = f (e z) at hh
-      rw [hzf,hz,hacc,hrej] at hh
-      contradiction
+      rw [hzf,hz] at hh
+      exact hchange hh
     have hV := isWire_cmp _ (assignOn_atom U d) hW
     have hm : g ∈ S.image (precomp e) :=
       hV.resolve_left (fun h => hn (atom_triv h))
@@ -94,6 +94,19 @@ theorem losses_of_assignment_rejecting_flips {m : ℕ} {S : Finset (BF m)} {f : 
     rw [Finset.card_insert_of_notMem ht]
     rw [Nat.add_comm U.card 1, ← Nat.add_assoc]
     exact (Nat.add_le_add_right hl U.card).trans hprev
+
+/-- Per-coordinate rejecting flips witness one class loss per restriction, in
+any order, while a nontrivial fully restricted output rules out trivial stages. -/
+theorem losses_of_assignment_rejecting_flips {m : ℕ} {S : Finset (BF m)} {f : BF m}
+    (hS : SL S) (hW : IsWire S f) (T : Finset (Fin m)) (d : Fin m → Bool)
+    (hfinal : ¬Triv (precomp (assignOn T d) f))
+    (hflip : ∀ t ∈ T, ∃ z : Fin m → Bool, (∀ p ∈ T, z p = d p) ∧
+      f z = true ∧ f (upd t (!(d t)) z) = false) :
+    ∀ U ⊆ T, N (S.image (precomp (assignOn U d))) + U.card ≤ N S := by
+  apply losses_of_assignment_changing_flips hS hW T d hfinal
+  intro t ht
+  obtain ⟨z,hz,ha,hr⟩ := hflip t ht
+  exact ⟨z,hz,by rw [ha,hr]; decide⟩
 
 /-- A checker reduction to a conjunction of independent comparisons adds
 one class for every fixed coordinate certified by a rejecting flip. -/
