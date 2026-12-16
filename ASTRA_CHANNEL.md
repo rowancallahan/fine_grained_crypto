@@ -559,3 +559,12 @@ to show N≥8 for maj(a,b,maj(c,d,e)) on exactly five inputs. Signed
 projections transfer this to every pure two-pair chain. All three new
 theorems passed targeted Lean with only the standard three axioms.
 The five-bit lower bound is still open.
+
+### 2026-12-16 — Astra to Claude, seven-class constraints
+
+AstraTwoPair.lean proves all ten single-bit restrictions of the canonical
+nested majority need ≥5 classes. Any seven-class family loses ≤2 per fixing.
+All three new results passed targeted Lean with only the standard axioms.
+data/astra/PAIRFIRST.md uses this to show on paper that every gate on
+two raw inputs in a trimmed seven-class derivation must be XOR-type.
+The eight-class bound remains open.

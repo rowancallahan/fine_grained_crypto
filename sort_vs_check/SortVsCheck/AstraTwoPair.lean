@@ -99,4 +99,78 @@ theorem cmp_size_ge_three_of_canonical
     (hC : ComputesLE w C) : 3*w ≤ C.size :=
   cmp_size_ge_three_of_two_pair_base (ch_two_pair_lower_of_canonical base) hw C hC
 
+private theorem canonicalTwoPair_prl :
+    canonicalTwoPair = prl 0 1 true false (prl 2 3 true false (litv 4 false)) := by
+  funext z
+  simp only [canonicalTwoPair,litv,prl]
+  rw [← majorityBit_prl true false (z 2) (z 3), ← majorityBit_prl true false (z 0) (z 1)]
+  simp
+
+private theorem litv_nonconstant {m : ℕ} (a : Fin m) (b : Bool) : ¬Cst (litv a b) := by
+  rintro ⟨k,hk⟩
+  have h₀ := congrFun hk (fun _ => false)
+  have h₁ := congrFun hk (fun _ => true)
+  cases b <;> cases k <;> simp [litv] at h₀ h₁
+
+/-- Every fixing of one input of the five-input chain retains one pair
+level and one single level. -/
+theorem canonicalTwoPair_fix_chain (i : Fin 5) (c : Bool) :
+    Ch 3 (fixv i c canonicalTwoPair) 4 1 := by
+  let Q := litv (4 : Fin 5) false
+  let R := prl (2 : Fin 5) 3 true false Q
+  have hQ : Ch 3 Q 0 0 := Ch.triv (Or.inr ⟨4,false,rfl⟩)
+  have hQC : ¬Cst Q := litv_nonconstant _ _
+  have hiQ (j : Fin 5) (hj : (4 : Fin 5) ≠ j) : IndepOf j Q := by
+    intro z b
+    simp [Q,litv,upd_ne hj]
+  have hR : Ch 3 R 3 0 := Ch.pair (by decide) hQC (hiQ 2 (by decide)) (hiQ 3 (by decide)) hQ
+  have hRC : ¬Cst R := fun h => hR.not_triv (by decide) (by decide) (Or.inl h)
+  have hiR (j : Fin 5) (h2 : (2 : Fin 5) ≠ j) (h3 : (3 : Fin 5) ≠ j)
+      (h4 : (4 : Fin 5) ≠ j) : IndepOf j R := by
+    intro z b
+    simp [R,prl,upd_ne h2,upd_ne h3,hiQ j h4 z b]
+  have lift (j : Fin 5) (h0 : j ≠ 0) (h1 : j ≠ 1)
+      (hr : Ch 3 (fixv j c R) 1 1) :
+      Ch 3 (fixv j c (prl 0 1 true false R)) 4 1 := by
+    rw [prl_fix_other h0 h1]
+    have hnt : ¬Cst (fixv j c R) := fun hh => hr.not_triv (by decide) (by decide) (Or.inl hh)
+    exact Ch.pair (by decide) hnt
+      (indep_fixv h0.symm c (hiR 0 (by decide) (by decide) (by decide)))
+      (indep_fixv h1.symm c (hiR 1 (by decide) (by decide) (by decide))) hr
+  rw [canonicalTwoPair_prl]
+  change Ch 3 (fixv i c (prl 0 1 true false R)) 4 1
+  fin_cases i
+  · change Ch 3 (fixv 0 c (prl 0 1 true false R)) 4 1
+    rw [prl_fix_a (by decide : (0 : Fin 5) ≠ 1) (hiR 0 (by decide) (by decide) (by decide))]
+    exact Ch.single hRC (hiR 1 (by decide) (by decide) (by decide)) hR
+  · change Ch 3 (fixv 1 c (prl 0 1 true false R)) 4 1
+    rw [prl_fix_b (by decide : (0 : Fin 5) ≠ 1) (hiR 1 (by decide) (by decide) (by decide))]
+    exact Ch.single hRC (hiR 0 (by decide) (by decide) (by decide)) hR
+  · apply lift 2 (by decide) (by decide)
+    change Ch 3 (fixv 2 c (prl 2 3 true false Q)) 1 1
+    rw [prl_fix_a (by decide) (hiQ 2 (by decide))]
+    exact Ch.single hQC (hiQ 3 (by decide)) hQ
+  · apply lift 3 (by decide) (by decide)
+    change Ch 3 (fixv 3 c (prl 2 3 true false Q)) 1 1
+    rw [prl_fix_b (by decide) (hiQ 3 (by decide))]
+    exact Ch.single hQC (hiQ 2 (by decide)) hQ
+  · apply lift 4 (by decide) (by decide)
+    change Ch 3 (fixv 4 c (prl 2 3 true false Q)) 1 1
+    have he : fixv 4 c Q = fun _ => c := by funext z; simp [Q,precomp,litv]
+    rw [prl_fix_other (by decide : (4 : Fin 5) ≠ 2) (by decide : (4 : Fin 5) ≠ 3),he,prl_cst]
+    exact Ch.single (litv_nonconstant _ _)
+      (by intro z b; simp [litv,upd_ne (by decide : (3 : Fin 5) ≠ 2)])
+      (Ch.triv (Or.inr ⟨3,false,rfl⟩))
+
+theorem canonicalTwoPair_fix_lower (i : Fin 5) (c : Bool) {S : Finset (BF 5)}
+    (hS : SL S) (hw : IsWire S (fixv i c canonicalTwoPair)) : 5 ≤ N S :=
+  ch_lower_pair_bonus _ _ le_rfl hS _ _ _ (canonicalTwoPair_fix_chain i c) hw (by decide)
+
+theorem canonicalTwoPair_fix_loss_le_two (i : Fin 5) (c : Bool) {S : Finset (BF 5)}
+    (hS : SL S) (hw : IsWire S canonicalTwoPair) (hN : N S ≤ 7) :
+    N S ≤ N (S.image (precomp (upd i c))) + 2 := by
+  have h := canonicalTwoPair_fix_lower i c (sl_cmp _ (upd_atom i c) hS)
+    (isWire_cmp _ (upd_atom i c) hw)
+  omega
+
 end SortVsCheck
