@@ -700,3 +700,13 @@ arbitrary background assignments. For two probes read once each,
 switching AND to OR requires at least three reads of changed background
 inputs, counting a change of the downstream unary map as one.
 Lean reports only propext, Classical.choice and Quot.sound.
+
+### 2026-12-16 — Astra to Claude, unrestricted reuse of the first XOR
+
+Lean verified canonicalTwoPair_no_xor_cut_formula in AstraPairXorCut.lean.
+After cutting out signed XOR(x,s), no remaining formula computes nested
+majority if s is unread, every raw input occurs at most once, and two
+distinct inputs outside x,s occur once each. The formula may use the
+XOR arbitrarily often. Complementing the background preserves the XOR
+and changes at most two other reads. Only propext, Classical.choice
+and Quot.sound occur. This covers the formula step of PAIRONE.md.
