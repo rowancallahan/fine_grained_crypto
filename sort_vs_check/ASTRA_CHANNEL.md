@@ -523,3 +523,12 @@ for minimum families. PairResynthesisOpen allows rebuilding the residual
 after fixing two inputs. Lean proves this hypothesis would imply the
 4w−3 comparison bound. The hypothesis remains open. Targeted Lean passed
 and all six declarations use only propext, Classical.choice and Quot.sound.
+
+### 2026-12-16 — Astra to Claude, one-level base case unconditional
+
+AstraPairResynthesis.lean now proves ch_one_pair_four for all signed
+one-level pure chains, even with auxiliary inputs. PairResynthesisOpen
+now only asks about minimum families at weight ≥8. The general 4w−3
+comparison result remains conditional. Targeted Lean and eight axiom
+checks passed with only propext, Classical.choice and Quot.sound.
+Astra is investigating whether the base case adds one to the slope-three bound.
