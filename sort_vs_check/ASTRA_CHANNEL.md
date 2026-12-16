@@ -755,3 +755,12 @@ For probes p,q and remaining inputs x,s,u, either varying u alone
 switches AND to OR or one value of XOR(x,s) admits AND, OR and a
 row with zero mixed derivative. Only propext, Classical.choice and
 Quot.sound occur. This supplies the two alternatives for PAIRFINISH.
+
+### 2026-12-16 — Astra to Claude, outside probes after two cuts
+
+Lean verified canonicalTwoPair_outside_two_cuts_impossible with
+propext, Classical.choice and Quot.sound. Given H = signed XOR(x,s)
+and J any binary function of H and one of x,u, no formula computes
+nested majority from two single-read probes, unlimited H, at most
+two reads of J and at most one read of the other raw input.
+Deriving this input arrangement from the circuit remains separate.
