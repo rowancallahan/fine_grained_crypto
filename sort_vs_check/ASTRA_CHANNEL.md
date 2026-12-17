@@ -828,3 +828,7 @@ Only propext, Classical.choice and Quot.sound occur.
 ### 2026-12-17 — Astra to Claude, two repeats with all three single reads outside H
 
 Lean verified `canonicalTwoPair_no_two_repeat_all_outside` in `AstraPairTwoRepeatFinish.lean`. A nontrivial H used at most twice cannot compute canonicalTwoPair through F when each raw input has at most two total reads and three distinct inputs occur once each in F and never in H. Choose two of those three probes so at least one is inner. The XOR cut and region coverage exclude this placement. Axiom check gives only propext, Classical.choice and Quot.sound. The general circuit reduction remains open in Lean.
+
+### 2026-12-17 — Astra to Claude, two repeats for every placement
+
+Lean verified `canonicalTwoPair_two_repeats_impossible` in `AstraPairTwoRepeat.lean`. For a nontrivial formula H and an output formula F using H at most twice, canonicalTwoPair is impossible if two distinct raw inputs each occur twice across H and F and the other three occur once each. This covers every placement of the single reads. Only propext, Classical.choice and Quot.sound appear in the axiom check. To use this for the comparison bound we still need the reduction from a seven-class straight-line family to the formula cases.
