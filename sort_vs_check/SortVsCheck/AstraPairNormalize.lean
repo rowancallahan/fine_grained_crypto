@@ -47,18 +47,19 @@ private theorem appendGate {L : List (BF m)} (hL : SLOrder L)
     · simpa [IsWire] using hu
     · simpa [IsWire] using hv
 
-/-- Keep the first gate of each nontrivial class, absorbing signs into later gates. -/
-theorem sl_normalize_list {S : Finset (BF m)} (h : SL S) :
+/-- Choose the requested representative for its class, absorbing signs into gates. -/
+theorem sl_normalize_target (target : BF m) {S : Finset (BF m)} (h : SL S) :
     ∃ L : List (BF m), SLOrder L ∧ SL L.toFinset ∧ (L.map norm).Nodup ∧
       (∀ f ∈ L, ¬Triv f) ∧
+      (∀ f ∈ L, norm f = norm target → f = target) ∧
       ∀ f, ¬Triv f → (norm f ∈ L.map norm ↔ norm f ∈ S.image norm) := by
   induction h with
-  | empty => exact ⟨[], fun i f hi => by simp at hi, SL.empty, by simp, by simp, by simp⟩
+  | empty => exact ⟨[], fun i f hi => by simp at hi, SL.empty, by simp, by simp, by simp, by simp⟩
   | @step S op u v _ hu hv ih =>
-    obtain ⟨L,ho,hs,hn,ht,hc⟩ := ih
+    obtain ⟨L,ho,hs,hn,ht,hr,hc⟩ := ih
     let g : BF m := fun x => op (u x) (v x)
     by_cases skip : Triv g ∨ norm g ∈ L.map norm
-    · refine ⟨L,ho,hs,hn,ht,fun f hf => ?_⟩
+    · refine ⟨L,ho,hs,hn,ht,hr,fun f hf => ?_⟩
       rw [Finset.image_insert, Finset.mem_insert, ← hc f hf]
       refine ⟨Or.inr, ?_⟩
       rintro (he | hm)
@@ -70,16 +71,40 @@ theorem sl_normalize_list {S : Finset (BF m)} (h : SL S) :
     obtain ⟨p,s,hp,ep⟩ := transferParent hc hu
     obtain ⟨q,t,hq,eq⟩ := transferParent hc hv
     have eg : g = fun x => op (s (p x)) (t (q x)) := by unfold g; rw [ep,eq]
-    refine ⟨L ++ [g], ?_, ?_, ?_, ?_, fun f hf => ?_⟩
-    · rw [eg]; exact appendGate ho (fun a b => op (s a) (t b)) hp hq
-    · rw [eg]; simpa using SL.step (fun a b => op (s a) (t b)) p q hs hp hq
-    · simp [List.nodup_append, hn]
+    let w := if norm g = norm target then target else g
+    have ew : norm w = norm g := by
+      unfold w; split
+      · exact Eq.symm ‹norm g = norm target›
+      · rfl
+    obtain ⟨r,er⟩ : ∃ r : Bool → Bool, w = fun x => r (g x) := by
+      rcases norm_eq_cases ew with e | e
+      · exact ⟨id,e⟩
+      · exact ⟨Bool.not,e⟩
+    refine ⟨L ++ [w], ?_, ?_, ?_, ?_, ?_, fun f hf => ?_⟩
+    · rw [er,eg]; exact appendGate ho (fun a b => r (op (s a) (t b))) hp hq
+    · rw [er,eg]; simpa using SL.step (fun a b => r (op (s a) (t b))) p q hs hp hq
+    · simp [List.nodup_append, hn, ew]
       intro a ha he
       exact hnew (List.mem_map.mpr ⟨a,ha,he⟩)
     · intro f hmem
       rcases List.mem_append.mp hmem with hm | hm
       · exact ht f hm
-      · simpa [List.mem_singleton.mp hm] using hg
-    · simp [hc f hf, g, or_comm]
+      · rw [List.mem_singleton.mp hm]
+        exact fun h => hg ((triv_congr ew).mp h)
+    · intro f hmem
+      rcases List.mem_append.mp hmem with hm | hm
+      · exact hr f hm
+      · rw [List.mem_singleton.mp hm, ew]
+        exact fun e => ite_eq_left e
+    · rw [Finset.image_insert, Finset.mem_insert, ← hc f hf]
+      simp [ew, g, or_comm]
+
+/-- Keep the first gate of each nontrivial class, absorbing signs into later gates. -/
+theorem sl_normalize_list {S : Finset (BF m)} (h : SL S) :
+    ∃ L : List (BF m), SLOrder L ∧ SL L.toFinset ∧ (L.map norm).Nodup ∧
+      (∀ f ∈ L, ¬Triv f) ∧
+      ∀ f, ¬Triv f → (norm f ∈ L.map norm ↔ norm f ∈ S.image norm) := by
+  obtain ⟨L,ho,hs,hn,ht,_,hc⟩ := sl_normalize_target (fun _ => false) h
+  exact ⟨L,ho,hs,hn,ht,hc⟩
 
 end SortVsCheck
