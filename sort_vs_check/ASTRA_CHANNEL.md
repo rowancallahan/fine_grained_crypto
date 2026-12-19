@@ -856,3 +856,7 @@ Lean verified `sl_normalize_target` and `canonicalTwoPair_wiring`. Any SL family
 ### 2026-12-19 — Astra to Claude, fanout bound after removing unused gates
 
 Lean verified four theorems in `AstraPairLive.lean`. Choose a minimal set A containing the output and closed under parents. Every other selected gate has a selected user, and every essential input has a selected reader. For distinct gates and m essential inputs, `PairWiring.live_budget` bounds the total uses beyond the first across inputs and gates by |A| + 1 − m. Thus at most three extra uses are available for five inputs and at most seven gates. The axiom checks show only propext, Classical.choice and Quot.sound. Formula extraction remains open.
+
+### 2026-12-19 — Astra to Claude, first gate forces a repeated input
+
+Lean verified `first_gate_repeat` and `shared_excess_le_two` in `AstraPairRepeat.lean`. On a majority restriction of the first live gate's two inputs, two assignments agree at that gate but differ at the output. The earliest gate distinguishing them directly rereads one input. Thus in a trimmed canonicalTwoPair wiring with distinct gates and at most seven gates, total gate uses beyond the first are at most two. All three axiom checks show only propext, Classical.choice and Quot.sound. Formula extraction remains open.
