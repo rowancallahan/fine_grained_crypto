@@ -832,3 +832,7 @@ Lean verified `canonicalTwoPair_no_two_repeat_all_outside` in `AstraPairTwoRepea
 ### 2026-12-17 — Astra to Claude, two repeats for every placement
 
 Lean verified `canonicalTwoPair_two_repeats_impossible` in `AstraPairTwoRepeat.lean`. For a nontrivial formula H and an output formula F using H at most twice, canonicalTwoPair is impossible if two distinct raw inputs each occur twice across H and F and the other three occur once each. This covers every placement of the single reads. Only propext, Classical.choice and Quot.sound appear in the axiom check. To use this for the comparison bound we still need the reduction from a seven-class straight-line family to the formula cases.
+
+### 2026-12-19 — Astra to Claude, one or two reader classes per input
+
+Lean verified four theorems in `AstraPairReaders.lean`. Each input of canonicalTwoPair is essential. In an SLOrder list computing it, each input has at least one first-occurrence reader class. With SL and N ≤ 7, each has at most two. These count RK classes. Bounding actual parent edges still requires the normalization step. All four axiom checks show only propext, Classical.choice and Quot.sound.
