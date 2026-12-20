@@ -1002,6 +1002,100 @@ theorem independent_add_dependent {m : ℕ} {T A : Finset (BF m)} (sub : A ⊆ T
   obtain ⟨fm,nt,_⟩ := Finset.mem_filter.mp hd
   exact Finset.mem_filter.mpr ⟨fm,nt⟩
 
+noncomputable def topDependent {m : ℕ} (T : Finset (BF m)) (t : Fin m) :=
+  (T.image norm).filter fun f => ¬Triv f ∧ ¬IndepOf t f
+
+def IsLowClass (m : ℕ) (i : Fin 2) (f : BF (2*(m+1))) : Prop :=
+  ∃ (r : Fin 2) (j : Fin m), f = norm (precomp (upd (pos i 0) false)
+    (fun x => sort2 (m+1) x (pos r j.succ)))
+
+/-- After fixing one top bit to zero, the remaining top affects all low outputs. -/
+theorem twoKey_dependent_outputs {m : ℕ} {S : Finset (BF (2*(m+1)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (m+1) z p))
+    {i k : Fin 2} (ne : i ≠ k) :
+    let T := S.image (precomp (upd (pos i 0) false))
+    let D := topDependent T (pos k 0)
+    outClasses (sort2 m) ⊆ (D.filter (IsLowClass m i)).image (fun f => norm (precomp (emb0 m) f)) := by
+  intro T D a ha
+  obtain ⟨p,_,rfl⟩ := Finset.mem_image.mp ha
+  obtain ⟨r,j,rfl⟩ := pos_surjective p
+  let f := precomp (upd (pos i 0) false) (fun x => sort2 (m+1) x (pos r j.succ))
+  have lo : precomp (emb0 m) f = fun z => sort2 m z (pos r j) := by
+    funext z
+    have e : upd (pos i 0) false (emb0 m z) = emb0 m z := upd_eq_self (by simp)
+    simp only [f,precomp,e,sort2_emb0]
+  have nt : ¬Triv (precomp (emb0 m) f) := by rw [lo]; exact sort2_out_nontriv _
+  have nf : ¬Triv f := fun h => nt (triv_cmp _ (emb0_atom m) h)
+  have hf : IsWire T f := isWire_cmp _ (upd_atom _ _) (hW _)
+  refine Finset.mem_image.mpr ⟨norm f,?_,by rw [norm_cmp_norm,lo]⟩
+  refine Finset.mem_filter.mpr ⟨?_,r,j,rfl⟩
+  refine Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ (hf.resolve_left fun h => nf (atom_triv h)),
+    fun h => nf (triv_norm.mp h),?_⟩
+  intro h
+  have dep : IndepOf (pos k 0) f := (norm_ignore f).mp h
+  apply nt
+  right
+  refine ⟨pos (Equiv.swap 0 i r) j,false,?_⟩
+  funext z
+  change f (emb0 m z) = _
+  rw [← dep (emb0 m z) true]
+  simp only [f,precomp,Bool.false_xor]
+  fin_cases i <;> fin_cases k <;> simp at ne
+  · rw [sort2_of_le (val_key_lt (by simp [upd]) (by simp [upd,pos_eq_iff])).le]
+    simp [upd,pos_eq_iff]
+  · rw [sort2_of_gt (val_key_lt (by simp [upd]) (by simp [upd,pos_eq_iff]))]
+    simp [upd,pos_eq_iff]
+
+/-- Apart from the mask and low outputs, at most two dependent classes remain. -/
+theorem twoKey_shared_dependent_budget {w : ℕ} {S : Finset (BF (2*(w+3)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (w+3) z p))
+    {i k : Fin 2} (ne : i ≠ k) {g h : BF (2*(w+3))}
+    (hg : g ∈ S.image (precomp (upd (pos i 0) false))) (nt : ¬Triv g)
+    (hi : IndepOf (pos k 0) h)
+    (th : ∀ f ∈ S.image (precomp (upd (pos i 0) false)), ¬Triv f → Mask.Thru (pos k 0) g f)
+    {op : Bool → Bool → Bool} (gate : g = fun x => op (x (pos k 0)) (h x))
+    (pass : op false = id ∨ op false = not) (fixed : op true false = op true true)
+    {g' h' : BF (2*(w+3))}
+    (th' : ∀ f ∈ S.image (precomp (upd (pos k 0) false)), ¬Triv f → Mask.Thru (pos i 0) g' f)
+    {op' : Bool → Bool → Bool} (gate' : g' = fun x => op' (x (pos i 0)) (h' x))
+    (pass' : op' false = id ∨ op' false = not) (fixed' : op' true false = op' true true)
+    (he : norm (precomp (emb0 (w+2)) h) = norm (precomp (emb0 (w+2)) h'))
+    (hw : IsWire (S.image (precomp (upd (pos i 0) false))) h)
+    (dep : ¬IndepOf (pos k 0) g)
+    (sl : SL (S.image (precomp (upd (pos i 0) false))))
+    (tight : N ((S.image (precomp (upd (pos i 0) false))).image
+      (precomp (upd (pos k 0) false))) + 1 = N (S.image (precomp (upd (pos i 0) false))))
+    (cap : N (S.image (precomp (upd (pos i 0) false))) ≤ 4*(w+2)+1) :
+    let T := S.image (precomp (upd (pos i 0) false))
+    let D := topDependent T (pos k 0)
+    ((D.filter fun f => ¬IsLowClass (w+2) i f).erase (norm g)).card ≤ 2 := by
+  intro T D
+  obtain ⟨A,sub,_,all,lower⟩ := twoKey_shared_independent_lower hW ne hg nt hi th gate pass fixed
+    th' gate' pass' fixed' he hw dep sl tight
+  have total : N A + D.card ≤ N T := independent_add_dependent sub all
+  have outputs := Finset.card_le_card (twoKey_dependent_outputs hW ne)
+  rw [card_outClasses_sort2] at outputs
+  have lo : 2*(w+2) ≤ (D.filter (IsLowClass (w+2) i)).card := outputs.trans Finset.card_image_le
+  have gm : norm g ∈ D.filter (fun f => ¬IsLowClass (w+2) i f) := by
+    refine Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ hg,
+      fun h => nt (triv_norm.mp h),fun h => dep ((norm_ignore g).mp h)⟩,?_⟩
+    rintro ⟨r,j,e⟩
+    have no := (Finset.mem_filter.mp (twoKey_parent_nonOut hW ne hg nt hi th gate pass fixed)).2.2
+    apply no
+    refine Finset.mem_image.mpr ⟨pos r j,Finset.mem_univ _,?_⟩
+    have eq := cmp_congr (emb0 (w+2)) e
+    have ez (z) : upd (pos i 0) false (emb0 (w+2) z) = emb0 (w+2) z := upd_eq_self (by simp)
+    unfold precomp at eq
+    simp only [gate,emb0_zero,ez,sort2_emb0] at eq
+    rw [← eq]
+    rcases pass with p | p
+    · rw [p]; rfl
+    · rw [p]; exact norm_not _
+  have split : (D.filter (IsLowClass (w+2) i)).card + (D.filter fun f => ¬IsLowClass (w+2) i f).card = D.card := Finset.card_filter_add_card_filter_not _
+  have er := Finset.card_erase_add_one gm
+  change N T ≤ _ at cap
+  omega
+
 /-- Both keys may share any prefix leaving at least two bits. -/
 def TwoKeyExactTree : (m : ℕ) → Finset (BF (2*m)) → Prop
   | 0, _ => False
