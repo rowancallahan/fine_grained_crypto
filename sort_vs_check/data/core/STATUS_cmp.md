@@ -85,3 +85,32 @@ Plain summary (2026-12-16):
 - Open: `PairKillOpen` (some bit pair, fixed to tie constants, kills 4 classes and leaves a narrower pure comparison chain); proved to imply 4w-3 and `TwoKeyCheckerTarget` for all w. U2 side model: 4w-3 reduced to `CmpU2Step` (open), proved 3w-1.
 - Next step: test `PairKillOpen` on exhaustive optimal comparators at w = 2 (all 65) and on known w = 3, 4 circuits; then attempt the proof by first-gate case analysis on the chosen pair, using the pivot-chain stage (4 gates, both inputs fixed) as the model case.
 - No solver runs or helpers are active.
+
+
+## Astra pair series and the missing step (2026-12-20)
+
+Plain summary:
+1. Astra (branch astra/exchange, merged here, builds, no sorry/axiom/native_decide) proved one comparison >= 3w for w >= 3 (`cmp_size_ge_three_mul`), by our slope-3 chain induction plus a new base: nested majority maj(a,b,maj(c,d,e)) needs 8 classes (`canonicalTwoPair_lower`, ~1000 commits of first-gate / formula-extraction case analysis). With w <= 2 this gives `CmpLowerOpen (min (3w) (4w-3))`; 4w-3 is thus proved for w <= 3 (exact sizes 1, 5, 9).
+2. Their route to 4w-3 is `PairResynthesisOpen` (`AstraPairResynthesis.lean`); our `PairKillOpen` is refuted as stated (`PAIRCOUNTER.md`: padded/masked families, paper proof) so the restricted family itself need not lose 4.
+3. Unpacked, the resynthesis step is the same as the claim itself: the pure k-pair carry-in chain f_k (Ch 4 f 4k 0) needs 4k classes. Proved for k = 0, 1, 2; k = 3 is the single missing case (it is exactly LE_4 >= 13 = 12 + one single level).
+4. New (`SortVsCheck/PairGap.lean`): `PureAt n`, `PureChainFromTwelve := forall n >= 12, PureAt n` (the one open Prop); proved `PureAt 0/4/8`, `PureChainFromTwelve -> CmpLowerOpen (4w-3)`, `-> TwoKeyCheckerTarget w` for all w, `PureAt 12 -> LE_4 >= 13`, `PairResynthesisOpen -> PureChainFour`.
+5. Not proved: `PureAt 12` (three pairs, 12 classes). SAT cannot decide it in the 2-minute cap (cmp w=3, 8 gates already takes 1367 s).
+
+### What Astra proved (names; all with propext, Classical.choice, Quot.sound)
+* `AstraTwoPair.lean`: `ch_two_pair_lower_of_canonical` (8 classes for canonical `maj(a,b,maj(c,d,e))` => 8 for every pure 2-pair Ch 3 chain), `cmp_size_ge_three_of_canonical`, `canonicalTwoPair_fix_lower` (every single-bit restriction needs >= 5).
+* `AstraPairFinish.lean`: `canonicalTwoPair_lower : SL S -> IsWire S canonicalTwoPair -> 8 <= N S` and `cmp_size_ge_three_mul : 3 <= w -> 3*w <= C.size`.
+* Argument: normalise a hypothetical <= 7-class family (`sl_normalize_target`, `canonicalTwoPair_wiring`), count raw reads (`canonicalTwoPair_raw_edges`, `live_budget`, `first_gate_repeat`: some input repeats, `shared_excess_le_two`), exclude 0, 2 repeated inputs (`PairWiring.at_most_one_repeat`, `canonicalTwoPair_two_repeats_impossible`), then the one-repeat case by cutting at the shared gate and a two-cone region/bijection argument (`PairOneCut`, `AstraPairOutside*`, `AstraPairInside`). Paper maps: `data/astra/PAIR*.md`.
+* `AstraPairResynthesis.lean`: `ch_one_pair_four` (4 classes for any signed one-pair chain, with auxiliary inputs), `minimum_family_indep`, conditional `ch_lower_four_of_pairResynthesis`, `cmpLowerOpen_four_of_pairResynthesis`, `twoKeyCheckerTarget_of_pairResynthesis`. `PairResynthesisOpen`: for a minimum family S of a pure chain of weight n >= 8 there are a, b, alpha, beta and a family T of the tied residual with N T + 4 <= N S.
+* `AstraCmpConsequences.lean`: `cmpLowerOpen_min_three_four`, `two_key_checker_minimum_small`.
+* Their later work (AstraWinner, AstraTight, O2, "6m-1") is the sorting side, not this step.
+
+### What is missing, precisely
+`PairResynthesisOpen` quantifies over every minimum family and asks for a tied residual with 4 fewer classes; since the residual has a family of n-4 classes (ripple), it holds iff min N S >= n, i.e. it is equivalent to `PureChainFour` (we prove the direction `PairResynthesisOpen -> PureChainFour`; the converse needs the ripple upper bound and is not formalised). So the induction hides nothing: the step is a direct lower bound C(f_k) >= 4k for the pure chain, open from k = 3. In gate-elimination terms (slope 3 vs 4): fixing one variable of a pair kills 2 and drops weight 3, the partner (now a single level) kills >= 1 and drops 1, total 3 vs 4. The pivot chain shows no single constant restriction kills 3; a proof needs both variables of a pair together (kills 4 in the pivot chain) and cannot use arbitrary padded families (PAIRCOUNTER).
+
+### Tests (this session, scripts in the scratchpad, not committed)
+* Exhaustive-ish SAT enumeration of B2 circuits for f_2 with 8 gates (5 inputs): 233 gate lists, 73 distinct class sets (enumeration stopped at the 2-minute cap, not exhausted). Every one has N = 8 and a tie fixing of one pair (or (x2,t)/(y2,t)-type eligible fixing) that kills exactly >= 4 classes in the SAME family (no resynthesis needed). 8 fixings leave a signed majority.
+* Modular composition at k = 3 (each level one of the 69 four-gate majority circuits, 3000 random draws): N = 12 and a level tie kills 4 every time.
+* So minimum families look as the pivot chain does (4 killed by a pair tie) while padded families do not; evidence only, no proof for k = 3. 12-gate non-modular circuits at k = 3 could not be found by SAT in the cap.
+
+### Next
+Prove `PureAt 12`: either extend Astra's wiring argument to a hypothetical <= 11-class family (the seven-gate proof used |A| + 1 - m <= 3 extra uses; at 11 gates and 7 inputs the budget is 5), or find a decomposition that reduces f_3 to f_2 with a two-variable kill valid for minimum families only. Exact data wanted: a cube-and-conquer SAT run for f_3 with 11 gates (7 inputs).
