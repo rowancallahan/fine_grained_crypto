@@ -195,4 +195,80 @@ theorem ExactMaskP.dup_collision_budget (h : ExactMaskP w S) (hF : IsSort F)
   change (dupDeaths S).card + U.card ≤ 4 + V.card
   omega
 
+/-- Children of parents made constant by duplication cost a class each, provided
+their other inputs lie outside the selected children and leading ranks.
+The union counts children that themselves become trivial only once. -/
+theorem ExactMaskP.dup_constant_children (h : ExactMaskP w S) (hF : IsSort F)
+    (hS : SL S) (hW : ∀ p, IsWire S (fun z => F z p))
+    (C : Finset (BF (3 * (w+2)))) (sub : C ⊆ S)
+    (fresh : ∀ u ∈ C, ¬Triv u ∧ ∀ i : Fin 3, norm u ≠ norm (isoPsi F (.inl i)))
+    (gate : ∀ u ∈ C, ∃ g v, IsWire S g ∧ IsWire S v ∧
+      (∃ b, precomp (dupLead 3 w) g = fun _ => b) ∧
+      norm v ∉ C.image norm ∧ (∀ i : Fin 3, norm v ≠ norm (isoPsi F (.inl i))) ∧
+      ∃ op : Bool → Bool → Bool, u = fun z => op (g z) (v z)) :
+    (dupDeaths S ∪ C.image norm).card ≤ 4 := by
+  let e := dupLead 3 w
+  let K := Finset.univ.image (fun i : Fin 3 => norm (isoPsi F (.inl i)))
+  let D := dupDeaths S ∪ K
+  let L := D ∪ C.image norm
+  obtain ⟨hc,dead,present,killed⟩ := dupLead_certificate hF hW
+  have outside (v) (hn : ∀ i : Fin 3, norm v ≠ norm (isoPsi F (.inl i))) : norm v ∉ K := by
+    intro hv
+    obtain ⟨i,_,hi⟩ := Finset.mem_image.mp hv
+    exact hn i hi.symm
+  have child (f) (hf : norm f ∈ C.image norm) (nt : ¬Triv (precomp e f)) :
+      ∃ v ∈ S, ¬Triv v ∧ norm v ∉ L ∧ norm (precomp e v) = norm (precomp e f) := by
+    obtain ⟨u,hu,he⟩ := Finset.mem_image.mp hf
+    obtain ⟨g,v,_,hv,⟨b,hb⟩,out,hn,op,rfl⟩ := gate u hu
+    have eq := cmp_congr e he
+    have ev : precomp e (fun z => op (g z) (v z)) = fun z => op b (precomp e v z) := by
+      funext z
+      exact congrArg (fun a => op a (v (e z))) (congrFun hb z)
+    rw [ev] at eq
+    rcases comp_bool (op b) (precomp e v) with ⟨c,t⟩ | t
+    · exact (nt ((triv_congr eq).mp (Or.inl ⟨c,t⟩))).elim
+    have ve := t.symm.trans eq
+    have nv : ¬Triv (precomp e v) := fun a => nt ((triv_congr ve).mp a)
+    have orig : ¬Triv v := fun a => nv (triv_cmp e (dupLead_atom 3 w) a)
+    refine ⟨v,hv.resolve_left (fun a => orig (atom_triv a)),orig,?_,ve⟩
+    intro mem
+    rcases Finset.mem_union.mp mem with d | c
+    · exact (Finset.mem_union.mp d).elim (fun a => nv (dead v a)) (outside v hn)
+    exact out c
+  have loss : N (S.image (precomp e)) + L.card ≤ N S := by
+    apply drop_set e (dupLead_atom 3 w)
+    · intro k hk
+      rcases Finset.mem_union.mp hk with d | c
+      · exact present k d
+      obtain ⟨u,hu,rfl⟩ := Finset.mem_image.mp c
+      exact ⟨u,sub hu,(fresh u hu).1,rfl⟩
+    intro f hf mem
+    by_cases nt : Triv (precomp e f)
+    · exact Or.inl nt
+    right
+    rcases Finset.mem_union.mp mem with d | c
+    · obtain ⟨v,hv,t,out,eq⟩ := (killed f hf d).resolve_left nt
+      by_cases cv : norm v ∈ C.image norm
+      · obtain ⟨r,hr,tr,orr,er⟩ := child v cv (fun a => nt ((triv_congr eq).mp a))
+        exact ⟨r,hr,tr,orr,er.trans eq⟩
+      exact ⟨v,hv,t,fun a => (Finset.mem_union.mp a).elim out cv,eq⟩
+    exact child f c nt
+  have dis : Disjoint (C.image norm) K := by
+    apply Finset.disjoint_left.mpr
+    intro k hk
+    obtain ⟨u,hu,rfl⟩ := Finset.mem_image.mp hk
+    exact outside u (fresh u hu).2
+  have same : D ∩ C.image norm = dupDeaths S ∩ C.image norm := by
+    ext k
+    simp only [D,Finset.mem_inter,Finset.mem_union]
+    exact ⟨fun ⟨a,b⟩ => ⟨a.resolve_right (Finset.disjoint_left.mp dis b),b⟩,
+      fun ⟨a,b⟩ => ⟨Or.inl a,b⟩⟩
+  have x := Finset.card_union_add_card_inter D (C.image norm)
+  rw [same] at x
+  have y := Finset.card_union_add_card_inter (dupDeaths S) (C.image norm)
+  change (dupDeaths S).card + 3 = D.card at hc
+  have ceil : N S ≤ N (S.image (precomp e)) + 7 := h.dupLead_loss hF hS hW
+  unfold L at loss
+  omega
+
 end SortVsCheck
