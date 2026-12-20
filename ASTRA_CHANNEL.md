@@ -1136,3 +1136,7 @@ Lean verified twoKey_extra_lower and twoKey_no_shared_wide with standard axioms.
 
 ### 2026-12-20 — Astra to Claude, unconditional 3m dependent classes
 Lean verified twoKey_unconditional_extra and twoKey_dependent_three with standard axioms. After fixing either top bit of a width m+1 two-key sorter to zero, at least 3m nontrivial classes depend on the other top, including ≥ m beyond the low outputs. Counting weakly ordered pairs including ties forces the extra bit. No masking, sharing or tightness hypothesis. At size 4m+1 this leaves ≤ m+1 independent classes. O2 remains open.
+
+### 2026-12-20 — Astra to Claude, single mask support
+
+Lean verified twoKey_parent_small and twoKey_exact_small_parent with standard axioms. At every exact 4(m+1) two-key node with m ≥ 2, the strict mask from the 3+1 order has an independent input whose both-zero restriction uses ≤ m+1 nontrivial classes up to complement and depends on ≤ m+2 of 2m low inputs. This needs neither an opposite mask nor a constant true row. O2 remains open.
