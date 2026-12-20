@@ -1223,6 +1223,118 @@ theorem patternWinner_ordered_masked_selected_xor {w : ℕ} (hw : 2 ≤ w+1)
       (.inl (.inr ⟨rfl,hr,g,hg,ng,outside,b,dead⟩)) gates
     exact Or.inl ⟨d,(Nat.le_add_right _ _).trans h⟩
 
+theorem lastTop_constant_pair {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} {v : BF (3 * (w+2))}
+    (hv : v ∈ T) (nv : ¬Triv v) {d : Bool}
+    (const : precomp (upd (pos k 0) true) v = fun _ => d) : WinnerPair F k T := by
+  let e := upd (pos k (0 : Fin (w+2))) true
+  refine ⟨norm v,Finset.mem_insert_of_mem (Finset.mem_sdiff.mpr
+    ⟨Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ hv,fun a => nv (triv_norm.mp a)⟩,?_⟩),
+    fun _ => false,Finset.mem_insert_self _ _,fun a => nv (triv_norm.mp (.inl ⟨false,a⟩)),?_⟩
+  · intro h
+    obtain ⟨r,_,hr⟩ := Finset.mem_image.mp h
+    have he := cmp_congr e hr
+    rw [show precomp e v = _ from const,show precomp e (maxLowResidual F k r) = _ from maxLowResidual_one_literal hF k r] at he
+    rcases norm_eq_cases he with eq | eq <;>
+      exact absurd ((congrFun eq (fun _ => false)).trans (congrFun eq (fun _ => true)).symm) Bool.false_ne_true
+  · rw [norm_cmp_norm,show precomp (upd (pos k 0) true) v = _ from const]
+    cases d <;> rfl
+
+/-- If the exceptional reader survives without a persistent pair, every
+nontrivial wire forced by one output value, outside the maximum classes,
+takes both values on the opposite top-one half. -/
+theorem lastTop_forced_wire_varies {w : ℕ} (hw : 2 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (j : Fin (w+1))
+    {T : Finset (BF (3 * (w+2)))} {g v : BF (3 * (w+2))}
+    (np : ¬WinnerPair F k T) (hg : g ∈ T) (ng : ¬Triv g)
+    (th : ∀ l, Mask.Thru (pos k 0) g (maxLowResidual F k l))
+    {b : Bool} (lit : precomp (upd (pos k 0) true) g = fun z => xor b (z (pos k j.succ)))
+    (hv : v ∈ T) (nv : ¬Triv v) (out : ∀ i, norm v ≠ norm (maxLowResidual F k i))
+    (d a : Bool) (forced : ∀ z, maxLowResidual F k j z = d → v z = a) (c : Bool) :
+    ∃ z, z (pos k 0) = true ∧ z (pos k j.succ) = !d ∧ v z = c := by
+  let e := upd (pos k (0 : Fin (w+2))) true
+  have ne : norm v ≠ norm g := by
+    intro eq
+    have : Nontrivial (Fin (w+1)) := Fin.nontrivial_iff_two_le.mpr hw
+    obtain ⟨s,hs⟩ := exists_ne j
+    obtain ⟨x,hx,ox⟩ := lastTop_mask_pattern hF k s (th s) (fun _ => d) (!a)
+    obtain ⟨y,hy,oy⟩ := lastTop_mask_pattern hF k s (th s) (fun _ => d) a
+    rcases norm_eq_cases eq with he | he
+    · have h := forced x (ox j hs.symm)
+      simp [he,hx] at h
+    have h := forced y (oy j hs.symm)
+    simp [he,hy] at h
+  by_contra bad
+  let φ := fun x : Bool => if xor b x = d then a else !c
+  have eq : precomp e v = fun z => φ (precomp e g z) := by
+    funext z
+    have hl : precomp e g z = xor b (z (pos k j.succ)) := congrFun lit z
+    rw [hl]
+    have cancel (x : Bool) : xor b (xor b x) = x := by cases b <;> cases x <;> rfl
+    simp only [φ,cancel]
+    split
+    next h => exact forced (e z) ((congrFun (maxLowResidual_one_literal hF k j) z).trans h)
+    next h =>
+      have hh : z (pos k j.succ) = !d := by revert h; cases z (pos k j.succ) <;> cases d <;> decide
+      have hp : pos k j.succ ≠ pos k 0 := by simp [pos_eq_iff]
+      have hn : v (e z) ≠ c := fun hc =>
+        bad ⟨e z,by simp [e],(upd_ne hp true z).trans hh,hc⟩
+      change v (e z) = !c
+      revert hn
+      cases v (e z) <;> cases c <;> decide
+  rcases comp_bool φ (precomp e g) with ⟨x,hx⟩ | he
+  · exact np (lastTop_constant_pair hF k hv nv (eq.trans hx))
+  apply np
+  have mem (u) (hu : u ∈ T) (nu : ¬Triv u) (outside : ∀ i, norm u ≠ norm (maxLowResidual F k i)) :
+      norm u ∈ ((T.image norm).filter (fun y => ¬Triv y)) \
+        Finset.univ.image (fun i => norm (maxLowResidual F k i)) := by
+    refine Finset.mem_sdiff.mpr ⟨Finset.mem_filter.mpr
+      ⟨Finset.mem_image_of_mem _ hu,fun h => nu (triv_norm.mp h)⟩,?_⟩
+    intro h
+    obtain ⟨i,_,hi⟩ := Finset.mem_image.mp h
+    exact outside i hi.symm
+  refine ⟨norm v,Finset.mem_insert_of_mem (mem v hv nv out),norm g,
+    Finset.mem_insert_of_mem (mem g hg ng (lastTop_reader_ne_maxLow hw hF k th)),ne,?_⟩
+  change norm (precomp e (norm v)) = norm (precomp e (norm g))
+  rw [norm_cmp_norm,norm_cmp_norm,eq,he]
+
+/-- Both one-parent failures must occur on the nonforcing half of
+the top-one slice for a signed AND decoder. -/
+theorem lastTop_and_parent_patterns {w : ℕ} (hw : 2 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (j : Fin (w+1))
+    {T : Finset (BF (3 * (w+2)))} {g u v : BF (3 * (w+2))}
+    (np : ¬WinnerPair F k T) (hg : g ∈ T) (ng : ¬Triv g)
+    (th : ∀ l, Mask.Thru (pos k 0) g (maxLowResidual F k l))
+    {b : Bool} (lit : precomp (upd (pos k 0) true) g = fun z => xor b (z (pos k j.succ)))
+    (hu : u ∈ T) (nu : ¬Triv u) (ou : ∀ i, norm u ≠ norm (maxLowResidual F k i))
+    (hv : v ∈ T) (nv : ¬Triv v) (ov : ∀ i, norm v ≠ norm (maxLowResidual F k i))
+    (d a c : Bool) (gate : ∀ z, maxLowResidual F k j z = d ↔ u z = a ∧ v z = c) :
+    (∃ z, z (pos k 0) = true ∧ z (pos k j.succ) = !d ∧ u z = a ∧ v z = !c) ∧
+    (∃ z, z (pos k 0) = true ∧ z (pos k j.succ) = !d ∧ u z = !a ∧ v z = c) := by
+  have fail (z) (ht : z (pos k 0) = true) (hj : z (pos k j.succ) = !d) :
+      ¬(u z = a ∧ v z = c) := by
+    have h := congrFun (maxLowResidual_one_literal hF k j) z
+    simp only [precomp,upd_eq_self ht,hj] at h
+    rw [← gate,h]
+    simp
+  constructor
+  · obtain ⟨z,ht,hj,ha⟩ := lastTop_forced_wire_varies hw hF k j np hg ng th lit hu nu ou
+      d a (fun x h => ((gate x).mp h).1) a
+    refine ⟨z,ht,hj,ha,?_⟩
+    have hn : v z ≠ c := fun he => fail z ht hj ⟨ha,he⟩
+    revert hn
+    cases v z <;> cases c <;> decide
+  obtain ⟨z,ht,hj,hc⟩ := lastTop_forced_wire_varies hw hF k j np hg ng th lit hv nv ov
+    d c (fun x h => ((gate x).mp h).2) c
+  refine ⟨z,ht,hj,?_,hc⟩
+  have hn : u z ≠ a := fun he => fail z ht hj ⟨he,hc⟩
+  revert hn
+  cases u z <;> cases a <;> decide
+
 /-- If the reader directly decodes its own low bit, the other parent
 becomes constant on the top-one slice and supplies a persistent pair. -/
 theorem lastTop_direct_reader_pair {w : ℕ} (hw : 2 ≤ w+1)
@@ -1248,17 +1360,7 @@ theorem lastTop_direct_reader_pair {w : ℕ} (hw : 2 ≤ w+1)
       revert h
       cases a <;> cases x <;> cases y <;> cases d <;> decide
     exact aux _ _ _ _ eq
-  refine ⟨norm v,Finset.mem_insert_of_mem (Finset.mem_sdiff.mpr
-    ⟨Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ hv,fun a => nv (triv_norm.mp a)⟩,?_⟩),
-    fun _ => false,Finset.mem_insert_self _ _,fun a => nv (triv_norm.mp (.inl ⟨false,a⟩)),?_⟩
-  · intro h
-    obtain ⟨r,_,hr⟩ := Finset.mem_image.mp h
-    have he := cmp_congr e hr
-    rw [const,show precomp e (maxLowResidual F k r) = _ from maxLowResidual_one_literal hF k r] at he
-    rcases norm_eq_cases he with eq | eq <;>
-      exact absurd ((congrFun eq (fun _ => false)).trans (congrFun eq (fun _ => true)).symm) Bool.false_ne_true
-  · rw [norm_cmp_norm,show precomp (upd (pos k 0) true) v = _ from const]
-    cases xor b c <;> rfl
+  exact lastTop_constant_pair hF k hv nv const
 
 theorem patternWinner_ordered_masked_indirect {w : ℕ} (hw : 2 ≤ w+1)
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
