@@ -1,0 +1,9 @@
+it 20 moves 12 {'unsat3': 18, 'to': 2} elapsed 172
+it 40 moves 31 {'unsat3': 36, 'to': 4} elapsed 294
+it 60 moves 48 {'unsat3': 54, 'to': 6} elapsed 515
+it 80 moves 64 {'unsat3': 74, 'to': 6} elapsed 652
+it 100 moves 76 {'unsat3': 93, 'to': 7} elapsed 722
+it 120 moves 95 {'unsat3': 111, 'to': 9} elapsed 887
+it 140 moves 114 {'unsat3': 128, 'to': 12} elapsed 1053
+LNS done w=3 r=10 iterations=156 moves=126 K3_unsat_neighbourhoods=142 timeouts=14
+FINAL [(0, 3, (1, 1, 0)), (0, 4, (1, 1, 0)), (1, 4, (1, 1, 0)), (1, 8, (1, 0, 0)), (2, 5, (1, 0, 0)), (7, 9, (1, 1, 0)), (8, 10, (1, 1, 1)), (11, 12, (1, 1, 0)), (6, 13, (1, 1, 1)), (3, 14, (1, 1, 0))]
