@@ -2,6 +2,7 @@
 # usage: python3 cube2.py adv w r K | seed w r      env: LOG, BUDGET, NW, TL, RESUME, USED/DISTINCT (seed)
 # adv : r-gate SORT(2,w) circuit (distinct, all used) in which BOTH top ties kill <= K classes
 # seed: r-gate SORT(2,w) circuit, padding allowed (used=False, distinct=False) => covers all sizes <= r
+# exact: r-gate SORT(2,w) circuit, distinct and all used (every minimal circuit has this form)
 import sys, os, time, json, select, signal
 sys.path.insert(0, '../crazy'); sys.path.insert(0, '../weighted')
 import lib
@@ -18,7 +19,7 @@ class Cap(Exception): pass
 def ex2(P, X, cl, n_, r_):
     if extra: extra(P, X, cl, n_, r_)
     raise Cap(P, cl)
-used = mode == 'adv'
+used = mode in ('adv', 'exact')   # exact: r-gate circuit, distinct & all used (minimal circuits)
 try: lib.synth(n, r, outs, extra=ex2, used=used, distinct=used)
 except Cap as e: P, cl = e.args
 from pysat.solvers import Solver

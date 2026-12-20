@@ -39,6 +39,22 @@ All solver results here are uncertified (CaDiCaL 1.5.3 via pysat). A cube is UNS
   - This gives a B2 circuit with N gates computing every output up to complement, so N ≥ 16.
 - **It would not give a Lean proof.** The UNSAT is an uncertified solver claim (no DRAT check), and it cannot enter Lean without `native_decide`. The transfer lemma (SL family ⇒ circuit of N gates) is also not formalised.
 
+## Seed retarget (2026-12-20 ~22:45): `piece_seed14 = SortFamBound 2 3 14`
+- Proved already: 12, from `sort22_N8` (8) plus 4 for the step. So only family sizes 12 and 13 need excluding.
+- One run, seed r=13 with padding, covers every circuit of ≤ 13 gates. By the transfer argument above it therefore covers every SL family with N ≤ 13. UNSAT at r=13 ⇒ `SortFamBound 2 3 14` (uncertified + paper transfer).
+- **What a Lean certificate would need:**
+  - (a) The transfer lemma SL family → B2 circuit of N gates, or a family-level search directly over SL steps.
+  - (b) A kernel-checkable refutation of all ≤ 13-gate circuits on 64-row truth tables.
+    - `sort22_N8` did (b) on 16-row tables, using restriction rigidity plus an exhaustive gate-list search under `decide +kernel`.
+    - At 6 inputs, the unpruned space is far beyond kernel `decide`. A Lean proof would need the same structural pruning as `sort22_N8`:
+      - for N ≤ 13, the proved top-tie kill ≥ 4 leaves a residual width-2 sorter family with ≤ 9 classes, i.e. N ∈ {8, 9} by `sort22_N8`;
+      - then a kernel enumeration of those residual families (`Sort22c` did this for ≤ 4-class restrictions), plus a proof that no 13-class family lifts to them with kill 4 or 5.
+      - Not attempted; the list of 8- and 9-class SORT(2,2) families has not been enumerated; its size is unknown.
+    - Alternatively, a DRAT/LRAT proof checked by a verified checker in Lean (none in this repo).
+- **Mode `exact` replaces padding.** Every minimal circuit has distinct, non-trivial, all-used gates. A family with N ≤ 13 classes gives such a circuit with r' ≤ 13 gates, and r' ≥ 12 by the proved bound. So UNSAT for `exact` at r = 12 and at r = 13 together ⇒ `SortFamBound 2 3 14` (uncertified + paper transfer).
+  - Tested at width 2: r=8 UNSAT (57 s), r=9 SAT.
+- Equivalent route (step 3 → 2 kills ≥ 6, so N(3) ≥ 8 + 6): this is the adversary below. Adversary UNSAT at r = 12, 13 would also be needed for that route; the seed run already covers those sizes.
+
 ## Runs
 
 ### Session 1 (started 2026-12-20 ~22:40 UTC; 4 jobs in parallel, NW=1 each, TL=30 s, budget 6900 s)
@@ -48,6 +64,9 @@ All solver results here are uncertified (CaDiCaL 1.5.3 via pysat). A cube is UNS
 | adv r=17 K=5 | `twokey6/cube_logs/s1_adv_3_17_5.*` |
 | adv r=18 K=5 | `twokey6/cube_logs/s1_adv_3_18_5.*` |
 | adv r=19 K=5 | `twokey6/cube_logs/s1_adv_3_19_5.*` |
-| seed r=15 | `twokey6/cube_logs/s1_seed_3_15.*` |
+| seed r=15 | stopped ~22:45 after retarget: 95 UNSAT cubes, 284 open; the traceback in `.out` is from the kill |
+| seed r=13, padded (~22:47–22:55) | replaced by `exact` (too slow: 1 UNSAT, 97 open) |
+| exact r=12 (from ~22:56) | `twokey6/cube_logs/s1_exact_3_12.*` |
+| exact r=13 (from ~22:56) | `twokey6/cube_logs/s1_exact_3_13.*` |
 
 Results: pending.
