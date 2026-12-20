@@ -440,9 +440,9 @@ private theorem split_pairs {α β ι : Type} [DecidableEq β] [DecidableEq ι] 
     rw [Finset.card_insert_of_notMem hi,← Nat.add_assoc]
     exact Nat.succ_le_of_lt (lt_of_le_of_lt (ih (fun _ h => sub (Finset.mem_insert_of_mem h))) lt)
 
-/-- The parents need not share a mask or have disjoint paths. Both must
-be nontrivial classes outside the maximum outputs. -/
-theorem fullWinner_xor_loss {w : ℕ}
+/-- Count XOR/XNOR and signed AND outputs together. The dummy constant
+represents the class to which a forced AND parent collapses. -/
+theorem fullWinner_mixed_loss {w : ℕ}
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
     {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1)))
@@ -450,7 +450,8 @@ theorem fullWinner_xor_loss {w : ℕ}
     (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
       (∀ j, norm a ≠ norm (maxLowResidual F k j)) ∧
       (∀ j, norm b ≠ norm (maxLowResidual F k j)) ∧
-      ∃ c : Bool, ∀ z, maxLowResidual F k i z = xor c (xor (a z) (b z))) :
+      ((∃ c : Bool, ∀ z, maxLowResidual F k i z = xor c (xor (a z) (b z))) ∨
+       (∃ u v : Bool, ∀ z, maxLowResidual F k i z = true ↔ a z = u ∧ b z = v))) :
     N (T.image (precomp (fullWinner k))) + (w+1) + D.card ≤ N T := by
   let e := fullWinner (w := w) k
   let f := maxLowResidual F k
@@ -473,20 +474,34 @@ theorem fullWinner_xor_loss {w : ℕ}
     have a := congrFun (maxLowResidual_one_literal hF k i) (e z)
     simp only [precomp,upd_eq_self (show e z (pos k 0) = true by simp [e,fullWinner])] at a
     exact a.trans (by simp [e,fullWinner])
-  have bound : N (T.image (precomp e)) ≤ ((S \ A).image base).card := by
+  let O : BF (3 * (w+2)) := fun _ => false
+  let R := insert O (S \ A)
+  let B := ((T.image (precomp e)).image norm).filter (fun u => ¬Triv u)
+  have bound : N (T.image (precomp e)) + 1 ≤ (R.image base).card := by
+    have out : (fun _ => false) ∉ B := fun h =>
+      (Finset.mem_filter.mp h).2 (.inl ⟨false,rfl⟩)
+    change B.card + 1 ≤ _
+    rw [← Finset.card_insert_of_notMem out]
     apply Finset.card_le_card
     intro q hq
+    rcases Finset.mem_insert.mp hq with rfl | hq
+    · exact Finset.mem_image.mpr ⟨O,Finset.mem_insert_self _ _,rfl⟩
+    unfold B at hq
     simp only [Finset.mem_filter,Finset.mem_image] at hq
     obtain ⟨⟨_,⟨u,hu,rfl⟩,rfl⟩,nt⟩ := hq
     have nv : ¬Triv (precomp e u) := fun h => nt (triv_norm.mpr h)
-    refine Finset.mem_image.mpr ⟨norm u,Finset.mem_sdiff.mpr ⟨mem u hu
-      (fun h => nv (triv_cmp e (fullWinner_atom k) h)),?_⟩,norm_cmp_norm e u⟩
+    refine Finset.mem_image.mpr ⟨norm u,Finset.mem_insert_of_mem (Finset.mem_sdiff.mpr ⟨mem u hu
+      (fun h => nv (triv_cmp e (fullWinner_atom k) h)),?_⟩),norm_cmp_norm e u⟩
     intro h
     obtain ⟨i,_,eq⟩ := Finset.mem_image.mp h
     exact nv ((triv_congr (cmp_congr e eq)).mp (.inl ⟨true,funext (const i)⟩))
   let t := pos k (0 : Fin (w+2))
-  let z := upd t true (fun _ => false)
-  let x := fun j : Fin (w+1) => upd t true (fun p => decide (p = pos k j.succ))
+  let z := upd t true (fun _ => true)
+  let x := fun j : Fin (w+1) => upd t true (fun p => decide (p ≠ pos k j.succ))
+  have high (i) : f i z = true := congrFun (maxLowResidual_one_literal hF k i) (fun _ => true)
+  have low (i j) : f i (x j) = decide (i ≠ j) := by
+    have h := congrFun (maxLowResidual_one_literal hF k i) (fun p => decide (p ≠ pos k j.succ))
+    simpa [f,x,t,precomp,pos_eq_iff] using h
   let bit := fun (u : BF (3 * (w+2))) j => xor (u z) (u (x j))
   have bn (u) (j) : bit (norm u) j = bit u j := by
     rcases norm_cases u with h | h
@@ -499,44 +514,96 @@ theorem fullWinner_xor_loss {w : ℕ}
     intro h
     obtain ⟨j,_,eq⟩ := Finset.mem_image.mp h
     exact out j eq.symm
-  have count : ((S \ A).image base).card + D.card ≤ (S \ A).card := by
-    refine split_pairs (S \ A) D base bit ?_
+  have count : (R.image base).card + D.card ≤ R.card := by
+    refine split_pairs R D base bit ?_
     intro i hi
-    obtain ⟨a,ha,b,hb,na,nb,oa,ob,c,gate⟩ := gates i hi
-    refine ⟨norm a,inside a ha na oa,norm b,inside b hb nb ob,?_,?_⟩
-    · simp only [base,norm_cmp_norm]
-      have eq : precomp e a = fun y => xor (!c) (precomp e b y) := by
-        funext y
-        have h := (gate (e y)).symm.trans (const i y)
-        simp only [precomp]
-        revert h
-        generalize a (e y) = p
-        generalize b (e y) = q
-        cases c <;> cases p <;> cases q <;> decide
-      rw [eq]
-      cases c <;> simp [norm_not]
-    have sig (j) : xor (bit (norm a) j) (bit (norm b) j) = decide (i = j) := by
-      rw [bn,bn]
-      have h0 : f i z = false := congrFun (maxLowResidual_one_literal hF k i) (fun _ => false)
-      have h1 : f i (x j) = decide (i = j) := by
-        have h := congrFun (maxLowResidual_one_literal hF k i) (fun p => decide (p = pos k j.succ))
-        simpa [f,x,t,precomp,pos_eq_iff] using h
-      rw [← h1]
-      simp only [bit,f,gate] at h0 ⊢
-      revert h0
-      generalize a z = p
-      generalize b z = q
-      generalize a (x j) = r
-      generalize b (x j) = s
-      cases c <;> cases p <;> cases q <;> cases r <;> cases s <;> decide
-    constructor
-    · intro eq
-      have h := sig i
-      simp [eq] at h
+    obtain ⟨a,ha,b,hb,na,nb,oa,ob,gate⟩ := gates i hi
+    have am : norm a ∈ R := Finset.mem_insert_of_mem (inside a ha na oa)
+    have bm : norm b ∈ R := Finset.mem_insert_of_mem (inside b hb nb ob)
+    rcases gate with ⟨c,gate⟩ | ⟨u,v,gate⟩
+    · refine ⟨norm a,am,norm b,bm,?_,?_⟩
+      · simp only [base,norm_cmp_norm]
+        have eq : precomp e a = fun y => xor (!c) (precomp e b y) := by
+          funext y
+          have h := (gate (e y)).symm.trans (const i y)
+          simp only [precomp]
+          revert h
+          generalize a (e y) = p
+          generalize b (e y) = q
+          cases c <;> cases p <;> cases q <;> decide
+        rw [eq]
+        cases c <;> simp [norm_not]
+      have sig (j) : xor (bit (norm a) j) (bit (norm b) j) = !(decide (i ≠ j)) := by
+        rw [bn,bn,← low]
+        have h0 := high i
+        simp only [bit,f,gate] at h0 ⊢
+        revert h0
+        generalize a z = p
+        generalize b z = q
+        generalize a (x j) = r
+        generalize b (x j) = s
+        cases c <;> cases p <;> cases q <;> cases r <;> cases s <;> decide
+      constructor
+      · intro eq
+        have h := sig i
+        simp [eq] at h
+      intro j hj
+      simpa [Ne.symm hj] using sig j
+    have forced (y) (hy : f i y = true) := (gate y).mp hy
+    have pick : ∃ r : BF (3 * (w+2)), norm r ∈ R ∧ r (x i) ≠ r z ∧
+        ∀ y, f i y = true → r y = r z := by
+      obtain ⟨az,bz⟩ := forced z (high i)
+      by_cases h : a (x i) = u
+      · refine ⟨b,bm,?_,fun y hy => (forced y hy).2.trans bz.symm⟩
+        intro eq
+        have hbad : f i (x i) = true := (gate _).mpr ⟨h,eq.trans bz⟩
+        simp [low] at hbad
+      exact ⟨a,am,fun eq => h (eq.trans az),fun y hy => (forced y hy).1.trans az.symm⟩
+    obtain ⟨r,rm,ne,fix⟩ := pick
+    refine ⟨norm r,rm,O,Finset.mem_insert_self _ _,?_,?_,?_⟩
+    · have eq : precomp e r = fun _ => r z := funext fun y => fix _ (const i y)
+      simp only [base,norm_cmp_norm,eq]
+      cases h : r z <;> rfl
+    · rw [bn]
+      simp [bit,O,Ne.symm ne]
     intro j hj
-    simpa [Ne.symm hj] using sig j
+    rw [bn]
+    simp [bit,O,fix (x j) (by simp [low,Ne.symm hj])]
+  have cap : R.card ≤ (S \ A).card + 1 := Finset.card_insert_le _ _
   have total := Finset.card_sdiff_add_card_eq_card sub
   change N (T.image (precomp e)) + (w+1) + D.card ≤ S.card
+  omega
+
+/-- Specialization to XOR/XNOR only. -/
+theorem fullWinner_xor_loss {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1)))
+    (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j, norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j, norm b ≠ norm (maxLowResidual F k j)) ∧
+      ∃ c : Bool, ∀ z, maxLowResidual F k i z = xor c (xor (a z) (b z))) :
+    N (T.image (precomp (fullWinner k))) + (w+1) + D.card ≤ N T := by
+  apply fullWinner_mixed_loss hF k D hW
+  intro i hi
+  obtain ⟨a,ha,b,hb,na,nb,oa,ob,h⟩ := gates i hi
+  exact ⟨a,ha,b,hb,na,nb,oa,ob,Or.inl h⟩
+
+/-- Add the two-key bound to the losses from mixed gate types. -/
+theorem fullWinner_mixed_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1)))
+    (hT : SL T) (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p))
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j, norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j, norm b ≠ norm (maxLowResidual F k j)) ∧
+      ((∃ c : Bool, ∀ z, maxLowResidual F k i z = xor c (xor (a z) (b z))) ∨
+       (∃ u v : Bool, ∀ z, maxLowResidual F k i z = true ↔ a z = u ∧ b z = v))) :
+    L + (w+1) + D.card ≤ N T := by
+  have lo := fullWinner_lower hL hF k hT hW
+  have loss := fullWinner_mixed_loss hF k D (fun i => hW (pos 2 i.succ)) gates
   omega
 
 /-- Add the two-key bound to the losses from arbitrary XOR parent pairs. -/
