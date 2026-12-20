@@ -268,3 +268,53 @@ Scripts: `twokey6/levels.py`, `twokey6/cascade.py`. Data: the same 1915 optimal 
   This holds with equality at the top level and as 7 at the middle level on all data.
 - The open content: AND-type readers must exist and must have enough successors.
   A circuit whose readers of the tied bits are all XOR-type has no constant gate, and then needs merges. The 171 families with an "inputs-merged" cascade gate are the ones closest to that.
+
+---
+
+## Reader types (isolating the atom)
+
+Scripts: `twokey6/readers.py`, `readers2.py`, `ex5.py`. Data: the same 1915 optimal SORT(2,3) circuits.
+
+### Data
+Per tie, count **R ∪ Succ(C)** = (direct readers of a_j, b_j) ∪ (successors of every gate whose restriction is constant), at the best c:
+
+| level | R ∪ Succ(C) | actual degenerate | families |
+|---|---|---|---|
+| top | 6 | 6 | 1781 |
+| top | 5 | 6 | 134 (the sixth is a gate whose two inputs merge) |
+| middle | 7 | 7 | **1915** |
+| bottom | 5 / 6 | 5 / 6 | 874 / 1041 |
+
+- Taking successors of constant **readers only** gives less: top 4–6, middle 6–7. Constants propagate one level further.
+- Most common configurations, as (both-readers, AND-type single readers, XOR-type single readers, constant readers, their successors):
+  - top: (2,0,1,2,2) 434, (3,0,1,3,2) 241, (2,2,1,3,1) 122;
+  - middle: (1,0,3,2,3) 473, (1,0,4,3,2) 401, (1,0,2,2,3) 254.
+- **Single-variable readers are mostly XOR-type.** At the middle level most families have no AND-type single reader at all.
+- The constants come from the gates reading both tied bits (AND(a,b), OR(a,b) and similar), and from XOR readers whose other input is itself a constant gate.
+
+### Lean (`TwoKeyReaderCount.lean`; full build `Build completed successfully (5849 jobs).`, standard axioms)
+- `degen_of_lit_input`: reads a_j or b_j, possibly negated.
+- `degen_of_const_parent`: reads a gate whose restriction is constant.
+- `degen_of_merged_inputs`: its two inputs restrict to the same class up to complement.
+- `LocalDegen j g U V i` bundles the three (either input side), and `degen_of_local` proves each is `Degen`.
+- `TwoKeyPairTieCount` (OPEN): some pair j has six `LocalDegen` gates, on the family or on the dual.
+  `pairDegenerate_of_count`, then `strictSeparation_three_of_pairCount`.
+- Not proved (semantic facts):
+  - each of a_j, b_j has a reader;
+  - some reader becomes constant;
+  - a constant non-output gate has a successor.
+  These need the sorter's dependence structure on a derivation, which the existing class-level lemmas do not provide. The first is routine by induction over `Der` plus one dependence witness, but I did not formalize it.
+- The suggested "some reader of a_j is AND-type, else outputs are affine in a_j" is **false on data**. Most middle-level families read a_j and b_j singly only through XOR gates. The AND-type behaviour sits in the both-reader gates and downstream.
+
+### The atom (one named Prop, and the smallest fragment)
+- Lean: `TwoKeyPairTieCount`. The data says the only way to fall below the R ∪ Succ(C) count is the **doubly XOR-masked pair**.
+- Informal shape: *every single-variable reader of a_j and b_j is an XOR gate a_j ⊕ h_a or b_j ⊕ h_b, and among R ∪ Succ(C) there are only five gates. Then a gate reading two masked wires whose masks agree after the tie (inputs merged) must exist.*
+- Smallest fragment, taken from a 17-gate optimal circuit where the top tie has R ∪ Succ(C) = 5:
+  ```
+  g0 = AND(a0, b0)    g8 = OR(a0, b0)          (both-readers, constant under the tie, no successors)
+  g6 = a0 XOR g4      g7 = b0 XOR g4           (XOR masks with the same h = g4)
+  g9 = AND(g6, g7)                              (inputs merge under a0 = b0: the sixth degenerate gate)
+  g10 = b0 XOR g9                               (third XOR reader)
+  ```
+- Readers {g0, g6, g7, g8, g10} = 5. No constant gate has a successor. The sixth is g9 (merged inputs).
+- **Next atom:** in the XOR-masked case, show the two masks must meet in a common gate (or another merge occurs) before the low outputs separate "tops differ" from "tops equal".
