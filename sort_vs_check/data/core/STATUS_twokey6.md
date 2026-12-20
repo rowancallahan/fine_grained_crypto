@@ -351,3 +351,40 @@ Per tie, count **R ∪ Succ(C)** = (direct readers of a_j, b_j) ∪ (successors 
   This is the gate that separates "a0 < b0" from "a0 > b0" for the low outputs.
 - **Masks-meet lemma (stated, not proved).** If every single-bit reader of a_top and b_top is an XOR mask, then some AND-type gate has two inputs that agree up to complement under the tie, one depending on a_top and one on b_top.
   On data it holds in all 134 such families. In 45 of them the meeting point is one or two levels below the masks.
+
+---
+
+## Masks-meet: proof attempt and the sub-claim it stalls on
+
+Quadrant view at the top pair (x = a_top, y = b_top). Write f = (f00, f01, f10, f11), functions of the low bits.
+f is **affine in (x, y)** iff f00 ⊕ f01 ⊕ f10 ⊕ f11 = 0. XOR gates preserve affinity; AND-type gates need not.
+Every low output is non-affine: for m₁ the quadrants are (lo₁, a₁, b₁, lo₁), so the XOR of the four is a₁ ⊕ b₁ ≠ 0. AND(x, y) and OR(x, y) are non-affine too.
+
+### The suggested proof idea fails as stated
+"The first non-affine gate is AND-type with merging inputs." The first non-affine gate is AND(x, y) or OR(x, y) itself, a both-reader that is already counted.
+Excluding direct readers and taking AND-type gates with **both inputs affine** and output non-affine (`twokey6/affine.py`, 1915 families):
+
+| R ∪ Succ(C) at best c | affine-input AND gate | families |
+|---|---|---|
+| 5 | exists, inputs **merge** (the two masks) | 89 |
+| 5 | none; the merge is between two non-affine deeper wires | 45 |
+| 6 | exists, inputs do **not** merge | 431 |
+| 6 | none | 1350 |
+
+- So affine-input AND gates exist in 520 families, but merge in only 89.
+  "Every non-affine gate built from affine inputs has merging inputs" is **false**, with 431 counterexamples.
+- On data the merge is needed exactly when R ∪ Succ(C) = 5, and it sits either at the masks (89) or deeper (45).
+
+### Exact sub-claim (where the proof stalls), tested
+Let F be the cone of its outputs, a named minimality hypothesis, not assumed silently. Fix a tie c, and let R ∪ Succ(C) be as before.
+
+**MasksMeet(c):** if |R ∪ Succ(C)| ≤ 5, there is a gate op(p, q) outside R ∪ Succ(C) with norm(p|tie) = norm(q|tie), i.e. inputs merged.
+
+It holds at the best tie in all 134 count-5 families (89 masks + 45 deeper). It is vacuous in the other 1781. It is exactly the remaining case of `TwoKeyPairTieCount` at the top pair, so it is not a smaller statement.
+
+A strictly smaller dichotomy that is true on all 1915 families, and would be the next thing to prove:
+- (D1) **if an affine-input AND gate exists and its inputs do not merge, then |R ∪ Succ(C)| ≥ 6** (431 of 431);
+- (D2) **if no affine-input AND gate exists and |R ∪ Succ(C)| ≤ 5, then two non-affine wires merge under the tie** (45 of 45).
+
+Why the proof stalls on (D1): the non-merging affine-input AND gate does not itself become degenerate. The sixth count then comes from a constant-gate successor elsewhere, and nothing local links the two.
+Lean: nothing new proved this round. The cone minimality Prop is not formalized, since no theorem would use it yet.
