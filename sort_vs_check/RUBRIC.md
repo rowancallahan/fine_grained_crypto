@@ -77,3 +77,14 @@ Pattern in everything that failed: each route proves "about 4 gates per bit leve
 From it, with no other hypothesis: `strictSeparation_three_all : 1 ≤ W → StrictSeparation 3 W` (axioms: standard + sorryAx).
 
 Pieces of the lemma: (P1) `TwoKeyTopSix` step, 4 proved, 6 needed; (P2) seed `TwoKeySeed16`. Not yet shown to follow from it: one-comparison 4w − 3, general n, growth with n.
+
+### Pieces of the one lemma (2026-12-20)
+
+`twoKey_six` is now proved from two smaller open theorems in `SortVsCheck/TheLemma.lean` (`piece_step` :26, `piece_seed` :30).
+
+| piece | statement | proved so far | attack | owner |
+|---|---|---|---|---|
+| S (step) | tying the top pair of a two-key sorter (width ≥ 4) removes ≥ 6 classes | 4: the two top outputs (AND, OR) and the first reader of each tied bit | S1: a fifth class (the gate that tells "tops differ" from "tops equal"); S2: a sixth (the swap control for the lower levels); count both tops together | machine lead |
+| S-test | is S false? | holds on 1774 optimal 3-bit families | cubed solver search for a circuit with kill ≤ 5 at 17–19 gates; cheaper long-key two-key circuits | three-key lead; ladder lead |
+| D (seed) | no two-key 3-bit sorter with ≤ 15 classes | 12 | solver UNSAT at 15, then a Lean certificate | three-key lead |
+| C (slack) | one more class in the three-key residual lemma (`twoTopZeroW_twoKey_add`: L + 2m → L + 2m + 1) | — | would lower the need to 6m − 3 and make D unnecessary (N(2) ≥ 9 plus S from width 3) | two-key lead (after its current task) |
