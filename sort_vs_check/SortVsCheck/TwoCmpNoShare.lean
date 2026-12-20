@@ -9,8 +9,8 @@ public import SortVsCheck.JobCosts
 
 * Proved (`twoCmp_size_ge`): `3w - 2 ≤ size`, i.e. `2 CMP(w) - w` against the proved single
   comparison bound `CMP(w) = 2w - 1` (`job2_lower`). The constant is `c = w`: it grows.
-* OPEN (`TwoCmpNoShareOpen c`): `2 (2w - 1) - c ≤ size` for a constant `c`, i.e. no overlap against the
-  proved single bound. The stronger `TwoCmpNoShareStrongOpen c` measures against the conjectured
+* `TwoCmpNoShareOpen c`: `2 (2w - 1) - c ≤ size`. **PROVED for `c = 0`** in `BranchBound.lean`
+  (`twoCmpNoShare_zero`, Astra's first-branching argument, formalised by induction on the last gate). The stronger `TwoCmpNoShareStrongOpen c` measures against the conjectured
   `CMP(w) = 4w - 3`. Exact SAT data (`data/core/OVERLAP.md` §4): sizes 2 (w=1) and 10 (w=2), so
   `c = 0` for both versions at `w ≤ 2`.
 
@@ -76,7 +76,8 @@ theorem twoCmp_size_ge' {w : ℕ} {C : Circuit (fullSignature 2 Bool) (3 * w) 2}
   have := twoCmp_size_ge hC
   omega
 
-/-- **OPEN.** No overlap beyond a constant, measured against the PROVED single bound `2w - 1`. -/
+/-- No overlap beyond `c`, measured against the PROVED single bound `2w - 1`. Proved for `c = 0`:
+`twoCmpNoShare_zero` (`BranchBound.lean`). -/
 def TwoCmpNoShareOpen (c : ℕ) : Prop :=
   ∀ w (C : Circuit (fullSignature 2 Bool) (3 * w) 2), ComputesTwoCmp w C → 2 * (2 * w - 1) - c ≤ C.size
 
