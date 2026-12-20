@@ -75,7 +75,7 @@ All families below are taken cone-minimal (allowed by `kill_mono`), so every non
 **Kills still needed after A1 or A2.** Each gives about 4 guaranteed kills. Two more must come from the comparison chain: the select s, which depends on pair j, merges with the select of the remaining bits. This is the same merge that the top-pair residual needs, so choosing j by the first gate moves the difficulty to the merge but does not remove it.
 
 **Choice B: the lowest pair.**
-- No output above position j... Correction: every output at positions above j depends on the low pair through the select s. So the low pair has no special independence, except that the select's dependence on it is weakest: it matters only when all higher bits tie.
+- Every output at positions above j depends on the low pair through the select s, so the low pair has no special independence. Its only special feature is that the select depends on it weakly: it matters only when all higher bits tie.
 - After the tie, the low comparison stage, i.e. gates whose only bit-j-related role is the last carry, should collapse. But a circuit may compute the carry from the top down, in which case the low pair enters last and the stage can be a single merge.
 - No general count beyond (i) + (ii) was found.
 
