@@ -151,3 +151,9 @@ So: UNKNOWN (no certificate) for LE_3 at r = 10 and 11, and the cubing for r = 9
 ### 3. Lean (SortVsCheck/TopTie.lean)
 `kill_mono`, `kill_mono_insert`, `tie_image_eq` (double fixing = one tie substitution), `topTie_mono`, `kill_ge_mono`, `LE_tie_lift` (LE (v+2) under the tie and the reindexing equals LE (v+1)), `tie_residual` (family over 2(v+1) inputs, SL, wire LE (v+1), N no larger), `topTieOpen_of_min`, `topTieMinN_of_open`, `famLower_of_topTie`, `famLower_of_topTieMinN`, `cmpLowerOpen_of_topTie`, `cmpLowerOpen_of_topTieMinN`, `twoKeyCheckerTarget_of_topTie`/`_of_topTieMinN`/`_of_topTieMin`. Open Props: `TopTieOpen` (all families), `TopTieMinOpen` (subset-minimal; equivalent), `TopTieMinN` (minimum N only; weaker, still gives 4w - 3).
 Case split on the gates reading the top pair: NOT carried out. What is known from the repo: `kill_one` gives 1 class per tied variable (so >= 2 for the tie, unconditional), `dichotomy`/`two_kill_core` give 2 per variable unless every non-trivial member factors through the first gate; the gap 2 -> 4 needs both variables together and merges between different gates (the kill-3 shapes of data/core/cmp_b2/chains.py: 3 + 1 per variable, 2 + 2). The remaining case is the whole statement; no smaller Prop than `TopTieMinOpen` was isolated.
+
+### R10 lead verification (2026-12-20)
+- Merged into `lead/two-key`, with `SortVsCheck.TopTie` added to the root import list. `lake build` → "Build completed successfully (5815 jobs)."
+- `#print axioms` for every theorem in TopTie.lean: [propext, Classical.choice, Quot.sound].
+- Open: `TopTieOpen` (and its weaker form `TopTieMinN`). Both give 4w−3 conditionally. Proved for w = 2 by SAT; w = 3 is UNKNOWN.
+- Not formalised: the claim that `TopTieOpen` implies `PureChainFour` is only a sketch.
