@@ -120,3 +120,10 @@ Tie-back to known hard things: the lemma asks for 6m − 4 gates on 2m input bit
 Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lead.
 
 **Update 9 (machine lead, `SortVsCheck/TwoKeyReaderCount.lean`, "Reader types").** Independent confirmation of the atom from data. Three local moves are proved (a gate reading a tied bit; a gate reading a constant gate; a gate whose two inputs become equal), and `TwoKeyPairTieCount` (some pair has six such gates) implies three-key separation. On data: middle tie = readers + successors of constant gates = 7 in all 1915; top = 6 in 1781, and 5 + one "inputs merged" gate in 134. The only way below the simple count is the **doubly XOR-masked pair**: g6 = a ⊕ h, g7 = b ⊕ h, then g9 = AND(g6, g7) whose inputs merge under a = b. Single-bit readers are mostly XOR-type (so "some reader is AND-type" is false); the constants come from gates reading both bits. **Atom, both leads agree: in the XOR-masked case the two masked wires must meet in a common gate (a forced "inputs merge"), or another merge occurs.**
+
+### Update 10 — unconditional 3; masks-meet test
+- Proved (`TwoKeyTopThree.lean`, `top_three_degenerate`): in every derivation the top tie makes 3 gates degenerate (AND, OR, first non-symmetric gate). Target is 6.
+- "Constant gate has a successor" is false without a minimality hypothesis (unused gates allowed). Not formalised.
+- Data, 134 width-3 families where readers + constant-successors give only 5: the sixth gate is always an AND-type gate whose two inputs merge under the tie. 89: the two masks directly; 33: two deeper wires; 12: one mask, one deeper wire.
+- AND(a0,b0) and OR(a0,b0) are always computed directly in optimal circuits.
+- Atom now: **masks-meet lemma** (stated, not proved): if all single-bit readers of the top pair are XOR masks, some AND-type gate has inputs that agree up to complement under the tie, one depending on a_top and one on b_top.
