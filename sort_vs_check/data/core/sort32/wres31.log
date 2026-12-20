@@ -1,1 +1,11 @@
 start 25
+  it100 11s size 25
+  it200 27s size 25
+  it300 36s size 25
+  it400 50s size 25
+  it500 61s size 25
+  it600 73s size 25
+  it700 83s size 25
+  it800 99s size 25
+  it900 110s size 25
+  it1000 124s size 25
