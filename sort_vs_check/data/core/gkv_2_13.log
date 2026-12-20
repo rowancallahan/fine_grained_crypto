@@ -1,1 +1,3 @@
 G_key w=2 rows=64 outputs=6 cube=[]
+  G=13 TIMEOUT 3600.0s
+RESULT >= 13
