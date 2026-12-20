@@ -388,3 +388,9 @@ A strictly smaller dichotomy that is true on all 1915 families, and would be the
 
 Why the proof stalls on (D1): the non-merging affine-input AND gate does not itself become degenerate. The sixth count then comes from a constant-gate successor elsewhere, and nothing local links the two.
 Lean: nothing new proved this round. The cone minimality Prop is not formalized, since no theorem would use it yet.
+
+### Seed adversary (result)
+`adv2all.py 3 r 6`: an r-gate SORT(2,3) circuit in which every tie at every level kills ≤ 6.
+- r = 17: no answer in 3600 s (no SAT, no UNSAT).
+- r = 18: no answer in 3600 s.
+So "some tie at width 3 kills ≥ 7" stays supported only by the 1915 optimal families.
