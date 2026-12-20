@@ -260,3 +260,31 @@ The semantic reason to believe it:
 What is missing is a proof that two distinct such meetings are forced, rather than one shared one.
 
 **Lean.** Nothing new formalised in this round. Both the reader count and MaskedTopReader need gate wiring, and the Lean families (`SL`, `N`) do not carry it. The next Lean step would be a circuit-level layer: a gate list with inputs, its family, and "reader of x" or "locally degenerate under ρ", with Lemma D (`kill ≥ D`) as its first theorem. That is a substantial addition, so I am flagging it rather than starting it unasked.
+
+## Shear class (a) and the two-branch count (b) for the single XOR reader (2026-12-20, lead; hand analysis)
+
+**Setting.** As in MaskedTopReader: U = S|_{t=0}, and t' has a single direct reader r = t' ⊕ h in U.
+
+**Note on "reader".** `LocalDegen` in `TwoKeyReaderCount.lean` already counts *functional* readers: a gate whose input *computes* ±a_j or ±b_j. So a gate that recomputes the literal, e = r ⊕ h = t', makes all of e's consumers degenerate under the tie (`degen_of_lit_input`). Hence MaskedTopReader reduces to circuits that **never recompute ±t'** below r. That is a real reduction:
+- If the circuit unmasks once to the literal, every consumer of that literal is degenerate. With two consumers, kill ≥ 3 + 1 + 2 = 6.
+- It also explains the tiny model: there the unmasked literals u = b and v = a are exactly such recomputed literals. In a sorter of width ≥ 3 their consumers are the low-output gates, which do count.
+
+**(a) Shear class: where it leaks.**
+- Treat r as the input u. The rest of U computes Φ(u, rest) = F(u ⊕ h(rest), rest).
+- The substitution u := c is t' := h ⊕ c. It makes r constant, so all of r's consumers degenerate: the Demenkov–Kulikov cascade.
+- The residual is Φ(c, ·): for rest with h(rest) = c it is the low sorter; for rest with h(rest) ≠ c it is the literal routing. So it equals the width-(m−1) sorter only on the set {h = c}.
+- **The leak.** To continue the induction we need a subcube inside {h = c} of bounded codimension, i.e. a short certificate for h = c. Nothing forces h to have one. h is an arbitrary earlier gate function. If h is, say, the parity of several low bits, then {h = c} contains no subcube of small codimension in those bits.
+- So "contains a width-(m−1) sorter on a subcube after a bounded restriction" is **not** closed under the shear substitution. A counting induction through it needs a separate bound on the certificate size of the masks, and I have no such bound.
+- Verdict: the class as proposed does not give 6 per pair. The step that fails is closure under u := c when h has no short certificate.
+
+**(b) Two-branch count.**
+- **What t' = 1 says.** Under t = 0, t' = 1 every low output is a literal. For each low position i and each output, write Φ_i(u, rest). Then Φ_i(¬h, rest) = a_i (or b_i) and Φ_i(h, rest) = sort_i(rest).
+- **Meetings are forced.** On the points where a_i ≠ sort_i(rest), Φ_i(u, ·) = [u = h] ? sort_i : a_i. So Φ_i depends on u ⊕ h there. Semantically, *some* combination of r with h-information is forced for every low output on that set.
+- **Cheap meetings are already counted.** If one gate computes u ⊕ h = t' as a function, that is the recomputed literal above, and its consumers are degenerate.
+- **The remaining case.** Each meeting is a gate G = op(A, B) where A depends on r and B carries h, combined so that G is never ±t'. Under the tie A becomes A|ρ and G becomes op(A|ρ, B|ρ).
+  - *Twin type, degenerate:* for example A = r ⊕ p and B = h ⊕ p become equal, the 134-family pattern.
+  - *Not locally degenerate:* for example A = r ⊕ p and B = h ∧ s give op(h⊕p, h∧s), which is neither constant nor a twin. G may then merge with some other gate's function, a non-local merge, or not die at all.
+- **First unprovable sub-claim (refined MaskedTopReader):**
+> In a cone-minimal sorter circuit of width ≥ 3, if t' has exactly one direct reader r = t' ⊕ h in U, and no gate of U computes ±t', then at least two gates of U are `LocalDegen` under the tie, or two gates of U merge non-locally (become equal up to complement to an earlier gate), at least two in total.
+  - The two-branch semantics forces meetings on the 2(m−1) low outputs. What it does not force is that a meeting is *local*: a twin input, or a constant input.
+- **Not yet checked:** whether a minimal sorter can realise all its meetings in the non-local form. This is checkable in Lean on the 1915 width-3 families with the machine lead's computable defs (count gates satisfying the hypothesis of the refined claim). I have passed the statement to the Lean helper.
