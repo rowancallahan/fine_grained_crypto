@@ -13,15 +13,15 @@ variable {w : ℕ} {S : Finset (BF (3 * (w+2)))}
 noncomputable def dupDeaths (S : Finset (BF (3 * (w+2)))) :=
   (S.filter fun f => ¬Triv f ∧ Triv (precomp (dupLead 3 w) f)).image norm
 
-/-- Outside the three leading ranks, surviving classes cannot merge at equality. -/
-theorem dupLead_rank_loss_rigid (hF : IsSort F) (hW : ∀ p, IsWire S (fun z => F z p)) :
-    N (S.image (precomp (dupLead 3 w))) + (dupDeaths S).card + 3 ≤ N S ∧
-    (N (S.image (precomp (dupLead 3 w))) + (dupDeaths S).card + 3 = N S →
-      ∀ u ∈ S, ¬Triv (precomp (dupLead 3 w) u) →
-        (∀ i : Fin 3, norm u ≠ norm (isoPsi F (.inl i))) →
-      ∀ v ∈ S, ¬Triv (precomp (dupLead 3 w) v) →
-        (∀ i : Fin 3, norm v ≠ norm (isoPsi F (.inl i))) →
-        norm (precomp (dupLead 3 w) v) = norm (precomp (dupLead 3 w) u) → norm v = norm u) := by
+private theorem dupLead_certificate (hF : IsSort F) (hW : ∀ p, IsWire S (fun z => F z p)) :
+    let e := dupLead 3 w
+    let K := Finset.univ.image (fun i : Fin 3 => norm (isoPsi F (.inl i)))
+    let D := dupDeaths S ∪ K
+    (dupDeaths S).card + 3 = D.card ∧
+    (∀ f, norm f ∈ dupDeaths S → Triv (precomp e f)) ∧
+    (∀ k ∈ D, ∃ f ∈ S, ¬Triv f ∧ norm f = k) ∧
+    (∀ f ∈ S, norm f ∈ D → Triv (precomp e f) ∨
+      ∃ h ∈ S, ¬Triv h ∧ norm h ∉ D ∧ norm (precomp e h) = norm (precomp e f)) := by
   let a (i : Fin 3) := isoPsi F (.inl i)
   let b (i : Fin 3) := fun z => F z (pos i (0 : Fin (w+1)).succ)
   let e := dupLead 3 w
@@ -80,6 +80,21 @@ theorem dupLead_rank_loss_rigid (hF : IsSort F) (hW : ∀ p, IsWire S (fun z => 
     refine Or.inr ⟨b i,(hW _).resolve_left (fun hh => nt (atom_triv hh)),nt,?_,?_⟩
     · exact fun hm => (Finset.mem_union.mp hm).elim (fun d => tb i (dead _ d)) (sep i)
     · rw [← eq]; exact cmp_congr e h
+  exact ⟨hc,dead,present,killed⟩
+
+/-- Outside the three leading ranks, surviving classes cannot merge at equality. -/
+theorem dupLead_rank_loss_rigid (hF : IsSort F) (hW : ∀ p, IsWire S (fun z => F z p)) :
+    N (S.image (precomp (dupLead 3 w))) + (dupDeaths S).card + 3 ≤ N S ∧
+    (N (S.image (precomp (dupLead 3 w))) + (dupDeaths S).card + 3 = N S →
+      ∀ u ∈ S, ¬Triv (precomp (dupLead 3 w) u) →
+        (∀ i : Fin 3, norm u ≠ norm (isoPsi F (.inl i))) →
+      ∀ v ∈ S, ¬Triv (precomp (dupLead 3 w) v) →
+        (∀ i : Fin 3, norm v ≠ norm (isoPsi F (.inl i))) →
+        norm (precomp (dupLead 3 w) v) = norm (precomp (dupLead 3 w) u) → norm v = norm u) := by
+  let a (i : Fin 3) := isoPsi F (.inl i)
+  let e := dupLead 3 w
+  let K := Finset.univ.image (fun i => norm (a i))
+  obtain ⟨hc,dead,present,killed⟩ := dupLead_certificate hF hW
   constructor
   · rw [Nat.add_assoc,hc]
     exact drop_set e (dupLead_atom 3 w) _ present killed
@@ -119,5 +134,65 @@ theorem ExactMaskP.dupDeaths_le_three_of_collision (h : ExactMaskP w S) (hF : Is
   obtain ⟨hl,hr⟩ := dupLead_rank_loss_rigid hF hW
   by_contra hx
   exact hne (hr (by omega) u hu htu hnu v hv (fun ht => htu ((triv_congr he).mp ht)) hnv he)
+
+/-- Any collection of surviving non-leading wires shares the same four units
+of loss with all trivialized classes. Count images once even for many-way mergers. -/
+theorem ExactMaskP.dup_collision_budget (h : ExactMaskP w S) (hF : IsSort F)
+    (hS : SL S) (hW : ∀ p, IsWire S (fun z => F z p))
+    (T : Finset (BF (3 * (w+2)))) (hT : T ⊆ S)
+    (ht : ∀ f ∈ T, ¬Triv (precomp (dupLead 3 w) f))
+    (hn : ∀ f ∈ T, ∀ i : Fin 3, norm f ≠ norm (isoPsi F (.inl i))) :
+    (dupDeaths S).card + (T.image norm).card ≤
+      4 + ((T.image (precomp (dupLead 3 w))).image norm).card := by
+  let e := dupLead 3 w
+  let K := Finset.univ.image (fun i : Fin 3 => norm (isoPsi F (.inl i)))
+  let D := dupDeaths S ∪ K
+  let A := (S.image norm).filter (fun f => ¬Triv f)
+  let B := ((S.image (precomp e)).image norm).filter (fun f => ¬Triv f)
+  let U := T.image norm
+  let V := (T.image (precomp e)).image norm
+  let r := fun f => norm (precomp e f)
+  obtain ⟨hc,dead,present,killed⟩ := dupLead_certificate hF hW
+  have memA (f) (hf : f ∈ S) (nt : ¬Triv f) : norm f ∈ A :=
+    Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ hf, fun t => nt (triv_norm.mp t)⟩
+  have da : D ⊆ A := by
+    intro k hk
+    obtain ⟨f,hf,nt,rfl⟩ := present k hk
+    exact memA f hf nt
+  have ua : U ⊆ A \ D := by
+    intro k hk
+    obtain ⟨f,hf,rfl⟩ := Finset.mem_image.mp hk
+    refine Finset.mem_sdiff.mpr ⟨memA f (hT hf) (fun t => ht f hf (triv_cmp e (dupLead_atom 3 w) t)),?_⟩
+    intro hd
+    rcases Finset.mem_union.mp hd with d | d
+    · exact ht f hf (dead f d)
+    obtain ⟨i,_,hi⟩ := Finset.mem_image.mp d
+    exact hn f hf i hi.symm
+  have cover (f) (hf : f ∈ S) (nt : ¬Triv f) (out : norm f ∉ D) :
+      r f ∈ ((A \ D) \ U).image r ∪ V := by
+    by_cases hu : norm f ∈ U
+    · obtain ⟨g,hg,he⟩ := Finset.mem_image.mp hu
+      exact Finset.mem_union_right _ (Finset.mem_image.mpr
+        ⟨_,Finset.mem_image_of_mem (precomp e) hg,cmp_congr e he⟩)
+    exact Finset.mem_union_left _ (Finset.mem_image.mpr
+      ⟨norm f,Finset.mem_sdiff.mpr ⟨Finset.mem_sdiff.mpr ⟨memA f hf nt,out⟩,hu⟩,norm_cmp_norm e f⟩)
+  have sub : B ⊆ ((A \ D) \ U).image r ∪ V := by
+    intro z hz
+    simp only [B, Finset.mem_filter, Finset.mem_image] at hz
+    obtain ⟨⟨_,⟨f,hf,rfl⟩,rfl⟩,nt⟩ := hz
+    by_cases hd : norm f ∈ D
+    · rcases killed f hf hd with t | ⟨g,hg,t,out,he⟩
+      · exact False.elim (nt (triv_norm.mpr t))
+      rw [← he]
+      exact cover g hg t out
+    exact cover f hf (fun t => nt (triv_norm.mpr (triv_cmp e (dupLead_atom 3 w) t))) hd
+  have bound := (Finset.card_le_card sub).trans (Finset.card_union_le _ _)
+  have img : (((A \ D) \ U).image r).card ≤ ((A \ D) \ U).card := Finset.card_image_le
+  have c1 := Finset.card_sdiff_add_card_eq_card da
+  have c2 := Finset.card_sdiff_add_card_eq_card ua
+  have loss : A.card ≤ B.card + 7 := h.dupLead_loss hF hS hW
+  change (dupDeaths S).card + 3 = D.card at hc
+  change (dupDeaths S).card + U.card ≤ 4 + V.card
+  omega
 
 end SortVsCheck
