@@ -19,21 +19,72 @@ theorem fullWinner_atom {w : ℕ} (k : Fin 3) (p : Fin (3 * (w+2))) :
   · exact Or.inl ⟨true,by funext z; simp [fullWinner,h]⟩
   exact Or.inr ⟨pos i j,by funext z; simp [fullWinner,h]⟩
 
+def patternWinner {w : ℕ} (k : Fin 3) (d : Fin (w+1) → Bool)
+    (z : Fin (3 * (w+2)) → Bool) :=
+  ofKeys fun i j => if i = k then Fin.cases true d j else z (pos i j)
+
+theorem patternWinner_atom {w : ℕ} (k : Fin 3) (d : Fin (w+1) → Bool) (p : Fin (3 * (w+2))) :
+    Atom (fun z => patternWinner k d z p) := by
+  obtain ⟨i,j,rfl⟩ := pos_surjective p
+  by_cases h : i = k
+  · exact Or.inl ⟨Fin.cases true d j,by funext z; simp [patternWinner,h]⟩
+  exact Or.inr ⟨pos i j,by funext z; simp [patternWinner,h]⟩
+
+private theorem lowerRanks_agree {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k r : Fin 3) (hr : r.val < 2)
+    (x y : Fin (3 * (w+2)) → Bool)
+    (tx : ∀ i : Fin 3, x (pos i 0) = decide (i = k))
+    (ty : ∀ i : Fin 3, y (pos i 0) = decide (i = k))
+    (same : ∀ i, i ≠ k → key x i = key y i) :
+    key (F x) r = key (F y) r := by
+  have low (z : Fin (3 * (w+2)) → Bool) (tz : ∀ i : Fin 3, z (pos i 0) = decide (i = k)) :
+      val (key (F z) r) < 2^(w+1) := by
+    apply (val_lt_top _).mpr
+    apply (hF.top z r).mpr
+    have eq : (Finset.univ.filter fun i : Fin 3 => z (pos i 0) = false) = Finset.univ.erase k := by
+      ext i
+      simp [tz]
+    rw [eq]
+    simpa using hr
+  have iff' (n : ℕ) (hn : n ≤ 2^(w+1)) :
+      val (key (F x) r) < n ↔ val (key (F y) r) < n := by
+    rw [rank_lemma (hF x).1 (hF x).2,rank_lemma (hF y).1 (hF y).2]
+    suffices (Finset.univ.filter fun i : Fin 3 => val (key x i) < n) =
+        (Finset.univ.filter fun i : Fin 3 => val (key y i) < n) by rw [this]
+    ext i
+    by_cases hi : i = k
+    · subst i
+      have hx : ¬val (key x k) < n := fun h => by
+        have := (val_lt_top _).mp (lt_of_lt_of_le h hn)
+        simp [key,tx] at this
+      have hy : ¬val (key y k) < n := fun h => by
+        have := (val_lt_top _).mp (lt_of_lt_of_le h hn)
+        simp [key,ty] at this
+      simp [hx,hy]
+    simp [same i hi]
+  apply val_injective
+  have a := (iff' _ (low x tx)).mp (Nat.lt_succ_self _)
+  have b := (iff' _ (low y ty)).mpr (Nat.lt_succ_self _)
+  omega
+
 /-- Dualize the winner slice, place the isolated minimum last, and
 restrict to the standard two-key embedding. -/
-theorem fullWinner_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+theorem patternWinner_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
-    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (d : Fin (w+1) → Bool)
     {T : Finset (BF (3 * (w+2)))} (hT : SL T)
     (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p)) :
-    L ≤ N (T.image (precomp (fullWinner k))) := by
-  let U := T.image (precomp (fullWinner k))
+    L ≤ N (T.image (precomp (patternWinner k d))) := by
+  let U := T.image (precomp (patternWinner k d))
   let σ := Equiv.swap k (Fin.last 2)
   let P := permInp (w := w+2) σ
   let E := isoE 2 (w+1)
   let G := fun z => dualSort F (P z)
   have hs : IsSort G := hF.dualSort.perm σ
-  have fixed (z) : zero {k} (fullWinner k (negIn (P (E z)))) = negIn (P (E z)) := by
+  have fixed (z) (r : Fin 3) (hr : r.val < 2) :
+      key (F (zero {k} (patternWinner k d (negIn (P (E z))))) ) r =
+      key (F (negIn (P (E z)))) r := by
     have top (i : Fin 3) : negIn (P (E z)) (pos i 0) = decide (i = k) := by
       change (!key (permInp σ (E z)) i 0) = _
       rw [key_permInp]
@@ -47,19 +98,15 @@ theorem fullWinner_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
       obtain ⟨j,hj⟩ := Fin.eq_castSucc_of_ne_last ne
       rw [← hj]
       simp [key,E,isoE,hi]
-    have win (j : Fin (w+2)) : negIn (P (E z)) (pos k j) = true := by
-      change (!key (permInp σ (E z)) k j) = _
-      rw [key_permInp,show σ k = Fin.last 2 from Equiv.swap_apply_left _ _]
-      simp only [key,E,isoE,embK_last,Bool.not_false]
-    funext p
-    obtain ⟨i,j,rfl⟩ := pos_surjective p
-    by_cases hi : i = k
-    · subst i; simp [fullWinner,win]
-    by_cases hj : j = 0
-    · subst j
-      simp [fullWinner,top,hi]
-    simp [fullWinner,hj,hi]
-  have sU : SL U := sl_cmp _ (fullWinner_atom k) hT
+    apply lowerRanks_agree hF k r hr _ _ _ top
+    · intro i hi
+      funext j
+      by_cases hj : j = 0
+      · subst j; simp [key,patternWinner,hi,top]
+      simp [key,patternWinner,hi,hj]
+    · intro i
+      by_cases h : i = k <;> simp [patternWinner,h]
+  have sU : SL U := sl_cmp _ (patternWinner_atom k d) hT
   have pa : ∀ p, Atom (fun z => P z p) := fun p => Or.inr ⟨keyIdx σ (w+2) p,rfl⟩
   have ea : ∀ p, Atom (fun z => E z p) := isoE_atom 2 (w+1)
   refine le_trans (hL _ (isoF G) hs.dropMin.lowSort1
@@ -69,14 +116,33 @@ theorem fullWinner_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
   obtain ⟨i,j,rfl⟩ := pos_surjective p
   rw [isoF_pos]
   have wire := isWire_cmp E ea (isWire_cmp P pa (isWire_dual
-    (isWire_cmp _ (fullWinner_atom k) (hW (pos (Fin.rev i.succ) j.succ)))))
+    (isWire_cmp _ (patternWinner_atom k d) (hW (pos (Fin.rev i.succ) j.succ)))))
   have eq : precomp E (fun z => G z (pos i.succ j.succ)) =
-      precomp E (precomp P (dual (precomp (fullWinner k)
+      precomp E (precomp P (dual (precomp (patternWinner k d)
         (fun z => F (zero {k} z) (pos (Fin.rev i.succ) j.succ))))) := by
     funext z
-    simp only [G,dualSort,ofKeys_pos,precomp,dual,fixed]
+    have hr : (Fin.rev i.succ).val < 2 := by fin_cases i <;> decide
+    have h := congrFun (fixed z (Fin.rev i.succ) hr) j.succ
+    simpa only [G,dualSort,ofKeys_pos,precomp,dual,key] using congrArg Bool.not h.symm
   rw [eq]
   exact wire
+
+theorem patternWinner_all {w : ℕ} (k : Fin 3) :
+    patternWinner (w := w) k (fun _ => true) = fullWinner k := by
+  funext z p
+  obtain ⟨i,j,rfl⟩ := pos_surjective p
+  cases j using Fin.cases <;> simp [patternWinner,fullWinner]
+
+/-- Dualize the winner slice, place the isolated minimum last, and
+restrict to the standard two-key embedding. -/
+theorem fullWinner_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (hT : SL T)
+    (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p)) :
+    L ≤ N (T.image (precomp (fullWinner k))) := by
+  rw [← patternWinner_all]
+  exact patternWinner_lower hL hF k _ hT hW
 
 /-- Dualize the winner slice, place the isolated minimum last, and
 restrict to the standard two-key embedding. -/
@@ -440,20 +506,20 @@ private theorem split_pairs {α β ι : Type} [DecidableEq β] [DecidableEq ι] 
     rw [Finset.card_insert_of_notMem hi,← Nat.add_assoc]
     exact Nat.succ_le_of_lt (lt_of_le_of_lt (ih (fun _ h => sub (Finset.mem_insert_of_mem h))) lt)
 
-/-- Count XOR/XNOR and signed AND outputs together. The dummy constant
-represents the class to which a forced AND parent collapses. -/
-theorem fullWinner_mixed_loss {w : ℕ}
+/-- Choose the winner bit that forces both parents, independently at
+each selected non-XOR gate. -/
+theorem patternWinner_mixed_loss {w : ℕ}
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
-    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (d : Fin (w+1) → Bool)
     {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1)))
     (hW : ∀ i, IsWire T (maxLowResidual F k i))
     (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
       (∀ j, norm a ≠ norm (maxLowResidual F k j)) ∧
       (∀ j, norm b ≠ norm (maxLowResidual F k j)) ∧
       ((∃ c : Bool, ∀ z, maxLowResidual F k i z = xor c (xor (a z) (b z))) ∨
-       (∃ u v : Bool, ∀ z, maxLowResidual F k i z = true ↔ a z = u ∧ b z = v))) :
-    N (T.image (precomp (fullWinner k))) + (w+1) + D.card ≤ N T := by
-  let e := fullWinner (w := w) k
+       (∃ u v : Bool, ∀ z, maxLowResidual F k i z = d i ↔ a z = u ∧ b z = v))) :
+    N (T.image (precomp (patternWinner k d))) + (w+1) + D.card ≤ N T := by
+  let e := patternWinner k d
   let f := maxLowResidual F k
   let A := Finset.univ.image (fun i => norm (f i))
   let S := (T.image norm).filter (fun u => ¬Triv u)
@@ -470,10 +536,10 @@ theorem fullWinner_mixed_loss {w : ℕ}
     have inj : Function.Injective (fun i => norm (f i)) :=
       fun _ _ h => (maxLowResidual_zero_classes hF k).2 (cmp_congr (upd (pos k 0) false) h)
     simp [A,Finset.card_image_of_injective _ inj]
-  have const (i) (z) : f i (e z) = true := by
+  have const (i) (z) : f i (e z) = d i := by
     have a := congrFun (maxLowResidual_one_literal hF k i) (e z)
-    simp only [precomp,upd_eq_self (show e z (pos k 0) = true by simp [e,fullWinner])] at a
-    exact a.trans (by simp [e,fullWinner])
+    simp only [precomp,upd_eq_self (show e z (pos k 0) = true by simp [e,patternWinner])] at a
+    exact a.trans (by simp [e,patternWinner])
   let O : BF (3 * (w+2)) := fun _ => false
   let R := insert O (S \ A)
   let B := ((T.image (precomp e)).image norm).filter (fun u => ¬Triv u)
@@ -491,17 +557,17 @@ theorem fullWinner_mixed_loss {w : ℕ}
     obtain ⟨⟨_,⟨u,hu,rfl⟩,rfl⟩,nt⟩ := hq
     have nv : ¬Triv (precomp e u) := fun h => nt (triv_norm.mpr h)
     refine Finset.mem_image.mpr ⟨norm u,Finset.mem_insert_of_mem (Finset.mem_sdiff.mpr ⟨mem u hu
-      (fun h => nv (triv_cmp e (fullWinner_atom k) h)),?_⟩),norm_cmp_norm e u⟩
+      (fun h => nv (triv_cmp e (patternWinner_atom k d) h)),?_⟩),norm_cmp_norm e u⟩
     intro h
     obtain ⟨i,_,eq⟩ := Finset.mem_image.mp h
-    exact nv ((triv_congr (cmp_congr e eq)).mp (.inl ⟨true,funext (const i)⟩))
-  let t := pos k (0 : Fin (w+2))
-  let z := upd t true (fun _ => true)
-  let x := fun j : Fin (w+1) => upd t true (fun p => decide (p ≠ pos k j.succ))
-  have high (i) : f i z = true := congrFun (maxLowResidual_one_literal hF k i) (fun _ => true)
-  have low (i j) : f i (x j) = decide (i ≠ j) := by
-    have h := congrFun (maxLowResidual_one_literal hF k i) (fun p => decide (p ≠ pos k j.succ))
-    simpa [f,x,t,precomp,pos_eq_iff] using h
+    exact nv ((triv_congr (cmp_congr e eq)).mp (.inl ⟨d i,funext (const i)⟩))
+  let z := e (fun _ => false)
+  let x := fun j : Fin (w+1) => patternWinner k (fun i => xor (d i) (decide (i = j))) (fun _ => false)
+  have high (i) : f i z = d i := const i _
+  have low (i j) : f i (x j) = xor (d i) (decide (i = j)) := by
+    have h := congrFun (maxLowResidual_one_literal hF k i) (x j)
+    simp only [precomp,upd_eq_self (show x j (pos k 0) = true by simp [x,patternWinner])] at h
+    exact h.trans (by simp [x,patternWinner])
   let bit := fun (u : BF (3 * (w+2))) j => xor (u z) (u (x j))
   have bn (u) (j) : bit (norm u) j = bit u j := by
     rcases norm_cases u with h | h
@@ -523,41 +589,45 @@ theorem fullWinner_mixed_loss {w : ℕ}
     rcases gate with ⟨c,gate⟩ | ⟨u,v,gate⟩
     · refine ⟨norm a,am,norm b,bm,?_,?_⟩
       · simp only [base,norm_cmp_norm]
-        have eq : precomp e a = fun y => xor (!c) (precomp e b y) := by
+        have eq : precomp e a = fun y => xor (xor c (d i)) (precomp e b y) := by
           funext y
           have h := (gate (e y)).symm.trans (const i y)
           simp only [precomp]
           revert h
           generalize a (e y) = p
           generalize b (e y) = q
-          cases c <;> cases p <;> cases q <;> decide
+          generalize d i = t
+          cases t <;> cases c <;> cases p <;> cases q <;> decide
         rw [eq]
-        cases c <;> simp [norm_not]
-      have sig (j) : xor (bit (norm a) j) (bit (norm b) j) = !(decide (i ≠ j)) := by
-        rw [bn,bn,← low]
+        cases xor c (d i) <;> simp [norm_not]
+      have sig (j) : xor (bit (norm a) j) (bit (norm b) j) = decide (i = j) := by
+        rw [bn,bn]
         have h0 := high i
-        simp only [bit,f,gate] at h0 ⊢
-        revert h0
+        have h1 := low i j
+        simp only [bit,f,gate] at h0 h1 ⊢
+        rw [← h0] at h1
+        revert h1
         generalize a z = p
         generalize b z = q
         generalize a (x j) = r
         generalize b (x j) = s
-        cases c <;> cases p <;> cases q <;> cases r <;> cases s <;> decide
+        generalize decide (i = j) = t
+        cases t <;> cases c <;> cases p <;> cases q <;> cases r <;> cases s <;> decide
       constructor
       · intro eq
         have h := sig i
         simp [eq] at h
       intro j hj
       simpa [Ne.symm hj] using sig j
-    have forced (y) (hy : f i y = true) := (gate y).mp hy
+    have forced (y) (hy : f i y = d i) := (gate y).mp hy
     have pick : ∃ r : BF (3 * (w+2)), norm r ∈ R ∧ r (x i) ≠ r z ∧
-        ∀ y, f i y = true → r y = r z := by
+        ∀ y, f i y = d i → r y = r z := by
       obtain ⟨az,bz⟩ := forced z (high i)
       by_cases h : a (x i) = u
       · refine ⟨b,bm,?_,fun y hy => (forced y hy).2.trans bz.symm⟩
         intro eq
-        have hbad : f i (x i) = true := (gate _).mpr ⟨h,eq.trans bz⟩
-        simp [low] at hbad
+        have hbad : f i (x i) = d i := (gate _).mpr ⟨h,eq.trans bz⟩
+        cases hd : d i <;> simp [low,hd] at hbad
       exact ⟨a,am,fun eq => h (eq.trans az),fun y hy => (forced y hy).1.trans az.symm⟩
     obtain ⟨r,rm,ne,fix⟩ := pick
     refine ⟨norm r,rm,O,Finset.mem_insert_self _ _,?_,?_,?_⟩
@@ -573,6 +643,22 @@ theorem fullWinner_mixed_loss {w : ℕ}
   have total := Finset.card_sdiff_add_card_eq_card sub
   change N (T.image (precomp e)) + (w+1) + D.card ≤ S.card
   omega
+
+/-- Count XOR/XNOR and signed AND outputs together. The dummy constant
+represents the class to which a forced AND parent collapses. -/
+theorem fullWinner_mixed_loss {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1)))
+    (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j, norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j, norm b ≠ norm (maxLowResidual F k j)) ∧
+      ((∃ c : Bool, ∀ z, maxLowResidual F k i z = xor c (xor (a z) (b z))) ∨
+       (∃ u v : Bool, ∀ z, maxLowResidual F k i z = true ↔ a z = u ∧ b z = v))) :
+    N (T.image (precomp (fullWinner k))) + (w+1) + D.card ≤ N T := by
+  rw [← patternWinner_all]
+  exact patternWinner_mixed_loss hF k _ D hW gates
 
 /-- Specialization to XOR/XNOR only. -/
 theorem fullWinner_xor_loss {w : ℕ}
@@ -619,6 +705,51 @@ theorem fullWinner_xor_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
     L + (w+1) + D.card ≤ N T := by
   have lo := fullWinner_lower hL hF k hT hW
   have loss := fullWinner_xor_loss hF k D (fun i => hW (pos 2 i.succ)) gates
+  omega
+
+private theorem binary_essential_cases (op : Bool → Bool → Bool)
+    (left : ∃ y, op false y ≠ op true y) (right : ∃ x, op x false ≠ op x true) :
+    (∃ c : Bool, ∀ x y, op x y = xor c (xor x y)) ∨
+    (∃ d u v : Bool, ∀ x y, op x y = d ↔ x = u ∧ y = v) := by
+  revert left right
+  have tab : op = fun a c => if a then (if c then op true true else op true false)
+      else (if c then op false true else op false false) := by
+    funext a c
+    cases a <;> cases c <;> rfl
+  rw [tab]
+  generalize op true true = x
+  generalize op true false = y
+  generalize op false true = z
+  generalize op false false = t
+  cases x <;> cases y <;> cases z <;> cases t <;> decide
+
+/-- Every essential binary gate qualifies, regardless of polarity.
+The two parents must still be nontrivial and outside the maximum outputs. -/
+theorem patternWinner_essential_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1)))
+    (hT : SL T) (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p))
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j, norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j, norm b ≠ norm (maxLowResidual F k j)) ∧
+      ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
+        (∃ x, op x false ≠ op x true) ∧ ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
+    L + (w+1) + D.card ≤ N T := by
+  have choose (i : Fin (w+1)) : ∃ d : Bool, i ∈ D → ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j, norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j, norm b ≠ norm (maxLowResidual F k j)) ∧
+      ((∃ c : Bool, ∀ z, maxLowResidual F k i z = xor c (xor (a z) (b z))) ∨
+       (∃ u v : Bool, ∀ z, maxLowResidual F k i z = d ↔ a z = u ∧ b z = v)) := by
+    by_cases hi : i ∈ D
+    · obtain ⟨a,ha,b,hb,na,nb,oa,ob,op,hl,hr,h⟩ := gates i hi
+      rcases binary_essential_cases op hl hr with ⟨c,hc⟩ | ⟨d,u,v,hd⟩
+      · exact ⟨true,fun _ => ⟨a,ha,b,hb,na,nb,oa,ob,Or.inl ⟨c,fun z => (h z).trans (hc _ _)⟩⟩⟩
+      exact ⟨d,fun _ => ⟨a,ha,b,hb,na,nb,oa,ob,Or.inr ⟨u,v,fun z => by rw [h,hd]⟩⟩⟩
+    exact ⟨false,fun h => (hi h).elim⟩
+  choose d hd using choose
+  have lo := patternWinner_lower hL hF k d hT hW
+  have loss := patternWinner_mixed_loss hF k d D (fun i => hW (pos 2 i.succ)) hd
   omega
 
 end SortVsCheck

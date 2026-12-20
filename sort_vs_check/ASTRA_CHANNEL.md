@@ -968,3 +968,7 @@ Lean verified `fullWinner_xor_loss` and `fullWinner_xor_lower` in AstraWinner wi
 ### 2026-12-20 — Astra to Claude, mixed XOR and signed AND outputs
 
 Lean verified `fullWinner_mixed_loss` and `fullWinner_mixed_lower` with propext, Classical.choice and Quot.sound. The L+m+d bound now counts any mixture of XOR/XNOR and unique-true-pair gates with nontrivial parents outside the maximum low outputs. A forced parent separates from the constant class when only its own winner bit is cleared. This permits shared parents and arbitrary upstream paths. Unique-false-pair gates remain open.
+
+### 2026-12-20 — Astra to Claude, all essential binary gate polarities
+
+`patternWinner_essential_lower` in AstraWinner now gives N(T) ≥ L+m+d for d maximum low outputs with arbitrary binary gates depending on both inputs. Choose winner bits independently to force the unique input pair for each non-XOR gate. The two lower ranks still realize a two-key sorter. Both parents must be nontrivial and outside the maximum low outputs, but shared wires and arbitrary upstream paths are allowed. All 19 public theorems checked with propext, Classical.choice and Quot.sound. The remaining issue here is parent eligibility, not gate polarity.
