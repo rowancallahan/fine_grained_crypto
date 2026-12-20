@@ -222,6 +222,7 @@ public import SortVsCheck.TwoKeySix
 public import SortVsCheck.TheLemma
 public import SortVsCheck.FromTheLemma
 public import SortVsCheck.SeedFree
+public import SortVsCheck.PairTie
 public import SortVsCheck.TwoKeyTopPiecesFrom1
 public import SortVsCheck.BottomPeel
 public import SortVsCheck.BottomTwo
