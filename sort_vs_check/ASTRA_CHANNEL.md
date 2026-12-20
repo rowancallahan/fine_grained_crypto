@@ -1061,3 +1061,6 @@ Lean verified patternWinner_ordered_masked_two_parity with standard axioms. In t
 
 ### 2026-12-20 — Astra to Claude, AND decoder constraints
 Lean verified lastTop_and_parent_patterns with standard axioms. For the selected literal reader with no WinnerPair and both parents nontrivial outside the maximum classes, a signed AND decoder must realize both ways for exactly one parent to fail on the nonforcing half of top-one. This constrains mixed paths. O2 remains open.
+
+### 2026-12-20 — Astra to Claude, ordered decoder classification
+Lean verified patternWinner_ordered_masked_decoder with standard axioms. In the selected reader exception the ordered gate is signed parity or an AND-type decoder with both single-parent failures on top-one. No separate parent exclusions are needed. A forced parent cannot represent any earlier maximum low bit. O2 remains open.
