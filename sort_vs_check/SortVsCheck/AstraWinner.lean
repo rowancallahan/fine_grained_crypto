@@ -877,6 +877,131 @@ theorem twoKey_shared_parent_lower {w : ℕ} {S : Finset (BF (2*(w+3)))}
     twoKey_shared_parent_ignore_unique hW ne hg nt hi th gate pass fixed th' gate' pass' fixed' he hp hq)
   omega
 
+private theorem first_dep_prefix {m : ℕ} {T : Finset (BF m)} (hs : SL T) (t : Fin m)
+    (hex : ∃ f ∈ T, ¬Triv f ∧ ¬IndepOf t f) :
+    ∃ A ⊆ T, SL A ∧ (∀ f ∈ A, ¬Triv f → IndepOf t f) ∧
+      ∃ g ∈ T, ¬Triv g ∧ ¬IndepOf t g ∧
+        (Triv (precomp (upd t false) g) ∨ ∃ h ∈ A, ¬Triv h ∧ IndepOf t h ∧
+          norm (precomp (upd t false) h) = norm (precomp (upd t false) g)) := by
+  induction hs with
+  | empty => simp at hex
+  | @step S op u v hs hu hv ih =>
+    by_cases e : ∃ f ∈ S, ¬Triv f ∧ ¬IndepOf t f
+    · obtain ⟨A,sub,sl,all,g,hg,rest⟩ := ih e
+      exact ⟨A,sub.trans (Finset.subset_insert _ _),sl,all,g,Finset.mem_insert_of_mem hg,rest⟩
+    obtain ⟨g,hg,nt,dep,r,hr,kill⟩ :=
+      first_bad (.step op u v hs hu hv) (IndepOf t) (fun _ _ _ => rfl) indepOf_op hex
+    have er : r = t := by
+      by_contra n
+      exact hr fun z c => upd_ne n c z
+    subst r
+    push Not at e
+    refine ⟨S,Finset.subset_insert _ _,hs,e,g,hg,nt,dep,?_⟩
+    rcases kill false with h | ⟨h,hh,ht,hi,eq⟩
+    · exact Or.inl h
+    have gn : g ∉ S := fun h => dep (e g h nt)
+    have ge := (Finset.mem_insert.mp hg).resolve_right gn
+    refine Or.inr ⟨h,(Finset.mem_insert.mp hh).resolve_left ?_,ht,hi,eq⟩
+    intro he
+    exact dep ((he.trans ge.symm) ▸ hi)
+
+/-- Under one-class loss, a surviving mask class has an independent derivation. -/
+theorem tight_mask_prefix {m : ℕ} {T : Finset (BF m)} (hs : SL T) {t : Fin m}
+    {g h : BF m} (hg : g ∈ T) (nt : ¬Triv g) (dep : ¬IndepOf t g)
+    (hw : IsWire T h) (hi : IndepOf t h) {op : Bool → Bool → Bool}
+    (gate : g = fun x => op (x t) (h x))
+    (live : ¬Triv (precomp (upd t false) g))
+    (tight : N (T.image (precomp (upd t false))) + 1 = N T) :
+    ∃ A ⊆ T, SL A ∧ (∀ f ∈ A, ¬Triv f → IndepOf t f) ∧
+      norm (precomp (upd t false) g) ∈ A.image norm := by
+  obtain ⟨A,sub,sl,all,u,hu,ut,ud,uk⟩ := first_dep_prefix hs t ⟨g,hg,nt,dep⟩
+  have eq : norm g = norm u := by
+    by_contra ne
+    have kill : Mask.TwoKill t false T := by
+      refine ⟨g,hg,u,hu,nt,ut,ne,?_⟩
+      intro f hf
+      have safe (w) (wi : IndepOf t w) : norm w ≠ norm g ∧ norm w ≠ norm u :=
+        ⟨fun e => dep (Mask.indepOf_congr e wi),fun e => ud (Mask.indepOf_congr e wi)⟩
+      rcases hf with rfl | rfl
+      · rcases Mask.kill_g false hw hi gate with ht | ⟨w,wm,wt,wi,we⟩
+        · exact Or.inl ht
+        exact Or.inr ⟨w,wm,wt,(safe w wi).1,(safe w wi).2,we⟩
+      · rcases uk with ht | ⟨w,wm,wt,wi,we⟩
+        · exact Or.inl ht
+        exact Or.inr ⟨w,sub wm,wt,(safe w wi).1,(safe w wi).2,we⟩
+    have := kill.drop
+    omega
+  have e := cmp_congr (upd t false) eq
+  refine ⟨A,sub,sl,all,?_⟩
+  rcases uk with ht | ⟨w,wm,_,wi,we⟩
+  · exact absurd ((triv_congr e).2 ht) live
+  have ew : precomp (upd t false) w = w := funext fun z => wi z false
+  rw [ew] at we
+  exact Finset.mem_image.mpr ⟨w,wm,we.trans e.symm⟩
+theorem twoKey_shared_independent_lower {w : ℕ} {S : Finset (BF (2*(w+3)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (w+3) z p))
+    {i k : Fin 2} (ne : i ≠ k) {g h : BF (2*(w+3))}
+    (hg : g ∈ S.image (precomp (upd (pos i 0) false))) (nt : ¬Triv g)
+    (hi : IndepOf (pos k 0) h)
+    (th : ∀ f ∈ S.image (precomp (upd (pos i 0) false)), ¬Triv f → Mask.Thru (pos k 0) g f)
+    {op : Bool → Bool → Bool} (gate : g = fun x => op (x (pos k 0)) (h x))
+    (pass : op false = id ∨ op false = not) (fixed : op true false = op true true)
+    {g' h' : BF (2*(w+3))}
+    (th' : ∀ f ∈ S.image (precomp (upd (pos k 0) false)), ¬Triv f → Mask.Thru (pos i 0) g' f)
+    {op' : Bool → Bool → Bool} (gate' : g' = fun x => op' (x (pos i 0)) (h' x))
+    (pass' : op' false = id ∨ op' false = not) (fixed' : op' true false = op' true true)
+    (he : norm (precomp (emb0 (w+2)) h) = norm (precomp (emb0 (w+2)) h'))
+    (hw : IsWire (S.image (precomp (upd (pos i 0) false))) h)
+    (dep : ¬IndepOf (pos k 0) g)
+    (sl : SL (S.image (precomp (upd (pos i 0) false))))
+    (tight : N ((S.image (precomp (upd (pos i 0) false))).image
+      (precomp (upd (pos k 0) false))) + 1 = N (S.image (precomp (upd (pos i 0) false)))) :
+    ∃ A ⊆ S.image (precomp (upd (pos i 0) false)), SL A ∧
+      (∀ f ∈ A, ¬Triv f → IndepOf (pos k 0) f) ∧ 2*(w+2)-2 ≤ N A := by
+  let e := emb0 (w+2)
+  let u := upd (pos k 0 : Fin (2*(w+3))) false
+  have eq : norm (precomp e (precomp u g)) = norm (precomp e h) := by
+    have a : precomp e (precomp u g) = fun z => op false (h (e z)) := by
+      funext z
+      have ez : u (e z) = e z := upd_eq_self (by simp [e])
+      simp only [precomp,gate,ez,e,emb0_zero]
+    rw [a]
+    rcases pass with p | p
+    · rw [p]; rfl
+    · rw [p]; exact norm_not _
+  have live : ¬Triv (precomp u g) := fun ht =>
+    twoKey_parent_nontriv hW ne hg nt hi th gate pass fixed
+      ((triv_congr eq).mp (triv_cmp e (emb0_atom _) ht))
+  obtain ⟨A,sub,sa,all,mem⟩ := tight_mask_prefix sl hg nt dep hw hi gate live tight
+  refine ⟨A,sub,sa,all,?_⟩
+  obtain ⟨f,hf,ef⟩ := Finset.mem_image.mp mem
+  have hu : norm (precomp e h) ∈ (A.image (precomp e)).image norm :=
+    Finset.mem_image.mpr ⟨_,Finset.mem_image_of_mem _ hf,(cmp_congr e ef).trans eq⟩
+  exact (twoKey_shared_parent_lower hW ne hg nt hi th gate pass fixed th' gate' pass' fixed' he
+    (sl_cmp e (emb0_atom _) sa) hu).trans (N_cmp_le e (emb0_atom _) A)
+
+theorem independent_add_dependent {m : ℕ} {T A : Finset (BF m)} (sub : A ⊆ T)
+    {t : Fin m} (all : ∀ f ∈ A, ¬Triv f → IndepOf t f) :
+    N A + ((T.image norm).filter fun f => ¬Triv f ∧ ¬IndepOf t f).card ≤ N T := by
+  let I := (A.image norm).filter fun f => ¬Triv f
+  let D := (T.image norm).filter fun f => ¬Triv f ∧ ¬IndepOf t f
+  have dis : Disjoint I D := by
+    apply Finset.disjoint_left.mpr
+    intro f fi fd
+    obtain ⟨fm,nt⟩ := Finset.mem_filter.mp fi
+    obtain ⟨u,hu,rfl⟩ := Finset.mem_image.mp fm
+    exact (Finset.mem_filter.mp fd).2.2 ((norm_ignore u).mpr
+      (all u hu (fun ht => nt (triv_norm.mpr ht))))
+  change I.card + D.card ≤ _
+  rw [← Finset.card_union_of_disjoint dis]
+  apply Finset.card_le_card
+  intro f hf
+  rcases Finset.mem_union.mp hf with hi | hd
+  · obtain ⟨fm,nt⟩ := Finset.mem_filter.mp hi
+    exact Finset.mem_filter.mpr ⟨Finset.image_mono norm sub fm,nt⟩
+  obtain ⟨fm,nt,_⟩ := Finset.mem_filter.mp hd
+  exact Finset.mem_filter.mpr ⟨fm,nt⟩
+
 /-- Both keys may share any prefix leaving at least two bits. -/
 def TwoKeyExactTree : (m : ℕ) → Finset (BF (2*m)) → Prop
   | 0, _ => False
