@@ -212,6 +212,7 @@ import SortVsCheck.AstraWinner
 import SortVsCheck.CompareB2Elim
 public import SortVsCheck.CoreO2
 public import SortVsCheck.O2Threshold
+public import SortVsCheck.O2At
 public import SortVsCheck.AstraWinner
 public import SortVsCheck.PairGap
 public import SortVsCheck.TopTie
