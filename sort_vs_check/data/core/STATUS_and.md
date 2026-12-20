@@ -117,3 +117,16 @@ budget (3) but the forcing statement is exactly the missing content.
   - `andTightImpossible_of_forced`: `TightAndPrivateForced w → AndTightImpossible w`. This is conditional.
 - OPEN: `TightAndPrivateForced w` (CoreReuse.lean l.334). Blocker: the cone of partner h reaches every level, so no gate is forced private (O1).
 - Status of `MuxLowerOpen`: still open. It still needs both `AndTightImpossible` and `XorTightImpossible`.
+
+## k8 lead: PAUSED (2026-12-16)
+
+- Where I stopped:
+  - All Lean work is pushed; the build is green at cdb66a1.
+  - Merged the HYPMIN helper branch (NAND hypothesis-minimisation data, partial w=2 searches; no Lean).
+  - No solver runs are active.
+- Open, in order:
+  1. `TightAndPrivateForced w` (CoreReuse.lean l.334). Equivalently, prove `AndTightImpossible w` directly.
+  2. `XorTightImpossible w` (CoreAnd.lean).
+  3. Together, 1 and 2 give `MuxLowerOpen` ⇒ `WidthStep 3 8` ⇒ separation of three keys at all widths.
+- Next step: find a structural reason why the gate g that masks the last top cannot share its partner h with the rest of the family in the tight case (B + 1). The pure counting route is blocked by O1.
+- Fallback route: a B + 3 step for w ≥ W0 plus `L9Small`.
