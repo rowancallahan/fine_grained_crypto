@@ -150,4 +150,5 @@ public import SortVsCheck.NoShareDisjoint
 import SortVsCheck.CmpU2
 public import SortVsCheck.CmpU2
 public import SortVsCheck.CmpB2
+import SortVsCheck.AstraSplit
 public import SortVsCheck.CmpB2Slope3
