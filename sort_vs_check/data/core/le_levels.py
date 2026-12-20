@@ -87,7 +87,10 @@ def levels(fam):
     counted = [sum(1 for f in cls if k in m[f]) for k in range(W)]
     multi = sum(1 for f in cls if len(m[f]) >= 2)
     ov = sum(max(len(m[f]) - 1, 0) for f in cls)
-    return len(cls), tuple(M), tuple(counted), tuple(priv), multi, ov
+    lowc = tuple(sum(1 for f in cls if m[f] and min(m[f]) == k) for k in range(W))
+    highc = tuple(sum(1 for f in cls if m[f] and max(m[f]) == k) for k in range(W))
+    none = sum(1 for f in cls if not m[f])
+    return len(cls), tuple(M), tuple(counted), tuple(priv), multi, ov, lowc, highc, none
 from collections import Counter
 hist = Counter(); t0 = time.time(); nf = 0
 while nf < MAXF and time.time() - t0 < TL:
@@ -104,5 +107,5 @@ while nf < MAXF and time.time() - t0 < TL:
             S.add_clause([ink] + [(-g[k][p] if bit(f, p) else g[k][p]) for p in range(PTS)])
     S.add_clause([-x for x in ins])
 print(f"W={W} s={s} families={nf} time={time.time()-t0:.0f}s")
-print("count  (N, M_k bottom..top, counted per level, private per level, multi, overlap)")
+print("count  (N, M_k bottom..top, counted per level, private per level, multi, overlap, charged-to-lowest-level, charged-to-highest-level, counted-nowhere)")
 for k, v in hist.most_common(): print(v, k)
