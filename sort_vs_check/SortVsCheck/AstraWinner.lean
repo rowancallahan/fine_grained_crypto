@@ -2583,6 +2583,24 @@ theorem patternWinner_masked_chain_loss {w : ℕ}
   change N U + P.card ≤ N T at cap
   omega
 
+/-- An exceptional signed reader transmitting every maximum low bit. -/
+def WinnerReader {w : ℕ}
+    (F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool) (k : Fin 3)
+    (T : Finset (BF (3 * (w+2)))) (j : Fin (w+1)) : Prop :=
+  ∃ r ∈ T, ¬Triv r ∧ (∀ l, Mask.Thru (pos k 0) r (maxLowResidual F k l)) ∧
+    ∃ b : Bool, ∀ z, r z = xor (!b) (xor (z (pos k 0)) (z (pos k j.succ)))
+
+def WinnerLiteralGate {w : ℕ}
+    (F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool) (k : Fin 3)
+    (T : Finset (BF (3 * (w+2)))) (j : Fin (w+1)) : Prop :=
+  ∃ (p : Fin (3 * (w+2))) (u : BF (3 * (w+2))) (c : Bool),
+    IsWire T u ∧ ∀ z, maxLowResidual F k j z = xor c (xor (z p) (u z))
+
+private def MaskGain {w : ℕ}
+    (F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool) (k : Fin 3)
+    (T : Finset (BF (3 * (w+2)))) (D : Finset (Fin (w+1))) (n : ℕ) : Prop :=
+  n = 0 ∨ (n = 1 ∧ 2 ≤ w+1 ∧ Mask.Masked (pos k 0) false T ∧ ∀ j ∈ D, ¬WinnerReader F k T j)
+
 /-- Count a branching parity family together with ordered essential gates.
 The depth of a parity link is independent of the essential gate order. -/
 private theorem patternWinner_chain_combined_extra {w : ℕ}
@@ -2598,13 +2616,14 @@ private theorem patternWinner_chain_combined_extra {w : ℕ}
       ∃ j ∈ P, depth j < depth i ∧ v i = u j)
     (g : ∀ i ∈ P, ∀ z, u i z = xor (xor (c i) (maxLowResidual F k i z)) (v i z))
     (bonus : extra = 0 ∨ (extra = 1 ∧ 0 ∉ D ∧ 0 ∉ P ∧ LeadingOr F k T))
+    (gain : ℕ) (ok : MaskGain F k T D gain)
     (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
       (∀ j ∈ P, norm a ≠ norm (u j)) ∧ (∀ j ∈ P, norm b ≠ norm (u j)) ∧
       (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
       (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
       ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
         (∃ x, op x false ≠ op x true) ∧ ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
-    ∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + P.card + extra ≤ N T := by
+    ∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + P.card + extra + gain ≤ N T := by
   let U := T.filter (fun y => norm y ∉ P.image (fun i => norm (u i)))
   obtain ⟨wires,keep,cap,le⟩ := patternWinner_chain_filter hF k (fun i => hW (pos 2 i.succ)) P depth u c hu v link g
   change N U + P.card ≤ N T at cap
@@ -2621,16 +2640,36 @@ private theorem patternWinner_chain_combined_extra {w : ℕ}
       cases b <;> simp_all only [Bool.or_eq_false_iff,Bool.false_xor,Bool.true_xor,Bool.not_eq_false']
     have same := (fixed x hx).trans (fixed z hz).symm
     rcases norm_eq_cases eq with he | he <;> simp [he,diff] at same
-  obtain ⟨d,loss⟩ := patternWinner_ordered_essential_extra hF k D rank wires extra (by
-    rcases more with h | ⟨h,hd,lead⟩
-    · exact Or.inl h
-    exact Or.inr ⟨h,hd,lead.partner hF⟩) (by
+  have kept : ∀ i ∈ D, ∃ a ∈ U, ∃ b ∈ U, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
+      ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
+        (∃ x, op x false ≠ op x true) ∧ ∀ z, maxLowResidual F k i z = op (a z) (b z) := by
     intro i hi
     obtain ⟨a,ha,b,hb,na,nb,oa,ob,rest⟩ := gates i hi
-    exact ⟨a,keep _ ha oa,b,keep _ hb ob,na,nb,rest⟩)
+    exact ⟨a,keep _ ha oa,b,keep _ hb ob,na,nb,rest⟩
+  have result : ∃ d, N (U.image (precomp (patternWinner k d))) + (w+1) + D.card + extra + gain ≤ N U := by
+    rcases ok with h | ⟨h,hw,hm,no⟩
+    · subst gain
+      exact patternWinner_ordered_essential_extra hF k D rank wires extra (by
+        rcases more with he | ⟨he,hd,lead⟩
+        · exact Or.inl he
+        exact Or.inr ⟨he,hd,lead.partner hF⟩) kept
+    have mask : Mask.Masked (pos k 0) false U :=
+      maxLowResidual_filter_masked_full hF k P depth u c v link g hw (fun i => hW (pos 2 i.succ)) hm
+    subst gain
+    rcases more with he | ⟨he,hd,lead⟩
+    · rcases patternWinner_ordered_masked_selected_xor hw hF k D rank wires mask kept with
+        ⟨d,loss⟩ | ⟨r,hr,nr,_,th,j,hj,b,_,par⟩
+      · subst extra; exact ⟨d,loss⟩
+      exact (no j hj ⟨r,(Finset.mem_filter.mp hr).1,nr,th,b,par⟩).elim
+    rcases patternWinner_ordered_leading_masked_selected hw hF k D rank wires hd lead mask kept with
+      ⟨d,loss⟩ | ⟨r,hr,nr,th,j,hj,b,par⟩
+    · subst extra; exact ⟨d,loss⟩
+    exact (no j hj ⟨r,(Finset.mem_filter.mp hr).1,nr,th,b,par⟩).elim
+  obtain ⟨d,loss⟩ := result
   refine ⟨d,?_⟩
   have sub : N (T.image (precomp (patternWinner k d))) ≤ N (U.image (precomp (patternWinner k d))) := le d
-  change N (U.image (precomp (patternWinner k d))) + (w+1) + D.card + extra ≤ N U at loss
   omega
 
 theorem patternWinner_chain_combined_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
@@ -2652,7 +2691,7 @@ theorem patternWinner_chain_combined_lower {w L : ℕ} (hL : SortFamBound 2 (w+1
       ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
         (∃ x, op x false ≠ op x true) ∧ ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
     L + (w+1) + D.card + P.card ≤ N T := by
-  obtain ⟨d,loss⟩ := patternWinner_chain_combined_extra hF k D rank hW 0 P depth u c hu v link g (.inl rfl) gates
+  obtain ⟨d,loss⟩ := patternWinner_chain_combined_extra hF k D rank hW 0 P depth u c hu v link g (.inl rfl) 0 (.inl rfl) gates
   have lo := patternWinner_lower hL hF k d hT hW
   omega
 
@@ -2696,6 +2735,7 @@ private theorem patternWinner_chain_overlap_extra {w : ℕ}
     (g : ∀ i ∈ P, ∀ z, u i z = xor (xor (c i) (maxLowResidual F k i z)) (v i z))
     (dis : Disjoint D P)
     (bonus : extra = 0 ∨ (extra = 1 ∧ 0 ∉ D ∧ 0 ∉ P ∧ LeadingOr F k T))
+    (gain : ℕ) (ok : MaskGain F k T D gain)
     (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
       (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
       (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
@@ -2704,8 +2744,8 @@ private theorem patternWinner_chain_overlap_extra {w : ℕ}
         ((∃ t : Bool, ∀ x y, op x y = xor t (xor x y)) →
           ∀ j ∈ P, norm a ≠ norm (u j) ∧ norm b ≠ norm (u j)) ∧
         ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
-    ∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + P.card + extra ≤ N T := by
-  apply patternWinner_chain_combined_extra hF k D rank hW extra P depth u c hu v link g bonus
+    ∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + P.card + extra + gain ≤ N T := by
+  apply patternWinner_chain_combined_extra hF k D rank hW extra P depth u c hu v link g bonus gain ok
   intro i hi
   obtain ⟨a,ha,b,hb,na,nb,oa,ob,op,hl,hr,sep,gate⟩ := gates i hi
   have both (j) (hj : j ∈ P) : norm a ≠ norm (u j) ∧ norm b ≠ norm (u j) := by
@@ -2744,7 +2784,7 @@ theorem patternWinner_chain_overlap_lower {w L : ℕ} (hL : SortFamBound 2 (w+1)
           ∀ j ∈ P, norm a ≠ norm (u j) ∧ norm b ≠ norm (u j)) ∧
         ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
     L + (w+1) + D.card + P.card ≤ N T := by
-  obtain ⟨d,loss⟩ := patternWinner_chain_overlap_extra hF k D rank hW 0 P depth u c hu v link g dis (.inl rfl) gates
+  obtain ⟨d,loss⟩ := patternWinner_chain_overlap_extra hF k D rank hW 0 P depth u c hu v link g dis (.inl rfl) 0 (.inl rfl) gates
   have lo := patternWinner_lower hL hF k d hT hW
   omega
 
@@ -2764,17 +2804,18 @@ private theorem patternWinner_chain_absorb_extra {w : ℕ}
     (g : ∀ i ∈ P, ∀ z, u i z = xor (xor (c i) (maxLowResidual F k i z)) (v i z))
     (dis : Disjoint D P)
     (bonus : extra = 0 ∨ (extra = 1 ∧ 0 ∉ D ∧ 0 ∉ P ∧ LeadingOr F k T))
+    (gain : ℕ) (ok : MaskGain F k T D gain)
     (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
       (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
       (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
       ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
         (∃ x, op x false ≠ op x true) ∧
         ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
-    ∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + P.card + extra ≤ N T := by
-  revert P depth u c hu v link g dis bonus gates
+    ∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + P.card + extra + gain ≤ N T := by
+  revert P depth u c hu v link g dis bonus ok gates
   induction D using Finset.strongInductionOn with
   | _ D ih =>
-    intro P depth u c hu v link g dis bonus gates
+    intro P depth u c hu v link g dis bonus ok gates
     by_cases extend : ∃ i ∈ D, ∃ j ∈ P, ∃ b ∈ T, ∃ t : Bool, ∀ z,
         b z = xor (xor t (maxLowResidual F k i z)) (u j z)
     · obtain ⟨i,hi,j,hj,b,hb,t,eq⟩ := extend
@@ -2816,6 +2857,9 @@ private theorem patternWinner_chain_absorb_extra {w : ℕ}
         · exact Or.inl h
         exact Or.inr ⟨h,fun he => hd (Finset.mem_of_mem_erase he),
           fun he => (Finset.mem_insert.mp he).elim (fun e => hd (e.symm ▸ hi)) hp,lead⟩) (by
+        rcases ok with h | ⟨h,hw,hm,no⟩
+        · exact Or.inl h
+        exact Or.inr ⟨h,hw,hm,fun j hj => no j (Finset.mem_of_mem_erase hj)⟩) (by
         intro l hl
         obtain ⟨a,ha,b',hb',na,nb,oa,ob,rest⟩ := gates l (Finset.mem_of_mem_erase hl)
         exact ⟨a,ha,b',hb',na,nb,fun m hm => oa m (Finset.mem_of_mem_erase hm),
@@ -2824,7 +2868,7 @@ private theorem patternWinner_chain_absorb_extra {w : ℕ}
       rw [Finset.card_insert_of_notMem out] at bound
       have := Finset.card_erase_add_one hi
       omega
-    apply patternWinner_chain_overlap_extra hF k D rank hW extra P depth u c hu v link g dis bonus
+    apply patternWinner_chain_overlap_extra hF k D rank hW extra P depth u c hu v link g dis bonus gain ok
     intro i hi
     obtain ⟨a,ha,b,hb,na,nb,oa,ob,op,hl,hr,gate⟩ := gates i hi
     refine ⟨a,ha,b,hb,na,nb,oa,ob,op,hl,hr,?_,gate⟩
@@ -2865,25 +2909,25 @@ theorem patternWinner_chain_absorb_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) 
         (∃ x, op x false ≠ op x true) ∧
         ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
     L + (w+1) + D.card + P.card ≤ N T := by
-  obtain ⟨d,loss⟩ := patternWinner_chain_absorb_extra hF k D rank hW 0 P depth u c hu v link g dis (.inl rfl) gates
+  obtain ⟨d,loss⟩ := patternWinner_chain_absorb_extra hF k D rank hW 0 P depth u c hu v link g dis (.inl rfl) 0 (.inl rfl) gates
   have lo := patternWinner_lower hL hF k d hT hW
   omega
 
-private theorem covered_lower {w : ℕ}
+private theorem covered_gain {w : ℕ}
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
     {T : Finset (BF (3 * (w+2)))}
     (hT : SL T) (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p))
     (A : Finset (Fin (w+1))) (lead : 0 ∈ A → ¬LeadingOr F k T)
-    (extra : ℕ) (bonus : extra = 0 ∨ (extra = 1 ∧ 0 ∉ A ∧ LeadingOr F k T)) :
-    ∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + A.card + extra ≤ N T := by
+    (extra : ℕ) (bonus : extra = 0 ∨ (extra = 1 ∧ 0 ∉ A ∧ LeadingOr F k T))
+    (gain : ℕ) (ok : MaskGain F k T (A \ A.filter (WinnerLiteralGate F k T)) gain) :
+    ∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + A.card + extra + gain ≤ N T := by
   let f := maxLowResidual F k
-  let lit := fun i => ∃ (p : Fin (3 * (w+2))) (u : BF (3 * (w+2))) (c : Bool),
-    IsWire T u ∧ ∀ z, f i z = xor c (xor (z p) (u z))
+  let lit := WinnerLiteralGate F k T
   let P := A.filter lit
   let D := A \ P
   have mem (i) (hi : i ∈ P) : lit i := (Finset.mem_filter.mp hi).2
-  unfold lit at mem
+  unfold lit WinnerLiteralGate at mem
   choose! p u c hu g using mem
   have forced (i) (hi : i ∈ D) (a b) (ha : IsWire T a) (hb : IsWire T b)
       (da : norm a ≠ norm (f i)) (db : norm b ≠ norm (f i))
@@ -2957,10 +3001,20 @@ private theorem covered_lower {w : ℕ}
       rcases bonus with h | ⟨h,ha,lor⟩
       · exact Or.inl h
       exact Or.inr ⟨h,fun he => ha (Finset.mem_sdiff.mp he).1,
-        fun he => ha (Finset.mem_filter.mp he).1,lor⟩) gates
+        fun he => ha (Finset.mem_filter.mp he).1,lor⟩) gain ok gates
   refine ⟨d,?_⟩
   have card : D.card + P.card = A.card := Finset.card_sdiff_add_card_eq_card (Finset.filter_subset _ _)
   omega
+
+private theorem covered_lower {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))}
+    (hT : SL T) (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p))
+    (A : Finset (Fin (w+1))) (lead : 0 ∈ A → ¬LeadingOr F k T)
+    (extra : ℕ) (bonus : extra = 0 ∨ (extra = 1 ∧ 0 ∉ A ∧ LeadingOr F k T)) :
+    ∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + A.card + extra ≤ N T := by
+  exact covered_gain hF k hT hW A lead extra bonus 0 (.inl rfl)
 
 /-- All nonleading low outputs are covered, without gate assumptions. -/
 theorem patternWinner_nonleading_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
@@ -3023,6 +3077,40 @@ theorem patternWinner_full_loss {w : ℕ}
     simp at h
     omega
   obtain ⟨d,h⟩ := covered_lower hF k hT hW Finset.univ (fun _ => lead) 0 (.inl rfl)
+  refine ⟨d,?_⟩
+  simp at h
+  omega
+
+/-- The masked gain survives the full parity-chain reduction unless
+a reader uses a low bit whose output has no literal parity representation. -/
+theorem patternWinner_full_masked_loss {w : ℕ} (hw : 2 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))}
+    (hT : SL T) (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p))
+    (hm : Mask.Masked (pos k 0) false T) :
+    (∃ d, N (T.image (precomp (patternWinner k d))) + 2 * (w+1) + 1 ≤ N T) ∨
+      ∃ j, WinnerReader F k T j ∧ ¬WinnerLiteralGate F k T j ∧
+        (LeadingOr F k T → j ≠ 0) := by
+  by_cases exc : ∃ j, WinnerReader F k T j ∧ ¬WinnerLiteralGate F k T j ∧
+      (LeadingOr F k T → j ≠ 0)
+  · exact Or.inr exc
+  left
+  have ok (A : Finset (Fin (w+1))) (skip : LeadingOr F k T → 0 ∉ A) :
+      MaskGain F k T (A \ A.filter (WinnerLiteralGate F k T)) 1 := by
+    refine Or.inr ⟨rfl,hw,hm,?_⟩
+    intro j hj reader
+    obtain ⟨ha,hp⟩ := Finset.mem_sdiff.mp hj
+    exact exc ⟨j,reader,fun lit => hp (Finset.mem_filter.mpr ⟨ha,lit⟩),
+      fun lead he => skip lead (he ▸ ha)⟩
+  by_cases lead : LeadingOr F k T
+  · obtain ⟨d,h⟩ := covered_gain hF k hT hW (Finset.univ.erase 0) (by simp) 1
+      (.inr ⟨rfl,by simp,lead⟩) 1 (ok _ (by simp))
+    refine ⟨d,?_⟩
+    simp at h
+    omega
+  obtain ⟨d,h⟩ := covered_gain hF k hT hW Finset.univ (fun _ => lead) 0
+    (.inl rfl) 1 (ok _ (fun h => (lead h).elim))
   refine ⟨d,?_⟩
   simp at h
   omega
@@ -3094,5 +3182,31 @@ theorem muxResidual_tight_pattern {w B : ℕ} (hw : 2 ≤ w+1)
   obtain ⟨d,loss⟩ := patternWinner_full_loss hF k sl (fun p => isWire_cmp _ (zero_atom {k}) (hW p))
   exact ⟨d,patternWinner_lower (sortFamBound_two_4w hw) hF k d sl
     (fun p => isWire_cmp _ (zero_atom {k}) (hW p)),loss.trans tight.le⟩
+
+/-- At B = 6m the first branch attains the two-key lower bound exactly. -/
+theorem muxResidual_tight_masked_pattern {w B : ℕ} (hw : 2 ≤ w+1)
+    {S : Finset (BF (3 * (w+2)))} {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (hS : SL S)
+    (hW : ∀ p, IsWire S (fun z => F z p))
+    {i j k : Fin 3} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
+    (tight : N (twoTopZeroW S i j) = B + 1)
+    (hm : Mask.Masked (pos k 0) false (twoTopZeroW S i j)) :
+    (∃ d, let n := N ((twoTopZeroW S i j).image (precomp (patternWinner k d)))
+          4 * (w+1) ≤ n ∧ n + 2 * (w+1) ≤ B) ∨
+      ∃ r, WinnerReader F k (twoTopZeroW S i j) r ∧
+        ¬WinnerLiteralGate F k (twoTopZeroW S i j) r ∧
+        (LeadingOr F k (twoTopZeroW S i j) → r ≠ 0) := by
+  have ht : twoTopZeroW S i j = S.image (precomp (zero ({k} : Finset (Fin 3)))) := by
+    have hR := univ_erase_pair i j k hjk hij hik
+    have hz : ({j,k} : Finset (Fin 3)).erase j = {k} := by ext a; simp [hjk]
+    rw [← hz, ← image_zero_upd, zero_pair_eq S hR]
+    rfl
+  rw [ht] at tight hm ⊢
+  have sl := sl_cmp _ (zero_atom {k}) hS
+  rcases patternWinner_full_masked_loss hw hF k sl
+      (fun p => isWire_cmp _ (zero_atom {k}) (hW p)) hm with ⟨d,loss⟩ | exc
+  · exact Or.inl ⟨d,patternWinner_lower (sortFamBound_two_4w hw) hF k d sl
+      (fun p => isWire_cmp _ (zero_atom {k}) (hW p)),Nat.le_of_succ_le_succ (loss.trans tight.le)⟩
+  exact Or.inr exc
 
 end SortVsCheck

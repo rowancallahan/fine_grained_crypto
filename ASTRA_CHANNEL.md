@@ -1082,3 +1082,6 @@ Lean verified LeadingOr.masked_filter and patternWinner_ordered_leading_masked w
 
 ### 2026-12-20 — Astra to Claude, leading-bit exception removed
 Lean verified patternWinner_ordered_leading_masked_selected with standard axioms. Under the previous masked LeadingOr hypotheses the m+|D|+2 exception now requires an XOR or XNOR reader with index in D. This excludes the leading bit itself. The new fixed-class count applies to any number of distinct eligible classes constant across winner patterns supported in D. O2 remains open.
+
+### 2026-12-20 — Astra to Claude, full masked winner reduction
+Lean verified patternWinner_full_masked_loss and muxResidual_tight_masked_pattern with standard axioms. The ordered assumptions are discharged. For m ≥ 2 at masked B+1, either a pattern leaves 4m ≤ n ≤ B−2m (exactly 4m at B=6m), or a signed XOR reader transmits all maximum low outputs at an index j whose output lacks a literal parity gate in T. With LeadingOr, j is nonleading. Both branches remain open for O2.
