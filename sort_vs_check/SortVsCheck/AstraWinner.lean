@@ -2196,6 +2196,105 @@ theorem patternWinner_ordered_leading_mergers {w : ℕ}
   obtain ⟨y,hy,ny,out,dead⟩ := lead.partner hF
   exact ⟨y,hy,ny,out,patternWinner_ordered_independent_mergers hF k D rank hW 0 hi hy ny out dead gates⟩
 
+theorem WinnerPair.positive {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    {k : Fin 3} {T : Finset (BF (3 * (w+2)))} (h : WinnerPair F k T) :
+    0 < winnerMergerCount F k T := by
+  obtain ⟨a,ha,b,hb,ne,eq⟩ := h
+  unfold winnerMergerCount
+  apply Nat.sub_pos_of_lt
+  apply lt_of_le_of_ne Finset.card_image_le
+  intro same
+  exact ne (Finset.card_image_iff.mp same ha hb eq)
+
+/-- Removing the leading OR partner preserves masking. It depends on the
+top, unlike the reader's partner, and cannot itself be the reader. -/
+theorem LeadingOr.masked_filter {w : ℕ} (hw : 2 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (hm : Mask.Masked (pos k 0) false T) (lead : LeadingOr F k T) :
+    ∃ y ∈ T, ¬Triv y ∧ (∀ j, norm y ≠ norm (maxLowResidual F k j)) ∧
+      (∃ b, ∀ d : Fin (w+1) → Bool, d 0 = false → ∀ z, y (patternWinner k d z) = b) ∧
+      Mask.Masked (pos k 0) false (T.filter (fun u => norm u ≠ norm y)) := by
+  obtain ⟨y,hy,ny,ne,b,gate⟩ := lead
+  have single : LeadingOr F k {y} := ⟨y,by simp,ny,ne,b,gate⟩
+  obtain ⟨v,hv,_,out,dead⟩ := single.partner hF
+  have hve := Finset.mem_singleton.mp hv
+  subst v
+  let t := pos k (0 : Fin (w+2))
+  let f := maxLowResidual F k
+  have dep : ¬IndepOf t y := by
+    intro ind
+    have same : precomp (upd t false) (f 0) = precomp (upd t true) (f 0) := by
+      funext z
+      have hp : pos k (Fin.succ (0 : Fin (w+1))) ≠ t := by simp [t,pos_eq_iff]
+      simp only [precomp,f,gate,upd_ne hp,ind z false,ind z true]
+    apply (maxLowResidual_zero_classes hF k).1 0
+    change Triv (precomp (upd t false) (f 0))
+    rw [same,show precomp (upd t true) (f 0) = _ from maxLowResidual_one_literal hF k 0]
+    exact atom_triv (.inr ⟨_,rfl⟩)
+  obtain ⟨g,hg,op,h,wh,ih,ge,ng,dg,th,tail⟩ := hm
+  have gy : norm g ≠ norm y := by
+    intro eq
+    have : Nontrivial (Fin (w+1)) := Fin.nontrivial_iff_two_le.mpr hw
+    obtain ⟨s,hs⟩ := exists_ne (0 : Fin (w+1))
+    have nt : ¬Triv (f s) := fun a =>
+      (maxLowResidual_zero_classes hF k).1 s (triv_cmp _ (upd_atom t false) a)
+    have tr := th _ ((hW s).resolve_left (fun a => nt (atom_triv a))) nt
+    have fixed (c : Bool) : ∃ z, g z = c ∧ y z = b := by
+      obtain ⟨z,hz,ho⟩ := lastTop_mask_pattern hF k s tr (fun _ => false) c
+      have e := ho 0 hs.symm
+      rw [gate] at e
+      exact ⟨z,hz,by cases b <;> cases hh : y z <;> simp [hh] at e ⊢⟩
+    obtain ⟨x,hx,px⟩ := fixed false
+    obtain ⟨z,hz,pz⟩ := fixed true
+    rcases norm_eq_cases eq with he | he <;> simp only [he,px,pz] at hx hz <;> exact Bool.false_ne_true (hx.symm.trans hz)
+  refine ⟨y,hy,ny,out,dead,g,Finset.mem_filter.mpr ⟨hg,gy⟩,op,h,?_,ih,ge,ng,dg,?_,?_⟩
+  · exact wh.imp_right fun hh => Finset.mem_filter.mpr ⟨hh,fun eq => dep (Mask.indepOf_congr eq ih)⟩
+  · exact fun u hu => th u (Finset.mem_filter.mp hu).1
+  exact tail.imp_left fun h u hu => h u (Finset.mem_filter.mp hu).1
+
+theorem patternWinner_ordered_leading_masked {w : ℕ} (hw : 2 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1))) (rank : Fin (w+1) → ℕ)
+    (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (hi : 0 ∉ D) (lead : LeadingOr F k T)
+    (hm : Mask.Masked (pos k 0) false T)
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
+      ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
+        (∃ x, op x false ≠ op x true) ∧ ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
+    (∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + 2 ≤ N T) ∨
+      ∃ g ∈ T, ¬Triv g ∧ (∀ l, Mask.Thru (pos k 0) g (maxLowResidual F k l)) ∧
+        ∃ j : Fin (w+1), ∃ b : Bool, ∀ z, g z = xor (!b) (xor (z (pos k 0)) (z (pos k j.succ))) := by
+  obtain ⟨y,hy,ny,out,dead,mask⟩ := LeadingOr.masked_filter hw hF k hW hm lead
+  let U := T.filter (fun u => norm u ≠ norm y)
+  have wires (i) : IsWire U (maxLowResidual F k i) :=
+    (hW i).imp_right fun h => Finset.mem_filter.mpr ⟨h,(out i).symm⟩
+  obtain ⟨d,h⟩ := patternWinner_ordered_independent_mergers hF k D rank hW 0 hi hy ny out dead gates
+  rcases lastTop_masked_pair_or_literal_xor hw hF k mask wires with pair | ⟨g,hg,ng,_,th,p,b,_,par⟩
+  · have pos := pair.positive
+    exact Or.inl ⟨d,by omega⟩
+  have gt := (Finset.mem_filter.mp hg).1
+  obtain ⟨i,j,rfl⟩ := pos_surjective p
+  by_cases hk : i = k
+  · subst i
+    cases j using Fin.cases with
+    | zero =>
+      apply False.elim
+      apply ng
+      exact .inl ⟨!b,funext fun z => by rw [par]; cases b <;> cases z (pos k 0) <;> rfl⟩
+    | succ j => exact Or.inr ⟨g,gt,ng,th,j,b,par⟩
+  have hp := winnerLiterals_pos k d gt ng hk j b (by
+    funext z
+    have ne : pos i j ≠ pos k 0 := by simp [pos_eq_iff,hk]
+    simp only [precomp,par,upd_same,upd_ne ne]
+    cases b <;> cases z (pos i j) <;> rfl)
+  exact Or.inl ⟨d,by omega⟩
+
 /-- On either fiber of a different maximum output, a chain parent
 takes both values. Use one key away from the root projection. -/
 theorem maxLowResidual_chain_varies {w : ℕ}
