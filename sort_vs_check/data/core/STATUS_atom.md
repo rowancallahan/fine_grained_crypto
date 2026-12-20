@@ -87,3 +87,43 @@ All families below are taken cone-minimal (allowed by `kill_mono`), so every non
 - By choice A, some pair has a both-fed gate that becomes constant, unless every topologically first gate is XOR-type across pairs (A3).
 - In A3 every tie turns the first gates into literals.
 - The precise remaining atom for the "first gate" strategy: families whose topologically first gates are all of the form x⊕y with x and y in different pairs. For these the tie gives (i) plus literal collapses only, and the 6 must come from merges.
+
+## The XOR-reader case (2026-12-20, lead; hand analysis, not formalised)
+
+**Setting.**
+- Fix a pair j, interior or not.
+- A *reader* of a variable x is a gate with x as a direct input.
+- **XOR case:** every reader of a_j and of b_j is XOR-type, and no gate reads both a_j and b_j. A gate reading both would be a function of the pair alone, so it would become constant under the full tie and give a cascade.
+- R = set of classes of readers.
+- The full tie is a_j = b_j = c.
+
+**Lemma 1 (proved by hand). kill ≥ |R| + 2.**
+- *Readers die.* A reader g = x ⊕ h, with x ∈ {a_j, b_j}, becomes h|ρ ⊕ c. Its class merges with the image of its own input h, or becomes trivial if h is a literal. Reader classes are distinct from their inputs' classes, because g ⊕ h = x.
+- *Outputs die.* The outputs min_j and max_j become the constant c.
+- *They are not readers.* On the sub-cube where every higher pair is tied and the lower bits of a and b are equal, min_j = a_j∧b_j and max_j = a_j∨b_j. So min_j ⊕ a_j = a_j∧¬b_j still depends on a_j. An output at j is therefore never an XOR reader of a_j (likewise b_j).
+- *Counting.* Each class of R ∪ {min_j, max_j} becomes trivial or merges with an earlier class, namely an input of the gate. The merge graph is acyclic, so the chains end outside the set or at a trivial function. This is the `drop_set` pattern in `TwoKey.lean`. Hence kill ≥ |R ∪ O| = |R| + 2.
+
+**In the XOR case |R| ≥ 2, so kill ≥ 4. That is no better than the proved `step4`.** The readers bound cannot do better, by this example:
+- **The masked pair input.** Read b_j once as k = b_j ⊕ m and a_j once as g = a_j ⊕ k = a_j ⊕ b_j ⊕ m, where m is a function of the other bits.
+- **It suffices for the outputs.** For fixed other bits, (g, k) is an invertible affine image of (a_j, b_j). For example a∧b = b ∧ ¬(a⊕b) = (k⊕m) ∧ ¬(g⊕m). So every pair-dependent output can be computed from g and k alone.
+- **Under the tie** g becomes m and k becomes m⊕c: 2 reader kills. With the outputs that is 4, and nothing in the readers argument forces more.
+
+**Where kills 5 and 6 must come from in the XOR case.** Every pair-dependent function now enters only through the masked signals g, k. To produce the pair's non-affine behaviour (min_j = a∧b on the tied sub-cube), some AND-type gate G must receive two inputs that each depend on the pair. On the sub-cube they are affine in (a_j, b_j): two distinct forms among a, b, a⊕b, each plus a mask.
+- Under the tie, G's inputs become mask functions of the other bits. G survives as a gate on the masks, so it is not forced degenerate.
+- What *is* forced is that the residual must still compute the width-(w+1) sorter. The masks m must be cancelled before the outputs at other positions, which are mask-free.
+- So the remaining count is the masking obstruction O2 again: one class per cancellation, as in `Mask.masking_dichotomy`, and only 1 is proved.
+
+**Named open statement (prose form; a Lean form needs reader/wiring data that `SL` families do not carry, so it is stated on circuits):**
+> **XorPairSix.** Let C be a cone-minimal B2 circuit computing the width-(w+2) two-key sorter, w ≥ 1, and let j be a pair whose readers are all XOR-type with no gate reading both bits. Then the full tie at j, for some c, removes at least 6 classes.
+
+Together with the AND-reader case this is `one_lemma` for that j. The AND-reader case is easier: the analogue with a reader that becomes *constant* gives a cascade, as in the machine lead's data.
+
+**Is the XOR case easier?** **No, it is harder.**
+- In the XOR case the guaranteed count is 2 (outputs) + |R| ≥ 4, with no cascade, since an XOR with a constant input is a copy, not a constant.
+- In the AND case, choosing c at the controlling value of an AND-type reader makes it constant. Then its successors degenerate as well, so the same accounting gives at least 2 + 1 (the reader) + 1 (its successor) + 1 (a reader of the other bit) = 5, modulo the distinctness caveat that the successor is not an output.
+- This matches the machine lead's observations: the cascade comes almost entirely from successors of gates that became constant, and "tie the pair of the first gate" fails exactly when the first gates are XORs (5 kills in 29 families).
+
+**The atom, isolated further.** In the XOR case all the pair's information passes through masked affine signals. The 5th and 6th kills must come from cancelling those masks, a merge, not a collapse. So the smallest open piece is:
+> **Mask cancellation costs two.** In a sorter circuit where pair j enters only through masked XOR readers, the masks are cancelled in at least two distinct classes that merge under the tie.
+
+This is the same O2 (XOR masking) obstruction already logged in OBSTACLES.md, now localised to one bit pair.
