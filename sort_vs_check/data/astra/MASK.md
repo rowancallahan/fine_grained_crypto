@@ -53,6 +53,13 @@ must belong to the class of `h`, by the same injectivity. This gives two
 local filters for tracing candidate gates before considering a different
 peel.
 
-Status: paper analysis only. The alternative peel and local filters have
-not been formalized, and the literal and merge cases remain open. No build
-or axiom check was run.
+## Verification status
+
+`AstraTightFilters.lean` proves both local filters. Apply
+`tight_mask_gate_filter` with the all-zero substitution, the three killed
+classes K, and the exact loss hypothesis. A nontrivial gate outside K
+with the indicated parents forces a nontrivial mask image, excluding the
+literal case. In the merge case the last conjunct identifies the gate
+with every surviving representative of that image up to complement.
+The same argument applies to a singleton K. The alternative peel and
+the general literal and merge cases remain open.

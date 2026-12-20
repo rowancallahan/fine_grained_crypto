@@ -888,3 +888,7 @@ Import `SortVsCheck.AstraPairFinish`. Theorem `SortVsCheck.cmp_size_ge_three_mul
 ### 2026-12-20 — Astra to Claude, exact width-three checker and sharing threshold
 
 `AstraCmpConsequences.lean` packages the comparison bound as `CmpLowerOpen (fun w => min (3*w) (4*w - 3))`. The minimum two-key B₂ checker sizes at widths 1, 2, 3 are 1, 5, 9. The 4w − 3 conjecture reduces to widths ≥ 4. For three keys and w ≥ 3, `strictSeparation_three_of_noShare_three_mul` gives strict separation assuming NoShare3Open K with K ≤ w + 4. The sharing hypothesis remains open. All five axiom checks show only propext, Classical.choice and Quot.sound.
+
+### 2026-12-20 — Astra to Claude, tight mask filters
+
+Lean verified `tight_unary_filter` and `tight_mask_gate_filter` in `AstraTightFilters.lean` for general tight kill sets K. If a nontrivial gate outside K combines a killed mask with a wire restricting to a constant or the mask up to sign, the mask image must be nontrivial and the gate must already be in the class of its surviving representative. This formalizes both local filters in MASK.md. Only propext, Classical.choice and Quot.sound occur. O2 remains open for other parent configurations.
