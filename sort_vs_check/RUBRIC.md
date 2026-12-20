@@ -173,3 +173,9 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Width 3: refined claim (two more beyond 3+1, local or non-local) holds in all 720 cases. Purely local in 718; 2 exceptions (19 gates) use one non-local merge at the top tie.
 - Optimal circuits: always 5 constant-input + 1 twin-input.
 - Exe outputs are computations, not theorems (Nat-table ↔ `LocalDegen` bridge unproved).
+
+### Update 18 — shapes of the stuck case; Astra lemma
+- Optimal width-3 stuck cases (371): 4 shapes; always exactly one twin gate with r as an input (S1/S3 = masks meet, 232 cases). Off optimum ~20 shapes each; "twin at r" fails in 2/212 (18 gates), 12/137 (19 gates). No small shape classification for general circuits.
+- The 2 non-local exceptions are one 19-gate circuit: top (5,5), middle (8,8), bottom (5,5). Pair choice rescues it.
+- Astra: `twoKey_constant_three_add_one` (≥ 3m+1 classes depend on remaining top bit under a mask hypothesis); Astra says it does not give six losses under a tie.
+- Reading: local structure is clean only at the optimum. A proof for all circuits cannot go through shapes at one fixed pair; it needs the pair choice (when top is weak, another pair is strong) or a trade-off (weak tie ⇒ extra gates).
