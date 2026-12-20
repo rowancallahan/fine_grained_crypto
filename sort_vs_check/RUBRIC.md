@@ -23,6 +23,7 @@ Numerically: we prove 1.5 to 2.33 gates per input bit; three keys need 2.67.
 | R6 | One comparison: rule out 11 gates for the three-level chain (`PureChainFromTwelve`) | 1. Extend the wiring argument from 7 to 11 gates, or cube-split solver run. 2. Lean | 11-gate run on 7 inputs | none; it is a finite fact | placement lead | running |
 | R8 | Ladder hybrid: are the stored optimal small sorters in bit-routing form (every output bit a selected copy of an input bit)? If yes, state that as a named Prop and count selectors exactly for three keys | 1. Check stored optimal sorters at (3,3), (3,4), (4,2). 2. If all are in that form, name the Prop and prove the restricted theorem. 3. Ask what forces the form in general | The form check on stored circuits | Any optimal sorter that mixes bits | ladder lead | queued (from data/core/OAI_SMALL.md; agent odds 30-40% for a restricted theorem, 3% for general circuits) |
 | R9 | OpenAI shell only: sorter >= distinctness - overhead, with a direct distinctness bound | needs distinctness > 5.4 to 7 gates per input bit at (16,8) | elimination on distinctness (6,3) | no step above 3 per bit | none | parked (1-2%) |
+| R10 | Top-tie lemma for one comparison: in any family containing LE_w over its own 2w inputs (no extra inputs), tying the top bit pair removes at least 4 classes. The residual is exactly LE_(w-1), so the induction closes and gives 4w-3 | 1. Solver: is there a 10- or 11-gate LE_3 family where every tie removes at most 3? 2. Case split on the first gates reading the top pair. 3. Lean | adversarial run at w = 3, sizes 10 and 11 | a SAT answer (a circuit where every tie kills at most 3) | placement lead | assigned (from data/core/CRAZY_TESTS.md idea 8: no such LE_2 circuit at any size; 6606 sampled LE_3 families all lose >= 4) |
 | R7 | Routing direct sum by linearising gates in the data bits; LP-found potential function; tightness for all three choices of last key at once | see WILD_IDEAS.md | see file | see file | none | parked (2-3% each) |
 
 ## Killed (do not retry without a new angle)
@@ -36,5 +37,8 @@ Numerically: we prove 1.5 to 2.33 gates per input bit; three keys need 2.67.
 | Subsets of levels / limit slope | subadditivity gives a limit but no value |
 | Information / communication / Kolmogorov between levels | holding state is free; 13 states vs 5 is at most 2 wires |
 | Fold outputs into one output | needs a 2.33-per-input single-output bound on a non-disperser |
+| GF(2) rank / degree per level | optimal LE_3 circuits exist with 3 AND-type and 6 XOR gates; rank is 1-2 per level (CRAZY_TESTS 3) |
+| Symmetry orbit counting | only the outputs are forced (CRAZY_TESTS 4) |
+| Top and bottom restriction combined, sensitivity mass, averaging over a level | all fall short on optimal LE_3 families (CRAZY_TESTS 5-7) |
 | `PairKillOpen` as first stated | padded family loses only 2 (confirmed twice); replaced by `PairKillMinOpen`, which restates the target |
 | Winner-slice counting for `TightO2` | caps at about 6m+1; needs about 7m+1 |
