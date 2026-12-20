@@ -56,3 +56,5 @@ Numerically: we prove 1.5 to 2.33 gates per input bit; three keys need 2.67.
 | 12-20 | OpenAI proof at small sizes | contradiction step has no finite form | different: asymptotic method |
 
 Common statement: a control computed once from all bit levels (a whole-key comparison chain, about 3-4 gates per level) is reused by every level's selectors. Per-level arguments see it as free; whole-circuit arguments count it once. Any proof must charge each level for its share of that chain.
+
+- 2026-12-20, weighted count for the three-key top step (machine lead, `data/core/STATUS_weighted.md`): INCONCLUSIVE. Stops at a *different* point: no three-key circuit near the lower bound exists in our data at w >= 2 (SORT(3,2) known only in [14, 27]), so every family has 7+ classes of slack per top step and no test can tell a good measure from a bad one. Second recurring stopping point: **no tight three-key data**.
