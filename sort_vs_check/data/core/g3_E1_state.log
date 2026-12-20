@@ -9,3 +9,5 @@ gadget3 E1 state: inputs=9 care rows=104 outputs=6
   G=8 UNSAT 2.1s
   G=9 UNSAT 8.9s
   G=10 UNSAT 72.6s
+  G=11 TIMEOUT 900.0s
+RESULT E1 state ('>=', 11)

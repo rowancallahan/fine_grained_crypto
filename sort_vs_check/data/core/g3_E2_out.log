@@ -7,3 +7,5 @@ gadget3 E2 out: inputs=9 care rows=208 outputs=3
   G=6 UNSAT 3.6s
   G=7 UNSAT 19.4s
   G=8 UNSAT 219.8s
+  G=9 TIMEOUT 900.0s
+RESULT E2 out ('>=', 9)

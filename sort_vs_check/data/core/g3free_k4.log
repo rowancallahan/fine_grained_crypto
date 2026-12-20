@@ -6,3 +6,5 @@ free-encoding output part, k=4 state bits, rows=104
   G=5 UNSAT 1.1s
   G=6 UNSAT 3.2s
   G=7 UNSAT 42.9s
+  G=8 TIMEOUT 900.0s
+RESULT >= 8
