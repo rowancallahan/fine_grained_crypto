@@ -179,3 +179,10 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - The 2 non-local exceptions are one 19-gate circuit: top (5,5), middle (8,8), bottom (5,5). Pair choice rescues it.
 - Astra: `twoKey_constant_three_add_one` (≥ 3m+1 classes depend on remaining top bit under a mask hypothesis); Astra says it does not give six losses under a tie.
 - Reading: local structure is clean only at the optimum. A proof for all circuits cannot go through shapes at one fixed pair; it needs the pair choice (when top is weak, another pair is strong) or a trade-off (weak tie ⇒ extra gates).
+
+### Update 19 — trade-off tables; candidate averaged statement
+- Width 3, 4413 circuits (17–20 gates, non-uniform): **D_top + D_mid + D_bot ≥ 18 = 6w on every circuit**; D_top ≤ 5 ⇒ D_mid ≥ 8; best D = 6 only once, at r = 18; at r = 17 best D ≥ 7.
+- Candidate **SumSix**: Σ_j max_c D_j(c) ≥ 6w. Implies DegSix by averaging. Untested at width 2 and ≥ 4.
+- Σ_j D_j = Σ over gates of (number of pairs whose tie collapses it): a double-counting target, no pair choice needed.
+- SAT adversary for D ≤ 5 everywhere: timed out at widths 2, 3. No conclusion.
+- Astra: `der_exact_loss` (AstraLoss.lean): exact class loss = gates trivial or merging non-locally.
