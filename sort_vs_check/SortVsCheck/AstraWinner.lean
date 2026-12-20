@@ -4551,4 +4551,84 @@ theorem twoKey_no_shared_wide {w : ℕ} {S : Finset (BF (2*(w+3)))}
     th' gate' pass' fixed' he hw dep sl tight cap
   exact absurd (lo.trans up) (by omega)
 
+/-- With one-class loss the independent input of a strict mask has a small
+derivation on the low cube. No condition on the true row is needed. -/
+theorem twoKey_parent_small {m : ℕ} {S : Finset (BF (2*(m+1)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (m+1) z p))
+    {i k : Fin 2} (ne : i ≠ k) {g h : BF (2*(m+1))}
+    (hg : g ∈ S.image (precomp (upd (pos i 0) false))) (nt : ¬Triv g)
+    (hw : IsWire (S.image (precomp (upd (pos i 0) false))) h)
+    (dep : ¬IndepOf (pos k 0) g) (hi : IndepOf (pos k 0) h)
+    {op : Bool → Bool → Bool} (gate : g = fun x => op (x (pos k 0)) (h x))
+    (pass : op false = id ∨ op false = not)
+    (sl : SL (S.image (precomp (upd (pos i 0) false))))
+    (tight : N ((S.image (precomp (upd (pos i 0) false))).image
+      (precomp (upd (pos k 0) false))) + 1 = N (S.image (precomp (upd (pos i 0) false)))) :
+    ∃ U ⊆ S.image (precomp (emb0 m)), SL U ∧
+      N U + 3*m ≤ N (S.image (precomp (upd (pos i 0) false))) ∧
+      (Triv (precomp (emb0 m) h) ∨ norm (precomp (emb0 m) h) ∈ U.image norm) := by
+  have lo := twoKey_dependent_three hW ne sl
+  let T := S.image (precomp (upd (pos i 0) false))
+  by_cases ht : Triv (precomp (emb0 m) h)
+  · have b := independent_add_dependent (t := pos k 0) (Finset.empty_subset T) (by simp)
+    exact ⟨∅,Finset.empty_subset _,.empty,(Nat.add_le_add_left lo _).trans b,Or.inl ht⟩
+  let e := emb0 m
+  let u := upd (pos k 0 : Fin (2*(m+1))) false
+  have eq : norm (precomp e (precomp u g)) = norm (precomp e h) := by
+    have a : precomp e (precomp u g) = fun z => op false (h (e z)) := by
+      funext z
+      have ez : u (e z) = e z := upd_eq_self (by simp [e])
+      simp only [precomp,gate,ez,e,emb0_zero]
+    rw [a]
+    rcases pass with p | p
+    · rw [p]; rfl
+    · rw [p]; exact norm_not _
+  have live : ¬Triv (precomp u g) := fun H => ht ((triv_congr eq).mp (triv_cmp e (emb0_atom _) H))
+  obtain ⟨A,sub,sa,all,mem⟩ := tight_mask_prefix sl hg nt dep hw hi gate live tight
+  obtain ⟨f,hf,ef⟩ := Finset.mem_image.mp mem
+  refine ⟨A.image (precomp e),?_,sl_cmp e (emb0_atom _) sa,
+    (Nat.add_le_add (N_cmp_le e (emb0_atom _) A) lo).trans (independent_add_dependent sub all),
+    Or.inr (Finset.mem_image.mpr ⟨_,Finset.mem_image_of_mem _ hf,(cmp_congr e ef).trans eq⟩)⟩
+  intro y hy
+  obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hy
+  obtain ⟨v,hv,rfl⟩ := Finset.mem_image.mp (sub ha)
+  refine Finset.mem_image.mpr ⟨v,hv,?_⟩
+  funext z
+  have ez : upd (pos i 0) false (e z) = e z := upd_eq_self (by simp [e])
+  change v (e z) = v (upd (pos i 0) false (e z))
+  rw [ez]
+
+/-- Every exact two-key node admits a mask whose independent input ignores
+all but at most m+2 low coordinates. -/
+theorem twoKey_exact_small_parent {w : ℕ} {S : Finset (BF (2*(w+3)))}
+    (hs : SL S) (hW : ∀ p, IsWire S (fun z => sort2 (w+3) z p)) (cap : N S ≤ 4*(w+3)) :
+    ∃ i k : Fin 2, i ≠ k ∧
+      let T := S.image (precomp (upd (pos i 0) false))
+      let t : Fin (2*(w+3)) := pos k 0
+      N T = 4*(w+2)+1 ∧
+      ∃ g ∈ T, ∃ (op : Bool → Bool → Bool) (h : BF (2*(w+3))), IsWire T h ∧ IndepOf t h ∧
+        g = (fun z => op (z t) (h z)) ∧ ¬Triv g ∧ ¬IndepOf t g ∧
+        (∀ f ∈ T, ¬Triv f → Mask.Thru t g f) ∧ (op false = id ∨ op false = not) ∧
+        ∃ D : Finset (Fin (2*(w+2))), D.card ≤ (w+2)+2 ∧
+          ∀ p ∉ D, IndepOf p (precomp (emb0 (w+2)) h) := by
+  obtain ⟨a,b,ha,hb,ne,n,n',hm⟩ := twoKey_exact_strict_mask hs hW cap
+  obtain ⟨i,rfl⟩ : ∃ i : Fin 2, a = pos i 0 := by rcases ha with h | h <;> exact ⟨_,h⟩
+  obtain ⟨k,rfl⟩ : ∃ k : Fin 2, b = pos k 0 := by rcases hb with h | h <;> exact ⟨_,h⟩
+  have ik : i ≠ k := by intro e; subst k; contradiction
+  obtain ⟨g,hg,op,h,hw,hi,gate,nt,dep,th,pass⟩ := hm
+  refine ⟨i,k,ik,n,g,hg,op,h,hw,hi,gate,nt,dep,th,pass,?_⟩
+  obtain ⟨U,_,su,cost,mem⟩ := twoKey_parent_small hW ik hg nt hw dep hi gate pass
+    (sl_cmp _ (upd_atom _ _) hs) (by rw [n,n'])
+  let f := precomp (emb0 (w+2)) h
+  obtain ⟨D,d,p⟩ := sl_target_support su {norm f} (by
+    intro q hq
+    rw [Finset.mem_singleton.mp hq]
+    exact mem.imp_left triv_norm.mpr)
+  rw [Finset.card_singleton] at d
+  refine ⟨D,by omega,?_⟩
+  intro q hq
+  have hq' := p q hq _ (Finset.mem_singleton_self _)
+  change IndepOf q f
+  rcases norm_cases f with e | e <;> simpa [e,IndepOf] using hq'
+
 end SortVsCheck
