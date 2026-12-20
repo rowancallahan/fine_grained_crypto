@@ -499,7 +499,7 @@ D_j(c) is the number of gates with an input whose restriction under a_j = b_j = 
 | width 3, 18 gates, 1 | bottom (also middle) | 1 both-reader, 3 single readers, 2 constant-successors |
 
 - **No merged-input gate appears in any exactly-6 circuit.** The six are always readers plus successors of constant gates, with **at least 2 constant-successors** in every case.
-- The guess "2 both-readers + ≥ 2 single readers + 2 more" is **not** the pattern. The stable part is: readers (3 or 4) + constant-successors (2 to 4) = 6.
+- The guess "2 both-readers + ≥ 2 single readers + 2 more" is **not** the pattern. The stable part is: readers (2 to 4) + constant-successors (2 to 4) = 6.
 
 ### (3) Cone reduction
 Already on main: `kill_mono` and `topTieOpen_of_min` in `TopTie.lean` (two-key lead). I wrote a duplicate; the full build rejected the name clash, and I removed it before committing.
