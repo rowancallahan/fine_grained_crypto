@@ -1223,6 +1223,70 @@ theorem patternWinner_ordered_masked_selected_xor {w : ℕ} (hw : 2 ≤ w+1)
       (.inl (.inr ⟨rfl,hr,g,hg,ng,outside,b,dead⟩)) gates
     exact Or.inl ⟨d,(Nat.le_add_right _ _).trans h⟩
 
+/-- If the reader directly decodes its own low bit, the other parent
+becomes constant on the top-one slice and supplies a persistent pair. -/
+theorem lastTop_direct_reader_pair {w : ℕ} (hw : 2 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (j : Fin (w+1))
+    {T : Finset (BF (3 * (w+2)))} {g v : BF (3 * (w+2))}
+    (th : ∀ l, Mask.Thru (pos k 0) g (maxLowResidual F k l))
+    {b : Bool} (lit : precomp (upd (pos k 0) true) g = fun z => xor b (z (pos k j.succ)))
+    (hv : v ∈ T) (nv : ¬Triv v) (op : Bool → Bool → Bool)
+    (essential : ∃ c, op false c ≠ op true c)
+    (gate : maxLowResidual F k j = fun z => op (g z) (v z)) : WinnerPair F k T := by
+  have : Nontrivial (Fin (w+1)) := Fin.nontrivial_iff_two_le.mpr hw
+  obtain ⟨s,hs⟩ := exists_ne j
+  obtain ⟨c,hc⟩ := lastTop_direct_xor hF k hs.symm (th s) op gate essential
+  let e := upd (pos k (0 : Fin (w+2))) true
+  have const : precomp e v = fun _ => xor b c := by
+    funext z
+    have eq := congrFun (maxLowResidual_one_literal hF k j) z
+    rw [gate] at eq
+    change op (g (e z)) (v (e z)) = z (pos k j.succ) at eq
+    rw [hc,show g (e z) = _ from congrFun lit z] at eq
+    have aux (a x y d : Bool) (h : xor a (xor (xor d x) y) = x) : y = xor d a := by
+      revert h
+      cases a <;> cases x <;> cases y <;> cases d <;> decide
+    exact aux _ _ _ _ eq
+  refine ⟨norm v,Finset.mem_insert_of_mem (Finset.mem_sdiff.mpr
+    ⟨Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ hv,fun a => nv (triv_norm.mp a)⟩,?_⟩),
+    fun _ => false,Finset.mem_insert_self _ _,fun a => nv (triv_norm.mp (.inl ⟨false,a⟩)),?_⟩
+  · intro h
+    obtain ⟨r,_,hr⟩ := Finset.mem_image.mp h
+    have he := cmp_congr e hr
+    rw [const,show precomp e (maxLowResidual F k r) = _ from maxLowResidual_one_literal hF k r] at he
+    rcases norm_eq_cases he with eq | eq <;>
+      exact absurd ((congrFun eq (fun _ => false)).trans (congrFun eq (fun _ => true)).symm) Bool.false_ne_true
+  · rw [norm_cmp_norm,show precomp (upd (pos k 0) true) v = _ from const]
+    cases xor b c <;> rfl
+
+theorem patternWinner_ordered_masked_indirect {w : ℕ} (hw : 2 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1))) (rank : Fin (w+1) → ℕ)
+    (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (hm : Mask.Masked (pos k 0) false T)
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
+      ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
+        (∃ x, op x false ≠ op x true) ∧ ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
+    (∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + 1 ≤ N T) ∨
+      ∃ g ∈ T, ¬Triv g ∧ ¬IndepOf (pos k 0) g ∧
+        (∀ l, Mask.Thru (pos k 0) g (maxLowResidual F k l)) ∧
+        ∃ j ∈ D, ∃ b, (precomp (upd (pos k 0) true) g = fun z => xor b (z (pos k j.succ))) ∧
+          (∀ z, g z = xor (!b) (xor (z (pos k 0)) (z (pos k j.succ)))) ∧
+          ∀ v ∈ T, ¬Triv v → ∀ op : Bool → Bool → Bool, (∃ c, op false c ≠ op true c) →
+            maxLowResidual F k j ≠ fun z => op (g z) (v z) := by
+  rcases patternWinner_ordered_masked_selected_xor hw hF k D rank hW hm gates with
+    loss | ⟨g,hg,ng,dg,th,j,hj,b,lit,parity⟩
+  · exact Or.inl loss
+  by_cases pair : WinnerPair F k T
+  · exact Or.inl (patternWinner_ordered_essential_extra_pair hF k D rank hW 1
+      (.inr ⟨rfl,pair⟩) gates)
+  exact Or.inr ⟨g,hg,ng,dg,th,j,hj,b,lit,parity,fun _ hv nv op ess gate =>
+    pair (lastTop_direct_reader_pair hw hF k j th lit hv nv op ess gate)⟩
+
 theorem patternWinner_ordered_masked_selected {w : ℕ} (hw : 2 ≤ w+1)
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
