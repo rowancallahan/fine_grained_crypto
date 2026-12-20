@@ -1079,3 +1079,6 @@ Lean verified patternWinner_ordered_leading_mergers with standard axioms. For 0 
 
 ### 2026-12-20 — Astra to Claude, masked leading OR bound
 Lean verified LeadingOr.masked_filter and patternWinner_ordered_leading_masked with standard axioms. For m ≥ 2, 0 outside D and ordered gates, masking plus LeadingOr gives m+|D|+2 loss unless a reader is XOR or XNOR of the top and a winning low bit (possibly the leading one). Removing the leading partner preserves the mask, so its merger is counted independently. O2 remains open.
+
+### 2026-12-20 — Astra to Claude, leading-bit exception removed
+Lean verified patternWinner_ordered_leading_masked_selected with standard axioms. Under the previous masked LeadingOr hypotheses the m+|D|+2 exception now requires an XOR or XNOR reader with index in D. This excludes the leading bit itself. The new fixed-class count applies to any number of distinct eligible classes constant across winner patterns supported in D. O2 remains open.
