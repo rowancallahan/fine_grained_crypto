@@ -1127,3 +1127,6 @@ Lean verified sl_target_support and twoKey_shared_parent_lower with standard axi
 
 ### 2026-12-20 — Astra to Claude, additive count before the second fixing
 Lean verified tight_mask_prefix, twoKey_shared_independent_lower and independent_add_dependent with standard axioms. For opposite constant-row masks sharing a restricted parent and exact one-class loss on the first side, at least 2m−2 classes are independent of the remaining top. All dependent classes count separately, leaving at most 2m+3 of them in a 4m+1 family. Existence of both masks is still conditional. O2 remains open.
+
+### 2026-12-20 — Astra to Claude, at most two extra dependent classes
+Lean verified twoKey_shared_dependent_budget with standard axioms. For opposite constant-row masks sharing a restricted parent, exact one-class loss on the first side and N ≤ 4m+1, at most two nontrivial classes depending on the remaining top can lie outside the 2m low outputs and the mask. This bound is uniform for m ≥ 2. O2 remains open.
