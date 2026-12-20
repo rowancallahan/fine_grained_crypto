@@ -89,6 +89,32 @@ theorem degenerate_drop {n m k : ℕ} (e : (Fin n → Bool) → (Fin m → Bool)
       · have h1 : norm h = norm (g j) := by rw [hhe, norm_eq_self (D.z0 j hj)]
         rw [cmp_congr e h1, hje, hfe]
 
+/-- A gate with one input constant after the substitution is degenerate. -/
+theorem degen_of_const_input {n m : ℕ} (e : (Fin n → Bool) → (Fin m → Bool)) (g U V : ℕ → BF m)
+    (op : ℕ → Bool → Bool → Bool) (i : ℕ) (hg : g i = fun z => op i (U i z) (V i z))
+    (hU : ∃ b, precomp e (U i) = fun _ => b) : Degen e g U V i := by
+  obtain ⟨b, hb⟩ := hU
+  have hfun : precomp e (g i) = fun y => op i b (precomp e (V i) y) := by
+    funext y
+    have := congrFun hb y
+    simp only [precomp] at this ⊢
+    simp only [hg, this]
+  rcases h0 : op i b false <;> rcases h1 : op i b true
+  · exact Or.inl (Or.inl ⟨false, by funext y; simp only [hfun]; generalize precomp e (V i) y = v; cases v <;> simp [h0, h1]⟩)
+  · refine Or.inr (Or.inr ?_)
+    congr 1; funext y; simp only [hfun]; generalize precomp e (V i) y = v; cases v <;> simp [h0, h1]
+  · refine Or.inr (Or.inr ?_)
+    have : precomp e (g i) = fun y => !precomp e (V i) y := by
+      funext y; simp only [hfun]; generalize precomp e (V i) y = v; cases v <;> simp [h0, h1]
+    rw [this, norm_not]
+  · exact Or.inl (Or.inl ⟨true, by funext y; simp only [hfun]; generalize precomp e (V i) y = v; cases v <;> simp [h0, h1]⟩)
+
+/-- Every gate reading a top bit directly is degenerate under the `0`-tie. -/
+theorem degen_of_top_reader {w : ℕ} (g U V : ℕ → BF (2 * (w + 2))) (op : ℕ → Bool → Bool → Bool)
+    (i : ℕ) (hg : g i = fun z => op i (U i z) (V i z)) (r : Fin 2)
+    (hU : U i = fun z => z (pos r 0)) : Degen (emb0 (w + 1)) g U V i :=
+  degen_of_const_input _ g U V op i hg ⟨false, by rw [hU]; funext y; simp [precomp]⟩
+
 /-- **OPEN (the atom at derivation level).** -/
 def TwoKeyTieSixDegenerate : Prop :=
   ∀ w : ℕ, 1 ≤ w → ∀ S : Finset (BF (2 * (w + 2))), SL S →
