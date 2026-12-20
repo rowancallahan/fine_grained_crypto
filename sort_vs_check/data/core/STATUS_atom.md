@@ -288,3 +288,18 @@ What is missing is a proof that two distinct such meetings are forced, rather th
 > In a cone-minimal sorter circuit of width ≥ 3, if t' has exactly one direct reader r = t' ⊕ h in U, and no gate of U computes ±t', then at least two gates of U are `LocalDegen` under the tie, or two gates of U merge non-locally (become equal up to complement to an earlier gate), at least two in total.
   - The two-branch semantics forces meetings on the 2(m−1) low outputs. What it does not force is that a meeting is *local*: a twin input, or a constant input.
 - **Not yet checked:** whether a minimal sorter can realise all its meetings in the non-local form. This is checkable in Lean on the 1915 width-3 families with the machine lead's computable defs (count gates satisfying the hypothesis of the refined claim). I have passed the statement to the Lean helper.
+
+## circuit layer and Lemma D (2026-12-20)
+
+New file `SortVsCheck/CircuitLayer.lean`; tests in `SortVsCheck/Tests/AtomTests.lean` (not in the root import).
+Build: `lake build SortVsCheck.CircuitLayer` and `lake build SortVsCheck.Tests.AtomTests`. Axioms of everything below: `propext, Classical.choice, Quot.sound`.
+
+- **No new gate-list type.** The layer is `Theta.Der S k g op U V` (distinct non-trivial classes, so `Distinct` is built in) with `LocalDegen j g U V i`.
+- **Lemma D was already proved at the `Degen` level** (`degenerate_drop`). New: `lemmaD_atom` (any atom substitution, so `upd x c` and `embAt` alike), `lemmaD_local` (pair tie: `N (fam|tie) + #LocalDegen ≤ N fam`), and `der_le_N` (`k ≤ N S`).
+- **Bridge:** `exists_der` gives a derivation for every `SL` family, so the bridge from families to gate lists holds. `DegSix` is defined as `TwoKeyPairTieCount`. Proved: `degSix_imp_pairSix : DegSix → TwoKeyPairSixFrom1` and `strictSeparation_three_of_degSix`.
+- **Open Props:** `MaskedTopReaderLocal` (six `LocalDegen` gates) and `MaskedTopReader` (six gates that are `LocalDegen` or `NonLocalMerge`), both over `MaskedReader r k g op U V i`: exactly one gate input is ±(top-pair bit `pos r 0`), it is XOR-combined with a `h` independent of the top pair, and no other gate has such an input. Cone-minimality is not encoded. Gates of a derivation are non-trivial, so "input computes ±t'" means a literal wire.
+- **decide-checked examples (`AtomTests`):**
+  - Toy model (inputs a, b, z): `toy_der`, `toy_N : N = 4`, all four gates `LocalDegen` under the tie, `toy_kill : N(fam|tie) = 0`. The mask wires are `u = b`, `v = a` (`toy_u`, `toy_v`).
+  - 134-family fragment (g4 = a1 ∧ b2 as the concrete "other bits" gate): `frag_exact` shows exactly {g0, g8, g6, g7, g9, g10}, six of seven gates, are `LocalDegen` under `embAt 1 0` (g4 is not). `frag_g9_twin` shows g9's inputs merge.
+  - Meeting gate `G = (b0 ⊕ p) ∧ (h ∧ s)`: `meet_exact` shows only the masked reader `A = b0 ⊕ p` is `LocalDegen`; `G` is not.
+- **Not done:** the count of the `MaskedReader` hypothesis on the 1915 width-3 families (needs the machine lead's computable defs, which are not on main yet). The fragment and meeting examples are not full derivations of sorters.
