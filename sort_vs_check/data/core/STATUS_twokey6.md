@@ -606,3 +606,44 @@ What is needed, in order:
 - (c) `degCount n gs j c = (I.card)` for the set I of indices with `LocalDegen` under `embAt`. This needs the two-key variable layout (`pos i l`, 2l + i in the tables) to match `embAt w j`.
 
 Until (a)–(c) exist, the exe counts are computations only.
+
+---
+
+## Trade-off tests T1 / T2 (Lean `lake exe tradeoff`, `TradeoffMain.lean`)
+
+- Data: all held width-3 circuits.
+  - The earlier sets: 17 gates (1915), 18 (1066), 19 (715).
+  - New non-optimal sets from `grow18.py` with other windows: 18 gates k = 4 (232), 19 gates k = 4 (191), 20 gates k = 3 (185), 20 gates k = 4 (109).
+  - Counts per r include duplicates between files.
+- Every circuit is asserted to be a sorter.
+- Per circuit: r (gates) and D_j = max_c `degCount` for j = top, middle, bottom.
+
+| r | circuits | min D_top | min D_mid | min D_bot | min (D_top + D_mid + D_bot) | min max D | circuits with max D = 6 |
+|---|---|---|---|---|---|---|---|
+| 17 | 1915 | 6 | 7 | 5 | 18 | 7 | 0 |
+| 18 | 1298 | 5 | 6 | 5 | 18 | 6 | 1 |
+| 19 | 906 | 5 | 6 | 5 | 18 | 7 | 0 |
+| 20 | 294 | 6 | 6 | 4 | 20 | 7 | 0 |
+
+### T1: inequalities that hold on all data
+- **D_top + D_mid + D_bot ≥ 18 = 6·w**, for every r. Strongest affine versions in r: sum ≥ 18, sum ≥ 16 + (r − 17), sum ≥ 14 + 2(r − 17).
+  With the r-term, the r = 17 case binds for slope ≤ 2.
+- **D_top ≤ 5 ⇒ D_mid ≥ 8**: every circuit with a weak top pair has middle pair 8.
+- max D ≥ 6 (best constant). Also max D ≥ 7 for every r ≠ 18.
+- D_mid ≥ 6 always. D_top + D_mid ≥ 12 always.
+- The pair-sum form is the most suggestive: **the per-pair counts average at least 6** on every circuit, which would give max D ≥ 6 by averaging.
+  A width-general version, Σ_j D_j ≥ 6w, is the natural candidate statement. It is not tested at width 4 (no width-4 circuits held).
+
+### T2: does a weak tie cost an extra gate?
+- At r = 17 (optimal), max D ≥ 7 on all 1915.
+- **The only circuit with max D = 6 has r = 18.**
+- On data, then: "best tie 6 only with an extra gate". The potential would be r − 17 ≥ 6 − max D + … against max D ≥ 7 at the optimum.
+- Caveat: it is one circuit. The non-optimal sets are resynthesised windows of optimal circuits, not uniform samples, and there are no width-4 data.
+
+### DegSix SAT runs (final)
+- w = 2, r = 9, K = 5: no answer in 700 s.
+- w = 3, r = 17, 18, K = 5: no answer in 1800 s each.
+- w = 2, r = 10–12: no answers recorded (the shell loop's output file is empty, so they timed out).
+- No counterexample to DegSix.
+
+Bridge (a)–(c): next.
