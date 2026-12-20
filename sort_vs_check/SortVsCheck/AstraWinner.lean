@@ -152,15 +152,20 @@ def TwoKeyExactChain : (m : ℕ) → Finset (BF (2 * m)) → Prop
   | w+3, S => SL S ∧ (∀ p, IsWire S (fun z => sort2 (w+3) z p)) ∧ N S = 4*(w+3) ∧
       TwoKeyExactChain (w+2) (S.image (precomp (emb0 (w+2))))
 
-theorem twoKey_exact_chain {m : ℕ} (hw : 2 ≤ m) {S : Finset (BF (2*m))}
-    (hs : SL S) (hW : ∀ p, IsWire S (fun z => sort2 m z p)) (cap : N S ≤ 4*m) :
-    TwoKeyExactChain m S := by
-  have eq := le_antisymm cap (twoKeyN_iff.mp (sortFamBound_two_4w hw) S hs hW)
-  obtain ⟨w,rfl⟩ : ∃ w, m = w+2 := ⟨m-2,by omega⟩
-  induction w with
-  | zero => exact ⟨hs,hW,eq⟩
-  | succ w ih =>
-    refine ⟨hs,hW,eq,?_⟩
+private theorem twoKey_dual_wires {m : ℕ} {S : Finset (BF (2*m))}
+    (wires : ∀ p, IsWire S (fun z => sort2 m z p)) :
+    ∀ p, IsWire (S.image dual) (fun z => sort2 m z p) := by
+  intro p
+  obtain ⟨i,j,rfl⟩ := pos_surjective p
+  have e := dualSort_wire (n := 2) (w := m) (sort2 m) i j
+  rw [(isSort_sort2 m).dualSort.eq_sort2] at e
+  rw [e]
+  exact isWire_dual (wires _)
+
+private theorem twoKey_zero_step {w : ℕ} {S : Finset (BF (2*(w+3)))}
+    (hs : SL S) (hW : ∀ p, IsWire S (fun z => sort2 (w+3) z p)) :
+    let U := S.image (precomp (emb0 (w+2)))
+    SL U ∧ (∀ p, IsWire U (fun z => sort2 (w+2) z p)) ∧ N U + 4 ≤ N S := by
     let U := S.image (precomp (emb0 (w+2)))
     have sl : SL U := sl_cmp _ (emb0_atom (w+2)) hs
     have wires (p) : IsWire U (fun z => sort2 (w+2) z p) := by
@@ -171,9 +176,60 @@ theorem twoKey_exact_chain {m : ℕ} (hw : 2 ≤ m) {S : Finset (BF (2*m))}
       rw [e]
       exact isWire_cmp _ (emb0_atom (w+2)) (hW _)
     have drop : N U + 4 ≤ N S := step4 hs hW
+    exact ⟨sl,wires,drop⟩
+
+theorem twoKey_exact_chain {m : ℕ} (hw : 2 ≤ m) {S : Finset (BF (2*m))}
+    (hs : SL S) (hW : ∀ p, IsWire S (fun z => sort2 m z p)) (cap : N S ≤ 4*m) :
+    TwoKeyExactChain m S := by
+  have eq := le_antisymm cap (twoKeyN_iff.mp (sortFamBound_two_4w hw) S hs hW)
+  obtain ⟨w,rfl⟩ : ∃ w, m = w+2 := ⟨m-2,by omega⟩
+  induction w with
+  | zero => exact ⟨hs,hW,eq⟩
+  | succ w ih =>
+    refine ⟨hs,hW,eq,?_⟩
+    let U := S.image (precomp (emb0 (w+2)))
+    obtain ⟨sl,wires,drop⟩ := twoKey_zero_step hs hW
+    change N U + 4 ≤ N S at drop
     have lo := twoKeyN_iff.mp (sortFamBound_two_4w (show 2 ≤ w+2 by omega)) U sl wires
     have eqU : N U = 4*(w+2) := by omega
     exact ih (by omega) sl wires eqU.le eqU
+
+/-- Both keys may share any prefix leaving at least two bits. -/
+def TwoKeyExactTree : (m : ℕ) → Finset (BF (2*m)) → Prop
+  | 0, _ => False
+  | 1, _ => False
+  | 2, S => TwoKeyExactChain 2 S
+  | w+3, S => TwoKeyExactChain (w+3) S ∧
+      TwoKeyExactTree (w+2) (S.image (precomp (emb0 (w+2)))) ∧
+      TwoKeyExactTree (w+2) (S.image (precomp (emb1n 2 (w+2))))
+
+theorem twoKey_exact_tree {m : ℕ} (hw : 2 ≤ m) {S : Finset (BF (2*m))}
+    (hs : SL S) (hW : ∀ p, IsWire S (fun z => sort2 m z p)) (cap : N S ≤ 4*m) :
+    TwoKeyExactTree m S := by
+  obtain ⟨w,rfl⟩ : ∃ w, m = w+2 := ⟨m-2,by omega⟩
+  induction w with
+  | zero => exact twoKey_exact_chain hw hs hW cap
+  | succ w ih =>
+    refine ⟨twoKey_exact_chain hw hs hW cap,?_,?_⟩
+    · obtain ⟨sl,wires,drop⟩ := twoKey_zero_step hs hW
+      exact ih (by omega) sl wires (by omega)
+    let V := (S.image dual).image (precomp (emb0 (w+2)))
+    obtain ⟨sv,wv,dropv⟩ := twoKey_zero_step (sl_dual hs) (twoKey_dual_wires hW)
+    have equ : V.image dual = S.image (precomp (emb1n 2 (w+2))) := by
+      unfold V
+      rw [Finset.image_image, Finset.image_image]
+      have neg (z : Fin (2*(w+2)) → Bool) :
+          negIn (emb0 (w+2) (negIn z)) = emb1n 2 (w+2) z := by
+        funext p
+        obtain ⟨i,j,rfl⟩ := pos_surjective p
+        cases j using Fin.cases <;> simp [negIn]
+      congr 1
+      funext f z
+      simp only [Function.comp_apply, dual, precomp, neg, Bool.not_not]
+    rw [← equ]
+    apply ih (by omega) (sl_dual sv) (twoKey_dual_wires wv)
+    rw [N_dual] at dropv ⊢
+    omega
 
 theorem patternWinner_all {w : ℕ} (k : Fin 3) :
     patternWinner (w := w) k (fun _ => true) = fullWinner k := by
@@ -3283,6 +3339,28 @@ theorem muxResidual_tight_masked_chain {w : ℕ} (hw : 2 ≤ w+1)
     obtain ⟨sl,wires,le⟩ := patternWinner_twoKey hF k d (sl_cmp _ (zero_atom {k}) hS)
       (fun p => isWire_cmp _ (zero_atom {k}) (hW p))
     exact twoKey_exact_chain hw sl wires (le.trans (by omega))
+  exact Or.inr exc
+
+theorem muxResidual_tight_masked_tree {w : ℕ} (hw : 2 ≤ w+1)
+    {S : Finset (BF (3 * (w+2)))} {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (hS : SL S)
+    (hW : ∀ p, IsWire S (fun z => F z p))
+    {i j k : Fin 3} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
+    (tight : N (twoTopZeroW S i j) = 6*(w+1) + 1)
+    (hm : Mask.Masked (pos k 0) false (twoTopZeroW S i j)) :
+    (∃ d, N ((twoTopZeroW S i j).image (precomp (patternWinner k d))) = 4*(w+1) ∧
+      TwoKeyExactTree (w+1) (winnerTwoKey k d (twoTopZeroW S i j))) ∨
+      ∃ r, WinnerReader F k (twoTopZeroW S i j) r ∧
+        ¬WinnerLiteralGate F k (twoTopZeroW S i j) r ∧
+        (LeadingOr F k (twoTopZeroW S i j) → r ≠ 0) := by
+  rcases muxResidual_tight_masked_chain hw hF hS hW hij hik hjk tight hm with ⟨d,n,c⟩ | exc
+  · refine Or.inl ⟨d,n,?_⟩
+    cases w with
+    | zero => omega
+    | succ w =>
+      cases w with
+      | zero => exact c
+      | succ w => exact twoKey_exact_tree hw c.1 c.2.1 c.2.2.1.le
   exact Or.inr exc
 
 end SortVsCheck
