@@ -327,12 +327,12 @@ theorem lastTop_no_two_transmitting_parents {w : ℕ} (hw : 2 ≤ w + 1)
 
 /-- A mask transmitting even one omitted bit realizes both values with
 every prescribed pattern of the other maximum low bits. -/
-theorem lastTop_mask_pattern {w : ℕ}
+theorem lastTop_mask_all_rank_pattern {w : ℕ}
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (s : Fin (w+1))
     {g : BF (3 * (w+2))} (hg : Mask.Thru (pos k 0) g (maxLowResidual F k s))
     (d : Fin (w+1) → Bool) (b : Bool) :
-    ∃ z, g z = b ∧ ∀ l, l ≠ s → maxLowResidual F k l z = d l := by
+    ∃ z, g z = b ∧ ∀ l, l ≠ s → ∀ r : Fin 3, F (zero {k} z) (pos r l.succ) = d l := by
   obtain ⟨a,ha⟩ := exists_ne k
   let z : Fin (3 * (w+2)) → Bool := ofKeys fun i =>
     Fin.cases false (fun l => if l = s then decide (i = a) else d l)
@@ -365,14 +365,28 @@ theorem lastTop_mask_pattern {w : ℕ}
       simp [t,upd]
     rw [low,high] at eq
     simp at eq
+  have allRanks (c : Bool) (l : Fin (w+1)) (hl : l ≠ s) (r : Fin 3) :
+      F (zero {k} (upd t c z)) (pos r l.succ) = d l := by
+    obtain ⟨π,hπ⟩ := (hF (zero {k} (upd t c z))).1
+    have ne : pos (π r) l.succ ≠ t := by simp [t,pos_eq_iff]
+    simpa [key,upd_ne ne,z,hl] using congrFun (hπ r) l.succ
   by_cases hb : g (upd t false z) = b
-  · exact ⟨_,hb,fun l hl => by simp [low,hl]⟩
+  · exact ⟨_,hb,allRanks false⟩
   have h : g (upd t true z) = b := by
     revert hb flip
     generalize g (upd t false z) = x
     generalize g (upd t true z) = y
     cases x <;> cases y <;> cases b <;> decide
-  exact ⟨_,h,fun l hl => by simp [high,hl]⟩
+  exact ⟨_,h,allRanks true⟩
+
+theorem lastTop_mask_pattern {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (s : Fin (w+1))
+    {g : BF (3 * (w+2))} (hg : Mask.Thru (pos k 0) g (maxLowResidual F k s))
+    (d : Fin (w+1) → Bool) (b : Bool) :
+    ∃ z, g z = b ∧ ∀ l, l ≠ s → maxLowResidual F k l z = d l := by
+  obtain ⟨z,hz,out⟩ := lastTop_mask_all_rank_pattern hF k s hg d b
+  exact ⟨z,hz,fun l hl => out l hl 2⟩
 
 /-- A fixed wire paired with a mask cannot decode two different maximum
 bits when the mask transmits a third bit. -/
@@ -394,6 +408,19 @@ theorem lastTop_no_shared_partner {w : ℕ}
   have := Fintype.card_le_of_surjective _ sur
   simp at this
 
+private theorem third_low_bit {w : ℕ} (hw : 3 ≤ w+1) (i j : Fin (w+1)) :
+    ∃ s, i ≠ s ∧ j ≠ s := by
+    by_contra hn
+    have sub : Finset.univ ⊆ ({i,j} : Finset (Fin (w+1))) := by
+      intro s _
+      by_contra h
+      simp at h
+      exact hn ⟨s,Ne.symm h.1,Ne.symm h.2⟩
+    have h := Finset.card_le_card sub
+    have c := Finset.card_insert_le i ({j} : Finset (Fin (w+1)))
+    simp only [Finset.card_univ,Fintype.card_fin,Finset.card_singleton] at h c
+    omega
+
 /-- With at least three low bits, all direct partners of a common
 transmitting mask are pairwise distinct up to complement. -/
 theorem lastTop_direct_partners_injective {w : ℕ} (hw : 3 ≤ w+1)
@@ -405,16 +432,7 @@ theorem lastTop_direct_partners_injective {w : ℕ} (hw : 3 ≤ w+1)
     Function.Injective (fun l => norm (v l)) := by
   intro i j he
   by_contra hij
-  obtain ⟨s,hi,hj⟩ : ∃ s, i ≠ s ∧ j ≠ s := by
-    by_contra hn
-    have sub : Finset.univ ⊆ ({i,j} : Finset (Fin (w+1))) := by
-      intro s _
-      by_contra h
-      simp at h
-      exact hn ⟨s,Ne.symm h.1,Ne.symm h.2⟩
-    have h := Finset.card_le_card sub
-    simp [hij] at h
-    omega
+  obtain ⟨s,hi,hj⟩ := third_low_bit hw i j
   obtain ⟨φ,hφ⟩ : ∃ φ : Bool → Bool, v j = fun z => φ (v i z) := by
     rcases norm_eq_cases (show norm (v j) = norm (v i) from he.symm) with e | e
     · exact ⟨id,e⟩
@@ -422,5 +440,60 @@ theorem lastTop_direct_partners_injective {w : ℕ} (hw : 3 ≤ w+1)
   apply lastTop_no_shared_partner hF k s i j hi hj hij (hg s) (v i) (op i)
     (fun a b => op j a (φ b)) (gate i)
   rw [gate j,hφ]
+
+/-- If the mask transmits a different bit, a direct output gate that
+uses its mask input essentially must be XOR or XNOR. -/
+theorem lastTop_direct_xor {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) {s i : Fin (w+1)} (hi : i ≠ s)
+    {g v : BF (3 * (w+2))} (hg : Mask.Thru (pos k 0) g (maxLowResidual F k s))
+    (op : Bool → Bool → Bool) (gate : maxLowResidual F k i = fun z => op (g z) (v z))
+    (essential : ∃ c, op false c ≠ op true c) :
+    ∃ b, ∀ x y, op x y = xor b (xor x y) := by
+  have row (x : Bool) : op x false ≠ op x true := by
+    intro same
+    have fixed (d : Bool) : op x false = d := by
+      obtain ⟨z,hz,out⟩ := lastTop_mask_pattern hF k s hg (fun _ => d) x
+      have e := out i hi
+      rw [gate] at e
+      simp only [hz] at e
+      cases hv : v z <;> simp [hv,← same] at e <;> exact e
+    exact Bool.false_ne_true ((fixed false).symm.trans (fixed true))
+  refine ⟨op false false,?_⟩
+  revert essential row
+  have tab : op = fun a c => if a then (if c then op true true else op true false)
+      else (if c then op false true else op false false) := by
+    funext a c
+    cases a <;> cases c <;> rfl
+  rw [tab]
+  generalize op true true = x
+  generalize op true false = y
+  generalize op false true = z
+  generalize op false false = t
+  cases x <;> cases y <;> cases z <;> cases t <;> decide
+
+/-- An essential direct partner cannot be any rank’s low output up to
+complement. A third bit lets the mask vary with both outputs fixed. -/
+theorem lastTop_partner_not_rank {w : ℕ} (hw : 3 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k r : Fin 3) (i j : Fin (w+1))
+    {g v : BF (3 * (w+2))} (hg : ∀ s, Mask.Thru (pos k 0) g (maxLowResidual F k s))
+    (op : Bool → Bool → Bool) (gate : maxLowResidual F k i = fun z => op (g z) (v z))
+    (essential : ∃ c, op false c ≠ op true c) :
+    norm v ≠ norm (fun z => F (zero {k} z) (pos r j.succ)) := by
+  intro he
+  obtain ⟨s,hi,hj⟩ := third_low_bit hw i j
+  obtain ⟨b,hb⟩ := lastTop_direct_xor hF k hi (hg s) op gate essential
+  obtain ⟨φ,hφ⟩ : ∃ φ : Bool → Bool, v = fun z => φ (F (zero {k} z) (pos r j.succ)) := by
+    rcases norm_eq_cases he with e | e
+    · exact ⟨id,e⟩
+    · exact ⟨Bool.not,e⟩
+  have fixed (x : Bool) : xor b (xor x (φ false)) = false := by
+    obtain ⟨z,hz,out⟩ := lastTop_mask_all_rank_pattern hF k s (hg s) (fun _ => false) x
+    have eq : maxLowResidual F k i z = false := out i hi 2
+    rw [gate] at eq
+    simpa only [hz,hφ,out j hj r,hb] using eq
+  have e := (fixed false).trans (fixed true).symm
+  cases b <;> cases h : φ false <;> simp [h] at e
 
 end SortVsCheck
