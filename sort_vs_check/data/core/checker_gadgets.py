@@ -9,8 +9,10 @@ def le(x, y, carry): return int(x < y or (x == y and carry))
 top = [((a, b, c, p, q), (le(a, b, p) & le(b, c, q),)) for a, b, c, p, q in itertools.product((0, 1), repeat=5)]
 mode = sys.argv[1]
 if mode == 'top':
-    for s in range(4, 10):
-        r = synth(5, top, s, tlim=1800); print('top size', s, 'SAT' if r not in (None, 'unk') else r, flush=True)
+    lo = int(sys.argv[2]) if len(sys.argv) > 2 else 4
+    tl = int(sys.argv[3]) if len(sys.argv) > 3 else 1800
+    for s in range(lo, 10):
+        r = synth(5, top, s, tlim=tl); print('top size', s, 'SAT' if r not in (None, 'unk') else r, flush=True)
         if r not in (None, 'unk'): print(r); break
 else:
     S = list(itertools.product((0, 1), repeat=2))
@@ -25,7 +27,9 @@ else:
     for perm in itertools.permutations(S):
         encs.setdefault(canon(perm), perm)
     reps = list(encs.values()); print('encoding classes', len(reps), flush=True)
+    only = int(sys.argv[2]) if len(sys.argv) > 2 else None
     for ei, Ein in enumerate(reps):
+        if only is not None and ei != only: continue
         for eo, Eout in enumerate(reps):
             rows = []
             for a, b, c in itertools.product((0, 1), repeat=3):

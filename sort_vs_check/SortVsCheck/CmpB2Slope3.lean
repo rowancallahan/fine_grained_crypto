@@ -880,7 +880,19 @@ theorem cmpLowerOpen_three : CmpLowerOpen (fun w => 3 * w - 2) := by
 
 /-! ### 5(ii): the single extra fact that lifts `3w - 2` to `4w - 3` -/
 
-/-- **OPEN (the lifting fact, 5(ii)).**  In a straight-line family `S` containing a pure pair
+/-- **REFUTED as stated (2026-12-20); kept for the record, see `PairKillMinOpen` for the repaired
+step.**  The universal statement over all straight-line families is false: a family can be padded
+(each input `x_i` is hidden behind masks, `Y_i = x_i + z_i + r_i`, every summand of
+`F = maj(x1,x2,maj(x3,x4,x5))` is computed as a product of shares masked by a fresh pad) so that
+`F` is a wire (`Ch 4 F 8 0`) but every eligible two-variable fixing (only fixings of two inputs
+with three essential variables left qualify) loses exactly two classes (`X_i = x_i + z_i`), never
+four.  Checked exactly by `data/core/cmp_b2/pairkill_check.py` (729 classes before, 727 after
+each of the 16 eligible fixings; independent of `data/astra/pair_counter.py`).  There is no Lean
+proof of `¬ PairKillOpen` (the smallest witness has 186 variables).  The statement fails because it
+asks the *given* family to lose four classes; padding is defeated by asking for a family of
+minimum size, i.e. `PairKillMinOpen`.
+
+**Original docstring.**  **OPEN (the lifting fact, 5(ii)).**  In a straight-line family `S` containing a pure pair
 chain `f` (the carry-in comparator `LT_k ∨ (EQ_k ∧ e)`, up to renaming and literals; `Ch 4 f n 0`
 with `n = 4 k ≥ 4`), there is one pair level `(a, b)` and constants `(α, β)` that tie the pair
 such that fixing both variables removes the level (the result is again a pure pair chain of
@@ -953,8 +965,109 @@ theorem cmpLowerOpen_four_of_pairKill (H : PairKillOpen) :
 theorem twoKeyCheckerTarget_of_pairKill (H : PairKillOpen) : ∀ w, TwoKeyCheckerTarget w :=
   cmpLowerOpen_four_iff.1 (cmpLowerOpen_four_of_pairKill H)
 
+/-! ### The repaired step: minimum families (padding cannot defeat it) -/
+
+/-- **OPEN (repaired lifting fact).**  If a straight-line family `S` has a pure pair chain
+`f` (`Ch 4 f n 0`, `n ≥ 1`) as a wire, then for some pair `(a, b)` and tie constants `(α, β)` the
+restriction `f' = fixv b β (fixv a α f)` is a pure pair chain of weight `n - 4` and **some**
+straight-line family `S'` having `f'` as a wire has `N S' + 4 ≤ N S`.  `S'` is not required to be
+the restriction of `S`, so padding `S` only makes the hypothesis easier.  Equivalently
+`Nmin f ≥ Nmin f' + 4` where `Nmin` is the least `N` of a family with the given wire; this
+holds for the ripple chain and (checked by `pairkill_check.py`) for every minimum family of the
+3-variable pure pair chains and for all 65 optimal `LE_2` circuits (tie on the MSB pair leaves
+`LE_1`, `N : 5 → 1`). -/
+def PairKillMinOpen : Prop :=
+  ∀ (m : ℕ) (S : Finset (BF m)), SL S → ∀ (f : BF m) (n : ℕ), Ch 4 f n 0 → 1 ≤ n →
+    IsWire S f → ∃ (a b : Fin m) (α β : Bool) (n' : ℕ) (S' : Finset (BF m)), a ≠ b ∧
+      Ch 4 (fixv b β (fixv a α f)) n' 0 ∧ n' + 4 = n ∧
+      SL S' ∧ IsWire S' (fixv b β (fixv a α f)) ∧ N S' + 4 ≤ N S
+
+/-- **OPEN (image form, for minimum families only).**  As `PairKillOpen`, but only for families
+`S` of minimum `N` among the families with wire `f`.  Stronger than `PairKillMinOpen`
+(`pairKillMin_of_image`), weaker than `PairKillOpen`. -/
+def PairKillMinImageOpen : Prop :=
+  ∀ (m : ℕ) (S : Finset (BF m)), SL S → ∀ (f : BF m) (n : ℕ), Ch 4 f n 0 → 1 ≤ n →
+    IsWire S f → (∀ S' : Finset (BF m), SL S' → IsWire S' f → N S ≤ N S') →
+    ∃ (a b : Fin m) (α β : Bool) (n' : ℕ), a ≠ b ∧
+      Ch 4 (fixv b β (fixv a α f)) n' 0 ∧ n' + 4 = n ∧
+      N ((S.image (precomp (upd a α))).image (precomp (upd b β))) + 4 ≤ N S
+
+theorem pairKillMinImage_of_pairKill (H : PairKillOpen) : PairKillMinImageOpen :=
+  fun m S hS f n h hn hW _ => H m S hS f n h hn hW
+
+/-- A family of least `N` with wire `f` below any given one. -/
+theorem exists_min_family {m : ℕ} (f : BF m) (S : Finset (BF m)) (hS : SL S) (hW : IsWire S f) :
+    ∃ S0 : Finset (BF m), SL S0 ∧ IsWire S0 f ∧ N S0 ≤ N S ∧
+      ∀ S' : Finset (BF m), SL S' → IsWire S' f → N S0 ≤ N S' := by
+  classical
+  have hex : ∃ k, ∃ S' : Finset (BF m), SL S' ∧ IsWire S' f ∧ N S' = k := ⟨_, S, hS, hW, rfl⟩
+  obtain ⟨S0, h0, h0W, hk⟩ := Nat.find_spec hex
+  refine ⟨S0, h0, h0W, ?_, ?_⟩
+  · rw [hk]; exact Nat.find_min' hex ⟨S, hS, hW, rfl⟩
+  · intro S' h' hW'
+    rw [hk]; exact Nat.find_min' hex ⟨S', h', hW', rfl⟩
+
+theorem pairKillMin_of_image (H : PairKillMinImageOpen) : PairKillMinOpen := by
+  intro m S hS f n h hn hW
+  obtain ⟨S0, h0, h0W, hle, hmin⟩ := exists_min_family f S hS hW
+  obtain ⟨a, b, α, β, n', hab, h1, hn', hkill⟩ := H m S0 h0 f n h hn h0W hmin
+  exact ⟨a, b, α, β, n', _, hab, h1, hn', sl_cmp _ (upd_atom b β) (sl_cmp _ (upd_atom a α) h0),
+    isWire_cmp _ (upd_atom b β) (isWire_cmp _ (upd_atom a α) h0W), by omega⟩
+
+theorem pairKillMin_of_pairKill (H : PairKillOpen) : PairKillMinOpen :=
+  pairKillMin_of_image (pairKillMinImage_of_pairKill H)
+
+/-- `PairKillMinOpen` gives the weight-`4` chain bound. -/
+theorem ch_lower_four_min (H : PairKillMinOpen) {m : ℕ} : ∀ (k : ℕ) (S : Finset (BF m)),
+    N S ≤ k → SL S → ∀ (f : BF m) (n s : ℕ), Ch 4 f n s → IsWire S f → n ≤ N S := by
+  intro k
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+  intro S hk hS f n s h hW
+  by_cases hn : n = 0
+  · omega
+  have hfT : ¬Triv f := h.not_triv (by norm_num) (by omega)
+  have hf : f ∈ S := hW.resolve_left fun ha => hfT (atom_triv ha)
+  by_cases hs : 1 ≤ s
+  · obtain ⟨x, c, n', s', hdep, h1, hn', hnc⟩ := h.remove_single (by norm_num) hs
+    have hkill := kill_one hS x c ⟨f, hf, hfT, hdep⟩
+    have := ih (N (S.image (precomp (upd x c)))) (by omega) _ le_rfl
+      (sl_cmp _ (upd_atom x c) hS) _ _ _ h1 (isWire_cmp _ (upd_atom x c) hW)
+    omega
+  · have hs0 : s = 0 := by omega
+    subst hs0
+    obtain ⟨a, b, α, β, n', S', _, h1, hn', hS', hW', hkill⟩ := H m S hS f n h (by omega) hW
+    have := ih (N S') (by omega) S' le_rfl hS' _ _ _ h1 hW'
+    omega
+
+/-- Conditional `4w - 3` from the repaired step. -/
+theorem cmpLowerOpen_four_of_pairKillMin (H : PairKillMinOpen) :
+    CmpLowerOpen (fun w => 4 * w - 3) := by
+  intro w C hC
+  rcases Nat.eq_zero_or_pos w with rfl | hw
+  · simp
+  obtain ⟨w', rfl⟩ : ∃ w', w = w' + 1 := ⟨w - 1, by omega⟩
+  have hSL := sl_gateSet C.program B2 (fanInAtMost_two_full C.program)
+  have hW : IsWire (gateSet C.program B2) (LE (w' + 1)) := by
+    have e : (LE (w' + 1)) = C.program.wireFunction B2 (C.outputs 0) := by
+      funext z; exact (hC z).symm
+    rw [e]; exact isWire_wireFunction _ _ _
+  have h1 := ch_lower_four_min H _ _ le_rfl hSL _ _ _ (ch_LE_four w') hW
+  have hc : (gateSet C.program B2).card ≤ C.size := by
+    simpa [gateSet] using (Finset.card_image_le (s := (Finset.univ : Finset (Fin C.size)))
+      (f := fun j => C.program.gateFunction B2 j))
+  have := (N_le_card (gateSet C.program B2)).trans hc
+  show 4 * (w' + 1) - 3 ≤ C.size
+  omega
+
+/-- `PairKillMinOpen` gives `TwoKeyCheckerTarget` (`4w - 3`) for every `w`. -/
+theorem twoKeyCheckerTarget_of_pairKillMin (H : PairKillMinOpen) : ∀ w, TwoKeyCheckerTarget w :=
+  cmpLowerOpen_four_iff.1 (cmpLowerOpen_four_of_pairKillMin H)
+
 #print axioms cmp_size_ge_three
 #print axioms cmpLowerOpen_three
 #print axioms twoKeyCheckerTarget_of_pairKill
+#print axioms pairKillMin_of_pairKill
+#print axioms twoKeyCheckerTarget_of_pairKillMin
 
 end SortVsCheck

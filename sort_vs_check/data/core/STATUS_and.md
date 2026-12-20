@@ -117,3 +117,64 @@ budget (3) but the forcing statement is exactly the missing content.
   - `andTightImpossible_of_forced`: `TightAndPrivateForced w → AndTightImpossible w`. This is conditional.
 - OPEN: `TightAndPrivateForced w` (CoreReuse.lean l.334). Blocker: the cone of partner h reaches every level, so no gate is forced private (O1).
 - Status of `MuxLowerOpen`: still open. It still needs both `AndTightImpossible` and `XorTightImpossible`.
+
+## k8 lead: PAUSED (2026-12-16)
+
+- Where I stopped:
+  - All Lean work is pushed; the build is green at cdb66a1.
+  - Merged the HYPMIN helper branch (NAND hypothesis-minimisation data, partial w=2 searches; no Lean).
+  - No solver runs are active.
+- Open, in order:
+  1. `TightAndPrivateForced w` (CoreReuse.lean l.334). Equivalently, prove `AndTightImpossible w` directly.
+  2. `XorTightImpossible w` (CoreAnd.lean).
+  3. Together, 1 and 2 give `MuxLowerOpen` ⇒ `WidthStep 3 8` ⇒ separation of three keys at all widths.
+- Next step: find a structural reason why the gate g that masks the last top cannot share its partner h with the rest of the family in the tight case (B + 1). The pure counting route is blocked by O1.
+- Fallback route: a B + 3 step for w ≥ W0 plus `L9Small`.
+
+## k8 lead: resumed 2026-12-20. Astra's double-zero theorems vs the AND/XOR tight cases
+
+Merged:
+- origin/main;
+- origin/astra/exchange. Astra's new Lean is only on this branch, not on main.
+
+Before building I scanned the diff for axiom, sorry, native_decide, bv_decide, #eval, initialize, IO and unsafe. Nothing was found except one comment. I rooted `AstraWinner` and the new `CoreO2` in `SortVsCheck.lean`. Before that, AstraWinner was not imported by the root.
+
+Build: `Build completed successfully (5695 jobs).` Each of the following depends only on [propext, Classical.choice, Quot.sound]:
+- `twoTopZeroW_six_minus_one`
+- `muxResidual_tight_winner_interval`
+- `muxResidual_two_of_small`
+- `muxResidualLower_two_of_tightO2`
+
+I checked Astra's claims against the Lean statements. They hold as stated: every double-zero residual has ≥ 6m−1 classes (m = w+1 ≥ 2, no hypotheses). At exactly 6m−1 the leading low output is a signed OR (`patternWinner_leading_or`).
+
+### (1) Plain words: what this gives for AndTightImpossible / XorTightImpossible
+
+**Neither is closed, and neither is reduced.** The tight case means N(T) = B+1, where B is a lower bound at width m. The new bound excludes it only when B ≤ 6m−3 (`muxResidual_two_of_small`). Every B we can prove is larger: B(m) ≥ 7m−1 from `widthStep_three_seven`, with bases 14 at m = 2 and 20 at m = 3. So the excluded range never meets a B we actually have. Tightness is consistent with the new bound for all B ≥ 6m−2. This covers both AND and XOR masks, because the bound does not look at the mask.
+
+Why the method stops short:
+- The proof gives N(T) ≥ L2(m) + m + (m−1), where L2 is the two-key family bound at width m. It adds +1 when there is no leading OR.
+- With the proved L2 = 4m this is 6m−1.
+- Under the conditional 5m (`TwoKeyAM0Open`) it is 7m−1. That is still < B+2 = 7m+1 for B = 7m−1.
+- To reach B+2 at the target B = 8m−4 it needs L2 ≥ 6m−2. A standard mux two-key sorter uses about 5m classes. This is my estimate, not verified, so L2 cannot be that large.
+- So the winner-slice counting alone stays roughly m classes short at slope 8. The missing classes are the ones that compute the 3-key comparison on the zero slice. They are invisible once a winner is fixed.
+
+`TightAndPrivateForced` (CoreReuse) is untouched as well.
+
+### (2) AND case in Lean
+
+There is nothing to finish: the new theorems give no reduction specific to AND.
+
+### (3) The single remaining gap, as one named Prop
+
+`TightO2 w` (CoreO2.lean). It assumes a tight residual together with every proved consequence of tightness, and asks for False. The assumed facts:
+- N T = B+1;
+- N(zero slice) = B, so B is attained, i.e. the exact minimum at width m;
+- `Mask.Masked` on the last top;
+- 4m ≤ N(one slice) ≤ B − m;
+- B ≥ 6m−2.
+
+`muxResidualLower_two_of_tightO2 (hw : 1 ≤ w)` proves `TightO2 w → MuxResidualLower w 2`. It is equivalent to `AndTightImpossible w ∧ XorTightImpossible w`, via `masked_split`. The case w = 0 (width 1 → 2) is not covered by this Prop; there the base SortFamBound 3 2 14 is already proved.
+
+What `TightO2` needs: one class that dies when the last top is set to 0, other than the masked reader g. The candidates are classes computing the comparison for the singled key k against the other two. They must depend on t′, yet the one slice gets them for free. Equivalently, show that the one-slice interval [4m, B−m] together with exactness of the zero slice forces a second death. The winner restrictions alone cannot do this; that is the O1 point above. The interval width at B = 8m−4 is 3m−4.
+
+Dead end added: winner-slice counting caps at L2 + 2m (see OBSTACLES O1).
