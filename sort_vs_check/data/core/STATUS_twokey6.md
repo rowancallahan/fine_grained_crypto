@@ -473,3 +473,51 @@ D_j(c) is the number of gates with an input whose restriction under a_j = b_j = 
 - **DegSix is `TwoKeyPairTieCount`** (for every derivation, some j has six `LocalDegen` gates, on the family or its dual). `strictSeparation_three_of_pairCount` already derives three-key separation from it.
 - One difference: DegSix as stated quantifies over cone-minimal circuits. `TwoKeyPairTieCount` quantifies over every derivation of every SL family, so it is a stronger statement.
   The cone reduction (kills only grow with extra gates) is not formalized; that is the bridge noted in STATUS_atom.md.
+
+---
+
+## Attack on DegSix, the exactly-6 configurations, and the Lean test harness
+
+### (1) Attack: SAT for D ≤ 5 at every (j, c)
+- `twokey6/adv_deg.py w r K T` encodes: an r-gate two-key sorter, distinct classes, every gate used, with D_j(c) ≤ K for all j, c. D is counted from the gates' own inputs, exactly as in `degCount`.
+- Sanity: w = 2, r = 9, K = 6 is SAT in 2.2 s. The circuit is `s22` in `CircTestCheck.lean`, `maxDeg = 6` by `decide +kernel`.
+- Runs at the time of writing:
+  - w = 2, r = 9, K = 5: **no answer in 700 s** (killed);
+  - w = 2, r = 10, 11, 12, K = 5: running;
+  - w = 3, r = 17, 18, K = 5: running, 1800 s each.
+- No circuit with D ≤ 5 everywhere found so far. The lowest max-D value reached is 6, at width 2 by the SAT sanity run and at width 3 by one 18-gate circuit.
+- The window hill-climb was not run separately: the direct SAT encoding is the stronger version of the same search.
+
+### (2) The exactly-6 circuits: which six gates (`twokey6/six.py`)
+| circuits | best tie | the six |
+|---|---|---|
+| width 2, 6 circuits | bottom | 1 both-reader, 1 single reader, 4 constant-successors |
+| width 2, 3 | top | 4 both-readers, 2 constant-successors |
+| width 2, 2 | top | 3 both-readers, 1 single reader, 2 constant-successors |
+| width 2, 2 | bottom | 4 single readers, 2 constant-successors |
+| width 2, 1 | top | 2 both-readers, 2 single readers, 2 constant-successors |
+| width 3, 18 gates, 1 | bottom (also middle) | 1 both-reader, 3 single readers, 2 constant-successors |
+
+- **No merged-input gate appears in any exactly-6 circuit.** The six are always readers plus successors of constant gates, with **at least 2 constant-successors** in every case.
+- The guess "2 both-readers + ≥ 2 single readers + 2 more" is **not** the pattern. The stable part is: readers (2 to 4) + constant-successors (2 to 4) = 6.
+
+### (3) Cone reduction
+Already on main: `kill_mono` and `topTieOpen_of_min` in `TopTie.lean` (two-key lead). I wrote a duplicate; the full build rejected the name clash, and I removed it before committing.
+
+### Lean test harness (user policy: tests as computable Lean)
+- `SortVsCheck/CircTest.lean` holds the computable defs on gate lists with `Nat` truth tables: `evalC`, `tieMask`, `degCount n gs j c`, `maxDeg n w gs`, `sortOut`, `isSorter`.
+- `SortVsCheck/CircTestCheck.lean` has checks by `decide +kernel` (kernel reduction, no `native_decide`):
+  - the AND/OR one-bit sorter;
+  - a non-sorter;
+  - the 9-gate width-2 sorter `s22` with `isSorter = true` and `maxDeg = 6`.
+- `DegSixMain.lean` with `lake exe degsix FILE.json …` (lakefile `[[lean_exe]] degsix`, not a default target) reads the exported circuits (`twokey6/circuits/*.json`, via `export_json.py`), asserts `isSorter` on each, and prints min / distribution of `maxDeg`.
+- **Comparison on all 3769 circuits: identical** to `degsix_json.py` (Python, same count) on every file:
+  - w3_17: all 7;
+  - w3_18: 6 / 7 / 8 = 1 / 590 / 475;
+  - w3_19: 7 / 8 / 9 = 77 / 397 / 241;
+  - w2: 6 / 7 / 8 = 14 / 50 / 9.
+  All circuits are sorters.
+- Run times: Lean `lake exe degsix` **1.9 s** (including JSON parsing and the sorter checks), Python **1.2 s**.
+- **Link to `LocalDegen`: NOT proved.** `degCount` counts the three `LocalDegen` kinds on the circuit's own gate list.
+  The correspondence needs a bridge from gate lists with `Nat` tables to `Theta.Der` with `BF` functions, and that bridge is not written. This is stated in the file header.
+- Full `lake build` → `Build completed successfully (5857 jobs).`

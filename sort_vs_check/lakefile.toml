@@ -41,3 +41,8 @@ globs = ["OAIExtMin.+"]
 # Suppress lake's per-import "designed for use with the module system" warning; lake
 # accumulates it across the import graph (multi-GB log, OOM) for these non-`module` files.
 allowNonModules = true
+
+# Circuit test driver: `lake exe degsix FILE.json ...` (computable defs in SortVsCheck/CircTest.lean).
+[[lean_exe]]
+name = "degsix"
+root = "DegSixMain"
