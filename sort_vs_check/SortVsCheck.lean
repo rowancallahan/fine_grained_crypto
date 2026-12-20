@@ -152,3 +152,5 @@ public import SortVsCheck.CmpU2
 public import SortVsCheck.CmpB2
 import SortVsCheck.AstraSplit
 public import SortVsCheck.CmpB2Slope3
+public import SortVsCheck.CoreO2
+public import SortVsCheck.AstraWinner

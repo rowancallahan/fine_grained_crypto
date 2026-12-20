@@ -115,6 +115,8 @@ costs the sum, because one gate may serve several jobs.
 weighted count), or a restriction that keeps one job costly while making the others free without
 making the first one free too.
 
+- k8 (2026-12-20): winner-slice counting (Astra's `twoTopZeroW_six_minus_one`) gives N(double-zero) >= L2(m)+2m-1, where L2 is the two-key bound. The +2 step at B ~ 8m needs L2 >= 6m-2, which is above a two-key sorter's size. The classes for the comparison on the zero slice are invisible on winner slices.
+
 ## O2. XOR masking (a gate that hides what it depends on)
 
 **Plain words.** A gate can be g = t ⊕ P, where t is an input bit and P is other work. Fixing t does
