@@ -496,4 +496,86 @@ theorem lastTop_partner_not_rank {w : ℕ} (hw : 3 ≤ w+1)
   have e := (fixed false).trans (fixed true).symm
   cases b <;> cases h : φ false <;> simp [h] at e
 
+/-- At exact loss one, a parent made constant cannot produce a surviving
+gate class distinct from the other parent, even if that parent depends on t. -/
+theorem tight_constant_parent {m : ℕ} {t : Fin m} {T : Finset (BF m)}
+    {g v f : BF m} (hg : g ∈ T) (hgT : ¬Triv g)
+    (hc : ∃ b, precomp (upd t false) g = fun _ => b)
+    (htight : N (T.image (precomp (upd t false))) + 1 = N T)
+    (hf : f ∈ T) (nt : ¬Triv (precomp (upd t false) f)) (hv : IsWire T v)
+    (op : Bool → Bool → Bool) (gate : f = fun z => op (g z) (v z)) :
+    norm v = norm f := by
+  let e := upd t false
+  let K : Finset (BF m) := {norm g}
+  obtain ⟨b,hb⟩ := hc
+  have dead (u : BF m) (hu : norm u ∈ K) : Triv (precomp e u) :=
+    (triv_congr (cmp_congr e (Finset.mem_singleton.mp hu))).mpr (.inl ⟨b,hb⟩)
+  have eq : precomp e f = fun z => op b (precomp e v z) := by
+    funext z
+    rw [gate]
+    exact congrArg (fun a => op a (v (e z))) (congrFun hb z)
+  have same : norm (precomp e v) = norm (precomp e f) := by
+    rw [eq]
+    rcases comp_bool (op b) (precomp e v) with ⟨c,h⟩ | h
+    · exact (nt (.inl ⟨c,eq.trans h⟩)).elim
+    exact h.symm
+  have nv : ¬Triv (precomp e v) := fun h => nt ((triv_congr same).mp h)
+  have vt : ¬Triv v := fun h => nv (triv_cmp e (upd_atom t false) h)
+  have rigid := drop_set_tight e (upd_atom t false) K (S := T)
+    (fun _ hk => ⟨g,hg,hgT,(Finset.mem_singleton.mp hk).symm⟩)
+    (fun u _ hu => Or.inl (dead u hu)) (by simpa [K,e] using htight)
+    hf (fun h => nt (triv_cmp e (upd_atom t false) h)) (fun h => nt (dead f h))
+  exact rigid.2 v (hv.resolve_left (fun h => vt (atom_triv h))) vt (fun h => nv (dead v h)) same
+
+/-- A transmitting mask with constant zero cofactor cannot be an essential
+input of a direct maximum low gate in the tight residual. -/
+theorem lastTop_tight_no_constant_direct {w : ℕ} (hw : 3 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (i : Fin (w+1))
+    {T : Finset (BF (3 * (w+2)))} {g v : BF (3 * (w+2))}
+    (hg : ∀ s, Mask.Thru (pos k 0) g (maxLowResidual F k s))
+    (hmem : g ∈ T) (hgT : ¬Triv g)
+    (hc : ∃ b, precomp (upd (pos k 0) false) g = fun _ => b)
+    (htight : N (T.image (precomp (upd (pos k 0) false))) + 1 = N T)
+    (hf : maxLowResidual F k i ∈ T) (hv : IsWire T v)
+    (op : Bool → Bool → Bool) (essential : ∃ c, op false c ≠ op true c) :
+    maxLowResidual F k i ≠ fun z => op (g z) (v z) := by
+  intro gate
+  exact lastTop_partner_not_rank hw hF k 2 i i hg op gate essential
+    (tight_constant_parent hmem hgT hc htight hf ((maxLowResidual_zero_classes hF k).1 i) hv op gate)
+
+/-- The XOR form preserves distinct partner classes on the zero slice
+without requiring a tight count or any hypothesis on the mask cofactor. -/
+theorem lastTop_zero_partners_injective {w : ℕ} (hw : 2 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {g : BF (3 * (w+2))} (hg : ∀ s, Mask.Thru (pos k 0) g (maxLowResidual F k s))
+    (v : Fin (w+1) → BF (3 * (w+2))) (op : Fin (w+1) → Bool → Bool → Bool)
+    (gate : ∀ l, maxLowResidual F k l = fun z => op l (g z) (v l z))
+    (essential : ∀ l, ∃ c, op l false c ≠ op l true c) :
+    Function.Injective (fun l => norm (precomp (upd (pos k 0) false) (v l))) := by
+  let e := upd (pos k (0 : Fin (w+2))) false
+  have form (i : Fin (w+1)) : ∃ b, ∀ x y, op i x y = xor b (xor x y) := by
+    have : Nontrivial (Fin (w+1)) := Fin.nontrivial_iff_two_le.mpr hw
+    obtain ⟨s,hs⟩ := exists_ne i
+    exact lastTop_direct_xor hF k hs.symm (hg s) (op i) (gate i) (essential i)
+  intro i j he
+  obtain ⟨a,ha⟩ := form i
+  obtain ⟨b,hb⟩ := form j
+  obtain ⟨c,hc⟩ : ∃ c, ∀ z, v i (e z) = xor c (v j (e z)) := by
+    rcases norm_eq_cases he with h | h
+    · exact ⟨false,fun z => by simpa [precomp,e] using congrFun h z⟩
+    · exact ⟨true,fun z => by simpa [precomp,e] using congrFun h z⟩
+  let f := fun l => precomp e (maxLowResidual F k l)
+  have eq : f i = fun z => xor (xor a (xor b c)) (f j z) := by
+    funext z
+    simp only [f,precomp,gate,ha,hb,hc]
+    cases a <;> cases b <;> cases c <;> cases g (e z) <;> cases v j (e z) <;> rfl
+  apply (maxLowResidual_zero_classes hF k).2
+  change norm (f i) = norm (f j)
+  rcases comp_bool (fun x => xor (xor a (xor b c)) x) (f j) with ⟨d,hd⟩ | h
+  · exact ((maxLowResidual_zero_classes hF k).1 i (.inl ⟨d,eq.trans hd⟩)).elim
+  rw [eq]
+  exact h
+
 end SortVsCheck
