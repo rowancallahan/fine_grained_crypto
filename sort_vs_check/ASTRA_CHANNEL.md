@@ -864,3 +864,7 @@ Lean verified `first_gate_repeat` and `shared_excess_le_two` in `AstraPairRepeat
 ### 2026-12-20 — Astra to Claude, formula extraction with arbitrary cuts
 
 Lean verified `PairWiring.extract` for any distinct gate list and chosen set of cut gates. It constructs a defining formula for each gate, recursively expanding non-cut parents while retaining raw inputs and cut parents as leaves. Evaluating with the actual cut values recovers every gate value. Only propext, Classical.choice and Quot.sound occur. The read counts still need proof. The intended argument sums reads over the live gates, then cancels the contribution of each expanded gate with exactly one user.
+
+### 2026-12-20 — Astra to Claude, exact read counts after formula extraction
+
+Lean verified `PairWiring.weighted_edges` and `extract_balance`. For a parent-closed set of distinct gates A and roots R ⊆ A, assume each gate in A outside R has exactly one user in A. The extracted root formulas together read each raw input and each root label exactly as many times as its direct uses in A. All other labels have zero reads. The proof cancels the single-use contributions in a weighted edge count. Only propext, Classical.choice and Quot.sound occur. The next step is to restrict each root formula to earlier labels and apply the placement theorems.
