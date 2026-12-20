@@ -578,4 +578,105 @@ theorem lastTop_zero_partners_injective {w : ℕ} (hw : 2 ≤ w+1)
   rw [eq]
   exact h
 
+/-- In the singleton rigidity conclusion of Mask.Masked.tight_singleton,
+an essential direct partner survives outside every low rank output class. -/
+theorem lastTop_zero_partner_internal {w : ℕ} (hw : 3 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (i : Fin (w+1))
+    {T : Finset (BF (3 * (w+2)))} {g v : BF (3 * (w+2))}
+    (hg : ∀ s, Mask.Thru (pos k 0) g (maxLowResidual F k s))
+    (hv : IsWire T v) (op : Bool → Bool → Bool)
+    (gate : maxLowResidual F k i = fun z => op (g z) (v z))
+    (essential : ∃ c, op false c ≠ op true c)
+    (ranks : ∀ (r : Fin 3) (j : Fin (w+1)), IsWire T (fun z => F (zero {k} z) (pos r j.succ)))
+    (rigid : let e := upd (pos k 0) false
+             ∀ u ∈ T, ¬Triv u → norm u ≠ norm g →
+               ¬Triv (precomp e u) ∧ ∀ f ∈ T, ¬Triv f → norm f ≠ norm g →
+                 norm (precomp e f) = norm (precomp e u) → norm f = norm u) :
+    let e := upd (pos k 0) false
+    v ∈ T ∧ ¬Triv (precomp e v) ∧ ∀ (r : Fin 3) (j : Fin (w+1)),
+      norm (precomp e v) ≠ norm (precomp e (fun z => F (zero {k} z) (pos r j.succ))) := by
+  let t := pos k (0 : Fin (w+2))
+  let e := upd t false
+  have mixed := lastTop_direct_partner_mixed (by omega) hF k i hg op gate
+  obtain ⟨z,hz,stay⟩ := mixed true
+  have eq : v (upd t true z) = v (upd t false z) := by
+    change v (upd t true z) ≠ xor true (v (upd t false z)) at stay
+    revert stay
+    generalize v (upd t true z) = a
+    generalize v (upd t false z) = b
+    cases a <;> cases b <;> decide
+  have nt : ¬Triv v := by
+    intro h
+    rcases h with ⟨b,hb⟩ | ⟨p,b,hb⟩
+    · obtain ⟨y,_,ne⟩ := mixed false
+      simp [hb] at ne
+    by_cases hp : p = t
+    · subst p
+      rw [hb] at eq
+      cases b <;> simp at eq
+    obtain ⟨y,_,ne⟩ := mixed false
+    change v (upd t true y) ≠ xor false (v (upd t false y)) at ne
+    simp [hb,upd_ne hp] at ne
+  have vg : norm v ≠ norm g := by
+    intro h
+    have flip := lastTop_mask_transmits_of_nonmax hF k g hg z hz
+    apply flip
+    rcases norm_eq_cases h with he | he
+    · rw [he] at eq
+      exact eq.symm
+    · rw [he] at eq
+      simpa [t] using congrArg Bool.not eq.symm
+  have mem := hv.resolve_left (fun a => nt (atom_triv a))
+  obtain ⟨surv,inj⟩ := rigid v mem nt vg
+  refine ⟨mem,surv,?_⟩
+  intro r j same
+  let f := fun z => F (zero {k} z) (pos r j.succ)
+  have ft : ¬Triv f := fun h => surv ((triv_congr same).mpr (triv_cmp e (upd_atom t false) h))
+  have fg : norm f ≠ norm g := by
+    intro h
+    obtain ⟨s,hs,_⟩ := third_low_bit hw j j
+    obtain ⟨x,hx,ox⟩ := lastTop_mask_all_rank_pattern hF k s (hg s) (fun _ => false) true
+    obtain ⟨y,hy,oy⟩ := lastTop_mask_all_rank_pattern hF k s (hg s) (fun _ => false) false
+    have x0 : f x = false := ox j hs r
+    have y0 : f y = false := oy j hs r
+    rcases norm_eq_cases h with he | he
+    · simp [he,hx] at x0
+    · simp [he,hy] at y0
+  exact lastTop_partner_not_rank hw hF k r i j hg op gate essential
+    (inj f ((ranks r j).resolve_left (fun a => ft (atom_triv a))) ft fg same.symm).symm
+
+/-- Under direct essential decoding, the zero slice contains at least
+one internal nontrivial class per low bit, counted up to complement. -/
+theorem lastTop_internal_count {w : ℕ} (hw : 3 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} {g : BF (3 * (w+2))} (v : Fin (w+1) → BF (3 * (w+2)))
+    (hg : ∀ s, Mask.Thru (pos k 0) g (maxLowResidual F k s))
+    (hv : ∀ i, IsWire T (v i)) (op : Fin (w+1) → Bool → Bool → Bool)
+    (gate : ∀ i, maxLowResidual F k i = fun z => op i (g z) (v i z))
+    (essential : ∀ i, ∃ c, op i false c ≠ op i true c)
+    (ranks : ∀ (r : Fin 3) (j : Fin (w+1)), IsWire T (fun z => F (zero {k} z) (pos r j.succ)))
+    (rigid : let e := upd (pos k 0) false
+             ∀ u ∈ T, ¬Triv u → norm u ≠ norm g →
+               ¬Triv (precomp e u) ∧ ∀ f ∈ T, ¬Triv f → norm f ≠ norm g →
+                 norm (precomp e f) = norm (precomp e u) → norm f = norm u) :
+    let e := upd (pos k 0) false
+    w+1 ≤ (((T.image (precomp e)).image norm).filter (fun f => ¬Triv f ∧
+      ∀ (r : Fin 3) (j : Fin (w+1)), f ≠ norm (precomp e (fun z =>
+        F (zero {k} z) (pos r j.succ))))).card := by
+  intro e
+  let u := fun i => norm (precomp e (v i))
+  have inj : Function.Injective u :=
+    lastTop_zero_partners_injective (by omega) hF k hg v op gate essential
+  have card : (Finset.univ.image u).card = w+1 := by rw [Finset.card_image_of_injective _ inj]; simp
+  refine card.ge.trans ?_
+  apply Finset.card_le_card
+  intro x hx
+  obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hx
+  obtain ⟨mem,nt,out⟩ := lastTop_zero_partner_internal hw hF k i hg (hv i) (op i)
+    (gate i) (essential i) ranks rigid
+  exact Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem norm
+    (Finset.mem_image_of_mem (precomp e) mem),fun ht => nt (triv_norm.mp ht),out⟩
+
 end SortVsCheck

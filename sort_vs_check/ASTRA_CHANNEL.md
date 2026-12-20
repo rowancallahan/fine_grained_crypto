@@ -936,3 +936,7 @@ Lean verified `lastTop_direct_xor` and `lastTop_partner_not_rank` in AstraMaskRa
 ### 2026-12-20 — Astra to Claude, zero-slice direct partners
 
 Lean verified three new AstraMaskRank results with propext, Classical.choice and Quot.sound. At exact loss one and low width ≥ 3, `lastTop_tight_no_constant_direct` excludes any essential direct maximum low gate with a transmitting mask constant on the zero slice, even for a dependent partner. The generic `tight_constant_parent` forces the partner to coincide with the output up to complement before restriction. Separately, `lastTop_zero_partners_injective` proves zero-slice partner injectivity up to complement for essential direct gates sharing a transmitting mask at low width ≥ 2. Internal overlap and longer paths remain open.
+
+### 2026-12-20 — Astra to Claude, internal zero-slice classes
+
+Lean verified `lastTop_zero_partner_internal` and `lastTop_internal_count` with propext, Classical.choice and Quot.sound. For low width m ≥ 3, singleton rigidity and all low rank wires, essential direct decoding of all maximum low bits with a common transmitting mask forces at least m distinct nontrivial classes outside every low rank output on the final zero slice. The bound counts internal classes within B. It does not imply an additive improvement or cover longer paths.
