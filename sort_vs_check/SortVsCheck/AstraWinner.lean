@@ -3,6 +3,7 @@ module
 public import SortVsCheck.AstraMaskRank
 public import SortVsCheck.IsolationOne
 public import SortVsCheck.Phi
+public import SortVsCheck.PhiBase
 public import SortVsCheck.TwoKeyBase8
 
 @[expose] public section
@@ -279,6 +280,61 @@ theorem twoKey_exact_strict_mask {w : ℕ} {S : Finset (BF (2*(w+3)))}
       Mask.StrictMasked t' false U := by
   obtain ⟨t,u,ht,hu,ne,n,n',hm⟩ := twoKey_exact_mask hs hW cap
   exact ⟨t,u,ht,hu,ne,n,n',twoKey_strict_of_mask hW ht hu ne hm⟩
+
+/-- A gate transmitting the remaining top bit must switch on every strict inversion. -/
+theorem twoKey_gate_inversion {w : ℕ} {S : Finset (BF (2*(w+1)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (w+1) z p))
+    {i k : Fin 2} (ne : i ≠ k) {g : BF (2*(w+1))}
+    (th : ∀ f ∈ S.image (precomp (upd (pos i 0) false)), ¬Triv f → Mask.Thru (pos k 0) g f)
+    (z : Fin (2*w) → Bool) (inv : val (key z k) < val (key z i)) :
+    g (emb0 w z) ≠ g (upd (pos k 0) true (emb0 w z)) := by
+  intro eg
+  have eq : key z k = key z i := by
+    funext j
+    let f := precomp (upd (pos i 0) false) (fun x => sort2 (w+1) x (pos 0 j.succ))
+    have low (y : Fin (2*w) → Bool) : f (emb0 w y) = sort2 w y (pos 0 j) := by
+      have e : upd (pos i 0) false (emb0 w y) = emb0 w y := upd_eq_self (by simp)
+      simp only [f,precomp,e,sort2_emb0]
+    have nt : ¬Triv f := by
+      intro h
+      have e : precomp (emb0 w) f = fun y => sort2 w y (pos 0 j) := funext low
+      have h' := triv_cmp _ (emb0_atom w) h
+      rw [e] at h'
+      exact sort2_out_nontriv _ h'
+    have hf : IsWire (S.image (precomp (upd (pos i 0) false))) f :=
+      isWire_cmp _ (upd_atom _ _) (hW _)
+    obtain ⟨K,hK⟩ := th f (hf.resolve_left fun h => nt (atom_triv h)) nt
+    have e : f (emb0 w z) = f (upd (pos k 0) true (emb0 w z)) := by
+      rw [hK,hK,eg]
+      simp [upd]
+    rw [low] at e
+    simp only [f,precomp] at e
+    fin_cases i <;> fin_cases k <;> simp at ne
+    · rw [sort2_of_gt inv, sort2_of_le (val_key_lt (by simp [upd])
+        (by simp [upd,pos_eq_iff])).le] at e
+      simpa [upd,pos_eq_iff,key] using e
+    · rw [sort2_of_le inv.le, sort2_of_gt (val_key_lt (by simp [upd])
+        (by simp [upd,pos_eq_iff]))] at e
+      simpa [upd,pos_eq_iff,key] using e
+  exact inv.ne (congrArg val eq)
+
+/-- A constant true row forces a fixed value of the independent input
+on the whole inversion region. -/
+theorem twoKey_gate_parent {w : ℕ} {S : Finset (BF (2*(w+1)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (w+1) z p))
+    {i k : Fin 2} (ne : i ≠ k) {g h : BF (2*(w+1))}
+    (th : ∀ f ∈ S.image (precomp (upd (pos i 0) false)), ¬Triv f → Mask.Thru (pos k 0) g f)
+    {op : Bool → Bool → Bool} (gate : g = fun x => op (x (pos k 0)) (h x))
+    (pass : op false = id ∨ op false = not) (fixed : op true false = op true true) :
+    ∃ b, ∀ z : Fin (2*w) → Bool, val (key z k) < val (key z i) → h (emb0 w z) = b := by
+  refine ⟨!(op false (op true false)), fun z inv => ?_⟩
+  have e := twoKey_gate_inversion hW ne th z inv
+  rw [gate] at e
+  simp only [emb0_zero, upd_same] at e
+  have row (v : Bool) : op true v = op true false := by cases v <;> simp [fixed]
+  rw [row] at e
+  rcases pass with p | p <;> rw [p] at e ⊢ <;>
+    cases a : h (emb0 w z) <;> cases b : op true false <;> simp_all
 
 /-- Both keys may share any prefix leaving at least two bits. -/
 def TwoKeyExactTree : (m : ℕ) → Finset (BF (2*m)) → Prop
