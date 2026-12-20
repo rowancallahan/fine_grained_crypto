@@ -36,18 +36,18 @@ rests on `twoTopZeroW`, the 3-key `Peel`/`l8Theta` small-case lemmas (Cell33*) a
 `sortFamBound_three_seven_mul`. An n-key version needs a width slope `> 4n-4` (12 for n = 4) with n-key
 peel lemmas that do not exist.
 
-**Proposed single statement** (`KeyStep`):
+**Proposed single statement** (`KeyStepFour`):
 ```lean
-def KeyStep : Prop :=
+def KeyStepFour : Prop :=
   ∀ n w B : ℕ, 3 ≤ n → 3 ≤ w → SortFamBound n w B → SortFamBound (n + 1) w (B + 4 * w - 2)
 ```
 `4w - 2` is the checker's per-key slope. Base `SortFamBound 3 w (8w-4)` for all `w >= 3` comes from
 `twoKey_six` (w >= 4) and `sortFamBound_three_seven_mul` (w = 3) (`sortFamBound_three_base_of`);
 then `(4w-2)(n-1) = checker + 1`. Proved:
-`strictSeparation_open_of_keyStep (H2) (HK : KeyStep) : ∀ n w, 3 ≤ n → 3 ≤ w → StrictSeparation n w`
+`strictSeparation_open_of_keyStep (H2) (HK : KeyStepFour) : ∀ n w, 3 ≤ n → 3 ≤ w → StrictSeparation n w`
 (`...keyStep'` instantiates `H2 := twoKey_six`).
 
-## Single replacement lemma (covers twoKey_six and KeyStep's consequence)
+## Single replacement lemma (covers twoKey_six and KeyStepFour's consequence)
 ```lean
 def NKeySlope : Prop :=
   ∀ n w : ℕ, 2 ≤ n → 3 ≤ w → (4 ≤ w ∨ 3 ≤ n) → SortFamBound n w (6 * w - 2 + 4 * w * (n - 2))
@@ -60,12 +60,18 @@ checker forces; the proved key-zero step gives only `2w`.
 | target | status |
 |---|---|
 | `strictSeparation_three_all` (n=3, all w) | derived from `twoKey_six` (existing, and `strictSeparation_three_direct_of` for w >= 4) |
-| `strictSeparation_open` (n >= 3, w >= 3) | NOT derivable from `twoKey_six` alone (n >= 4 fails: iterated slope 2w per key < checker slope 4w-2). Derived from `twoKey_six` + `KeyStep` (`strictSeparation_open_of_keyStep`), or from `NKeySlope` |
+| `strictSeparation_open` (n >= 3, w >= 3) | NOT derivable from `twoKey_six` alone (n >= 4 fails: iterated slope 2w per key < checker slope 4w-2). Derived from `twoKey_six` + `KeyStepFour` (`strictSeparation_open_of_keyStep`), or from `NKeySlope` |
 | `strictSeparation_all` | follows from `strictSeparation_open` (Open.lean), so same status |
 | `sorting_checking_constant_gap` | NOT derivable: needs sorter slope strictly above the checker's ~4 per key-bit, for all `w >= 1` (including w = 1, where the proved bound is 3n-4); `NKeySlope` (slope 4) is also not enough. Conditional reduction proved: `constGap_of_slope` from `∀ n w, 22 ≤ n → 1 ≤ w → SortFamBound n w ((9*n*w+1)/2)` |
 | `sorting_lower_bound_target`, `_wide` | NOT derivable: superlinear (`n w log n`); any lemma of the form `SortFamBound n w (c*n*w + ...)` is linear in `n w`. Would need `SortFamBound n w (n*w*Nat.log2 n / c)` with unbounded growth, a superlinear circuit lower bound |
 
 ## Caveats
-- `KeyStep` / `NKeySlope` are unproved proposals; truth is plausible (real sorters cost far more per key)
+- `KeyStepFour` / `NKeySlope` are unproved proposals; truth is plausible (real sorters cost far more per key)
   but there is no evidence beyond that.
 - `NKeySlope` for `n >= 3, w = 3` asserts (e.g. n = 3) `SortFamBound 3 3 28`, above the proved 21.
+
+## Lead verification and addition (2026-12-20)
+- Merged into `lead/two-key`. I renamed the helper's `KeyStep` to `KeyStepFour` because the name clashed with `Induction.KeyStep` and broke the root build. Full `lake build` → "Build completed successfully (5835 jobs)."
+- `#print axioms`: every `_of` theorem (explicit hypotheses) gives [propext, Classical.choice, Quot.sound]. Only `strictSeparation_open_of_keyStepFour'` and the `twoKey_six` instances show `sorryAx`, which comes from `twoKey_six`.
+- **Weaker single lemma suffices for n = 3:** `strictSeparation_three_of_sixMinusFour` (axioms: propext, Classical.choice, Quot.sound) proves that `∀ m ≥ 4, SortFamBound 2 m (6*m − 4)` gives `StrictSeparation 3 w` for w ≥ 4, in one key step (8w − 4 > 8w − 5). `sixMinusFour_of_twoKey_six` shows it is implied by `twoKey_six`. So the assumed lemma can be lowered by 2, to `theorem twoKey_six' (m) (hm : 4 ≤ m) : SortFamBound 2 m (6*m − 4)`. Widths w ≤ 3 are covered by the existing proved cells (`strictSeparation_three_le_four`). The O2At mux machinery is not needed for this.
+- **Caution on `NKeySlope`:** at w = 3, n = 3 it asserts 28 classes against the proved 21 and the checker's 19. Its truth there is untested. `KeyStepFour` together with the 6m − 4 lemma is the more conservative pair.

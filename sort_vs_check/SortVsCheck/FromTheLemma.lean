@@ -10,9 +10,9 @@ public import SortVsCheck.Statements
   `6w - 2 + 2w(n - 2)` for `n` keys, and `8w - 2` for three keys (`w ≥ 4`).
 * `iter_margin_iff`: the iterated bound beats the checker exactly for `n ≤ 3`. So `twoKey_six`
   with the proved `2w`-per-key step separates `n = 3` and nothing larger.
-* Conditional on one more short statement (`KeyStep`, a `4w - 2` step per key from three keys on):
-  `strictSeparation_open_of_keyStep` (all `n ≥ 3`, `w ≥ 3`).
-* One closed-form statement `NKeySlope` that implies both `twoKey_six` and `KeyStep`'s
+* Conditional on one more short statement (`KeyStepFour`, a `4w - 2` step per key from three keys on):
+  `strictSeparation_open_of_keyStepFour` (all `n ≥ 3`, `w ≥ 3`).
+* One closed-form statement `NKeySlope` that implies both `twoKey_six` and `KeyStepFour`'s
   consequence `strictSeparation_open`.
 * `constGap_of_slope`: what the constant-factor gap needs.
 
@@ -69,7 +69,7 @@ theorem strictSeparation_three_direct_of {H2 : ∀ m, 4 ≤ m → SortFamBound 2
 
 /-- **Proposed single statement (not proved).** From three keys on, one more key costs `4w - 2`
 more classes (the checker's per-key slope). -/
-def KeyStep : Prop :=
+def KeyStepFour : Prop :=
   ∀ n w B : ℕ, 3 ≤ n → 3 ≤ w → SortFamBound n w B → SortFamBound (n + 1) w (B + 4 * w - 2)
 
 /-- Base for the step: three keys, `8w - 4` classes, every `w ≥ 3`. -/
@@ -81,8 +81,8 @@ theorem sortFamBound_three_base_of
     exact sortFamBound_mono (sortFamBound_three_seven_mul (A := 3) (by omega)) (by omega)
   · exact sortFamBound_mono (sortFamBound_three_of_twoKey_six_of H2 h) (by omega)
 
-theorem sortFamBound_nKeys_of_keyStep
-    (H2 : ∀ m, 4 ≤ m → SortFamBound 2 m (6 * m - 2)) (HK : KeyStep) {w : ℕ} (hw : 3 ≤ w) :
+theorem sortFamBound_nKeys_of_keyStepFour
+    (H2 : ∀ m, 4 ≤ m → SortFamBound 2 m (6 * m - 2)) (HK : KeyStepFour) {w : ℕ} (hw : 3 ≤ w) :
     ∀ k : ℕ, SortFamBound (3 + k) w ((4 * w - 2) * (2 + k)) := by
   intro k
   induction k with
@@ -93,13 +93,13 @@ theorem sortFamBound_nKeys_of_keyStep
     have : (4 * w - 2) * (2 + (k + 1)) = (4 * w - 2) * (2 + k) + (4 * w - 2) := by ring
     omega
 
-/-- **`strictSeparation_open` from `twoKey_six` and `KeyStep`.** -/
-theorem strictSeparation_open_of_keyStep
-    (H2 : ∀ m, 4 ≤ m → SortFamBound 2 m (6 * m - 2)) (HK : KeyStep)
+/-- **`strictSeparation_open` from `twoKey_six` and `KeyStepFour`.** -/
+theorem strictSeparation_open_of_keyStepFour
+    (H2 : ∀ m, 4 ≤ m → SortFamBound 2 m (6 * m - 2)) (HK : KeyStepFour)
     (n w : ℕ) (hn : 3 ≤ n) (hw : 3 ≤ w) : StrictSeparation n w := by
   obtain ⟨k, rfl⟩ : ∃ k, n = 3 + k := ⟨n - 3, by omega⟩
   refine strictSeparation_of_sortFamBound (by omega) (by omega)
-    (sortFamBound_nKeys_of_keyStep H2 HK hw k) ?_
+    (sortFamBound_nKeys_of_keyStepFour H2 HK hw k) ?_
   obtain ⟨c, hc⟩ : ∃ c, c + 3 = 4 * w - 2 + 1 := ⟨4 * w - 4, by omega⟩
   obtain ⟨v, rfl⟩ : ∃ v, w = v + 3 := ⟨w - 3, by omega⟩
   have e1 : 3 + k - 1 = k + 2 := by omega
@@ -109,9 +109,9 @@ theorem strictSeparation_open_of_keyStep
   rw [e1, e2, e3, e4]
   nlinarith
 
-theorem strictSeparation_open_of_keyStep' (HK : KeyStep) (n w : ℕ) (hn : 3 ≤ n) (hw : 3 ≤ w) :
+theorem strictSeparation_open_of_keyStepFour' (HK : KeyStepFour) (n w : ℕ) (hn : 3 ≤ n) (hw : 3 ≤ w) :
     StrictSeparation n w :=
-  strictSeparation_open_of_keyStep twoKey_six HK n w hn hw
+  strictSeparation_open_of_keyStepFour twoKey_six HK n w hn hw
 
 /-! ### One closed-form statement covering both -/
 
@@ -154,13 +154,29 @@ theorem constGap_of_slope
   · have := size_of_sortFamBound (H n w hn hw) C hC
     omega
 
+
+/-! ### A weaker single lemma suffices for three keys -/
+
+/-- `6m − 4` for two keys (2 below `twoKey_six`) already separates three keys of `w ≥ 4` bits:
+one key step adds `2w`, giving `8w − 4 > 8w − 5`, the checker. -/
+theorem strictSeparation_three_of_sixMinusFour
+    (H : ∀ m, 4 ≤ m → SortFamBound 2 m (6 * m - 4)) {w : ℕ} (hw : 4 ≤ w) :
+    StrictSeparation 3 w :=
+  strictSeparation_of_sortFamBound (by omega) (by omega)
+    (sortFamBound_succ (n := 2) (by omega) w _ (H w hw)) (by omega)
+
+/-- And it is implied by `twoKey_six`. -/
+theorem sixMinusFour_of_twoKey_six (H2 : ∀ m, 4 ≤ m → SortFamBound 2 m (6 * m - 2)) :
+    ∀ m, 4 ≤ m → SortFamBound 2 m (6 * m - 4) :=
+  fun m hm => sortFamBound_mono (H2 m hm) (by omega)
+
 end SortVsCheck
 
 #print axioms SortVsCheck.sortFamBound_three_of_twoKey_six_of
 #print axioms SortVsCheck.strictSeparation_three_direct_of
 #print axioms SortVsCheck.iter_margin_iff
-#print axioms SortVsCheck.strictSeparation_open_of_keyStep
-#print axioms SortVsCheck.strictSeparation_open_of_keyStep'
+#print axioms SortVsCheck.strictSeparation_open_of_keyStepFour
+#print axioms SortVsCheck.strictSeparation_open_of_keyStepFour'
 #print axioms SortVsCheck.twoKey_six_of_nKeySlope
 #print axioms SortVsCheck.strictSeparation_open_of_nKeySlope
 #print axioms SortVsCheck.constGap_of_slope
