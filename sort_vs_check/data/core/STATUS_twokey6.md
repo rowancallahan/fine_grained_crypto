@@ -521,3 +521,48 @@ Already on main: `kill_mono` and `topTieOpen_of_min` in `TopTie.lean` (two-key l
 - **Link to `LocalDegen`: NOT proved.** `degCount` counts the three `LocalDegen` kinds on the circuit's own gate list.
   The correspondence needs a bridge from gate lists with `Nat` tables to `Theta.Der` with `BF` functions, and that bridge is not written. This is stated in the file header.
 - Full `lake build` → `Build completed successfully (5857 jobs).`
+
+---
+
+## Refined MaskedTopReader on all held circuits (Lean `lake exe masktest`)
+
+New computable defs in `SortVsCheck/CircTest.lean`:
+- `varMask`, `eqOn`, `trivOn`, `degenOn`;
+- `maskedTopHyp n gs t c` (the hypothesis);
+- `maskedTopStats` (diagnostics);
+- `tieClasses n gs c`: classifies the gates degenerate under the top tie as constant input / twin input / other local (restriction trivial or equal to an input) / non-local merge (equal up to complement to an earlier node that is not an input).
+
+`MaskTestMain.lean` is the exe `masktest` (lakefile, not a default target). Run time 1.8 s for all files.
+Full `lake build` → `Build completed successfully (5857 jobs).`
+
+- **The hypothesis** (t := c for t ∈ {a_top, b_top}; t' the other top bit):
+  - in the restricted circuit (non-degenerate gates), t' has exactly one direct reader;
+  - that reader is XOR-type;
+  - no restricted gate computes ± t'.
+- A first version also forbade degenerate gates computing ± t'. That made the hypothesis **never** hold, because OR(t, t') restricts to t' under t := 0 (AND does so under t := 1).
+  Excluding degenerate gates, as in the restricted circuit U of STATUS_atom.md, it occurs:
+
+| set | (circuit, t, c) cases | hypothesis holds |
+|---|---|---|
+| width 2 (73 circuits) | 292 | 41 |
+| width 3, 17 gates (1915) | 7660 | 371 |
+| width 3, 18 gates (1066) | 4264 | 212 |
+| width 3, 19 gates (715) | 2860 | 137 |
+
+The gates degenerate under the tie in those cases, as (constant input, twin input, other local, non-local):
+- **width 3, 17 gates:** (5,1,0,0) 332, (5,1,0,1) 39. Local total is 6 in every case, i.e. 2 beyond the proved 3+1.
+- **width 3, 18 gates:** local total ≥ 6 in all 212 cases. The non-local count ranges 0–2.
+- **width 3, 19 gates:** local total ≥ 6 in 135 of 137. The two exceptions are **(5, 0, 0, 1)**: 5 local + 1 non-local merge.
+- **width 2:** local total 4–6, with 0–1 non-local. For example (4,0,0,1) and (4,0,1,0) ×12. Width 2 is outside the claim's range (≥ 3).
+
+Verdict on the refined claim ("at least two beyond 3+1, local or non-local"):
+- **holds in all 720 width-3 cases**;
+- the purely local version (two `LocalDegen` beyond 3+1) holds in 718 of 720;
+- the 2 exceptions are 19-gate circuits where one of the two extra kills is a non-local merge.
+So non-local merges are real but rare, and appear only off the optimum.
+
+### Where the Lean test tool stands
+- Computable: `evalC`, `degCount`, `maxDeg`, `isSorter`, `maskedTopHyp`, `tieClasses`.
+- `decide +kernel` checks in `CircTestCheck.lean`.
+- Two exes, `degsix` and `masktest`. `degsix` agrees exactly with Python on 3769 circuits.
+- **Not proved:** the correctness link from these Nat-table counts to the `BF`-level Props (`LocalDegen` on `Theta.Der`). It needs a gate-list-to-`Der` bridge. Until then the exe outputs are computations, not theorems.
