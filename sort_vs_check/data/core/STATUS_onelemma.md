@@ -84,3 +84,29 @@ Piece C asked for N(T) ≥ L + 2m + 1 in the O2At residual, so that 6m − 3 wou
 - `seed14_of_from1`: `TwoKeyTopSixFrom1` gives seed 14.
 - All three theorems depend only on [propext, Classical.choice, Quot.sound]. Full `lake build` → "Build completed successfully (5837 jobs)."
 - **Suggested single lemma:** `theorem piece_step1 : TwoKeyTopSixFrom1`. It replaces both `piece_step` and `piece_seed`. Caveat: the extra case, tying the top pair of a 3-bit sorter family to remove ≥ 6 classes, has not been tested by SAT. A test against the 17-gate 3-bit sorter is the cheap next check.
+
+
+## seed 14 (2026-12-20)
+Target `SortFamBound 2 3 14`. **Not proved.** Proved: 12 (`sortFamBound_two_4w`, unchanged).
+New file `SortVsCheck/Seed14.lean` (imported by `SortVsCheck.lean`), all theorems conditional, no `sorry`, no axiom:
+
+| Prop (open) | meaning | theorems proved from it |
+|---|---|---|
+| `Width2Nine` (= `TwoKeyN 2 9`) | two 2-bit keys need 9 classes | `sortFamBound_two_4w_succ_of_nine : SortFamBound 2 w (4w+1)` (w >= 2), `sortFamBound_two_three_13_of_nine`, `two_key_lower_bound_4w_succ_of_nine` |
+| `TopKillAt3 k` | top tie at width 3 removes >= k classes (family or dual) | `twoKeyN_three_of_kill : TwoKeyN 2 B -> TwoKeyN 3 (B+k)`, `sortFamBound_two_three_13_of_kill5`, `sortFamBound_two_three_14_of_kill6` |
+| `Seed14Remainder := TopKillAt3 6 ∨ (Width2Nine ∧ TopKillAt3 5)` | the two ways to 14 | `seed14_of_remainder : Seed14Remainder -> SortFamBound 2 3 14` |
+
+Build: `export PATH=$HOME/.elan/bin:$PATH; cd sort_vs_check; lake build SortVsCheck.Seed14`.
+`#print axioms` of `seed14_of_remainder`, `sortFamBound_two_4w_succ_of_nine`, `sortFamBound_two_three_13_of_nine`,
+`sortFamBound_two_three_13_of_kill5`: `[propext, Classical.choice, Quot.sound]`.
+
+Numerics (C++/Python mirrors in `data/twokey22/`, uncertified):
+- `Width2Nine` holds: exhaustive set-BFS and ordered DFS find no family of at most 8 classes (both p); consistent with the
+  SAT-exact value 9. The 165 known 9-gate circuits all have top-tie kill 6; the 17-gate width-3 circuit has kill 7 (both ties).
+- Why not in Lean: the kernel-checked search for 9 needs (a) a classification of the 5-class restricted families
+  (337 + 9 per (p, c); the enumeration tree has 436k ordered nodes) and (b) the main search, 292k ordered left-2
+  nodes per p without further reductions (35x the size of the `sort22_N8` search; 18.7k with canonical order and the
+  symmetric-prefix shape, but that needs a canonical-order lemma not available here). The set-deduplicated form has
+  about 9k states and 480k candidate edges per p, which is feasible but needs a new soundness proof for
+  deduplicated set states. Not attempted beyond the mirrors.
+- `TopKillAt3 5/6`: no proof; solver evidence in `STATUS_twokey6.md` (kill >= 6 on all 1774 enumerated 17-gate families).
