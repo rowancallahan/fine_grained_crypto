@@ -18,6 +18,8 @@ for a function that is cheap forward and provably expensive to reverse.
 
 Scope of goal 1: every number of keys and every key width, not selected cells.
 
+**Status map (2026-12-15).** Three keys: checker 8w − 5, proved sorter bound 7w, so the proved bound drops below the checker from w = 5 on (plot: `data/plots/three_key_gap.png`); separation at every width needs slope 8, which is exactly `MuxLowerOpen` = `AndTightImpossible` ∧ `XorTightImpossible` (`CoreAnd.lean`, `AstraMuxXor.lean`, `AstraMuxXorEq.lean`). Supporting pieces, all in the build: tag reduction, checker(w) ≤ sorter(w+2) + 2 (`TagReduction.lean`); job cost table and overlap arithmetic (`JobCosts.lean`, `data/core/JOBS.md`, `data/core/OVERLAP.md`); move lower bound 3(w − 1) (`Place3Lower.lean`); at most 3 MSB-private classes in a minimum sorter (`CoreReuse.lean`); multi-bit step arithmetic (`MultiStep.lean`); comparator-network model with log₂ n! growth (`Restricted/Network.lean`). Helper, not root-imported: `Regimes.lean`. Notes: `data/core/` (SHARING_LIT, NETCODING_STATUS, OAI_RECHECK, REGIMES, STATUS_*), `data/astra/` (FOURSLICES, L1, L1WIDTH, L1COST, ACTIVE, ACTIVELINEAR). The crux and every dead end: [`OBSTACLES.md`](OBSTACLES.md).
+
 Size allowance (not a target): a method that only works from some size on is acceptable if it starts by about 512 keys and 16-bit keys, i.e. theorems of the form "for all n ≥ n0, w ≥ w0" with n0 ≤ 512, w0 ≤ 16. Small cells are for exact data and proofs that reveal the general step.
 
 ## Ladder status (two models)
@@ -26,7 +28,7 @@ Formulas multiplied out; n = keys, w = bits per key. Target range for new theore
 
 | Step | All gates (main statement) | NAND-only (side model, `SortVsCheck/Nand/`) |
 |---|---|---|
-| 1 Separation | proved: w = 1, w = 2 (all n), n = 2 (all w), (3,3). Open elsewhere | proved: n = 2, all w (`Nand/TwoKeyNand.lean:539`); w = 1, all n ≥ 2 (`Nand/WidthOne.lean:179`). Open for n ≥ 3, w ≥ 2 |
+| 1 Separation | proved: w = 1, w = 2 (all n), n = 2 (all w), (3,3), (3,4) (`Cell34.lean`). (3,5): proved given `Five13` (`Cell35Bridge.lean`), which is SAT-verified only (one encoding at size 12, no certificate). Open elsewhere | proved: n = 2, all w (`Nand/TwoKeyNand.lean:539`); w = 1, all n ≥ 2 (`Nand/WidthOne.lean:179`). Open for n ≥ 3, w ≥ 2 |
 | 2 Constant ratio | proved: w = 1 only (→ 1.5) | none |
 | 3 Growing ratio | asymptotic: for every ratio M, ∃ w₀, ∀ w ≥ w₀, n = 2^w keys of 2w bits: sorter ≥ M × checker (`OAIExtMin/ExplicitRatio.lean:18`; ratio 2 at l.31). Shape and ratio explicit, w₀ not (`data/external/explicit_ratio.md`) | asymptotic, no numbers (`OAIExtMin/NandRatio.lean:20`) |
 | 4 Faster | not started | not started |
@@ -35,7 +37,7 @@ Proved bounds, general n:
 
 | | All gates | NAND |
 |---|---|---|
-| Sorter ≥ | 2nw + n − 3 | 3nw − w − 1 (`Nand/PerBitKill.lean:149`) |
+| Sorter ≥ | 2nw + n − 3; and 2nw + w for n ≥ 3, w ≥ 2 (`Cell34.lean`, `sortFamBound_two_n_w_add_w`) | 3nw − w − 1 (`Nand/PerBitKill.lean:149`) |
 | Checker ≤ | 4nw − 2n − 4w + 1 | 5nw − n − 5w − 1 (`Nand/Checker.lean:133`) |
 | Two keys: sorter ≥ / checker ≤ | 4w / 4w − 3 | 5w − 1 / 5w − 3 |
 | Three keys: sorter ≥ / checker ≤ | 7w − 1 / 8w − 5 | 8w − 1 / 10w − 4 |
@@ -144,3 +146,16 @@ Planned: move these to `Spec/` and split the proofs out of `Statements.lean`.
 | `SortVsCheck/Feebly.lean` | A linear permutation with forward/inverse gap ratio → 2 | proved, parked |
 | `data/` | Chart, solver and search data, literature reports | not proofs |
 | `ATTEMPTS.md` | Attempts log, techniques, changed statements | |
+
+## Parked pieces: keep, do not delete
+
+These are proved but give no new bound until another bound improves. Each lists what would switch it on.
+
+| Piece | File | Switches on when |
+|---|---|---|
+| Tag reduction, three keys and general n | `SortVsCheck/TagReduction.lean`, `TagReductionN.lean` | a checker lower bound above about 2nW is proved |
+| Comparator-model ladder M0–M3 | `SortVsCheck/Restricted/Ladder.lean`, `Network.lean` | an argument forces whole-key moves in general circuits (rung M4) |
+| Job costs and sharing cap | `SortVsCheck/JobCosts.lean`, `Place3Lower.lean` | job lower bounds for order and move rise from about 3w toward 12w |
+| Two-regime helper | `SortVsCheck/Regimes.lean` (not root-imported) | either regime's optimality Prop is proved |
+| Conditional three-key separations | `Cell35.lean`, `Cell35Bridge.lean`, `MultiStep.lean`, `CoreAnd.lean`, `CoreReuse.lean`, `AstraMuxXor*.lean` | `Five13`, `TightAndPrivateForced` or `XorTightImpossible` is proved |
+| Small-case solver data | `data/core/OVERLAP.md`, `data/chain27/` | used to test conjectures before proving them |

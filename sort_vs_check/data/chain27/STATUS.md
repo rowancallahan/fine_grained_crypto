@@ -88,3 +88,17 @@ At Four8, WASTE is equivalent to `four8` and holds. The data identify the wasted
   - width one: the row condition fails there, so the M/D/X case analysis is needed;
   - general width ≥ 2: only the finite row check is missing;
   - the zero-slice collision step (WASTE / L2), which is the open part.
+
+### 2026-12-15 ~22:50 — overlap of jobs: data/core/OVERLAP.md
+- **Exact σ(order, move)** = cost(order) + cost(move) − cost(sort): 2 keys: 1 (w=1), 2 (w=2); 3 keys: 2 (w=1). Exact values at w ≥ 2 for 3 keys and at w=3 for 2 keys are out of SAT reach; that battery was stopped with partial lower bounds.
+- **A sorter does not give the comparison bits for free:** ord + sort = sort + 2 (3 keys, w=1); cmp + sort = sort + 1 (2 keys, w=2). Lemma candidate: an optimal sorter contains no comparison-bit wire.
+- **Cone sharing on best circuits:** 3 (w=2), 11 / 20 (w=3, two circuits), 28 (w=4).
+  - Per bit level: at most 8 shared gates. The comparator network gives 8w − 4.
+  - Only one shared gate per level is a pair XOR a_j ⊕ b_j; the rest are multi-level prefix-chain gates.
+  - The data support shared ≤ 8w + O(1) over the measured circuits (data only).
+
+### 2026-12-15 ~23:45 — ordering only (data/core/OVERLAP.md §4)
+- **w=2, two comparisons sharing a key: cost{[a≤b], [b≤c]} = 10 = 2·CMP(2), exact.** Sizes ≤ 8 are refuted; size 9 is UNSAT in all 15 first-gate cubes (50–964 s each). Sharing 0. SAT only, no certificate.
+- **w=1:** zero sharing everywhere: two comparisons cost 2, the checker 3, all three comparisons 3. "a is min / max / median" cost 2 / 2 / 3.
+- **The only sharing seen is inside the checker:** CHECK(3,2) ≤ 9 < 2·5 + 1. The two ANDs merge, not the comparisons.
+- **The smallest open instance of cost{[a≤b], [b≤c]} ≥ 2·CMP(w) − c** is now w=3: is it 18? Lower bound 8 so far.

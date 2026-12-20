@@ -1,0 +1,5 @@
+n=3 w=1 jobs=amed inputs=3 rows=8 nontrivial target classes=1
+ G=1 UNSAT 0.0s
+ G=2 UNSAT 0.0s
+ G=3 SAT 0.0s
+RESULT 3

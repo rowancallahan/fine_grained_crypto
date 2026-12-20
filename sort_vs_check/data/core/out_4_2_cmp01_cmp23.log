@@ -1,0 +1,10 @@
+n=4 w=2 jobs=cmp01+cmp23 inputs=8 rows=256 nontrivial target classes=2
+ G=2 UNSAT 0.2s
+ G=3 UNSAT 0.3s
+ G=4 UNSAT 0.4s
+ G=5 UNSAT 0.8s
+ G=6 UNSAT 3.6s
+ G=7 UNSAT 32.0s
+ G=8 UNSAT 722.4s
+ G=9 TIMEOUT 900.0s
+RESULT unknown >= 9

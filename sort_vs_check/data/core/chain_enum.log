@@ -1,0 +1,9 @@
+representatives: 15
+g=00000001 C(g)=2 chain2=4 chain3=6 ADDITIVE
+g=00000110 C(g)=2 chain2=4 chain3=6 ADDITIVE
+g=00000111 C(g)=2 chain2=4 chain3=6 ADDITIVE
+g=00010100 C(g)=2 chain2=4 chain3=6 ADDITIVE
+g=00010101 C(g)=2 chain2=4 chain3=6 ADDITIVE
+g=00010110 C(g)=4 chain2=8 chain3=('>=', 8) ?
+g=00010111 C(g)=4 chain2=8 chain3=('>=', 8) ?
+g=00011000 C(g)=3 chain2=6 chain3=('>=', 8) ?

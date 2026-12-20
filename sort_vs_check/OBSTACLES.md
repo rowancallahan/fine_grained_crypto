@@ -64,6 +64,25 @@ Three keys: checker 8w − 5, sorter proved 7w − 1.
 
 ---
 
+## Regroup map (2026-12-15): one obstacle, seen from eight directions
+
+Every route tried stops at the same point: **we can force gates to exist, but cannot show they are extra work**, because a gate can serve two jobs at once (O1).
+
+| Route | How far it got | Where it stopped |
+|---|---|---|
+| Finite cells by SAT | (3,4) in Lean; (3,5) given `Five13` (SAT only) | next cell out of reach; no finite number of cells covers all widths (O8) |
+| One-bit step 7 → 8 | reduced to `AndTightImpossible`, `XorTightImpossible`; AND shape forced (`CoreAnd.lean`) | the AND partner is a whole-key comparison shared by every bit level |
+| Second dependent class (L1) | proved on paper all widths, in Lean at low width two (`AstraL1.lean`) | the class survives at control 0; no loss |
+| Width-growing count (L1WIDTH) | ≥ w dependent non-outputs; ≥ 4w classes in a tight zero sorter | a sorter already needs ≈ 7w; no contradiction |
+| "One loss ⇒ wasteful survivors" | — | counterexample for every w ≥ 3 (`data/astra/ACTIVE.md`) |
+| Minimum-family exchange | ≤ 3 MSB-private classes (`CoreReuse.lean`) | nothing forces 4 private classes |
+| Multi-bit steps | arithmetic in `MultiStep.lean` | two levels give +3, not +4 |
+| Jobs + overlap | cap needed < 16w, observed ≤ 8w (`JobCosts.lean`, `data/core/OVERLAP.md`) | job lower bounds: order 3w − 3, move 3(w − 1); needed ≈ 12w each |
+| OpenAI argument made explicit | — | no content at fixed n; threshold ≥ 2^2^2^175 (`data/core/OAI_RECHECK.md`); stopped |
+| Information flow / network coding | — | conjecture reported disproved Oct 2026 (`data/core/NETCODING_STATUS.md`); mixing can beat routing |
+
+What is different about the pieces that worked: each uses a property specific to sorting (rank structure of top bits, tags making the permutation an output, minimality of the family). Candidate lemmas still standing, by evidence: WASTE (one loss ⇒ zero image not minimum; base case = `four8`); "a minimum sorter contains no comparison bit" (exact at three small sizes); per-level sharing ≤ 8 (all circuits examined).
+
 ## O1. Gate sharing (no way to add costs up)
 
 **Plain words.** We can prove what one job costs alone. We cannot prove that doing several jobs
@@ -89,6 +108,7 @@ costs the sum, because one gate may serve several jobs.
 - Position counting F_p (alive under rho_p, trivial under later rho_q): disjoint by construction but the strict version is empty beyond p=0 (routing slice shared across positions, 100% in measured circuits); lower bound per position needs a direct sum — `data/core/STATUS_multibit.md`.
 - Cut bound stacked on NAND per-bit deaths: cut gates are the same gates the death count already counts (0 extra in 309/309) — `data/external/cut_stack.md`.
 - Spread/clamp residual for long keys: residual is a small circuit (≤ 1.8·nw), so residual size cannot add a growing term — `data/external/longkey_5_8.md`.
+- Two comparisons on a shared key {[a≤b],[b≤c]}: proved only 3w − 2 = 2·CMP − w (c grows). Per-bit fan-out counting fails because a copy gate of b_j lets a, b and c be read once each; per-bit gate elimination gives 2 per bit — `data/core/STATUS_noshare.md`, `SortVsCheck/TwoCmpNoShare.lean` (k2 lead).
 - MSB-private reuse (at most 3 classes serve only the MSB outputs, `SortVsCheck/CoreReuse.lean`) gives no contradiction in the tight AND case: the forced partner h of the mask has a cone through every bit level and feeds all t'-dependent outputs, so no class is forced private to one level — `data/core/STATUS_and.md`.
 
 **What would get past it.** A measure that charges a gate to one job only (a potential function or

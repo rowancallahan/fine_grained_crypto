@@ -1,0 +1,10 @@
+n=3 w=2 jobs=cmp01+cmp12 inputs=6 rows=64 nontrivial target classes=2
+ G=2 UNSAT 0.0s
+ G=3 UNSAT 0.0s
+ G=4 UNSAT 0.1s
+ G=5 UNSAT 0.1s
+ G=6 UNSAT 1.1s
+ G=7 UNSAT 9.4s
+ G=8 UNSAT 228.5s
+ G=9 TIMEOUT 900.0s
+RESULT unknown >= 9

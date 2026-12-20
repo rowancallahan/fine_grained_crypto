@@ -4,6 +4,7 @@ usage: jobs_sat.py n w JOBS [maxG] [T]    JOBS = '+'-joined list of:
   cmpIJ  [key_I <= key_J]        ord   all pairwise cmp bits (I<J)
   minw / medw / maxw / wordK     the w bits of sorted key K (min=0, max=n-1)
   sort   all sorted bits
+  chk    [keys sorted] (AND of adjacent cmps)   amin/amax/amed  [key 0 is min/max/median]
   move   oracle inputs (the pairwise cmp bits) appended to the inputs, promise = oracle correct,
          outputs = sorted bits (only alone, not joined)
 Ascending G from 0; per-G timeout T s; prints first SAT and every UNSAT/TIMEOUT.
@@ -31,6 +32,10 @@ for r in range(1<<(n*w)):
             K={'minw':0,'medw':1,'maxw':n-1}.get(J) if not J.startswith('word') else int(J[4:])
             o+=sb[K*w:(K+1)*w]
         elif J in ('sort','move'): o+=sb
+        elif J=='chk': o.append(int(all(keys[i]<=keys[i+1] for i in range(n-1))))
+        elif J=='amin': o.append(int(all(keys[0]<=keys[j] for j in range(1,n))))
+        elif J=='amax': o.append(int(all(keys[0]>=keys[j] for j in range(1,n))))
+        elif J=='amed': o.append(int(any(keys[p]<=keys[0]<=keys[q] for p in range(1,n) for q in range(1,n) if p!=q)))
         else: raise SystemExit('bad job '+J)
     if move: bits=bits+[cmp[p] for p in pairs_ij]
     rows.append(bits); outs.append(o)
@@ -75,10 +80,14 @@ def solve(G):
         for (a,c) in pairs[x]:
             for (d,e_) in pairs[x+1]:
                 if (d,e_)<(a,c) and x not in (d,e_): cl.append([-V('s',x,a,c),-V('s',x+1,d,e_)])
+    import os
+    if os.environ.get('CUBE') is not None and G>0: cl.append([V('s',NI,*pairs[NI][int(os.environ['CUBE'])])])
     s=Cadical153(bootstrap_with=cl); return s.solve()
 def worker(G,q): q.put(solve(G))
 print(f'n={n} w={w} jobs={"+".join(JOBS)} inputs={NI} rows={R} nontrivial target classes={len(T_)}',flush=True)
-for G in range(len(T_),maxG+1):
+import os
+G0=int(os.environ.get('G0',len(T_)))
+for G in range(G0,maxG+1):
     q=mp.Queue(); p=mp.Process(target=worker,args=(G,q)); t0=time.time(); p.start(); p.join(T)
     if p.is_alive(): p.terminate(); print(f' G={G} TIMEOUT {T}s',flush=True); print('RESULT unknown >=',G); break
     res=q.get(); print(f' G={G} {"SAT" if res else "UNSAT"} {time.time()-t0:.1f}s',flush=True)
