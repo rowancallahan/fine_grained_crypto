@@ -84,3 +84,20 @@ Piece C asked for N(T) ≥ L + 2m + 1 in the O2At residual, so that 6m − 3 wou
 - `seed14_of_from1`: `TwoKeyTopSixFrom1` gives seed 14.
 - All three theorems depend only on [propext, Classical.choice, Quot.sound]. Full `lake build` → "Build completed successfully (5837 jobs)."
 - **Suggested single lemma:** `theorem piece_step1 : TwoKeyTopSixFrom1`. It replaces both `piece_step` and `piece_seed`. Caveat: the extra case, tying the top pair of a 3-bit sorter family to remove ≥ 6 classes, has not been tested by SAT. A test against the 17-gate 3-bit sorter is the cheap next check.
+
+## One-lemma clean-up (2026-12-20, lead)
+- `TheLemma.lean` now has exactly one `sorry`: `theorem one_lemma : TwoKeyTopSixFrom1` (the def is in `SeedFree.lean`). `FromTheLemma.lean` and `SeedFree.lean` have none.
+- **Derived from `one_lemma`:**
+  - `piece_step : TwoKeyTopSix`;
+  - `piece_seed14 : SortFamBound 2 3 14`;
+  - `twoKey_six_minus_four` (m ≥ 2);
+  - `strictSeparation_three_all` (every W ≥ 1).
+- **6m − 2 only as a hypothesis:** `twoKey_six` and `piece_seed` (16) are removed as assumptions. The stronger bound appears only as an explicit hypothesis: `sortFamBound_two_six H h16` and the `_of` theorems in FromTheLemma. The two primed corollaries that used `twoKey_six` were dropped (`sortFamBound_three_of_twoKey_six`, `strictSeparation_open_of_keyStepFour'`). FromTheLemma now imports TwoKeyTopSix, not TheLemma.
+- **Axioms:**
+  - `#print axioms strictSeparation_three_all` → [propext, sorryAx, Classical.choice, Quot.sound], where sorryAx comes only from `one_lemma`. `TheLemma.lean` is the only non-statement file with a sorry, and that sorry is the one in `one_lemma`.
+  - `strictSeparation_three_of_from1` (one_lemma as an explicit argument) → [propext, Classical.choice, Quot.sound].
+- Full `lake build` → "Build completed successfully (5837 jobs)."
+- **Remaining `declaration uses sorry` warnings:**
+  - `Open.lean:17` (`strictSeparation_open`);
+  - `Statements.lean:48, 58, 71` (statements 5, 5-wide, 6);
+  - `TheLemma.lean:26` (`one_lemma`).
