@@ -187,4 +187,20 @@ theorem twoTopZeroW_and_mask_no_literal {w : ℕ} (hw : 2 ≤ w + 1)
   obtain ⟨α, β, γ, hAnd⟩ := hAnd
   exact h β (by rw [hAnd false β, hAnd true β]; cases α <;> cases β <;> rfl)
 
+
+/-- Every literal mask transmitting all maximum low bits needs more than
+one binary gate with an independent partner to recover any such bit. -/
+theorem lastTop_literal_no_direct_max {w : ℕ} (hw : 2 ≤ w + 1)
+    {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
+    (hF : IsSort (n := 3) (w := w + 2) F) (k : Fin 3)
+    {p : Fin (3 * (w + 2))} (hp : p ≠ pos k 0)
+    (op : Bool → Bool → Bool) (b : Bool)
+    (hg : ∀ l, Mask.Thru (pos k 0) (fun z => op (z (pos k 0)) (xor b (z p)))
+      (maxLowResidual F k l)) (l : Fin (w+1)) {v : BF (3 * (w+2))}
+    (hv : IndepOf (pos k 0) v) (gate : Bool → Bool → Bool) :
+    maxLowResidual F k l ≠ fun z => gate (op (z (pos k 0)) (xor b (z p))) (v z) := by
+  apply maxLowResidual_no_toggle_gate hF k l
+    (g := fun z => op (z (pos k 0)) (xor b (z p))) _ hv gate
+  intro z
+  simpa [upd_ne hp] using lastTop_literal_mask_columns hw hF k hp op b hg (xor b (z p))
 end SortVsCheck
