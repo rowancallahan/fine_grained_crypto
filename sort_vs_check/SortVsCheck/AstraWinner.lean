@@ -1518,19 +1518,19 @@ private theorem other_coordinate_or_unary {m : ℕ} (u : BF m) (p : Fin m) :
 
 /-- A parity decoder has an edge on top-one where both parents change
 together and the decoded bit stays fixed. -/
-theorem lastTop_parity_shared_edge {w : ℕ}
+theorem lastTop_slice_parity_shared_edge {w : ℕ}
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (j : Fin (w+1))
     {T : Finset (BF (3 * (w+2)))} {u v : BF (3 * (w+2))}
     (np : ¬WinnerPair F k T) (hu : u ∈ T) (nu : ¬Triv u) (hv : v ∈ T) (nv : ¬Triv v)
-    (c : Bool) (gate : ∀ z, maxLowResidual F k j z = xor c (xor (u z) (v z))) :
+    (c : Bool) (gate : ∀ z, z (pos k 0) = true → maxLowResidual F k j z = xor c (xor (u z) (v z))) :
     ∃ q, q ≠ pos k (0 : Fin (w+2)) ∧ q ≠ pos k j.succ ∧ ∃ z b,
       z (pos k 0) = true ∧ u z ≠ u (upd q b z) ∧ v z ≠ v (upd q b z) := by
   let t := pos k (0 : Fin (w+2))
   let e := upd t true
   let p := pos k j.succ
   have eq (z) : z p = xor c (xor (u (e z)) (v (e z))) :=
-    (congrFun (maxLowResidual_one_literal hF k j) z).symm.trans (gate (e z))
+    (congrFun (maxLowResidual_one_literal hF k j) z).symm.trans (gate (e z) (by simp [e,t]))
   rcases other_coordinate_or_unary (precomp e u) p with ⟨q,hq,z,b,ne⟩ | ⟨φ,hφ⟩
   · change u (e z) ≠ u (e (upd q b z)) at ne
     have qt : q ≠ t := by
@@ -1572,6 +1572,77 @@ theorem lastTop_parity_shared_edge {w : ℕ}
   generalize z p = x
   generalize v (e z) = y
   cases c <;> cases d <;> cases x <;> cases y <;> decide
+
+/-- A parity decoder has an edge on top-one where both parents change
+together and the decoded bit stays fixed. -/
+theorem lastTop_parity_shared_edge {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (j : Fin (w+1))
+    {T : Finset (BF (3 * (w+2)))} {u v : BF (3 * (w+2))}
+    (np : ¬WinnerPair F k T) (hu : u ∈ T) (nu : ¬Triv u) (hv : v ∈ T) (nv : ¬Triv v)
+    (c : Bool) (gate : ∀ z, maxLowResidual F k j z = xor c (xor (u z) (v z))) :
+    ∃ q, q ≠ pos k (0 : Fin (w+2)) ∧ q ≠ pos k j.succ ∧ ∃ z b,
+      z (pos k 0) = true ∧ u z ≠ u (upd q b z) ∧ v z ≠ v (upd q b z) := by
+  exact lastTop_slice_parity_shared_edge hF k j np hu nu hv nv c (fun z _ => gate z)
+
+/-- Every essential binary decoder with nontrivial parents has a common
+sensitive edge on top-one unless there is a persistent pair. An AND-type
+decoder may use the decoded coordinate itself for that edge. -/
+theorem lastTop_decoder_shared_edge {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (j : Fin (w+1))
+    {T : Finset (BF (3 * (w+2)))} {u v : BF (3 * (w+2))}
+    (np : ¬WinnerPair F k T) (hu : u ∈ T) (nu : ¬Triv u) (hv : v ∈ T) (nv : ¬Triv v)
+    (op : Bool → Bool → Bool) (hl : ∃ y, op false y ≠ op true y)
+    (hr : ∃ x, op x false ≠ op x true) (gate : ∀ z, maxLowResidual F k j z = op (u z) (v z)) :
+    ∃ q, q ≠ pos k (0 : Fin (w+2)) ∧ ∃ z b,
+      z (pos k 0) = true ∧ u z ≠ u (upd q b z) ∧ v z ≠ v (upd q b z) := by
+  rcases binary_essential_cases op hl hr with ⟨c,hc⟩ | ⟨d,a,c,hc⟩
+  · obtain ⟨q,hq,_,h⟩ := lastTop_parity_shared_edge hF k j np hu nu hv nv c
+      (fun z => (gate z).trans (hc _ _))
+    exact ⟨q,hq,h⟩
+  have dec (z) : maxLowResidual F k j z = d ↔ u z = a ∧ v z = c := by rw [gate,hc]
+  by_cases both : ∃ z, z (pos k 0) = true ∧ u z ≠ a ∧ v z ≠ c
+  · obtain ⟨z,ht,ha,hv'⟩ := both
+    have ne : pos k j.succ ≠ pos k 0 := by simp [pos_eq_iff]
+    let y := upd (pos k j.succ) d z
+    have top : y (pos k 0) = true := (upd_ne ne.symm d z).trans ht
+    have low := congrFun (maxLowResidual_one_literal hF k j) y
+    simp only [precomp,upd_eq_self top] at low
+    obtain ⟨ua,vc⟩ := (dec y).mp (low.trans (upd_same _ _ _))
+    exact ⟨pos k j.succ,ne,z,d,ht,fun h => ha (h.trans ua),fun h => hv' (h.trans vc)⟩
+  have par (z) (ht : z (pos k 0) = true) :
+      maxLowResidual F k j z = xor (xor d (xor a c)) (xor (u z) (v z)) := by
+    have aux (x y f a' c' d' : Bool) (h : f = d' ↔ x = a' ∧ y = c')
+        (hn : ¬(x ≠ a' ∧ y ≠ c')) : f = xor (xor d' (xor a' c')) (xor x y) := by
+      revert h hn
+      cases x <;> cases y <;> cases f <;> cases a' <;> cases c' <;> cases d' <;> decide
+    exact aux _ _ _ _ _ _ (dec z) (fun h => both ⟨z,ht,h⟩)
+  obtain ⟨q,hq,_,h⟩ := lastTop_slice_parity_shared_edge hF k j np hu nu hv nv _ par
+  exact ⟨q,hq,h⟩
+
+/-- A single decoder with no shared edge suffices for the extra loss.
+The decoder need not be one of the ordered gate witnesses. -/
+theorem patternWinner_ordered_loss_or_shared_edges {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1))) (rank : Fin (w+1) → ℕ)
+    (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
+      ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
+        (∃ x, op x false ≠ op x true) ∧ ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
+    (∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + 1 ≤ N T) ∨
+    ∀ j, ∀ u ∈ T, ¬Triv u → ∀ v ∈ T, ¬Triv v → ∀ op : Bool → Bool → Bool,
+      (∃ y, op false y ≠ op true y) → (∃ x, op x false ≠ op x true) →
+      (∀ z, maxLowResidual F k j z = op (u z) (v z)) →
+      ∃ q, q ≠ pos k (0 : Fin (w+2)) ∧ ∃ z b,
+        z (pos k 0) = true ∧ u z ≠ u (upd q b z) ∧ v z ≠ v (upd q b z) := by
+  by_cases pair : WinnerPair F k T
+  · exact Or.inl (patternWinner_ordered_essential_extra_pair hF k D rank hW 1
+      (.inr ⟨rfl,pair⟩) gates)
+  exact Or.inr fun j _ hu nu _ hv nv => lastTop_decoder_shared_edge hF k j pair hu nu hv nv
 
 theorem patternWinner_ordered_masked_decoder_edge {w : ℕ} (hw : 2 ≤ w+1)
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
