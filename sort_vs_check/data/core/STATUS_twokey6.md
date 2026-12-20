@@ -442,3 +442,34 @@ Potential with partial masks, Ψ_λ = N ∓ λ·Σ_j X_j. The step condition at 
 
 ### D1 (continued)
 Not advanced this round beyond the tables above. The 431 families with a non-merging affine-input AND gate all reach 6 through constant-gate successors, and the link between the two is still not identified.
+
+---
+
+## DegSix test (STATUS_atom.md, latest section)
+
+D_j(c) is the number of gates with an input whose restriction under a_j = b_j = c is constant, or whose two inputs restrict to equal or complementary functions. Script: `twokey6/degsix.py`.
+
+| set | circuits | min over circuits of max over (j, c) | top: max_c D | middle | bottom | D ≤ 5 at every (j, c) |
+|---|---|---|---|---|---|---|
+| width 3, 17 gates (optimal walk) | 1915 | **7** | 6 (all) | 7 (all) | 5: 874, 6: 1041 | **none** |
+| width 3, 18 gates (cone-minimal, distinct classes; `grow18.py 1`) | 1066 | **6** (1 circuit), 7: 590, 8: 475 | 5: 3, 6: 661, 7: 402 | 6: 1, 7: 590, 8: 475 | 5–7 | **none** |
+| width 3, 19 gates (`grow18.py 2`) | 715 | **7** | 5: 1, 6–9 | 6: 3, 7–9 | 5–8 | **none** |
+| width 2, 9 gates (optimal) | 33 | **6** (12), 7 (21) | 5: 13, 6: 20 | 5: 6, 6: 6, 7: 21 | — | **none** |
+| width 2, 10 gates | 40 | **6** (2), 7, 8 | 5–8 | 5–8 | — | **none** |
+
+- **DegSix holds on all 3769 circuits tested.**
+- Width 3: min 7 on optimal circuits and 6 on the non-optimal ones. Width 2 (the step to width 1): min 6.
+- The top pair alone is **not** always ≥ 6 off the optimum: 4 non-optimal circuits have top D = 5. Some other pair (middle) then gives ≥ 6.
+  So the pair choice in `TwoKeyPairSixFrom1` is needed.
+- No family has D ≤ 5 everywhere. So there is no evidence of a non-local merge being needed.
+- The 18/19-gate circuits come from resynthesising a 3-gate window of an optimal circuit with 4 or 5 free slots (distinct classes, all gates used). They are not uniform samples.
+
+### Lemma D in Lean: already implied
+- Lemma D (kill_j(c) ≥ D_j(c) for circuits with distinct classes) is exactly `degenerate_drop` applied to the gates of `LocalDegen` (`TwoKeyReaderCount.lean`).
+  - "input constant": `degen_of_lit_input` for the tied literal, `degen_of_const_parent` for an earlier gate with constant restriction;
+  - "inputs equal/complementary": `degen_of_merged_inputs`;
+  - `degen_of_local` bundles them.
+- `Theta.Der` is a derivation with distinct non-trivial classes, so the distinct-classes hypothesis is built in.
+- **DegSix is `TwoKeyPairTieCount`** (for every derivation, some j has six `LocalDegen` gates, on the family or its dual). `strictSeparation_three_of_pairCount` already derives three-key separation from it.
+- One difference: DegSix as stated quantifies over cone-minimal circuits. `TwoKeyPairTieCount` quantifies over every derivation of every SL family, so it is a stronger statement.
+  The cone reduction (kills only grow with extra gates) is not formalized; that is the bridge noted in STATUS_atom.md.
