@@ -4315,20 +4315,19 @@ theorem topPair_step {n : ℕ} {T : Finset (BF n)} (hs : SL T) (t : Fin n) :
   simp only [topPair,Prod.mk.injEq] at pa pb
   simp only [topPair,ef,pa.1,pa.2,pb.1,pb.2]
 
-/-- If every dependent pair is constant, exceptional, or encodes a single
-column bijectively, then each freely variable column needs an exception. -/
-theorem topPair_count {n : ℕ} {T : Finset (BF n)} (hs : SL T) (t : Fin n)
-    {J : Type} [Fintype J] (X : (J → Bool × Bool) → (Fin n → Bool))
+theorem topPair_capacity {n : ℕ} {T : Finset (BF n)} (hs : SL T) (t : Fin n)
+    {J : Type} [Fintype J] {α : Type} [Fintype α] (C : α → J → Bool × Bool) (injC : Function.Injective C)
+    (X : α → (Fin n → Bool))
     (E : Finset (BF n))
     (classify : ∀ f ∈ topDependent T t, f ∉ E →
       (∀ x y, topPair t f (X x) = topPair t f (X y)) ∨
-      ∃ j : J, ∀ x y, topPair t f (X x) = topPair t f (X y) ↔ x j = y j)
+      ∃ j : J, ∀ x y, topPair t f (X x) = topPair t f (X y) ↔ C x j = C y j)
     (cover : ∀ j : J, ∃ f ∈ topDependent T t,
-      ∀ x y, topPair t f (X x) = topPair t f (X y) ↔ x j = y j) :
-    Fintype.card J ≤ E.card := by
+      ∀ x y, topPair t f (X x) = topPair t f (X y) ↔ C x j = C y j) :
+    Fintype.card α ≤ 2^(Fintype.card J + E.card) := by
   obtain ⟨r,step⟩ := topPair_step hs t
   let D := topDependent T t
-  let P (j : J) (f : BF n) := ∀ x y, topPair t f (X x) = topPair t f (X y) ↔ x j = y j
+  let P (j : J) (f : BF n) := ∀ x y, topPair t f (X x) = topPair t f (X y) ↔ C x j = C y j
   have chooseRep (j : J) : ∃ f ∈ D, P j f ∧ ∀ g ∈ D, P j g → r f ≤ r g := by
     obtain ⟨u,hu,pu⟩ := cover j
     obtain ⟨f,hf,hmin⟩ := Finset.exists_min_image (D.filter (P j)) r ⟨u,Finset.mem_filter.mpr ⟨hu,pu⟩⟩
@@ -4336,13 +4335,13 @@ theorem topPair_count {n : ℕ} {T : Finset (BF n)} (hs : SL T) (t : Fin n)
       fun g hg pg => hmin g (Finset.mem_filter.mpr ⟨hg,pg⟩)⟩
   choose rep mem prop least using chooseRep
   choose! bit recover using step
-  let code := fun x : J → Bool × Bool =>
+  let code := fun x : α =>
     ((fun j => bit (rep j) (X x)),fun e : E => bit e.val (X x))
   have inj : Function.Injective code := by
     intro x y eq
     let bad := D.filter fun f => topPair t f (X x) ≠ topPair t f (X y)
     by_contra diff
-    obtain ⟨j,hj⟩ := Function.ne_iff.mp diff
+    obtain ⟨j,hj⟩ := Function.ne_iff.mp (mt (@injC x y) diff)
     have nb : bad.Nonempty := ⟨rep j,Finset.mem_filter.mpr ⟨mem j,fun h => hj ((prop j x y).mp h)⟩⟩
     obtain ⟨f,hf,hmin⟩ := Finset.exists_min_image bad r nb
     obtain ⟨fm,fd⟩ := Finset.mem_filter.mp hf
@@ -4358,7 +4357,22 @@ theorem topPair_count {n : ℕ} {T : Finset (BF n)} (hs : SL T) (t : Fin n)
     exact fd ((hk x y).mpr ((prop k x y).mp same))
   have bound := Fintype.card_le_of_injective code inj
   simp only [Fintype.card_fun,Fintype.card_prod,Fintype.card_bool,Fintype.card_coe] at bound
-  rw [← pow_add,mul_pow,← pow_add] at bound
+  rwa [← pow_add] at bound
+
+/-- If every dependent pair is constant, exceptional, or encodes a single
+column bijectively, then each freely variable column needs an exception. -/
+theorem topPair_count {n : ℕ} {T : Finset (BF n)} (hs : SL T) (t : Fin n)
+    {J : Type} [Fintype J] (X : (J → Bool × Bool) → (Fin n → Bool))
+    (E : Finset (BF n))
+    (classify : ∀ f ∈ topDependent T t, f ∉ E →
+      (∀ x y, topPair t f (X x) = topPair t f (X y)) ∨
+      ∃ j : J, ∀ x y, topPair t f (X x) = topPair t f (X y) ↔ x j = y j)
+    (cover : ∀ j : J, ∃ f ∈ topDependent T t,
+      ∀ x y, topPair t f (X x) = topPair t f (X y) ↔ x j = y j) :
+    Fintype.card J ≤ E.card := by
+  have bound := topPair_capacity hs t id Function.injective_id X E classify cover
+  simp only [Fintype.card_fun,Fintype.card_prod,Fintype.card_bool] at bound
+  rw [mul_pow,← pow_add] at bound
   have := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp bound
   omega
 
@@ -4366,6 +4380,137 @@ private theorem pair_norm {n : ℕ} (t : Fin n) (f : BF n) (x y) :
     topPair t (norm f) x = topPair t (norm f) y ↔ topPair t f x = topPair t f y := by
   rcases norm_cases f with e | e <;> simp [e,topPair]
 
+private def orderedCols (m : ℕ) : Finset (Fin m → Bool × Bool) :=
+  Finset.univ.filter fun x => val (fun j => (x j).1) ≤ val (fun j => (x j).2)
+
+private theorem orderedCols_large (m : ℕ) :
+    2^(m+m) < (orderedCols m).card + (orderedCols m).card := by
+  let A := orderedCols m
+  let z : Fin m → Bool × Bool := fun _ => (false,false)
+  have hz : z ∈ A := by simp [A,orderedCols,z]
+  let sw := fun x : Fin m → Bool × Bool => fun j => (x j).swap
+  have le : Aᶜ.card ≤ (A.erase z).card := by
+    apply Finset.card_le_card_of_injOn sw
+    · intro x hx
+      have h : val (fun j => (x j).2) < val (fun j => (x j).1) := by
+        simpa [A,orderedCols] using hx
+      refine Finset.mem_erase.mpr ⟨?_,by simp [A,orderedCols,sw,h.le]⟩
+      intro e
+      have ex : x = z := by simpa [sw,z] using congrArg sw e
+      subst x
+      exact (Finset.mem_compl.mp hx) hz
+    · intro x _ y _ e
+      simpa [sw] using congrArg sw e
+  have er := Finset.card_erase_add_one hz
+  have size := Finset.card_add_card_compl A
+  rw [Fintype.card_fun,Fintype.card_fin,Fintype.card_prod,Fintype.card_bool,mul_pow,← pow_add] at size
+  change 2^(m+m) < A.card + A.card
+  omega
+
+theorem twoKey_unconditional_extra {m : ℕ} {S : Finset (BF (2*(m+1)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (m+1) z p))
+    {i k : Fin 2} (ne : i ≠ k)
+    (sl : SL (S.image (precomp (upd (pos i 0) false)))) :
+    let T := S.image (precomp (upd (pos i 0) false))
+    let D := topDependent T (pos k 0)
+    m ≤ (D.filter fun f => ¬IsLowClass m i f).card := by
+  intro T D
+  let t : Fin (2*(m+1)) := pos k 0
+  let Z (x : orderedCols m) : Fin (2*m) → Bool :=
+    ofKeys fun a j => if a = i then (x.val j).2 else (x.val j).1
+  let X := fun x => emb0 m (Z x)
+  have inv (x) : val (key (Z x) k) ≤ val (key (Z x) i) := by
+    simpa [Z,key,ne.symm] using (Finset.mem_filter.mp x.property).2
+  let F (r : Fin 2) (j : Fin m) := precomp (upd (pos i 0) false)
+    (fun z => sort2 (m+1) z (pos r j.succ))
+  have pair (r j x) : topPair t (F r j) (X x) =
+      (Z x (pos (Equiv.swap 0 k r) j), Z x (pos (Equiv.swap 0 i r) j)) := by
+    have ei : upd (pos i 0) false (X x) = X x := upd_eq_self (by simp [X])
+    have ek : upd t false (X x) = X x := upd_eq_self (by simp [t,X])
+    let y := upd (pos i 0) false (upd t true (X x))
+    have lt : val (key y i) < val (key y k) :=
+      val_key_lt (by simp [y]) (by simp [y,t,upd,pos_eq_iff,ne.symm])
+    simp only [topPair,F,precomp,ek,ei]
+    change (sort2 (m+1) (emb0 m (Z x)) _,sort2 (m+1) y _) = _
+    rw [sort2_emb0,sort2_keyFirst ne (inv x),sort2_keyFirst ne.symm lt.le]
+    simp [keyFirst,key,y,t,X,upd,pos_eq_iff]
+  have col (r j x y) : topPair t (norm (F r j)) (X x) =
+      topPair t (norm (F r j)) (X y) ↔ x.val j = y.val j := by
+    rw [pair_norm,pair,pair]
+    fin_cases i <;> fin_cases k <;> fin_cases r <;>
+      simp [Z,Prod.ext_iff,and_comm] at ne ⊢
+  let E := D.filter fun f => ¬IsLowClass m i f
+  suffices bound : Fintype.card (orderedCols m) ≤ 2^(Fintype.card (Fin m) + E.card) by
+    rw [Fintype.card_coe,Fintype.card_fin] at bound
+    have large := orderedCols_large m
+    have lt : 2^(m+m) < 2^(m+E.card+1) := by rw [pow_succ]; omega
+    have := (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp lt
+    change m ≤ E.card
+    omega
+  apply topPair_capacity sl t Subtype.val Subtype.val_injective X E
+  · intro f hf hn
+    have low : IsLowClass m i f := by
+      by_contra n
+      exact hn (Finset.mem_filter.mpr ⟨hf,n⟩)
+    obtain ⟨r,j,rfl⟩ := low
+    exact Or.inr ⟨j,col r j⟩
+  intro j
+  have fm : F 0 j ∈ T := Finset.mem_image_of_mem _ ((hW _).resolve_left
+    (fun h => sort2_out_nontriv _ (atom_triv h)))
+  have nf : ¬Triv (F 0 j) := by
+    intro h
+    have e : precomp (emb0 m) (F 0 j) = fun z => sort2 m z (pos 0 j) := by
+      funext z
+      have ez : upd (pos i 0) false (emb0 m z) = emb0 m z := upd_eq_self (by simp)
+      simp only [precomp,F,ez,sort2_emb0]
+    have hh := triv_cmp _ (emb0_atom _) h
+    rw [e] at hh
+    exact sort2_out_nontriv _ hh
+  refine ⟨_,Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ fm,fun h => nf (triv_norm.mp h),?_⟩,col 0 j⟩
+  intro h
+  have hd : IndepOf t (F 0 j) := by
+    rcases norm_cases (F 0 j) with e | e <;> simpa [e,IndepOf,t] using h
+  let x : orderedCols m := ⟨fun _ => (false,true),by
+    simp [orderedCols,val_const_false]⟩
+  have eq := pair 0 j x
+  simp only [topPair,show ∀ z c, F 0 j (upd t c z) = F 0 j z from hd] at eq
+  fin_cases i <;> fin_cases k <;> simp [Z,x] at ne eq
+
+/-- No masking or size hypothesis is needed for the dependent class count. -/
+theorem twoKey_dependent_three {m : ℕ} {S : Finset (BF (2*(m+1)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (m+1) z p))
+    {i k : Fin 2} (ne : i ≠ k)
+    (sl : SL (S.image (precomp (upd (pos i 0) false)))) :
+    3*m ≤ (topDependent (S.image (precomp (upd (pos i 0) false))) (pos k 0)).card := by
+  let D := topDependent (S.image (precomp (upd (pos i 0) false))) (pos k 0)
+  have outputs := Finset.card_le_card (twoKey_dependent_outputs hW ne)
+  rw [card_outClasses_sort2] at outputs
+  have lo : 2*m ≤ (D.filter (IsLowClass m i)).card := outputs.trans Finset.card_image_le
+  have extra : m ≤ (D.filter fun f => ¬IsLowClass m i f).card := twoKey_unconditional_extra hW ne sl
+  have split : (D.filter (IsLowClass m i)).card +
+      (D.filter fun f => ¬IsLowClass m i f).card = D.card := Finset.card_filter_add_card_filter_not _
+  change 3*m ≤ D.card
+  omega
+
+theorem twoKey_erase_extra_lower {w : ℕ} {S : Finset (BF (2*(w+3)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (w+3) z p))
+    {i k : Fin 2} (ne : i ≠ k) {g : BF (2*(w+3))}
+    (sl : SL (S.image (precomp (upd (pos i 0) false)))) :
+    let T := S.image (precomp (upd (pos i 0) false))
+    let D := topDependent T (pos k 0)
+    w+1 ≤ ((D.filter fun f => ¬IsLowClass (w+2) i f).erase (norm g)).card := by
+  intro T D
+  have lower := twoKey_unconditional_extra hW ne sl
+  let E := D.filter fun f => ¬IsLowClass (w+2) i f
+  have le : E.card ≤ (E.erase (norm g)).card + 1 := by
+    by_cases hmem : norm g ∈ E
+    · exact (Finset.card_erase_add_one hmem).symm.le
+    simp [Finset.erase_eq_of_notMem hmem]
+  change w+2 ≤ E.card at lower
+  change w+1 ≤ (E.erase (norm g)).card
+  omega
+
+set_option linter.unusedVariables false in
 theorem twoKey_extra_lower {w : ℕ} {S : Finset (BF (2*(w+3)))}
     (hW : ∀ p, IsWire S (fun z => sort2 (w+3) z p))
     {i k : Fin 2} (ne : i ≠ k) {g h : BF (2*(w+3))}
@@ -4377,75 +4522,7 @@ theorem twoKey_extra_lower {w : ℕ} {S : Finset (BF (2*(w+3)))}
     let T := S.image (precomp (upd (pos i 0) false))
     let D := topDependent T (pos k 0)
     w+1 ≤ ((D.filter fun f => ¬IsLowClass (w+2) i f).erase (norm g)).card := by
-  intro T D
-  let t : Fin (2*(w+3)) := pos k 0
-  let Z (x : Fin (w+1) → Bool × Bool) : Fin (2*(w+2)) → Bool :=
-    ofKeys fun a => Fin.cons (α := fun _ => Bool) (decide (a = i))
-      (fun j => if a = i then (x j).1 else (x j).2)
-  let X := fun x => emb0 (w+2) (Z x)
-  have inv (x) : val (key (Z x) k) < val (key (Z x) i) :=
-    val_key_lt (by simp [Z,ne.symm]) (by simp [Z])
-  let F (r : Fin 2) (j : Fin (w+2)) := precomp (upd (pos i 0) false)
-    (fun z => sort2 (w+3) z (pos r j.succ))
-  have pair (r j x) : topPair t (F r j) (X x) =
-      (Z x (pos (Equiv.swap 0 k r) j), Z x (pos (Equiv.swap 0 i r) j)) := by
-    have ei : upd (pos i 0) false (X x) = X x := upd_eq_self (by simp [X])
-    have ek : upd t false (X x) = X x := upd_eq_self (by simp [t,X])
-    let y := upd (pos i 0) false (upd t true (X x))
-    have lt : val (key y i) < val (key y k) :=
-      val_key_lt (by simp [y]) (by simp [y,t,upd,pos_eq_iff,ne.symm])
-    simp only [topPair,F,precomp,ek,ei]
-    change (sort2 (w+3) (emb0 (w+2) (Z x)) _,sort2 (w+3) y _) = _
-    rw [sort2_emb0,sort2_keyFirst ne (inv x).le,sort2_keyFirst ne.symm lt.le]
-    simp [keyFirst,key,y,t,X,upd,pos_eq_iff]
-  have col (r j x y) : topPair t (norm (F r (Fin.succ j))) (X x) =
-      topPair t (norm (F r j.succ)) (X y) ↔ x j = y j := by
-    rw [pair_norm,pair,pair]
-    fin_cases i <;> fin_cases k <;> fin_cases r <;>
-      simp [Z,Prod.ext_iff,and_comm] at ne ⊢
-  rw [← Fintype.card_fin (w+1)]
-  apply topPair_count sl t X
-  · intro f hf hn
-    by_cases e : f = norm g
-    · subst f
-      left
-      obtain ⟨b,hb⟩ := twoKey_gate_parent hW ne th gate pass fixed
-      intro x y
-      rw [pair_norm]
-      have hx (u) : h (X u) = b := hb _ (inv u)
-      simp only [topPair,gate,upd_same,show ∀ z c, h (upd t c z) = h z from hi,hx,t]
-    have low : IsLowClass (w+2) i f := by
-      by_contra n
-      exact hn (Finset.mem_erase.mpr ⟨e,Finset.mem_filter.mpr ⟨hf,n⟩⟩)
-    obtain ⟨r,j,rfl⟩ := low
-    cases j using Fin.cases with
-    | zero =>
-      left
-      intro x y
-      change topPair t (norm (F r 0)) (X x) = topPair t (norm (F r 0)) (X y)
-      rw [pair_norm,pair,pair]
-      simp [Z]
-    | succ j => exact Or.inr ⟨j,col r j⟩
-  intro j
-  have fm : F 0 j.succ ∈ T := Finset.mem_image_of_mem _ ((hW _).resolve_left
-    (fun h => sort2_out_nontriv _ (atom_triv h)))
-  have nf : ¬Triv (F 0 j.succ) := by
-    intro h
-    have e : precomp (emb0 (w+2)) (F 0 j.succ) = fun z => sort2 (w+2) z (pos 0 j.succ) := by
-      funext z
-      have ez : upd (pos i 0) false (emb0 (w+2) z) = emb0 (w+2) z := upd_eq_self (by simp)
-      simp only [precomp,F,ez,sort2_emb0]
-    have hh := triv_cmp _ (emb0_atom _) h
-    rw [e] at hh
-    exact sort2_out_nontriv _ hh
-  refine ⟨_,Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ fm,fun h => nf (triv_norm.mp h),?_⟩,col 0 j⟩
-  intro h
-  have hd : IndepOf t (F 0 j.succ) := by
-    rcases norm_cases (F 0 j.succ) with e | e <;> simpa [e,IndepOf,t] using h
-  let x : Fin (w+1) → Bool × Bool := fun _ => (false,true)
-  have eq := pair 0 j.succ x
-  simp only [topPair,show ∀ z c, F 0 j.succ (upd t c z) = F 0 j.succ z from hd] at eq
-  fin_cases i <;> fin_cases k <;> simp [Z,x] at ne eq
+  exact twoKey_erase_extra_lower (g := g) hW ne sl
 
 /-- At low width at least four, opposite constant-row masks cannot share
 their parent under the tight first-side budget. -/
@@ -4469,7 +4546,7 @@ theorem twoKey_no_shared_wide {w : ℕ} {S : Finset (BF (2*(w+3)))}
     (wide : 4 ≤ w+2) (cap : N (S.image (precomp (upd (pos i 0) false))) ≤ 4*(w+2)+1) :
     norm (precomp (emb0 (w+2)) h) ≠ norm (precomp (emb0 (w+2)) h') := by
   intro he
-  have lo := twoKey_extra_lower hW ne hi th gate pass fixed sl
+  have lo := twoKey_erase_extra_lower (g := g) hW ne sl
   have up := twoKey_shared_dependent_budget hW ne hg nt hi th gate pass fixed
     th' gate' pass' fixed' he hw dep sl tight cap
   exact absurd (lo.trans up) (by omega)
