@@ -343,3 +343,60 @@ Three keys, w = 3 (92 circuits):
 **Summary of the gap.**
 - Two keys: the per-level count is short by 1 private class at the levels using the shared comparison. The missing term is a lower bound on multi-level control classes per served level.
 - Three keys: short by up to 5 private classes. Both kinds of cancellation (tie-breaker AND, XOR pairs) occur, and only loose circuits exist.
+
+## 2026-12-20: two-key inequalities (I1), (I2)
+New:
+- Scripts: `data/core/i12_sa.py`, `data/core/i12/` (runs, results), `data/core/bottom_free_ctl.py`, `bottom_free_ctl_mixed.py`.
+- Lean: `SortVsCheck/LevelCount.lean`.
+- Build: `Build completed successfully (5823 jobs).` `priv_multi_le` and `five_of_I12` each depend only on [propext, Classical.choice, Quot.sound].
+
+Definitions (as in `level_overlap.py`):
+- A class is counted at level j if, after zeroing all bits below level j, it is nontrivial and depends on level j.
+- private_j = classes counted only at j.
+- multi = classes counted at ≥ 2 levels.
+
+### (1) Stress test: no violation
+- 16 annealing runs: W = 3 with s = 17, 20, 22, 24; W = 4 with s = 24, 28, 30, 32.
+- Seeds: stored, ripple, prefix. 60k–150k steps each.
+- Objective (I1): drive min non-top private_j down. Objective (I2): drive multi − #deficit levels down.
+
+Results:
+- **(I1):** min non-top private = 4 in 6 runs and 5 in 2. Never 3.
+- **(I2):** slack multi − deficit ≥ 1 in every run (min 1: W = 3, s = 22, private [10, 6, 4], multi 1).
+- No violation. Heuristic, not certified; the annealer stays fairly near its seeds.
+- Note: the first launch counted a class at a level even when its image there was trivial. It was stopped and rerun with trivial images excluded, matching `level_overlap.py`. Only the rerun is reported.
+
+### (2) (I1) is NOT a finite fact of the `BottomLevelCost` kind
+Model: bottom level (two keys, 3 prefix orders × 4 bottom patterns), with
+- free prefix functions, as before;
+- free multi-level controls: arbitrary functions of (order, bottom bits) that are non-constant in the order when the bottom bits are 0, i.e. still counted at the next level up.
+
+Results:
+- Gates reading both a control and a prefix function excluded: s = 2 UNSAT, s = 3 SAT (`bottom_free_ctl.py`).
+- Mixed gates allowed: s = 1 UNSAT, **s = 2 SAT** (`bottom_free_ctl_mixed.py`). Both bottom outputs are control ⊕ prefix function. For example min_bot = c ⊕ [a′ < b′] with the control c := min_bot ⊕ [a′ < b′].
+
+So with controls handed over for free, the bottom level needs only 2 private classes, not 4. **(I1) holds in all data only because controls must be paid for elsewhere.** No finite per-level statement with free controls implies it. A correct finite form would have to charge each control to the levels it is counted at, which is (I2)'s territory. No named Prop is stated for (I1) beyond the hypothesis in `five_of_I12`.
+
+### (3) (I2)
+- **Weakest form (paper, conditional on the per-level cost).** If level j has p_j < 5 private classes, then at least 5 − p_j multi-level classes are counted at j.
+  - Reason: the per-level count |M_j| ≥ 5 comes from `bottom_classes_ge` applied to the family with bits below j zeroed. That application needs `BottomLevelFive` at prefix width W − 1 − j; the precomp-by-embedding step is paper.
+  - So "a level with only 4 private classes ⇒ ≥ 1 multi-level class" holds, given `BottomLevelFive`.
+- **"k deficit levels force k multi-level classes": not proved, and the proposed charging fails as stated.** Charging each deficit level to the control class it reads is not injective: the whole-key comparison C is counted at EVERY level (m(C) = W in ripple/prefix/machine circuits), so one class can serve all deficit levels.
+- What the data show instead: many multi-level classes, about 2 per level (sort_2_3: 4; sort_2_4: 6; ripple_4: 8). These are suffix comparisons and chain links, each counted at a contiguous range of levels.
+- A provable form would need: a chain link serving level j cannot also be the link serving another deficit level j′ ≠ j. A link counted at a level range [j₀, j₁] must change at each level it crosses. That is the per-level cost of a comparison chain, i.e. the `cmp_size_ge_three` content restricted to links. Not done.
+
+### (4) Lean, conditional: `five_of_I12`
+- Generic counting rule `cnt`; the intended one is `countedAt`, with `psiLevel` and `DependsLevel` defined.
+- `priv_multi_le` (proved): Σ_j |private_j| + |multi| ≤ N S.
+- `five_of_I12` (proved): from
+  - (I1) |private_j| ≥ 4 for EVERY level, including the top (data: the top has exactly 4 everywhere), and
+  - (I2) #{non-top j : |private_j| = 4} ≤ |multi|,
+
+  it follows that N S ≥ 5W − 1.
+- (I1) and (I2) are OPEN hypotheses.
+
+### Three keys: same shape?
+- The arithmetic generalises: 8 per level, with deficits 8 − p_j compensated by multi-level classes.
+- Data: private as low as 3 (deficit 5) on loose circuits (N ≥ 54 at w = 3, against a target of 22). A deficit of 5 must be matched by ≥ 5 multi-level classes per deficit level, and these classes are shared across levels.
+- Three-key cancellation is mostly XOR pairs rather than a single tie-breaker, so there is no single-chain picture to charge to.
+- I see no evidence that the shape works for three keys, and no near-tight circuits exist to test it. Chance: low.
