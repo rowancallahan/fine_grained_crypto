@@ -50,3 +50,7 @@ root = "DegSixMain"
 [[lean_exe]]
 name = "masktest"
 root = "MaskTestMain"
+
+[[lean_exe]]
+name = "tradeoff"
+root = "TradeoffMain"
