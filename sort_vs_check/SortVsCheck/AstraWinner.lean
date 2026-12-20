@@ -497,6 +497,59 @@ theorem twoKey_parent_nonAffine {w : ℕ} {S : Finset (BF (2*(w+3)))}
   unfold zv at he
   cases e : precomp (emb0 (w+2)) h x <;> cases b <;> simp_all
 
+/-- Affine functions of the sorted outputs are determined by either strict orientation. -/
+theorem inversion_output_affine_constant {w : ℕ} {i k : Fin 2} (ne : i ≠ k)
+    {v : PV (2*(w+2))} (hv : v ∈ baseSp _) {b : ZMod 2}
+    (hb : ∀ z, val (key z k) < val (key z i) → v (sort2 (w+2) z) = b) (x) : v x = b := by
+  apply inversion_affine_constant (i := 1) (k := 0) (by decide) hv _ x
+  intro z hz
+  fin_cases i <;> fin_cases k <;> simp at ne
+  · let y : Fin (2*(w+2)) → Bool := ofKeys fun a => key z (Equiv.swap 0 1 a)
+    have h : val (key y 1) < val (key y 0) := by simpa [y,key] using hz
+    have e : sort2 (w+2) y = z := by
+      funext p
+      obtain ⟨a,j,rfl⟩ := pos_surjective p
+      rw [sort2_of_gt h]
+      simp [y,key]
+    rw [← e]
+    exact hb y h
+  · simpa only [sort2_of_le hz.le] using hb z hz
+
+theorem twoKey_parent_not_output_affine {w : ℕ} {S : Finset (BF (2*(w+3)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (w+3) z p))
+    {i k : Fin 2} (ne : i ≠ k) {g h : BF (2*(w+3))}
+    (hg : g ∈ S.image (precomp (upd (pos i 0) false))) (nt : ¬Triv g)
+    (hi : IndepOf (pos k 0) h)
+    (th : ∀ f ∈ S.image (precomp (upd (pos i 0) false)), ¬Triv f → Mask.Thru (pos k 0) g f)
+    {op : Bool → Bool → Bool} (gate : g = fun x => op (x (pos k 0)) (h x))
+    (pass : op false = id ∨ op false = not) (fixed : op true false = op true true) :
+    ¬∃ v ∈ baseSp (2*(w+2)), zv (precomp (emb0 (w+2)) h) = v ∘ sort2 (w+2) := by
+  rintro ⟨v,hv,e⟩
+  obtain ⟨b,hb⟩ := twoKey_gate_parent hW ne th gate pass fixed
+  have he := inversion_output_affine_constant ne hv (b := if b then 1 else 0) (by
+    intro z hz
+    exact (congrFun e z).symm.trans (by simp only [zv,precomp,hb z hz]))
+  apply twoKey_parent_nonAffine hW ne hg nt hi th gate pass fixed
+  rw [e, show v ∘ sort2 (w+2) = zv (fun _ => b) from funext fun x => he _]
+  exact zv_const_mem b
+
+/-- Constancy on inversions alone cannot exclude sums mixing an input and an output. -/
+theorem inversion_mixed_example (w : ℕ) :
+    ∃ a ∈ baseSp (2*(w+2)), ∃ v ∈ baseSp (2*(w+2)),
+      (∀ z, val (key z 1) < val (key z 0) → a z + v (sort2 (w+2) z) = 0) ∧
+      ∃ z, a z + v (sort2 (w+2) z) = 1 := by
+  refine ⟨_,input_mem_baseSp (pos 1 0),_,input_mem_baseSp (pos 0 0),?_,?_⟩
+  · intro z hz
+    simp only [zv,sort2_of_gt hz,Equiv.swap_apply_left]
+    have aux : ∀ b : Bool, (if b then (1 : ZMod 2) else 0) + (if b then 1 else 0) = 0 := by decide
+    exact aux _
+  · let z : Fin (2*(w+2)) → Bool := fun p => decide (p = pos 1 0)
+    have hz : val (key z 0) < val (key z 1) :=
+      val_key_lt (by simp [z,pos_eq_iff]) (by simp [z])
+    refine ⟨z,?_⟩
+    rw [sort2_of_le hz.le]
+    simp [zv,z,pos_eq_iff]
+
 /-- Both keys may share any prefix leaving at least two bits. -/
 def TwoKeyExactTree : (m : ℕ) → Finset (BF (2*m)) → Prop
   | 0, _ => False
