@@ -79,3 +79,64 @@ def isSorter (n w : Nat) (gs : List (Nat × Nat × Nat)) : Bool :=
     gates.any fun t => t == o || t == (full n ^^^ o)
 
 end SortVsCheck.CircTest
+
+namespace SortVsCheck.CircTest
+
+/-- Rows with input `t` equal to `c`. -/
+def varMask (n t : Nat) (c : Bool) : Nat :=
+  (List.range (2 ^ n)).foldl (fun m r => if ((r >>> t) % 2 = 1) = c then m ||| (1 <<< r) else m) 0
+
+/-- `x` and `y` agree up to complement on the rows `M`. -/
+def eqOn (M x y : Nat) : Bool := ((x ^^^ y) &&& M == 0) || ((x ^^^ y) &&& M == M)
+
+/-- `x` is constant or an input literal on the rows `M`. -/
+def trivOn (n : Nat) (T : Array Nat) (M x : Nat) : Bool :=
+  constOn M x || (List.range n).any fun i => eqOn M x T[i]!
+
+/-- Gate `k` (node `n + k`) is degenerate on `M`: trivial there, or equal to one of its inputs. -/
+def degenOn (n : Nat) (T : Array Nat) (M : Nat) (g : Nat × Nat × Nat) (k : Nat) : Bool :=
+  let v := T[n + k]!
+  trivOn n T M v || eqOn M v T[g.1]! || eqOn M v T[g.2.1]!
+
+/-- Refined MaskedTopReader hypothesis for top variable `t ∈ {0, 1}` set to `c`, `t' = 1 - t`:
+in the restricted circuit (non-degenerate gates), `t'` has exactly one direct reader, it is
+XOR-type (`tt ∈ {6, 9}`), and no gate of the restricted circuit computes `± t'` on that cube
+(gates that restrict to `± t'`, e.g. `a_0 ∨ b_0` under `a_0 := 0`, are degenerate and removed). -/
+def maskedTopHyp (n : Nat) (gs : List (Nat × Nat × Nat)) (t : Nat) (c : Bool) : Bool :=
+  let T := evalC n gs
+  let M := varMask n t c
+  let t' := 1 - t
+  let alive := (gs.zipIdx).filter fun (g, k) => !degenOn n T M g k
+  let readers := alive.filter fun (g, _) => eqOn M T[g.1]! T[t']! || eqOn M T[g.2.1]! T[t']!
+  readers.length == 1 && (readers.all fun (g, _) => g.2.2 == 6 || g.2.2 == 9) &&
+    !(alive.any fun (_, k) => eqOn M T[n + k]! T[t']!)
+
+/-- Diagnostics for `maskedTopHyp`: (number of direct readers of `t'`, how many are XOR-type,
+whether some gate computes `± t'`). -/
+def maskedTopStats (n : Nat) (gs : List (Nat × Nat × Nat)) (t : Nat) (c : Bool) : Nat × Nat × Bool :=
+  let T := evalC n gs
+  let M := varMask n t c
+  let t' := 1 - t
+  let alive := (gs.zipIdx).filter fun (g, k) => !degenOn n T M g k
+  let readers := alive.filter fun (g, _) => eqOn M T[g.1]! T[t']! || eqOn M T[g.2.1]! T[t']!
+  (readers.length, (readers.filter fun (g, _) => g.2.2 == 6 || g.2.2 == 9).length,
+    alive.any fun (_, k) => eqOn M T[n + k]! T[t']!)
+
+/-- Classification of the gates degenerate under the tie `a_0 = b_0 = c`:
+(constant input, twin input, other degenerate: trivial or equal to an input, non-local merge with
+an earlier non-input node). -/
+def tieClasses (n : Nat) (gs : List (Nat × Nat × Nat)) (c : Bool) : Nat × Nat × Nat × Nat :=
+  let T := evalC n gs
+  let M := tieMask n 0 c
+  gs.zipIdx.foldl (fun (a, b, d, e) (g, k) =>
+    let x := T[g.1]!
+    let y := T[g.2.1]!
+    let v := T[n + k]!
+    if constOn M x || constOn M y then (a + 1, b, d, e)
+    else if eqOn M x y then (a, b + 1, d, e)
+    else if trivOn n T M v || eqOn M v x || eqOn M v y then (a, b, d + 1, e)
+    else if (List.range (n + k)).any (fun u => u != g.1 && u != g.2.1 && eqOn M v T[u]!) then
+      (a, b, d, e + 1)
+    else (a, b, d, e)) (0, 0, 0, 0)
+
+end SortVsCheck.CircTest

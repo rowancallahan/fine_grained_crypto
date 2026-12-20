@@ -46,3 +46,7 @@ allowNonModules = true
 [[lean_exe]]
 name = "degsix"
 root = "DegSixMain"
+
+[[lean_exe]]
+name = "masktest"
+root = "MaskTestMain"
