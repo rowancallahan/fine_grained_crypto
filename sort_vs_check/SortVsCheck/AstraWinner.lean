@@ -1491,6 +1491,132 @@ theorem patternWinner_ordered_masked_two_parity {w : ℕ} (hw : 2 ≤ w+1)
   exact Or.inr ⟨g,hg,ng,dg,th,j,hj,b,lit,parity,direct,fun _ ha na oa _ hv nv ov c gate =>
     pair (lastTop_two_parity_pair hw hF k j th lit ha na oa hv nv ov c gate)⟩
 
+private theorem other_coordinate_or_unary {m : ℕ} (u : BF m) (p : Fin m) :
+    (∃ q, q ≠ p ∧ ∃ z c, u z ≠ u (upd q c z)) ∨
+    ∃ φ : Bool → Bool, ∀ z, u z = φ (z p) := by
+  by_cases h : ∃ q, q ≠ p ∧ ∃ z c, u z ≠ u (upd q c z)
+  · exact Or.inl h
+  push Not at h
+  refine Or.inr ⟨fun b => u (fun _ => b),fun z => ?_⟩
+  have fix (S : Finset (Fin m)) : u z = u (fun i => if i ∈ S then z p else z i) := by
+    induction S using Finset.induction_on with
+    | empty => simp
+    | @insert q S _ ih =>
+      rw [ih]
+      by_cases eq : q = p
+      · subst q
+        congr 1
+        funext i
+        by_cases hi : i = p <;> simp [hi]
+      refine (h q eq _ (z p)).trans ?_
+      congr 1
+      funext i
+      by_cases hi : i = q
+      · subst i; simp
+      simp [hi,upd_ne hi]
+  simpa using fix Finset.univ
+
+/-- A parity decoder has an edge on top-one where both parents change
+together and the decoded bit stays fixed. -/
+theorem lastTop_parity_shared_edge {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (j : Fin (w+1))
+    {T : Finset (BF (3 * (w+2)))} {u v : BF (3 * (w+2))}
+    (np : ¬WinnerPair F k T) (hu : u ∈ T) (nu : ¬Triv u) (hv : v ∈ T) (nv : ¬Triv v)
+    (c : Bool) (gate : ∀ z, maxLowResidual F k j z = xor c (xor (u z) (v z))) :
+    ∃ q, q ≠ pos k (0 : Fin (w+2)) ∧ q ≠ pos k j.succ ∧ ∃ z b,
+      z (pos k 0) = true ∧ u z ≠ u (upd q b z) ∧ v z ≠ v (upd q b z) := by
+  let t := pos k (0 : Fin (w+2))
+  let e := upd t true
+  let p := pos k j.succ
+  have eq (z) : z p = xor c (xor (u (e z)) (v (e z))) :=
+    (congrFun (maxLowResidual_one_literal hF k j) z).symm.trans (gate (e z))
+  rcases other_coordinate_or_unary (precomp e u) p with ⟨q,hq,z,b,ne⟩ | ⟨φ,hφ⟩
+  · change u (e z) ≠ u (e (upd q b z)) at ne
+    have qt : q ≠ t := by
+      intro h
+      subst q
+      apply ne
+      congr 1
+      funext i
+      by_cases hi : i = t
+      · subst i; simp [e]
+      simp [e,upd_ne hi]
+    have comm : e (upd q b z) = upd q b (e z) := by
+      funext i
+      by_cases hi : i = q
+      · subst i; simp [e,upd_ne qt]
+      by_cases ht : i = t
+      · subst i; simp [e,upd_ne qt.symm]
+      simp [e,upd_ne hi,upd_ne ht]
+    refine ⟨q,qt,hq,e z,b,by simp [e,t],by rwa [← comm],?_⟩
+    rw [← comm]
+    intro same
+    have h := eq (upd q b z)
+    rw [upd_ne hq.symm,eq z,← same] at h
+    exact ne (by simpa using h)
+  exfalso
+  rcases comp_bool φ (fun z : Fin (3 * (w+2)) → Bool => z p) with ⟨a,ha⟩ | he
+  · exact np (lastTop_constant_pair hF k hu nu ((funext hφ).trans ha))
+  obtain ⟨d,hd⟩ : ∃ d : Bool, ∀ z, u (e z) = xor d (z p) := by
+    rcases norm_eq_cases he with h | h
+    · exact ⟨false,fun z => (hφ z).trans (by simpa using congrFun h z)⟩
+    exact ⟨true,fun z => (hφ z).trans (by simpa using congrFun h z)⟩
+  apply np
+  apply lastTop_constant_pair hF k hv nv (d := xor c d)
+  funext z
+  have h := eq z
+  rw [hd] at h
+  change v (e z) = _
+  revert h
+  generalize z p = x
+  generalize v (e z) = y
+  cases c <;> cases d <;> cases x <;> cases y <;> decide
+
+theorem patternWinner_ordered_masked_decoder_edge {w : ℕ} (hw : 2 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1))) (rank : Fin (w+1) → ℕ)
+    (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (hm : Mask.Masked (pos k 0) false T)
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
+      ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
+        (∃ x, op x false ≠ op x true) ∧ ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
+    (∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + 1 ≤ N T) ∨
+      ∃ g ∈ T, ¬Triv g ∧ ¬IndepOf (pos k 0) g ∧
+        (∀ l, Mask.Thru (pos k 0) g (maxLowResidual F k l)) ∧
+        ∃ j ∈ D, ∃ b, (precomp (upd (pos k 0) true) g = fun z => xor b (z (pos k j.succ))) ∧
+          (∀ z, g z = xor (!b) (xor (z (pos k 0)) (z (pos k j.succ)))) ∧
+          ∃ u ∈ T, ∃ v ∈ T, ¬Triv u ∧ ¬Triv v ∧
+            ((∃ c : Bool, (∀ z, maxLowResidual F k j z = xor c (xor (u z) (v z))) ∧
+               ∃ q, q ≠ pos k (0 : Fin (w+2)) ∧ q ≠ pos k j.succ ∧ ∃ z x,
+                 z (pos k 0) = true ∧ u z ≠ u (upd q x z) ∧ v z ≠ v (upd q x z)) ∨
+             ((∀ i, norm u ≠ norm (maxLowResidual F k i)) ∧
+              (∀ i, norm v ≠ norm (maxLowResidual F k i)) ∧
+              ∃ d a c : Bool, (∀ z, maxLowResidual F k j z = d ↔ u z = a ∧ v z = c) ∧
+                (∃ z, z (pos k 0) = true ∧ z (pos k j.succ) = !d ∧ u z = a ∧ v z = !c) ∧
+                (∃ z, z (pos k 0) = true ∧ z (pos k j.succ) = !d ∧ u z = !a ∧ v z = c))) := by
+  rcases patternWinner_ordered_masked_selected_xor hw hF k D rank hW hm gates with
+    loss | ⟨g,hg,ng,dg,th,j,hj,b,lit,parity⟩
+  · exact Or.inl loss
+  by_cases pair : WinnerPair F k T
+  · exact Or.inl (patternWinner_ordered_essential_extra_pair hF k D rank hW 1
+      (.inr ⟨rfl,pair⟩) gates)
+  obtain ⟨u,hu,v,hv,nu,nv,ou,ov,op,hl,hr,gate⟩ := gates j hj
+  refine Or.inr ⟨g,hg,ng,dg,th,j,hj,b,lit,parity,u,hu,v,hv,nu,nv,?_⟩
+  rcases binary_essential_cases op hl hr with ⟨c,hc⟩ | ⟨d,a,c,hc⟩
+  · have par (z) := (gate z).trans (hc _ _)
+    exact Or.inl ⟨c,par,lastTop_parity_shared_edge hF k j pair hu nu hv nv c par⟩
+  have dec (z) : maxLowResidual F k j z = d ↔ u z = a ∧ v z = c := by rw [gate,hc]
+  have left := maxLowResidual_forced_outside hF k j (ou j hj le_rfl)
+    (d := d) (a := a) (fun z h => ((dec z).mp h).1)
+  have right := maxLowResidual_forced_outside hF k j (ov j hj le_rfl)
+    (d := d) (a := c) (fun z h => ((dec z).mp h).2)
+  exact Or.inr ⟨left,right,d,a,c,dec,lastTop_and_parent_patterns hw hF k j pair hg ng th lit
+    hu nu left hv nv right d a c dec⟩
+
 theorem patternWinner_ordered_masked_decoder {w : ℕ} (hw : 2 ≤ w+1)
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
@@ -1514,23 +1640,11 @@ theorem patternWinner_ordered_masked_decoder {w : ℕ} (hw : 2 ≤ w+1)
               ∃ d a c : Bool, (∀ z, maxLowResidual F k j z = d ↔ u z = a ∧ v z = c) ∧
                 (∃ z, z (pos k 0) = true ∧ z (pos k j.succ) = !d ∧ u z = a ∧ v z = !c) ∧
                 (∃ z, z (pos k 0) = true ∧ z (pos k j.succ) = !d ∧ u z = !a ∧ v z = c))) := by
-  rcases patternWinner_ordered_masked_selected_xor hw hF k D rank hW hm gates with
-    loss | ⟨g,hg,ng,dg,th,j,hj,b,lit,parity⟩
+  rcases patternWinner_ordered_masked_decoder_edge hw hF k D rank hW hm gates with
+    loss | ⟨g,hg,ng,dg,th,j,hj,b,lit,parity,u,hu,v,hv,nu,nv,dec⟩
   · exact Or.inl loss
-  by_cases pair : WinnerPair F k T
-  · exact Or.inl (patternWinner_ordered_essential_extra_pair hF k D rank hW 1
-      (.inr ⟨rfl,pair⟩) gates)
-  obtain ⟨u,hu,v,hv,nu,nv,ou,ov,op,hl,hr,gate⟩ := gates j hj
-  refine Or.inr ⟨g,hg,ng,dg,th,j,hj,b,lit,parity,u,hu,v,hv,nu,nv,?_⟩
-  rcases binary_essential_cases op hl hr with ⟨c,hc⟩ | ⟨d,a,c,hc⟩
-  · exact Or.inl ⟨c,fun z => (gate z).trans (hc _ _)⟩
-  have dec (z) : maxLowResidual F k j z = d ↔ u z = a ∧ v z = c := by rw [gate,hc]
-  have left := maxLowResidual_forced_outside hF k j (ou j hj le_rfl)
-    (d := d) (a := a) (fun z h => ((dec z).mp h).1)
-  have right := maxLowResidual_forced_outside hF k j (ov j hj le_rfl)
-    (d := d) (a := c) (fun z h => ((dec z).mp h).2)
-  exact Or.inr ⟨left,right,d,a,c,dec,lastTop_and_parent_patterns hw hF k j pair hg ng th lit
-    hu nu left hv nv right d a c dec⟩
+  exact Or.inr ⟨g,hg,ng,dg,th,j,hj,b,lit,parity,u,hu,v,hv,nu,nv,
+    dec.imp_left (fun ⟨c,h,_⟩ => ⟨c,h⟩)⟩
 
 theorem patternWinner_ordered_masked_selected {w : ℕ} (hw : 2 ≤ w+1)
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
