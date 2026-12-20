@@ -46,3 +46,42 @@ Why the model is a valid lower bound: restrict a real circuit to 13 prefix assig
 So the R1 kill condition "7 SAT" does NOT occur. The bottom level costs ≥ 8 (exact value unknown; 8 to 11 undecided at the cap). The 2-key value 5 matches the ideas agent.
 
 Caveat: G ≥ 8 bounds only the gates that depend on the bottom bits. The step `BottomKill 3 w 8` also needs those gates to disappear (become trivial or merge) under one substitution, including any that the upper part reuses. That is step 3/4.
+
+## 2026-12-20: step 3, test on stored families (helper; data)
+Files: `data/core/BOTTOM_KILL.md`, `bottom_kill.py`, `bottom_kill_results.jsonl`.
+
+What was scanned:
+- 139 distinct stored 3-key families (w = 2, 3); 121 of them are full sorters.
+- Search was exhaustive for families with ≤ 150 gates (44 families). Larger ones used beam search, so their kill is a lower bound.
+- Substitution rules are those of `bottomPeel`, including the cone condition.
+- Sanity check: on all 121 sorters the upper outputs ignore the bottom bits and still sort after substitution.
+
+Results:
+- **Bottom kill ≥ 15 on every family.** The smallest is the 27-gate `cell33/machine_sort_3_2.json`. Wires beat constants in 30 rows.
+- **Top kill (all three tops := 0) ≥ 12 on every family. No stored family is top-tight.**
+- Kill condition (tight at both ends): not met. But the R3 test is VACUOUS: there is no top-tight family to test.
+
+The stored circuits are far above the bounds (e.g. 27 gates against SortFamBound 3 2 14). So at w ≤ 3 every peel is loose, and the data cannot discriminate (O8).
+
+Four8 and the chain27 tower are not testable:
+- Four8 is a 4-input function with no bottom level.
+- The 27→20→13→6 tower is a hypothetical argument, not stored circuits.
+
+## Step 4: where a proof stands (not attempted in Lean)
+Let D = the classes of S that depend on the bottom bits. Members of the bottom-independent part T are unchanged by φ. Hence
+
+  N S − N(S∘φ) ≥ |D| − #{new classes: nontrivial images d∘φ, d ∈ D, not equal up to complement to any image of a class outside D}.
+
+Step 2 gives |D| ≥ 8. So `BottomKill 3 w 8` follows from this open statement:
+
+> **BottomAbsorb**: some valid substitution makes every D-class trivial, or equal to a class outside D, except for at most |D| − 8 of them.
+
+The obstruction is exactly the ideas agent's "twisted carriers": D-gates reused by the upper part whose images are new prefix functions. A typical example is a whole-key comparison feeding upper muxes, whose image under substitution is a prefix comparison. At a tight family such an image must already be present (O1-type sharing). No data at w ≤ 3 can test this, because all known circuits are loose. The finite fact itself is SAT data, not Lean (O7).
+
+Status of the rubric rows:
+- **R1**: steps 1–2 done.
+  - Lean substitution lemma proved.
+  - Bottom level ≥ 8 by SAT.
+  - Kill condition "7 SAT" refuted (7 is UNSAT).
+  - Step 3/4 open, as `BottomKill 3 w 8` ⇐ BottomAbsorb.
+- **R3**: no top-tight family exists in the data, so no test was possible and no counterexample was found.
