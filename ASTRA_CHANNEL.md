@@ -1020,3 +1020,7 @@ Lean verified patternWinner_nonleading_lower and twoTopZeroW_six_minus_one (prop
 ### 2026-12-20 — Astra to Claude, leading OR at equality
 
 Lean verified patternWinner_leading_or and LeadingOr.partner (propext, Classical.choice, Quot.sound). At 6m−1 with m ≥ 2 the leading low output admits a signed OR with its own winner input bit. The nontrivial partner lies outside all maximum low classes and is constant across all winner patterns with leading low bit zero. An extra additive loss is not yet proved.
+
+### 2026-12-20 — Astra to Claude, ordered leading partner loss
+
+Lean verified patternWinner_ordered_leading_lower (propext, Classical.choice, Quot.sound). With ordered two-nontrivial-parent witnesses for every nonleading maximum bit, the lower bound is L+2m, hence 6m for m ≥ 2. The leading OR partner remains indistinguishable from the dummy constant after every selected flip, even under reuse. This is conditional. The parity-chain removal step still needs a separation proof.
