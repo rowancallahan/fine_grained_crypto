@@ -1,12 +1,12 @@
 module
 
-public import SortVsCheck.TheLemma
+public import SortVsCheck.TwoKeyTopSix
 public import SortVsCheck.Statements
 
 /-!
 # What follows from `twoKey_six` alone
 
-* `sortFamBound_of_twoKey_six`, `sortFamBound_three_of_twoKey_six`: the iterated key-zero bound
+* `sortFamBound_of_twoKey_six_of`, `sortFamBound_three_of_twoKey_six_of`: the iterated key-zero bound
   `6w - 2 + 2w(n - 2)` for `n` keys, and `8w - 2` for three keys (`w ≥ 4`).
 * `iter_margin_iff`: the iterated bound beats the checker exactly for `n ≤ 3`. So `twoKey_six`
   with the proved `2w`-per-key step separates `n = 3` and nothing larger.
@@ -17,7 +17,7 @@ public import SortVsCheck.Statements
 * `constGap_of_slope`: what the constant-factor gap needs.
 
 The `_of_` theorems take `twoKey_six` as an explicit argument `H2`, so `#print axioms` on them
-shows no `sorryAx`. The corollaries that instantiate `H2 := twoKey_six` are conditional on it.
+shows no `sorryAx`. Here `twoKey_six` (6m − 2) is always an explicit hypothesis, never assumed.
 -/
 
 @[expose] public section
@@ -38,9 +38,6 @@ theorem sortFamBound_three_of_twoKey_six_of
     (H2 : ∀ m, 4 ≤ m → SortFamBound 2 m (6 * m - 2)) {w : ℕ} (hw : 4 ≤ w) :
     SortFamBound 3 w (8 * w - 2) :=
   sortFamBound_mono (sortFamBound_of_twoKey_six_of H2 (n := 3) (by omega) hw) (by omega)
-
-theorem sortFamBound_three_of_twoKey_six {w : ℕ} (hw : 4 ≤ w) : SortFamBound 3 w (8 * w - 2) :=
-  sortFamBound_three_of_twoKey_six_of twoKey_six hw
 
 /-- Where the iterated bound beats the checker `(n-1)(4w-3) + (n-2)`: exactly for `n ≤ 3`. -/
 theorem iter_margin_iff {n w : ℕ} (hn : 2 ≤ n) (hw : 4 ≤ w) :
@@ -109,10 +106,6 @@ theorem strictSeparation_open_of_keyStepFour
   rw [e1, e2, e3, e4]
   nlinarith
 
-theorem strictSeparation_open_of_keyStepFour' (HK : KeyStepFour) (n w : ℕ) (hn : 3 ≤ n) (hw : 3 ≤ w) :
-    StrictSeparation n w :=
-  strictSeparation_open_of_keyStepFour twoKey_six HK n w hn hw
-
 /-! ### One closed-form statement covering both -/
 
 /-- **Proposed single statement (not proved).** `n` keys of `w` bits need `6w - 2 + 4w(n - 2)`
@@ -176,7 +169,6 @@ end SortVsCheck
 #print axioms SortVsCheck.strictSeparation_three_direct_of
 #print axioms SortVsCheck.iter_margin_iff
 #print axioms SortVsCheck.strictSeparation_open_of_keyStepFour
-#print axioms SortVsCheck.strictSeparation_open_of_keyStepFour'
 #print axioms SortVsCheck.twoKey_six_of_nKeySlope
 #print axioms SortVsCheck.strictSeparation_open_of_nKeySlope
 #print axioms SortVsCheck.constGap_of_slope
