@@ -617,6 +617,65 @@ theorem twoKey_parent_mixed {w : ℕ} {S : Finset (BF (2*(w+3)))}
     rw [mixed,sort2_keyFirst ne l]
     exact eq z
 
+/-- A mixed parity constant on each strict orientation must be constant everywhere.
+The two constants are allowed to differ in the hypotheses. -/
+theorem mixed_both_constant {w : ℕ} {i k : Fin 2} (ne : i ≠ k)
+    {a v : PV (2*(w+2))} (ha : a ∈ baseSp _) (hv : v ∈ baseSp _)
+    {b c : ZMod 2}
+    (hb : ∀ z, val (key z k) < val (key z i) → a z + v (sort2 (w+2) z) = b)
+    (hc : ∀ z, val (key z i) < val (key z k) → a z + v (sort2 (w+2) z) = c) :
+    b = c ∧ ∀ z, a z + v (sort2 (w+2) z) = b := by
+  have left := (inversion_mixed_iff ne ha hv b).mp hb
+  have right := (inversion_mixed_iff ne.symm ha hv c).mp hc
+  have eq : b = c := by
+    let z : Fin (2*(w+2)) → Bool := fun _ => false
+    have tie : val (key z k) = val (key z i) := rfl
+    have l := left z
+    have r := right z
+    rw [← sort2_keyFirst ne tie.le] at l
+    rw [← sort2_keyFirst ne.symm tie.ge] at r
+    exact l.symm.trans r
+  refine ⟨eq,fun z => ?_⟩
+  rcases le_total (val (key z k)) (val (key z i)) with h | h
+  · rw [sort2_keyFirst ne h]
+    exact left z
+  · rw [sort2_keyFirst ne.symm h]
+    exact (right z).trans eq.symm
+
+/-- Opposite constant-row masks cannot share a restricted parent class if
+the first parent is a mixed parity. No representation of the second is assumed. -/
+theorem twoKey_opposite_parent_ne {w : ℕ} {S : Finset (BF (2*(w+3)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (w+3) z p))
+    {i k : Fin 2} (ne : i ≠ k) {g h : BF (2*(w+3))}
+    (hg : g ∈ S.image (precomp (upd (pos i 0) false))) (nt : ¬Triv g)
+    (hi : IndepOf (pos k 0) h)
+    (th : ∀ f ∈ S.image (precomp (upd (pos i 0) false)), ¬Triv f → Mask.Thru (pos k 0) g f)
+    {op : Bool → Bool → Bool} (gate : g = fun x => op (x (pos k 0)) (h x))
+    (pass : op false = id ∨ op false = not) (fixed : op true false = op true true)
+    {a v : PV (2*(w+2))} (ha : a ∈ baseSp _) (hv : v ∈ baseSp _)
+    (mixed : ∀ z, zv (precomp (emb0 (w+2)) h) z = a z + v (sort2 (w+2) z))
+    {g' h' : BF (2*(w+3))}
+    (th' : ∀ f ∈ S.image (precomp (upd (pos k 0) false)), ¬Triv f → Mask.Thru (pos i 0) g' f)
+    {op' : Bool → Bool → Bool} (gate' : g' = fun x => op' (x (pos i 0)) (h' x))
+    (pass' : op' false = id ∨ op' false = not) (fixed' : op' true false = op' true true) :
+    norm (precomp (emb0 (w+2)) h) ≠ norm (precomp (emb0 (w+2)) h') := by
+  intro he
+  obtain ⟨b,hb⟩ := twoKey_gate_parent hW ne th gate pass fixed
+  obtain ⟨c,hc⟩ := twoKey_gate_parent hW ne.symm th' gate' pass' fixed'
+  obtain ⟨d,hd⟩ : ∃ d, ∀ z, val (key z i) < val (key z k) →
+      precomp (emb0 (w+2)) h z = d := by
+    rcases norm_eq_cases he with e | e
+    · exact ⟨c,fun z l => (congrFun e z).trans (hc z l)⟩
+    · exact ⟨!c,fun z l => (congrFun e z).trans (congrArg Bool.not (hc z l))⟩
+  have eq := mixed_both_constant ne ha hv (b := if b then 1 else 0) (c := if d then 1 else 0)
+    (fun z l => by rw [← mixed]; simp only [zv,precomp,hb z l])
+    (fun z l => by rw [← mixed]; simp only [zv,hd z l])
+  apply twoKey_parent_nonAffine hW ne hg nt hi th gate pass fixed
+  have e : zv (precomp (emb0 (w+2)) h) = zv (fun _ => b) :=
+    funext fun z => (mixed z).trans (eq.2 z)
+  rw [e]
+  exact zv_const_mem b
+
 /-- Both keys may share any prefix leaving at least two bits. -/
 def TwoKeyExactTree : (m : ℕ) → Finset (BF (2*m)) → Prop
   | 0, _ => False
