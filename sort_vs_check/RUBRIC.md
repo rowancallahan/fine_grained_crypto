@@ -42,3 +42,17 @@ Numerically: we prove 1.5 to 2.33 gates per input bit; three keys need 2.67.
 | Top and bottom restriction combined, sensitivity mass, averaging over a level | all fall short on optimal LE_3 families (CRAZY_TESTS 5-7) |
 | `PairKillOpen` as first stated | padded family loses only 2 (confirmed twice); replaced by `PairKillMinOpen`, which restates the target |
 | Winner-slice counting for `TightO2` | caps at about 6m+1; needs about 7m+1 |
+
+## Stopping-point log (most recent first)
+
+| Date | Route | Where it stopped | Same obstacle? |
+|---|---|---|---|
+| 12-20 | Bottom peel, two-key per-level inequalities | per-level private count is not a finite fact once shared controls are free; one whole-key comparison is counted at every level and serves all short levels | yes: shared control chain |
+| 12-20 | Bottom peel, level-separable theorem | proved 8w-2 for circuits with no cancellation gates (given `BottomLevelEight`), but every known sorter at width >= 3 has them | yes: cancellation gates = upper selectors steered by a whole-key comparison |
+| 12-20 | Bottom peel, `BottomAbsorb` / `CancelStepOpen` | bottom-dependent gates reused by the upper part survive substitution as new classes | yes |
+| 12-20 | Top-tie lemma `TopTieOpen` (one comparison) | not refuted, padding-proof, exhaustive at width 2; proof needs 4 kills per tie, tools give 2 | yes, smallest instance |
+| 12-20 | `TightO2` (three keys, top side) | winner-slice counting caps near 6m+1, needs about 7m+1 | yes: gates deciding between outcomes |
+| 12-20 | Cheaper checker | top gadget exactly 9; serial gadget >= 7 | closed (not an obstacle; the checker side is tight enough) |
+| 12-20 | OpenAI proof at small sizes | contradiction step has no finite form | different: asymptotic method |
+
+Common statement: a control computed once from all bit levels (a whole-key comparison chain, about 3-4 gates per level) is reused by every level's selectors. Per-level arguments see it as free; whole-circuit arguments count it once. Any proof must charge each level for its share of that chain.
