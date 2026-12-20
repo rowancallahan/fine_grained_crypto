@@ -1,0 +1,2 @@
+solver=cadical153 n=3 s=7 points=104 orders=13 result=UNSAT
+wall 10 s (outer cap 125)
