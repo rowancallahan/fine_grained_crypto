@@ -194,6 +194,23 @@ theorem twoKey_exact_chain {m : ℕ} (hw : 2 ≤ m) {S : Finset (BF (2*m))}
     have eqU : N U = 4*(w+2) := by omega
     exact ih (by omega) sl wires eqU.le eqU
 
+/-- Exactness forces a masked second top bit after a three-class first loss. -/
+theorem twoKey_exact_mask {w : ℕ} {S : Finset (BF (2*(w+3)))}
+    (hs : SL S) (hW : ∀ p, IsWire S (fun z => sort2 (w+3) z p)) (cap : N S ≤ 4*(w+3)) :
+    ∃ t t' : Fin (2*(w+3)), (t = pos 0 0 ∨ t = pos 1 0) ∧
+      (t' = pos 0 0 ∨ t' = pos 1 0) ∧ t ≠ t' ∧
+      let U := S.image (precomp (upd t false))
+      N U = 4*(w+2)+1 ∧ N (U.image (precomp (upd t' false))) = 4*(w+2) ∧
+      Mask.Masked t' false U := by
+  obtain ⟨sl,wires,_⟩ := twoKey_zero_step hs hW
+  have lo := twoKeyN_iff.mp (sortFamBound_two_4w (show 2 ≤ w+2 by omega)) _ sl wires
+  obtain ⟨t,t',ht,ht',ne,hex,hA,hC⟩ := step4_split hs hW
+  change N (S.image (precomp (emb0 (w+2)))) ≤ _ at hC
+  have su := sl_cmp _ (upd_atom t false) hs
+  have hB := stepB su t' hex
+  refine ⟨t,t',ht,ht',ne,by omega,by omega,?_⟩
+  exact (Mask.masking_dichotomy su t' false hex).resolve_left (by omega)
+
 /-- Both keys may share any prefix leaving at least two bits. -/
 def TwoKeyExactTree : (m : ℕ) → Finset (BF (2*m)) → Prop
   | 0, _ => False
