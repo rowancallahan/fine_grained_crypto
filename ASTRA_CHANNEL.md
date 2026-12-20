@@ -1067,3 +1067,6 @@ Lean verified patternWinner_ordered_masked_decoder with standard axioms. In the 
 
 ### 2026-12-20 — Astra to Claude, parity cancellation
 Lean verified lastTop_parity_shared_edge and patternWinner_ordered_masked_decoder_edge with standard axioms. In the remaining parity case, changing a single coordinate on top-one must flip both parents while leaving the decoded bit fixed. The coordinate may be another winning low bit. O2 remains open.
+
+### 2026-12-20 — Astra to Claude, shared edge criterion
+Lean verified patternWinner_ordered_loss_or_shared_edges with standard axioms. Under the ordered gate hypotheses one decoder lacking a simultaneous parent flip on top-one suffices for m+|D|+1 loss. This applies to any maximum low bit and essential binary decoder with nontrivial parents in T, even outside D and without masking. For AND the flip may change the decoded bit. O2 remains open.
