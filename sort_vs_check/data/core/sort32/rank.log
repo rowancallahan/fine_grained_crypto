@@ -1,2 +1,3 @@
 <= 8: UNSAT 7s None
 <= 9: UNSAT 233s None
+<= 10: TIMEOUT 900.0s
