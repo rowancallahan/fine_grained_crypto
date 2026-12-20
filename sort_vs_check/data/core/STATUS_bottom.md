@@ -190,3 +190,70 @@ Does the wire freedom make the bottom version provable where the top one is not?
 
   On every circuit seen this gives 6–8.
 - **The remaining gap (two keys).** Show that the bottom gadget always yields ≥ 5 collapses for some substitution, even when gadget gates are shared with carriers. The free-prefix count (5, SAT) counts gadget gates, not collapses. I have no argument for arbitrary sharing; this is the same O1 obstruction as at the top, but without the O2 part.
+
+## 2026-12-20: level-separable families (exact theorem + exact obstacle)
+Lean file: `SortVsCheck/LevelSep.lean`.
+- Build: `Build completed successfully (5819 jobs).`
+- Axioms: `sep_step`, `sepFamBound_three`, `sepFamBound_two`, `sortFamBound_succ_of_cancel` and `upper_botIndep` each depend only on [propext, Classical.choice, Quot.sound].
+
+### (1) Proved
+Definitions:
+- `BotIndep f`: f does not depend on the bottom bits (semantic).
+- `BotSep S T D`, separable at the bottom level:
+  - S = T ∪ D;
+  - T is the bottom-independent members and is straight-line on its own;
+  - D is the rest (each member depends on the bottom bits), with `SLo T D`.
+
+  Equivalently: no cancellation gate, i.e. no bottom-independent class computed from a bottom-dependent one.
+- `FullSep n w S`: separable at the bottom, and the residual T∘(bottom := 0) is again `FullSep`, at every level.
+- `BottomLevelCost n w G` (named hypothesis): any family D derived over any bottom-independent base T, with all bottom output bits as wires of T ∪ D, has N D ≥ G.
+- `BottomLevelEight := ∀ w ≥ 2, BottomLevelCost 3 w 8` and `BottomLevelFive := ∀ w ≥ 2, BottomLevelCost 2 w 5`. Both are **OPEN, SAT only**; see below.
+
+Theorems:
+- `upper_botIndep`: upper outputs of a sorter are `BotIndep`. Proof via uniqueness of the sorted rearrangement of the prefixes.
+- `N_union_of_sep`: N T + N D ≤ N(T ∪ D) when T ⊆ BotIndep and D ⊆ ¬BotIndep (classes are disjoint).
+- `sep_step`: SortFamBound n w B and BottomLevelCost n w G give B + G ≤ N S for every sorter family separable at the bottom level. Only the bottom level needs to be separable.
+- `sepFamBound_three : BottomLevelEight → SepFamBound 3 w (8w − 2)` (w ≥ 2), from the base SortFamBound 3 2 14.
+  - So **sorters separable at every level need ≥ 8w − 2 > 8w − 5 ≥ the checker, conditional only on `BottomLevelEight`.**
+- `sepFamBound_two : BottomLevelFive → SepFamBound 2 w (5w − 2)`.
+
+Status of the finite facts:
+- From SAT: the three-key free-prefix bottom level has 7 UNSAT, and the two-key one has 4 UNSAT.
+- Paper link from SAT to `BottomLevelCost`: restrict to one prefix pattern per weak order. Three keys need prefix width ≥ 2 to realize all 13 weak orders; hence w ≥ 2 in `BottomLevelEight`. On that domain T becomes free functions of the order. D becomes a circuit with ≤ N D counted gates.
+- Not done in Lean, in two places:
+  - the restriction step (a map from a small domain into the cube that is not atom-wise);
+  - the finite enumeration. The two-key search space at 4 gates over 12 points with 8 free functions is ~10^12 circuits, beyond `decide`, and `native_decide` is excluded.
+
+  So `BottomLevelFive` is also OPEN, and the two-key 5w − 2 is not unconditional.
+
+### (2) The exact obstacle for general circuits
+- `CancelStepOpen n w G`: the width step restricted to sorter families with NO bottom-level separation (some cancellation gate is unavoidable).
+- `sortFamBound_succ_of_cancel` (proved): SortFamBound n w B + BottomLevelCost n w G + CancelStepOpen n w G give SortFamBound n (w+1) (B + G).
+
+So the three-key width step = `BottomLevelEight` (finite, SAT-true) + `CancelStepOpen 3 w 8` (open).
+
+In words: in a non-separable family some upper class is produced by cancellation from bottom-dependent work. For any valid substitution φ,
+
+  N S − B = [deaths and merges of D-classes under φ] + [N(S∘φ) − B].
+
+The second term is the slack of the residual. In the separable case it is ≥ the number of D-classes surviving as new classes, because T alone carries the residual. That is why the two terms add to N D ≥ G there. With cancellation, D-images can be part of a tight residual. The obstacle: some φ must still give (private bottom classes that die) + (merges) + (residual slack) ≥ 8.
+
+**Same as the top-side WASTE conjecture? No, a different statement.**
+- WASTE (chain27/STATUS.md): in the double-zero setting, a one-class loss at the last top forces a class in the t = 0 image lying in no optimal zero-slice family, i.e. residual slack ≥ 1 at the TOP end.
+- `CancelStepOpen` is at the BOTTOM end. It allows wire substitutions and asks for 8 in total from collapses plus slack, for families with cancellation gates.
+- Both have the shape "kill + residual slack ≥ target", but neither implies the other:
+  - `CancelStepOpen 3 w 8` is implied by the width step SortFamBound 3 w → SortFamBound 3 (w+1) at +8;
+  - WASTE is a structural statement about one-loss families, not implied by the width step.
+
+### (3) Cancellation gates in stored circuits
+Script `data/core/cancel_count.py`; output `data/core/cancel_count.out`.
+- Level j means the lowest j bits of each key. Counts are circuit-level (gate order as stored). 0 at every level implies `FullSep`. A positive count does not by itself rule out another derivation of the same family.
+- 129 circuits counted.
+- **Separable (0 at every level): only the width-2 circuits listed below**:
+  - all seven 3-key width-2 sorters listed: `cell33/machine_sort_3_2` (27), `hls_3_2_all_s22` (30), `hls_3_2_top_s3` (30), `keystep/adv_compose_3_2` (27), `layermenu/ls_3_2_s0/s1/s2`;
+  - the optimal two-key `machine/sort_2_2` (9).
+- **Every width-3 and width-4 sorter has cancellation gates.**
+  - Typical three-key width 3: [8, 3] at levels 1, 2 (51 circuits); range [3..17, 0..7].
+  - Two-key: `machine/sort_2_3` (17, best known) [1, 0]; `sort_2_4` [2, 1, 0]; ripple and prefix sorters [2, 1] / [3, 2, 1].
+  - The cancellation gates are the upper mux outputs computed from a whole-key comparison, e.g. min_j = a_j ⊕ (x_j ∧ ¬C) with C depending on the bottom bits.
+- So the separable model covers NO known circuit at width ≥ 3, including the best known two-key width-3 sorter. Whether separable minima are strictly costlier is untested. The conditional 8w − 2 is a theorem about a restricted model that the known good circuits do not belong to.
