@@ -1018,4 +1018,114 @@ theorem patternWinner_combined_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
   rw [g i hi]
   cases c i <;> cases z (p i) <;> cases u i z <;> rfl
 
+/-- On either fiber of a different maximum output, a chain parent
+takes both values. Use one key away from the root projection. -/
+theorem maxLowResidual_chain_varies {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    (P : Finset (Fin (w+1))) (depth : Fin (w+1) → ℕ)
+    (u : Fin (w+1) → BF (3 * (w+2))) (c : Fin (w+1) → Bool)
+    (v : Fin (w+1) → BF (3 * (w+2)))
+    (link : ∀ i ∈ P, (∃ p, v i = fun z => z p) ∨
+      ∃ j ∈ P, depth j < depth i ∧ v i = u j)
+    (g : ∀ i ∈ P, ∀ z, u i z = xor (xor (c i) (maxLowResidual F k i z)) (v i z))
+    (j) (hj : j ∈ P) (i) (ne : i ≠ j) (d : Bool) :
+    ∃ x y, maxLowResidual F k i x = d ∧ maxLowResidual F k i y = d ∧ u j x ≠ u j y := by
+  let f := maxLowResidual F k
+  have root (l) (hl : l ∈ P) : ∃ p, ∀ x y, x p = y p →
+      (∀ t, depth t < depth l → f t x = f t y) → v l x = v l y := by
+    induction l using (measure depth).wf.induction with
+    | h l ih =>
+      rcases link l hl with ⟨p,hp⟩ | ⟨s,hs,lt,eq⟩
+      · exact ⟨p,fun x y e _ => by simp [hp,e]⟩
+      obtain ⟨p,hp⟩ := ih s lt hs
+      refine ⟨p,?_⟩
+      intro x y e he
+      rw [eq,g s hs,g s hs,show maxLowResidual F k s x = _ from he s lt,
+        hp x y e (fun t ht => he t (ht.trans lt))]
+  obtain ⟨p,hp⟩ := root j hj
+  obtain ⟨b,r,rfl⟩ := pos_surjective p
+  obtain ⟨a,ha⟩ := exists_ne b
+  let x := fun (s : Bool) (q : Fin (3 * (w+2))) =>
+    (d && decide (q = pos a i.succ)) || (s && decide (q = pos a j.succ))
+  have eval (s l) : f l (x s) = x s (pos a l.succ) := by
+    have ht (m : Fin 3) : x s (pos m 0) = false := by
+      simp [x,pos_eq_iff,(Fin.succ_ne_zero i).symm,(Fin.succ_ne_zero j).symm]
+    have hz : zero ({k} : Finset (Fin 3)) (x s) = x s := by
+      funext q
+      obtain ⟨m,t,rfl⟩ := pos_surjective q
+      by_cases h : t = 0
+      · subst t
+        simp [ht]
+      simp [h]
+    change F (zero {k} (x s)) (pos 2 l.succ) = _
+    rw [hz]
+    by_cases h : x s (pos a l.succ) = true
+    · have hm (m : Fin 3) (hm : m ≠ a) : val (key (x s) m) < val (key (x s) a) := by
+        rw [val_eq_zero (b := key (x s) m) (fun t => by simp [key,x,pos_eq_iff,hm])]
+        exact val_pos (j := l.succ) h
+      exact congrFun (hF.last_of_max hm 2 (by decide)) l.succ
+    obtain ⟨π,hπ⟩ := (hF (x s)).1
+    have e := congrFun (hπ 2) l.succ
+    change F (x s) (pos 2 l.succ) = x s (pos (π 2) l.succ) at e
+    rw [e]
+    by_cases he : π 2 = a
+    · rw [he]
+    simp [show x s (pos a l.succ) = false by simp [h]]
+    simp [x,pos_eq_iff,he]
+  have same : v j (x false) = v j (x true) := by
+    apply hp
+    · simp [x,pos_eq_iff,Ne.symm ha]
+    intro t lt
+    have nt : t ≠ j := fun e => lt.ne (congrArg depth e)
+    rw [eval,eval]
+    simp [x,pos_eq_iff,nt]
+  have ei (s) : f i (x s) = d := by rw [eval]; simp [x,pos_eq_iff,ne]
+  have ej (s) : f j (x s) = s := by rw [eval]; simp [x,pos_eq_iff,Ne.symm ne]
+  refine ⟨x false,x true,ei _,ei _,?_⟩
+  rw [g j hj,g j hj,same,show maxLowResidual F k j (x false) = _ from ej false,
+    show maxLowResidual F k j (x true) = _ from ej true]
+  cases c j <;> cases v j (x true) <;> decide
+
+/-- Only XOR/XNOR witnesses need a separate non-overlap hypothesis
+when the two sets of output indices are disjoint. -/
+theorem patternWinner_chain_overlap_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1))) (rank : Fin (w+1) → ℕ)
+    (hT : SL T) (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p))
+    (P : Finset (Fin (w+1))) (depth : Fin (w+1) → ℕ)
+    (u : Fin (w+1) → BF (3 * (w+2))) (c : Fin (w+1) → Bool)
+    (hu : ∀ i ∈ P, IsWire T (u i))
+    (v : Fin (w+1) → BF (3 * (w+2)))
+    (link : ∀ i ∈ P, (∃ p, v i = fun z => z p) ∨
+      ∃ j ∈ P, depth j < depth i ∧ v i = u j)
+    (g : ∀ i ∈ P, ∀ z, u i z = xor (xor (c i) (maxLowResidual F k i z)) (v i z))
+    (dis : Disjoint D P)
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
+      ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
+        (∃ x, op x false ≠ op x true) ∧
+        ((∃ t : Bool, ∀ x y, op x y = xor t (xor x y)) →
+          ∀ j ∈ P, norm a ≠ norm (u j) ∧ norm b ≠ norm (u j)) ∧
+        ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
+    L + (w+1) + D.card + P.card ≤ N T := by
+  apply patternWinner_chain_combined_lower hL hF k D rank hT hW P depth u c hu v link g
+  intro i hi
+  obtain ⟨a,ha,b,hb,na,nb,oa,ob,op,hl,hr,sep,gate⟩ := gates i hi
+  have both (j) (hj : j ∈ P) : norm a ≠ norm (u j) ∧ norm b ≠ norm (u j) := by
+    rcases binary_essential_cases op hl hr with parity | ⟨d,r,s,hd⟩
+    · exact sep parity j hj
+    have ne : i ≠ j := fun eq => Finset.disjoint_left.mp dis hi (eq.symm ▸ hj)
+    obtain ⟨x,y,hx,hy,diff⟩ :=
+      maxLowResidual_chain_varies hF k P depth u c v link g j hj i ne d
+    rw [gate,hd] at hx hy
+    have out (t : BF (3 * (w+2))) (eq : t x = t y) : norm t ≠ norm (u j) := by
+      intro h
+      rcases norm_eq_cases h with e | e <;> simp [e,diff] at eq
+    exact ⟨out a (hx.1.trans hy.1.symm),out b (hx.2.trans hy.2.symm)⟩
+  exact ⟨a,ha,b,hb,na,nb,fun j hj => (both j hj).1,fun j hj => (both j hj).2,
+    oa,ob,op,hl,hr,gate⟩
+
 end SortVsCheck
