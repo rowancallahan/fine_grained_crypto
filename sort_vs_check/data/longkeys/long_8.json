@@ -1,0 +1,1 @@
+{"src": "../machine/circuits/sort_3_8.json", "w": 8, "size": 156, "M": 8192, "classes_full": 156, "top0": [21, 21, 21, 21, 21, 21, 18, 12], "top1": [21, 21, 21, 21, 21, 21, 18, 12], "bottom0": [15, 21, 21, 21, 21, 21, 21, 15], "bottom1": [18, 21, 21, 21, 21, 21, 21, 12], "gates_multi_level": 131, "gates_single_level": 25, "gates_fn_of_order": 0, "order_types_seen": 13}

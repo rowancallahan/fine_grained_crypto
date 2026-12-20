@@ -486,10 +486,14 @@ theorem low_zero1 {w : ℕ} {z : Fin (2 * (w + 2)) → Bool} (h : ∀ j, z (pos 
   simpa using h 1
 
 set_option linter.unusedSimpArgs false in
-/-- **Peeling the top bit pair kills four classes.** -/
-theorem step4 {w : ℕ} {S : Finset (BF (2 * (w + 2)))} (hS : SL S)
+/-- Expose the order of the two restrictions and the surviving dependence. -/
+theorem step4_split {w : ℕ} {S : Finset (BF (2 * (w + 2)))} (hS : SL S)
     (hW : ∀ p, IsWire S (fun z => sort2 (w + 2) z p)) :
-    N (S.image (precomp (emb0 (w + 1)))) + 4 ≤ N S := by
+    ∃ t t' : Fin (2 * (w + 2)), (t = pos 0 0 ∨ t = pos 1 0) ∧
+      (t' = pos 0 0 ∨ t' = pos 1 0) ∧ t ≠ t' ∧
+      let U := S.image (precomp (upd t false))
+      (∃ f ∈ U, ¬Triv f ∧ ¬IndepOf t' f) ∧ N U + 3 ≤ N S ∧
+      N (S.image (precomp (emb0 (w + 1)))) ≤ N (U.image (precomp (upd t' false))) := by
   have hxy : (pos 0 0 : Fin (2 * (w + 2))) ≠ pos 1 0 := by simp [pos_eq_iff]
   have hm : (fun z : Fin (2 * (w + 2)) → Bool => z (pos 0 0) && z (pos 1 0)) ∈ S := by
     have := hW (pos 0 0)
@@ -591,7 +595,6 @@ theorem step4 {w : ℕ} {S : Finset (BF (2 * (w + 2)))} (hS : SL S)
             (by simp [upd, Function.update_apply, pos_eq_iff]),
           low_zero0 (by simp [upd, Function.update_apply, pos_eq_iff])] at h1
         simp [upd, Function.update_apply, pos_eq_iff] at h1
-  have hB := stepB (sl_cmp _ (upd_atom t false) hS) t' hex
   -- what is left
   have e : S.image (precomp (emb0 (w + 1))) =
       ((S.image (precomp (upd t false))).image (precomp (upd t' false))).image (precomp (emb0 (w + 1))) := by
@@ -606,7 +609,21 @@ theorem step4 {w : ℕ} {S : Finset (BF (2 * (w + 2)))} (hS : SL S)
     rw [e1, e2]
   have hC := N_cmp_le (emb0 (w + 1)) (emb0_atom (w + 1))
     ((S.image (precomp (upd t false))).image (precomp (upd t' false)))
+  have ne : t ≠ t' := by
+    rintro rfl
+    obtain ⟨_,hf,_,hn⟩ := hex
+    obtain ⟨f,_,rfl⟩ := Finset.mem_image.mp hf
+    exact hn fun z c => by simp [precomp, upd]
+  refine ⟨t,t',ht',ht'',ne,hex,hA,?_⟩
   rw [e]
+  exact hC
+
+/-- **Peeling the top bit pair kills four classes.** -/
+theorem step4 {w : ℕ} {S : Finset (BF (2 * (w + 2)))} (hS : SL S)
+    (hW : ∀ p, IsWire S (fun z => sort2 (w + 2) z p)) :
+    N (S.image (precomp (emb0 (w + 1)))) + 4 ≤ N S := by
+  obtain ⟨t,t',_,_,_,hex,hA,hC⟩ := step4_split hS hW
+  have hB := stepB (sl_cmp _ (upd_atom t false) hS) t' hex
   omega
 
 /-- A straight-line family containing the outputs of the two-key sorter has at least `4w - 2`
