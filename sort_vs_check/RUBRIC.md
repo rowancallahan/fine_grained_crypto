@@ -140,3 +140,9 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Atom, syntactic form **DegSix**: every cone-minimal sorter circuit (width ≥ 3, distinct gate classes) has a pair j and value c such that ≥ 6 gates have, after the tie, a constant input or two equal/complementary inputs. With Lemma D (kill ≥ that count, by acyclic merges; not in Lean) this gives `one_lemma` for such circuits. Bridge from families to such circuits not formalised.
 - Seed adversary search timed out at r = 17, 18: no information.
 - Pattern: every attempt to charge per pair type fails; the count that works is purely "gates whose inputs collapse". Open: why a sorter forces six such gates.
+
+### Update 13 — DegSix tested
+- Holds on all 3769 circuits (solver/resynthesis data, not uniform, uncertified): min over circuits of best-(j,c) count is 7 on optimal width 3, 6 on 18-gate, 7 on 19-gate, 6 at width 2. No circuit has ≤ 5 at every (j,c).
+- Top pair alone fails off-optimum (5 in 4 circuits): the pair choice is necessary.
+- Lemma D is already in Lean (`degenerate_drop` + `LocalDegen`); DegSix = `TwoKeyPairTieCount`, already wired to three-key separation. Only gap: cone reduction (Lean statement quantifies over all derivations, stronger than needed).
+- No evidence of a non-local merge. Margin is thin (6 = bound) at width 2 and at 18 gates.
