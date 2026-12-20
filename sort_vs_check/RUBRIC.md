@@ -160,3 +160,10 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Two-branch count: every low output is forced to combine r with h-information (a "meeting"), but nothing forces the meeting gate to be locally degenerate; it may merge non-locally or not die.
 - Atom now: in the stuck case, two meetings are local (twin or constant input) or non-local merges. Unchecked on data whether the hypothesis even occurs in small sorters.
 - Recurring obstruction, third appearance: an arbitrary mask function h with no structure (three-key O2, masks-meet, shear closure).
+
+### Update 16 — Lean test harness; circuit layer; exactly-6 configurations
+- `CircTest.lean` (computable `degCount`, `maxDeg`, `isSorter`), `lake exe degsix`: agrees with Python on all 3769 circuits, all are sorters. Link `degCount` ↔ `LocalDegen` NOT proved (stated in file header).
+- `CircuitLayer.lean`: `lemmaD_local`, `DegSix := TwoKeyPairTieCount`, `degSix_imp_pairSix`, `strictSeparation_three_of_degSix`. Open Props `MaskedTopReader(Local)` are narrower than the prose claim (stated on S, not on U = S|t=0); follow-up needed.
+- Exactly-6 circuits (14 at width 2, 1 at width 3): six = readers (2–4) + successors of constant gates (2–4). No merged-input gate in any tight circuit; ≥ 2 constant-successors in every one.
+- SAT adversary (D ≤ 5 everywhere): no answer yet at width 2 (700 s) or width 3.
+- Build 5859 jobs; sorry lines unchanged.
