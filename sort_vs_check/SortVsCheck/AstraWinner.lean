@@ -336,6 +336,61 @@ theorem twoKey_gate_parent {w : ℕ} {S : Finset (BF (2*(w+1)))}
   rcases pass with p | p <;> rw [p] at e ⊢ <;>
     cases a : h (emb0 w z) <;> cases b : op true false <;> simp_all
 
+theorem inversion_bit {w : ℕ} {i k : Fin 2} (ne : i ≠ k)
+    (p : Fin (2*(w+2))) (b : Bool) :
+    ∃ z : Fin (2*(w+2)) → Bool, val (key z k) < val (key z i) ∧ z p = b := by
+  obtain ⟨a,j,rfl⟩ := pos_surjective p
+  cases j using Fin.cases with
+  | zero =>
+    let y : Fin (2*(w+1)) → Bool := fun q => decide (q = pos i 0)
+    have lt : val (key y k) < val (key y i) := val_key_lt (by simp [y,pos_eq_iff,ne.symm]) (by simp [y])
+    cases b
+    · exact ⟨emb0 (w+1) y, by simpa only [val_key_emb0] using lt, by simp⟩
+    · exact ⟨emb1n 2 (w+1) y, by simpa only [val_key_emb1n, Nat.add_lt_add_iff_left] using lt, by simp⟩
+  | succ j =>
+    refine ⟨fun q => if q = pos a j.succ then b else decide (q = pos i 0), ?_, by simp⟩
+    have hn : (0 : Fin (w+2)) ≠ j.succ := (Fin.succ_ne_zero j).symm
+    exact val_key_lt (by simp [pos_eq_iff,hn,ne.symm]) (by simp [pos_eq_iff,hn])
+
+/-- A constant true row forces a genuine gate class even after both tops are zero. -/
+theorem twoKey_parent_nontriv {w : ℕ} {S : Finset (BF (2*(w+3)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (w+3) z p))
+    {i k : Fin 2} (ne : i ≠ k) {g h : BF (2*(w+3))}
+    (hg : g ∈ S.image (precomp (upd (pos i 0) false))) (nt : ¬Triv g)
+    (hi : IndepOf (pos k 0) h)
+    (th : ∀ f ∈ S.image (precomp (upd (pos i 0) false)), ¬Triv f → Mask.Thru (pos k 0) g f)
+    {op : Bool → Bool → Bool} (gate : g = fun x => op (x (pos k 0)) (h x))
+    (pass : op false = id ∨ op false = not) (fixed : op true false = op true true) :
+    ¬Triv (precomp (emb0 (w+2)) h) := by
+  obtain ⟨b,hb⟩ := twoKey_gate_parent hW ne th gate pass fixed
+  rintro (⟨d,hd⟩ | ⟨p,c,hp⟩)
+  · have gi : IndepOf (pos i 0) g := by
+      obtain ⟨f,_,rfl⟩ := Finset.mem_image.mp hg
+      intro x v
+      simp [precomp,upd]
+    have e : g = fun x => op (x (pos k 0)) d := by
+      funext x
+      let z : Fin (2*(w+2)) → Bool := ofKeys fun a j => x (pos a j.succ)
+      have ez : upd (pos k 0) false (upd (pos i 0) false x) = emb0 (w+2) z := by
+        funext q
+        obtain ⟨a,j,rfl⟩ := pos_surjective q
+        cases j using Fin.cases with
+        | zero =>
+          have ha : a = i ∨ a = k := by fin_cases a <;> fin_cases i <;> fin_cases k <;> simp_all
+          rcases ha with rfl | rfl <;> simp [upd,pos_eq_iff,ne]
+        | succ j => simp [upd,pos_eq_iff,z]
+      rw [← gi x false, gate]
+      simp only [← hi (upd (pos i 0) false x) false, ez, show h (emb0 (w+2) z) = d from congrFun hd z]
+      simp [upd,pos_eq_iff,ne.symm]
+    apply nt
+    rw [e]
+    exact triv_comp (fun v => op v d) (Or.inr ⟨pos k 0,false,by funext x; simp⟩)
+  · obtain ⟨x,hx,ex⟩ := inversion_bit (w := w) ne p false
+    obtain ⟨y,hy,ey⟩ := inversion_bit (w := w) ne p true
+    have e : precomp (emb0 (w+2)) h x = precomp (emb0 (w+2)) h y := (hb x hx).trans (hb y hy).symm
+    rw [hp] at e
+    cases c <;> simp [ex,ey] at e
+
 /-- Both keys may share any prefix leaving at least two bits. -/
 def TwoKeyExactTree : (m : ℕ) → Finset (BF (2*m)) → Prop
   | 0, _ => False
