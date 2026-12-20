@@ -13,8 +13,15 @@ variable {w : ℕ} {S : Finset (BF (3 * (w+2)))}
 noncomputable def dupDeaths (S : Finset (BF (3 * (w+2)))) :=
   (S.filter fun f => ¬Triv f ∧ Triv (precomp (dupLead 3 w) f)).image norm
 
-theorem dupLead_rank_loss (hF : IsSort F) (hW : ∀ p, IsWire S (fun z => F z p)) :
-    N (S.image (precomp (dupLead 3 w))) + (dupDeaths S).card + 3 ≤ N S := by
+/-- Outside the three leading ranks, surviving classes cannot merge at equality. -/
+theorem dupLead_rank_loss_rigid (hF : IsSort F) (hW : ∀ p, IsWire S (fun z => F z p)) :
+    N (S.image (precomp (dupLead 3 w))) + (dupDeaths S).card + 3 ≤ N S ∧
+    (N (S.image (precomp (dupLead 3 w))) + (dupDeaths S).card + 3 = N S →
+      ∀ u ∈ S, ¬Triv (precomp (dupLead 3 w) u) →
+        (∀ i : Fin 3, norm u ≠ norm (isoPsi F (.inl i))) →
+      ∀ v ∈ S, ¬Triv (precomp (dupLead 3 w) v) →
+        (∀ i : Fin 3, norm v ≠ norm (isoPsi F (.inl i))) →
+        norm (precomp (dupLead 3 w) v) = norm (precomp (dupLead 3 w) u) → norm v = norm u) := by
   let a (i : Fin 3) := isoPsi F (.inl i)
   let b (i : Fin 3) := fun z => F z (pos i (0 : Fin (w+1)).succ)
   let e := dupLead 3 w
@@ -56,15 +63,16 @@ theorem dupLead_rank_loss (hF : IsSort F) (hW : ∀ p, IsWire S (fun z => F z p)
     rw [z,y] at he
     exact isoPsi_nontriv (by decide) hF.lowSort _ ((triv_congr he).mp (Or.inl ⟨false,rfl⟩))
   have hc : (dupDeaths S).card + 3 = (dupDeaths S ∪ K).card := by rw [Finset.card_union_of_disjoint dis,card]
-  rw [Nat.add_assoc,hc]
-  apply drop_set e (dupLead_atom 3 w)
-  · intro k hk
+  have present : ∀ k ∈ dupDeaths S ∪ K, ∃ f ∈ S, ¬Triv f ∧ norm f = k := by
+    intro k hk
     rcases Finset.mem_union.mp hk with hd | ha
     · obtain ⟨g,hg,rfl⟩ := Finset.mem_image.mp hd
       exact ⟨g,(Finset.mem_filter.mp hg).1,(Finset.mem_filter.mp hg).2.1,rfl⟩
     · obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp ha
       exact ⟨a i,(hW (pos i 0)).resolve_left (fun h => ta i (atom_triv h)),ta i,rfl⟩
-  · intro f _ hf
+  have killed : ∀ f ∈ S, norm f ∈ dupDeaths S ∪ K → Triv (precomp e f) ∨
+      ∃ h ∈ S, ¬Triv h ∧ norm h ∉ dupDeaths S ∪ K ∧ norm (precomp e h) = norm (precomp e f) := by
+    intro f _ hf
     rcases Finset.mem_union.mp hf with hd | ha
     · exact Or.inl (dead f hd)
     obtain ⟨i,_,h⟩ := Finset.mem_image.mp ha
@@ -72,11 +80,44 @@ theorem dupLead_rank_loss (hF : IsSort F) (hW : ∀ p, IsWire S (fun z => F z p)
     refine Or.inr ⟨b i,(hW _).resolve_left (fun hh => nt (atom_triv hh)),nt,?_,?_⟩
     · exact fun hm => (Finset.mem_union.mp hm).elim (fun d => tb i (dead _ d)) (sep i)
     · rw [← eq]; exact cmp_congr e h
+  constructor
+  · rw [Nat.add_assoc,hc]
+    exact drop_set e (dupLead_atom 3 w) _ present killed
+  intro heq u hu htu hnu v hv htv hnv he
+  rw [Nat.add_assoc,hc] at heq
+  have outside (f) (ht : ¬Triv (precomp e f)) (hne : ∀ i, norm f ≠ norm (a i)) :
+      norm f ∉ dupDeaths S ∪ K := by
+    intro mem
+    rcases Finset.mem_union.mp mem with hd | hk
+    · exact ht (dead f hd)
+    obtain ⟨i,_,hi⟩ := Finset.mem_image.mp hk
+    exact hne i hi.symm
+  exact (drop_set_tight e (dupLead_atom 3 w) _ present killed heq hu
+    (fun h => htu (triv_cmp e (dupLead_atom 3 w) h)) (outside u htu hnu)).2 v hv
+    (fun h => htv (triv_cmp e (dupLead_atom 3 w) h)) (outside v htv hnv) he
+
+theorem dupLead_rank_loss (hF : IsSort F) (hW : ∀ p, IsWire S (fun z => F z p)) :
+    N (S.image (precomp (dupLead 3 w))) + (dupDeaths S).card + 3 ≤ N S := by
+  exact (dupLead_rank_loss_rigid hF hW).1
 
 theorem ExactMaskP.dupDeaths_le_four (h : ExactMaskP w S) (hF : IsSort F)
     (hS : SL S) (hW : ∀ p, IsWire S (fun z => F z p)) : (dupDeaths S).card ≤ 4 := by
   have := h.dupLead_loss hF hS hW
   have := dupLead_rank_loss hF hW
   omega
+
+/-- An additional collision costs one of the four possible trivializations. -/
+theorem ExactMaskP.dupDeaths_le_three_of_collision (h : ExactMaskP w S) (hF : IsSort F)
+    (hS : SL S) (hW : ∀ p, IsWire S (fun z => F z p)) {u v : BF (3 * (w+2))}
+    (hu : u ∈ S) (hv : v ∈ S) (htu : ¬Triv (precomp (dupLead 3 w) u))
+    (hnu : ∀ i : Fin 3, norm u ≠ norm (isoPsi F (.inl i)))
+    (hnv : ∀ i : Fin 3, norm v ≠ norm (isoPsi F (.inl i)))
+    (hne : norm v ≠ norm u)
+    (he : norm (precomp (dupLead 3 w) v) = norm (precomp (dupLead 3 w) u)) :
+    (dupDeaths S).card ≤ 3 := by
+  have hle := h.dupLead_loss hF hS hW
+  obtain ⟨hl,hr⟩ := dupLead_rank_loss_rigid hF hW
+  by_contra hx
+  exact hne (hr (by omega) u hu htu hnu v hv (fun ht => htu ((triv_congr he).mp ht)) hnv he)
 
 end SortVsCheck
