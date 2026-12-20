@@ -408,6 +408,35 @@ theorem maxLowResidual_literal_parity {w : ℕ}
   have ne : l.succ ≠ (1 : Fin (w+2)) := fun h => hl (Fin.succ_injective _ h)
   simp [x,pos_eq_iff,ne,ha] at he
 
+private theorem parity_spike {w : ℕ}
+    {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
+    (hF : IsSort (n := 3) (w := w + 2) F) (k : Fin 3) (i : Fin (w+1))
+    (p : Fin (3 * (w+2))) (u : BF (3 * (w+2))) (c : Bool)
+    (gu : ∀ z, maxLowResidual F k i z = xor c (xor (z p) (u z)))
+    (q : Fin (3 * (w+2))) :
+    let z : Fin (3 * (w+2)) → Bool := fun _ => false
+    ∃ x, x q = z q ∧ u x ≠ u z ∧
+      ∀ j, j ≠ i → maxLowResidual F k j x = maxLowResidual F k j z := by
+    intro z
+    obtain ⟨b,r,rfl⟩ := pos_surjective p
+    obtain ⟨e,s,rfl⟩ := pos_surjective q
+    obtain ⟨a,ab,ae⟩ : ∃ a : Fin 3, b ≠ a ∧ e ≠ a := by clear gu; revert b e; decide
+    let x := fun h => decide (h = pos a i.succ)
+    have ht : x (pos k 0) = false := by simp [x,pos_eq_iff,(Fin.succ_ne_zero i).symm]
+    have hit (l) : maxLowResidual F k l x = decide (l = i) := by
+      have h := maxLow_zero_spike hF k a l i
+      change maxLowResidual F k l (upd (pos k 0) false x) = _ at h
+      rwa [upd_eq_self ht] at h
+    have miss (l) : maxLowResidual F k l z = false := by
+      have h := maxLow_zero_zero hF k l
+      change maxLowResidual F k l (upd (pos k 0) false z) = _ at h
+      rwa [upd_eq_self (show z (pos k 0) = false by rfl)] at h
+    refine ⟨x,by simp [x,z,pos_eq_iff,ae],?_,fun j hj => by simp [hit,miss,hj]⟩
+    intro eq
+    have h := hit i
+    rw [gu,eq,show x (pos b r) = z (pos b r) by simp [x,z,pos_eq_iff,ab],← gu,miss] at h
+    simp at h
+
 /-- Two literal parity gates for different outputs cannot share a parent
 class, even if their literal coordinates differ. -/
 theorem maxLowResidual_parity_distinct {w : ℕ}
@@ -418,29 +447,103 @@ theorem maxLowResidual_parity_distinct {w : ℕ}
     (gu : ∀ z, maxLowResidual F k i z = xor c (xor (z p) (u z)))
     (gv : ∀ z, maxLowResidual F k j z = xor d (xor (z q) (v z))) :
     norm u ≠ norm v := by
-  obtain ⟨b,r,rfl⟩ := pos_surjective p
-  obtain ⟨e,s,rfl⟩ := pos_surjective q
-  obtain ⟨a,ab,ae⟩ : ∃ a : Fin 3, b ≠ a ∧ e ≠ a := by clear gu gv; revert b e; decide
+  obtain ⟨x,eq,ne,same⟩ := parity_spike hF k i p u c gu q
+  have h := same j (Ne.symm hne)
+  rw [gv,gv,eq] at h
+  have ev : v x = v (fun _ => false) := by simpa using h
+  intro he
+  rcases norm_eq_cases he with rfl | rfl <;> exact ne (by simp [ev])
+
+/-- The other parity parent changes on spikes away from any one
+additional coordinate. This excludes literals and other maximum bits. -/
+theorem maxLowResidual_parity_parent {w : ℕ}
+    {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
+    (hF : IsSort (n := 3) (w := w + 2) F) (k : Fin 3) (i : Fin (w+1))
+    (p : Fin (3 * (w+2))) (u : BF (3 * (w+2))) (c : Bool)
+    (gu : ∀ z, maxLowResidual F k i z = xor c (xor (z p) (u z))) :
+    ¬Triv u ∧ ∀ j, norm u ≠ norm (maxLowResidual F k j) := by
   let z : Fin (3 * (w+2)) → Bool := fun _ => false
-  let x := fun h => decide (h = pos a i.succ)
-  have ht : x (pos k 0) = false := by simp [x,pos_eq_iff,(Fin.succ_ne_zero i).symm]
-  have hit (l) : maxLowResidual F k l x = decide (l = i) := by
-    have h := maxLow_zero_spike hF k a l i
-    change maxLowResidual F k l (upd (pos k 0) false x) = _ at h
-    rwa [upd_eq_self ht] at h
-  have miss (l) : maxLowResidual F k l z = false := by
-    have h := maxLow_zero_zero hF k l
-    change maxLowResidual F k l (upd (pos k 0) false z) = _ at h
-    rwa [upd_eq_self (show z (pos k 0) = false by rfl)] at h
-  have h1 := hit i
-  have h2 := hit j
-  have h3 := miss i
-  have h4 := miss j
-  have bp : x (pos b r) = false := by simp [x,pos_eq_iff,ab]
-  have eq : x (pos e s) = false := by simp [x,pos_eq_iff,ae]
-  simp only [gu,gv,bp,eq,show z (pos b r) = false by rfl,show z (pos e s) = false by rfl,
-    decide_true,decide_eq_false (Ne.symm hne),Bool.false_xor] at h1 h2 h3 h4
-  intro h
-  rcases norm_eq_cases h with rfl | rfl <;> cases c <;> cases d <;> simp_all
+  have test := parity_spike hF k i p u c gu
+  constructor
+  · rintro (⟨b,rfl⟩ | ⟨q,b,rfl⟩)
+    · obtain ⟨_,_,ne,_⟩ := test p
+      exact ne rfl
+    obtain ⟨x,eq,ne,_⟩ := test q
+    exact ne (congrArg (xor b) eq)
+  intro j eq
+  by_cases h : j = i
+  · subst j
+    have a := gu z
+    have b := gu (fun _ => true)
+    change _ = xor c (xor false (u z)) at a
+    rcases norm_eq_cases eq with rfl | rfl <;> cases c <;> simp at a b
+  obtain ⟨x,_,ne,same⟩ := test p
+  rcases norm_eq_cases eq with rfl | rfl <;> exact ne (by simp [same j h])
+
+/-- Any atom substitution making all maximum low bits constant also
+loses one additional class per selected literal parity output. -/
+theorem maxLowResidual_parity_loss {w : ℕ}
+    {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
+    (hF : IsSort (n := 3) (w := w + 2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (D : Finset (Fin (w+1))) (p : Fin (w+1) → Fin (3 * (w+2)))
+    (u : Fin (w+1) → BF (3 * (w+2))) (c : Fin (w+1) → Bool)
+    (hu : ∀ i ∈ D, IsWire T (u i))
+    (g : ∀ i ∈ D, ∀ z, maxLowResidual F k i z = xor (c i) (xor (z (p i)) (u i z)))
+    (e : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool)
+    (he : ∀ q, Atom (fun z => e z q))
+    (fix : ∀ i, ∃ b, ∀ z, maxLowResidual F k i (e z) = b) :
+    N (T.image (precomp e)) + (w+1) + D.card ≤ N T := by
+  let f := maxLowResidual F k
+  let A := Finset.univ.image (fun i => norm (f i))
+  let B := D.image (fun i => norm (u i))
+  have par (i) (hi : i ∈ D) := maxLowResidual_parity_parent hF k i _ _ _ (g i hi)
+  have dis : Disjoint A B := by
+    apply Finset.disjoint_left.mpr
+    intro x hx hy
+    obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hy
+    obtain ⟨j,_,eq⟩ := Finset.mem_image.mp hx
+    exact (par i hi).2 j eq.symm
+  have ca : A.card = w+1 := by
+    have inj : Function.Injective (fun i => norm (f i)) :=
+      fun _ _ h => (maxLowResidual_zero_classes hF k).2 (cmp_congr (upd (pos k 0) false) h)
+    simp [A,Finset.card_image_of_injective _ inj]
+  have cb : B.card = D.card := by
+    apply Finset.card_image_of_injOn
+    intro i hi j hj eq
+    exact by_contra fun ne => maxLowResidual_parity_distinct hF k ne _ _ _ _ _ _ (g i hi) (g j hj) eq
+  have card : (A ∪ B).card = (w+1) + D.card := by rw [Finset.card_union_of_disjoint dis,ca,cb]
+  rw [Nat.add_assoc,← card]
+  apply drop_set e he
+  · intro x hx
+    rcases Finset.mem_union.mp hx with a | b
+    · obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp a
+      have nt : ¬Triv (f i) := fun t =>
+        (maxLowResidual_zero_classes hF k).1 i (triv_cmp _ (upd_atom (pos k 0) false) t)
+      exact ⟨_,(hW i).resolve_left (fun t => nt (atom_triv t)),nt,rfl⟩
+    obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp b
+    have nt := (par i hi).1
+    exact ⟨_,(hu i hi).resolve_left (fun t => nt (atom_triv t)),nt,rfl⟩
+  intro v _ hv
+  left
+  rcases Finset.mem_union.mp hv with a | b
+  · obtain ⟨i,_,eq⟩ := Finset.mem_image.mp a
+    obtain ⟨d,hd⟩ := fix i
+    exact (triv_congr (cmp_congr e eq)).mp (.inl ⟨d,funext hd⟩)
+  obtain ⟨i,hi,eq⟩ := Finset.mem_image.mp b
+  apply (triv_congr (cmp_congr e eq)).mp
+  obtain ⟨d,hd⟩ := fix i
+  have eu : precomp e (u i) = fun z => xor (xor (c i) d) (e z (p i)) := by
+    funext z
+    have h := (g i hi (e z)).symm.trans (hd z)
+    simp only [precomp]
+    revert h
+    generalize c i = a
+    generalize e z (p i) = b
+    generalize u i (e z) = r
+    cases a <;> cases b <;> cases r <;> cases d <;> decide
+  rw [eu]
+  cases xor (c i) d <;> simp
+  all_goals first | exact atom_triv (he _) | exact (triv_congr (norm_not _)).mpr (atom_triv (he _))
 
 end SortVsCheck
