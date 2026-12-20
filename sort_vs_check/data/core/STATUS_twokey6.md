@@ -652,7 +652,7 @@ Bridge (a)–(c): next.
 - `evalRow n gs r` evaluates the gate list on one row as Booleans. `ttBit tt a b` is the gate truth table.
 - `evalC_testBit (hr : r < 2^n) gs v : Nat.testBit (evalC n gs)[v]! r = (evalRow n gs r)[v]!`. The `Nat` truth tables are correct row by row.
 - Supporting lemmas: `testBit_foldl_set`, `inputTable_testBit`, `full_testBit`, `gateTable_testBit`, `push_nat`, `push_bool`, `fold_inv`.
-- Full `lake build` → `Build completed successfully (5859 jobs).`
+- Full `lake build` → `Build completed successfully (5867 jobs).`
 - Remaining:
   - (b) gate list with distinct classes → `Theta.Der` of its family;
   - (c) `degCount` = number of `LocalDegen` gates under `embAt`, including the variable-layout match `2l + i` ↔ `pos i l`.
