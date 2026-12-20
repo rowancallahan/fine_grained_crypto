@@ -440,3 +440,30 @@ So LE is NOT the function where the per-level count is exact. Its overlap (5–7
 - The per-level counting rule plus a finite per-level fact cannot give `TopTieOpen`: on optimal LE_3 circuits Σ_k |M_k| − overlap is well below 9, and private counts reach 0.
 - The comparison's per-level cost is carried by multi-level classes. Any proof must count multi-level classes per level they cross, i.e. it must be a chain argument. That is exactly the open (I2)-type statement, and equivalently what `TopTieOpen` asserts directly (a tie at the top kills 4).
 - So the two targets (sorter (I2) and `TopTieOpen`) are the same obstacle. Level counting does not make the comparison easier than the sorter.
+
+### The chain form both targets reduce to (2026-12-20)
+Data: `data/core/le_levels_2_5.out` (LE_2, all 25 optimal families), `data/core/le_levels_3_9b.out` (LE_3, 19 optimal families; a sample, about 15 min while the cubing ran).
+
+Notation: a class is counted at level k (as before); m(f) = the set of levels counting f.
+- Low charge l_k = #{f : min m(f) = k}.
+- High charge h_k = #{f : max m(f) = k}.
+
+Identities (no class was counted nowhere in any family): N = Σ_k l_k = Σ_k h_k. Equivalently N = Σ_k counted_k − Σ_f (|m(f)| − 1), where each class is counted once per level it crosses, minus its extra crossings.
+
+Target for LE_w: N ≥ 4w − 3, i.e. 4 per level with base LE_1 = 1 class.
+
+Candidate chain inequalities with a fixed charge, tested:
+1. Per level, low charge: l_k ≥ 4 for k ≥ 1. **FALSE.** LE_2 has l = (5, 0) in 11 of 25 families; LE_3 has l = (7, 0, 2), (9, 0, 0).
+2. Per level, high charge: h_k ≥ 4 for k ≥ 1. **FALSE.** LE_2 has h = (3, 2) in 9/25; LE_3 has h = (3, 1, 5), (3, 5, 1).
+3. Cumulative high charge: Σ_{k≤j} h_k ≥ 4(j+1) − 3 for all j, i.e. the classes not counted above level j number at least the LE_{j+1} bound. Holds on LE_2 (25/25). **FALSE on LE_3: 12 of 19 families** have h_0 + h_1 = 4 < 5 (e.g. h = (3, 1, 5), (1, 3, 5), (2, 2, 5)).
+4. Cumulative low charge: Σ_{k≥j} l_k ≥ 4(w − j). **FALSE** (LE_3 l = (7, 0, 2): j = 2 gives 2 < 4).
+
+So **no fixed assignment of classes to levels gives a valid per-level or cumulative chain inequality for LE**, even on optimal circuits. The classes that pay for level j need not be functions of levels ≤ j alone; they cross into level j+1 and survive restriction as new classes.
+
+**Cleanest correct chain form: stated through images, not charges.**
+
+> **(Chain_w)** For every family S over the 2w inputs with LE_w as a wire, some tie of the top pair a_top = b_top = c makes at least 4 classes trivial or merged. The classes that die are counted at the top level.
+
+- This is exactly `TopTieOpen`. Per-level constant 4, base LE_1 = 1, giving 4w − 3 (`cmpLowerOpen_of_topTie`, proved conditional).
+- The sorter analogue is (I2), or `TwoBottomOpen` at the bottom end: 5 per level, base SortFamBound 2 2 8, giving 5w − 2.
+- What the 19 + 25 optimal families give: every one has kills exactly (4, 4) (CRAZY_TESTS idea 8, 861/861 earlier; the cubing below finds no K = 3 circuit at r = 9 so far). The charge-based forms 1–4 fail on them, so the kill form cannot be weakened to a counting rule.
