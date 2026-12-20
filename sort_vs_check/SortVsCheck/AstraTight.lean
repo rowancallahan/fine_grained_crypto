@@ -234,4 +234,63 @@ theorem twoTopZeroW_lastTopOne_loss {w : ℕ}
     exact atom_triv (.inr ⟨pos k l.succ, rfl⟩))
   rwa [hc] at h
 
+
+/-- A mask that flips on every row cannot feed a maximum low output
+directly through a binary gate with a last-top-independent partner. -/
+theorem maxLowResidual_no_toggle_gate {w : ℕ}
+    {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
+    (hF : IsSort (n := 3) (w := w + 2) F) (k : Fin 3) (l : Fin (w+1))
+    {g v : BF (3 * (w+2))}
+    (flip : ∀ z, g (upd (pos k 0) false z) ≠ g (upd (pos k 0) true z))
+    (hv : IndepOf (pos k 0) v) (op : Bool → Bool → Bool) :
+    maxLowResidual F k l ≠ fun z => op (g z) (v z) := by
+  intro gate
+  let t := pos k (0 : Fin (w+2))
+  let spike := fun a : Fin 3 => fun p => decide (p = pos a l.succ)
+  let z : Fin (3 * (w+2)) → Bool := fun _ => false
+  have one (x) : op (g (upd t true x)) (v x) = x (pos k l.succ) := by
+    have e := congrFun (maxLowResidual_one_literal hF k l) x
+    simp only [gate,precomp,hv _ _] at e
+    exact e
+  have hit (a : Fin 3) : op (g (upd t false (spike a))) (v (spike a)) = true := by
+    have e := maxLow_zero_spike hF k a l l
+    simp only [gate,precomp,hv _ _,decide_true] at e
+    exact e
+  have miss : op (g (upd t false z)) (v z) = false := by
+    have e := maxLow_zero_zero hF k l
+    simp only [gate,precomp,hv _ _] at e
+    exact e
+  have column (x) (b : Bool) (h0 : op (g (upd t false x)) (v x) = b)
+      (h1 : x (pos k l.succ) = b) (d : Bool) : op d (v x) = b := by
+    have h := (one x).trans h1
+    have ne : g (upd t false x) ≠ g (upd t true x) := flip x
+    have cases' : d = g (upd t false x) ∨ d = g (upd t true x) := by
+      revert ne
+      generalize g (upd t false x) = a
+      generalize g (upd t true x) = c
+      cases a <;> cases c <;> cases d <;> decide
+    rcases cases' with rfl | rfl <;> assumption
+  have c0 := column z false miss rfl
+  have c1 := column (spike k) true (hit k) (by simp [spike])
+  obtain ⟨a,ha⟩ := exists_ne k
+  have low := hit a
+  have high : op (g (upd t true (spike a))) (v (spike a)) = false := by
+    rw [one]
+    simp [spike,pos_eq_iff,Ne.symm ha]
+  have neq : v z ≠ v (spike k) := by
+    intro he
+    have e := c0 false
+    rw [he,c1] at e
+    contradiction
+  have cases' : v (spike a) = v z ∨ v (spike a) = v (spike k) := by
+    revert neq
+    generalize v z = b
+    generalize v (spike k) = c
+    generalize v (spike a) = d
+    cases b <;> cases c <;> cases d <;> decide
+  rcases cases' with e | e
+  · rw [e,c0] at low
+    contradiction
+  · rw [e,c1] at high
+    contradiction
 end SortVsCheck
