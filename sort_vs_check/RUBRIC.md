@@ -127,3 +127,9 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Data, 134 width-3 families where readers + constant-successors give only 5: the sixth gate is always an AND-type gate whose two inputs merge under the tie. 89: the two masks directly; 33: two deeper wires; 12: one mask, one deeper wire.
 - AND(a0,b0) and OR(a0,b0) are always computed directly in optimal circuits.
 - Atom now: **masks-meet lemma** (stated, not proved): if all single-bit readers of the top pair are XOR masks, some AND-type gate has inputs that agree up to complement under the tie, one depending on a_top and one on b_top.
+
+### Update 11 — per-step atom refuted on a toy; amortised form
+- Machine lead: "first non-affine gate merges" fails (431 counterexamples). MasksMeet(c) is the same size as the remaining case, not smaller. Smaller dichotomy true on all 1915: (D1) affine-input AND gate not merging ⇒ count ≥ 6; (D2) none and count ≤ 5 ⇒ two non-affine wires merge. Neither proved.
+- Two-key lead: toy (a,b,z; readers b⊕z, a⊕b⊕z; outputs a∧b, a∨b, z) has N=4, kill=4. "Mask cancellation costs two" is false for the bare function: unmasking to a literal is free in class count. Sorter structure must be used.
+- Amortised potential Ψ = N − 2·(masked pairs). Needs: (P1) unmasked tie kills ≥ 6; (P2) ties do not create masked pairs unpaid; (P3) width-2 base N ≥ 8+2M. Fully masked pair then needs only kill ≥ 4, which is proved by hand.
+- My caveat: in all optimal width-3 data AND/OR are read directly, so M=0 there and the 134 hard families fall under P1. P1 still contains the hard part.
