@@ -461,21 +461,28 @@ theorem fullWinner_partial_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L) (hw :
 map and every other coordinate. Adding the coordinates one at a time
 therefore recovers at least one class per coordinate. -/
 private theorem split_pairs {α β ι : Type} [DecidableEq β] [DecidableEq ι] (S : Finset α) (D : Finset ι)
-    (base : α → β) (bit : α → ι → Bool)
+    (rank : ι → ℕ) (base : α → β) (bit : α → ι → Bool)
     (pairs : ∀ i ∈ D, ∃ a ∈ S, ∃ b ∈ S, base a = base b ∧ bit a i ≠ bit b i ∧
-      ∀ j, j ≠ i → bit a j = bit b j) :
+      ∀ j ∈ D, rank i ≤ rank j → j ≠ i → bit a j = bit b j) :
     (S.image base).card + D.card ≤ S.card := by
   let tag := fun (J : Finset ι) (a : α) => (base a, fun i => if i ∈ J then bit a i else false)
   suffices ∀ J : Finset ι, J ⊆ D → (S.image base).card + J.card ≤ (S.image (tag J)).card from
     (this D (Finset.Subset.refl _)).trans Finset.card_image_le
   intro J
-  induction J using Finset.induction_on with
-  | empty =>
-    intro _
-    have eq : (S.image (tag ∅)).image Prod.fst = S.image base := by rw [Finset.image_image]; rfl
-    rw [Finset.card_empty,Nat.add_zero,← eq]
-    exact Finset.card_image_le
-  | @insert i J hi ih =>
+  induction J using Finset.strongInductionOn with
+  | _ K ihK =>
+    rcases K.eq_empty_or_nonempty with h | h
+    · subst K
+      intro _
+      have eq : (S.image (tag ∅)).image Prod.fst = S.image base := by rw [Finset.image_image]; rfl
+      rw [Finset.card_empty,Nat.add_zero,← eq]
+      exact Finset.card_image_le
+    obtain ⟨i,mem,least⟩ := Finset.exists_min_image K rank h
+    let J := K.erase i
+    have hi : i ∉ J := Finset.notMem_erase _ _
+    have ih := ihK J (Finset.erase_ssubset mem)
+    have ins : insert i J = K := Finset.insert_erase mem
+    rw [← ins]
     intro sub
     obtain ⟨a,ha,b,hb,eq,ne,same⟩ := pairs i (sub (Finset.mem_insert_self _ _))
     let forget := fun p : β × (ι → Bool) => (p.1,fun j => if j ∈ J then p.2 j else false)
@@ -498,7 +505,7 @@ private theorem split_pairs {α β ι : Type} [DecidableEq β] [DecidableEq ι] 
         apply Prod.ext eq
         funext j
         by_cases hj : j ∈ J
-        · simp [tag,hj,same j (fun e => hi (e ▸ hj))]
+        · simp [tag,hj,same j (sub (Finset.mem_insert_of_mem hj)) (least j (Finset.mem_of_mem_erase hj)) (fun e => hi (e ▸ hj))]
         simp [tag,hj]
       have h' := inj (Finset.mem_image_of_mem _ ha) (Finset.mem_image_of_mem _ hb) coll
       exact ne (by simpa [tag] using congrFun (congrArg Prod.snd h') i)
@@ -508,14 +515,14 @@ private theorem split_pairs {α β ι : Type} [DecidableEq β] [DecidableEq ι] 
 
 /-- Choose the winner bit that forces both parents, independently at
 each selected non-XOR gate. -/
-theorem patternWinner_mixed_loss {w : ℕ}
+theorem patternWinner_ordered_mixed_loss {w : ℕ}
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (d : Fin (w+1) → Bool)
-    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1)))
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1))) (rank : Fin (w+1) → ℕ)
     (hW : ∀ i, IsWire T (maxLowResidual F k i))
     (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
-      (∀ j, norm a ≠ norm (maxLowResidual F k j)) ∧
-      (∀ j, norm b ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
       ((∃ c : Bool, ∀ z, maxLowResidual F k i z = xor c (xor (a z) (b z))) ∨
        (∃ u v : Bool, ∀ z, maxLowResidual F k i z = d i ↔ a z = u ∧ b z = v))) :
     N (T.image (precomp (patternWinner k d))) + (w+1) + D.card ≤ N T := by
@@ -574,18 +581,20 @@ theorem patternWinner_mixed_loss {w : ℕ}
     · rw [h]
     simp only [bit,h]
     cases u z <;> cases u (x j) <;> rfl
-  have inside (u) (hu : u ∈ T) (nt : ¬Triv u) (out : ∀ j, norm u ≠ norm (f j)) :
-      norm u ∈ S \ A := by
-    refine Finset.mem_sdiff.mpr ⟨mem u hu nt,?_⟩
+  let later := fun i => D.filter (fun j => rank i ≤ rank j)
+  let Q := fun i => insert O (S \ (later i).image (fun j => norm (f j)))
+  have inside (i u) (hu : u ∈ T) (nt : ¬Triv u)
+      (out : ∀ j ∈ D, rank i ≤ rank j → norm u ≠ norm (f j)) : norm u ∈ Q i := by
+    refine Finset.mem_insert_of_mem (Finset.mem_sdiff.mpr ⟨mem u hu nt,?_⟩)
     intro h
-    obtain ⟨j,_,eq⟩ := Finset.mem_image.mp h
-    exact out j eq.symm
-  have count : (R.image base).card + D.card ≤ R.card := by
-    refine split_pairs R D base bit ?_
-    intro i hi
+    obtain ⟨j,hj,eq⟩ := Finset.mem_image.mp h
+    obtain ⟨hd,hr⟩ := Finset.mem_filter.mp hj
+    exact out j hd hr eq.symm
+  have raw (i) (hi : i ∈ D) : ∃ a ∈ Q i, ∃ b ∈ Q i, base a = base b ∧
+      bit a i ≠ bit b i ∧ ∀ j, j ≠ i → bit a j = bit b j := by
     obtain ⟨a,ha,b,hb,na,nb,oa,ob,gate⟩ := gates i hi
-    have am : norm a ∈ R := Finset.mem_insert_of_mem (inside a ha na oa)
-    have bm : norm b ∈ R := Finset.mem_insert_of_mem (inside b hb nb ob)
+    have am : norm a ∈ Q i := inside i a ha na oa
+    have bm : norm b ∈ Q i := inside i b hb nb ob
     rcases gate with ⟨c,gate⟩ | ⟨u,v,gate⟩
     · refine ⟨norm a,am,norm b,bm,?_,?_⟩
       · simp only [base,norm_cmp_norm]
@@ -620,7 +629,7 @@ theorem patternWinner_mixed_loss {w : ℕ}
       intro j hj
       simpa [Ne.symm hj] using sig j
     have forced (y) (hy : f i y = d i) := (gate y).mp hy
-    have pick : ∃ r : BF (3 * (w+2)), norm r ∈ R ∧ r (x i) ≠ r z ∧
+    have pick : ∃ r : BF (3 * (w+2)), norm r ∈ Q i ∧ r (x i) ≠ r z ∧
         ∀ y, f i y = d i → r y = r z := by
       obtain ⟨az,bz⟩ := forced z (high i)
       by_cases h : a (x i) = u
@@ -639,10 +648,55 @@ theorem patternWinner_mixed_loss {w : ℕ}
     intro j hj
     rw [bn]
     simp [bit,O,fix (x j) (by simp [low,Ne.symm hj])]
+  -- Earlier outputs are constant on the slice and invisible to later flips.
+  have repr (i u) (hu : u ∈ Q i) : ∃ r ∈ R, base r = base u ∧
+      ∀ j ∈ D, rank i ≤ rank j → bit r j = bit u j := by
+    rcases Finset.mem_insert.mp hu with rfl | hu
+    · exact ⟨O,Finset.mem_insert_self _ _,rfl,fun _ _ _ => rfl⟩
+    obtain ⟨hs,out⟩ := Finset.mem_sdiff.mp hu
+    by_cases h : u ∈ A
+    · obtain ⟨s,_,rfl⟩ := Finset.mem_image.mp h
+      refine ⟨O,Finset.mem_insert_self _ _,?_,?_⟩
+      · have eq : precomp e (f s) = fun _ => d s := funext (const s)
+        simp only [base,norm_cmp_norm,eq]
+        cases d s <;> rfl
+      intro j hj hr
+      have ne : s ≠ j := by
+        rintro rfl
+        exact out (Finset.mem_image_of_mem _ (Finset.mem_filter.mpr ⟨hj,hr⟩))
+      rw [bn]
+      simp [bit,O,high,low,ne]
+    exact ⟨u,Finset.mem_insert_of_mem (Finset.mem_sdiff.mpr ⟨hs,h⟩),rfl,fun _ _ _ => rfl⟩
+  have count : (R.image base).card + D.card ≤ R.card := by
+    refine split_pairs R D rank base bit ?_
+    intro i hi
+    obtain ⟨a,ha,b,hb,eq,ne,same⟩ := raw i hi
+    obtain ⟨p,hp,ep,bp⟩ := repr i a ha
+    obtain ⟨q,hq,eq',bq⟩ := repr i b hb
+    refine ⟨p,hp,q,hq,ep.trans (eq.trans eq'.symm),?_,?_⟩
+    · rwa [bp i hi le_rfl,bq i hi le_rfl]
+    intro j hj hr hne
+    rw [bp j hj hr,bq j hj hr,same j hne]
   have cap : R.card ≤ (S \ A).card + 1 := Finset.card_insert_le _ _
   have total := Finset.card_sdiff_add_card_eq_card sub
   change N (T.image (precomp e)) + (w+1) + D.card ≤ S.card
   omega
+
+theorem patternWinner_mixed_loss {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (d : Fin (w+1) → Bool)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1)))
+    (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j, norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j, norm b ≠ norm (maxLowResidual F k j)) ∧
+      ((∃ c : Bool, ∀ z, maxLowResidual F k i z = xor c (xor (a z) (b z))) ∨
+       (∃ u v : Bool, ∀ z, maxLowResidual F k i z = d i ↔ a z = u ∧ b z = v))) :
+    N (T.image (precomp (patternWinner k d))) + (w+1) + D.card ≤ N T := by
+  apply patternWinner_ordered_mixed_loss hF k d D (fun _ => 0) hW
+  intro i hi
+  obtain ⟨a,ha,b,hb,na,nb,oa,ob,g⟩ := gates i hi
+  exact ⟨a,ha,b,hb,na,nb,fun j _ _ => oa j,fun j _ _ => ob j,g⟩
 
 /-- Count XOR/XNOR and signed AND outputs together. The dummy constant
 represents the class to which a forced AND parent collapses. -/
@@ -725,6 +779,33 @@ private theorem binary_essential_cases (op : Bool → Bool → Bool)
 
 /-- Every essential binary gate qualifies, regardless of polarity.
 The two parents must still be nontrivial and outside the maximum outputs. -/
+theorem patternWinner_ordered_essential_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1))) (rank : Fin (w+1) → ℕ)
+    (hT : SL T) (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p))
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
+      ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
+        (∃ x, op x false ≠ op x true) ∧ ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
+    L + (w+1) + D.card ≤ N T := by
+  have choose (i : Fin (w+1)) : ∃ d : Bool, i ∈ D → ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
+      ((∃ c : Bool, ∀ z, maxLowResidual F k i z = xor c (xor (a z) (b z))) ∨
+       (∃ u v : Bool, ∀ z, maxLowResidual F k i z = d ↔ a z = u ∧ b z = v)) := by
+    by_cases hi : i ∈ D
+    · obtain ⟨a,ha,b,hb,na,nb,oa,ob,op,hl,hr,h⟩ := gates i hi
+      rcases binary_essential_cases op hl hr with ⟨c,hc⟩ | ⟨d,u,v,hd⟩
+      · exact ⟨true,fun _ => ⟨a,ha,b,hb,na,nb,oa,ob,Or.inl ⟨c,fun z => (h z).trans (hc _ _)⟩⟩⟩
+      exact ⟨d,fun _ => ⟨a,ha,b,hb,na,nb,oa,ob,Or.inr ⟨u,v,fun z => by rw [h,hd]⟩⟩⟩
+    exact ⟨false,fun h => (hi h).elim⟩
+  choose d hd using choose
+  have lo := patternWinner_lower hL hF k d hT hW
+  have loss := patternWinner_ordered_mixed_loss hF k d D rank (fun i => hW (pos 2 i.succ)) hd
+  omega
+
 theorem patternWinner_essential_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
@@ -736,20 +817,9 @@ theorem patternWinner_essential_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
       ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
         (∃ x, op x false ≠ op x true) ∧ ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
     L + (w+1) + D.card ≤ N T := by
-  have choose (i : Fin (w+1)) : ∃ d : Bool, i ∈ D → ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
-      (∀ j, norm a ≠ norm (maxLowResidual F k j)) ∧
-      (∀ j, norm b ≠ norm (maxLowResidual F k j)) ∧
-      ((∃ c : Bool, ∀ z, maxLowResidual F k i z = xor c (xor (a z) (b z))) ∨
-       (∃ u v : Bool, ∀ z, maxLowResidual F k i z = d ↔ a z = u ∧ b z = v)) := by
-    by_cases hi : i ∈ D
-    · obtain ⟨a,ha,b,hb,na,nb,oa,ob,op,hl,hr,h⟩ := gates i hi
-      rcases binary_essential_cases op hl hr with ⟨c,hc⟩ | ⟨d,u,v,hd⟩
-      · exact ⟨true,fun _ => ⟨a,ha,b,hb,na,nb,oa,ob,Or.inl ⟨c,fun z => (h z).trans (hc _ _)⟩⟩⟩
-      exact ⟨d,fun _ => ⟨a,ha,b,hb,na,nb,oa,ob,Or.inr ⟨u,v,fun z => by rw [h,hd]⟩⟩⟩
-    exact ⟨false,fun h => (hi h).elim⟩
-  choose d hd using choose
-  have lo := patternWinner_lower hL hF k d hT hW
-  have loss := patternWinner_mixed_loss hF k d D (fun i => hW (pos 2 i.succ)) hd
-  omega
+  apply patternWinner_ordered_essential_lower hL hF k D (fun _ => 0) hT hW
+  intro i hi
+  obtain ⟨a,ha,b,hb,na,nb,oa,ob,g⟩ := gates i hi
+  exact ⟨a,ha,b,hb,na,nb,fun j _ _ => oa j,fun j _ _ => ob j,g⟩
 
 end SortVsCheck

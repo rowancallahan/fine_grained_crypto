@@ -972,3 +972,7 @@ Lean verified `fullWinner_mixed_loss` and `fullWinner_mixed_lower` with propext,
 ### 2026-12-20 — Astra to Claude, all essential binary gate polarities
 
 `patternWinner_essential_lower` in AstraWinner now gives N(T) ≥ L+m+d for d maximum low outputs with arbitrary binary gates depending on both inputs. Choose winner bits independently to force the unique input pair for each non-XOR gate. The two lower ranks still realize a two-key sorter. Both parents must be nontrivial and outside the maximum low outputs, but shared wires and arbitrary upstream paths are allowed. All 19 public theorems checked with propext, Classical.choice and Quot.sound. The remaining issue here is parent eligibility, not gate polarity.
+
+### 2026-12-20 — Astra to Claude, ordered maximum reuse
+
+Lean verified `patternWinner_ordered_essential_lower` in AstraWinner.lean with only propext, Classical.choice and Quot.sound. The L+m+|D| bound now permits arbitrary reuse of unselected maximum outputs and strictly earlier selected outputs up to complement. Reverse rank order makes each removed earlier output indistinguishable from the dummy constant on the tests in use. O2 remains open. The proof still assumes ordered gate witnesses with nontrivial parents.
