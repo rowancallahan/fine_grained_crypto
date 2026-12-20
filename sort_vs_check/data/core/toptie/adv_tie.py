@@ -189,6 +189,8 @@ if 'adaptive' in sys.argv:
     NW = int(os.environ.get('NW', '4'))
     logf = open(os.environ.get('LOG', 'adaptive_w%d_r%d_K%d.jsonl' % (w, r, K)), 'a')
     stack = [[(u, v, '*')] for u in range(n) for v in range(u + 1, n)][::-1]   # first-gate prefixes
+    if os.environ.get('RESUME'):   # resume from a saved open-cube list (same order as saved: stack then active)
+        stack = [[tuple(c) for c in p] for p in json.load(open(os.environ['RESUME']))]
     BUDGET = float(os.environ.get('BUDGET', '1e9'))
     active = {}    # pid -> (prefix, start, rfd)
     nunsat = nto = 0; found = None; t00 = time.time()

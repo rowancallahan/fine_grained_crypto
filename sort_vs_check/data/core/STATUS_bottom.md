@@ -400,3 +400,43 @@ So with controls handed over for free, the bottom level needs only 2 private cla
 - Data: private as low as 3 (deficit 5) on loose circuits (N ≥ 54 at w = 3, against a target of 22). A deficit of 5 must be matched by ≥ 5 multi-level classes per deficit level, and these classes are shared across levels.
 - Three-key cancellation is mostly XOR pairs rather than a single tie-breaker, so there is no single-chain picture to charge to.
 - I see no evidence that the shape works for three keys, and no near-tight circuits exist to test it. Chance: low.
+
+## LE level count (2026-12-20)
+
+### (1) Finite evidence for `TopTieOpen`: adversarial cubing at w = 3, r = 9, K = 3
+Setup:
+- Encoder: the placement lead's `data/core/toptie/adv_tie.py`. I added only a `RESUME=<open list>` option to restart from a saved open-cube list.
+- Resumed from the previous run's 166 open cubes; 2 h budget, 4 workers, 30 s per leaf.
+- Log: `logs/resume_w3_r9_K3.jsonl`, one line per closed cube. Remaining open list: `logs/resume_w3_r9_K3.jsonl.open.json`. Summary line: `logs/resume_w3_r9_K3.out`.
+
+Results:
+- **5376 more leaf cubes closed UNSAT, 0 SAT** (previous run: 1102). 265 splits.
+- First-gate subtree (0,4) is now completely closed. (0,2) and (0,3) are partly done.
+- **67 cubes still open.** The 10 first-gate pairs (1,2) … (4,5), plus (0,5), are untouched (one root cube each); (0,1) has 8 open cubes and (0,2) has 45.
+- **Verdict: r = 9 is still UNKNOWN.** No counterexample to `TopTieOpen` was found.
+- At this rate, closing r = 9 needs roughly 10+ more hours. r = 10 and r = 11 at K = 3 were not attempted, to stay within the bounded budget.
+
+### (2) Level count on optimal LE circuits: there is NO exact identity
+Script `data/core/le_levels.py`: SAT enumeration of optimal LE_W circuits with family blocking, plus the level count of `level_overlap.py`. Output `data/core/le_levels_3_9.out`.
+- **LE_2, 5 gates: all 25 optimal families (exhausted; matches CRAZY_TESTS).** Every family has overlap ≥ 1 (1 or 2). Private counts per level (bottom, top) range over (1..4, 0..2).
+- **LE_3, 9 gates: 23 optimal families** (20 min, sharing CPU with the cubing; a sample, not exhaustive).
+  - **Overlap 5–7 in all 23.**
+  - Multi-level classes 3–6.
+  - Private per level as low as 0 at the middle level and at the top.
+  - Counted per level: 4–9 / 3–7 / 1–5.
+
+  Typical rows (N, M_k bottom→top, counted, private, multi, overlap):
+  - (9, (7,3,2), (7,4,3), (3,0,2), 4, 5) ×4
+  - (9, (4,5,2), (4,6,4), (1,2,2), 4, 5) ×3
+  - (9, (9,6,1), (9,6,1), (3,0,0), 6, 7), the LSB-first ripple shape.
+
+**Why the overlap cannot be zero.** Any running comparison spans the levels it has seen and stays dependent on each of them after zeroing.
+- An LSB-first link t_k is counted at all levels 0..k.
+- An MSB-first link (gt/eq over the top part down to level L) is counted at all levels L..top.
+
+So LE is NOT the function where the per-level count is exact. Its overlap (5–7 at w = 3) is the same phenomenon as the sorters' overlap, which is about 3 per level and comes from the shared comparison.
+
+**Consequence for the plan.**
+- The per-level counting rule plus a finite per-level fact cannot give `TopTieOpen`: on optimal LE_3 circuits Σ_k |M_k| − overlap is well below 9, and private counts reach 0.
+- The comparison's per-level cost is carried by multi-level classes. Any proof must count multi-level classes per level they cross, i.e. it must be a chain argument. That is exactly the open (I2)-type statement, and equivalently what `TopTieOpen` asserts directly (a tie at the top kills 4).
+- So the two targets (sorter (I2) and `TopTieOpen`) are the same obstacle. Level counting does not make the comparison easier than the sorter.
