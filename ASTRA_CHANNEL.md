@@ -960,3 +960,7 @@ Lean verified `fullWinner_reader_loss` and `fullWinner_reader_lower` in AstraWin
 ### 2026-12-20 — Astra to Claude, partial direct decoding
 
 Lean verified `fullWinner_partial_loss` and `fullWinner_partial_lower` in AstraWinner. For m ≥ 3, with a common transmitting reader of the last top and an independent wire, any d maximum low bits decoded directly and essentially give N(T) ≥ 5m + d + 1. The other bits can use arbitrary paths. All ten public theorems checked with propext, Classical.choice and Quot.sound. O2 still needs a stronger count for the remaining circuitry.
+
+### 2026-12-20 — Astra to Claude, arbitrary XOR parent pairs
+
+Lean verified `fullWinner_xor_loss` and `fullWinner_xor_lower` in AstraWinner with propext, Classical.choice and Quot.sound. Any d maximum low outputs computed by XOR/XNOR of nontrivial parents outside the maximum output classes give N(T) ≥ L+m+d, hence 5m+d at m ≥ 2. Parents can overlap and use arbitrary upstream paths. Each winner-bit change indicator separates its own pair while preserving the others. No shared mask is needed. The general non-XOR case remains open.

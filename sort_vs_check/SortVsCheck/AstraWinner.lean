@@ -391,4 +391,167 @@ theorem fullWinner_partial_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L) (hw :
     hv op gate essential (fun i => hW (pos 2 i.succ))
   omega
 
+/-- Each selected coordinate separates a pair that agrees on the base
+map and every other coordinate. Adding the coordinates one at a time
+therefore recovers at least one class per coordinate. -/
+private theorem split_pairs {α β ι : Type} [DecidableEq β] [DecidableEq ι] (S : Finset α) (D : Finset ι)
+    (base : α → β) (bit : α → ι → Bool)
+    (pairs : ∀ i ∈ D, ∃ a ∈ S, ∃ b ∈ S, base a = base b ∧ bit a i ≠ bit b i ∧
+      ∀ j, j ≠ i → bit a j = bit b j) :
+    (S.image base).card + D.card ≤ S.card := by
+  let tag := fun (J : Finset ι) (a : α) => (base a, fun i => if i ∈ J then bit a i else false)
+  suffices ∀ J : Finset ι, J ⊆ D → (S.image base).card + J.card ≤ (S.image (tag J)).card from
+    (this D (Finset.Subset.refl _)).trans Finset.card_image_le
+  intro J
+  induction J using Finset.induction_on with
+  | empty =>
+    intro _
+    have eq : (S.image (tag ∅)).image Prod.fst = S.image base := by rw [Finset.image_image]; rfl
+    rw [Finset.card_empty,Nat.add_zero,← eq]
+    exact Finset.card_image_le
+  | @insert i J hi ih =>
+    intro sub
+    obtain ⟨a,ha,b,hb,eq,ne,same⟩ := pairs i (sub (Finset.mem_insert_self _ _))
+    let forget := fun p : β × (ι → Bool) => (p.1,fun j => if j ∈ J then p.2 j else false)
+    let U := S.image (tag (insert i J))
+    have fe (x) : forget (tag (insert i J) x) = tag J x := by
+      refine Prod.ext ?_ ?_
+      · rfl
+      funext j
+      by_cases h : j ∈ J <;> simp [forget,tag,h]
+    have image : U.image forget = S.image (tag J) := by
+      unfold U
+      rw [Finset.image_image]
+      exact congrArg (fun f => S.image f) (funext fe)
+    have lt : (U.image forget).card < U.card := by
+      apply lt_of_le_of_ne Finset.card_image_le
+      intro h
+      have inj := Finset.card_image_iff.mp h
+      have coll : forget (tag (insert i J) a) = forget (tag (insert i J) b) := by
+        rw [fe,fe]
+        apply Prod.ext eq
+        funext j
+        by_cases hj : j ∈ J
+        · simp [tag,hj,same j (fun e => hi (e ▸ hj))]
+        simp [tag,hj]
+      have h' := inj (Finset.mem_image_of_mem _ ha) (Finset.mem_image_of_mem _ hb) coll
+      exact ne (by simpa [tag] using congrFun (congrArg Prod.snd h') i)
+    rw [image] at lt
+    rw [Finset.card_insert_of_notMem hi,← Nat.add_assoc]
+    exact Nat.succ_le_of_lt (lt_of_le_of_lt (ih (fun _ h => sub (Finset.mem_insert_of_mem h))) lt)
+
+/-- The parents need not share a mask or have disjoint paths. Both must
+be nontrivial classes outside the maximum outputs. -/
+theorem fullWinner_xor_loss {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1)))
+    (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j, norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j, norm b ≠ norm (maxLowResidual F k j)) ∧
+      ∃ c : Bool, ∀ z, maxLowResidual F k i z = xor c (xor (a z) (b z))) :
+    N (T.image (precomp (fullWinner k))) + (w+1) + D.card ≤ N T := by
+  let e := fullWinner (w := w) k
+  let f := maxLowResidual F k
+  let A := Finset.univ.image (fun i => norm (f i))
+  let S := (T.image norm).filter (fun u => ¬Triv u)
+  let base := fun u => norm (precomp e u)
+  have mem (u) (hu : u ∈ T) (nt : ¬Triv u) : norm u ∈ S :=
+    Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ hu,fun h => nt (triv_norm.mp h)⟩
+  have sub : A ⊆ S := by
+    intro q hq
+    obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hq
+    have nt : ¬Triv (f i) := fun a =>
+      (maxLowResidual_zero_classes hF k).1 i (triv_cmp _ (upd_atom (pos k 0) false) a)
+    exact mem _ ((hW i).resolve_left (fun a => nt (atom_triv a))) nt
+  have card : A.card = w+1 := by
+    have inj : Function.Injective (fun i => norm (f i)) :=
+      fun _ _ h => (maxLowResidual_zero_classes hF k).2 (cmp_congr (upd (pos k 0) false) h)
+    simp [A,Finset.card_image_of_injective _ inj]
+  have const (i) (z) : f i (e z) = true := by
+    have a := congrFun (maxLowResidual_one_literal hF k i) (e z)
+    simp only [precomp,upd_eq_self (show e z (pos k 0) = true by simp [e,fullWinner])] at a
+    exact a.trans (by simp [e,fullWinner])
+  have bound : N (T.image (precomp e)) ≤ ((S \ A).image base).card := by
+    apply Finset.card_le_card
+    intro q hq
+    simp only [Finset.mem_filter,Finset.mem_image] at hq
+    obtain ⟨⟨_,⟨u,hu,rfl⟩,rfl⟩,nt⟩ := hq
+    have nv : ¬Triv (precomp e u) := fun h => nt (triv_norm.mpr h)
+    refine Finset.mem_image.mpr ⟨norm u,Finset.mem_sdiff.mpr ⟨mem u hu
+      (fun h => nv (triv_cmp e (fullWinner_atom k) h)),?_⟩,norm_cmp_norm e u⟩
+    intro h
+    obtain ⟨i,_,eq⟩ := Finset.mem_image.mp h
+    exact nv ((triv_congr (cmp_congr e eq)).mp (.inl ⟨true,funext (const i)⟩))
+  let t := pos k (0 : Fin (w+2))
+  let z := upd t true (fun _ => false)
+  let x := fun j : Fin (w+1) => upd t true (fun p => decide (p = pos k j.succ))
+  let bit := fun (u : BF (3 * (w+2))) j => xor (u z) (u (x j))
+  have bn (u) (j) : bit (norm u) j = bit u j := by
+    rcases norm_cases u with h | h
+    · rw [h]
+    simp only [bit,h]
+    cases u z <;> cases u (x j) <;> rfl
+  have inside (u) (hu : u ∈ T) (nt : ¬Triv u) (out : ∀ j, norm u ≠ norm (f j)) :
+      norm u ∈ S \ A := by
+    refine Finset.mem_sdiff.mpr ⟨mem u hu nt,?_⟩
+    intro h
+    obtain ⟨j,_,eq⟩ := Finset.mem_image.mp h
+    exact out j eq.symm
+  have count : ((S \ A).image base).card + D.card ≤ (S \ A).card := by
+    refine split_pairs (S \ A) D base bit ?_
+    intro i hi
+    obtain ⟨a,ha,b,hb,na,nb,oa,ob,c,gate⟩ := gates i hi
+    refine ⟨norm a,inside a ha na oa,norm b,inside b hb nb ob,?_,?_⟩
+    · simp only [base,norm_cmp_norm]
+      have eq : precomp e a = fun y => xor (!c) (precomp e b y) := by
+        funext y
+        have h := (gate (e y)).symm.trans (const i y)
+        simp only [precomp]
+        revert h
+        generalize a (e y) = p
+        generalize b (e y) = q
+        cases c <;> cases p <;> cases q <;> decide
+      rw [eq]
+      cases c <;> simp [norm_not]
+    have sig (j) : xor (bit (norm a) j) (bit (norm b) j) = decide (i = j) := by
+      rw [bn,bn]
+      have h0 : f i z = false := congrFun (maxLowResidual_one_literal hF k i) (fun _ => false)
+      have h1 : f i (x j) = decide (i = j) := by
+        have h := congrFun (maxLowResidual_one_literal hF k i) (fun p => decide (p = pos k j.succ))
+        simpa [f,x,t,precomp,pos_eq_iff] using h
+      rw [← h1]
+      simp only [bit,f,gate] at h0 ⊢
+      revert h0
+      generalize a z = p
+      generalize b z = q
+      generalize a (x j) = r
+      generalize b (x j) = s
+      cases c <;> cases p <;> cases q <;> cases r <;> cases s <;> decide
+    constructor
+    · intro eq
+      have h := sig i
+      simp [eq] at h
+    intro j hj
+    simpa [Ne.symm hj] using sig j
+  have total := Finset.card_sdiff_add_card_eq_card sub
+  change N (T.image (precomp e)) + (w+1) + D.card ≤ S.card
+  omega
+
+/-- Add the two-key bound to the losses from arbitrary XOR parent pairs. -/
+theorem fullWinner_xor_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1)))
+    (hT : SL T) (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p))
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j, norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j, norm b ≠ norm (maxLowResidual F k j)) ∧
+      ∃ c : Bool, ∀ z, maxLowResidual F k i z = xor c (xor (a z) (b z))) :
+    L + (w+1) + D.card ≤ N T := by
+  have lo := fullWinner_lower hL hF k hT hW
+  have loss := fullWinner_xor_loss hF k D (fun i => hW (pos 2 i.succ)) gates
+  omega
+
 end SortVsCheck
