@@ -69,4 +69,14 @@ All solver results here are uncertified (CaDiCaL 1.5.3 via pysat). A cube is UNS
 | exact r=12 (from ~22:56) | `twokey6/cube_logs/s1_exact_3_12.*` |
 | exact r=13 (from ~22:56) | `twokey6/cube_logs/s1_exact_3_13.*` |
 
-Results: pending.
+Results: all stopped ~23:40 UTC on a coordinator retarget (SIGTERM; open lists written). **No SAT anywhere.** All INCOMPLETE.
+
+| job | UNSAT cubes | splits | open cubes | time |
+|---|---|---|---|---|
+| adv r=17 K=5 | 463 | 24 | 263 | 4302 s |
+| adv r=18 K=5 | 529 | 25 | 266 | 4302 s |
+| adv r=19 K=5 | 734 | 31 | 554 | 4302 s |
+| exact r=12 | 524 | 25 | 110 | 2923 s |
+| exact r=13 | 569 | 25 | 133 | 2923 s |
+
+Open lists: `twokey6/cube_logs/s1_*.jsonl.open.json`; resume with `RESUME=<file>`. Status: unknown (incomplete) for all.
