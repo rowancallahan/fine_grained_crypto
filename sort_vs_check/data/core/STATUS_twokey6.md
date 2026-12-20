@@ -207,4 +207,5 @@ Findings:
   - Six then needs **three cascade degenerations**: gates whose input became constant, gates whose two inputs merged, or absorbing gates.
 - Classical gate elimination guarantees about one cascade step per eliminated reader. The atom is:
   **cascade ≥ 6 − r, where r = number of gates reading a top bit directly.**
-- Out-degree facts that would help but are not proved here: x and y each have out-degree ≥ 2 in every pattern seen. The minimum over data is out-degree 2 (pattern (2,0,1): x read only by the two both-readers).
+- Out-degree of a top bit can be 1 on data. In patterns (1,0,2) and (1,0,3) (24 families), x is read by a single gate, which also reads y.
+  So the classical "each variable has out-degree ≥ 2" move is not available, and the cascade must come from the circuit below the readers.
