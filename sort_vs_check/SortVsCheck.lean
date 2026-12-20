@@ -218,3 +218,4 @@ public import SortVsCheck.BottomPeel
 public import SortVsCheck.BottomTwo
 public import SortVsCheck.LevelSep
 public import SortVsCheck.LevelAll
+public import SortVsCheck.LevelCount
