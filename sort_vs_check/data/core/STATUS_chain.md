@@ -91,3 +91,22 @@ reaches 8; with G_key(2) <= 11 it would not.
 - Upper bound (unverified run): w=2 SAT at G=14 (454 s) and G=16; w=3 G=10 timed out
   (lower bound only 10, trivial). `gkey_sat.py` now decodes every SAT model and re-simulates
   it with asserts; re-running G=14 (verify), G=13, and w=3 G=24 for an upper bound.
+
+### R2 final
+
+- **G_key(2) in [10, 14].** Lower: G<=9 UNSAT (9 in 3 cubes). Upper: a 14-gate circuit,
+  decoded and re-simulated on all 64 rows with asserts (`gkv_2_14.log`, 440 s). G=13 and
+  G=10..12 timed out (3600 s), so 10..13 are open. (Log lines "RESULT >= 13" / ">= 24"
+  after a timeout at the starting G are NOT lower bounds; they only mean "unknown".)
+- **G_key(3) >= 11** (argument, no SAT): set the low bits of a, b, c to 0. The low output
+  bits become constant, the rest is the w=2 problem, every free function stays free, and
+  each gate reading c's low bit becomes a function of one wire or of (a,b) only, so it
+  can be removed. At least one gate reads that bit. So G_key(w+1) >= G_key(w)+1.
+  SAT: w=3 G=10 timed out, G=24 timed out without a model; no upper bound.
+- **Slope.** G_key(1)=4, G_key(2) in [10,14]: step 6..10. Whether the slope reaches 8 per
+  level is not decided: it does iff G_key(2) >= 12, and 12, 13 are exactly the open sizes.
+  The proven per-level step is only +1 (above), plus the w=1 -> 2 step of >= 6.
+  To beat CHECK(3,w)=8w-5 by this bound alone needs G_key(w) >= 8w-4.
+- **Soundness of SORT >= G_key:** holds as stated above. Free = every function of (a,b)
+  only; c bits and c-dependent gates are charged. Sorted outputs never equal a c literal
+  or an (a,b)-function, so all outputs are charged gates.
