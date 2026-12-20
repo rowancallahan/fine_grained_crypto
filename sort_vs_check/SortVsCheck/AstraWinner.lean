@@ -391,6 +391,50 @@ theorem twoKey_parent_nontriv {w : ℕ} {S : Finset (BF (2*(w+3)))}
     rw [hp] at e
     cases c <;> simp [ex,ey] at e
 
+theorem inversion_output_bit {w : ℕ} {i k : Fin 2} (ne : i ≠ k)
+    (p : Fin (2*(w+2))) (b : Bool) :
+    ∃ z : Fin (2*(w+2)) → Bool, val (key z k) < val (key z i) ∧ sort2 (w+2) z p = b := by
+  obtain ⟨a,j,rfl⟩ := pos_surjective p
+  fin_cases i <;> fin_cases k <;> simp at ne
+  · obtain ⟨z,lt,e⟩ := inversion_bit (w := w) (i := 0) (k := 1) (by decide)
+      (pos (Equiv.swap 0 1 a) j) b
+    exact ⟨z,lt,(sort2_of_gt lt a j).trans e⟩
+  · obtain ⟨z,lt,e⟩ := inversion_bit (w := w) (i := 1) (k := 0) (by decide) (pos a j) b
+    exact ⟨z,lt,by rw [sort2_of_le lt.le]; exact e⟩
+
+/-- The independent input survives in the actual smaller sorter outside its output classes. -/
+theorem twoKey_parent_nonOut {w : ℕ} {S : Finset (BF (2*(w+3)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (w+3) z p))
+    {i k : Fin 2} (ne : i ≠ k) {g h : BF (2*(w+3))}
+    (hg : g ∈ S.image (precomp (upd (pos i 0) false))) (nt : ¬Triv g)
+    (hi : IndepOf (pos k 0) h)
+    (th : ∀ f ∈ S.image (precomp (upd (pos i 0) false)), ¬Triv f → Mask.Thru (pos k 0) g f)
+    {op : Bool → Bool → Bool} (gate : g = fun x => op (x (pos k 0)) (h x))
+    (pass : op false = id ∨ op false = not) (fixed : op true false = op true true) :
+    norm (precomp (emb0 (w+2)) h) ∈
+      nonOut (S.image (precomp (emb0 (w+2)))) (outClasses (sort2 (w+2))) := by
+  have hn := twoKey_parent_nontriv hW ne hg nt hi th gate pass fixed
+  obtain ⟨b,hb⟩ := twoKey_gate_parent hW ne th gate pass fixed
+  refine Finset.mem_filter.mpr ⟨?_,fun ht => hn (triv_norm.mp ht),?_⟩
+  · obtain ⟨f,hf,ef⟩ := Finset.mem_image.mp hg
+    refine Finset.mem_image.mpr ⟨_,Finset.mem_image_of_mem _ hf,?_⟩
+    have e : precomp (emb0 (w+2)) f = fun z => op false (h (emb0 (w+2) z)) := by
+      funext z
+      have ez : upd (pos i 0) false (emb0 (w+2) z) = emb0 (w+2) z :=
+        upd_eq_self (by simp)
+      have he := congrFun (ef.trans gate) (emb0 (w+2) z)
+      simpa only [precomp,ez,emb0_zero] using he
+    rw [e]
+    rcases pass with ep | ep
+    · rw [ep]; rfl
+    · rw [ep]; exact norm_not _
+  · intro ho
+    obtain ⟨p,_,e⟩ := Finset.mem_image.mp ho
+    obtain ⟨x,hx,ex⟩ := inversion_output_bit (w := w) ne p false
+    obtain ⟨y,hy,ey⟩ := inversion_output_bit (w := w) ne p true
+    have eq : precomp (emb0 (w+2)) h x = precomp (emb0 (w+2)) h y := (hb x hx).trans (hb y hy).symm
+    rcases norm_eq_cases e.symm with he | he <;> rw [he] at eq <;> simp [ex,ey] at eq
+
 /-- Both keys may share any prefix leaving at least two bits. -/
 def TwoKeyExactTree : (m : ℕ) → Finset (BF (2*m)) → Prop
   | 0, _ => False
