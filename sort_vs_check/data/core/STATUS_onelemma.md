@@ -75,3 +75,12 @@ checker forces; the proved key-zero step gives only `2w`.
 - `#print axioms`: every `_of` theorem (explicit hypotheses) gives [propext, Classical.choice, Quot.sound]. Only `strictSeparation_open_of_keyStepFour'` and the `twoKey_six` instances show `sorryAx`, which comes from `twoKey_six`.
 - **Weaker single lemma suffices for n = 3:** `strictSeparation_three_of_sixMinusFour` (axioms: propext, Classical.choice, Quot.sound) proves that `∀ m ≥ 4, SortFamBound 2 m (6*m − 4)` gives `StrictSeparation 3 w` for w ≥ 4, in one key step (8w − 4 > 8w − 5). `sixMinusFour_of_twoKey_six` shows it is implied by `twoKey_six`. So the assumed lemma can be lowered by 2, to `theorem twoKey_six' (m) (hm : 4 ≤ m) : SortFamBound 2 m (6*m − 4)`. Widths w ≤ 3 are covered by the existing proved cells (`strictSeparation_three_le_four`). The O2At mux machinery is not needed for this.
 - **Caution on `NKeySlope`:** at w = 3, n = 3 it asserts 28 classes against the proved 21 and the checker's 19. Its truth there is untested. `KeyStepFour` together with the 6m − 4 lemma is the more conservative pair.
+
+## Piece C and weaker premises (2026-12-20, lead)
+Piece C asked for N(T) ≥ L + 2m + 1 in the O2At residual, so that 6m − 3 would suffice. It is superseded: three-key separation needs only 6m − 4 for two keys, by the direct key step (`strictSeparation_three_of_sixMinusFour`), so the O2At residual is not needed. I did not attempt piece C. New file `SortVsCheck/SeedFree.lean`, in the root import:
+- `strictSeparation_three_of_seed14 : TwoKeyTopSix → SortFamBound 2 3 14 → StrictSeparation 3 W` for every W ≥ 1. The seed drops from 16 to 14; the proved value is 12.
+- `TwoKeyTopSixFrom1` is `TwoKeyTopSix` with `1 ≤ w` instead of `2 ≤ w`, so the step also runs from width 2 to width 3.
+- `strictSeparation_three_of_from1 : TwoKeyTopSixFrom1 → StrictSeparation 3 W` for every W ≥ 1. **No seed:** it starts from the proved `SortFamBound 2 2 8` (4m), and 8 + 6(m−2) = 6m − 4.
+- `seed14_of_from1`: `TwoKeyTopSixFrom1` gives seed 14.
+- All three theorems depend only on [propext, Classical.choice, Quot.sound]. Full `lake build` → "Build completed successfully (5837 jobs)."
+- **Suggested single lemma:** `theorem piece_step1 : TwoKeyTopSixFrom1`. It replaces both `piece_step` and `piece_seed`. Caveat: the extra case, tying the top pair of a 3-bit sorter family to remove ≥ 6 classes, has not been tested by SAT. A test against the 17-gate 3-bit sorter is the cheap next check.
