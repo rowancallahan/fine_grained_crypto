@@ -88,3 +88,6 @@ Slope vs 8: increments so far 4 -> >=10 (>= 6). The checker per key is 4w-3+1;
 for SORT(3,w) to beat CHECK(3,w) = 8w-5 via this bound alone, G_key must exceed
 8w-5: w=1 4 > 3 yes; w=2 need >= 12, have >= 10 only. Not shown that the slope
 reaches 8; with G_key(2) <= 11 it would not.
+- Upper bound (unverified run): w=2 SAT at G=14 (454 s) and G=16; w=3 G=10 timed out
+  (lower bound only 10, trivial). `gkey_sat.py` now decodes every SAT model and re-simulates
+  it with asserts; re-running G=14 (verify), G=13, and w=3 G=24 for an upper bound.
