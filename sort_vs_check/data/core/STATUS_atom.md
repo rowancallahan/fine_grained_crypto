@@ -170,3 +170,44 @@ This is the same O2 (XOR masking) obstruction already logged in OBSTACLES.md, no
 - **Why this is not formalised.** The potential needs wiring (which gates read a_j). `SL` families in the Lean development are sets of functions without wiring, so a Lean statement needs a circuit-level layer first.
 
 **Recommendation:** pursue (1). The tiny model shows the per-step atom is false for the bare function, and that masking adds to N and to the kill in equal amounts. Amortisation converts the XOR case into a solved case (kill ≥ 4 suffices) and leaves the cascade case (P1), which the data supports.
+
+## Correction to the amortised section, and the measure that works (2026-12-20, lead)
+
+**Sign error in my previous section.** With Ψ = N − 2M, the requirement "Ψ drops by ≥ 6" for tying a masked pair j is
+kill − 2 ≥ 6, i.e. **kill ≥ 8**, not ≥ 4. So the potential N − 2M does not absorb the XOR case. It *raises* the bar for masked pairs.
+- This matches the tiny model: masking adds 2 to N and 2 to the kill.
+- A potential N + C with credit C ≥ 0 does not help either: the final bound becomes N ≥ 6m − 4 − C.
+- **Conclusion:** amortising by pair type does not lower what one tie must deliver. Withdrawn. P1, P2 and P3 as stated there are void.
+
+**The coordinator's objection also holds.** In all 1915 optimal width-3 families AND(a0,b0) and OR(a0,b0) read the top pair directly, so M = 0 and the hard families are not "masked" at all.
+
+### The fragment, counted exactly
+Fragment: g0 = AND(a0,b0), g8 = OR(a0,b0), g6 = a0⊕g4, g7 = b0⊕g4, g9 = AND(g6,g7), g10 = b0⊕g9, with g4 independent of the top pair. Under a0 = b0 = c:
+- **Constant input (readers of the tied variables):**
+  - g0 and g8 become c;
+  - g6 and g7 become g4⊕c;
+  - g10 becomes c⊕g9|ρ = g4.
+  - That is 5 gates.
+- **Equal inputs:** g9 = AND(g6, g7) becomes AND(g4⊕c, g4⊕c) = g4⊕c. That is 1 gate.
+- In total 6 gates become *locally degenerate*: one input is constant, or the two inputs become equal or complementary. Each merges into an earlier class or becomes trivial. So kill ≥ 6 by the `drop_set` pattern (acyclic merges), with no cascade argument needed.
+
+### Measure
+For a circuit C, a pair j and a tie value c, let **D_j(c)** be the number of gates g of C such that after a_j = b_j = c:
+- one input of g is a constant (this covers every direct reader of a_j or b_j), or
+- the two inputs of g compute equal or complementary functions of the remaining inputs.
+
+**Lemma D (provable by the `drop_set` pattern).** If the gates of C compute pairwise distinct classes (true in cone-minimal optimal circuits), then kill_j(c) ≥ D_j(c). Each such gate becomes trivial or equal, up to complement, to its other input or to its twin input, which is earlier, so the merges are acyclic.
+
+This includes everything provable so far:
+- readers (Lemma 1);
+- constant successors (the cascade): a successor of a gate that became constant has a constant input;
+- twin consumers like g9.
+
+**The atom, restated syntactically:**
+> **DegSix.** Every cone-minimal B2 circuit computing the two-key sorter of width ≥ 3, with gates in distinct classes, has a pair j and a value c with D_j(c) ≥ 6.
+
+DegSix together with Lemma D implies `one_lemma` for such circuits, and the per-step inequality is just D_j(c) ≥ 6. There is no potential, no base condition and no P2. (`one_lemma` is about all families. `kill_mono` and the cone reduction take it to cone-minimal ones, but distinct classes needs the circuit to be the family's own gate list. That bridge is not formalised.)
+
+**Exact test for the machine lead, on the 1915 families:** for each j ∈ {0, 1, 2} and c ∈ {0, 1}, compute the restricted truth table of every gate under a_j = b_j = c. Count the gates whose input is a constant, or whose two inputs are equal or complementary. Report min over families of max over (j, c) of D_j(c), and for each j the distribution of max_c D_j(c).
+- **Prediction from the data so far:** top 6 (5 + twin in the 134 hard families), middle 7, bottom 5 or 6.
+- **Where DegSix could fail:** a family in which every (j, c) has D ≤ 5 while kill ≥ 6. That would mean the 6th kill is a non-local merge, i.e. a gate becomes equal to a non-input earlier gate. That case is then the true atom.
