@@ -318,3 +318,36 @@ Per tie, count **R ∪ Succ(C)** = (direct readers of a_j, b_j) ∪ (successors 
   ```
 - Readers {g0, g6, g7, g8, g10} = 5. No constant gate has a successor. The sixth is g9 (merged inputs).
 - **Next atom:** in the XOR-masked case, show the two masks must meet in a common gate (or another merge occurs) before the low outputs separate "tops differ" from "tops equal".
+
+---
+
+## Semantic facts in Lean, and the masks-meet test
+
+### Lean (`TwoKeyTopThree.lean`; full build `Build completed successfully (5851 jobs).`, standard axioms)
+- **`top_three_degenerate` (unconditional).** In every normalised derivation of a two-key sorter family of width w+2, the top 0-tie makes three distinct gates degenerate:
+  - the gate whose function is a_top ∧ b_top (restriction constant);
+  - the gate whose function is a_top ∨ b_top (restriction constant);
+  - the **first gate not symmetric in (a_top, b_top)**. All its inputs are earlier symmetric gates or trivial wires, so one input is ± a_top or ± b_top (`triv_notSym`), and it is a direct reader.
+- `top_three_drop`: hence N(S | top tie) + 3 ≤ N S via `degenerate_drop`. Family level already has 4 (`step4`); this is the derivation-level count.
+- **Number proved unconditionally for the best pair at derivation level: 3** (top pair).
+- The three facts listed last time:
+  - "a_top or b_top has a reader": **proved** inside `top_three_degenerate`, as the first non-symmetric gate.
+    "Each of a_j and b_j separately has a reader" is not formalized.
+  - "a gate reading both tied bits exists, or the pair is masked": **not a theorem** at derivation level.
+    The AND and OR classes exist (`top_data`), but in an arbitrary derivation they need not be computed from the literals directly.
+  - "a constant non-output gate has a successor": **false for general SL families.** `Der` allows unused gates, since a family need not be the cone of its outputs.
+    It needs a minimality hypothesis (`R1` monotonicity in `data/twokey/theory/notes.md`: one may assume the cone, and kills only grow with extra gates). Not formalized.
+
+### Masks-meet test on the 134 top-tie families with R ∪ Succ(C) = 5 (`twokey6/masks.py`)
+| sixth degenerate gate (op) | its two inputs | families |
+|---|---|---|
+| OR / AND / ¬A∧B / A∧¬B | mask(a0) = a0 ⊕ h and mask(b0) = b0 ⊕ h' | 32 + 30 + 15 + 12 = **89** |
+| OR / AND | two deeper wires (neither reads a0 or b0) that merge | 20 + 13 = 33 |
+| OR / ¬A∧B / AND / A∧¬B | one mask, one deeper wire | 6 + 3 + 2 + 1 = 12 |
+
+- In all 134 families, AND(a0, b0) and OR(a0, b0) are computed **directly** from a0 and b0 (both-readers = 2).
+  So the premise "a ∧ b must be computed from masked wires" does not occur in optimal circuits.
+- The sixth gate is always an **AND-type gate whose two inputs merge under the tie**. In 89 of 134 these are the two masks themselves, i.e. masks of a0 and of b0 with the same partner after the tie.
+  This is the gate that separates "a0 < b0" from "a0 > b0" for the low outputs.
+- **Masks-meet lemma (stated, not proved).** If every single-bit reader of a_top and b_top is an XOR mask, then some AND-type gate has two inputs that agree up to complement under the tie, one depending on a_top and one on b_top.
+  On data it holds in all 134 such families. In 45 of them the meeting point is one or two levels below the masks.
