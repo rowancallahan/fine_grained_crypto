@@ -394,3 +394,51 @@ Lean: nothing new proved this round. The cone minimality Prop is not formalized,
 - r = 17: no answer in 3600 s (no SAT, no UNSAT).
 - r = 18: no answer in 3600 s.
 So "some tie at width 3 kills ≥ 7" stays supported only by the 1915 optimal families.
+
+---
+
+## Testing the amortised potential Ψ = N − 2·M (STATUS_atom.md)
+
+Scripts: `twokey6/masked.py`, `lam.py`.
+Pair j is **masked**: every reader of a_j, b_j is XOR-type and no gate reads both.
+X_j is the number of XOR-type single-bit readers of pair j.
+
+### (1) M
+- **M = 0 in all 1915 optimal SORT(2,3) families** (every pair has a both-reader or an AND-type reader).
+- **M = 0 in all 73 width-2 circuits** of the SAT pool (33 nine-gate, 40 ten-gate).
+- So Ψ = N on all data. The masked case of the potential is never exercised by optimal circuits.
+
+### (2) X_j and the step
+X_j distribution (level: count of families with X = 0, 1, 2, 3, 4):
+| level | X = 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| top | 210 | 1236 | 407 | 62 | — |
+| middle | — | 351 | 450 | 713 | 401 |
+| bottom | — | 358 | 728 | 632 | 197 |
+
+Top pair, count = |R ∪ Succ(C)| at best c (no merge gates) vs X_top: (5, 1) 45, (5, 2) 27, (5, 3) 62, (6, 0) 210, (6, 1) 1191, (6, 2) 380.
+
+Potential with partial masks, Ψ_λ = N ∓ λ·Σ_j X_j. The step condition at pair j is count_j ± λ·(X_j − ΔX_others) ≥ 6:
+- **Subtractive (Ψ = N − λΣX, λ > 0)**: fails at the top pair for every λ > 0.
+  The 134 count-5 families need count ≥ 6 + λ·X_top with X_top ≥ 1, and ΔX_others = 0 at the top.
+- **Additive (Ψ = N + λΣX)**: the top-pair step holds for λ ≥ 1 (count + X_top ≥ 6 everywhere; 5 + 1).
+  But it is useless at the end: N = Ψ − λΣX, and ΣX can be about 3–4 per pair, so the slope drops to 6 − 3λ or worse.
+- **Best pair per family, λ = 0**: holds (the middle pair has count 7). This is not a potential argument, just the pair choice.
+- Conclusion: no weight λ on partial masks gives a usable potential on this data. The only working pieces are the pair choice and the full-mask term, and the latter is never active.
+
+### (3) P2: does a tie raise X or M of another pair?
+| tied pair → other pair | ΔX = 0 | +1 | +2 | +3 | −1 | −2 |
+|---|---|---|---|---|---|---|
+| top → middle, top → bottom | all 3830 each | | | | | |
+| middle → top | 3830 | | | | | |
+| middle → bottom | 1494 | 724 | 128 | 14 | 1202 | 268 |
+| bottom → top | 3830 | | | | | |
+| bottom → middle | 1094 | | | | 2736 | |
+
+(Counts are over 1915 families × 2 constants.)
+- **M never increases**: no tie creates a masked pair. **(P2) holds for M on all data.**
+- **X can increase**: tying the middle pair raises X of the bottom pair by up to 3 in 866 of 3830 cases. Degenerate gates are replaced by their XOR partners, so a bottom-bit reader can become XOR-type.
+  So a potential in X (partial masks) would have to pay for these increases. Another reason the λ-version fails.
+
+### D1 (continued)
+Not advanced this round beyond the tables above. The 431 families with a non-merging affine-input AND gate all reach 6 through constant-gate successors, and the link between the two is still not identified.
