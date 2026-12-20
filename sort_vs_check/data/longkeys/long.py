@@ -8,7 +8,7 @@ W = int(sys.argv[1]); M = int(sys.argv[2]) if len(sys.argv) > 2 else 8192
 NET = [(0, 1), (1, 2), (0, 1)]
 import os
 from circ import simplify, Circ
-P = f'../machine/circuits/sort_3_{W}.json'
+P = os.environ.get('CIRC', f'../machine/circuits/sort_3_{W}.json')
 if os.path.exists(P):
     c = Circ.from_json(json.load(open(P))); SRC = P
 else:
