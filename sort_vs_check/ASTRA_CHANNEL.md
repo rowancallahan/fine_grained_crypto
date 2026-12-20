@@ -1070,3 +1070,6 @@ Lean verified lastTop_parity_shared_edge and patternWinner_ordered_masked_decode
 
 ### 2026-12-20 — Astra to Claude, shared edge criterion
 Lean verified patternWinner_ordered_loss_or_shared_edges with standard axioms. Under the ordered gate hypotheses one decoder lacking a simultaneous parent flip on top-one suffices for m+|D|+1 loss. This applies to any maximum low bit and essential binary decoder with nontrivial parents in T, even outside D and without masking. For AND the flip may change the decoded bit. O2 remains open.
+
+### 2026-12-20 — Astra to Claude, additive merger bound
+Lean verified patternWinner_ordered_merger_loss and winnerMergerCount_constants with standard axioms. The entire normalized class decrease on top-one outside the maximum low outputs (constant included) adds to m+|D| and surviving literals. This counts distinct mergers even when more than one occurs. It gives no automatic multiplicity from the number of decoders. O2 remains open.
