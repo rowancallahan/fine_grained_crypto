@@ -665,9 +665,89 @@ theorem maxLowResidual_parity_loss {w : ℕ}
   rw [g i hi]
   cases c i <;> cases z (p i) <;> cases u i z <;> rfl
 
-/-- A chain parent and its link have opposite responses to the last top
-on a spike at the parent index, but equal responses at an omitted index.
-The link itself has identical responses on those two spikes. -/
+/-- Keep a competing key strictly positive at s, and toggle its bit i.
+A transmitting reader must flip on both rows. The chain parent flips on
+exactly one, since every earlier link has the same response on both. -/
+theorem maxLowResidual_chain_mask_pair {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    (P : Finset (Fin (w+1))) (depth : Fin (w+1) → ℕ)
+    (u : Fin (w+1) → BF (3 * (w+2))) (c : Fin (w+1) → Bool)
+    (v : Fin (w+1) → BF (3 * (w+2)))
+    (link : ∀ i ∈ P, (∃ p, v i = fun z => z p) ∨
+      ∃ j ∈ P, depth j < depth i ∧ v i = u j)
+    (g : ∀ i ∈ P, ∀ z, u i z = xor (xor (c i) (maxLowResidual F k i z)) (v i z))
+    (i) (hi : i ∈ P) (s) (ns : i ≠ s) :
+    ¬IndepOf (pos k 0) (u i) ∧
+      ∀ r, (∀ l, Mask.Thru (pos k 0) r (maxLowResidual F k l)) → norm (u i) ≠ norm r := by
+  obtain ⟨a,ha⟩ := exists_ne k
+  let t := pos k (0 : Fin (w+2))
+  let x := fun (l : Bool) (p : Fin (3 * (w+2))) =>
+    decide (p = pos a s.succ) || (l && decide (p = pos a i.succ))
+  let delta := fun (b : BF (3 * (w+2))) l =>
+    xor (b (upd t false (x l))) (b (upd t true (x l)))
+  have changeBit (j l) : delta (maxLowResidual F k j) l =
+      (decide (j = s) || (l && decide (j = i))) := by
+    have ht (b : Fin 3) : x l (pos b 0) = false := by
+      simp [x,pos_eq_iff,(Fin.succ_ne_zero s).symm,(Fin.succ_ne_zero i).symm]
+    have hz : zero ({k} : Finset (Fin 3)) (x l) = x l := by
+      funext p
+      obtain ⟨b,r,rfl⟩ := pos_surjective p
+      by_cases hr : r = 0
+      · subst r
+        simp [ht]
+      simp [hr]
+    have hm (b : Fin 3) (hb : b ≠ a) : val (key (x l) b) < val (key (x l) a) := by
+      rw [val_eq_zero (b := key (x l) b) (fun r => by simp [key,x,pos_eq_iff,hb])]
+      exact val_pos (j := s.succ) (by simp [key,x])
+    have e0 : maxLowResidual F k j (upd t false (x l)) = x l (pos a j.succ) := by
+      change F (zero {k} (upd (pos k 0) false (x l))) (pos 2 j.succ) = _
+      rw [upd_eq_self (ht k),hz]
+      exact congrFun (hF.last_of_max hm 2 (by decide)) j.succ
+    have e1 := congrFun (maxLowResidual_one_literal hF k j) (x l)
+    change maxLowResidual F k j (upd t true (x l)) = _ at e1
+    simp [delta,e0,e1,x,pos_eq_iff,Ne.symm ha]
+  have step (j) (hj : j ∈ P) (l) :
+      delta (u j) l = xor (decide (j = s) || (l && decide (j = i))) (delta (v j) l) := by
+    rw [← changeBit]
+    simp only [delta,g j hj]
+    generalize c j = b
+    generalize maxLowResidual F k j (upd t false (x l)) = p
+    generalize maxLowResidual F k j (upd t true (x l)) = q
+    generalize v j (upd t false (x l)) = m
+    generalize v j (upd t true (x l)) = n
+    cases b <;> cases p <;> cases q <;> cases m <;> cases n <;> rfl
+  have same (j) (hj : j ∈ P) (le : depth j ≤ depth i) :
+      delta (v j) false = delta (v j) true := by
+    induction j using (measure depth).wf.induction with
+    | h j ih =>
+      rcases link j hj with ⟨p,hp⟩ | ⟨l,hl,lt,eq⟩
+      · by_cases h : p = t <;> simp [hp,delta,upd,h]
+      have ni : l ≠ i := fun h => (lt_of_lt_of_le lt le).ne (congrArg depth h)
+      rw [eq,step l hl,step l hl,ih l lt hl (lt.le.trans le)]
+      simp [ni]
+  have diff : delta (u i) false ≠ delta (u i) true := by
+    rw [step i hi,step i hi,same i hi le_rfl]
+    simp [ns]
+  constructor
+  · intro ind
+    apply diff
+    simp [delta,show ∀ z b, u i (upd t b z) = u i z from ind]
+  intro r thru eq
+  have flip (l) : delta r l = true := by
+    obtain ⟨K,hK⟩ := thru s
+    have h := changeBit s l
+    simp [delta,hK] at h
+    by_contra! bad
+    have e : r (upd t false (x l)) = r (upd t true (x l)) := by simpa [delta] using bad
+    rw [e] at h
+    simp [t,upd] at h
+  have resp (l) : delta (u i) l = delta r l := by
+    rcases norm_eq_cases eq with h | h
+    · rw [h]
+    simp [delta,h]
+  exact diff ((resp false).trans ((flip false).trans ((flip true).symm.trans (resp true).symm)))
+
 theorem maxLowResidual_chain_mask_separation {w : ℕ}
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
@@ -680,62 +760,42 @@ theorem maxLowResidual_chain_mask_separation {w : ℕ}
     (s) (hs : s ∉ P) (i) (hi : i ∈ P) :
     ¬IndepOf (pos k 0) (u i) ∧
       ∀ r, (∀ l, Mask.Thru (pos k 0) r (maxLowResidual F k l)) → norm (u i) ≠ norm r := by
-  obtain ⟨a,ha⟩ := exists_ne k
-  let t := pos k (0 : Fin (w+2))
-  let x := fun (l : Fin (w+1)) p => decide (p = pos a l.succ)
-  let delta := fun (b : BF (3 * (w+2))) l =>
-    xor (b (upd t false (x l))) (b (upd t true (x l)))
-  have changeBit (j l) : delta (maxLowResidual F k j) l = decide (j = l) := by
-    have e0 := maxLow_zero_spike hF k a j l
-    have e1 := congrFun (maxLowResidual_one_literal hF k j) (x l)
-    change maxLowResidual F k j (upd t false (x l)) = _ at e0
-    change maxLowResidual F k j (upd t true (x l)) = _ at e1
-    simp [delta,e0,e1,x,pos_eq_iff,Ne.symm ha]
-  have step (j) (hj : j ∈ P) (l) :
-      delta (u j) l = xor (decide (j = l)) (delta (v j) l) := by
-    rw [← changeBit]
-    simp only [delta,g j hj]
-    generalize c j = b
-    generalize maxLowResidual F k j (upd t false (x l)) = p
-    generalize maxLowResidual F k j (upd t true (x l)) = q
-    generalize v j (upd t false (x l)) = m
-    generalize v j (upd t true (x l)) = n
-    cases b <;> cases p <;> cases q <;> cases m <;> cases n <;> rfl
-  have same (j) (hj : j ∈ P) (le : depth j ≤ depth i) :
-      delta (v j) s = delta (v j) i := by
-    induction j using (measure depth).wf.induction with
-    | h j ih =>
-      rcases link j hj with ⟨p,hp⟩ | ⟨l,hl,lt,eq⟩
-      · by_cases h : p = t <;> simp [hp,delta,upd,h]
-      have ns : l ≠ s := fun h => hs (h ▸ hl)
-      have ni : l ≠ i := fun h => (lt_of_lt_of_le lt le).ne (congrArg depth h)
-      rw [eq,step l hl,step l hl,ih l lt hl (lt.le.trans le)]
-      simp [ns,ni]
-  have diff : delta (u i) s ≠ delta (u i) i := by
-    have ns : i ≠ s := fun h => hs (h ▸ hi)
-    rw [step i hi,step i hi,same i hi le_rfl]
-    simp [ns]
-  constructor
-  · intro ind
-    apply diff
-    simp [delta,show ∀ z b, u i (upd t b z) = u i z from ind]
-  intro r thru eq
-  have flip (l) : delta r l = true := by
-    obtain ⟨K,hK⟩ := thru l
-    have h := changeBit l l
-    simp only [delta,hK,decide_true] at h
-    by_contra! bad
-    have e : r (upd t false (x l)) = r (upd t true (x l)) := by simpa [delta] using bad
-    rw [e] at h
-    simp [t,upd] at h
-  have resp (l) : delta (u i) l = delta r l := by
-    rcases norm_eq_cases eq with h | h
-    · rw [h]
-    simp [delta,h]
-  exact diff ((resp s).trans ((flip s).trans ((flip i).symm.trans (resp i).symm)))
+  exact maxLowResidual_chain_mask_pair hF k P depth u c v link g i hi s (fun e => hs (e ▸ hi))
 
-/-- Filtering a proper parity family preserves the transmitting reader
-and its independent input. No straight-line claim about the filter is needed. -/
+/-- The filter may remove a chain parent for every maximum low index. -/
+theorem maxLowResidual_filter_masked_full {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    (P : Finset (Fin (w+1))) (depth : Fin (w+1) → ℕ)
+    (u : Fin (w+1) → BF (3 * (w+2))) (c : Fin (w+1) → Bool)
+    (v : Fin (w+1) → BF (3 * (w+2)))
+    (link : ∀ i ∈ P, (∃ p, v i = fun z => z p) ∨
+      ∃ j ∈ P, depth j < depth i ∧ v i = u j)
+    (g : ∀ i ∈ P, ∀ z, u i z = xor (xor (c i) (maxLowResidual F k i z)) (v i z))
+    (hw : 2 ≤ w+1) {T : Finset (BF (3 * (w+2)))} {d : Bool}
+    (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (hm : Mask.Masked (pos k 0) d T) :
+    Mask.Masked (pos k 0) d (T.filter (fun y => norm y ∉ P.image (fun i => norm (u i)))) := by
+  obtain ⟨r,hr,op,b,hb,ib,eq,nt,dep,thru,last⟩ := hm
+  have all (i) : Mask.Thru (pos k 0) r (maxLowResidual F k i) := by
+    have ne : ¬Triv (maxLowResidual F k i) := fun t =>
+      (maxLowResidual_zero_classes hF k).1 i (triv_cmp _ (upd_atom (pos k 0) false) t)
+    exact thru _ ((hW i).resolve_left (fun a => ne (atom_triv a))) ne
+  have other (i : Fin (w+1)) : ∃ s, i ≠ s := by
+    let : Nontrivial (Fin (w+1)) := Fin.nontrivial_iff_two_le.mpr hw
+    exact exists_ne i |>.imp fun _ h => Ne.symm h
+  have sep (i) (hi : i ∈ P) := maxLowResidual_chain_mask_pair hF k P depth u c v link g i hi
+    (other i).choose (other i).choose_spec
+  refine ⟨r,Finset.mem_filter.mpr ⟨hr,?_⟩,op,b,hb.imp_right (fun h => Finset.mem_filter.mpr ⟨h,?_⟩),
+    ib,eq,nt,dep,fun f hf => thru f (Finset.mem_filter.mp hf).1,
+    last.imp_left (fun h f hf => h f (Finset.mem_filter.mp hf).1)⟩
+  · intro h
+    obtain ⟨i,hi,e⟩ := Finset.mem_image.mp h
+    exact (sep i hi).2 r all e
+  intro h
+  obtain ⟨i,hi,e⟩ := Finset.mem_image.mp h
+  exact (sep i hi).1 (Mask.indepOf_congr e.symm ib)
+
 theorem maxLowResidual_filter_masked {w : ℕ}
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
@@ -749,20 +809,13 @@ theorem maxLowResidual_filter_masked {w : ℕ}
     (hW : ∀ i, IsWire T (maxLowResidual F k i))
     (hm : Mask.Masked (pos k 0) d T) :
     Mask.Masked (pos k 0) d (T.filter (fun y => norm y ∉ P.image (fun i => norm (u i)))) := by
-  obtain ⟨r,hr,op,b,hb,ib,eq,nt,dep,thru,last⟩ := hm
-  have all (i) : Mask.Thru (pos k 0) r (maxLowResidual F k i) := by
-    have ne : ¬Triv (maxLowResidual F k i) := fun t =>
-      (maxLowResidual_zero_classes hF k).1 i (triv_cmp _ (upd_atom (pos k 0) false) t)
-    exact thru _ ((hW i).resolve_left (fun a => ne (atom_triv a))) ne
-  have sep := maxLowResidual_chain_mask_separation hF k P depth u c v link g s hs
-  refine ⟨r,Finset.mem_filter.mpr ⟨hr,?_⟩,op,b,hb.imp_right (fun h => Finset.mem_filter.mpr ⟨h,?_⟩),
-    ib,eq,nt,dep,fun f hf => thru f (Finset.mem_filter.mp hf).1,
-    last.imp_left (fun h f hf => h f (Finset.mem_filter.mp hf).1)⟩
-  · intro h
-    obtain ⟨i,hi,e⟩ := Finset.mem_image.mp h
-    exact (sep i hi).2 r all e
-  intro h
-  obtain ⟨i,hi,e⟩ := Finset.mem_image.mp h
-  exact (sep i hi).1 (Mask.indepOf_congr e.symm ib)
+  by_cases hw : 2 ≤ w+1
+  · exact maxLowResidual_filter_masked_full hF k P depth u c v link g hw hW hm
+  have empty : P = ∅ := by
+    apply Finset.eq_empty_iff_forall_notMem.mpr
+    intro i hi
+    have eq : i = s := by omega
+    exact hs (eq ▸ hi)
+  simpa [empty] using hm
 
 end SortVsCheck
