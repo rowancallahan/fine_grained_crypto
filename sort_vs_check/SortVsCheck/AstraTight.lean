@@ -293,4 +293,79 @@ theorem maxLowResidual_no_toggle_gate {w : ℕ}
     contradiction
   · rw [e,c1] at high
     contradiction
+/-- A literal input at first occurrence gives parity, except possibly
+when the winner's own low bit being true forces the output true. -/
+theorem maxLowResidual_literal_cases {w : ℕ}
+    {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
+    (hF : IsSort (n := 3) (w := w + 2) F) (k : Fin 3) (l : Fin (w+1))
+    (p : Fin (3 * (w+2))) (v : BF (3 * (w+2))) (op : Bool → Bool → Bool)
+    (fresh : norm v ≠ norm (maxLowResidual F k l))
+    (gate : ∀ z, maxLowResidual F k l z = op (z p) (v z)) :
+    (∃ c : Bool, ∀ x y, op x y = xor c (xor x y)) ∨
+    (p = pos k l.succ ∧ ∀ y, op true y = true) := by
+  let t := pos k (0 : Fin (w+2))
+  let q := pos k l.succ
+  let f := maxLowResidual F k l
+  have both (d : Bool) (hd : d = false ∨ p ≠ q) (b : Bool) : ∃ y, op d y = b := by
+    by_cases ht : d = false ∧ p = t
+    · obtain ⟨rfl,rfl⟩ := ht
+      cases b
+      · have h := maxLow_zero_zero hF k l
+        simp [precomp,gate,upd] at h
+        exact ⟨_,h⟩
+      · have h := maxLow_zero_spike hF k k l l
+        simp only [precomp,decide_true] at h
+        rw [gate] at h
+        simp [t,upd] at h
+        exact ⟨_,h⟩
+    by_cases hp : p = q
+    · have e := hd.resolve_right (not_not.mpr hp)
+      subst d
+      subst p
+      obtain ⟨a,ha⟩ := exists_ne k
+      cases b
+      · have h := maxLow_zero_zero hF k l
+        simp only [precomp,gate] at h
+        simpa [q,upd,pos_eq_iff] using (show ∃ y, op (upd t false (fun _ => false) q) y = false from ⟨_,h⟩)
+      · have h := maxLow_zero_spike hF k a l l
+        simp only [precomp,gate,decide_true] at h
+        change op (upd t false (fun i => decide (i = pos a l.succ)) q) _ = true at h
+        simp [t,q,upd,pos_eq_iff,Ne.symm ha] at h
+        exact ⟨_,h⟩
+    let z := fun i => if i = q then b else d
+    have h := congrFun (maxLowResidual_one_literal hF k l) z
+    simp only [precomp,gate] at h
+    have e : upd t true z p = d := by
+      by_cases he : p = t
+      · cases d <;> simp_all [upd]
+      simp [upd,he,z,hp]
+    rw [show upd (pos k 0) true z p = d from e] at h
+    exact ⟨_,h.trans (by simp [z,q])⟩
+  have col (d : Bool) (hd : d = false ∨ p ≠ q) : op d false ≠ op d true := by
+    obtain ⟨a,ha⟩ := both d hd false
+    obtain ⟨b,hb⟩ := both d hd true
+    cases a <;> cases b <;> grind
+  have c := col false (.inl rfl)
+  by_cases eq : op true false = op true true
+  · have hp : p = q := by_contra fun h => col true (.inr h) eq
+    refine Or.inr ⟨hp,?_⟩
+    have h := congrFun (maxLowResidual_one_literal hF k l) (fun _ => true)
+    simp [precomp,gate,upd] at h
+    intro y
+    generalize v _ = u at h
+    cases y <;> cases u <;> grind
+  left
+  have ne : op false false ≠ op true false := by
+    intro same
+    have e (x y) : op x y = xor (op false false) y := by
+      cases x <;> cases y <;> cases h : op false false <;> grind
+    have he : f = fun z => xor (op false false) (v z) := funext fun z => (gate z).trans (e _ _)
+    apply fresh
+    change norm v = norm f
+    rw [he]
+    cases op false false <;> simp [norm_not]
+  refine ⟨op false false,?_⟩
+  intro x y
+  cases x <;> cases y <;> cases h : op false false <;> grind
+
 end SortVsCheck
