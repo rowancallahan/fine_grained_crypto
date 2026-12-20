@@ -1,0 +1,262 @@
+
+## any-pair tie (2026-12-20)
+
+`SortVsCheck/PairTie.lean`: tying ANY bit pair j (a_j = b_j = 0, or = 1 via the dual family) of a
+two-key sorter of width w+2 leaves the width-(w+1) sorter on the remaining bits. Proved:
+`val_insertNth_le`, `embAt` (insert 0 at position j in both keys; `embAt_zero : embAt w 0 = emb0 (w+1)`),
+`embAt_atom` (so `sl_cmp` applies), `sort2_embAt`, `sort2_embAt_wires`.
+`TwoKeyPairSixFrom1` (open Prop): for w >= 1 some j and some tie remove >= 6 classes.
+`twoKeyPairSix_of_topSix` (j = 0) and `strictSeparation_three_of_pairSix`, no sorry/axiom beyond
+propext, Classical.choice, Quot.sound. So the six-step adversary may choose j depending on the family.
+
+## Tie-back to gate elimination: paper analysis of the sorter (2026-12-20, lead)
+
+Status: worked out by hand; nothing here is formalised except where a Lean name is given. The literature mapping (Blum 1984; Demenkov–Kulikov 2011; Find–Golovnev–Hirsch–Kulikov 2016) is in a separate section, added once the source reading is done.
+
+**The tie as a linear substitution.** The tie a_top = b_top = c is two substitutions:
+- (A) b_top := a_top, the Demenkov–Kulikov kind x_j := x_i ⊕ 0;
+- (B) a_top := c.
+
+The lemma asks 6 classes for the two variables, i.e. 3 per eliminated variable, the same rate as Blum's 3n.
+
+**What (A) kills, in every family:**
+- `min_top = a∧b` and `max_top = a∨b` become the literal a_top. These are 2 classes, and they become trivial, not constant.
+- Every gate that is a function of (a_top, b_top) alone and is zero on the diagonal becomes a constant and dies: `a⊕b`, `a∧¬b`, `¬a∧b`.
+- After (A) no output depends on a_top: with equal tops the order is decided by the lower bits. So a_top is an *irrelevant* variable of the residual. Any gate still depending on it is masking that cancels before the outputs.
+
+**What (B) kills.** Gates that still read a_top must cancel. The masking dichotomy gives at least 1 class, and this is where the proved count of 4 comes from. A masked pair `g1 = a⊕ρ`, `g2 = g1⊕a = ρ` loses only one class under (B), since g1 merges with ρ. That is the "masked" case of `TwoKeySixResidualOpen`.
+
+**Typical circuit.** The top block is AND, OR, e = a⊕b, gt = a∧¬e, and the carry `s = gt ∨ (¬e ∧ s_low)`. The tie kills:
+- AND and OR (2);
+- e and gt (2, they become constants);
+- the carry s, which merges with s_low (1);
+- often one more mux-side gate.
+
+That is 5–6, so the natural circuits do not refute 6. The lemma needs 6 for every family.
+
+**First step where the Demenkov–Kulikov count fails.** In their template, a top gate G = op(x, y) is made constant by the substitution. Every successor of G then has a constant input and dies, which gives the 3rd gate per variable. In the sorter, the gates fed by both top bits that survive in every circuit are the outputs AND and OR. Under the tie they become a *literal*, not a constant. Their successors read a legitimate variable and need not die. The bonus "successors of a constantified gate die" is guaranteed only for diagonal-zero gates (e, gt). A family need not use those as top gates: the masking case of the step-4 proof, where `x⊕ρ` is the first non-symmetric gate, avoids them. That is exactly the residual: |K| = 3 or 4 classes in the top block, with the 5th and 6th kills needing a *merge* of two lower classes rather than a collapse.
+
+**Anti-tie for contrast.** b_top := ¬a_top makes AND/OR constant, so their successors die, and it trivialises every output: the order is decided by a_top. It kills a lot, but the residual contains no sorter, so it cannot drive the induction. This is the sorter's version of the disperser property failing: the function degenerates under the substitution that kills well.
+
+**What gate elimination has that our step lacked: the choice of variable.** Gate elimination picks the substitution from the circuit, for example the inputs of the topologically first gate. Our step always tied the top pair. Tying *any* pair a_j = b_j also self-reduces (section above, `PairTie.lean`), so the adversary may now choose j per family. The weaker open statement is `TwoKeyPairSixFrom1`, with `strictSeparation_three_of_pairSix` proved from it. It is implied by the top-pair lemma (`twoKeyPairSix_of_topSix`), so it is a strictly-no-stronger single atom.
+
+**Proposal: replace `one_lemma : TwoKeyTopSixFrom1` by `one_lemma : TwoKeyPairSixFrom1`.**
+- Kept: `piece_seed14` and three-key separation still follow from it, the seed via the pair version of the seed induction (`sortFamBound_two_of_seed_pair`).
+- Lost: `piece_step` (top pair specifically) would no longer be derived.
+- I have not made the switch in `TheLemma.lean`. It is the coordinator's call, because the machine lead's residual analysis is phrased for the top pair. Since top-six implies pair-six, their residual would still close the weaker lemma.
+
+## Switch: one_lemma is now the any-pair statement (2026-12-20, lead)
+- `TheLemma.lean` now has one sorry, `theorem one_lemma : TwoKeyPairSixFrom1`.
+- **Derived from it:** `twoKey_six_minus_four` (m ≥ 2), `piece_seed14`, `strictSeparation_three_all`.
+- **Explicit hypotheses only:** the top-pair `TwoKeyTopSixFrom1`, which implies `one_lemma` via `twoKeyPairSix_of_topSix`, and the stronger 6m − 2. `piece_step` is removed, since nothing used it.
+- Full `lake build` → "Build completed successfully (5845 jobs)."
+- **Axioms:** `#print axioms strictSeparation_three_all` → [propext, sorryAx, Classical.choice, Quot.sound], and the sorry is `one_lemma`'s. `strictSeparation_three_of_pairSix` → [propext, Classical.choice, Quot.sound].
+- **Sorry warnings:** `Open.lean:17`, `Statements.lean:48, 58, 71`, `TheLemma.lean:26` (`one_lemma`).
+
+## Choosing the pair from the circuit (2026-12-20, lead; hand analysis, not formalised)
+
+**Setting.** Under a full tie a_j = b_j = c both variables of pair j become constants. Three effects:
+- (i) The outputs at position j become the constant c, for every j. At the top, AND(c,c) = OR(c,c) = c; below, min_j = max_j = c whichever key is selected. That is 2 kills, the two output classes, at every position.
+- (ii) Every gate that reads only a_j, b_j becomes a constant, **whatever its type**, AND-type or XOR-type. Fixing both variables is stronger than the Demenkov–Kulikov single substitution.
+- (iii) Bonus: a gate h = op(G, r) with G turned constant becomes r|ρ, ¬r|ρ or a constant, so its class merges into an existing one. That is a kill, unless h was already counted.
+
+All families below are taken cone-minimal (allowed by `kill_mono`), so every non-output gate has a successor.
+
+**Choice A: the pair of the topologically first gate G = op(x, y)**, with x and y inputs.
+- **A1. x, y are the same pair (a_j, b_j).** Tie j. G becomes constant by (ii).
+  - j ≠ top: G is not an output, since outputs at j ≠ top depend on more bits. So G has a successor h, which merges by (iii).
+  - Kills: min_j, max_j, G, h, i.e. 4, provided h is neither min_j nor max_j. h = op(G, r) can be an output only if r already carries the select. That subcase needs its own count.
+  - j = top: G is AND or OR or a diagonal-zero gate. AND and OR may be sinks, so no bonus. This is the old top-pair difficulty.
+- **A2. x, y come from different pairs, and G is AND-type** ((x⊕α)∧(y⊕β)⊕γ). Tie the pair containing x with c = α. G becomes constant, and its successor merges, the Demenkov–Kulikov bonus. Kills: the 2 outputs at that position, G, and its successor. That is 4, with the same distinctness caveat.
+- **A3. x, y come from different pairs, and G is XOR-type** (x⊕y⊕γ). Fixing x turns G into the literal ±y, which is trivial, so G dies. Its successors read a variable and need not die. **This is the first failing step.**
+  - Demenkov–Kulikov close this case with y := x ⊕ c across the two variables. Here that is a substitution across *different* pairs, so it does not leave a sorter.
+  - The same masking obstruction as O2 reappears: XOR gates across pairs as first gates.
+
+**Kills still needed after A1 or A2.** Each gives about 4 guaranteed kills. Two more must come from the comparison chain: the select s, which depends on pair j, merges with the select of the remaining bits. This is the same merge that the top-pair residual needs, so choosing j by the first gate moves the difficulty to the merge but does not remove it.
+
+**Choice B: the lowest pair.**
+- Every output at positions above j depends on the low pair through the select s, so the low pair has no special independence. Its only special feature is that the select depends on it weakly: it matters only when all higher bits tie.
+- After the tie, the low comparison stage, i.e. gates whose only bit-j-related role is the last carry, should collapse. But a circuit may compute the carry from the top down, in which case the low pair enters last and the stage can be a single merge.
+- No general count beyond (i) + (ii) was found.
+
+**Choice C: a middle pair.** The machine lead's data says the middle tie kills exactly 7 in all 1915 optimal 3-bit families. I have not checked this data. It is untrusted until I have reproduced it.
+- If it holds, then at width 3 the middle pair has slack 1 over the required 6. A middle pair sits between the two places where the select's dependence on it is structurally forced, from above and from below.
+- A natural sub-atom: **`TwoKeyMidSixFrom1`**, the same as `TwoKeyPairSixFrom1` with j fixed to a middle index. It implies `one_lemma` directly, since j is chosen. It is not stated in Lean, because for even widths "middle" needs a convention, and the evidence exists only at width 3 for optimal (not all) families.
+
+**Which choice gives the Demenkov–Kulikov bonus in every family?** None, in general.
+- By choice A, some pair has a both-fed gate that becomes constant, unless every topologically first gate is XOR-type across pairs (A3).
+- In A3 every tie turns the first gates into literals.
+- The precise remaining atom for the "first gate" strategy: families whose topologically first gates are all of the form x⊕y with x and y in different pairs. For these the tie gives (i) plus literal collapses only, and the 6 must come from merges.
+
+## The XOR-reader case (2026-12-20, lead; hand analysis, not formalised)
+
+**Setting.**
+- Fix a pair j, interior or not.
+- A *reader* of a variable x is a gate with x as a direct input.
+- **XOR case:** every reader of a_j and of b_j is XOR-type, and no gate reads both a_j and b_j. A gate reading both would be a function of the pair alone, so it would become constant under the full tie and give a cascade.
+- R = set of classes of readers.
+- The full tie is a_j = b_j = c.
+
+**Lemma 1 (proved by hand). kill ≥ |R| + 2.**
+- *Readers die.* A reader g = x ⊕ h, with x ∈ {a_j, b_j}, becomes h|ρ ⊕ c. Its class merges with the image of its own input h, or becomes trivial if h is a literal. Reader classes are distinct from their inputs' classes, because g ⊕ h = x.
+- *Outputs die.* The outputs min_j and max_j become the constant c.
+- *They are not readers.* On the sub-cube where every higher pair is tied and the lower bits of a and b are equal, min_j = a_j∧b_j and max_j = a_j∨b_j. So min_j ⊕ a_j = a_j∧¬b_j still depends on a_j. An output at j is therefore never an XOR reader of a_j (likewise b_j).
+- *Counting.* Each class of R ∪ {min_j, max_j} becomes trivial or merges with an earlier class, namely an input of the gate. The merge graph is acyclic, so the chains end outside the set or at a trivial function. This is the `drop_set` pattern in `TwoKey.lean`. Hence kill ≥ |R ∪ O| = |R| + 2.
+
+**In the XOR case |R| ≥ 2, so kill ≥ 4. That is no better than the proved `step4`.** The readers bound cannot do better, by this example:
+- **The masked pair input.** Read b_j once as k = b_j ⊕ m and a_j once as g = a_j ⊕ k = a_j ⊕ b_j ⊕ m, where m is a function of the other bits.
+- **It suffices for the outputs.** For fixed other bits, (g, k) is an invertible affine image of (a_j, b_j). For example a∧b = b ∧ ¬(a⊕b) = (k⊕m) ∧ ¬(g⊕m). So every pair-dependent output can be computed from g and k alone.
+- **Under the tie** g becomes m and k becomes m⊕c: 2 reader kills. With the outputs that is 4, and nothing in the readers argument forces more.
+
+**Where kills 5 and 6 must come from in the XOR case.** Every pair-dependent function now enters only through the masked signals g, k. To produce the pair's non-affine behaviour (min_j = a∧b on the tied sub-cube), some AND-type gate G must receive two inputs that each depend on the pair. On the sub-cube they are affine in (a_j, b_j): two distinct forms among a, b, a⊕b, each plus a mask.
+- Under the tie, G's inputs become mask functions of the other bits. G survives as a gate on the masks, so it is not forced degenerate.
+- What *is* forced is that the residual must still compute the width-(w+1) sorter. The masks m must be cancelled before the outputs at other positions, which are mask-free.
+- So the remaining count is the masking obstruction O2 again: one class per cancellation, as in `Mask.masking_dichotomy`, and only 1 is proved.
+
+**Named open statement (prose form; a Lean form needs reader/wiring data that `SL` families do not carry, so it is stated on circuits):**
+> **XorPairSix.** Let C be a cone-minimal B2 circuit computing the width-(w+2) two-key sorter, w ≥ 1, and let j be a pair whose readers are all XOR-type with no gate reading both bits. Then the full tie at j, for some c, removes at least 6 classes.
+
+Together with the AND-reader case this is `one_lemma` for that j. The AND-reader case is easier: the analogue with a reader that becomes *constant* gives a cascade, as in the machine lead's data.
+
+**Is the XOR case easier?** **No, it is harder.**
+- In the XOR case the guaranteed count is 2 (outputs) + |R| ≥ 4, with no cascade, since an XOR with a constant input is a copy, not a constant.
+- In the AND case, choosing c at the controlling value of an AND-type reader makes it constant. Then its successors degenerate as well, so the same accounting gives at least 2 + 1 (the reader) + 1 (its successor) + 1 (a reader of the other bit) = 5, modulo the distinctness caveat that the successor is not an output.
+- This matches the machine lead's observations: the cascade comes almost entirely from successors of gates that became constant, and "tie the pair of the first gate" fails exactly when the first gates are XORs (5 kills in 29 families).
+
+**The atom, isolated further.** In the XOR case all the pair's information passes through masked affine signals. The 5th and 6th kills must come from cancelling those masks, a merge, not a collapse. So the smallest open piece is:
+> **Mask cancellation costs two.** In a sorter circuit where pair j enters only through masked XOR readers, the masks are cancelled in at least two distinct classes that merge under the tie.
+
+This is the same O2 (XOR masking) obstruction already logged in OBSTACLES.md, now localised to one bit pair.
+
+## Testing the atom on the smallest model, and an amortised potential (2026-12-20, lead; hand analysis)
+
+### (2) The tiny model: the atom is false as stated
+**Model.**
+- Inputs a, b, z; mask m = z.
+- a and b are read only by k = b ⊕ z and g = a ⊕ k = a ⊕ b ⊕ z.
+- Required outputs: min = a∧b, max = a∨b and F = z.
+
+**Exact class count, by hand; no search needed:**
+- **Lower bound.** k, g, min and max are forced members and pairwise distinct non-trivial classes, so N ≥ 4.
+- **Upper bound.** {k, g, u = k⊕z, v = g⊕k, u∧v, u∨v} computes everything. Here u = b and v = a are *literals*, so they are trivial and N does not count them. So N = 4.
+- **Under the tie a = b = c:**
+  - k and g become z⊕c and z, both trivial;
+  - min and max become c.
+  - So kill = 4 = 2 readers + 2 outputs. There are **no extra merging classes**: the mask is cancelled by gates that compute literals, which cost gates but no classes.
+- **With a non-trivial mask** (m = z1∧z2, F = m): N = 5 and kill = 4 again. k and g merge into m, and the outputs become constant. The unmasking gates are again literals.
+- **Verdict.** "Mask cancellation costs two classes" is **false** for the bare function. Cancelling a mask back to a literal is free in N. Any proof needs the sorter's extra structure. In a sorter the readers' other inputs and the unmasked signals feed the comparison chain of the *other* bits, so the masked signals cannot simply be undone to literals at no cost. That is what has to be used.
+
+**Consequence for N.**
+- Compare with the unmasked circuit {a∧b, a∨b}: N = 2, kill 2.
+- The masked circuit has N larger by 2 (the readers), or by 3 if m exists only as a mask, and its kill is larger by exactly 2.
+- So masking does not lower the kill *relative to N*. It adds the same amount to both. This is the case for amortising rather than demanding 6 per step.
+
+### (1) Amortised potential
+- **Definitions.** Call pair j **masked** in a circuit if every reader of a_j, b_j is XOR-type and no gate reads both (the XOR case). Let M(S) be the number of masked pairs, and Ψ(S) = N(S) − 2·M(S).
+- **Claim needed (one inequality per step):** for every cone-minimal sorter circuit S of width ≥ 3 there is a pair j and a tie with
+  `kill_j(S) ≥ 6 + 2·(M(S|j) − M(S))`,
+  i.e. Ψ drops by at least 6.
+- **Base:** Ψ ≥ 8 at width 2, i.e. N ≥ 8 + 2·M for 2-bit sorter circuits.
+- **Conclusion:** then N ≥ Ψ ≥ 8 + 6(m−2) = 6m − 4, which is all `one_lemma` is used for.
+- **What the inequality asks in each case:**
+  - **Masked pair j tied, other pairs' status unchanged:** M drops by 1, so the requirement is kill ≥ 4. This is **already given** by Lemma 1 (kill ≥ |R| + 2 with |R| ≥ 2). The XOR case is absorbed.
+  - **Unmasked pair j tied, statuses unchanged:** kill ≥ 6 is needed. This is the AND-reader (cascade) case, where the hand count gives about 5 and the machine data shows 6–7.
+  - **A tie must not create masked pairs**, or each created one must be paid for with 2 extra kills.
+- **Remaining open pieces under this potential:**
+  - (P1) the AND-reader tie kills ≥ 6;
+  - (P2) ties never increase M, or pay for it;
+  - (P3) the width-2 base N ≥ 8 + 2M.
+  - (P3) is a finite statement about 4-input circuits up to cone-minimality. The proved 8 covers M = 0.
+- **Why this is not formalised.** The potential needs wiring (which gates read a_j). `SL` families in the Lean development are sets of functions without wiring, so a Lean statement needs a circuit-level layer first.
+
+**Recommendation:** pursue (1). The tiny model shows the per-step atom is false for the bare function, and that masking adds to N and to the kill in equal amounts. Amortisation converts the XOR case into a solved case (kill ≥ 4 suffices) and leaves the cascade case (P1), which the data supports.
+
+## Correction to the amortised section, and the measure that works (2026-12-20, lead)
+
+**Sign error in my previous section.** With Ψ = N − 2M, the requirement "Ψ drops by ≥ 6" for tying a masked pair j is
+kill − 2 ≥ 6, i.e. **kill ≥ 8**, not ≥ 4. So the potential N − 2M does not absorb the XOR case. It *raises* the bar for masked pairs.
+- This matches the tiny model: masking adds 2 to N and 2 to the kill.
+- A potential N + C with credit C ≥ 0 does not help either: the final bound becomes N ≥ 6m − 4 − C.
+- **Conclusion:** amortising by pair type does not lower what one tie must deliver. Withdrawn. P1, P2 and P3 as stated there are void.
+
+**The coordinator's objection also holds.** In all 1915 optimal width-3 families AND(a0,b0) and OR(a0,b0) read the top pair directly, so M = 0 and the hard families are not "masked" at all.
+
+### The fragment, counted exactly
+Fragment: g0 = AND(a0,b0), g8 = OR(a0,b0), g6 = a0⊕g4, g7 = b0⊕g4, g9 = AND(g6,g7), g10 = b0⊕g9, with g4 independent of the top pair. Under a0 = b0 = c:
+- **Constant input (readers of the tied variables):**
+  - g0 and g8 become c;
+  - g6 and g7 become g4⊕c;
+  - g10 becomes c⊕g9|ρ = g4.
+  - That is 5 gates.
+- **Equal inputs:** g9 = AND(g6, g7) becomes AND(g4⊕c, g4⊕c) = g4⊕c. That is 1 gate.
+- In total 6 gates become *locally degenerate*: one input is constant, or the two inputs become equal or complementary. Each merges into an earlier class or becomes trivial. So kill ≥ 6 by the `drop_set` pattern (acyclic merges), with no cascade argument needed.
+
+### Measure
+For a circuit C, a pair j and a tie value c, let **D_j(c)** be the number of gates g of C such that after a_j = b_j = c:
+- one input of g is a constant (this covers every direct reader of a_j or b_j), or
+- the two inputs of g compute equal or complementary functions of the remaining inputs.
+
+**Lemma D (provable by the `drop_set` pattern).** If the gates of C compute pairwise distinct classes (true in cone-minimal optimal circuits), then kill_j(c) ≥ D_j(c). Each such gate becomes trivial or equal, up to complement, to its other input or to its twin input, which is earlier, so the merges are acyclic.
+
+This includes everything provable so far:
+- readers (Lemma 1);
+- constant successors (the cascade): a successor of a gate that became constant has a constant input;
+- twin consumers like g9.
+
+**The atom, restated syntactically:**
+> **DegSix.** Every cone-minimal B2 circuit computing the two-key sorter of width ≥ 3, with gates in distinct classes, has a pair j and a value c with D_j(c) ≥ 6.
+
+DegSix together with Lemma D implies `one_lemma` for such circuits, and the per-step inequality is just D_j(c) ≥ 6. There is no potential, no base condition and no P2. (`one_lemma` is about all families. `kill_mono` and the cone reduction take it to cone-minimal ones, but distinct classes needs the circuit to be the family's own gate list. That bridge is not formalised.)
+
+**Exact test for the machine lead, on the 1915 families:** for each j ∈ {0, 1, 2} and c ∈ {0, 1}, compute the restricted truth table of every gate under a_j = b_j = c. Count the gates whose input is a constant, or whose two inputs are equal or complementary. Report min over families of max over (j, c) of D_j(c), and for each j the distribution of max_c D_j(c).
+- **Prediction from the data so far:** top 6 (5 + twin in the 134 hard families), middle 7, bottom 5 or 6.
+- **Where DegSix could fail:** a family in which every (j, c) has D ≤ 5 while kill ≥ 6. That would mean the 6th kill is a non-local merge, i.e. a gate becomes equal to a non-input earlier gate. That case is then the true atom.
+
+## Literature: gate elimination and the XOR-reader obstacle (2026-12-20, lead)
+
+**Caveat.** The paper tools needed permission that nobody could grant, so I read no source in this session. Everything below is **from memory, unverified**. Treat each attribution as a pointer to check, not a citation.
+
+- **N. Blum, "A Boolean function requiring 3n network size", TCS 28 (1984).** *(memory, unverified)*
+  - Bound: about 3n for an explicit function built from an address and selection structure on top of parity-like parts, in B2, by gate elimination with constant substitutions.
+  - Step: pick a variable at a topologically first gate and show 3 gates die. When the natural variable feeds only XOR-type gates, so that a constant creates no cascade, the proof uses the function's property to substitute a *different* variable or a pair. Roughly: the function keeps depending on suitable pairs after any few substitutions.
+  - **Same obstacle, resolved by choosing the variable.** That freedom is what `PairTie.lean` now gives us, but only within same-pair ties.
+- **E. Demenkov, A. Kulikov, "An elementary proof of a 3n − o(n) lower bound on the circuit complexity of affine dispersers", MFCS 2011.** *(memory, unverified)*
+  - Function: an affine disperser, i.e. non-constant on every affine subspace of large enough dimension.
+  - Substitutions: **affine**. If a gate computes an affine function, it can be set to a constant by an affine substitution. That kills the gate and every successor, because the successors get a constant input.
+  - An XOR-type top gate x ⊕ y is handled by x := y ⊕ c. In general, the affine function computed by an XOR-chain gate is substituted.
+  - **Same obstacle, resolved by affine substitutions.** These preserve the function class: an affine disperser restricted to an affine subspace is still a disperser of slightly smaller dimension.
+- **M. Find, A. Golovnev, E. Hirsch, A. Kulikov, "A better-than-3n lower bound for the circuit complexity of an explicit function", FOCS 2016.** *(memory, unverified)*
+  - Bound: (3 + 1/86)n for dispersers for quadratic varieties.
+  - Method: a weighted measure (gates plus weighted variables) and quadratic substitutions. Cyclic circuits serve as an intermediate object, so substitutions can be made without breaking the induction.
+  - **Same obstacle.** The degenerate XOR configurations that stop the affine argument at 3n are handled by quadratic substitutions, again preserved by the function class.
+
+**What this means for us.** All three meet "a substituted variable feeds only XOR-type gates, so there is no cascade". All three resolve it with a substitution chosen from the circuit that **stays inside the function class**: a different variable, an affine form, a quadratic form. For the sorter, the only substitutions known to stay inside the class are same-pair ties (any j). A cross-pair substitution such as y := x ⊕ c makes a gate x ⊕ y constant but does not leave a sorter. So the precise gap is that **the sorter class is not closed under affine substitutions**.
+
+Two ways out, both open:
+- **(a) Enlarge the class.** Use a class of functions that contains the sorter and is closed under the substitutions needed, for example "contains a sorter of width w − 1 after a restriction of bounded size". Then show the class still has the 6-per-pair property.
+- **(b) Use the sorter's semantics.** Show that an XOR-only reader structure forces extra degenerate gates (next section).
+
+## Semantic argument for the 5th and 6th gate (2026-12-20, lead; hand analysis)
+
+**Which pair, and why the top one.** Only the top pair has *routing*. Fix t := 0, where t is the top variable read by the first non-symmetric gate (as in `step4_split`); call the other top variable t'. Then in U = S|_{t=0}:
+- **t' = 1:** the order is decided at the top, so every low output becomes a literal: min_i = a_i and max_i = b_i, or the swap.
+- **t' = 0:** the tie case; the low outputs form the sorter of the remaining bits.
+
+So all 2(m−1) low outputs are muxes selected by t'. The bottom pair has no lower outputs to route, and a middle pair routes only the outputs below it, and only when the pairs above tie. So the top pair gives the strongest semantic leverage, and the proved 3 (AND, OR, first non-symmetric gate g) already uses it.
+
+**Count.** Let R' be the set of classes in U that read t' directly. Every such gate gets a constant input under t' := 0 and collapses. So
+`kill_top ≥ 3 + |R'|` (by `step4_split` and the `drop_set` pattern; this is the proved 4 when |R'| ≥ 1).
+- **|R'| ≥ 3:** kill ≥ 6. Done.
+- **A reader r ∈ R' is AND-type with controlling value 0 at t'** (tie value 0; use the dual family for 1): r becomes constant, and every successor of r gets a constant input and collapses. Since r is not an output, it has a successor s ∉ R' ∪ {AND, OR, g}. Then kill ≥ 3 + |R'| + 1, so 5 at |R'| = 1. The *distinctness* of s from the already-counted gates is the caveat. s could be g only if g reads r, but g precedes every gate of U that depends on t' only when g does not depend on t'. This needs checking case by case.
+- **|R'| = 1 and the reader is XOR-type**, r = t' ⊕ h: kill ≥ 4 only. Semantically this case is *always possible*. For any F(t', rest), put Φ(u, rest) := F(u ⊕ h(rest), rest). Then F = Φ(t' ⊕ h, rest), so the low outputs can be computed from r alone. The circuit for Φ must then undo the mask h inside every low mux. But undoing a mask can be free in N: the tiny model shows unmasking gates may compute literals.
+
+**First sub-claim I cannot prove** (stated on circuits, since `SL` families carry no wiring):
+> **MaskedTopReader.** In a cone-minimal sorter circuit of width ≥ 3, with t, U and t' as above, if t' has exactly one reader in U and it is XOR-type, r = t' ⊕ h, then at least two further gates of U become degenerate under t' := 0, i.e. get a constant input or equal or complementary inputs.
+
+The semantic reason to believe it:
+- When t' = 1 every low output is a literal, so each of the 2(m−1) low muxes must turn r back into "t' = 1 ⇒ pass a_i or b_i".
+- After the tie, the gates that do this have an input that has become h. They degenerate exactly when h meets h again, the twin pattern of the 134-family fragment.
+
+What is missing is a proof that two distinct such meetings are forced, rather than one shared one.
+
+**Lean.** Nothing new formalised in this round. Both the reader count and MaskedTopReader need gate wiring, and the Lean families (`SL`, `N`) do not carry it. The next Lean step would be a circuit-level layer: a gate list with inputs, its family, and "reader of x" or "locally degenerate under ρ", with Lemma D (`kill ≥ D`) as its first theorem. That is a substantial addition, so I am flagging it rather than starting it unasked.

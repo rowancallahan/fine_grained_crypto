@@ -57,3 +57,419 @@ The exhaustive 9-gate SORT(2,2) enumeration did not finish in about 50 min and w
 ## Where it stops
 - The statement to prove is "the top tie of a two-key sorter family at width ≥ 3 kills ≥ 6". This is chain additivity for the 6-gate top block. The proved count is 4.
 - Even with it, a seed of N(3) ≥ 16 is required. That needs SAT for SORT(2,3) at 15 gates, which timed out in the repo's run.
+
+---
+
+## Follow-up: formal pieces and the case split (Lean: `TwoKeyTopSix.lean` (renamed on main), `TwoKeyTopPieces.lean`)
+
+Build: `lake build SortVsCheck.TwoKeyTopPieces` → `Build completed successfully (5498 jobs).` Axioms: standard only.
+
+### Statements
+- `TwoKeyTopSix` (width w+2 ≥ 4): the tie at 0 (`emb0`) or the tie at 1 (the 0-tie of the dual family) kills ≥ 6.
+- `TwoKeySeed16 := SortFamBound 2 3 16`.
+- `sortFamBound_two_six : TwoKeyTopSix → TwoKeySeed16 → ∀ m ≥ 3, SortFamBound 2 m (6m − 2)`, composed into
+  `strictSeparation_three_of_twoKeyTopSix`. Main turned these into `TheLemma.lean` (`piece_step`, `piece_seed`).
+
+### Piece S split (all proved except the named residuals)
+- `tieKill_of_K`: the 0-tie kills ≥ |K| + 1. K = the first non-symmetric gate g plus every class that is a function of the two top bits alone.
+  The proof is `lemma_K` (fixing g's top variable kills K) plus `Mask.drop_one` on the other top bit.
+- `tieKill_of_K_unmasked`: ≥ |K| + 2 if the family after `t := 0` is not `Mask.Masked` at the other top bit (`masking_dichotomy`).
+- Since |K| ≥ 3 (`three_le_card_KSet`): six is **proved** for |K| ≥ 5, and for |K| = 4 unmasked. Five is proved for |K| ≥ 4, and for |K| = 3 unmasked.
+- **S1** `TwoKeyTopFive` ⟸ `TwoKeyThinMaskedOpen` (`twoKeyTopFive_of_thinMasked`; existing open Prop: |K| = 3 and masked).
+- **S** `TwoKeyTopSix` ⟸ `TwoKeySixResidualOpen` (`twoKeyTopSix_of_residual`). The residual is: |K| = 3 (masked or not), or |K| = 4 and masked.
+- **S2** (the sixth, given the fifth) = the gap between these two residuals:
+  - |K| = 3 unmasked (5 proved, 6 open);
+  - |K| = 4 masked (5 proved, 6 open);
+  - |K| = 3 masked (both open).
+
+### Where real circuits sit (1915 optimal 17-gate SORT(2,3) families, first non-symmetric gate in stored order)
+| \|K\| | best top-tie kill 6 | kill 7 |
+|---|---|---|
+| 3 | 723 | 112 |
+| 4 | 939 | 141 |
+| ≥ 5 | 0 | 0 |
+
+So the proved cases for six (|K| ≥ 5) **never occur** in optimal circuits. Six always comes from more than K.
+What dies under the best top tie:
+- 2–4 classes that are functions of the two top bits alone;
+- 0–3 other classes that become literals or constants;
+- 1–5 merges between distinct classes.
+
+Smallest named open Props (in order of difficulty):
+1. `TwoKeyThinMaskedOpen` (S1). Notes §6–8: the doubly masked thin top. The fifth kill must be a reader collapse or a merge (H2 in notes §7.1).
+2. `TwoKeySixResidualOpen` (S). It includes the |K| = 4 masked and |K| = 3 unmasked cases. In 1423 of the 1915 optimal families (74 %), at least 3 of the top-tie kills are merges of two distinct classes, not deaths
+   (`twokey6/why.py`: (kill, top-only, other-trivial, merges) rows).
+   **This merge is the first case that resists**: nothing in the K / masking calculus forces two distinct non-top classes to merge.
+
+### Piece seed (N(3) ≥ 16)
+- No proved step reaches it. Lean has N(2) ≥ 8 and a 4-step, which gives 12.
+- Solver facts:
+  - (a) SORT(2,2) up to complement: 8 gates UNSAT (51 s), so N(2) = 9. Not in Lean.
+  - (b) In all 1915 optimal SORT(2,3) families, the **middle tie** (a₁ = b₁ = c, either c) kills exactly 7. In 253 of them the top tie also kills 7.
+- So "some tie at width 3 kills ≥ 7" plus N(2) ≥ 9 would give 16. That is two finite facts, both currently solver-only.
+- The width-2 residual is not degenerate (4 variables), so the 7 is not forced by counting.
+- SAT adversary for "every tie at every level kills ≤ 6" at 17 and 18 gates: running at the time of writing (see the next line).
+
+### Update: seed-free target (`TwoKeyTopSixFrom1`, widths w+2 ≥ 3)
+- Both pieces are restated for `1 ≤ w`. `TwoKeyTopFive` and `TwoKeySixResidualOpen` now range over w+2 ≥ 3; the proofs did not use w ≥ 2.
+- New: `twoKeyTopSixFrom1_of_residual : TwoKeySixResidualOpen → TwoKeyTopSixFrom1` and
+  `strictSeparation_three_of_sixResidual` (`TwoKeyTopPiecesFrom1.lean`). Standard axioms.
+- Full `lake build` → `Build completed successfully (5841 jobs).` The only sorries in the tree are main's `TheLemma.lean` pieces.
+- Data for the new width 3 → 2 case: in the 1915 optimal SORT(2,3) families the best top tie kills ≥ 6, and |K| ∈ {3, 4}. So all of them fall in the residual Prop.
+
+---
+
+## Forced merges: pattern table (absorbing gates)
+
+Script: `twokey6/absorb.py`. Data: 1915 optimal 17-gate SORT(2,3) circuits, best top tie.
+- An **absorbing gate** is a gate f whose tie-restriction equals the restriction of one of its own inputs, where that input is a different class.
+  So f merges with its own input.
+- Kill = top-only deaths + classes whose restriction becomes trivial + merges.
+
+| kill | top-only | become trivial | merges | absorbing | absorbing with top-independent input | families |
+|---|---|---|---|---|---|---|
+| 6 | 2 | 0 | 4 | 4 | 2 | 120 |
+| 6 | 2 | 1 | 3 | 3 | 1 / 2 / 3 | 266 / 129 / 23 |
+| 6 | 2 | 2 | 2 | 2 | 0 / 1 / 2 | 27 / 106 / 26 |
+| 6 | 2 | 3 | 1 | 1 | 1 | 26 |
+| 6 | 3 | 0 | 3 | 3 | 1 | 635 |
+| 6 | 3 | 1 | 2 | 2 | 0 / 2 | 133 / 54 |
+| 6 | 4 | 0 | 2 | 2 | 1 | 117 |
+| 7 | 2 | 0 | 5 | 4 | 2 | 12 |
+| 7 | 2 | 1 | 4 | 3 | 1 / 2 / 3 | 55 / 19 / 4 |
+| 7 | 2 | 2 | 3 | 2 | 1 / 2 | 15 / 4 |
+| 7 | 2 | 3 | 2 | 1 | 1 | 3 |
+| 7 | 3 | 0 | 4 | 3 | 1 | 110 |
+| 7 | 3 | 1 | 3 | 2 | 2 | 8 |
+| 7 | 4 | 0 | 3 | 2 | 1 | 23 |
+
+Pattern:
+- **Every merge in a kill-6 family is an absorbing gate** (merges = absorbing in all 1662 kill-6 families).
+- In kill-7 families exactly one merge is not absorbing.
+- So "deaths (top-only + trivial) + absorbing gates ≥ 6" is the invariant behind the six on this data. It holds with equality whenever the kill is 6.
+- The absorbing input need not be top-independent: 160 families have absorbing gates all of whose absorbed inputs depend on the tops. So the formal version (ii) in the brief (one input independent of the tops) is **too narrow**.
+- **The suggested count "≥ 2 absorbing gates outside K when |K| = 3" is false on data**: 29 families with |K| = 3 have exactly 1 absorbing gate (26 with merges 1, 3 with merges 2).
+  They make up the six through 3 classes whose restriction becomes trivial. Only the sum is stable, not the absorbing count.
+  By |K| (merges, absorbing): |K| = 3: (1,1) 26, (2,1) 3, (2,2) 159, (3,2) 19, (3,3) 418, (4,3) 78, (4,4) 120, (5,4) 12; |K| = 4: (2,2) 304, (3,2) 31, (3,3) 635, (4,3) 110.
+
+### Lean status
+- Not attempted beyond the pieces above.
+- "Absorbing" is a property of a gate and its inputs, i.e. of an SL derivation, not of the family `Finset`. The existing class calculus (`drop_set`) sees only families, where "merges with its own input" is just "merges".
+- A faithful Prop needs a derivation-level count: for any SL derivation of S, deaths + absorbing gates under the 0-tie or 1-tie is ≥ 6.
+  Converting it back to N uses `drop_set` with chains of absorbing gates rooted at a non-absorbing class. That is routine, but the count itself is the open content, the same as `TwoKeySixResidualOpen`.
+- First case that resists, sharpened: in |K| = 3 families the six is 2 top-only + t trivial + (4 − t) absorbing, with t ∈ {0, …, 3}.
+  A proof has to trade "restriction becomes trivial" against "absorbed by own input" for the low-output control gates. No current lemma distinguishes these.
+
+---
+
+## The atom at derivation level: degenerate gates (Lean `TwoKeyDegenerate.lean`)
+
+Full `lake build` → `Build completed successfully (5843 jobs).` Standard axioms only.
+
+### Lean
+- `Degen e g U V i`: in a normalised derivation `Theta.Der S k g op U V`, gate i's restriction under e is trivial, or equals up to complement the restriction of one of its inputs U i, V i.
+- `degenerate_drop`: any set I of degenerate gates gives `N (S.image (precomp e)) + |I| ≤ N S`.
+  The proof follows absorbed-input chains down to a trivial wire or a non-degenerate gate, then applies `drop_set`.
+- `degen_of_const_input`, `degen_of_top_reader`: a gate with an input made constant is degenerate. In particular **every gate reading a top bit directly** is degenerate under the 0-tie.
+- `TwoKeyTieSixDegenerate` (OPEN):
+  - for every derivation of a two-key sorter family of width w+2 ≥ 3, six gates are degenerate under the 0-tie,
+  - or six gates of every derivation of the dual family are degenerate under its 0-tie.
+- `twoKeyTopSixFrom1_of_degenerate : TwoKeyTieSixDegenerate → TwoKeyTopSixFrom1` and `strictSeparation_three_of_degenerate`.
+
+### Case table by fan-out of x = a_top, y = b_top (1915 optimal SORT(2,3) circuits, best tie; `twokey6/fanout.py`)
+
+Columns:
+- **pattern**: (gates reading both x and y ; gates reading x only ; gates reading y only).
+- r: direct readers, all degenerate (proved).
+- **cascade**: degenerate gates that do not read a top bit.
+
+| pattern | r | degenerate (best tie) | cascade | families |
+|---|---|---|---|---|
+| (2,0,1), (2,1,0) | 3 | 6 | 3 | 396 + 172 |
+| (1,0,2), (1,1,1), (1,2,0) | 3 | 6 | 3 | 14 + 23 + 10 |
+| (2,0,2), (2,1,1), (2,2,0) | 4 | 6 | 2 | 37 + 273 + 60 |
+| (3,0,1), (3,1,0), (4,0,0) | 4 | 6 | 2 | 160 + 145 + 37 |
+| (1,0,3), (1,1,2), (1,2,1), (1,3,0) | 4 | 6 | 2 | 10 + 45 + 42 + 28 |
+| (2,0,3), (2,1,2), (2,2,1), (2,3,0) | 5 | 6 | 1 | 7 + 139 + 137 + 15 |
+| (3,0,2), (3,1,1), (3,2,0) | 5 | 6 | 1 | 34 + 51 + 28 |
+| (1,1,3), (1,2,2), (1,3,1), (1,4,0) | 5 | 6 | 1 | 4 + 20 + 20 + 8 |
+
+Findings:
+- **Degenerate count under the best tie is exactly 6 in all 1915 families**, including the 253 whose class kill is 7.
+  Their 7th class kill is a non-absorbing merge, which is not a degenerate gate.
+- So `TwoKeyTieSixDegenerate` holds on all data, and it is tight.
+- Direct readers give r ∈ {3, 4, 5}. Every pattern needs a **cascade of 6 − r** degenerate gates that do not read x or y.
+
+### The atom (surviving bad patterns)
+- No fan-out pattern reaches 6 from direct readers alone. All patterns survive the "direct readers" count.
+- The hardest and most common is **r = 3**: (2,0,1) / (2,1,0), and (1,·,·) with three readers. That is 615 of 1915 families.
+  - x and y are read by AND/OR-type gates plus one more reader.
+  - Six then needs **three cascade degenerations**: gates whose input became constant, gates whose two inputs merged, or absorbing gates.
+- Classical gate elimination guarantees about one cascade step per eliminated reader. The atom is:
+  **cascade ≥ 6 − r, where r = number of gates reading a top bit directly.**
+- Out-degree of a top bit can be 1 on data. In patterns (1,0,2) and (1,0,3) (24 families), x is read by a single gate, which also reads y.
+  So the classical "each variable has out-degree ≥ 2" move is not available, and the cascade must come from the circuit below the readers.
+
+---
+
+## Every level, and what the cascade is made of
+
+Scripts: `twokey6/levels.py`, `twokey6/cascade.py`. Data: the same 1915 optimal SORT(2,3) circuits.
+
+### Per level (tie a_j = b_j = c, best c)
+| level j | degenerate gates under the best tie |
+|---|---|
+| top (0) | **6 in all 1915** |
+| middle (1) | **7 in all 1915** |
+| bottom (2) | 5 or 6 |
+
+- The max over levels is 7 in all 1915.
+- Level-choice rules:
+  - "top": always 6.
+  - "middle": always 7.
+  - "max fan-out": 6 or 7.
+  - "first read in topological order": 5 in 29 families. **This rule fails.**
+- Some level has r_j ≥ 4 direct readers in 1850 of 1915 families.
+- So at width 3, the interior pair is the strong one (7 = slope 7). Interior ties are what `TwoKeyPairSixFrom1` can exploit.
+
+### What the cascade is (best tie)
+| level | composition of the degenerate gates | families |
+|---|---|---|
+| top | 4 direct + 2 input-constant | 798 |
+| top | 3 direct + 3 input-constant | 545 |
+| top | 5 direct + 1 input-constant | 401 |
+| top | 3 direct + 2 input-constant + 1 inputs-merged | 70 |
+| top | 5 direct + 1 inputs-merged | 62 |
+| top | 4 direct + 1 input-constant + 1 inputs-merged | 39 |
+| middle | 4 direct + 3 input-constant | 909 |
+| middle | 3 direct + 4 input-constant | 605 |
+| middle | 5 direct + 2 input-constant | 401 |
+
+- Labels: "direct" = reads a_j or b_j. "input-constant" = one input's restriction is constant. "inputs-merged" = both inputs restrict to the same class.
+- **The cascade is almost entirely successors of gates that became constant.** Absorbing gates in the narrow sense never appear in the cascade.
+  The earlier absorbing count was taken at the class level, and was mostly these same direct readers.
+- At the middle level, every family is direct + input-constant = 7.
+
+### Lean (`TwoKeyDegenerate.lean`, `TwoKeyPairDegenerate.lean`; full build `Build completed successfully (5847 jobs).`)
+- `degen_of_const_parent`: a gate reading a gate whose restriction is constant is degenerate. This is the cascade move that the data uses.
+- `degen_of_pair_reader`: a gate reading a_j or b_j is degenerate under the tie at j.
+- `TwoKeyPairTieSixDegenerate` (OPEN, any pair j) → `TwoKeyPairSixFrom1` (`twoKeyPairSixFrom1_of_degenerate`) → `strictSeparation_three_of_pairDegenerate`.
+- Unconditional derivation-level number for the best pair: only what the direct-reader lemma gives. That is ≥ 1 per tied position (every output-relevant bit is read). Nothing better is proved.
+  The family-level 4 for the top pair (`step4`) does not transfer, since family kills need not come from degenerate gates.
+
+### The cascade lemma asked for (irrelevant variable)
+- **The general form is false.** Fixing a variable read by t gates forces only those t gates to be degenerate.
+  Example: p = v ⊕ a, q = v ⊕ b, s = p ⊕ q. Fixing v makes p and q degenerate, while s restricts to a ⊕ b, which equals neither input's restriction.
+  So no "cancellation costs k" lemma holds without sorter semantics.
+- The forced cascade the data shows is narrower and provable gate by gate (`degen_of_const_parent`): it comes from **direct readers that become constant**.
+  Under the 0-tie these are the AND-type readers, e.g. x ∧ h, and AND(x, y) itself.
+- So the atom sharpens to:
+  **(direct readers of a_j, b_j) + (non-direct successors of gates that become constant) ≥ 6 for some j and c.**
+  This holds with equality at the top level and as 7 at the middle level on all data.
+- The open content: AND-type readers must exist and must have enough successors.
+  A circuit whose readers of the tied bits are all XOR-type has no constant gate, and then needs merges. The 171 families with an "inputs-merged" cascade gate are the ones closest to that.
+
+---
+
+## Reader types (isolating the atom)
+
+Scripts: `twokey6/readers.py`, `readers2.py`, `ex5.py`. Data: the same 1915 optimal SORT(2,3) circuits.
+
+### Data
+Per tie, count **R ∪ Succ(C)** = (direct readers of a_j, b_j) ∪ (successors of every gate whose restriction is constant), at the best c:
+
+| level | R ∪ Succ(C) | actual degenerate | families |
+|---|---|---|---|
+| top | 6 | 6 | 1781 |
+| top | 5 | 6 | 134 (the sixth is a gate whose two inputs merge) |
+| middle | 7 | 7 | **1915** |
+| bottom | 5 / 6 | 5 / 6 | 874 / 1041 |
+
+- Taking successors of constant **readers only** gives less: top 4–6, middle 6–7. Constants propagate one level further.
+- Most common configurations, as (both-readers, AND-type single readers, XOR-type single readers, constant readers, their successors):
+  - top: (2,0,1,2,2) 434, (3,0,1,3,2) 241, (2,2,1,3,1) 122;
+  - middle: (1,0,3,2,3) 473, (1,0,4,3,2) 401, (1,0,2,2,3) 254.
+- **Single-variable readers are mostly XOR-type.** At the middle level most families have no AND-type single reader at all.
+- The constants come from the gates reading both tied bits (AND(a,b), OR(a,b) and similar), and from XOR readers whose other input is itself a constant gate.
+
+### Lean (`TwoKeyReaderCount.lean`; full build `Build completed successfully (5849 jobs).`, standard axioms)
+- `degen_of_lit_input`: reads a_j or b_j, possibly negated.
+- `degen_of_const_parent`: reads a gate whose restriction is constant.
+- `degen_of_merged_inputs`: its two inputs restrict to the same class up to complement.
+- `LocalDegen j g U V i` bundles the three (either input side), and `degen_of_local` proves each is `Degen`.
+- `TwoKeyPairTieCount` (OPEN): some pair j has six `LocalDegen` gates, on the family or on the dual.
+  `pairDegenerate_of_count`, then `strictSeparation_three_of_pairCount`.
+- Not proved (semantic facts):
+  - each of a_j, b_j has a reader;
+  - some reader becomes constant;
+  - a constant non-output gate has a successor.
+  These need the sorter's dependence structure on a derivation, which the existing class-level lemmas do not provide. The first is routine by induction over `Der` plus one dependence witness, but I did not formalize it.
+- The suggested "some reader of a_j is AND-type, else outputs are affine in a_j" is **false on data**. Most middle-level families read a_j and b_j singly only through XOR gates. The AND-type behaviour sits in the both-reader gates and downstream.
+
+### The atom (one named Prop, and the smallest fragment)
+- Lean: `TwoKeyPairTieCount`. The data says the only way to fall below the R ∪ Succ(C) count is the **doubly XOR-masked pair**.
+- Informal shape: *every single-variable reader of a_j and b_j is an XOR gate a_j ⊕ h_a or b_j ⊕ h_b, and among R ∪ Succ(C) there are only five gates. Then a gate reading two masked wires whose masks agree after the tie (inputs merged) must exist.*
+- Smallest fragment, taken from a 17-gate optimal circuit where the top tie has R ∪ Succ(C) = 5:
+  ```
+  g0 = AND(a0, b0)    g8 = OR(a0, b0)          (both-readers, constant under the tie, no successors)
+  g6 = a0 XOR g4      g7 = b0 XOR g4           (XOR masks with the same h = g4)
+  g9 = AND(g6, g7)                              (inputs merge under a0 = b0: the sixth degenerate gate)
+  g10 = b0 XOR g9                               (third XOR reader)
+  ```
+- Readers {g0, g6, g7, g8, g10} = 5. No constant gate has a successor. The sixth is g9 (merged inputs).
+- **Next atom:** in the XOR-masked case, show the two masks must meet in a common gate (or another merge occurs) before the low outputs separate "tops differ" from "tops equal".
+
+---
+
+## Semantic facts in Lean, and the masks-meet test
+
+### Lean (`TwoKeyTopThree.lean`; full build `Build completed successfully (5851 jobs).`, standard axioms)
+- **`top_three_degenerate` (unconditional).** In every normalised derivation of a two-key sorter family of width w+2, the top 0-tie makes three distinct gates degenerate:
+  - the gate whose function is a_top ∧ b_top (restriction constant);
+  - the gate whose function is a_top ∨ b_top (restriction constant);
+  - the **first gate not symmetric in (a_top, b_top)**. All its inputs are earlier symmetric gates or trivial wires, so one input is ± a_top or ± b_top (`triv_notSym`), and it is a direct reader.
+- `top_three_drop`: hence N(S | top tie) + 3 ≤ N S via `degenerate_drop`. Family level already has 4 (`step4`); this is the derivation-level count.
+- **Number proved unconditionally for the best pair at derivation level: 3** (top pair).
+- The three facts listed last time:
+  - "a_top or b_top has a reader": **proved** inside `top_three_degenerate`, as the first non-symmetric gate.
+    "Each of a_j and b_j separately has a reader" is not formalized.
+  - "a gate reading both tied bits exists, or the pair is masked": **not a theorem** at derivation level.
+    The AND and OR classes exist (`top_data`), but in an arbitrary derivation they need not be computed from the literals directly.
+  - "a constant non-output gate has a successor": **false for general SL families.** `Der` allows unused gates, since a family need not be the cone of its outputs.
+    It needs a minimality hypothesis (`R1` monotonicity in `data/twokey/theory/notes.md`: one may assume the cone, and kills only grow with extra gates). Not formalized.
+
+### Masks-meet test on the 134 top-tie families with R ∪ Succ(C) = 5 (`twokey6/masks.py`)
+| sixth degenerate gate (op) | its two inputs | families |
+|---|---|---|
+| OR / AND / ¬A∧B / A∧¬B | mask(a0) = a0 ⊕ h and mask(b0) = b0 ⊕ h' | 32 + 30 + 15 + 12 = **89** |
+| OR / AND | two deeper wires (neither reads a0 or b0) that merge | 20 + 13 = 33 |
+| OR / ¬A∧B / AND / A∧¬B | one mask, one deeper wire | 6 + 3 + 2 + 1 = 12 |
+
+- In all 134 families, AND(a0, b0) and OR(a0, b0) are computed **directly** from a0 and b0 (both-readers = 2).
+  So the premise "a ∧ b must be computed from masked wires" does not occur in optimal circuits.
+- The sixth gate is always an **AND-type gate whose two inputs merge under the tie**. In 89 of 134 these are the two masks themselves, i.e. masks of a0 and of b0 with the same partner after the tie.
+  This is the gate that separates "a0 < b0" from "a0 > b0" for the low outputs.
+- **Masks-meet lemma (stated, not proved).** If every single-bit reader of a_top and b_top is an XOR mask, then some AND-type gate has two inputs that agree up to complement under the tie, one depending on a_top and one on b_top.
+  On data it holds in all 134 such families. In 45 of them the meeting point is one or two levels below the masks.
+
+---
+
+## Masks-meet: proof attempt and the sub-claim it stalls on
+
+Quadrant view at the top pair (x = a_top, y = b_top). Write f = (f00, f01, f10, f11), functions of the low bits.
+f is **affine in (x, y)** iff f00 ⊕ f01 ⊕ f10 ⊕ f11 = 0. XOR gates preserve affinity; AND-type gates need not.
+Every low output is non-affine: for m₁ the quadrants are (lo₁, a₁, b₁, lo₁), so the XOR of the four is a₁ ⊕ b₁ ≠ 0. AND(x, y) and OR(x, y) are non-affine too.
+
+### The suggested proof idea fails as stated
+"The first non-affine gate is AND-type with merging inputs." The first non-affine gate is AND(x, y) or OR(x, y) itself, a both-reader that is already counted.
+Excluding direct readers and taking AND-type gates with **both inputs affine** and output non-affine (`twokey6/affine.py`, 1915 families):
+
+| R ∪ Succ(C) at best c | affine-input AND gate | families |
+|---|---|---|
+| 5 | exists, inputs **merge** (the two masks) | 89 |
+| 5 | none; the merge is between two non-affine deeper wires | 45 |
+| 6 | exists, inputs do **not** merge | 431 |
+| 6 | none | 1350 |
+
+- So affine-input AND gates exist in 520 families, but merge in only 89.
+  "Every non-affine gate built from affine inputs has merging inputs" is **false**, with 431 counterexamples.
+- On data the merge is needed exactly when R ∪ Succ(C) = 5, and it sits either at the masks (89) or deeper (45).
+
+### Exact sub-claim (where the proof stalls), tested
+Let F be the cone of its outputs, a named minimality hypothesis, not assumed silently. Fix a tie c, and let R ∪ Succ(C) be as before.
+
+**MasksMeet(c):** if |R ∪ Succ(C)| ≤ 5, there is a gate op(p, q) outside R ∪ Succ(C) with norm(p|tie) = norm(q|tie), i.e. inputs merged.
+
+It holds at the best tie in all 134 count-5 families (89 masks + 45 deeper). It is vacuous in the other 1781. It is exactly the remaining case of `TwoKeyPairTieCount` at the top pair, so it is not a smaller statement.
+
+A strictly smaller dichotomy that is true on all 1915 families, and would be the next thing to prove:
+- (D1) **if an affine-input AND gate exists and its inputs do not merge, then |R ∪ Succ(C)| ≥ 6** (431 of 431);
+- (D2) **if no affine-input AND gate exists and |R ∪ Succ(C)| ≤ 5, then two non-affine wires merge under the tie** (45 of 45).
+
+Why the proof stalls on (D1): the non-merging affine-input AND gate does not itself become degenerate. The sixth count then comes from a constant-gate successor elsewhere, and nothing local links the two.
+Lean: nothing new proved this round. The cone minimality Prop is not formalized, since no theorem would use it yet.
+
+### Seed adversary (result)
+`adv2all.py 3 r 6`: an r-gate SORT(2,3) circuit in which every tie at every level kills ≤ 6.
+- r = 17: no answer in 3600 s (no SAT, no UNSAT).
+- r = 18: no answer in 3600 s.
+So "some tie at width 3 kills ≥ 7" stays supported only by the 1915 optimal families.
+
+---
+
+## Testing the amortised potential Ψ = N − 2·M (STATUS_atom.md)
+
+Scripts: `twokey6/masked.py`, `lam.py`.
+Pair j is **masked**: every reader of a_j, b_j is XOR-type and no gate reads both.
+X_j is the number of XOR-type single-bit readers of pair j.
+
+### (1) M
+- **M = 0 in all 1915 optimal SORT(2,3) families** (every pair has a both-reader or an AND-type reader).
+- **M = 0 in all 73 width-2 circuits** of the SAT pool (33 nine-gate, 40 ten-gate).
+- So Ψ = N on all data. The masked case of the potential is never exercised by optimal circuits.
+
+### (2) X_j and the step
+X_j distribution (level: count of families with X = 0, 1, 2, 3, 4):
+| level | X = 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| top | 210 | 1236 | 407 | 62 | — |
+| middle | — | 351 | 450 | 713 | 401 |
+| bottom | — | 358 | 728 | 632 | 197 |
+
+Top pair, count = |R ∪ Succ(C)| at best c (no merge gates) vs X_top: (5, 1) 45, (5, 2) 27, (5, 3) 62, (6, 0) 210, (6, 1) 1191, (6, 2) 380.
+
+Potential with partial masks, Ψ_λ = N ∓ λ·Σ_j X_j. The step condition at pair j is count_j ± λ·(X_j − ΔX_others) ≥ 6:
+- **Subtractive (Ψ = N − λΣX, λ > 0)**: fails at the top pair for every λ > 0.
+  The 134 count-5 families need count ≥ 6 + λ·X_top with X_top ≥ 1, and ΔX_others = 0 at the top.
+- **Additive (Ψ = N + λΣX)**: the top-pair step holds for λ ≥ 1 (count + X_top ≥ 6 everywhere; 5 + 1).
+  But it is useless at the end: N = Ψ − λΣX, and ΣX can be about 3–4 per pair, so the slope drops to 6 − 3λ or worse.
+- **Best pair per family, λ = 0**: holds (the middle pair has count 7). This is not a potential argument, just the pair choice.
+- Conclusion: no weight λ on partial masks gives a usable potential on this data. The only working pieces are the pair choice and the full-mask term, and the latter is never active.
+
+### (3) P2: does a tie raise X or M of another pair?
+| tied pair → other pair | ΔX = 0 | +1 | +2 | +3 | −1 | −2 |
+|---|---|---|---|---|---|---|
+| top → middle, top → bottom | all 3830 each | | | | | |
+| middle → top | 3830 | | | | | |
+| middle → bottom | 1494 | 724 | 128 | 14 | 1202 | 268 |
+| bottom → top | 3830 | | | | | |
+| bottom → middle | 1094 | | | | 2736 | |
+
+(Counts are over 1915 families × 2 constants.)
+- **M never increases**: no tie creates a masked pair. **(P2) holds for M on all data.**
+- **X can increase**: tying the middle pair raises X of the bottom pair by up to 3 in 866 of 3830 cases. Degenerate gates are replaced by their XOR partners, so a bottom-bit reader can become XOR-type.
+  So a potential in X (partial masks) would have to pay for these increases. Another reason the λ-version fails.
+
+### D1 (continued)
+Not advanced this round beyond the tables above. The 431 families with a non-merging affine-input AND gate all reach 6 through constant-gate successors, and the link between the two is still not identified.
+
+---
+
+## DegSix test (STATUS_atom.md, latest section)
+
+D_j(c) is the number of gates with an input whose restriction under a_j = b_j = c is constant, or whose two inputs restrict to equal or complementary functions. Script: `twokey6/degsix.py`.
+
+| set | circuits | min over circuits of max over (j, c) | top: max_c D | middle | bottom | D ≤ 5 at every (j, c) |
+|---|---|---|---|---|---|---|
+| width 3, 17 gates (optimal walk) | 1915 | **7** | 6 (all) | 7 (all) | 5: 874, 6: 1041 | **none** |
+| width 3, 18 gates (cone-minimal, distinct classes; `grow18.py 1`) | 1066 | **6** (1 circuit), 7: 590, 8: 475 | 5: 3, 6: 661, 7: 402 | 6: 1, 7: 590, 8: 475 | 5–7 | **none** |
+| width 3, 19 gates (`grow18.py 2`) | 715 | **7** | 5: 1, 6–9 | 6: 3, 7–9 | 5–8 | **none** |
+| width 2, 9 gates (optimal) | 33 | **6** (12), 7 (21) | 5: 13, 6: 20 | 5: 6, 6: 6, 7: 21 | — | **none** |
+| width 2, 10 gates | 40 | **6** (2), 7, 8 | 5–8 | 5–8 | — | **none** |
+
+- **DegSix holds on all 3769 circuits tested.**
+- Width 3: min 7 on optimal circuits and 6 on the non-optimal ones. Width 2 (the step to width 1): min 6.
+- The top pair alone is **not** always ≥ 6 off the optimum: 4 non-optimal circuits have top D = 5. Some other pair (middle) then gives ≥ 6.
+  So the pair choice in `TwoKeyPairSixFrom1` is needed.
+- No family has D ≤ 5 everywhere. So there is no evidence of a non-local merge being needed.
+- The 18/19-gate circuits come from resynthesising a 3-gate window of an optimal circuit with 4 or 5 free slots (distinct classes, all gates used). They are not uniform samples.
+
+### Lemma D in Lean: already implied
+- Lemma D (kill_j(c) ≥ D_j(c) for circuits with distinct classes) is exactly `degenerate_drop` applied to the gates of `LocalDegen` (`TwoKeyReaderCount.lean`).
+  - "input constant": `degen_of_lit_input` for the tied literal, `degen_of_const_parent` for an earlier gate with constant restriction;
+  - "inputs equal/complementary": `degen_of_merged_inputs`;
+  - `degen_of_local` bundles them.
+- `Theta.Der` is a derivation with distinct non-trivial classes, so the distinct-classes hypothesis is built in.
+- **DegSix is `TwoKeyPairTieCount`** (for every derivation, some j has six `LocalDegen` gates, on the family or its dual). `strictSeparation_three_of_pairCount` already derives three-key separation from it.
+- One difference: DegSix as stated quantifies over cone-minimal circuits. `TwoKeyPairTieCount` quantifies over every derivation of every SL family, so it is a stronger statement.
+  The cone reduction (kills only grow with extra gates) is not formalized; that is the bridge noted in STATUS_atom.md.

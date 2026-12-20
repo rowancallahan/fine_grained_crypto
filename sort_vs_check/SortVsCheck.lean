@@ -214,6 +214,7 @@ public import SortVsCheck.CoreO2
 public import SortVsCheck.O2Threshold
 public import SortVsCheck.O2At
 public import SortVsCheck.TwoKeyTopSix
+public import SortVsCheck.TwoKeyTopPieces
 public import SortVsCheck.AstraWinner
 public import SortVsCheck.PairGap
 public import SortVsCheck.TopTie
@@ -221,8 +222,15 @@ public import SortVsCheck.TwoKeySix
 public import SortVsCheck.TheLemma
 public import SortVsCheck.FromTheLemma
 public import SortVsCheck.SeedFree
+public import SortVsCheck.PairTie
+public import SortVsCheck.TwoKeyTopPiecesFrom1
+public import SortVsCheck.Seed14
 public import SortVsCheck.BottomPeel
 public import SortVsCheck.BottomTwo
 public import SortVsCheck.LevelSep
 public import SortVsCheck.LevelAll
 public import SortVsCheck.LevelCount
+public import SortVsCheck.TwoKeyDegenerate
+public import SortVsCheck.TwoKeyPairDegenerate
+public import SortVsCheck.TwoKeyReaderCount
+public import SortVsCheck.TwoKeyTopThree

@@ -84,3 +84,77 @@ Piece C asked for N(T) ≥ L + 2m + 1 in the O2At residual, so that 6m − 3 wou
 - `seed14_of_from1`: `TwoKeyTopSixFrom1` gives seed 14.
 - All three theorems depend only on [propext, Classical.choice, Quot.sound]. Full `lake build` → "Build completed successfully (5837 jobs)."
 - **Suggested single lemma:** `theorem piece_step1 : TwoKeyTopSixFrom1`. It replaces both `piece_step` and `piece_seed`. Caveat: the extra case, tying the top pair of a 3-bit sorter family to remove ≥ 6 classes, has not been tested by SAT. A test against the 17-gate 3-bit sorter is the cheap next check.
+
+## One-lemma clean-up (2026-12-20, lead)
+- `TheLemma.lean` now has exactly one `sorry`: `theorem one_lemma : TwoKeyTopSixFrom1` (the def is in `SeedFree.lean`). `FromTheLemma.lean` and `SeedFree.lean` have none.
+- **Derived from `one_lemma`:**
+  - `piece_step : TwoKeyTopSix`;
+  - `piece_seed14 : SortFamBound 2 3 14`;
+  - `twoKey_six_minus_four` (m ≥ 2);
+  - `strictSeparation_three_all` (every W ≥ 1).
+- **6m − 2 only as a hypothesis:** `twoKey_six` and `piece_seed` (16) are removed as assumptions. The stronger bound appears only as an explicit hypothesis: `sortFamBound_two_six H h16` and the `_of` theorems in FromTheLemma. The two primed corollaries that used `twoKey_six` were dropped (`sortFamBound_three_of_twoKey_six`, `strictSeparation_open_of_keyStepFour'`). FromTheLemma now imports TwoKeyTopSix, not TheLemma.
+- **Axioms:**
+  - `#print axioms strictSeparation_three_all` → [propext, sorryAx, Classical.choice, Quot.sound], where sorryAx comes only from `one_lemma`. `TheLemma.lean` is the only non-statement file with a sorry, and that sorry is the one in `one_lemma`.
+  - `strictSeparation_three_of_from1` (one_lemma as an explicit argument) → [propext, Classical.choice, Quot.sound].
+- Full `lake build` → "Build completed successfully (5837 jobs)."
+- **Remaining `declaration uses sorry` warnings:**
+  - `Open.lean:17` (`strictSeparation_open`);
+  - `Statements.lean:48, 58, 71` (statements 5, 5-wide, 6);
+  - `TheLemma.lean:26` (`one_lemma`).
+
+## seed 14 (2026-12-20)
+Target `SortFamBound 2 3 14`. **Not proved.** Proved: 12 (`sortFamBound_two_4w`, unchanged).
+New file `SortVsCheck/Seed14.lean` (imported by `SortVsCheck.lean`), all theorems conditional, no `sorry`, no axiom:
+
+| Prop (open) | meaning | theorems proved from it |
+|---|---|---|
+| `Width2Nine` (= `TwoKeyN 2 9`) | two 2-bit keys need 9 classes | `sortFamBound_two_4w_succ_of_nine : SortFamBound 2 w (4w+1)` (w >= 2), `sortFamBound_two_three_13_of_nine`, `two_key_lower_bound_4w_succ_of_nine` |
+| `TopKillAt3 k` | top tie at width 3 removes >= k classes (family or dual) | `twoKeyN_three_of_kill : TwoKeyN 2 B -> TwoKeyN 3 (B+k)`, `sortFamBound_two_three_13_of_kill5`, `sortFamBound_two_three_14_of_kill6` |
+| `Seed14Remainder := TopKillAt3 6 ∨ (Width2Nine ∧ TopKillAt3 5)` | the two ways to 14 | `seed14_of_remainder : Seed14Remainder -> SortFamBound 2 3 14` |
+
+Build: `export PATH=$HOME/.elan/bin:$PATH; cd sort_vs_check; lake build SortVsCheck.Seed14`.
+`#print axioms` of `seed14_of_remainder`, `sortFamBound_two_4w_succ_of_nine`, `sortFamBound_two_three_13_of_nine`,
+`sortFamBound_two_three_13_of_kill5`: `[propext, Classical.choice, Quot.sound]`.
+
+Numerics (C++/Python mirrors in `data/twokey22/`, uncertified):
+- `Width2Nine` holds: exhaustive set-BFS and ordered DFS find no family of at most 8 classes (both p); consistent with the
+  SAT-exact value 9. The 165 known 9-gate circuits all have top-tie kill 6; the 17-gate width-3 circuit has kill 7 (both ties).
+- Why not in Lean: the kernel-checked search for 9 needs (a) a classification of the 5-class restricted families
+  (337 + 9 per (p, c); the enumeration tree has 436k ordered nodes) and (b) the main search, 292k ordered left-2
+  nodes per p without further reductions (35x the size of the `sort22_N8` search; 18.7k with canonical order and the
+  symmetric-prefix shape, but that needs a canonical-order lemma not available here). The set-deduplicated form has
+  about 9k states and 480k candidate edges per p, which is feasible but needs a new soundness proof for
+  deduplicated set states. Not attempted beyond the mirrors.
+- `TopKillAt3 5/6`: no proof; solver evidence in `STATUS_twokey6.md` (kill >= 6 on all 1774 enumerated 17-gate families).
+
+## top-six step tests (2026-12-20)
+
+Scripts: `topsix/ev.py` (exact evaluator, truth tables as ints; N = distinct non-constant, non-literal classes up to complement, matching `N`/`Triv`/`norm` in Threshold.lean; wires 0..m-1 = a (index 0 MSB), m..2m-1 = b),
+`known.py`, `known2.py` (kills on repo circuits), `sa.py` (annealing), `encode.py` + `adv_sat.py` (own SAT encoding), `lns.py` (SAT large-neighbourhood search).
+Tie 1 is evaluated directly as the restriction a_top=b_top=1; this equals the Lean dual-family tie because `dual` is a bijection on inputs/outputs preserving class counts and triviality.
+Sanity: every circuit below is verified to be a sorter on all 4^m inputs, N >= 4m and max kill >= 4 (`step4_split`) held everywhere.
+
+### Kills on known circuits (tie0, tie1)
+| circuit | m | gates | kills |
+|---|---|---|---|
+| experiments/sort2_msb.json | 2,3,4,5,6 | 9,17,25,33,41 | (6,6),(8,8),(8,8),(8,8),(8,8) |
+| experiments/sort2_lsb.json | 2,3,4,5,6 | 11,18,25,32,39 | (7,7) at every m |
+| twokey/newupper circ_2_m (best known) | 3,4,5,6 | 17,24,31,38 | (6,6) at every m |
+No known circuit has either tie below 6 at m >= 3 (m = 2, 9 gates, msb: 6; width 2 is degenerate, 5 is reachable per STATUS_twokey6).
+
+### Adversary: both ties kill <= 5
+* Own SAT encoding (normalised gates, class-aware alive counting, kill <= 5 at both ties). Validated: with K = 6 the LNS recovers the 17-gate circuit (SAT, evaluator-verified sorter, kills (6,6)).
+* Full (non-incremental) SAT, cadical153, 120 s: even plain 17-gate sorter synthesis (no kill constraint) does not finish, so **m = 3, r = 16..20 full solve: UNKNOWN**. No exact verdict.
+* Annealing (2M iters x 4 runs, m = 3, r = 17 and 19, from the 17-gate sorter; m = 4, r = 24 and 26): best max-kill stays 6. No counterexample.
+* SAT-LNS (free 5-8 random gates incl. their inputs and ops, everything else fixed; glucose4, 30000-conflict budget per call; neighbourhood UNSAT = no kill<=5 circuit in that neighbourhood; incomplete):
+  | m | r | start | calls | neighbourhood UNSAT | budget-out | SAT |
+  |---|---|---|---|---|---|---|
+  | 3 | 17 | newupper | 741 | 552 | 189 | 0 |
+  | 3 | 17 | msb | 1064 | 882 | 182 | 0 |
+  | 3 | 18 | lsb | 922 | 723 | 199 | 0 |
+  | 3 | 19 | newupper + 2 random gates | 713 | 532 | 181 | 0 |
+  | 4 | 24 | newupper (2 seeds, window 5-7) | 341 / 306 | 300 / 265 | 41 / 41 | 0 |
+  | 4 | 25 | msb | 1011 | 984 | 27 | 0 |
+  | 4 | 26 | newupper + 2 random | 364 | 327 | 37 | 0 |
+Verdict: **no counterexample to TwoKeyTopSixFrom1 at m = 3 or to TwoKeyTopSix at m = 4 found; nothing proved** (every r: UNKNOWN as an exact statement, heuristic evidence only: ~5000 solved neighbourhoods all UNSAT).
+Padded circuits (r > min) are covered by `kill_mono`, so only the minimal / cone-only circuits matter; LNS with random extra gates found nothing either.

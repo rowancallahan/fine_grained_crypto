@@ -1,64 +1,42 @@
 module
 
-public import SortVsCheck.TwoKeyTopSix
+public import SortVsCheck.PairTie
 
 /-!
-# The one lemma, and its two pieces
+# The one lemma
 
-`twoKey_six`: every circuit family that sorts two keys of `m ≥ 4` bits has at least `6m − 2`
-gate classes. Three-key separation at every width follows from it alone.
+`one_lemma` (`TwoKeyPairSixFrom1`, defined in `PairTie.lean`) is the single assumed statement:
+for two keys of width `m ≥ 3`, some bit pair `j` (chosen per family) can be tied, to `0` or to
+`1`, so that at least six classes disappear. Tying any pair leaves the sorter of the other bits.
+Proved so far: four, at the top pair (`step4`).
 
-It is now derived from two smaller OPEN statements (both `sorry`, both listed in the report):
+Derived from it with no other assumption:
+* `piece_seed14`: two keys of three bits need at least 14 classes (from the proved 8 at width 2).
+* `twoKey_six_minus_four`: two keys of `m ≥ 2` bits need at least `6m − 4` classes.
+* `strictSeparation_three_all`: three keys, sorting is strictly harder than checking at every width.
 
-* `piece_step` (`TwoKeyTopSix`): for two keys of width `≥ 4`, tying the top bit pair to `0` or
-  to `1` removes at least six classes. Proved so far: four (`step4_split`).
-* `piece_seed` (`TwoKeySeed16`): sorting two keys of three bits needs at least 16 classes.
-  Proved so far: 12 (`4m`). Best known circuit: 17.
-
-`piece_step` is stronger than `twoKey_six` needs; if it turns out false, `twoKey_six` goes back
-to being the single assumed lemma.
+The top-pair version `TwoKeyTopSixFrom1` implies `one_lemma` (`twoKeyPairSix_of_topSix`) and is
+only ever used as an explicit hypothesis, as is the stronger `6m − 2`.
 -/
 
 @[expose] public section
 namespace SortVsCheck
 
-/-- **OPEN (piece 1, the step).** -/
-theorem piece_step : TwoKeyTopSix := by
+/-- **OPEN (the one lemma).** -/
+theorem one_lemma : TwoKeyPairSixFrom1 := by
   sorry
 
-/-- **OPEN (piece 2, the seed).** -/
-theorem piece_seed : TwoKeySeed16 := by
-  sorry
+/-- Two keys of `m ≥ 2` bits need `≥ 6m − 4` classes. -/
+theorem twoKey_six_minus_four (m : ℕ) (hm : 2 ≤ m) : SortFamBound 2 m (6 * m - 4) := by
+  have := sortFamBound_two_of_seed_pair (w₀ := 1) (fun w hw => one_lemma w hw)
+    (sortFamBound_two_4w (by omega : 2 ≤ 1 + 1)) (m - 2)
+  rw [show 1 + 1 + (m - 2) = m by omega] at this
+  exact sortFamBound_mono this (by omega)
 
-/-- The one lemma: sorting two keys of `m ≥ 4` bits needs `≥ 6m − 2` classes. -/
-theorem twoKey_six (m : ℕ) (hm : 4 ≤ m) : SortFamBound 2 m (6 * m - 2) :=
-  sortFamBound_two_six piece_step piece_seed m (by omega)
+theorem piece_seed14 : SortFamBound 2 3 14 := twoKey_six_minus_four 3 (by omega)
 
-/-- **OPEN (piece 2', the weaker seed).** Sorting two keys of three bits needs `≥ 14` classes.
-This is all the three-key separation needs; `piece_seed` (16) is only for the stronger `twoKey_six`. -/
-theorem piece_seed14 : SortFamBound 2 3 14 := by
-  sorry
-
-/-- From `piece_step` and `piece_seed14`: sorting two keys of `m ≥ 3` bits needs `≥ 6m − 4`. -/
-theorem twoKey_six_minus_four : ∀ m, 3 ≤ m → SortFamBound 2 m (6 * m - 4) := by
-  intro m hm
-  obtain ⟨k, rfl⟩ : ∃ k, m = 3 + k := ⟨m - 3, by omega⟩
-  induction k with
-  | zero => exact piece_seed14
-  | succ k ih =>
-    have hk := twoKeyN_iff.mp (ih (by omega))
-    have := twoKeyN_six_step piece_step (w := 1 + k + 1) (by omega)
-      (by rwa [show 1 + k + 1 + 1 = 3 + k by omega])
-    rw [show 1 + k + 1 + 2 = 3 + (k + 1) by omega,
-      show 6 * (3 + k) - 4 + 6 = 6 * (3 + (k + 1)) - 4 by omega] at this
-    exact twoKeyN_iff.mpr this
-
-/-- Three keys: sorting is strictly harder than checking at every key width.
-Rests on `piece_step` and `piece_seed14` only. -/
-theorem strictSeparation_three_all {W : ℕ} (hW : 1 ≤ W) : StrictSeparation 3 W := by
-  rcases Nat.lt_or_ge W 5 with h | h
-  · exact strictSeparation_three_le_four hW (by omega)
-  · exact strictSeparation_of_sortFamBound (by omega) (by omega)
-      (sortFamBound_succ (n := 2) (by omega) W _ (twoKey_six_minus_four W (by omega))) (by omega)
+/-- Three keys: sorting is strictly harder than checking at every key width. -/
+theorem strictSeparation_three_all {W : ℕ} (hW : 1 ≤ W) : StrictSeparation 3 W :=
+  strictSeparation_three_of_pairSix one_lemma hW
 
 end SortVsCheck
