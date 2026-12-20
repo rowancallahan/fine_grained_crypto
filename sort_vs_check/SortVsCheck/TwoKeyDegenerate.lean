@@ -109,6 +109,12 @@ theorem degen_of_const_input {n m : ℕ} (e : (Fin n → Bool) → (Fin m → Bo
     rw [this, norm_not]
   · exact Or.inl (Or.inl ⟨true, by funext y; simp only [hfun]; generalize precomp e (V i) y = v; cases v <;> simp [h0, h1]⟩)
 
+/-- Cascade: a gate reading a gate whose restriction is constant is degenerate. -/
+theorem degen_of_const_parent {n m : ℕ} (e : (Fin n → Bool) → (Fin m → Bool)) (g U V : ℕ → BF m)
+    (op : ℕ → Bool → Bool → Bool) (i j : ℕ) (hg : g i = fun z => op i (U i z) (V i z))
+    (hU : U i = g j) (hc : ∃ b, precomp e (g j) = fun _ => b) : Degen e g U V i :=
+  degen_of_const_input e g U V op i hg (hU ▸ hc)
+
 /-- Every gate reading a top bit directly is degenerate under the `0`-tie. -/
 theorem degen_of_top_reader {w : ℕ} (g U V : ℕ → BF (2 * (w + 2))) (op : ℕ → Bool → Bool → Bool)
     (i : ℕ) (hg : g i = fun z => op i (U i z) (V i z)) (r : Fin 2)

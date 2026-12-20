@@ -209,3 +209,62 @@ Findings:
   **cascade ≥ 6 − r, where r = number of gates reading a top bit directly.**
 - Out-degree of a top bit can be 1 on data. In patterns (1,0,2) and (1,0,3) (24 families), x is read by a single gate, which also reads y.
   So the classical "each variable has out-degree ≥ 2" move is not available, and the cascade must come from the circuit below the readers.
+
+---
+
+## Every level, and what the cascade is made of
+
+Scripts: `twokey6/levels.py`, `twokey6/cascade.py`. Data: the same 1915 optimal SORT(2,3) circuits.
+
+### Per level (tie a_j = b_j = c, best c)
+| level j | degenerate gates under the best tie |
+|---|---|
+| top (0) | **6 in all 1915** |
+| middle (1) | **7 in all 1915** |
+| bottom (2) | 5 or 6 |
+
+- The max over levels is 7 in all 1915.
+- Level-choice rules:
+  - "top": always 6.
+  - "middle": always 7.
+  - "max fan-out": 6 or 7.
+  - "first read in topological order": 5 in 29 families. **This rule fails.**
+- Some level has r_j ≥ 4 direct readers in 1850 of 1915 families.
+- So at width 3, the interior pair is the strong one (7 = slope 7). Interior ties are what `TwoKeyPairSixFrom1` can exploit.
+
+### What the cascade is (best tie)
+| level | composition of the degenerate gates | families |
+|---|---|---|
+| top | 4 direct + 2 input-constant | 798 |
+| top | 3 direct + 3 input-constant | 545 |
+| top | 5 direct + 1 input-constant | 401 |
+| top | 3 direct + 2 input-constant + 1 inputs-merged | 70 |
+| top | 5 direct + 1 inputs-merged | 62 |
+| top | 4 direct + 1 input-constant + 1 inputs-merged | 39 |
+| middle | 4 direct + 3 input-constant | 909 |
+| middle | 3 direct + 4 input-constant | 605 |
+| middle | 5 direct + 2 input-constant | 401 |
+
+- Labels: "direct" = reads a_j or b_j. "input-constant" = one input's restriction is constant. "inputs-merged" = both inputs restrict to the same class.
+- **The cascade is almost entirely successors of gates that became constant.** Absorbing gates in the narrow sense never appear in the cascade.
+  The earlier absorbing count was taken at the class level, and was mostly these same direct readers.
+- At the middle level, every family is direct + input-constant = 7.
+
+### Lean (`TwoKeyDegenerate.lean`, `TwoKeyPairDegenerate.lean`; full build `Build completed successfully (5847 jobs).`)
+- `degen_of_const_parent`: a gate reading a gate whose restriction is constant is degenerate. This is the cascade move that the data uses.
+- `degen_of_pair_reader`: a gate reading a_j or b_j is degenerate under the tie at j.
+- `TwoKeyPairTieSixDegenerate` (OPEN, any pair j) → `TwoKeyPairSixFrom1` (`twoKeyPairSixFrom1_of_degenerate`) → `strictSeparation_three_of_pairDegenerate`.
+- Unconditional derivation-level number for the best pair: only what the direct-reader lemma gives. That is ≥ 1 per tied position (every output-relevant bit is read). Nothing better is proved.
+  The family-level 4 for the top pair (`step4`) does not transfer, since family kills need not come from degenerate gates.
+
+### The cascade lemma asked for (irrelevant variable)
+- **The general form is false.** Fixing a variable read by t gates forces only those t gates to be degenerate.
+  Example: p = v ⊕ a, q = v ⊕ b, s = p ⊕ q. Fixing v makes p and q degenerate, while s restricts to a ⊕ b, which equals neither input's restriction.
+  So no "cancellation costs k" lemma holds without sorter semantics.
+- The forced cascade the data shows is narrower and provable gate by gate (`degen_of_const_parent`): it comes from **direct readers that become constant**.
+  Under the 0-tie these are the AND-type readers, e.g. x ∧ h, and AND(x, y) itself.
+- So the atom sharpens to:
+  **(direct readers of a_j, b_j) + (non-direct successors of gates that become constant) ≥ 6 for some j and c.**
+  This holds with equality at the top level and as 7 at the middle level on all data.
+- The open content: AND-type readers must exist and must have enough successors.
+  A circuit whose readers of the tied bits are all XOR-type has no constant gate, and then needs merges. The 171 families with an "inputs-merged" cascade gate are the ones closest to that.
