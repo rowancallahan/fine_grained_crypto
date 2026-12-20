@@ -480,15 +480,13 @@ theorem maxLowResidual_parity_parent {w : ℕ}
   obtain ⟨x,_,ne,same⟩ := test p
   rcases norm_eq_cases eq with rfl | rfl <;> exact ne (by simp [same j h])
 
-/-- Parity outputs may reuse earlier parity parents, including branching
-chains rooted at input projections. -/
-theorem maxLowResidual_chain_loss {w : ℕ}
+/-- Chain parents are distinct nontrivial classes outside the maximum
+outputs, and collapse for every substitution fixing those outputs. -/
+theorem maxLowResidual_chain_classes {w : ℕ}
     {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
     (hF : IsSort (n := 3) (w := w + 2) F) (k : Fin 3)
-    {T : Finset (BF (3 * (w+2)))} (hW : ∀ i, IsWire T (maxLowResidual F k i))
     (D : Finset (Fin (w+1))) (rank : Fin (w+1) → ℕ)
     (u : Fin (w+1) → BF (3 * (w+2))) (c : Fin (w+1) → Bool)
-    (hu : ∀ i ∈ D, IsWire T (u i))
     (v : Fin (w+1) → BF (3 * (w+2)))
     (link : ∀ i ∈ D, (∃ p, v i = fun z => z p) ∨
       ∃ j ∈ D, rank j < rank i ∧ v i = u j)
@@ -496,9 +494,10 @@ theorem maxLowResidual_chain_loss {w : ℕ}
     (e : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool)
     (he : ∀ q, Atom (fun z => e z q))
     (fix : ∀ i, ∃ b, ∀ z, maxLowResidual F k i (e z) = b) :
-    N (T.image (precomp e)) + (w+1) + D.card ≤ N T := by
+    (∀ i ∈ D, ¬Triv (u i) ∧ ∀ j, norm (u i) ≠ norm (maxLowResidual F k j)) ∧
+    (D.image (fun i => norm (u i))).card = D.card ∧
+    ∀ i ∈ D, Triv (precomp e (u i)) := by
   let f := maxLowResidual F k
-  let A := Finset.univ.image (fun i => norm (f i))
   let B := D.image (fun i => norm (u i))
   let z : Fin (3 * (w+2)) → Bool := fun _ => false
   let x := fun (a : Fin 3) (i : Fin (w+1)) (p : Fin (3 * (w+2))) => decide (p = pos a i.succ)
@@ -577,16 +576,6 @@ theorem maxLowResidual_chain_loss {w : ℕ}
     obtain ⟨m,hm⟩ := exists_ne t
     have h := constant (x m j)
     simp [hjv,ht m hm.symm j le_rfl] at h
-  have dis : Disjoint A B := by
-    apply Finset.disjoint_left.mpr
-    intro x hx hy
-    obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hy
-    obtain ⟨j,_,eq⟩ := Finset.mem_image.mp hx
-    exact (par i hi).2 j eq.symm
-  have ca : A.card = w+1 := by
-    have inj : Function.Injective (fun i => norm (f i)) :=
-      fun _ _ h => (maxLowResidual_zero_classes hF k).2 (cmp_congr (upd (pos k 0) false) h)
-    simp [A,Finset.card_image_of_injective _ inj]
   have sep (i) (hi : i ∈ D) (j) (hj : j ∈ D) (le : rank j ≤ rank i)
       (ne : j ≠ i) (eq : norm (u i) = norm (u j)) : False := by
     obtain ⟨b,hb⟩ := (state i hi).2
@@ -601,6 +590,39 @@ theorem maxLowResidual_chain_loss {w : ℕ}
     rcases le_total (rank j) (rank i) with le | le
     · exact sep i hi j hj le (Ne.symm ne) eq
     exact sep j hj i hi le ne eq.symm
+  exact ⟨par,cb,fun i hi => (state i hi).1⟩
+
+/-- Parity outputs may reuse earlier parity parents, including branching
+chains rooted at input projections. -/
+theorem maxLowResidual_chain_loss {w : ℕ}
+    {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
+    (hF : IsSort (n := 3) (w := w + 2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (D : Finset (Fin (w+1))) (rank : Fin (w+1) → ℕ)
+    (u : Fin (w+1) → BF (3 * (w+2))) (c : Fin (w+1) → Bool)
+    (hu : ∀ i ∈ D, IsWire T (u i))
+    (v : Fin (w+1) → BF (3 * (w+2)))
+    (link : ∀ i ∈ D, (∃ p, v i = fun z => z p) ∨
+      ∃ j ∈ D, rank j < rank i ∧ v i = u j)
+    (g : ∀ i ∈ D, ∀ z, u i z = xor (xor (c i) (maxLowResidual F k i z)) (v i z))
+    (e : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool)
+    (he : ∀ q, Atom (fun z => e z q))
+    (fix : ∀ i, ∃ b, ∀ z, maxLowResidual F k i (e z) = b) :
+    N (T.image (precomp e)) + (w+1) + D.card ≤ N T := by
+  let f := maxLowResidual F k
+  let A := Finset.univ.image (fun i => norm (f i))
+  let B := D.image (fun i => norm (u i))
+  obtain ⟨par,cb,dead⟩ := maxLowResidual_chain_classes hF k D rank u c v link g e he fix
+  have dis : Disjoint A B := by
+    apply Finset.disjoint_left.mpr
+    intro x hx hy
+    obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hy
+    obtain ⟨j,_,eq⟩ := Finset.mem_image.mp hx
+    exact (par i hi).2 j eq.symm
+  have ca : A.card = w+1 := by
+    have inj : Function.Injective (fun i => norm (f i)) :=
+      fun _ _ h => (maxLowResidual_zero_classes hF k).2 (cmp_congr (upd (pos k 0) false) h)
+    simp [A,Finset.card_image_of_injective _ inj]
   have card : (A ∪ B).card = (w+1) + D.card := by rw [Finset.card_union_of_disjoint dis,ca,cb]
   rw [Nat.add_assoc,← card]
   apply drop_set e he
@@ -621,7 +643,7 @@ theorem maxLowResidual_chain_loss {w : ℕ}
     exact (triv_congr (cmp_congr e eq)).mp (.inl ⟨d,funext hd⟩)
   obtain ⟨i,hi,eq⟩ := Finset.mem_image.mp b
   apply (triv_congr (cmp_congr e eq)).mp
-  exact (state i hi).1
+  exact dead i hi
 
 /-- Any atom substitution making all maximum low bits constant also
 loses one additional class per selected literal parity output. -/
