@@ -116,3 +116,46 @@ Smallest named open Props (in order of difficulty):
   `strictSeparation_three_of_sixResidual` (`TwoKeyTopPiecesFrom1.lean`). Standard axioms.
 - Full `lake build` → `Build completed successfully (5841 jobs).` The only sorries in the tree are main's `TheLemma.lean` pieces.
 - Data for the new width 3 → 2 case: in the 1915 optimal SORT(2,3) families the best top tie kills ≥ 6, and |K| ∈ {3, 4}. So all of them fall in the residual Prop.
+
+---
+
+## Forced merges: pattern table (absorbing gates)
+
+Script: `twokey6/absorb.py`. Data: 1915 optimal 17-gate SORT(2,3) circuits, best top tie.
+- An **absorbing gate** is a gate f whose tie-restriction equals the restriction of one of its own inputs, where that input is a different class.
+  So f merges with its own input.
+- Kill = top-only deaths + classes whose restriction becomes trivial + merges.
+
+| kill | top-only | become trivial | merges | absorbing | absorbing with top-independent input | families |
+|---|---|---|---|---|---|---|
+| 6 | 2 | 0 | 4 | 4 | 2 | 120 |
+| 6 | 2 | 1 | 3 | 3 | 1 / 2 / 3 | 266 / 129 / 23 |
+| 6 | 2 | 2 | 2 | 2 | 0 / 1 / 2 | 27 / 106 / 26 |
+| 6 | 2 | 3 | 1 | 1 | 1 | 26 |
+| 6 | 3 | 0 | 3 | 3 | 1 | 635 |
+| 6 | 3 | 1 | 2 | 2 | 0 / 2 | 133 / 54 |
+| 6 | 4 | 0 | 2 | 2 | 1 | 117 |
+| 7 | 2 | 0 | 5 | 4 | 2 | 12 |
+| 7 | 2 | 1 | 4 | 3 | 1 / 2 / 3 | 55 / 19 / 4 |
+| 7 | 2 | 2 | 3 | 2 | 1 / 2 | 15 / 4 |
+| 7 | 2 | 3 | 2 | 1 | 1 | 3 |
+| 7 | 3 | 0 | 4 | 3 | 1 | 110 |
+| 7 | 3 | 1 | 3 | 2 | 2 | 8 |
+| 7 | 4 | 0 | 3 | 2 | 1 | 23 |
+
+Pattern:
+- **Every merge in a kill-6 family is an absorbing gate** (merges = absorbing in all 1662 kill-6 families).
+- In kill-7 families exactly one merge is not absorbing.
+- So "deaths (top-only + trivial) + absorbing gates ≥ 6" is the invariant behind the six on this data. It holds with equality whenever the kill is 6.
+- The absorbing input need not be top-independent: 160 families have absorbing gates all of whose absorbed inputs depend on the tops. So the formal version (ii) in the brief (one input independent of the tops) is **too narrow**.
+- **The suggested count "≥ 2 absorbing gates outside K when |K| = 3" is false on data**: 29 families with |K| = 3 have exactly 1 absorbing gate (26 with merges 1, 3 with merges 2).
+  They make up the six through 3 classes whose restriction becomes trivial. Only the sum is stable, not the absorbing count.
+  By |K| (merges, absorbing): |K| = 3: (1,1) 26, (2,1) 3, (2,2) 159, (3,2) 19, (3,3) 418, (4,3) 78, (4,4) 120, (5,4) 12; |K| = 4: (2,2) 304, (3,2) 31, (3,3) 635, (4,3) 110.
+
+### Lean status
+- Not attempted beyond the pieces above.
+- "Absorbing" is a property of a gate and its inputs, i.e. of an SL derivation, not of the family `Finset`. The existing class calculus (`drop_set`) sees only families, where "merges with its own input" is just "merges".
+- A faithful Prop needs a derivation-level count: for any SL derivation of S, deaths + absorbing gates under the 0-tie or 1-tie is ≥ 6.
+  Converting it back to N uses `drop_set` with chains of absorbing gates rooted at a non-absorbing class. That is routine, but the count itself is the open content, the same as `TwoKeySixResidualOpen`.
+- First case that resists, sharpened: in |K| = 3 families the six is 2 top-only + t trivial + (4 − t) absorbing, with t ∈ {0, …, 3}.
+  A proof has to trade "restriction becomes trivial" against "absorbed by own input" for the low-output control gates. No current lemma distinguishes these.
