@@ -127,3 +127,46 @@ Together with the AND-reader case this is `one_lemma` for that j. The AND-reader
 > **Mask cancellation costs two.** In a sorter circuit where pair j enters only through masked XOR readers, the masks are cancelled in at least two distinct classes that merge under the tie.
 
 This is the same O2 (XOR masking) obstruction already logged in OBSTACLES.md, now localised to one bit pair.
+
+## Testing the atom on the smallest model, and an amortised potential (2026-12-20, lead; hand analysis)
+
+### (2) The tiny model: the atom is false as stated
+**Model.**
+- Inputs a, b, z; mask m = z.
+- a and b are read only by k = b ⊕ z and g = a ⊕ k = a ⊕ b ⊕ z.
+- Required outputs: min = a∧b, max = a∨b and F = z.
+
+**Exact class count, by hand; no search needed:**
+- **Lower bound.** k, g, min and max are forced members and pairwise distinct non-trivial classes, so N ≥ 4.
+- **Upper bound.** {k, g, u = k⊕z, v = g⊕k, u∧v, u∨v} computes everything. Here u = b and v = a are *literals*, so they are trivial and N does not count them. So N = 4.
+- **Under the tie a = b = c:**
+  - k and g become z⊕c and z, both trivial;
+  - min and max become c.
+  - So kill = 4 = 2 readers + 2 outputs. There are **no extra merging classes**: the mask is cancelled by gates that compute literals, which cost gates but no classes.
+- **With a non-trivial mask** (m = z1∧z2, F = m): N = 5 and kill = 4 again. k and g merge into m, and the outputs become constant. The unmasking gates are again literals.
+- **Verdict.** "Mask cancellation costs two classes" is **false** for the bare function. Cancelling a mask back to a literal is free in N. Any proof needs the sorter's extra structure. In a sorter the readers' other inputs and the unmasked signals feed the comparison chain of the *other* bits, so the masked signals cannot simply be undone to literals at no cost. That is what has to be used.
+
+**Consequence for N.**
+- Compare with the unmasked circuit {a∧b, a∨b}: N = 2, kill 2.
+- The masked circuit has N larger by 2 (the readers), or by 3 if m exists only as a mask, and its kill is larger by exactly 2.
+- So masking does not lower the kill *relative to N*. It adds the same amount to both. This is the case for amortising rather than demanding 6 per step.
+
+### (1) Amortised potential
+- **Definitions.** Call pair j **masked** in a circuit if every reader of a_j, b_j is XOR-type and no gate reads both (the XOR case). Let M(S) be the number of masked pairs, and Ψ(S) = N(S) − 2·M(S).
+- **Claim needed (one inequality per step):** for every cone-minimal sorter circuit S of width ≥ 3 there is a pair j and a tie with
+  `kill_j(S) ≥ 6 + 2·(M(S|j) − M(S))`,
+  i.e. Ψ drops by at least 6.
+- **Base:** Ψ ≥ 8 at width 2, i.e. N ≥ 8 + 2·M for 2-bit sorter circuits.
+- **Conclusion:** then N ≥ Ψ ≥ 8 + 6(m−2) = 6m − 4, which is all `one_lemma` is used for.
+- **What the inequality asks in each case:**
+  - **Masked pair j tied, other pairs' status unchanged:** M drops by 1, so the requirement is kill ≥ 4. This is **already given** by Lemma 1 (kill ≥ |R| + 2 with |R| ≥ 2). The XOR case is absorbed.
+  - **Unmasked pair j tied, statuses unchanged:** kill ≥ 6 is needed. This is the AND-reader (cascade) case, where the hand count gives about 5 and the machine data shows 6–7.
+  - **A tie must not create masked pairs**, or each created one must be paid for with 2 extra kills.
+- **Remaining open pieces under this potential:**
+  - (P1) the AND-reader tie kills ≥ 6;
+  - (P2) ties never increase M, or pay for it;
+  - (P3) the width-2 base N ≥ 8 + 2M.
+  - (P3) is a finite statement about 4-input circuits up to cone-minimality. The proved 8 covers M = 0.
+- **Why this is not formalised.** The potential needs wiring (which gates read a_j). `SL` families in the Lean development are sets of functions without wiring, so a Lean statement needs a circuit-level layer first.
+
+**Recommendation:** pursue (1). The tiny model shows the per-step atom is false for the bare function, and that masking adds to N and to the kill in equal amounts. Amortisation converts the XOR case into a solved case (kill ≥ 4 suffices) and leaves the cascade case (P1), which the data supports.
