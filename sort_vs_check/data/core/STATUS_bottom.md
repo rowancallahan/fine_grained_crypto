@@ -257,3 +257,89 @@ Script `data/core/cancel_count.py`; output `data/core/cancel_count.out`.
   - Two-key: `machine/sort_2_3` (17, best known) [1, 0]; `sort_2_4` [2, 1, 0]; ripple and prefix sorters [2, 1] / [3, 2, 1].
   - The cancellation gates are the upper mux outputs computed from a whole-key comparison, e.g. min_j = a_j ⊕ (x_j ∧ ¬C) with C depending on the bottom bits.
 - So the separable model covers NO known circuit at width ≥ 3, including the best known two-key width-3 sorter. Whether separable minima are strictly costlier is untested. The conditional 8w − 2 is a theorem about a restricted model that the known good circuits do not belong to.
+
+## 2026-12-20: CancelStepOpen as a dichotomy (two keys first)
+New scripts: `data/core/cancel_struct.py` → `cancel_struct.out`, `data/core/kill_decomp.py`, `data/core/level_overlap.py`.
+New Lean: `SortVsCheck/LevelAll.lean`.
+- Build: `Build completed successfully (5821 jobs).`
+- Axioms: `slo_filter`, `bottom_classes_ge` and `N_ge_indep_add` each depend only on [propext, Classical.choice, Quot.sound].
+
+### New exact fact (Lean): the bottom-level cost does not need separability
+- `slo_filter`: in any straight-line family, the members failing a predicate are derivable over the members satisfying it.
+- So for EVERY sorter family, with or without cancellation gates:
+  - `bottom_classes_ge`: N(bottom-dependent part) ≥ G, given `BottomLevelCost n w G`;
+  - `N_ge_indep_add`: N S ≥ N(bottom-independent part T) + G.
+- Hence case B does not lose the +G. It loses the other term: T need not be straight-line, so N T ≥ B(w) is not available. The dichotomy is therefore NOT "fewer private bottom classes". The open part is entirely "does T still cost B(w) when it borrows from D".
+
+### (i) What cancellation parents look like (data, `cancel_struct.out`)
+Level j = the lowest j bits of every key.
+
+**Two keys** (6 circuits: machine sort_2_3/2_4, ripple, prefix):
+- Every cancellation gate is AND-type, with exactly ONE low-dependent parent.
+- Per circuit and level that parent is a single class: the whole-key or suffix comparison C.
+- It is a tie-breaker: it depends on the low bits only where the high prefixes tie. 6/6 at level 1, 5/5 at level 2, 2/2 at level 3.
+- The gate is g = x_j ∧ ¬C type. Its other parent vanishes on the tie set, because x_j = a_j ⊕ b_j = 0 when the prefixes tie.
+
+**Three keys** (92 circuits): two kinds.
+- AND-type with a tie-breaking parent: 155 one-dep + 263 both-dep gates at level 1.
+- XOR cancellation of two low-dependent parents carrying the same low dependence (u ⊕ v with u, v = (low part) ⊕ (different high functions)): 249 gates at level 1.
+- At level 1 only 84 of 1175 low-dependent parents are tie-breakers; at level 2, 509/509.
+- So for three keys the "tie-breaker" description is false at the bottom level. XOR pair cancellation is the main form there.
+
+### (ii) Chains: yes
+- Every low-dependent parent of a cancellation gate depends on EVERY level below j:
+  - two keys: all;
+  - three keys: 1175/1175 at level 1 and 501/509 at level 2.
+- So cancellation parents are global controls reaching down to the bottom.
+
+### (iii) The per-level inequality and the numbers
+Notation:
+- ψ_j sets all bits below level j to 0.
+- M_j = classes of S∘ψ_j depending on level j.
+- m(f) = the number of levels at which f is counted.
+
+Inequalities:
+- Counting (exact): N S ≥ Σ_j φ_j, where φ_j = Σ_{f counted at j} 1/m(f). Equivalently N S ≥ Σ_j |M_j| − Σ_f (m(f) − 1)⁺.
+- `bottom_classes_ge` applied to S∘ψ_j (paper: precomp by an atom embedding) gives |M_j| ≥ G at every level where `BottomLevelCost` applies.
+- The loss is the overlap: control classes counted at several levels.
+
+Data (`level_overlap.py`; private = counted at one level only):
+
+| circuit | N | M_j bottom→top | overlap | private per level | fair share φ_j |
+|---|---|---|---|---|---|
+| sort_2_2 | 9 | 5, 4 | 0 | 5, 4 | 5, 4 |
+| sort_2_3 (best known) | 17 | 8, 8, 5 | 6 | **4**, 5, 4 | 5.67, 6.67, 4.67 |
+| sort_2_4 | 24 | 10, 10, 8, 5 | 12 | **4**, 5, 5, 4 | 6.17, 7.17, 6.17, 4.5 |
+| ripple_3 | 19 | 11, 8, 5 | 7 | 6, **4**, 4 | 8.17, 6.17, 4.67 |
+| ripple_4 | 26 | 14, 11, 8, 5 | 15 | 6, **4**, **4**, 4 | 9, 7, 5.5, 4.5 |
+| prefix_3 / prefix_4 | 19 / 27 | | 4 / 9 | ≥ 6 below the top | ≥ 6.25 below the top |
+
+Three keys, w = 3 (92 circuits):
+- Private per level is as low as **3** at levels 1 and 2 (target 8).
+- Fair share is at least 22.0 / 18.8 / 11.3 (bottom / middle / top).
+- The smallest circuit has N = 54, against the proved bound 20 and the target 8w−2 = 22. These circuits are loose, so the data do not probe tightness.
+
+**Do the numbers reach 5 (two keys) and 8 (three keys)?**
+- **Private classes alone: NO.**
+  - Two keys: as low as 4 at non-top levels, short by **1**. It happens at exactly the levels served by the shared comparison.
+  - Three keys: as low as 3, short by 5.
+- **With the fair share of the control chain: yes on every stored circuit.**
+  - Two keys: ≥ 5.67 at every non-top level.
+  - Three keys: ≥ 18.8, uninformative.
+- Overlap grows about 3 per level (6 at w = 3, 12 at w = 4). That is the size of the comparison chain, consistent with the 3w−2 comparison bound.
+
+**Why the comparison bound does not directly supply the share.**
+- The chain classes are already inside Σ|M_j|. The cmp bound is a LOWER bound on their number, while the loss is the OVERLAP (their multiplicity).
+- What is needed is a lower bound on the number of multi-level classes relative to the deficit levels.
+- Two-key form, checked on all 6 stored two-key circuits:
+  - (I1) every non-top level has ≥ 4 private classes;
+  - (I2) #multi-level classes ≥ #levels with exactly 4 private classes.
+
+  Data: sort_2_3: 2 deficit levels, 4 multi-level classes. sort_2_4: 2, 6. ripple_3: 2, 5. ripple_4: 3, 8. prefix: 0.
+- (I1) + (I2) would give N ≥ 5(w−1) + 4 − (deficit) + (multi) ≥ 5w − 1, which beats `TwoBottomOpen`'s 5w − 2.
+- Neither (I1) nor (I2) is proved. (I2) is a statement about how many classes a global control must have per level it serves. That is where `cmp_size_ge_three` would have to enter, applied to the control chain rather than to the whole circuit. I have not found a way to extract an LE computation from an arbitrary chain, because the tie-breaker need not equal LE.
+- Three keys: no analogue tested, because private counts (3) are far below 8 and no near-tight circuits exist.
+
+**Summary of the gap.**
+- Two keys: the per-level count is short by 1 private class at the levels using the shared comparison. The missing term is a lower bound on multi-level control classes per served level.
+- Three keys: short by up to 5 private classes. Both kinds of cancellation (tie-breaker AND, XOR pairs) occur, and only loose circuits exist.
