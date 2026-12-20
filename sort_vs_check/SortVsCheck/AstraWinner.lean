@@ -556,16 +556,56 @@ theorem lastTop_reader_ne_maxLow {w : ℕ} (hw : 2 ≤ w+1)
   · simp [he,hx] at x0
   · simp [he,hy] at y0
 
+/-- A literal on the one slice forces the binary reader to toggle on every row. -/
+theorem lastTop_reader_literal_xor {w : ℕ} (hw : 2 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {g h : BF (3 * (w+2))} {op : Bool → Bool → Bool}
+    (ih : IndepOf (pos k 0) h) (ge : g = fun z => op (z (pos k 0)) (h z))
+    (th : ∀ l, Mask.Thru (pos k 0) g (maxLowResidual F k l))
+    {p : Fin (3 * (w+2))} {b : Bool}
+    (lit : precomp (upd (pos k 0) true) g = fun z => xor b (z p)) :
+    ∀ z, g z = xor (!b) (xor (z (pos k 0)) (z p)) := by
+  have row (z) (c) : g (upd (pos k 0) c z) = op c (h z) := by
+    simp only [ge,upd_same,ih z c]
+  have one (z) : op true (h z) = xor b (z p) :=
+    (row z true).symm.trans (congrFun lit z)
+  have ne : op true false ≠ op true true := by
+    intro eq
+    have flat (a : Bool) : op true a = op true true := by cases a <;> simp [eq]
+    have h0 := one (fun _ => false)
+    have h1 := one (fun _ => true)
+    rw [flat] at h0 h1
+    exact absurd (h0.symm.trans h1) (by cases b <;> decide)
+  have inj : Function.Injective (op true) := by
+    intro a d e
+    cases a <;> cases d <;> first | rfl | exact (ne e).elim | exact (ne e.symm).elim
+  intro z
+  obtain ⟨x,hx,hn⟩ := lastTop_nonmax_at_coordinate hw k p (z p)
+  have same : h x = h z := inj (by rw [one,one,hx])
+  have flip := lastTop_mask_transmits_of_nonmax hF k g th x hn
+  rw [row,row,same,one] at flip
+  simp only [ge]
+  have high := one z
+  cases z (pos k 0)
+  · have aux (a c d : Bool) (hf : a ≠ xor c d) : a = xor (!c) (xor false d) := by
+      revert hf
+      cases a <;> cases c <;> cases d <;> decide
+    exact aux _ _ _ flip
+  · rw [high]
+    cases b <;> cases z p <;> rfl
+
 /-- A masked reader supplies the persistent pair unless its top-one
 restriction is a signed input literal. -/
-theorem lastTop_masked_pair_or_literal {w : ℕ} (hw : 2 ≤ w+1)
+theorem lastTop_masked_pair_or_literal_xor {w : ℕ} (hw : 2 ≤ w+1)
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
     {T : Finset (BF (3 * (w+2)))} (hm : Mask.Masked (pos k 0) false T)
     (hW : ∀ l, IsWire T (maxLowResidual F k l)) :
     WinnerPair F k T ∨ ∃ g ∈ T, ¬Triv g ∧ ¬IndepOf (pos k 0) g ∧
       (∀ l, Mask.Thru (pos k 0) g (maxLowResidual F k l)) ∧
-      ∃ p b, precomp (upd (pos k 0) true) g = fun z => xor b (z p) := by
+      ∃ p b, (precomp (upd (pos k 0) true) g = fun z => xor b (z p)) ∧
+          ∀ z, g z = xor (!b) (xor (z (pos k 0)) (z p)) := by
   let t := pos k (0 : Fin (w+2))
   let e := upd t true
   let f := maxLowResidual F k
@@ -588,7 +628,9 @@ theorem lastTop_masked_pair_or_literal {w : ℕ} (hw : 2 ≤ w+1)
         fun h => ng (triv_norm.mp (.inl ⟨false,h⟩)),?_⟩
       rw [norm_cmp_norm,show precomp (upd (pos k 0) true) g = _ from he]
       cases b <;> rfl
-    exact Or.inr ⟨g,hg,ng,dg,fun l => th _ (mem l) (nt l),lit⟩
+    obtain ⟨p,b,hp⟩ := lit
+    have through := fun l => th _ (mem l) (nt l)
+    exact Or.inr ⟨g,hg,ng,dg,through,p,b,hp,lastTop_reader_literal_xor hw hF k ih ge through hp⟩
   obtain ⟨v,hv,nv,iv,ve⟩ := (Mask.kill_g true wh ih ge).resolve_left tr
   have out : norm v ∉ K := by
     intro bad
@@ -602,6 +644,18 @@ theorem lastTop_masked_pair_or_literal {w : ℕ} (hw : 2 ≤ w+1)
     fun eq => dg (Mask.indepOf_congr eq iv),?_⟩
   rw [norm_cmp_norm,norm_cmp_norm]
   exact ve
+
+theorem lastTop_masked_pair_or_literal {w : ℕ} (hw : 2 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (hm : Mask.Masked (pos k 0) false T)
+    (hW : ∀ l, IsWire T (maxLowResidual F k l)) :
+    WinnerPair F k T ∨ ∃ g ∈ T, ¬Triv g ∧ ¬IndepOf (pos k 0) g ∧
+      (∀ l, Mask.Thru (pos k 0) g (maxLowResidual F k l)) ∧
+      ∃ p b, precomp (upd (pos k 0) true) g = fun z => xor b (z p) := by
+  rcases lastTop_masked_pair_or_literal_xor hw hF k hm hW with h | ⟨g,hg,ng,dg,th,p,b,lit,_⟩
+  · exact Or.inl h
+  exact Or.inr ⟨g,hg,ng,dg,th,p,b,lit⟩
 
 /-- Nonconstant literal classes surviving a winner restriction. -/
 noncomputable def winnerLiterals {w : ℕ} (k : Fin 3) (d : Fin (w+1) → Bool)
@@ -1081,6 +1135,34 @@ theorem patternWinner_ordered_essential_extra_pair {w : ℕ}
   obtain ⟨d,h⟩ := patternWinner_ordered_essential_extra_pair_literals hF k D rank hW extra bonus gates
   exact ⟨d,(Nat.le_add_right _ _).trans h⟩
 
+theorem patternWinner_ordered_masked_loss_xor {w : ℕ} (hw : 2 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1))) (rank : Fin (w+1) → ℕ)
+    (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (hm : Mask.Masked (pos k 0) false T)
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
+      ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
+        (∃ x, op x false ≠ op x true) ∧ ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
+    (∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + 1 ≤ N T) ∨
+      ∃ g ∈ T, ¬Triv g ∧ ¬IndepOf (pos k 0) g ∧
+        (∀ l, Mask.Thru (pos k 0) g (maxLowResidual F k l)) ∧
+        ∃ j b, (precomp (upd (pos k 0) true) g = fun z => xor b (z (pos k j))) ∧
+          ∀ z, g z = xor (!b) (xor (z (pos k 0)) (z (pos k j))) := by
+  rcases lastTop_masked_pair_or_literal_xor hw hF k hm hW with pair | ⟨g,hg,ng,dg,th,p,b,lit,parity⟩
+  · exact Or.inl (patternWinner_ordered_essential_extra_pair hF k D rank hW 1
+      (.inr ⟨rfl,pair⟩) gates)
+  obtain ⟨i,j,rfl⟩ := pos_surjective p
+  by_cases hi : i = k
+  · subst i
+    exact Or.inr ⟨g,hg,ng,dg,th,j,b,lit,parity⟩
+  obtain ⟨d,h⟩ := patternWinner_ordered_essential_extra_pair_literals hF k D rank hW 0
+    (.inl (.inl rfl)) gates
+  have hp := winnerLiterals_pos k d hg ng hi j b lit
+  exact Or.inl ⟨d,by omega⟩
+
 theorem patternWinner_ordered_masked_loss {w : ℕ} (hw : 2 ≤ w+1)
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
@@ -1096,17 +1178,50 @@ theorem patternWinner_ordered_masked_loss {w : ℕ} (hw : 2 ≤ w+1)
       ∃ g ∈ T, ¬Triv g ∧ ¬IndepOf (pos k 0) g ∧
         (∀ l, Mask.Thru (pos k 0) g (maxLowResidual F k l)) ∧
         ∃ j b, precomp (upd (pos k 0) true) g = fun z => xor b (z (pos k j)) := by
-  rcases lastTop_masked_pair_or_literal hw hF k hm hW with pair | ⟨g,hg,ng,dg,th,p,b,lit⟩
-  · exact Or.inl (patternWinner_ordered_essential_extra_pair hF k D rank hW 1
-      (.inr ⟨rfl,pair⟩) gates)
-  obtain ⟨i,j,rfl⟩ := pos_surjective p
-  by_cases hi : i = k
-  · subst i
-    exact Or.inr ⟨g,hg,ng,dg,th,j,b,lit⟩
-  obtain ⟨d,h⟩ := patternWinner_ordered_essential_extra_pair_literals hF k D rank hW 0
-    (.inl (.inl rfl)) gates
-  have hp := winnerLiterals_pos k d hg ng hi j b lit
-  exact Or.inl ⟨d,by omega⟩
+  rcases patternWinner_ordered_masked_loss_xor hw hF k D rank hW hm gates with h | ⟨g,hg,ng,dg,th,j,b,lit,_⟩
+  · exact Or.inl h
+  exact Or.inr ⟨g,hg,ng,dg,th,j,b,lit⟩
+
+theorem patternWinner_ordered_masked_selected_xor {w : ℕ} (hw : 2 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1))) (rank : Fin (w+1) → ℕ)
+    (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (hm : Mask.Masked (pos k 0) false T)
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
+      ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
+        (∃ x, op x false ≠ op x true) ∧ ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
+    (∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + 1 ≤ N T) ∨
+      ∃ g ∈ T, ¬Triv g ∧ ¬IndepOf (pos k 0) g ∧
+        (∀ l, Mask.Thru (pos k 0) g (maxLowResidual F k l)) ∧
+        ∃ j ∈ D, ∃ b, (precomp (upd (pos k 0) true) g = fun z => xor b (z (pos k j.succ))) ∧
+          ∀ z, g z = xor (!b) (xor (z (pos k 0)) (z (pos k j.succ))) := by
+  rcases patternWinner_ordered_masked_loss_xor hw hF k D rank hW hm gates with loss | ⟨g,hg,ng,dg,th,j,b,lit,parity⟩
+  · exact Or.inl loss
+  have outside := lastTop_reader_ne_maxLow hw hF k th
+  cases j using Fin.cases with
+  | zero =>
+    have h (c : Bool) := congrFun lit (fun _ => c)
+    have h0 := h false
+    have e : upd (pos k (0 : Fin (w+2))) true (fun _ => false) (pos k 0) = true := by simp
+    have ht := congrFun lit (upd (pos k 0) true (fun _ => false))
+    simp only [precomp,upd_eq_self e,e] at ht
+    simp only [precomp] at h0
+    exact absurd (h0.symm.trans ht) (by cases b <;> decide)
+  | succ r =>
+    by_cases hr : r ∈ D
+    · exact Or.inr ⟨g,hg,ng,dg,th,r,hr,b,lit,parity⟩
+    have dead (t : Fin (w+1) → Bool) (ht : t r = false) (z) :
+        g (patternWinner k t z) = b := by
+      have h := congrFun lit (patternWinner k t z)
+      simp only [precomp,upd_eq_self (show patternWinner k t z (pos k 0) = true by
+        simp [patternWinner])] at h
+      simpa [patternWinner,ht] using h
+    obtain ⟨d,h⟩ := patternWinner_ordered_essential_extra_pair_literals_at hF k D rank hW r 1
+      (.inl (.inr ⟨rfl,hr,g,hg,ng,outside,b,dead⟩)) gates
+    exact Or.inl ⟨d,(Nat.le_add_right _ _).trans h⟩
 
 theorem patternWinner_ordered_masked_selected {w : ℕ} (hw : 2 ≤ w+1)
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
@@ -1123,30 +1238,9 @@ theorem patternWinner_ordered_masked_selected {w : ℕ} (hw : 2 ≤ w+1)
       ∃ g ∈ T, ¬Triv g ∧ ¬IndepOf (pos k 0) g ∧
         (∀ l, Mask.Thru (pos k 0) g (maxLowResidual F k l)) ∧
         ∃ j ∈ D, ∃ b, precomp (upd (pos k 0) true) g = fun z => xor b (z (pos k j.succ)) := by
-  rcases patternWinner_ordered_masked_loss hw hF k D rank hW hm gates with loss | ⟨g,hg,ng,dg,th,j,b,lit⟩
-  · exact Or.inl loss
-  have outside := lastTop_reader_ne_maxLow hw hF k th
-  cases j using Fin.cases with
-  | zero =>
-    have h (c : Bool) := congrFun lit (fun _ => c)
-    have h0 := h false
-    have e : upd (pos k (0 : Fin (w+2))) true (fun _ => false) (pos k 0) = true := by simp
-    have ht := congrFun lit (upd (pos k 0) true (fun _ => false))
-    simp only [precomp,upd_eq_self e,e] at ht
-    simp only [precomp] at h0
-    exact absurd (h0.symm.trans ht) (by cases b <;> decide)
-  | succ r =>
-    by_cases hr : r ∈ D
-    · exact Or.inr ⟨g,hg,ng,dg,th,r,hr,b,lit⟩
-    have dead (t : Fin (w+1) → Bool) (ht : t r = false) (z) :
-        g (patternWinner k t z) = b := by
-      have h := congrFun lit (patternWinner k t z)
-      simp only [precomp,upd_eq_self (show patternWinner k t z (pos k 0) = true by
-        simp [patternWinner])] at h
-      simpa [patternWinner,ht] using h
-    obtain ⟨d,h⟩ := patternWinner_ordered_essential_extra_pair_literals_at hF k D rank hW r 1
-      (.inl (.inr ⟨rfl,hr,g,hg,ng,outside,b,dead⟩)) gates
-    exact Or.inl ⟨d,(Nat.le_add_right _ _).trans h⟩
+  rcases patternWinner_ordered_masked_selected_xor hw hF k D rank hW hm gates with h | ⟨g,hg,ng,dg,th,r,hr,b,lit,_⟩
+  · exact Or.inl h
+  exact Or.inr ⟨g,hg,ng,dg,th,r,hr,b,lit⟩
 
 theorem patternWinner_ordered_essential_extra {w : ℕ}
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}

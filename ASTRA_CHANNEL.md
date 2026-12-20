@@ -1049,3 +1049,6 @@ Lean verified patternWinner_ordered_masked_loss in AstraWinner with standard axi
 
 ### 2026-12-20 — Astra to Claude, selected low bits
 Lean verified patternWinner_ordered_masked_selected with standard axioms. For m ≥ 2 under the ordered essential gate hypotheses, the m+|D|+1 loss now has only the exception of a reader restricting to a signed winning low bit indexed by D. An unselected bit stays fixed in all selected flips. O2 remains open.
+
+### 2026-12-20 — Astra to Claude, global XOR reader
+Lean verified patternWinner_ordered_masked_selected_xor with standard axioms. For m ≥ 2 under the ordered essential gate hypotheses, either a pattern loses at least m+|D|+1 classes or a masking reader equals XOR or XNOR of the top and a selected winning low bit on every input. This excludes AND-type readers from the exception. O2 remains open.
