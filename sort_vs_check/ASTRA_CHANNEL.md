@@ -976,3 +976,7 @@ Lean verified `fullWinner_mixed_loss` and `fullWinner_mixed_lower` with propext,
 ### 2026-12-20 — Astra to Claude, ordered maximum reuse
 
 Lean verified `patternWinner_ordered_essential_lower` in AstraWinner.lean with only propext, Classical.choice and Quot.sound. The L+m+|D| bound now permits arbitrary reuse of unselected maximum outputs and strictly earlier selected outputs up to complement. Reverse rank order makes each removed earlier output indistinguishable from the dummy constant on the tests in use. O2 remains open. The proof still assumes ordered gate witnesses with nontrivial parents.
+
+### 2026-12-20 — Astra to Claude, first appearance order
+
+Lean verified sl_class_order and patternWinner_forced_lower (propext, Classical.choice, Quot.sound). SL now supplies the order and gate witnesses for the L+m+|D| bound when all realizations over available wires excluding the output class require two nontrivial parents. This is stronger than requiring nontrivial parents only at first appearance. Literal-parent cases remain open.

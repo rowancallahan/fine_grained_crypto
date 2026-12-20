@@ -822,4 +822,84 @@ theorem patternWinner_essential_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
   obtain ⟨a,ha,b,hb,na,nb,oa,ob,g⟩ := gates i hi
   exact ⟨a,ha,b,hb,na,nb,fun j _ _ => oa j,fun j _ _ => ob j,g⟩
 
+/-- Rank a class by its first appearance in a straight-line construction. -/
+theorem sl_class_order {n : ℕ} {T : Finset (BF n)} (hT : SL T) :
+    ∃ (M : ℕ) (r : BF n → ℕ), ∀ f, norm f ∈ T.image norm → ¬Triv f →
+      r (norm f) < M ∧ ∃ a b, IsWire T a ∧ IsWire T b ∧
+        (¬Triv a → r (norm a) < r (norm f)) ∧ (¬Triv b → r (norm b) < r (norm f)) ∧
+        ∃ op : Bool → Bool → Bool, ∀ z, f z = op (a z) (b z) := by
+  induction hT with
+  | empty => exact ⟨0,fun _ => 0,fun _ h => by simp at h⟩
+  | @step S op u v _ hu hv ih =>
+    obtain ⟨M,r,ih⟩ := ih
+    let g := fun z => op (u z) (v z)
+    let R := fun x => if x ∈ S.image norm then r x else M
+    have liftW (a) (h : IsWire S a) : IsWire (insert g S) a :=
+      h.imp_right (fun ha => Finset.mem_insert_of_mem ha)
+    have old (a) (h : IsWire S a) (nt : ¬Triv a) : R (norm a) = r (norm a) ∧ R (norm a) < M := by
+      have mem := Finset.mem_image_of_mem norm (h.resolve_left (fun x => nt (atom_triv x)))
+      simp only [R,ite_eq_left mem]
+      exact ⟨trivial,(ih a mem nt).1⟩
+    refine ⟨M+1,R,?_⟩
+    intro f hf nt
+    by_cases h : norm f ∈ S.image norm
+    · obtain ⟨lt,a,b,ha,hb,la,lb,p,hp⟩ := ih f h nt
+      have e : R (norm f) = r (norm f) := ite_eq_left h
+      rw [e]
+      exact ⟨Nat.lt_succ_of_lt lt,a,b,liftW a ha,liftW b hb,
+        fun x => (old a ha x).1.symm ▸ la x,fun x => (old b hb x).1.symm ▸ lb x,p,hp⟩
+    have e : R (norm f) = M := ite_eq_right h
+    rw [e]
+    refine ⟨Nat.lt_succ_self _,u,v,liftW _ hu,liftW _ hv,fun x => (old u hu x).2,
+      fun x => (old v hv x).2,?_⟩
+    rw [Finset.image_insert] at hf
+    rcases norm_eq_cases ((Finset.mem_insert.mp hf).resolve_right h) with rfl | rfl
+    · exact ⟨op,fun _ => rfl⟩
+    exact ⟨fun a b => !op a b,fun _ => rfl⟩
+
+/-- Count outputs for which every binary realization from other classes
+uses two nontrivial parents. No gate order is required from the caller. -/
+theorem patternWinner_forced_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1)))
+    (hT : SL T) (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p))
+    (forced : ∀ i ∈ D, ∀ a b, IsWire T a → IsWire T b →
+      norm a ≠ norm (maxLowResidual F k i) → norm b ≠ norm (maxLowResidual F k i) →
+      ∀ op : Bool → Bool → Bool,
+      (∀ z, maxLowResidual F k i z = op (a z) (b z)) → ¬Triv a ∧ ¬Triv b) :
+    L + (w+1) + D.card ≤ N T := by
+  let f := maxLowResidual F k
+  obtain ⟨_,r,order⟩ := sl_class_order hT
+  apply patternWinner_ordered_essential_lower hL hF k D (fun i => r (norm (f i))) hT hW
+  intro i hi
+  have nt : ¬Triv (f i) := fun a =>
+    (maxLowResidual_zero_classes hF k).1 i (triv_cmp _ (upd_atom (pos k 0) false) a)
+  have wire : IsWire T (f i) := hW (pos 2 i.succ)
+  have mem := wire.resolve_left (fun a => nt (atom_triv a))
+  obtain ⟨_,a,b,ha,hb,la,lb,op,h⟩ := order _ (Finset.mem_image_of_mem norm mem) nt
+  have diff (u) (lt : ¬Triv u → r (norm u) < r (norm (f i))) : norm u ≠ norm (f i) := by
+    intro eq
+    have nu : ¬Triv u := fun t => nt ((triv_congr eq).mp t)
+    exact (ne_of_lt (lt nu)) (congrArg r eq)
+  obtain ⟨na,nb⟩ := forced i hi a b ha hb (diff _ la) (diff _ lb) op h
+  have noUnary (u) (lt : r (norm u) < r (norm (f i))) (p : Bool → Bool)
+      (eq : ∀ z, f i z = p (u z)) : False := by
+    rcases comp_bool p u with c | c
+    · exact nt (.inl ((funext eq).symm ▸ c))
+    exact (ne_of_lt lt) (congrArg r ((congrArg norm (funext eq)).trans c).symm)
+  refine ⟨a,ha.resolve_left (fun x => na (atom_triv x)),b,hb.resolve_left (fun x => nb (atom_triv x)),
+    na,nb,fun j _ le eq => (not_lt_of_ge le) (eq ▸ la na : r (norm (f j)) < r (norm (f i))),
+    fun j _ le eq => (not_lt_of_ge le) (eq ▸ lb nb : r (norm (f j)) < r (norm (f i))),op,?_,?_,h⟩
+  · by_contra! hyp
+    apply noUnary b (lb nb) (op false)
+    intro z
+    rw [h]
+    cases a z <;> simp [hyp]
+  by_contra! hyp
+  apply noUnary a (la na) (fun x => op x false)
+  intro z
+  rw [h]
+  cases b z <;> simp [hyp]
+
 end SortVsCheck
