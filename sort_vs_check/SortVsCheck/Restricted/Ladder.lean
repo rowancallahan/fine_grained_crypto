@@ -442,6 +442,28 @@ theorem sliced_sort_route {m w : ℕ} (x y : KV (m + 1) w) (π : Equiv.Perm (Fin
     ∃ cfg, ∀ r, selOut (chainNet m) cfg (fun i => x i j) r = y r j :=
   slice_route m _ _ fun r => ⟨π r, by rw [hπ]⟩
 
+/-! ## M3 vs the checker: first concrete crossing -/
+
+theorem two_pow_93_lt : 2 ^ 93 < (27 : ℕ).factorial := by
+  simp only [Nat.factorial]; norm_num
+
+/-- **M3 separation at `(n, w) = (27, 5)`.** Any selector DAG that sorts 27 keys of 5 bits has
+data-path cost `5 L ≥ 5 · 94 = 470` bit selectors, which exceeds the proved general-`B₂` checker
+bound `(n-1)(4w-3)+(n-2) = 467` (`Checker.exists_checker_B2`). At `n = 27` only `w = 5` works
+(`94 w > 104 w - 53` iff `w ≤ 5`, and `n ≤ 2^w` needs `w ≥ 5`). It is the smallest `n` at which
+the M3 count beats this checker bound (checked numerically for `n ≤ 26` at `w = ⌈log₂ n⌉`, the
+best `w` for each `n`). -/
+theorem m3_sep_27 {L : ℕ} (S : SelNet 27 L)
+    (ctrl : KV 27 5 → Fin L → Bool) (hS : SelSorts S ctrl) :
+    (27 - 1) * (4 * 5 - 3) + (27 - 2) < 5 * L := by
+  have hn : 27 ≤ 2 ^ 5 := by norm_num
+  have hf := selnet_factorial_le hn S ctrl hS
+  have hL : 94 ≤ L := by
+    by_contra h
+    have : 2 ^ L ≤ 2 ^ 93 := Nat.pow_le_pow_right (by norm_num) (by omega)
+    have := two_pow_93_lt; omega
+  omega
+
 /-! ## M5: general `B₂` (open) -/
 
 /-- **OPEN (M5).** In general `B₂`, the sorter/checker ratio for `n` keys of `w ≥ ⌈log₂ n⌉` bits
@@ -453,3 +475,5 @@ def M5GrowthOpen : Prop :=
       c * ((n - 1) * (4 * w - 3) + (n - 2)) ≤ S.size
 
 end SortVsCheck.Restricted.Ladder
+
+#print axioms SortVsCheck.Restricted.Ladder.m3_sep_27
