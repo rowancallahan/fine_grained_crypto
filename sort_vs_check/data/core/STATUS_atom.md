@@ -303,3 +303,9 @@ Build: `lake build SortVsCheck.CircuitLayer` and `lake build SortVsCheck.Tests.A
   - 134-family fragment (g4 = a1 ∧ b2 as the concrete "other bits" gate): `frag_exact` shows exactly {g0, g8, g6, g7, g9, g10}, six of seven gates, are `LocalDegen` under `embAt 1 0` (g4 is not). `frag_g9_twin` shows g9's inputs merge.
   - Meeting gate `G = (b0 ⊕ p) ∧ (h ∧ s)`: `meet_exact` shows only the masked reader `A = b0 ⊕ p` is `LocalDegen`; `G` is not.
 - **Not done:** the count of the `MaskedReader` hypothesis on the 1915 width-3 families (needs the machine lead's computable defs, which are not on main yet). The fragment and meeting examples are not full derivations of sorters.
+
+### Lead review of the circuit layer (2026-12-20)
+- Merged. `SortVsCheck.CircuitLayer` is in the root import. Full `lake build` → "Build completed successfully (5855 jobs)." `lake build SortVsCheck.Tests.AtomTests` → "Build completed successfully (5514 jobs)."; the test file is not root-imported.
+- Sorry warnings are unchanged: `Open.lean:17`, `Statements.lean:48, 58, 71`, `TheLemma.lean:26`.
+- **Caveat on `MaskedReader` / `MaskedTopReaderLocal`.** They are stated on the unrestricted derivation of S: exactly one gate has an input equal to ±(top bit r). The prose MaskedTopReader is stated in U = S|_{t=0}, *after* the AND/OR/first-non-symmetric layer is removed. In a sorter family the top outputs AND(a0,b0) and OR(a0,b0) usually read both top bits directly, which violates the single-reader hypothesis. So the Lean Prop is **narrower** than the prose claim: its hypothesis rarely holds, and it is not equivalent to it.
+- The faithful version needs the derivation of U, the image of S under `upd t false`. `exists_der` gives one, but the gate indices are not related to S's. Left as a follow-up. The Lean Props are kept under their current names, documented here as the narrow form.

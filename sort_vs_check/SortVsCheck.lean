@@ -223,6 +223,7 @@ public import SortVsCheck.TheLemma
 public import SortVsCheck.FromTheLemma
 public import SortVsCheck.SeedFree
 public import SortVsCheck.PairTie
+public import SortVsCheck.CircuitLayer
 public import SortVsCheck.TwoKeyTopPiecesFrom1
 public import SortVsCheck.Seed14
 public import SortVsCheck.BottomPeel
