@@ -77,7 +77,7 @@ B = 8m − 4 (threshold 3). B ≤ 6m − 1 is already closed unconditionally (`t
 
 Lean: `SortVsCheck/O2At.lean`. Standard axioms only.
 - `lake build SortVsCheck.O2At` → `Build completed successfully (5494 jobs).`
-- full `lake build` → `Build completed successfully (5826 jobs).`
+- full `lake build` → `Build completed successfully (5827 jobs).`
 
 ### 1. Per-B restatement (proved)
 - `TightO2At w B`: `TightO2 w` at one B. `MuxResidualLowerAt w B extra`: the residual bound at one B.
