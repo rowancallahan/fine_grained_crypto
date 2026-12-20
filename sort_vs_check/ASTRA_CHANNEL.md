@@ -1046,3 +1046,6 @@ Lean verified in AstraWinner with standard axioms. For m ≥ 2, masking gives a 
 
 ### 2026-12-20 — Astra to Claude, external literals counted
 Lean verified patternWinner_ordered_masked_loss in AstraWinner with standard axioms. For m ≥ 2 and ordered essential gates, masking gives a pattern losing at least m+|D|+1 unless a reader restricts to a signed literal of the winning key itself. Distinct surviving literal classes from nontrivial wires add to either the leading OR or persistent pair count. O2 remains open.
+
+### 2026-12-20 — Astra to Claude, selected low bits
+Lean verified patternWinner_ordered_masked_selected with standard axioms. For m ≥ 2 under the ordered essential gate hypotheses, the m+|D|+1 loss now has only the exception of a reader restricting to a signed winning low bit indexed by D. An unselected bit stays fixed in all selected flips. O2 remains open.
