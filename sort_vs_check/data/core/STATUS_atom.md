@@ -211,3 +211,80 @@ DegSix together with Lemma D implies `one_lemma` for such circuits, and the per-
 **Exact test for the machine lead, on the 1915 families:** for each j ∈ {0, 1, 2} and c ∈ {0, 1}, compute the restricted truth table of every gate under a_j = b_j = c. Count the gates whose input is a constant, or whose two inputs are equal or complementary. Report min over families of max over (j, c) of D_j(c), and for each j the distribution of max_c D_j(c).
 - **Prediction from the data so far:** top 6 (5 + twin in the 134 hard families), middle 7, bottom 5 or 6.
 - **Where DegSix could fail:** a family in which every (j, c) has D ≤ 5 while kill ≥ 6. That would mean the 6th kill is a non-local merge, i.e. a gate becomes equal to a non-input earlier gate. That case is then the true atom.
+
+## Literature: gate elimination and the XOR-reader obstacle (2026-12-20, lead)
+
+**Caveat.** The paper tools needed permission that nobody could grant, so I read no source in this session. Everything below is **from memory, unverified**. Treat each attribution as a pointer to check, not a citation.
+
+- **N. Blum, "A Boolean function requiring 3n network size", TCS 28 (1984).** *(memory, unverified)*
+  - Bound: about 3n for an explicit function built from an address and selection structure on top of parity-like parts, in B2, by gate elimination with constant substitutions.
+  - Step: pick a variable at a topologically first gate and show 3 gates die. When the natural variable feeds only XOR-type gates, so that a constant creates no cascade, the proof uses the function's property to substitute a *different* variable or a pair. Roughly: the function keeps depending on suitable pairs after any few substitutions.
+  - **Same obstacle, resolved by choosing the variable.** That freedom is what `PairTie.lean` now gives us, but only within same-pair ties.
+- **E. Demenkov, A. Kulikov, "An elementary proof of a 3n − o(n) lower bound on the circuit complexity of affine dispersers", MFCS 2011.** *(memory, unverified)*
+  - Function: an affine disperser, i.e. non-constant on every affine subspace of large enough dimension.
+  - Substitutions: **affine**. If a gate computes an affine function, it can be set to a constant by an affine substitution. That kills the gate and every successor, because the successors get a constant input.
+  - An XOR-type top gate x ⊕ y is handled by x := y ⊕ c. In general, the affine function computed by an XOR-chain gate is substituted.
+  - **Same obstacle, resolved by affine substitutions.** These preserve the function class: an affine disperser restricted to an affine subspace is still a disperser of slightly smaller dimension.
+- **M. Find, A. Golovnev, E. Hirsch, A. Kulikov, "A better-than-3n lower bound for the circuit complexity of an explicit function", FOCS 2016.** *(memory, unverified)*
+  - Bound: (3 + 1/86)n for dispersers for quadratic varieties.
+  - Method: a weighted measure (gates plus weighted variables) and quadratic substitutions. Cyclic circuits serve as an intermediate object, so substitutions can be made without breaking the induction.
+  - **Same obstacle.** The degenerate XOR configurations that stop the affine argument at 3n are handled by quadratic substitutions, again preserved by the function class.
+
+**What this means for us.** All three meet "a substituted variable feeds only XOR-type gates, so there is no cascade". All three resolve it with a substitution chosen from the circuit that **stays inside the function class**: a different variable, an affine form, a quadratic form. For the sorter, the only substitutions known to stay inside the class are same-pair ties (any j). A cross-pair substitution such as y := x ⊕ c makes a gate x ⊕ y constant but does not leave a sorter. So the precise gap is that **the sorter class is not closed under affine substitutions**.
+
+Two ways out, both open:
+- **(a) Enlarge the class.** Use a class of functions that contains the sorter and is closed under the substitutions needed, for example "contains a sorter of width w − 1 after a restriction of bounded size". Then show the class still has the 6-per-pair property.
+- **(b) Use the sorter's semantics.** Show that an XOR-only reader structure forces extra degenerate gates (next section).
+
+## Semantic argument for the 5th and 6th gate (2026-12-20, lead; hand analysis)
+
+**Which pair, and why the top one.** Only the top pair has *routing*. Fix t := 0, where t is the top variable read by the first non-symmetric gate (as in `step4_split`); call the other top variable t'. Then in U = S|_{t=0}:
+- **t' = 1:** the order is decided at the top, so every low output becomes a literal: min_i = a_i and max_i = b_i, or the swap.
+- **t' = 0:** the tie case; the low outputs form the sorter of the remaining bits.
+
+So all 2(m−1) low outputs are muxes selected by t'. The bottom pair has no lower outputs to route, and a middle pair routes only the outputs below it, and only when the pairs above tie. So the top pair gives the strongest semantic leverage, and the proved 3 (AND, OR, first non-symmetric gate g) already uses it.
+
+**Count.** Let R' be the set of classes in U that read t' directly. Every such gate gets a constant input under t' := 0 and collapses. So
+`kill_top ≥ 3 + |R'|` (by `step4_split` and the `drop_set` pattern; this is the proved 4 when |R'| ≥ 1).
+- **|R'| ≥ 3:** kill ≥ 6. Done.
+- **A reader r ∈ R' is AND-type with controlling value 0 at t'** (tie value 0; use the dual family for 1): r becomes constant, and every successor of r gets a constant input and collapses. Since r is not an output, it has a successor s ∉ R' ∪ {AND, OR, g}. Then kill ≥ 3 + |R'| + 1, so 5 at |R'| = 1. The *distinctness* of s from the already-counted gates is the caveat. s could be g only if g reads r, but g precedes every gate of U that depends on t' only when g does not depend on t'. This needs checking case by case.
+- **|R'| = 1 and the reader is XOR-type**, r = t' ⊕ h: kill ≥ 4 only. Semantically this case is *always possible*. For any F(t', rest), put Φ(u, rest) := F(u ⊕ h(rest), rest). Then F = Φ(t' ⊕ h, rest), so the low outputs can be computed from r alone. The circuit for Φ must then undo the mask h inside every low mux. But undoing a mask can be free in N: the tiny model shows unmasking gates may compute literals.
+
+**First sub-claim I cannot prove** (stated on circuits, since `SL` families carry no wiring):
+> **MaskedTopReader.** In a cone-minimal sorter circuit of width ≥ 3, with t, U and t' as above, if t' has exactly one reader in U and it is XOR-type, r = t' ⊕ h, then at least two further gates of U become degenerate under t' := 0, i.e. get a constant input or equal or complementary inputs.
+
+The semantic reason to believe it:
+- When t' = 1 every low output is a literal, so each of the 2(m−1) low muxes must turn r back into "t' = 1 ⇒ pass a_i or b_i".
+- After the tie, the gates that do this have an input that has become h. They degenerate exactly when h meets h again, the twin pattern of the 134-family fragment.
+
+What is missing is a proof that two distinct such meetings are forced, rather than one shared one.
+
+**Lean.** Nothing new formalised in this round. Both the reader count and MaskedTopReader need gate wiring, and the Lean families (`SL`, `N`) do not carry it. The next Lean step would be a circuit-level layer: a gate list with inputs, its family, and "reader of x" or "locally degenerate under ρ", with Lemma D (`kill ≥ D`) as its first theorem. That is a substantial addition, so I am flagging it rather than starting it unasked.
+
+## Shear class (a) and the two-branch count (b) for the single XOR reader (2026-12-20, lead; hand analysis)
+
+**Setting.** As in MaskedTopReader: U = S|_{t=0}, and t' has a single direct reader r = t' ⊕ h in U.
+
+**Note on "reader".** `LocalDegen` in `TwoKeyReaderCount.lean` already counts *functional* readers: a gate whose input *computes* ±a_j or ±b_j. So a gate that recomputes the literal, e = r ⊕ h = t', makes all of e's consumers degenerate under the tie (`degen_of_lit_input`). Hence MaskedTopReader reduces to circuits that **never recompute ±t'** below r. That is a real reduction:
+- If the circuit unmasks once to the literal, every consumer of that literal is degenerate. With two consumers, kill ≥ 3 + 1 + 2 = 6.
+- It also explains the tiny model: there the unmasked literals u = b and v = a are exactly such recomputed literals. In a sorter of width ≥ 3 their consumers are the low-output gates, which do count.
+
+**(a) Shear class: where it leaks.**
+- Treat r as the input u. The rest of U computes Φ(u, rest) = F(u ⊕ h(rest), rest).
+- The substitution u := c is t' := h ⊕ c. It makes r constant, so all of r's consumers degenerate: the Demenkov–Kulikov cascade.
+- The residual is Φ(c, ·): for rest with h(rest) = c it is the low sorter; for rest with h(rest) ≠ c it is the literal routing. So it equals the width-(m−1) sorter only on the set {h = c}.
+- **The leak.** To continue the induction we need a subcube inside {h = c} of bounded codimension, i.e. a short certificate for h = c. Nothing forces h to have one. h is an arbitrary earlier gate function. If h is, say, the parity of several low bits, then {h = c} contains no subcube of small codimension in those bits.
+- So "contains a width-(m−1) sorter on a subcube after a bounded restriction" is **not** closed under the shear substitution. A counting induction through it needs a separate bound on the certificate size of the masks, and I have no such bound.
+- Verdict: the class as proposed does not give 6 per pair. The step that fails is closure under u := c when h has no short certificate.
+
+**(b) Two-branch count.**
+- **What t' = 1 says.** Under t = 0, t' = 1 every low output is a literal. For each low position i and each output, write Φ_i(u, rest). Then Φ_i(¬h, rest) = a_i (or b_i) and Φ_i(h, rest) = sort_i(rest).
+- **Meetings are forced.** On the points where a_i ≠ sort_i(rest), Φ_i(u, ·) = [u = h] ? sort_i : a_i. So Φ_i depends on u ⊕ h there. Semantically, *some* combination of r with h-information is forced for every low output on that set.
+- **Cheap meetings are already counted.** If one gate computes u ⊕ h = t' as a function, that is the recomputed literal above, and its consumers are degenerate.
+- **The remaining case.** Each meeting is a gate G = op(A, B) where A depends on r and B carries h, combined so that G is never ±t'. Under the tie A becomes A|ρ and G becomes op(A|ρ, B|ρ).
+  - *Twin type, degenerate:* for example A = r ⊕ p and B = h ⊕ p become equal, the 134-family pattern.
+  - *Not locally degenerate:* for example A = r ⊕ p and B = h ∧ s give op(h⊕p, h∧s), which is neither constant nor a twin. G may then merge with some other gate's function, a non-local merge, or not die at all.
+- **First unprovable sub-claim (refined MaskedTopReader):**
+> In a cone-minimal sorter circuit of width ≥ 3, if t' has exactly one direct reader r = t' ⊕ h in U, and no gate of U computes ±t', then at least two gates of U are `LocalDegen` under the tie, or two gates of U merge non-locally (become equal up to complement to an earlier gate), at least two in total.
+  - The two-branch semantics forces meetings on the 2(m−1) low outputs. What it does not force is that a meeting is *local*: a twin input, or a constant input.
+- **Not yet checked:** whether a minimal sorter can realise all its meetings in the non-local form. This is checkable in Lean on the 1915 width-3 families with the machine lead's computable defs (count gates satisfying the hypothesis of the refined claim). I have passed the statement to the Lean helper.

@@ -140,3 +140,23 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Atom, syntactic form **DegSix**: every cone-minimal sorter circuit (width ≥ 3, distinct gate classes) has a pair j and value c such that ≥ 6 gates have, after the tie, a constant input or two equal/complementary inputs. With Lemma D (kill ≥ that count, by acyclic merges; not in Lean) this gives `one_lemma` for such circuits. Bridge from families to such circuits not formalised.
 - Seed adversary search timed out at r = 17, 18: no information.
 - Pattern: every attempt to charge per pair type fails; the count that works is purely "gates whose inputs collapse". Open: why a sorter forces six such gates.
+
+### Update 13 — DegSix tested
+- Holds on all 3769 circuits (solver/resynthesis data, not uniform, uncertified): min over circuits of best-(j,c) count is 7 on optimal width 3, 6 on 18-gate, 7 on 19-gate, 6 at width 2. No circuit has ≤ 5 at every (j,c).
+- Top pair alone fails off-optimum (5 in 4 circuits): the pair choice is necessary.
+- Lemma D is already in Lean (`degenerate_drop` + `LocalDegen`); DegSix = `TwoKeyPairTieCount`, already wired to three-key separation. Only gap: cone reduction (Lean statement quantifies over all derivations, stronger than needed).
+- No evidence of a non-local merge. Margin is thin (6 = bound) at width 2 and at 18 gates.
+
+### Update 14 — literature tie-back; sub-claim MaskedTopReader; top-six adversary
+- Literature (two-key lead, from memory, unverified): Blum 3n, Demenkov–Kulikov 3n−o(n), Find–Golovnev–Hirsch–Kulikov (3+1/86)n all hit "substituted variable feeds only XOR gates" and resolve it by a substitution that stays in the function class (other variable / affine / quadratic). **Sorters are not closed under affine substitutions; only same-pair ties are known to stay in class.** That is the precise gap.
+- Ways out: (a) enlarge the class to one closed under the needed substitutions; (b) sorter semantics.
+- Top pair: kill ≥ 3 + |R'| (R' = readers of the second top variable). Done if |R'| ≥ 3; 5 if a reader is AND-type (distinctness caveat); stuck at 4 when the single reader is XOR-type.
+- First unprovable sub-claim **MaskedTopReader**: single XOR reader r = t' ⊕ h ⇒ two further gates degenerate under the tie. Missing: two distinct "h meets h" gates rather than one shared.
+- Adversary for top-six (annealing + SAT neighbourhood search, m = 3, 4): ~5000 neighbourhoods UNSAT, 0 counterexamples; exact solves UNKNOWN. Heuristic evidence only.
+
+### Update 15 — shear class leaks; refined MaskedTopReader
+- Reduction: if any gate recomputes ±t' (unmasks to the literal), its consumers are degenerate (`degen_of_lit_input` counts functional readers); with two consumers the count is 6. So the stuck case is: single XOR reader r = t' ⊕ h AND no gate computes ±t'.
+- Shear class (way a) fails: after u := c the residual is the low sorter only on {h = c}; h need not have a short certificate (e.g. parity), so no bounded restriction recovers a sorter. Closure fails.
+- Two-branch count: every low output is forced to combine r with h-information (a "meeting"), but nothing forces the meeting gate to be locally degenerate; it may merge non-locally or not die.
+- Atom now: in the stuck case, two meetings are local (twin or constant input) or non-local merges. Unchecked on data whether the hypothesis even occurs in small sorters.
+- Recurring obstruction, third appearance: an arbitrary mask function h with no structure (three-key O2, masks-meet, shear closure).
