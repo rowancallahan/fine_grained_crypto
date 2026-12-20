@@ -222,4 +222,107 @@ theorem twoTopZeroW_tight_and_no_independent_max_overlap {w : ℕ}
     (fun h => (maxLowResidual_zero_classes hF k).1 l
       (triv_cmp _ (upd_atom (pos k 0) false) (atom_triv h)))
 
+/-- The two stable output values exhaust the two orbits under flipping
+the first input and optionally the second. -/
+private theorem stable_columns (op : Bool → Bool → Bool) (b : Bool)
+    (h : ∀ d : Bool, ∃ a c : Bool, op a c = d ∧ op (!a) (xor b c) = d) :
+    ∀ a c, op a c = op (!a) (xor b c) := by
+  have test : ∀ (f : Bool → Bool → Bool) (s : Bool),
+      (∀ d : Bool, ∃ a c : Bool, f a c = d ∧ f (!a) (xor s c) = d) →
+      ∀ a c, f a c = f (!a) (xor s c) := by
+    intro f
+    have tab : f = fun a c => if a then (if c then f true true else f true false)
+        else (if c then f false true else f false false) := by
+      funext a c
+      cases a <;> cases c <;> rfl
+    rw [tab]
+    generalize f true true = x
+    generalize f true false = y
+    generalize f false true = z
+    generalize f false false = t
+    cases x <;> cases y <;> cases z <;> cases t <;> decide
+  exact test op b h
+
+/-- On strict nonmaximum rows, a direct partner of any transmitting mask
+must sometimes flip and sometimes stay fixed. -/
+theorem lastTop_direct_partner_mixed {w : ℕ} (hw : 2 ≤ w + 1)
+    {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
+    (hF : IsSort (n := 3) (w := w + 2) F) (k : Fin 3) (l : Fin (w+1))
+    {g v : BF (3 * (w+2))} (hg : ∀ j, Mask.Thru (pos k 0) g (maxLowResidual F k j))
+    (op : Bool → Bool → Bool) (gate : maxLowResidual F k l = fun z => op (g z) (v z))
+    (b : Bool) :
+    ∃ z, (let x := zero (∅ : Finset (Fin 3)) z
+          ∃ a, val (key x k) < val (key x a)) ∧
+      v (upd (pos k 0) true z) ≠ xor b (v (upd (pos k 0) false z)) := by
+  let t := pos k (0 : Fin (w+2))
+  let P := fun z : Fin (3 * (w+2)) → Bool => let x := zero (∅ : Finset (Fin 3)) z
+                    ∃ a, val (key x k) < val (key x a)
+  by_contra hn
+  have step (z) (hz : P z) : maxLowResidual F k l (upd t true z) =
+      op (!(g (upd t false z))) (xor b (v (upd t false z))) := by
+    have hv : v (upd t true z) = xor b (v (upd t false z)) :=
+      Classical.byContradiction fun ne => hn ⟨z,hz,ne⟩
+    have ne : g (upd t false z) ≠ g (upd t true z) :=
+      lastTop_mask_transmits_of_nonmax hF k g hg z hz
+    have eq : g (upd t true z) = !(g (upd t false z)) := by
+      revert ne
+      generalize g (upd t true z) = a
+      generalize g (upd t false z) = c
+      cases a <;> cases c <;> decide
+    rw [gate]
+    simp only [eq,hv]
+  have stable := stable_columns op b (by
+    intro d
+    obtain ⟨z,hz,lt,out⟩ := allRanks_low_bit_of_nonmax hw hF k l d
+    have he := zero_eq_of_all_tops_zero hz
+    have pz : P z := by unfold P; rw [he]; exact lt
+    refine ⟨g (upd t false z),v (upd t false z),?_,?_⟩
+    · change (fun y => op (g y) (v y)) (upd t false z) = d
+      rw [← gate]
+      change F (zero {k} (upd (pos k 0) false z)) (pos 2 l.succ) = d
+      rw [zero_upd]
+      simpa [he] using out 2
+    · rw [← step z pz]
+      have e := congrFun (maxLowResidual_one_literal hF k l) z
+      refine e.trans ?_
+      obtain ⟨π,hπ⟩ := (hF z).1
+      have q := congrFun (hπ (π.symm k)) l.succ
+      simpa [key,out] using q.symm)
+  obtain ⟨a,ha⟩ := exists_ne k
+  let z : Fin (3 * (w+2)) → Bool := fun p => decide (p = pos a l.succ)
+  have ht (i : Fin 3) : z (pos i 0) = false := by simp [z,pos_eq_iff,(Fin.succ_ne_zero l).symm]
+  have he := zero_eq_of_all_tops_zero ht
+  have hm (i : Fin 3) (hi : i ≠ a) : val (key z i) < val (key z a) := by
+    rw [val_eq_zero (fun r => by simp [key,z,pos_eq_iff,hi] : ∀ r, key z i r = false)]
+    exact val_pos (j := l.succ) (by simp [key,z])
+  have pz : P z := by unfold P; rw [he]; exact ⟨a,hm k ha.symm⟩
+  have low : maxLowResidual F k l (upd t false z) = true := by
+    change F (zero {k} (upd (pos k 0) false z)) (pos 2 l.succ) = true
+    rw [zero_upd]
+    have q := congrFun (hF.last_of_max hm 2 (by decide)) l.succ
+    simp only [Finset.erase_singleton,he]
+    simpa [key,z] using q
+  have high : maxLowResidual F k l (upd t true z) = false := by
+    exact (congrFun (maxLowResidual_one_literal hF k l) z).trans (by simp [z,pos_eq_iff,ha.symm])
+  rw [step z pz,← stable] at high
+  rw [gate] at low
+  exact Bool.false_ne_true (high.symm.trans low)
+
+/-- Two wires that each transmit all maximum low bits cannot be the
+two inputs of a direct gate computing even one of those bits. -/
+theorem lastTop_no_two_transmitting_parents {w : ℕ} (hw : 2 ≤ w + 1)
+    {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
+    (hF : IsSort (n := 3) (w := w + 2) F) (k : Fin 3) (l : Fin (w+1))
+    {g v : BF (3 * (w+2))} (hg : ∀ j, Mask.Thru (pos k 0) g (maxLowResidual F k j))
+    (hv : ∀ j, Mask.Thru (pos k 0) v (maxLowResidual F k j))
+    (op : Bool → Bool → Bool) :
+    maxLowResidual F k l ≠ fun z => op (g z) (v z) := by
+  intro gate
+  obtain ⟨z,hz,ne⟩ := lastTop_direct_partner_mixed hw hF k l hg op gate true
+  have flip := lastTop_mask_transmits_of_nonmax hF k v hv z hz
+  revert ne flip
+  generalize v (upd (pos k 0) false z) = a
+  generalize v (upd (pos k 0) true z) = b
+  cases a <;> cases b <;> decide
+
 end SortVsCheck
