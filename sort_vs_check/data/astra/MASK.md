@@ -61,5 +61,9 @@ classes K, and the exact loss hypothesis. A nontrivial gate outside K
 with the indicated parents forces a nontrivial mask image, excluding the
 literal case. In the merge case the last conjunct identifies the gate
 with every surviving representative of that image up to complement.
-The same argument applies to a singleton K. The alternative peel and
-the general literal and merge cases remain open.
+The same argument applies to a singleton K.
+`AstraDup.lean` verifies the leading-bit duplication peel for any number
+of keys and proves the seven-class loss ceiling under `ExactMaskP`.
+`IsSort.dupLead_rank` proves the top two output bits coincide at each
+rank after duplication. Counting distinct losses and resolving the
+general literal and merge cases remain open.
