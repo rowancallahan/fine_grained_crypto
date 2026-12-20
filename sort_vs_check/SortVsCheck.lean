@@ -230,3 +230,4 @@ public import SortVsCheck.LevelSep
 public import SortVsCheck.LevelAll
 public import SortVsCheck.LevelCount
 public import SortVsCheck.TwoKeyDegenerate
+public import SortVsCheck.TwoKeyPairDegenerate
