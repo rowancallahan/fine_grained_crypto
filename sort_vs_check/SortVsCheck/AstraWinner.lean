@@ -776,6 +776,107 @@ theorem twoKey_shared_parent_ignore_unique {w : ℕ} {S : Finset (BF (2*(w+3)))}
   exact both_order_ignore_unique ne (twoKey_parent_nontriv hW ne hg nt hi th gate pass fixed)
     hb hd hp hq
 
+private theorem norm_ignore {m : ℕ} {p : Fin m} (f : BF m) :
+    IndepOf p (norm f) ↔ IndepOf p f := by
+  rcases norm_cases f with e | e <;> simp [e,IndepOf]
+
+/-- A family of normalized targets needs at most one supporting input per
+target plus one per distinct nontrivial gate class in the derivation. -/
+theorem sl_target_support {m : ℕ} {S : Finset (BF m)} (hs : SL S)
+    (F : Finset (BF m)) (hf : ∀ f ∈ F, Triv f ∨ f ∈ S.image norm) :
+    ∃ D : Finset (Fin m), D.card ≤ N S + F.card ∧
+      ∀ p ∉ D, ∀ f ∈ F, IndepOf p f := by
+  induction hs generalizing F with
+  | empty =>
+    induction F using Finset.induction_on with
+    | empty => exact ⟨∅,by simp,by simp⟩
+    | @insert f F hn ih =>
+      obtain ⟨D,hD,hI⟩ := ih (fun g hg => hf g (Finset.mem_insert_of_mem hg))
+      have ht : Triv f := by simpa using hf f (by simp)
+      rw [Finset.card_insert_of_notMem hn]
+      rcases ht with ⟨b,rfl⟩ | ⟨i,b,rfl⟩
+      · refine ⟨D,by omega,?_⟩
+        intro p hp g hg
+        rcases Finset.mem_insert.mp hg with rfl | h
+        · exact fun _ _ => rfl
+        exact hI p hp g h
+      · refine ⟨insert i D,by have := Finset.card_insert_le i D; omega,?_⟩
+        intro p hp g hg
+        simp at hp
+        rcases Finset.mem_insert.mp hg with rfl | h
+        · intro z c; simp [upd,Ne.symm hp.1]
+        exact hI p hp.2 g h
+  | @step S op u v _ hu hv ih =>
+    let g : BF m := fun x => op (u x) (v x)
+    have old (f) (h : f ∈ F) (ne : f ≠ norm g) : Triv f ∨ f ∈ S.image norm := by
+      simpa [Finset.image_insert,← show g = (fun x => op (u x) (v x)) from rfl,ne] using hf f h
+    by_cases good : ∀ f ∈ F, Triv f ∨ f ∈ S.image norm
+    · obtain ⟨D,d,t⟩ := ih F good
+      exact ⟨D,d.trans (Nat.add_le_add_right (N_insert_ge S g) _),t⟩
+    push Not at good
+    obtain ⟨f,hf',nt,nm⟩ := good
+    have eq : f = norm g := by by_contra n; exact nm ((old f hf' n).resolve_left nt)
+    subst f
+    have drop := N_insert_new (S := S) (h := g) (fun h => nt (triv_norm.mpr h))
+      (fun f h e => nm (Finset.mem_image.mpr ⟨f,h,e⟩))
+    let A := F.erase (norm g)
+    have wire (w) (hw : IsWire S w) : Triv (norm w) ∨ norm w ∈ S.image norm :=
+      hw.imp (fun h => triv_norm.mpr (atom_triv h)) (fun h => Finset.mem_image_of_mem _ h)
+    obtain ⟨D,d,t⟩ := ih (insert (norm u) (insert (norm v) A)) (by
+      intro w hw
+      simp only [Finset.mem_insert,A,Finset.mem_erase] at hw
+      rcases hw with rfl | rfl | ⟨ne,h⟩
+      · exact wire u hu
+      · exact wire v hv
+      exact old w h ne)
+    refine ⟨D,?_,?_⟩
+    · have := Finset.card_insert_le (norm u) (insert (norm v) A)
+      have := Finset.card_insert_le (norm v) A
+      have size : A.card + 1 = F.card := Finset.card_erase_add_one hf'
+      change D.card ≤ N (insert g S) + F.card
+      omega
+    intro p hp f h
+    by_cases e : f = norm g
+    · rw [e,norm_ignore]
+      exact indepOf_op op u v ((norm_ignore u).mp (t p hp _ (by simp)))
+        ((norm_ignore v).mp (t p hp _ (by simp)))
+    exact t p hp f (by simp [A,h,e])
+
+theorem sl_ignore_unique_lower {m : ℕ} {S : Finset (BF m)} (hs : SL S)
+    {f : BF m} (hf : norm f ∈ S.image norm)
+    (hu : ∀ p q, IndepOf p f → IndepOf q f → p = q) : m ≤ N S + 2 := by
+  obtain ⟨D,d,t⟩ := sl_target_support hs {norm f} (by intro g hg; rw [Finset.mem_singleton.mp hg]; exact Or.inr hf)
+  have hc : Dᶜ.card ≤ 1 := by
+    apply Finset.card_le_one.mpr
+    intro p hp q hq
+    exact hu p q ((norm_ignore f).mp (t p (Finset.mem_compl.mp hp) _ (by simp)))
+      ((norm_ignore f).mp (t q (Finset.mem_compl.mp hq) _ (by simp)))
+  simp only [Finset.card_singleton] at d
+  rw [Finset.card_compl,Fintype.card_fin] at hc
+  omega
+
+/-- Any straight-line subfamily realizing the shared restricted class
+already pays at least 2m−2 classes for low width m. -/
+theorem twoKey_shared_parent_lower {w : ℕ} {S : Finset (BF (2*(w+3)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (w+3) z p))
+    {i k : Fin 2} (ne : i ≠ k) {g h : BF (2*(w+3))}
+    (hg : g ∈ S.image (precomp (upd (pos i 0) false))) (nt : ¬Triv g)
+    (hi : IndepOf (pos k 0) h)
+    (th : ∀ f ∈ S.image (precomp (upd (pos i 0) false)), ¬Triv f → Mask.Thru (pos k 0) g f)
+    {op : Bool → Bool → Bool} (gate : g = fun x => op (x (pos k 0)) (h x))
+    (pass : op false = id ∨ op false = not) (fixed : op true false = op true true)
+    {g' h' : BF (2*(w+3))}
+    (th' : ∀ f ∈ S.image (precomp (upd (pos k 0) false)), ¬Triv f → Mask.Thru (pos i 0) g' f)
+    {op' : Bool → Bool → Bool} (gate' : g' = fun x => op' (x (pos i 0)) (h' x))
+    (pass' : op' false = id ∨ op' false = not) (fixed' : op' true false = op' true true)
+    (he : norm (precomp (emb0 (w+2)) h) = norm (precomp (emb0 (w+2)) h'))
+    {U : Finset (BF (2*(w+2)))} (su : SL U)
+    (hu : norm (precomp (emb0 (w+2)) h) ∈ U.image norm) :
+    2*(w+2)-2 ≤ N U := by
+  have lower := sl_ignore_unique_lower su hu (fun _ _ hp hq =>
+    twoKey_shared_parent_ignore_unique hW ne hg nt hi th gate pass fixed th' gate' pass' fixed' he hp hq)
+  omega
+
 /-- Both keys may share any prefix leaving at least two bits. -/
 def TwoKeyExactTree : (m : ℕ) → Finset (BF (2*m)) → Prop
   | 0, _ => False
