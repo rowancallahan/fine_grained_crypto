@@ -68,14 +68,21 @@ private theorem lowerRanks_agree {w : ℕ}
   have b := (iff' _ (low y ty)).mpr (Nat.lt_succ_self _)
   omega
 
+noncomputable def winnerTwoKey {w : ℕ} (k : Fin 3) (d : Fin (w+1) → Bool)
+    (T : Finset (BF (3 * (w+2)))) : Finset (BF (2 * (w+1))) :=
+  ((((T.image (precomp (patternWinner k d))).image dual).image
+    (precomp (permInp (w := w+2) (Equiv.swap k (Fin.last 2))))).image (precomp (isoE 2 (w+1))))
+
 /-- Dualize the winner slice, place the isolated minimum last, and
 restrict to the standard two-key embedding. -/
-theorem patternWinner_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+theorem patternWinner_twoKey {w : ℕ}
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (d : Fin (w+1) → Bool)
     {T : Finset (BF (3 * (w+2)))} (hT : SL T)
     (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p)) :
-    L ≤ N (T.image (precomp (patternWinner k d))) := by
+    SL (winnerTwoKey k d T) ∧
+      (∀ p, IsWire (winnerTwoKey k d T) (fun z => sort2 (w+1) z p)) ∧
+      N (winnerTwoKey k d T) ≤ N (T.image (precomp (patternWinner k d))) := by
   let U := T.image (precomp (patternWinner k d))
   let σ := Equiv.swap k (Fin.last 2)
   let P := permInp (w := w+2) σ
@@ -109,11 +116,12 @@ theorem patternWinner_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
   have sU : SL U := sl_cmp _ (patternWinner_atom k d) hT
   have pa : ∀ p, Atom (fun z => P z p) := fun p => Or.inr ⟨keyIdx σ (w+2) p,rfl⟩
   have ea : ∀ p, Atom (fun z => E z p) := isoE_atom 2 (w+1)
-  refine le_trans (hL _ (isoF G) hs.dropMin.lowSort1
-    (sl_cmp E ea (sl_cmp P pa (sl_dual sU))) ?_)
-    ((N_cmp_le E ea _).trans ((N_cmp_le P pa _).trans (N_dual_le U)))
+  refine ⟨sl_cmp E ea (sl_cmp P pa (sl_dual sU)),?_,
+    (N_cmp_le E ea _).trans ((N_cmp_le P pa _).trans (N_dual_le U))⟩
+  rw [← hs.dropMin.lowSort1.eq_sort2]
   intro p
   obtain ⟨i,j,rfl⟩ := pos_surjective p
+  change IsWire (winnerTwoKey k d T) (fun z => isoF G z (pos i j))
   rw [isoF_pos]
   have wire := isWire_cmp E ea (isWire_cmp P pa (isWire_dual
     (isWire_cmp _ (patternWinner_atom k d) (hW (pos (Fin.rev i.succ) j.succ)))))
@@ -126,6 +134,46 @@ theorem patternWinner_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
     simpa only [G,dualSort,ofKeys_pos,precomp,dual,key] using congrArg Bool.not h.symm
   rw [eq]
   exact wire
+
+theorem patternWinner_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (d : Fin (w+1) → Bool)
+    {T : Finset (BF (3 * (w+2)))} (hT : SL T)
+    (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p)) :
+    L ≤ N (T.image (precomp (patternWinner k d))) := by
+  obtain ⟨sl,wires,le⟩ := patternWinner_twoKey hF k d hT hW
+  exact (twoKeyN_iff.mp hL _ sl wires).trans le
+
+/-- Every successive zero-top restriction down to width two is exact. -/
+def TwoKeyExactChain : (m : ℕ) → Finset (BF (2 * m)) → Prop
+  | 0, _ => False
+  | 1, _ => False
+  | 2, S => SL S ∧ (∀ p, IsWire S (fun z => sort2 2 z p)) ∧ N S = 8
+  | w+3, S => SL S ∧ (∀ p, IsWire S (fun z => sort2 (w+3) z p)) ∧ N S = 4*(w+3) ∧
+      TwoKeyExactChain (w+2) (S.image (precomp (emb0 (w+2))))
+
+theorem twoKey_exact_chain {m : ℕ} (hw : 2 ≤ m) {S : Finset (BF (2*m))}
+    (hs : SL S) (hW : ∀ p, IsWire S (fun z => sort2 m z p)) (cap : N S ≤ 4*m) :
+    TwoKeyExactChain m S := by
+  have eq := le_antisymm cap (twoKeyN_iff.mp (sortFamBound_two_4w hw) S hs hW)
+  obtain ⟨w,rfl⟩ : ∃ w, m = w+2 := ⟨m-2,by omega⟩
+  induction w with
+  | zero => exact ⟨hs,hW,eq⟩
+  | succ w ih =>
+    refine ⟨hs,hW,eq,?_⟩
+    let U := S.image (precomp (emb0 (w+2)))
+    have sl : SL U := sl_cmp _ (emb0_atom (w+2)) hs
+    have wires (p) : IsWire U (fun z => sort2 (w+2) z p) := by
+      obtain ⟨i,j,rfl⟩ := pos_surjective p
+      have e : (fun z => sort2 (w+2) z (pos i j)) =
+          precomp (emb0 (w+2)) (fun z => sort2 (w+3) z (pos i j.succ)) :=
+        funext fun z => (sort2_emb0 (w+2) z i j).symm
+      rw [e]
+      exact isWire_cmp _ (emb0_atom (w+2)) (hW _)
+    have drop : N U + 4 ≤ N S := step4 hs hW
+    have lo := twoKeyN_iff.mp (sortFamBound_two_4w (show 2 ≤ w+2 by omega)) U sl wires
+    have eqU : N U = 4*(w+2) := by omega
+    exact ih (by omega) sl wires eqU.le eqU
 
 theorem patternWinner_all {w : ℕ} (k : Fin 3) :
     patternWinner (w := w) k (fun _ => true) = fullWinner k := by
@@ -3207,6 +3255,34 @@ theorem muxResidual_tight_masked_pattern {w B : ℕ} (hw : 2 ≤ w+1)
       (fun p => isWire_cmp _ (zero_atom {k}) (hW p)) hm with ⟨d,loss⟩ | exc
   · exact Or.inl ⟨d,patternWinner_lower (sortFamBound_two_4w hw) hF k d sl
       (fun p => isWire_cmp _ (zero_atom {k}) (hW p)),Nat.le_of_succ_le_succ (loss.trans tight.le)⟩
+  exact Or.inr exc
+
+/-- At the numerical baseline the same winner pattern yields a whole
+chain of tight two-key sorters unless the exceptional reader occurs. -/
+theorem muxResidual_tight_masked_chain {w : ℕ} (hw : 2 ≤ w+1)
+    {S : Finset (BF (3 * (w+2)))} {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (hS : SL S)
+    (hW : ∀ p, IsWire S (fun z => F z p))
+    {i j k : Fin 3} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
+    (tight : N (twoTopZeroW S i j) = 6*(w+1) + 1)
+    (hm : Mask.Masked (pos k 0) false (twoTopZeroW S i j)) :
+    (∃ d, N ((twoTopZeroW S i j).image (precomp (patternWinner k d))) = 4*(w+1) ∧
+      TwoKeyExactChain (w+1) (winnerTwoKey k d (twoTopZeroW S i j))) ∨
+      ∃ r, WinnerReader F k (twoTopZeroW S i j) r ∧
+        ¬WinnerLiteralGate F k (twoTopZeroW S i j) r ∧
+        (LeadingOr F k (twoTopZeroW S i j) → r ≠ 0) := by
+  rcases muxResidual_tight_masked_pattern hw hF hS hW hij hik hjk tight hm with ⟨d,lo,hi⟩ | exc
+  · left
+    refine ⟨d,by omega,?_⟩
+    have ht : twoTopZeroW S i j = S.image (precomp (zero ({k} : Finset (Fin 3)))) := by
+      have hR := univ_erase_pair i j k hjk hij hik
+      have hz : ({j,k} : Finset (Fin 3)).erase j = {k} := by ext a; simp [hjk]
+      rw [← hz, ← image_zero_upd, zero_pair_eq S hR]
+      rfl
+    rw [ht] at hi ⊢
+    obtain ⟨sl,wires,le⟩ := patternWinner_twoKey hF k d (sl_cmp _ (zero_atom {k}) hS)
+      (fun p => isWire_cmp _ (zero_atom {k}) (hW p))
+    exact twoKey_exact_chain hw sl wires (le.trans (by omega))
   exact Or.inr exc
 
 end SortVsCheck
