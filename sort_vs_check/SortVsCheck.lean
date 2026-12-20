@@ -215,3 +215,4 @@ public import SortVsCheck.AstraWinner
 public import SortVsCheck.PairGap
 public import SortVsCheck.TopTie
 public import SortVsCheck.BottomPeel
+public import SortVsCheck.BottomTwo

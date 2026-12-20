@@ -129,3 +129,64 @@ Structural check with an LSB-first ripple comparator sorter (paper):
   - Short by 2 + c. It does not close `TightO2`, alone or with the proved interval facts (one slice in [4m, B−m]).
   - It would close the tight case only if B ≤ 7m−3−c, below what is already proved.
 - So a two-key 5w is worth having as a test of the bottom-peel method, but it does not move the three-key row.
+
+## 2026-12-20: two keys, width 3 (first non-forced test)
+Scripts: `data/core/two_bottom3.py` (SAT), `data/core/kill_file.py` (exact kill of a stored circuit), `data/core/bottom_sa.py` (annealing adversary), `data/core/bottom_sa/` (seeds, check script, logs).
+
+### Minimum size
+Not determined.
+- Plain SAT for a 2-key width-3 sorter at s = 11, 12, 13, 14 is unknown at the 2-min cap. With the adversarial constraint added, s = 16, 17, 18 are also unknown (`tb3_adv_*.log`).
+- Known range: [12 (4w), 17] (stored `machine/circuits/sort_2_3.json`).
+
+### Exact kills of known circuits (`kill_file.py`; wires as in `bottomPeel`)
+| circuit | W | N | best kill | best substitution | constants/literals only |
+|---|---|---|---|---|---|
+| machine sort_2_2 (optimal, 9) | 2 | 9 | 5 | (0,0) | 5 |
+| machine sort_2_3 (17) | 3 | 17 | **6** | (0,1) | 6 |
+| ripple (LSB-first comparator), 19 | 3 | 19 | 8 | (x1, ¬x1) | 8 |
+| prefix (MSB-first comparator), 20 gates | 3 | 19 | 7 | (0,0) | 7 |
+| machine sort_2_4 (24) | 4 | 24 | 6 | (0,1) | 6 |
+| ripple, 26 | 4 | 26 | 7 | (0,0) | 7 |
+| prefix, 28 gates | 4 | 27 | 7 | (0,0) | 7 |
+
+All generated seeds were checked to be sorters (`bottom_sa/check_sort.py`).
+
+### Adversarial search
+- **Exact (SAT): infeasible under the cap**, so the requested cube search was not run to completion. The base instance (no adversarial constraint) is itself unknown at 2 min for s ≥ 11. Cubing on the first gates would need thousands of 2-min calls per size.
+- **Heuristic (simulated annealing)**, minimising the best constant/literal kill among sorters:
+  - 8 runs: W = 3 with s = 17, 18, 19, 20 from the stored 17-gate circuit, s = 19 from ripple, s = 20 from prefix; W = 4 with s = 24 stored and 26 ripple.
+  - 100k–300k steps each.
+  - **Floor 6 in every W = 3 run and in the W = 4 stored run; 7 in the W = 4 ripple run. No sorter with kill ≤ 4 was visited.**
+  - Heuristic only: absence is NOT certified.
+- `kill_mono` (TopTie.lean) applies to atom substitutions (constants, literals, ties). It is not used here for wires.
+- **R1 is not killed at two keys, width 3. The slack is 1 on every circuit seen (6 vs 5).**
+
+### The two-key step as a named Prop (Lean, `SortVsCheck/BottomTwo.lean`)
+- `TwoBottomOpen := ∀ w ≥ 2, BottomKill 2 w 5`.
+- `sortFamBound_two_of_bottom : TwoBottomOpen → SortFamBound 2 w (5w − 2)` for w ≥ 2, from the proved base SortFamBound 2 2 8.
+- Build: `Build completed successfully (5817 jobs).` Axioms: [propext, Classical.choice, Quot.sound].
+- 5w − 2 is one better than the conditional 5w − 3.
+
+### Comparison with `TopTieOpen` (TopTie.lean)
+| | TopTieOpen | TwoBottomOpen |
+|---|---|---|
+| function | comparator LE (one output) | two-key sorter (2w outputs) |
+| level peeled | top | bottom |
+| substitutions | tie a_top = b_top = c only | constants, prefix literals, signed bottom-independent wires (includes ties) |
+| kill needed | 4 | 5 |
+| gives | LE ≥ 4w − 3 | SORT(2,w) ≥ 5w − 2 |
+
+Neither implies the other formally: different functions, different levels, different residuals. Both say "the gadget cost of one level dies under one substitution", and both are open for the same reason. What is needed is deaths, not gadget gates. Classes that depend on the substituted level but survive injectively (carriers) cost nothing and give nothing.
+
+Does the wire freedom make the bottom version provable where the top one is not? Partly.
+- **What the freedom buys.**
+  - Every direct reader of a bottom bit can be made to collapse. An AND-type reader is killed by its controlling constant. An XOR-type reader x_bot ⊕ P is killed by x_bot := P when P avoids the bottom bits.
+  - The natural first gate a_bot ⊕ b_bot is killed by a tie (c, c), which is a constant substitution.
+  - At the top only the tie is allowed. So a masked reader t ⊕ P with P independent of t survives (O2). The bottom version has no O2.
+- **The suggested move.** (a_bot, b_bot) := (0, 1) turns the whole-key comparison C = [a ≤ b] into the prefix comparison [a′ ≤ b′]. But that does not create a death: C's image and the images of all muxes reading C are new prefix classes, matched one-to-one with their preimages. Net zero. The deaths must come from the bottom gadget:
+  - x_bot ↦ 1;
+  - (¬C ∧ x_bot) ↦ ¬C′, which merges with C's image;
+  - min_bot and max_bot become prefix classes, which merge with C′ or become trivial.
+
+  On every circuit seen this gives 6–8.
+- **The remaining gap (two keys).** Show that the bottom gadget always yields ≥ 5 collapses for some substitution, even when gadget gates are shared with carriers. The free-prefix count (5, SAT) counts gadget gates, not collapses. I have no argument for arbitrary sharing; this is the same O1 obstruction as at the top, but without the O2 part.
