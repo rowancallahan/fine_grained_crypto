@@ -595,9 +595,36 @@ theorem lastTop_masked_pair_or_literal {w : ℕ} (hw : 2 ≤ w+1)
   rw [norm_cmp_norm,norm_cmp_norm]
   exact ve
 
+/-- Nonconstant literal classes surviving a winner restriction. -/
+noncomputable def winnerLiterals {w : ℕ} (k : Fin 3) (d : Fin (w+1) → Bool)
+    (T : Finset (BF (3 * (w+2)))) : Finset (BF (3 * (w+2))) :=
+  (((T.filter (fun u => ¬Triv u)).image (precomp (patternWinner k d))).image norm).filter
+    (fun u => Triv u ∧ u ≠ fun _ => false)
+
+theorem winnerLiterals_pos {w : ℕ} (k : Fin 3) (d : Fin (w+1) → Bool)
+    {T : Finset (BF (3 * (w+2)))} {g : BF (3 * (w+2))} (hg : g ∈ T) (ng : ¬Triv g)
+    {i : Fin 3} (hi : i ≠ k) (j : Fin (w+2)) (b : Bool)
+    (lit : precomp (upd (pos k 0) true) g = fun z => xor b (z (pos i j))) :
+    0 < (winnerLiterals k d T).card := by
+  let e := patternWinner k d
+  have eq : precomp e g = fun z => xor b (z (pos i j)) := by
+    funext z
+    have h := congrFun lit (e z)
+    simp only [precomp,upd_eq_self (show e z (pos k 0) = true by simp [e,patternWinner])] at h
+    exact h.trans (by simp [e,patternWinner,hi])
+  refine Finset.card_pos.mpr ⟨norm (precomp e g),Finset.mem_filter.mpr
+    ⟨Finset.mem_image_of_mem _ (Finset.mem_image_of_mem _ (Finset.mem_filter.mpr ⟨hg,ng⟩)),
+      triv_norm.mpr (.inr ⟨pos i j,b,eq⟩),?_⟩⟩
+  rw [eq]
+  intro h
+  have h0 := congrFun h (fun _ => false)
+  have h1 := congrFun h (fun _ => true)
+  rcases norm_cases (fun z : Fin (3 * (w+2)) → Bool => xor b (z (pos i j))) with he | he <;>
+    rw [he] at h0 h1 <;> cases b <;> simp at h0 h1
+
 /-- Choose the winner bit that forces both parents, independently at
 each selected non-XOR gate. -/
-theorem patternWinner_ordered_mixed_extra_pair {w : ℕ}
+theorem patternWinner_ordered_mixed_extra_pair_literals {w : ℕ}
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (d : Fin (w+1) → Bool)
     {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1))) (rank : Fin (w+1) → ℕ)
@@ -610,7 +637,7 @@ theorem patternWinner_ordered_mixed_extra_pair {w : ℕ}
       (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
       ((∃ c : Bool, ∀ z, maxLowResidual F k i z = xor c (xor (a z) (b z))) ∨
        (∃ u v : Bool, ∀ z, maxLowResidual F k i z = d i ↔ a z = u ∧ b z = v))) :
-    N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + extra ≤ N T := by
+    N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + extra + (winnerLiterals k d T).card ≤ N T := by
   let e := patternWinner k d
   let f := maxLowResidual F k
   let A := Finset.univ.image (fun i => norm (f i))
@@ -635,13 +662,34 @@ theorem patternWinner_ordered_mixed_extra_pair {w : ℕ}
   let O : BF (3 * (w+2)) := fun _ => false
   let R := insert O (S \ A)
   let B := ((T.image (precomp e)).image norm).filter (fun u => ¬Triv u)
-  have bound : N (T.image (precomp e)) + 1 ≤ (R.image base).card := by
+  have bound : N (T.image (precomp e)) + 1 + (winnerLiterals k d T).card ≤ (R.image base).card := by
     have out : (fun _ => false) ∉ B := fun h =>
       (Finset.mem_filter.mp h).2 (.inl ⟨false,rfl⟩)
-    change B.card + 1 ≤ _
-    rw [← Finset.card_insert_of_notMem out]
+    change B.card + 1 + (winnerLiterals k d T).card ≤ _
+    have dis : Disjoint (insert O B) (winnerLiterals k d T) := by
+      apply Finset.disjoint_left.mpr
+      intro u hu hl
+      obtain ⟨_,tr,ne⟩ := Finset.mem_filter.mp hl
+      rcases Finset.mem_insert.mp hu with he | hb
+      · exact ne he
+      exact (Finset.mem_filter.mp hb).2 tr
+    rw [← Finset.card_insert_of_notMem out,← Finset.card_union_of_disjoint dis]
     apply Finset.card_le_card
     intro q hq
+    rcases Finset.mem_union.mp hq with hq | hl
+    case inr =>
+      obtain ⟨h,_,ne⟩ := Finset.mem_filter.mp hl
+      obtain ⟨_,hu,rfl⟩ := Finset.mem_image.mp h
+      obtain ⟨u,hm,rfl⟩ := Finset.mem_image.mp hu
+      obtain ⟨hu,nu⟩ := Finset.mem_filter.mp hm
+      refine Finset.mem_image.mpr ⟨norm u,Finset.mem_insert_of_mem
+        (Finset.mem_sdiff.mpr ⟨mem u hu nu,?_⟩),norm_cmp_norm e u⟩
+      intro bad
+      obtain ⟨i,_,he⟩ := Finset.mem_image.mp bad
+      apply ne
+      change norm (precomp e u) = _
+      rw [← cmp_congr e he,show precomp e (f i) = fun _ => d i from funext (const i)]
+      cases d i <;> rfl
     rcases Finset.mem_insert.mp hq with rfl | hq
     · exact Finset.mem_image.mpr ⟨O,Finset.mem_insert_self _ _,rfl⟩
     unfold B at hq
@@ -796,8 +844,24 @@ theorem patternWinner_ordered_mixed_extra_pair {w : ℕ}
     simp [bit,O,hx,hz]
   have cap : R.card ≤ (S \ A).card + 1 := Finset.card_insert_le _ _
   have total := Finset.card_sdiff_add_card_eq_card sub
-  change N (T.image (precomp e)) + (w+1) + D.card + extra ≤ S.card
+  change N (T.image (precomp e)) + (w+1) + D.card + extra + (winnerLiterals k d T).card ≤ S.card
   omega
+
+theorem patternWinner_ordered_mixed_extra_pair {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (d : Fin (w+1) → Bool)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1))) (rank : Fin (w+1) → ℕ)
+    (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (extra : ℕ) (bonus : (extra = 0 ∨ (extra = 1 ∧ 0 ∉ D ∧ d 0 = false ∧
+      ∃ y ∈ T, ¬Triv y ∧ (∀ j, norm y ≠ norm (maxLowResidual F k j)) ∧
+        ∃ b, ∀ t : Fin (w+1) → Bool, t 0 = false → ∀ z, y (patternWinner k t z) = b)) ∨ (extra = 1 ∧ WinnerPair F k T))
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
+      ((∃ c : Bool, ∀ z, maxLowResidual F k i z = xor c (xor (a z) (b z))) ∨
+       (∃ u v : Bool, ∀ z, maxLowResidual F k i z = d i ↔ a z = u ∧ b z = v))) :
+    N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + extra ≤ N T := by
+  exact (Nat.le_add_right _ _).trans (patternWinner_ordered_mixed_extra_pair_literals hF k d D rank hW extra bonus gates)
 
 theorem patternWinner_ordered_mixed_extra {w : ℕ}
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
@@ -923,6 +987,43 @@ private theorem binary_essential_cases (op : Bool → Bool → Bool)
   generalize op false false = t
   cases x <;> cases y <;> cases z <;> cases t <;> decide
 
+theorem patternWinner_ordered_essential_extra_pair_literals {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1))) (rank : Fin (w+1) → ℕ)
+    (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (extra : ℕ) (bonus : (extra = 0 ∨ (extra = 1 ∧ 0 ∉ D ∧
+      ∃ y ∈ T, ¬Triv y ∧ (∀ j, norm y ≠ norm (maxLowResidual F k j)) ∧
+        ∃ b, ∀ t : Fin (w+1) → Bool, t 0 = false → ∀ z, y (patternWinner k t z) = b)) ∨ (extra = 1 ∧ WinnerPair F k T))
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
+      ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
+        (∃ x, op x false ≠ op x true) ∧ ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
+    ∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + extra + (winnerLiterals k d T).card ≤ N T := by
+  have choose (i : Fin (w+1)) : ∃ d : Bool, i ∈ D → ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
+      ((∃ c : Bool, ∀ z, maxLowResidual F k i z = xor c (xor (a z) (b z))) ∨
+       (∃ u v : Bool, ∀ z, maxLowResidual F k i z = d ↔ a z = u ∧ b z = v)) := by
+    by_cases hi : i ∈ D
+    · obtain ⟨a,ha,b,hb,na,nb,oa,ob,op,hl,hr,h⟩ := gates i hi
+      rcases binary_essential_cases op hl hr with ⟨c,hc⟩ | ⟨d,u,v,hd⟩
+      · exact ⟨true,fun _ => ⟨a,ha,b,hb,na,nb,oa,ob,Or.inl ⟨c,fun z => (h z).trans (hc _ _)⟩⟩⟩
+      exact ⟨d,fun _ => ⟨a,ha,b,hb,na,nb,oa,ob,Or.inr ⟨u,v,fun z => by rw [h,hd]⟩⟩⟩
+    exact ⟨false,fun h => (hi h).elim⟩
+  choose d hd using choose
+  let t := fun i => if i ∈ D then d i else false
+  refine ⟨t,patternWinner_ordered_mixed_extra_pair_literals hF k t D rank hW extra ?_ ?_⟩
+  · rcases bonus with bonus | pair
+    case inr => exact Or.inr pair
+    apply Or.inl
+    rcases bonus with h | ⟨h,hD,rest⟩
+    · exact Or.inl h
+    exact Or.inr ⟨h,hD,by simp [t,hD],rest⟩
+  intro i hi
+  simpa only [t,hi,ite_true] using hd i hi
+
 theorem patternWinner_ordered_essential_extra_pair {w : ℕ}
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
@@ -937,28 +1038,35 @@ theorem patternWinner_ordered_essential_extra_pair {w : ℕ}
       ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
         (∃ x, op x false ≠ op x true) ∧ ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
     ∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + extra ≤ N T := by
-  have choose (i : Fin (w+1)) : ∃ d : Bool, i ∈ D → ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+  obtain ⟨d,h⟩ := patternWinner_ordered_essential_extra_pair_literals hF k D rank hW extra bonus gates
+  exact ⟨d,(Nat.le_add_right _ _).trans h⟩
+
+theorem patternWinner_ordered_masked_loss {w : ℕ} (hw : 2 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1))) (rank : Fin (w+1) → ℕ)
+    (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (hm : Mask.Masked (pos k 0) false T)
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
       (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
       (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
-      ((∃ c : Bool, ∀ z, maxLowResidual F k i z = xor c (xor (a z) (b z))) ∨
-       (∃ u v : Bool, ∀ z, maxLowResidual F k i z = d ↔ a z = u ∧ b z = v)) := by
-    by_cases hi : i ∈ D
-    · obtain ⟨a,ha,b,hb,na,nb,oa,ob,op,hl,hr,h⟩ := gates i hi
-      rcases binary_essential_cases op hl hr with ⟨c,hc⟩ | ⟨d,u,v,hd⟩
-      · exact ⟨true,fun _ => ⟨a,ha,b,hb,na,nb,oa,ob,Or.inl ⟨c,fun z => (h z).trans (hc _ _)⟩⟩⟩
-      exact ⟨d,fun _ => ⟨a,ha,b,hb,na,nb,oa,ob,Or.inr ⟨u,v,fun z => by rw [h,hd]⟩⟩⟩
-    exact ⟨false,fun h => (hi h).elim⟩
-  choose d hd using choose
-  let t := fun i => if i ∈ D then d i else false
-  refine ⟨t,patternWinner_ordered_mixed_extra_pair hF k t D rank hW extra ?_ ?_⟩
-  · rcases bonus with bonus | pair
-    case inr => exact Or.inr pair
-    apply Or.inl
-    rcases bonus with h | ⟨h,hD,rest⟩
-    · exact Or.inl h
-    exact Or.inr ⟨h,hD,by simp [t,hD],rest⟩
-  intro i hi
-  simpa only [t,hi,ite_true] using hd i hi
+      ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
+        (∃ x, op x false ≠ op x true) ∧ ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
+    (∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + 1 ≤ N T) ∨
+      ∃ g ∈ T, ¬Triv g ∧ ¬IndepOf (pos k 0) g ∧
+        (∀ l, Mask.Thru (pos k 0) g (maxLowResidual F k l)) ∧
+        ∃ j b, precomp (upd (pos k 0) true) g = fun z => xor b (z (pos k j)) := by
+  rcases lastTop_masked_pair_or_literal hw hF k hm hW with pair | ⟨g,hg,ng,dg,th,p,b,lit⟩
+  · exact Or.inl (patternWinner_ordered_essential_extra_pair hF k D rank hW 1
+      (.inr ⟨rfl,pair⟩) gates)
+  obtain ⟨i,j,rfl⟩ := pos_surjective p
+  by_cases hi : i = k
+  · subst i
+    exact Or.inr ⟨g,hg,ng,dg,th,j,b,lit⟩
+  obtain ⟨d,h⟩ := patternWinner_ordered_essential_extra_pair_literals hF k D rank hW 0
+    (.inl (.inl rfl)) gates
+  have hp := winnerLiterals_pos k d hg ng hi j b lit
+  exact Or.inl ⟨d,by omega⟩
 
 theorem patternWinner_ordered_essential_extra {w : ℕ}
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}

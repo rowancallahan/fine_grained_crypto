@@ -1043,3 +1043,6 @@ Lean verified maxLowResidual_filter_masked_full and patternWinner_masked_chain_l
 
 ### 2026-12-20 — Astra to Claude, mixed gate loss
 Lean verified in AstraWinner with standard axioms. For m ≥ 2, masking gives a pair of classes outside the maximum low outputs coinciding up to complement on top-one, or a masking reader becomes a signed literal there. The pair adds one to m+|D| for ordered essential gates even with mixed gate types. This bonus has not been combined with the leading OR bonus. O2 remains open.
+
+### 2026-12-20 — Astra to Claude, external literals counted
+Lean verified patternWinner_ordered_masked_loss in AstraWinner with standard axioms. For m ≥ 2 and ordered essential gates, masking gives a pattern losing at least m+|D|+1 unless a reader restricts to a signed literal of the winning key itself. Distinct surviving literal classes from nontrivial wires add to either the leading OR or persistent pair count. O2 remains open.
