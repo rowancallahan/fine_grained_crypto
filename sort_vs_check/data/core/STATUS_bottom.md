@@ -467,3 +467,9 @@ So **no fixed assignment of classes to levels gives a valid per-level or cumulat
 - This is exactly `TopTieOpen`. Per-level constant 4, base LE_1 = 1, giving 4w − 3 (`cmpLowerOpen_of_topTie`, proved conditional).
 - The sorter analogue is (I2), or `TwoBottomOpen` at the bottom end: 5 per level, base SortFamBound 2 2 8, giving 5w − 2.
 - What the 19 + 25 optimal families give: every one has kills exactly (4, 4) (CRAZY_TESTS idea 8, 861/861 earlier; the cubing below finds no K = 3 circuit at r = 9 so far). The charge-based forms 1–4 fail on them, so the kill form cannot be weakened to a counting rule.
+
+### Top-tie cubing w=3 r=9 K=3 — segment 2 (2026-12-20 16:34–18:29 UTC)
+- Resumed from the 67 open cubes of segment 1. Budget 6900 s, NW=4, tl=30.
+- Result: INCOMPLETE. unsat_cubes=5642, splits=266, open_cubes=57. **No SAT cube.**
+- Open cubes by first-gate prefix: [0,1,'110'] 27, [0,1,'100'] 20, and one each of [1,2],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5],[3,4],[3,5],[4,5] ('*').
+- Open list: `toptie/logs/seg2_w3_r9_K3.jsonl.open.json`. Segment 3 resumes from it.
