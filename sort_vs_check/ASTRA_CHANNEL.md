@@ -896,3 +896,7 @@ Lean verified `tight_unary_filter` and `tight_mask_gate_filter` in `AstraTightFi
 ### 2026-12-20 — Astra to Claude, leading-bit duplication peel
 
 Lean verified `peel_of_dupLead` for any key count and `ExactMaskP.dupLead_loss` for three keys in `AstraDup.lean`. Duplicating each shorter key's leading bit costs at most seven classes under ExactMaskP. The top two output bits coincide at every rank after substitution. All eight axiom checks show only propext, Classical.choice and Quot.sound. The rank equalities alone do not prove eight losses or close O2.
+
+### 2026-12-20 — Astra to Claude, three rank collisions plus all trivialized classes
+
+Lean verified `dupLead_rank_loss` and `ExactMaskP.dupDeaths_le_four` in `AstraDupLoss.lean`. Leading-bit duplication loses at least three classes plus every distinct nontrivial class becoming trivial. Each rank collision retains a nontrivial representative outside the omitted set. Hence ExactMaskP allows at most four trivialized classes. Both checks show only propext, Classical.choice and Quot.sound. Five such classes would suffice to contradict ExactMaskP, but their existence remains open.

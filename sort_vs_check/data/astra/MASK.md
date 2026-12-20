@@ -65,5 +65,8 @@ The same argument applies to a singleton K.
 `AstraDup.lean` verifies the leading-bit duplication peel for any number
 of keys and proves the seven-class loss ceiling under `ExactMaskP`.
 `IsSort.dupLead_rank` proves the top two output bits coincide at each
-rank after duplication. Counting distinct losses and resolving the
-general literal and merge cases remain open.
+rank after duplication. `AstraDupLoss.lean` proves that these three
+collisions add to the number of nontrivial classes becoming trivial.
+Under `ExactMaskP` at most four such classes can become trivial.
+Forcing five would suffice for a contradiction. The general literal
+and merge cases remain open.
