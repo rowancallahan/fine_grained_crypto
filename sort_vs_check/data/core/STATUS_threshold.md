@@ -70,3 +70,59 @@ B = 8m − 4 (threshold 3). B ≤ 6m − 1 is already closed unconditionally (`t
 - What remains is not just the B = 6m case Astra works on. Astra's two-key lemmas only touch B = 6m, and there they reduce to two open exclusions.
 - The iteration uses B = 8m − 4. There the residual's one slice may carry up to 2m − 3 classes above an exact two-key sorter, and nothing proved covers that.
 - A cheaper sufficient statement is `TightO2` at the single value B = 8m − 4 per width. I did not restate it in Lean: it would need a per-B version of `muxResidualLower_two_of_tightO2`. That is straightforward but adds nothing until that range has an attack.
+
+---
+
+## The untouched range 6m < B ≤ 8m − 4 (follow-up)
+
+Lean: `SortVsCheck/O2At.lean`. Standard axioms only.
+- `lake build SortVsCheck.O2At` → `Build completed successfully (5494 jobs).`
+- full `lake build` → `Build completed successfully (5827 jobs).`
+
+### 1. Per-B restatement (proved)
+- `TightO2At w B`: `TightO2 w` at one B. `MuxResidualLowerAt w B extra`: the residual bound at one B.
+- `muxResidualLowerAt_two_of_tightO2At` and `widthStep_of_muxResidualAt`: the per-B copies of the existing lemmas.
+- `strictSeparation_three_of_tightO2At : (∀ w ≥ 3, TightO2At w (8(w+1) − 4)) → ∀ W ≥ 1, StrictSeparation 3 W`.
+  The iteration needs O2 only at B = 8m − 4, for m ≥ 4.
+- `strictSeparation_three_of_muxAt`: the same from `MuxResidualLowerAt w (8(w+1)−4) 2` directly.
+
+### 2. What is forced, and the best unconditional count
+
+Write T for the double-zero residual at low width m (keys i, j with top 0; the last top t of key k is live).
+Write I for the classes of T independent of t, and D for those dependent on t.
+
+| bound on N(T) | source | value | status |
+|---|---|---|---|
+| zero slice + 1 | `muxResidualLower_one` with the proved seed B(3,m) ≥ 7m | **7m + 1** | **proved in Lean: `twoTopZeroW_seven_add_one`** (the documented 6m+1 was the weaker seed) |
+| winner pattern + its loss | `patternWinner_full_loss` (≥ 2m) + any two-key bound L | L + 2m (= 6m with L = 4m) | proved, general L: `twoTopZeroW_twoKey_add` |
+| one slice + last-top-one loss | `twoTopZeroW_lastTopOne_loss` (≥ m) + 4m | 5m | proved (weaker) |
+| additive |I| + |D| | see below | |D| ≥ 4m, |I| ≥ 0 | paper only; does not beat 7m+1 |
+
+The additive count, on paper:
+- Fix key i to all-ones low bits (top 0). Then the residual on (j, k) is exactly a two-key sorter of width m+1 with j's top fixed to 0.
+  - t = 0: (j, k) are sorted into min and mid, and max = i.
+  - t = 1: min = j, max = k.
+- So `twoKey_dependent_three` gives ≥ 3m classes of T that depend on t. Dependence and distinctness lift back through the restriction.
+- T's m max low outputs restrict to constants (i's bits) but depend on t, so they are m further D classes. Hence **|D| ≥ 4m**.
+- Fixing i to all zeros instead makes the min outputs constant. That gives the same 4m, with unknown overlap with the first count.
+- No proved tool gives a lower bound on |I| alone:
+  - every I class survives into the zero slice, but so may restricted D classes;
+  - B ≤ |I| + |D| is all the zero slice says.
+- Summing the two restrictions' 3m counts would need their extra classes (`twoKey_unconditional_extra`, m each) to be disjoint. Nothing proves that.
+
+**Target:** N(T) ≥ B + 2 = 8m − 2 at B = 8m − 4. **Best unconditional: 7m + 1.** The gap is m − 3: 1 at m = 4, growing linearly.
+
+### 3. The precise first statement that fails
+
+The cheapest sufficient premise I found is a **two-key** statement, proved as a reduction in Lean:
+- `strictSeparation_three_of_twoKey_six : (∀ m ≥ 4, SortFamBound 2 m (6m − 2)) → ∀ W ≥ 1, StrictSeparation 3 W`.
+- It goes through `twoTopZeroW_twoKey_add` (N(T) ≥ L + 2m). No tightness, masking or exactness analysis is needed.
+- Proved today: L = 4m (`sortFamBound_two_4w`). Needed: 6m − 2. That is **slope 6 instead of 4 for one two-key sorter**.
+- Known two-key upper bounds (`data/machine/circuits/sort_2_m.json`): 9, 17, 24, 52, 108, 220 at m = 2, 3, 4, 8, 16, 32.
+  All are ≥ 6m − 2 for m ≥ 3, so the premise is consistent with every known circuit. At m = 2 it is false (9 < 10), hence m ≥ 4.
+- The naive chain-additivity estimate for two keys (comparison 4m − 3 plus 2m selection, 6m − 3) gives only B + 1, the tight case again.
+  The premise needs exactly one class more than that estimate.
+
+The first link that fails inside the existing three-key machinery: no lemma gives |I| (classes independent of the last top) any lower bound. With |D| ≥ 4m, reaching 8m − 2 needs |I| ≥ 4m − 2.
+
+Verdict: the range is **mapped, not attacked successfully**. The unconditional residual bound improves to 7m + 1 (in Lean). The open content reduces to either `TightO2At w (8m − 4)` or the two-key family bound 6m − 2.
