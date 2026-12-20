@@ -482,3 +482,13 @@ So **no fixed assignment of classes to levels gives a valid per-level or cumulat
   - One each: [1,2] with ops 010, 011, 100, 101, 110, 111; [1,3] with ops 010, 011, 100, 101, 110, 111; [1,4,'111'].
   - One each, not yet split: [1,5], [2,3], [2,4], [2,5], [3,4], [3,5], [4,5] ('*').
 - Open list: `toptie/logs/seg3_w3_r9_K3.jsonl.open.json`. Segment 4 resumes from it.
+
+### Top-tie cubing w=3 r=9 K=3 — segment 4 (2026-12-20 ~20:35–22:30 UTC)
+- Resumed from segment 3's 50 open cubes. Budget 6900 s, NW=4, tl=30.
+- Result: INCOMPLETE. unsat_cubes=7002, splits=336, open_cubes=138. **No SAT cube.**
+- Now fully closed (first gate): [1,2,'001'], [1,4,*], and [1,3] with ops other than 110.
+- Splitting grew the open list:
+  - [1,2,'110'] 67, [1,3,'110'] 42, [1,2,'100'] 15, [0,1,'100'] 6, [1,2,'111'] 1.
+  - Still one whole cube each: [1,5], [2,3], [2,4], [2,5], [3,4], [3,5], [4,5] ('*').
+- Total UNSAT cubes so far, all 4 segments: 5376 + 5642 + 7066 + 7002 = 25086.
+- Open list: `toptie/logs/seg4_w3_r9_K3.jsonl.open.json`. Segment 5 resumes from it.
