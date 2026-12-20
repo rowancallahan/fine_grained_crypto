@@ -159,3 +159,52 @@ Pattern:
   Converting it back to N uses `drop_set` with chains of absorbing gates rooted at a non-absorbing class. That is routine, but the count itself is the open content, the same as `TwoKeySixResidualOpen`.
 - First case that resists, sharpened: in |K| = 3 families the six is 2 top-only + t trivial + (4 − t) absorbing, with t ∈ {0, …, 3}.
   A proof has to trade "restriction becomes trivial" against "absorbed by own input" for the low-output control gates. No current lemma distinguishes these.
+
+---
+
+## The atom at derivation level: degenerate gates (Lean `TwoKeyDegenerate.lean`)
+
+Full `lake build` → `Build completed successfully (5843 jobs).` Standard axioms only.
+
+### Lean
+- `Degen e g U V i`: in a normalised derivation `Theta.Der S k g op U V`, gate i's restriction under e is trivial, or equals up to complement the restriction of one of its inputs U i, V i.
+- `degenerate_drop`: any set I of degenerate gates gives `N (S.image (precomp e)) + |I| ≤ N S`.
+  The proof follows absorbed-input chains down to a trivial wire or a non-degenerate gate, then applies `drop_set`.
+- `degen_of_const_input`, `degen_of_top_reader`: a gate with an input made constant is degenerate. In particular **every gate reading a top bit directly** is degenerate under the 0-tie.
+- `TwoKeyTieSixDegenerate` (OPEN):
+  - for every derivation of a two-key sorter family of width w+2 ≥ 3, six gates are degenerate under the 0-tie,
+  - or six gates of every derivation of the dual family are degenerate under its 0-tie.
+- `twoKeyTopSixFrom1_of_degenerate : TwoKeyTieSixDegenerate → TwoKeyTopSixFrom1` and `strictSeparation_three_of_degenerate`.
+
+### Case table by fan-out of x = a_top, y = b_top (1915 optimal SORT(2,3) circuits, best tie; `twokey6/fanout.py`)
+
+Columns:
+- **pattern**: (gates reading both x and y ; gates reading x only ; gates reading y only).
+- r: direct readers, all degenerate (proved).
+- **cascade**: degenerate gates that do not read a top bit.
+
+| pattern | r | degenerate (best tie) | cascade | families |
+|---|---|---|---|---|
+| (2,0,1), (2,1,0) | 3 | 6 | 3 | 396 + 172 |
+| (1,0,2), (1,1,1), (1,2,0) | 3 | 6 | 3 | 14 + 23 + 10 |
+| (2,0,2), (2,1,1), (2,2,0) | 4 | 6 | 2 | 37 + 273 + 60 |
+| (3,0,1), (3,1,0), (4,0,0) | 4 | 6 | 2 | 160 + 145 + 37 |
+| (1,0,3), (1,1,2), (1,2,1), (1,3,0) | 4 | 6 | 2 | 10 + 45 + 42 + 28 |
+| (2,0,3), (2,1,2), (2,2,1), (2,3,0) | 5 | 6 | 1 | 7 + 139 + 137 + 15 |
+| (3,0,2), (3,1,1), (3,2,0) | 5 | 6 | 1 | 34 + 51 + 28 |
+| (1,1,3), (1,2,2), (1,3,1), (1,4,0) | 5 | 6 | 1 | 4 + 20 + 20 + 8 |
+
+Findings:
+- **Degenerate count under the best tie is exactly 6 in all 1915 families**, including the 253 whose class kill is 7.
+  Their 7th class kill is a non-absorbing merge, which is not a degenerate gate.
+- So `TwoKeyTieSixDegenerate` holds on all data, and it is tight.
+- Direct readers give r ∈ {3, 4, 5}. Every pattern needs a **cascade of 6 − r** degenerate gates that do not read x or y.
+
+### The atom (surviving bad patterns)
+- No fan-out pattern reaches 6 from direct readers alone. All patterns survive the "direct readers" count.
+- The hardest and most common is **r = 3**: (2,0,1) / (2,1,0), and (1,·,·) with three readers. That is 615 of 1915 families.
+  - x and y are read by AND/OR-type gates plus one more reader.
+  - Six then needs **three cascade degenerations**: gates whose input became constant, gates whose two inputs merged, or absorbing gates.
+- Classical gate elimination guarantees about one cascade step per eliminated reader. The atom is:
+  **cascade ≥ 6 − r, where r = number of gates reading a top bit directly.**
+- Out-degree facts that would help but are not proved here: x and y each have out-degree ≥ 2 in every pattern seen. The minimum over data is out-degree 2 (pattern (2,0,1): x read only by the two both-readers).
