@@ -85,3 +85,47 @@ Status of the rubric rows:
   - Kill condition "7 SAT" refuted (7 is UNSAT).
   - Step 3/4 open, as `BottomKill 3 w 8` ⇐ BottomAbsorb.
 - **R3**: no top-tight family exists in the data, so no test was possible and no counterexample was found.
+
+## 2026-12-20: two keys
+
+### (1) `BottomKill 2 1 5`: holds on ALL two-key width-2 sorter families (SAT data; script `data/core/two_bottom.py`)
+- The minimum is 9 classes: s = 8 is UNSAT (normalised: op(0,0) = 0, essential, distinct, used).
+- Reduction to N = 9: after a bottom substitution the image is a family over the two prefix bits (a1, b1), which has at most 5 nontrivial classes. So any family with N ≥ 10 loses ≥ 5 under every substitution.
+  - Families with N = 9 are exactly the 9-gate circuits on their classes. All their gates are used, since 8 is impossible.
+  - A family loses ≤ 4 only if, under every substitution, its image contains all five classes {a1∧b1, a1∨b1, a1∧¬b1, ¬a1∧b1, a1⊕b1}.
+- Counterexample test as one SAT instance: a 9-gate sorter whose image contains all five classes under each of the 100 substitutions (a0, b0) := (c, c′), with c, c′ ∈ {0, 1, ±a1, ±b1}.
+  - Result: **UNSAT** (cadical153, 99 s wall including encoding, under the 2-min cap).
+  - Sanity: requiring the two always-present classes, or a1⊕b1 alone, or a1∧¬b1 alone, under (0,0) is SAT (1–3 s).
+  - Requiring several extra classes at once under (0,0) is unknown at the cap. That does not affect the UNSAT above, whose constraint is strictly larger.
+- Plain enumeration was too slow: 25 families in 59 s, growing. Its first 25 families had kills 5–7, matching the ideas agent's 6–7 on a sample.
+- **Conclusion:** every two-key width-2 sorter family admits a constant/literal bottom substitution killing ≥ 5. No counterexample to R1 at this size. This is SAT data, not Lean.
+- Caveat: at this size the result is nearly forced by counting (the image has ≤ 5 classes), so it says little about larger w.
+
+### (2) `BottomKill 2 w 5` for all w: NOT proved
+Structural check with an LSB-first ripple comparator sorter (paper):
+- Gates:
+  - x_j = a_j ⊕ b_j;
+  - t_bottom = ¬a ∨ b;
+  - t_j = t_{j+1} ⊕ (x_j ∧ (b_j ⊕ t_{j+1}));
+  - min_j = a_j ⊕ (¬C ∧ x_j) with C = t_top;
+  - max_j = min_j ⊕ x_j.
+- This has 6w−2 classes, and every mux gate depends on the bottom bits through C.
+- With a0 = b0 := 0, the following die:
+  - the 5 bottom gates (x, t, the mux AND, min, max);
+  - the literal b_{1} ⊕ t at the next level;
+  - the merge of t_{next} with its AND gate.
+
+  So 7 die. All other D-gates (the higher t_j and all mux gates) map to NEW prefix classes (comparison with tie := true).
+- So kill 7 ≥ 5 here, but the surviving carriers are ~4w classes. The proof must show that the carriers' images never all create new classes while the bottom-level 5 survive. That is BottomAbsorb for two keys: the reused whole-key comparison C and everything it feeds.
+- I found no argument that handles arbitrary carriers. The kill counted in `bottomPeel` is N(S) − N(S∘φ), and carriers that map injectively to new classes cost nothing but also give nothing. So the claim is: at least 5 D-classes die or merge. The free-prefix bound (5) counts D-gates, not deaths.
+
+  **Open statement (two keys):** some valid substitution makes ≥ 5 D-classes trivial or equal to an existing class.
+
+### (3) What a proved two-key 5w − c would give
+- Two-key separation itself: nothing new. The two-key checker costs 4w−3 (`strictSeparation_of_sortFamBound`, n = 2), and 4w is already proved.
+- Three keys via an extra key (`sortFamBound_succ`, +2w): 7w−3−c. This is below the proved 7w−1 and below the checker's 8w−5.
+- Astra's double-zero residual (`covered_lower`): N(dz) ≥ L2 + 2m − 1 = 7m − 1 − c.
+  - `TightO2` needs N(dz) ≥ B+2 with B ≥ 7m−1 proved, i.e. ≥ 7m+1.
+  - Short by 2 + c. It does not close `TightO2`, alone or with the proved interval facts (one slice in [4m, B−m]).
+  - It would close the tight case only if B ≤ 7m−3−c, below what is already proved.
+- So a two-key 5w is worth having as a test of the bottom-peel method, but it does not move the three-key row.
