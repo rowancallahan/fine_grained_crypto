@@ -676,6 +676,106 @@ theorem twoKey_opposite_parent_ne {w : ℕ} {S : Finset (BF (2*(w+3)))}
   rw [e]
   exact zv_const_mem b
 
+private theorem ignored_min {m : ℕ} {f : BF (2*m)} {i k : Fin 2} (ne : i ≠ k)
+    {b d : Bool} (bd : b ≠ d)
+    (hb : ∀ z, val (key z k) < val (key z i) → f z = b)
+    (hd : ∀ z, val (key z i) < val (key z k) → f z = d)
+    {j : Fin m} (h : IndepOf (pos i j) f) :
+    f (fun _ => false) = b ∧ ∀ l : Fin m,
+      val (fun r => decide (r = j)) ≤ val (fun r => decide (r = l)) := by
+  have step (a : Fin m → Bool) :
+      ∀ x : Fin (2*m) → Bool, key x i = (fun _ => false) → key x k = a →
+        val a < val (fun r => decide (r = j)) → f x = b := by
+    intro x xi xk lt
+    rw [← h x true]
+    apply hb
+    have e : key (upd (pos i j) true x) i = fun r => decide (r = j) := by
+      funext r
+      by_cases e : r = j
+      · subst r; simp [key]
+      have xr : x (pos i r) = false := congrFun xi r
+      simp [key,upd,pos_eq_iff,e,xr]
+    have e' : key (upd (pos i j) true x) k = a := by
+      rw [← xk]; funext r; simp [key,upd,pos_eq_iff,ne.symm]
+    rw [e,e']
+    exact lt
+  constructor
+  · exact step (fun _ => false) _ rfl rfl (by rw [val_const_false]; exact val_pos (j := j) (by simp))
+  intro l
+  by_contra! lt
+  let x : Fin (2*m) → Bool := fun p => decide (p = pos k l)
+  have xi : key x i = fun _ => false := by funext r; simp [key,x,pos_eq_iff,ne]
+  have xk : key x k = fun r => decide (r = l) := by funext r; simp [key,x,pos_eq_iff]
+  exact bd ((step _ x xi xk lt).symm.trans (hd x (by
+    rw [xi,xk,val_const_false]; exact val_pos (j := l) (by simp))))
+
+/-- A nonconstant function constant on each strict ordering can ignore at most one bit. -/
+theorem both_order_ignore_unique {m : ℕ} {f : BF (2*m)} {i k : Fin 2} (ne : i ≠ k)
+    (nt : ¬Triv f) {b d : Bool}
+    (hb : ∀ z, val (key z k) < val (key z i) → f z = b)
+    (hd : ∀ z, val (key z i) < val (key z k) → f z = d)
+    {p q : Fin (2*m)} (hp : IndepOf p f) (hq : IndepOf q f) : p = q := by
+  have bd : b ≠ d := by
+    rintro rfl
+    apply nt
+    refine Or.inl ⟨b,?_⟩
+    funext x
+    have hu := hp x (!x p)
+    obtain ⟨a,j,rfl⟩ := pos_surjective p
+    rcases lt_trichotomy (val (key x k)) (val (key x i)) with l | e | l
+    · exact hb x l
+    · let y := upd (pos a j) (!x (pos a j)) x
+      have diff : val (key y k) ≠ val (key y i) := by
+        intro ey
+        have h1 := congrFun (val_injective ey) j
+        have h2 := congrFun (val_injective e) j
+        have ha : a = i ∨ a = k := by omega
+        rcases ha with rfl | rfl <;> simp [key,y,upd,pos_eq_iff,ne,ne.symm] at h1 h2 <;> grind
+      rw [← hu]
+      exact diff.lt_or_gt.elim (hb y) (hd y)
+    · exact hd x l
+  obtain ⟨a,j,rfl⟩ := pos_surjective p
+  obtain ⟨c,l,rfl⟩ := pos_surjective q
+  have aux (r : Fin 2) (s : Fin m) (h : IndepOf (pos r s) f) :
+      (r = i ∧ f (fun _ => false) = b ∨ r = k ∧ f (fun _ => false) = d) ∧
+      ∀ t : Fin m, val (fun u => decide (u = s)) ≤ val (fun u => decide (u = t)) := by
+    have hr : r = i ∨ r = k := by omega
+    rcases hr with rfl | rfl
+    · obtain ⟨v,w⟩ := ignored_min ne bd hb hd h
+      exact ⟨Or.inl ⟨rfl,v⟩,w⟩
+    · obtain ⟨v,w⟩ := ignored_min ne.symm bd.symm hd hb h
+      exact ⟨Or.inr ⟨rfl,v⟩,w⟩
+  obtain ⟨u,v⟩ := aux a j hp
+  obtain ⟨s,t⟩ := aux c l hq
+  have ej := congrFun (val_injective (le_antisymm (v l) (t j))) j
+  have e : j = l := by simpa using ej
+  rw [e,show a = c by grind]
+
+theorem twoKey_shared_parent_ignore_unique {w : ℕ} {S : Finset (BF (2*(w+3)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (w+3) z p))
+    {i k : Fin 2} (ne : i ≠ k) {g h : BF (2*(w+3))}
+    (hg : g ∈ S.image (precomp (upd (pos i 0) false))) (nt : ¬Triv g)
+    (hi : IndepOf (pos k 0) h)
+    (th : ∀ f ∈ S.image (precomp (upd (pos i 0) false)), ¬Triv f → Mask.Thru (pos k 0) g f)
+    {op : Bool → Bool → Bool} (gate : g = fun x => op (x (pos k 0)) (h x))
+    (pass : op false = id ∨ op false = not) (fixed : op true false = op true true)
+    {g' h' : BF (2*(w+3))}
+    (th' : ∀ f ∈ S.image (precomp (upd (pos k 0) false)), ¬Triv f → Mask.Thru (pos i 0) g' f)
+    {op' : Bool → Bool → Bool} (gate' : g' = fun x => op' (x (pos i 0)) (h' x))
+    (pass' : op' false = id ∨ op' false = not) (fixed' : op' true false = op' true true)
+    (he : norm (precomp (emb0 (w+2)) h) = norm (precomp (emb0 (w+2)) h'))
+    {p q : Fin (2*(w+2))} (hp : IndepOf p (precomp (emb0 (w+2)) h))
+    (hq : IndepOf q (precomp (emb0 (w+2)) h)) : p = q := by
+  obtain ⟨b,hb⟩ := twoKey_gate_parent hW ne th gate pass fixed
+  obtain ⟨c,hc⟩ := twoKey_gate_parent hW ne.symm th' gate' pass' fixed'
+  obtain ⟨d,hd⟩ : ∃ d, ∀ z, val (key z i) < val (key z k) →
+      precomp (emb0 (w+2)) h z = d := by
+    rcases norm_eq_cases he with e | e
+    · exact ⟨c,fun z l => (congrFun e z).trans (hc z l)⟩
+    · exact ⟨!c,fun z l => (congrFun e z).trans (congrArg Bool.not (hc z l))⟩
+  exact both_order_ignore_unique ne (twoKey_parent_nontriv hW ne hg nt hi th gate pass fixed)
+    hb hd hp hq
+
 /-- Both keys may share any prefix leaving at least two bits. -/
 def TwoKeyExactTree : (m : ℕ) → Finset (BF (2*m)) → Prop
   | 0, _ => False

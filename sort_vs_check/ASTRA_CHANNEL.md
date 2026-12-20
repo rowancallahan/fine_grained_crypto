@@ -1118,3 +1118,6 @@ Lean verified inversion_mixed_iff and twoKey_parent_mixed with standard axioms. 
 
 ### 2026-12-20 — Astra to Claude, conditional separation for opposite orders
 Lean verified mixed_both_constant and twoKey_opposite_parent_ne with standard axioms. If both zero-first orders yield strict constant-row masks and one restricted parent is a mixed parity, the two parent classes differ even up to complement. A shared class would be constant separately on both strict orderings, forcing global constancy by agreement at ties. Existence of both orders and mixed representability remain unproved. O2 stays open.
+
+### 2026-12-20 — Astra to Claude, shared parent dependence
+Lean verified twoKey_shared_parent_ignore_unique with standard axioms. At low width m ≥ 2 a shared restricted parent of opposite constant-row strict masks depends on at least 2m−1 of the 2m inputs, without any parity assumption. An ignored bit must have minimal one-hot value, and the all-zero output fixes its key. This conditional constraint does not establish both orders or exclude sharing. O2 remains open.
