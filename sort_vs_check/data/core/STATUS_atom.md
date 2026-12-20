@@ -44,3 +44,11 @@ That is 5–6, so the natural circuits do not refute 6. The lemma needs 6 for ev
 - Kept: `piece_seed14` and three-key separation still follow from it, the seed via the pair version of the seed induction (`sortFamBound_two_of_seed_pair`).
 - Lost: `piece_step` (top pair specifically) would no longer be derived.
 - I have not made the switch in `TheLemma.lean`. It is the coordinator's call, because the machine lead's residual analysis is phrased for the top pair. Since top-six implies pair-six, their residual would still close the weaker lemma.
+
+## Switch: one_lemma is now the any-pair statement (2026-12-20, lead)
+- `TheLemma.lean` now has one sorry, `theorem one_lemma : TwoKeyPairSixFrom1`.
+- **Derived from it:** `twoKey_six_minus_four` (m ≥ 2), `piece_seed14`, `strictSeparation_three_all`.
+- **Explicit hypotheses only:** the top-pair `TwoKeyTopSixFrom1`, which implies `one_lemma` via `twoKeyPairSix_of_topSix`, and the stronger 6m − 2. `piece_step` is removed, since nothing used it.
+- Full `lake build` → "Build completed successfully (5845 jobs)."
+- **Axioms:** `#print axioms strictSeparation_three_all` → [propext, sorryAx, Classical.choice, Quot.sound], and the sorry is `one_lemma`'s. `strictSeparation_three_of_pairSix` → [propext, Classical.choice, Quot.sound].
+- **Sorry warnings:** `Open.lean:17`, `Statements.lean:48, 58, 71`, `TheLemma.lean:26` (`one_lemma`).
