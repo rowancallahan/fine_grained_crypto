@@ -4631,4 +4631,110 @@ theorem twoKey_exact_small_parent {w : ℕ} {S : Finset (BF (2*(w+3)))}
   change IndepOf q f
   rcases norm_cases f with e | e <;> simpa [e,IndepOf] using hq'
 
+/-- Two distinct literals, either of which admits a tie, suffice for a
+strict majority when all strictly ordered columns are admitted. -/
+theorem ordered_majority {m : ℕ} (P : (Fin m → Bool × Bool) → Prop) [DecidablePred P]
+    (strict : ∀ x, val (fun j => (x j).1) < val (fun j => (x j).2) → P x)
+    {j l : Fin m} {a b : Bool} (diff : (j,a) ≠ (l,b))
+    (ties : ∀ u : Fin m → Bool, u j = a ∨ u l = b → P (fun r => (u r,u r))) :
+    let A := Finset.univ.filter P
+    2^(m+m) < A.card + A.card := by
+  intro A
+  let L (x : Fin m → Bool × Bool) := fun r => (x r).1
+  let R (x : Fin m → Bool × Bool) := fun r => (x r).2
+  let s := fun x => if L x = R x then (fun r => (!(L x r),!(L x r)))
+    else (fun r => (R x r,L x r))
+  have inv (x) : s (s x) = x := by
+    by_cases h : L x = R x
+    · have e (r) : (x r).1 = (x r).2 := congrFun h r
+      rw [show s x = _ from ite_eq_left h]; funext r; simp [s,L,R,Prod.ext_iff,e]
+    · have hn : R x ≠ L x := Ne.symm h
+      simp [s,h,show (fun r => (R x r,L x r).1) ≠ (fun r => (R x r,L x r).2) from hn,L,R] at *
+  let u : Fin m → Bool := fun r => if r = j then a else !b
+  let z := fun r => (u r,u r)
+  have hz : z ∈ A := by simp [A,show P z from ties u (Or.inl (by simp [u]))]
+  have hs : P (s z) := by
+    change (if L z = R z then _ else _) |> P
+    rw [ite_eq_left (show L z = R z from rfl)]
+    apply ties (fun r => !u r)
+    right
+    by_cases e : l = j
+    · subst l; simp at diff; cases a <;> cases b <;> simp_all [u]
+    simp [u,e]
+  have le : Aᶜ.card ≤ (A.erase z).card := by
+    apply Finset.card_le_card_of_injOn s
+    · intro x hx
+      have np : ¬ P x := by simpa [A] using hx
+      refine Finset.mem_erase.mpr ⟨fun e => np (by rw [← inv x,e]; exact hs),Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩⟩
+      by_cases h : L x = R x
+      · have e : (fun r => (L x r,L x r)) = x := by
+          funext r; exact Prod.ext rfl (congrFun h r)
+        have d : L x j ≠ a := fun eq => np (e ▸ ties (L x) (Or.inl eq))
+        unfold s
+        rw [ite_eq_left h]
+        exact ties (fun r => !L x r) (Or.inl (by cases a <;> simp_all))
+      unfold s
+      rw [ite_eq_right h]
+      apply strict
+      exact lt_of_le_of_ne (le_of_not_gt (fun hn => np (strict x hn))) (fun eq => h (val_injective eq.symm))
+    · exact (Function.LeftInverse.injective inv).injOn
+  have er := Finset.card_erase_add_one hz
+  have size := Finset.card_add_card_compl A
+  rw [Fintype.card_fun,Fintype.card_fin,Fintype.card_prod,Fintype.card_bool,mul_pow,← pow_add] at size
+  omega
+
+private theorem maj_mono : ∀ {w : ℕ} {u v : Fin w → Bool},
+    (∀ i, (u i).toNat ≤ (v i).toNat) → val u ≤ val v
+  | 0, _, _, _ => by rfl
+  | w + 1, u, v, h => by
+    have hi := maj_mono (u := fun i : Fin w => u i.castSucc)
+      (v := fun i : Fin w => v i.castSucc) (fun i => h i.castSucc)
+    have hl := h (Fin.last w)
+    simp only [val]
+    omega
+
+/-- On a tie, an ignored bit can force a strict inversion whenever it
+can be raised in key i or lowered in key k. -/
+theorem ignored_tie {m : ℕ} {i k r : Fin 2} (ne : i ≠ k) {f : BF (2*m)} {b : Bool}
+    (hb : ∀ z, val (key z k) < val (key z i) → f z = b)
+    {j : Fin m} (hi : IndepOf (pos r j) f) (u : Fin m → Bool)
+    (hu : u j = decide (r = k)) : f (ofKeys (fun _ => u)) = b := by
+  let z : Fin (2*m) → Bool := ofKeys (fun _ => u)
+  rw [← hi z (decide (r = i))]
+  apply hb
+  apply lt_of_le_of_ne
+  · apply maj_mono
+    intro t
+    have hr : r = i ∨ r = k := by omega
+    rcases hr with rfl | rfl <;> by_cases e : t = j <;>
+      simp [z,key,upd,pos_eq_iff,ne,ne.symm,e]; cases u j <;> decide
+  intro eq
+  have h := congrFun (val_injective eq) j
+  have hr : r = i ∨ r = k := by omega
+  rcases hr with rfl | rfl <;> simp [z,key,upd,pos_eq_iff,ne,ne.symm,hu] at h
+
+theorem inversion_majority {m : ℕ} {i k : Fin 2} (ne : i ≠ k) {f : BF (2*m)} {b : Bool}
+    (hb : ∀ z, val (key z k) < val (key z i) → f z = b)
+    {p q : Fin (2*m)} (pq : p ≠ q) (hp : IndepOf p f) (hq : IndepOf q f) :
+    let A := Finset.univ.filter fun x : Fin m → Bool × Bool =>
+      val (fun j => (x j).1) ≤ val (fun j => (x j).2) ∧
+      f (ofKeys fun a j => if a = i then (x j).2 else (x j).1) = b
+    2^(m+m) < A.card + A.card := by
+  obtain ⟨r,j,rfl⟩ := pos_surjective p
+  obtain ⟨s,l,rfl⟩ := pos_surjective q
+  apply ordered_majority _ _ (j := j) (l := l) (a := decide (r = k)) (b := decide (s = k))
+  · intro he
+    have e := congrArg Prod.snd he
+    have ej : j = l := congrArg Prod.fst he
+    subst l
+    change decide (r = k) = decide (s = k) at e
+    simp at e
+    exact pq (by rw [show r = s by omega])
+  · intro u h
+    simp only [ite_self,le_refl,true_and]
+    exact h.elim (ignored_tie ne hb hp u) (ignored_tie ne hb hq u)
+  · intro x h
+    refine ⟨h.le,hb _ ?_⟩
+    simpa [key,ne.symm] using h
+
 end SortVsCheck
