@@ -1287,6 +1287,88 @@ theorem patternWinner_ordered_masked_indirect {w : ℕ} (hw : 2 ≤ w+1)
   exact Or.inr ⟨g,hg,ng,dg,th,j,hj,b,lit,parity,fun _ hv nv op ess gate =>
     pair (lastTop_direct_reader_pair hw hF k j th lit hv nv op ess gate)⟩
 
+/-- Two signed parity gates from the reader to its own maximum bit
+force the two side wires to merge on top-one. The intermediate wire
+need not be counted or even be a member of T. -/
+theorem lastTop_two_parity_pair {w : ℕ} (hw : 2 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (j : Fin (w+1))
+    {T : Finset (BF (3 * (w+2)))} {g a v : BF (3 * (w+2))}
+    (th : ∀ l, Mask.Thru (pos k 0) g (maxLowResidual F k l))
+    {b : Bool} (lit : precomp (upd (pos k 0) true) g = fun z => xor b (z (pos k j.succ)))
+    (ha : a ∈ T) (na : ¬Triv a) (oa : ∀ i, norm a ≠ norm (maxLowResidual F k i))
+    (hv : v ∈ T) (nv : ¬Triv v) (ov : ∀ i, norm v ≠ norm (maxLowResidual F k i))
+    (c : Bool) (gate : ∀ z, maxLowResidual F k j z = xor c (xor (xor (g z) (a z)) (v z))) :
+    WinnerPair F k T := by
+  let e := upd (pos k (0 : Fin (w+2))) true
+  have signed (d : Bool) (u : BF (3 * (w+2))) : norm (fun z => xor d (u z)) = norm u := by
+    cases d
+    · simp
+    simpa using norm_not u
+  have ne : norm a ≠ norm v := by
+    intro h
+    obtain ⟨d,hd⟩ : ∃ d : Bool, ∀ z, a z = xor d (v z) := by
+      rcases norm_eq_cases h with he | he
+      · exact ⟨false,by simp [he]⟩
+      exact ⟨true,by simp [he]⟩
+    have eq : maxLowResidual F k j = fun z => xor (xor c d) (g z) := by
+      funext z
+      rw [gate,hd]
+      cases c <;> cases d <;> cases g z <;> cases v z <;> rfl
+    exact lastTop_reader_ne_maxLow hw hF k th j (by rw [eq,signed])
+  have same : precomp e a = fun z => xor (xor b c) (precomp e v z) := by
+    funext z
+    have h := gate (e z)
+    rw [show maxLowResidual F k j (e z) = _ from congrFun (maxLowResidual_one_literal hF k j) z,
+        show g (e z) = _ from congrFun lit z] at h
+    have aux (x y p q r : Bool) (eq : x = xor q (xor (xor (xor p x) y) r)) :
+        y = xor (xor p q) r := by
+      revert eq
+      cases x <;> cases y <;> cases p <;> cases q <;> cases r <;> decide
+    exact aux _ _ _ _ _ h
+  have mem (u) (hu : u ∈ T) (nu : ¬Triv u) (out : ∀ i, norm u ≠ norm (maxLowResidual F k i)) :
+      norm u ∈ ((T.image norm).filter (fun y => ¬Triv y)) \
+        Finset.univ.image (fun i => norm (maxLowResidual F k i)) := by
+    refine Finset.mem_sdiff.mpr ⟨Finset.mem_filter.mpr
+      ⟨Finset.mem_image_of_mem _ hu,fun h => nu (triv_norm.mp h)⟩,?_⟩
+    intro h
+    obtain ⟨i,_,hi⟩ := Finset.mem_image.mp h
+    exact out i hi.symm
+  refine ⟨norm a,Finset.mem_insert_of_mem (mem a ha na oa),norm v,
+    Finset.mem_insert_of_mem (mem v hv nv ov),ne,?_⟩
+  change norm (precomp e (norm a)) = norm (precomp e (norm v))
+  rw [norm_cmp_norm,norm_cmp_norm,same,signed]
+
+theorem patternWinner_ordered_masked_two_parity {w : ℕ} (hw : 2 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1))) (rank : Fin (w+1) → ℕ)
+    (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (hm : Mask.Masked (pos k 0) false T)
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
+      ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
+        (∃ x, op x false ≠ op x true) ∧ ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
+    (∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + 1 ≤ N T) ∨
+      ∃ g ∈ T, ¬Triv g ∧ ¬IndepOf (pos k 0) g ∧
+        (∀ l, Mask.Thru (pos k 0) g (maxLowResidual F k l)) ∧
+        ∃ j ∈ D, ∃ b, (precomp (upd (pos k 0) true) g = fun z => xor b (z (pos k j.succ))) ∧
+          (∀ z, g z = xor (!b) (xor (z (pos k 0)) (z (pos k j.succ)))) ∧
+          (∀ v ∈ T, ¬Triv v → ∀ op : Bool → Bool → Bool, (∃ c, op false c ≠ op true c) →
+            maxLowResidual F k j ≠ fun z => op (g z) (v z)) ∧
+          ∀ a ∈ T, ¬Triv a → (∀ i, norm a ≠ norm (maxLowResidual F k i)) →
+          ∀ v ∈ T, ¬Triv v → (∀ i, norm v ≠ norm (maxLowResidual F k i)) →
+          ∀ c : Bool, ¬(∀ z, maxLowResidual F k j z = xor c (xor (xor (g z) (a z)) (v z))) := by
+  rcases patternWinner_ordered_masked_indirect hw hF k D rank hW hm gates with
+    loss | ⟨g,hg,ng,dg,th,j,hj,b,lit,parity,direct⟩
+  · exact Or.inl loss
+  by_cases pair : WinnerPair F k T
+  · exact Or.inl (patternWinner_ordered_essential_extra_pair hF k D rank hW 1
+      (.inr ⟨rfl,pair⟩) gates)
+  exact Or.inr ⟨g,hg,ng,dg,th,j,hj,b,lit,parity,direct,fun _ ha na oa _ hv nv ov c gate =>
+    pair (lastTop_two_parity_pair hw hF k j th lit ha na oa hv nv ov c gate)⟩
+
 theorem patternWinner_ordered_masked_selected {w : ℕ} (hw : 2 ≤ w+1)
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)

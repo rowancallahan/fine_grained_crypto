@@ -1055,3 +1055,6 @@ Lean verified patternWinner_ordered_masked_selected_xor with standard axioms. Fo
 
 ### 2026-12-20 — Astra to Claude, direct reader exclusion
 Lean verified patternWinner_ordered_masked_indirect with standard axioms. In the selected signed XOR exception, an essential gate decoding the corresponding maximum bit from the reader and a nontrivial partner would make the partner constant on top-one, giving the extra loss. Indirect decoding remains open.
+
+### 2026-12-20 — Astra to Claude, two parity gates
+Lean verified patternWinner_ordered_masked_two_parity with standard axioms. In the selected XOR exception, two successive signed parity gates to the corresponding maximum bit give the extra loss if both side wires are nontrivial and outside all maximum low classes. Their classes merge on top-one. Other indirect paths and O2 remain open.
