@@ -118,7 +118,7 @@ theorem muxResidual_tight_winner_interval {w B : ℕ} (hw : 2 ≤ w+1)
 
 /-- Fixing the entire winner makes each direct XOR partner a signed copy
 of the mask, while every maximum low output becomes constant. -/
-theorem fullWinner_direct_loss {w : ℕ} (hw : 3 ≤ w+1)
+private theorem fullWinner_direct_rigidity {w : ℕ} (hw : 3 ≤ w+1)
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
     {T : Finset (BF (3 * (w+2)))} {g : BF (3 * (w+2))} (v : Fin (w+1) → BF (3 * (w+2)))
@@ -127,7 +127,12 @@ theorem fullWinner_direct_loss {w : ℕ} (hw : 3 ≤ w+1)
     (gate : ∀ i, maxLowResidual F k i = fun z => op i (g z) (v i z))
     (essential : ∀ i, ∃ c, op i false c ≠ op i true c)
     (hW : ∀ i, IsWire T (maxLowResidual F k i)) :
-    N (T.image (precomp (fullWinner k))) + 2 * (w+1) ≤ N T := by
+    N (T.image (precomp (fullWinner k))) + 2 * (w+1) ≤ N T ∧
+    (N (T.image (precomp (fullWinner k))) + 2 * (w+1) = N T → ¬Triv g →
+      ¬Triv (precomp (fullWinner k) g) ∧
+      ∀ u ∈ T, ¬Triv u → IndepOf (pos k 0) u →
+        norm (precomp (fullWinner k) u) = norm (precomp (fullWinner k) g) →
+        norm u = norm g) := by
   have : Nontrivial (Fin (w+1)) := Fin.nontrivial_iff_two_le.mpr (by omega)
   let e := fullWinner (w := w) k
   let f := maxLowResidual F k
@@ -193,23 +198,90 @@ theorem fullWinner_direct_loss {w : ℕ} (hw : 3 ≤ w+1)
       revert a; generalize g (e z) = x; generalize v i (e z) = y; cases b <;> cases x <;> cases y <;> decide
     rw [eq]
     cases b <;> simp [norm_not]
-  suffices N (T.image (precomp e)) + (A ∪ C).card ≤ N T by rwa [card] at this
-  apply drop_set e (fullWinner_atom k)
-  · intro q hq
+  have present : ∀ q ∈ A ∪ C, ∃ u ∈ T, ¬Triv u ∧ norm u = q := by
+    intro q hq
     rcases Finset.mem_union.mp hq with a | c
     · obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp a
       exact ⟨f i,(hW i).resolve_left (fun h => nt i (atom_triv h)),nt i,rfl⟩
     obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp c
     exact ⟨v i,(hv i).resolve_left (fun h => nv i (atom_triv h)),nv i,rfl⟩
-  intro u _ hu
-  rcases Finset.mem_union.mp hu with a | c
-  · obtain ⟨i,_,eq⟩ := Finset.mem_image.mp a
-    exact Or.inl ((triv_congr (cmp_congr e eq)).mp (.inl ⟨true,funext (constant i)⟩))
-  obtain ⟨i,_,eq⟩ := Finset.mem_image.mp c
-  have ge := (merge i).symm.trans (cmp_congr e eq)
-  by_cases tr : Triv g
-  · exact Or.inl ((triv_congr ge).mp (triv_cmp e (fullWinner_atom k) tr))
-  exact Or.inr ⟨g,gm,tr,outside,ge⟩
+  have killed : ∀ u ∈ T, norm u ∈ A ∪ C → Triv (precomp e u) ∨
+      ∃ r ∈ T, ¬Triv r ∧ norm r ∉ A ∪ C ∧ norm (precomp e r) = norm (precomp e u) := by
+    intro u _ hu
+    rcases Finset.mem_union.mp hu with a | c
+    · obtain ⟨i,_,eq⟩ := Finset.mem_image.mp a
+      exact Or.inl ((triv_congr (cmp_congr e eq)).mp (.inl ⟨true,funext (constant i)⟩))
+    obtain ⟨i,_,eq⟩ := Finset.mem_image.mp c
+    have ge := (merge i).symm.trans (cmp_congr e eq)
+    by_cases tr : Triv g
+    · exact Or.inl ((triv_congr ge).mp (triv_cmp e (fullWinner_atom k) tr))
+    exact Or.inr ⟨g,gm,tr,outside,ge⟩
+
+  constructor
+  · have h := drop_set e (fullWinner_atom k) _ present killed
+    rwa [card] at h
+  intro eq ng
+  have rigid := drop_set_tight e (fullWinner_atom k) _ present killed
+    (by rw [card]; exact eq) gm ng outside
+  refine ⟨rigid.1,?_⟩
+  intro u hu nu iu
+  apply rigid.2 u hu nu
+  intro bad
+  rcases Finset.mem_union.mp bad with a | c
+  · obtain ⟨i,_,hi⟩ := Finset.mem_image.mp a
+    have ind := Mask.indepOf_congr hi.symm iu
+    have low := (maxLowResidual_zero_classes hF k).1 i
+    have high := maxLowResidual_one_literal hF k i
+    change precomp (upd (pos k 0) true) (f i) = _ at high
+    rw [precomp_upd_of_indep ind true] at high
+    change ¬Triv (precomp (upd (pos k 0) false) (f i)) at low
+    rw [precomp_upd_of_indep ind false,high] at low
+    exact low (atom_triv (.inr ⟨_,rfl⟩))
+  obtain ⟨i,_,hi⟩ := Finset.mem_image.mp c
+  have ind := Mask.indepOf_congr hi.symm iu
+  obtain ⟨z,_,ne⟩ := lastTop_direct_partner_mixed (by omega) hF k i hg (op i) (gate i) false
+  simp [ind z true,ind z false] at ne
+
+/-- The maximum outputs and their direct partners disappear together. -/
+theorem fullWinner_direct_loss {w : ℕ} (hw : 3 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} {g : BF (3 * (w+2))} (v : Fin (w+1) → BF (3 * (w+2)))
+    (hg : ∀ s, Mask.Thru (pos k 0) g (maxLowResidual F k s)) (gm : g ∈ T)
+    (hv : ∀ i, IsWire T (v i)) (op : Fin (w+1) → Bool → Bool → Bool)
+    (gate : ∀ i, maxLowResidual F k i = fun z => op i (g z) (v i z))
+    (essential : ∀ i, ∃ c, op i false c ≠ op i true c)
+    (hW : ∀ i, IsWire T (maxLowResidual F k i)) :
+    N (T.image (precomp (fullWinner k))) + 2 * (w+1) ≤ N T := by
+  exact (fullWinner_direct_rigidity hw hF k v hg gm hv op gate essential hW).1
+
+/-- A nontrivial mask read from the top and an independent wire costs one
+additional class, including when the reader merges with its partner. -/
+theorem fullWinner_reader_loss {w : ℕ} (hw : 3 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} {g : BF (3 * (w+2))} (v : Fin (w+1) → BF (3 * (w+2)))
+    (hg : ∀ s, Mask.Thru (pos k 0) g (maxLowResidual F k s)) (gm : g ∈ T)
+    (ng : ¬Triv g) (dg : ¬IndepOf (pos k 0) g)
+    {r : BF (3 * (w+2))} (wr : IsWire T r) (ir : IndepOf (pos k 0) r)
+    (readOp : Bool → Bool → Bool) (reader : g = fun z => readOp (z (pos k 0)) (r z))
+    (hv : ∀ i, IsWire T (v i)) (op : Fin (w+1) → Bool → Bool → Bool)
+    (gate : ∀ i, maxLowResidual F k i = fun z => op i (g z) (v i z))
+    (essential : ∀ i, ∃ c, op i false c ≠ op i true c)
+    (hW : ∀ i, IsWire T (maxLowResidual F k i)) :
+    N (T.image (precomp (fullWinner k))) + 2 * (w+1) + 1 ≤ N T := by
+  obtain ⟨le,rigid⟩ := fullWinner_direct_rigidity hw hF k v hg gm hv op gate essential hW
+  by_contra bad
+  obtain ⟨surv,inj⟩ := rigid (by omega) ng
+  let e := fullWinner (w := w) k
+  have eq : precomp e g = fun z => readOp true (precomp e r z) := by
+    funext z
+    simp [precomp,reader,e,fullWinner]
+  rcases comp_bool (readOp true) (precomp e r) with ⟨b,hb⟩ | h
+  · exact surv (.inl ⟨b,eq.trans hb⟩)
+  rw [← eq] at h
+  have nr : ¬Triv r := fun tr => surv ((triv_congr h).mpr (triv_cmp e (fullWinner_atom k) tr))
+  exact dg (Mask.indepOf_congr (inj r (wr.resolve_left (fun a => nr (atom_triv a))) nr ir h.symm) ir)
 
 /-- The two-key sorter and the two lost groups give a joint lower bound. -/
 theorem fullWinner_direct_lower {w : ℕ} (hw : 3 ≤ w+1)
@@ -225,6 +297,26 @@ theorem fullWinner_direct_lower {w : ℕ} (hw : 3 ≤ w+1)
   have lower := fullWinner_lower (sortFamBound_two_4w (by omega : 2 ≤ w+1)) hF k hT hW
   have loss := fullWinner_direct_loss hw hF k v hg gm hv op gate essential
     (fun i => hW (pos 2 i.succ))
+  omega
+
+/-- Any lower bound for two-key sorting adds to the reader, direct
+partners and maximum outputs. -/
+theorem fullWinner_reader_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L) (hw : 3 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} {g : BF (3 * (w+2))} (v : Fin (w+1) → BF (3 * (w+2)))
+    (hg : ∀ s, Mask.Thru (pos k 0) g (maxLowResidual F k s)) (gm : g ∈ T)
+    (ng : ¬Triv g) (dg : ¬IndepOf (pos k 0) g)
+    {r : BF (3 * (w+2))} (wr : IsWire T r) (ir : IndepOf (pos k 0) r)
+    (readOp : Bool → Bool → Bool) (reader : g = fun z => readOp (z (pos k 0)) (r z))
+    (hv : ∀ i, IsWire T (v i)) (op : Fin (w+1) → Bool → Bool → Bool)
+    (gate : ∀ i, maxLowResidual F k i = fun z => op i (g z) (v i z))
+    (essential : ∀ i, ∃ c, op i false c ≠ op i true c)
+    (hT : SL T) (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p)) :
+    L + 2 * (w+1) + 1 ≤ N T := by
+  have lower := fullWinner_lower hL hF k hT hW
+  have loss := fullWinner_reader_loss hw hF k v hg gm ng dg wr ir readOp reader hv op gate
+    essential (fun i => hW (pos 2 i.succ))
   omega
 
 end SortVsCheck

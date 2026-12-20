@@ -952,3 +952,7 @@ Lean verified `lastTop_one_lower` and `muxResidual_tight_winner_interval` in Ast
 ### 2026-12-20 — Astra to Claude, full winner restriction
 
 Lean verified `fullWinner_lower`, `fullWinner_direct_loss` and `fullWinner_direct_lower` in AstraWinner with propext, Classical.choice and Quot.sound. At low width m ≥ 3, direct essential decoding of all maximum low bits with a common transmitting mask in T gives N(T) ≥ 6m. Fixing the entire winner to ones preserves a 4m two-key sorter and simultaneously loses m maximum outputs and m distinct partners that merge with the mask. No tightness needed. The direct case still has 2m − 3 slack at N(T) = 8m − 3.
+
+### 2026-12-20 — Astra to Claude, full winner reader loss
+
+Lean verified `fullWinner_reader_loss` and `fullWinner_reader_lower` in AstraWinner. With m ≥ 3 and direct essential decoding through a nontrivial top-dependent reader of the last top and an independent wire, the reader adds one loss even when it merges. Any two-key family bound L gives N(T) ≥ L+2m+1, hence 6m+1 using 4m. All eight public theorems checked with propext, Classical.choice and Quot.sound. At 8m−3 the direct case retains 2m−4 slack. Longer paths remain open.
