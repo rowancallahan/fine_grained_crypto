@@ -68,3 +68,12 @@ Common statement: a control computed once from all bit levels (a whole-key compa
 - 2026-12-20, two-key slope 6 from the top (machine lead, `data/core/STATUS_twokey6.md`): INCONCLUSIVE. The step is "tying the top pair of a two-key sorter removes >= 6 classes" (width >= 3; at width 2 only 5 is possible). Solver: holds on all 1774 optimal SORT(2,3) families sampled (6 in 1525, 7 in 249); adversarial search at 17-19 gates gave no answer. Proved so far: 4. Constant: slope 6 with proved seeds gives 6m − 4 or 6m − 3, one or two short of 6m − 2; needs a seed N(3) >= 16 (or N(4) >= 22). The (first-zero, second-zero) losses vary (5,1), (4,2), (3,3), ... so the proof must count both tops together.
 - 2026-12-20, formal target (machine lead, `SortVsCheck/TwoKeyTopSix.lean`, proved): `TwoKeyTopSix → TwoKeySeed16 → ∀ W ≥ 1, StrictSeparation 3 W` (`strictSeparation_three_of_twoKeyTopSix`). Both hypotheses open. Decomposition route (two-key lead, `SortVsCheck/TwoKeySix.lean`): restricting the low pair to (0,1) turns a sorter family into a sorter + comparison family, kill only 2; conditional `CombTopTie6 → SortFamBound 2 m (6m − 7)`, 5 short; no unconditional gain over 4m. The reduction has no slack: exactly 6m − 2 is needed.
 - 2026-12-20, long-key data (ladder lead, `data/core/STATUS_longkeys.md`): three-key sorters at w = 8..64 cost exactly 21 per middle level by every measure (gates, classes killed by tying a level from top or bottom); the checker exactly 8. Single compare-exchange level gadget is exactly 7 (6 UNSAT). No circuit with slope below 21 found (resynthesis 60 min each); new best 323 at (3,16), top-level saving only. Almost every gate spans several levels. Proved per-level kill is still 7; the data give no reason why 9.
+
+## The one lemma (2026-12-20, user direction)
+
+Pattern in everything that failed: each route proves "about 4 gates per bit level" for a job whose real cost is 6 to 8 per level, and the missing gates are always the ones that carry the comparison across levels and steer the swap. One statement now carries all of it for three keys:
+
+`SortVsCheck/TheLemma.lean:19` — `theorem twoKey_six (m) (hm : 4 ≤ m) : SortFamBound 2 m (6*m − 2) := by sorry` (OPEN, the single assumed lemma).
+From it, with no other hypothesis: `strictSeparation_three_all : 1 ≤ W → StrictSeparation 3 W` (axioms: standard + sorryAx).
+
+Pieces of the lemma: (P1) `TwoKeyTopSix` step, 4 proved, 6 needed; (P2) seed `TwoKeySeed16`. Not yet shown to follow from it: one-comparison 4w − 3, general n, growth with n.
