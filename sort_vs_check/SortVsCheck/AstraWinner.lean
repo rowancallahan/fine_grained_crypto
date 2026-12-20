@@ -435,6 +435,68 @@ theorem twoKey_parent_nonOut {w : ℕ} {S : Finset (BF (2*(w+3)))}
     have eq : precomp (emb0 (w+2)) h x = precomp (emb0 (w+2)) h y := (hb x hx).trans (hb y hy).symm
     rcases norm_eq_cases e.symm with he | he <;> rw [he] at eq <;> simp [ex,ey] at eq
 
+/-- Every input is the XOR of three strict inversions at width at least two. -/
+theorem inversion_triple {w : ℕ} {i k : Fin 2} (ne : i ≠ k) (x : Fin (2*(w+2)) → Bool) :
+    ∃ y z : Fin (2*(w+2)) → Bool, val (key y k) < val (key y i) ∧
+      val (key z k) < val (key z i) ∧
+      val (key (fun p => xor (x p) (xor (y p) (z p))) k) <
+        val (key (fun p => xor (x p) (xor (y p) (z p))) i) := by
+  let a : Fin (2*(w+1)) → Bool := fun p => decide (p = pos i 0)
+  have ha : val (key a k) < val (key a i) := val_key_lt (by simp [a,pos_eq_iff,ne.symm]) (by simp [a])
+  let u : Fin (2*(w+2)) → Bool := fun p => decide (p = pos i 0)
+  have hu : val (key u k) < val (key u i) := val_key_lt (by simp [u,pos_eq_iff,ne.symm]) (by simp [u])
+  have h0 : val (key (emb0 (w+1) a) k) < val (key (emb0 (w+1) a) i) := by simpa only [val_key_emb0] using ha
+  have h1 : val (key (emb1n 2 (w+1) a) k) < val (key (emb1n 2 (w+1) a) i) := by
+    simpa only [val_key_emb1n,Nat.add_lt_add_iff_left] using ha
+  refine ⟨if x (pos i 0) then u else emb0 (w+1) a,
+    if x (pos k 0) then emb1n 2 (w+1) a else u, by split <;> assumption, by split <;> assumption, ?_⟩
+  apply val_key_lt <;> cases ei : x (pos i 0) <;> cases ek : x (pos k 0) <;>
+    simp [u,pos_eq_iff,ne.symm]
+
+theorem inversion_affine_constant {w : ℕ} {i k : Fin 2} (ne : i ≠ k)
+    {v : PV (2*(w+2))} (hv : v ∈ baseSp _) {b : ZMod 2}
+    (hb : ∀ z, val (key z k) < val (key z i) → v z = b) (x) : v x = b := by
+  obtain ⟨y,z,hy,hz,ht⟩ := inversion_triple ne x
+  let t := fun p => xor (x p) (xor (y p) (z p))
+  have e : v x + v y = v z + v t := by
+    unfold baseSp at hv
+    clear hb
+    induction hv using Submodule.span_induction with
+    | mem f hf =>
+      rcases hf with rfl | ⟨p,rfl⟩
+      · rfl
+      · simp only [zv,t]
+        have aux (a b c : Bool) : (if a then (1 : ZMod 2) else 0) + (if b then 1 else 0) =
+            (if c then 1 else 0) + (if xor a (xor b c) then 1 else 0) := by revert a b c; decide
+        exact aux (x p) (y p) (z p)
+    | zero => rfl
+    | add a b _ _ ha hb =>
+      simp only [Pi.add_apply]
+      rw [add_add_add_comm,ha,hb,add_add_add_comm]
+    | smul r a _ ha =>
+      simp only [Pi.smul_apply,← smul_add,ha]
+  rw [hb y hy,hb z hz,hb t ht] at e
+  exact add_right_cancel e
+
+theorem twoKey_parent_nonAffine {w : ℕ} {S : Finset (BF (2*(w+3)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (w+3) z p))
+    {i k : Fin 2} (ne : i ≠ k) {g h : BF (2*(w+3))}
+    (hg : g ∈ S.image (precomp (upd (pos i 0) false))) (nt : ¬Triv g)
+    (hi : IndepOf (pos k 0) h)
+    (th : ∀ f ∈ S.image (precomp (upd (pos i 0) false)), ¬Triv f → Mask.Thru (pos k 0) g f)
+    {op : Bool → Bool → Bool} (gate : g = fun x => op (x (pos k 0)) (h x))
+    (pass : op false = id ∨ op false = not) (fixed : op true false = op true true) :
+    zv (precomp (emb0 (w+2)) h) ∉ baseSp _ := by
+  intro hv
+  obtain ⟨b,hb⟩ := twoKey_gate_parent hW ne th gate pass fixed
+  apply twoKey_parent_nontriv hW ne hg nt hi th gate pass fixed
+  refine Or.inl ⟨b,?_⟩
+  funext x
+  have he := inversion_affine_constant ne hv (b := if b then 1 else 0)
+    (fun z hz => by simp only [zv,precomp,hb z hz]) x
+  unfold zv at he
+  cases e : precomp (emb0 (w+2)) h x <;> cases b <;> simp_all
+
 /-- Both keys may share any prefix leaving at least two bits. -/
 def TwoKeyExactTree : (m : ℕ) → Finset (BF (2*m)) → Prop
   | 0, _ => False
