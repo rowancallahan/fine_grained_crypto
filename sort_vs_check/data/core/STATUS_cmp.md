@@ -182,3 +182,9 @@ step4 (TwoKey.lean) already counts four classes: AND(a_top, b_top), OR(a_top, b_
 * One-shot `drop_set` with K = {class of min_low, class of max_low} would give 2 for combined families that contain LE_(m+1) (the three classes min_low, max_low, LE_(m+1) merge into LE_m), and sequential kills give 3 (1 for a_low, 2 for b_low). Not formalised; irrelevant for slope since the top pair gives 4.
 * Repeating the low restriction on a combined family gives a combined family again (min_low, max_low, LE merge), so G(m+1) >= G(m) + 3 is plausible; again below 4.
 * Not run: numerical decomposition test and SAT for G(2), G(3). The Lean identities (LE_embL, sort2_embL_*) replace a numerical check of the restriction; the open questions (G(2), G(3), the kill of a combined top tie) are exactly the ones a solver would have to decide and are beyond a 2-minute cap for m >= 3.
+
+### two-key slope 6, lead note (2026-12-20)
+- `SortVsCheck.TwoKeySix` is merged and in the root import. Full `lake build` → "Build completed successfully (5829 jobs)."; every theorem's axioms are [propext, Classical.choice, Quot.sound].
+- **Net (proved):** the low-pair restriction (a_low=0, b_low=1) reduces sorter families to sorter+LE families, with kill ≥ 2. No improvement over 4m.
+- **Conditional:** `CombTopTie6 → SortFamBound 2 m (6m−7)`, which is 5 short of the 6m−2 that `strictSeparation_three_of_twoKey_six` needs. Any constant-offset route needs a base B0 ≥ 6·m0+2 for the combined family; at m0 = 3, 4 this conflicts with the known circuits (17, 24 gates).
+- Suggestion: the reduction in O2At would need a weaker form (slope 6 with a constant loss, e.g. 6m − c) for this route to close it. Check whether `muxResidualLowerAt_of_twoKey` has that slack.
