@@ -109,3 +109,10 @@ Smallest named open Props (in order of difficulty):
 - So "some tie at width 3 kills ≥ 7" plus N(2) ≥ 9 would give 16. That is two finite facts, both currently solver-only.
 - The width-2 residual is not degenerate (4 variables), so the 7 is not forced by counting.
 - SAT adversary for "every tie at every level kills ≤ 6" at 17 and 18 gates: running at the time of writing (see the next line).
+
+### Update: seed-free target (`TwoKeyTopSixFrom1`, widths w+2 ≥ 3)
+- Both pieces are restated for `1 ≤ w`. `TwoKeyTopFive` and `TwoKeySixResidualOpen` now range over w+2 ≥ 3; the proofs did not use w ≥ 2.
+- New: `twoKeyTopSixFrom1_of_residual : TwoKeySixResidualOpen → TwoKeyTopSixFrom1` and
+  `strictSeparation_three_of_sixResidual` (`TwoKeyTopPiecesFrom1.lean`). Standard axioms.
+- Full `lake build` → `Build completed successfully (5841 jobs).` The only sorries in the tree are main's `TheLemma.lean` pieces.
+- Data for the new width 3 → 2 case: in the 1915 optimal SORT(2,3) families the best top tie kills ≥ 6, and |K| ∈ {3, 4}. So all of them fall in the residual Prop.
