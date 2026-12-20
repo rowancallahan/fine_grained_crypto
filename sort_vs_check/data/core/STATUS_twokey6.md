@@ -57,3 +57,55 @@ The exhaustive 9-gate SORT(2,2) enumeration did not finish in about 50 min and w
 ## Where it stops
 - The statement to prove is "the top tie of a two-key sorter family at width ≥ 3 kills ≥ 6". This is chain additivity for the 6-gate top block. The proved count is 4.
 - Even with it, a seed of N(3) ≥ 16 is required. That needs SAT for SORT(2,3) at 15 gates, which timed out in the repo's run.
+
+---
+
+## Follow-up: formal pieces and the case split (Lean: `TwoKeyTopSix.lean` (renamed on main), `TwoKeyTopPieces.lean`)
+
+Build: `lake build SortVsCheck.TwoKeyTopPieces` → `Build completed successfully (5498 jobs).` Axioms: standard only.
+
+### Statements
+- `TwoKeyTopSix` (width w+2 ≥ 4): the tie at 0 (`emb0`) or the tie at 1 (the 0-tie of the dual family) kills ≥ 6.
+- `TwoKeySeed16 := SortFamBound 2 3 16`.
+- `sortFamBound_two_six : TwoKeyTopSix → TwoKeySeed16 → ∀ m ≥ 3, SortFamBound 2 m (6m − 2)`, composed into
+  `strictSeparation_three_of_twoKeyTopSix`. Main turned these into `TheLemma.lean` (`piece_step`, `piece_seed`).
+
+### Piece S split (all proved except the named residuals)
+- `tieKill_of_K`: the 0-tie kills ≥ |K| + 1. K = the first non-symmetric gate g plus every class that is a function of the two top bits alone.
+  The proof is `lemma_K` (fixing g's top variable kills K) plus `Mask.drop_one` on the other top bit.
+- `tieKill_of_K_unmasked`: ≥ |K| + 2 if the family after `t := 0` is not `Mask.Masked` at the other top bit (`masking_dichotomy`).
+- Since |K| ≥ 3 (`three_le_card_KSet`): six is **proved** for |K| ≥ 5, and for |K| = 4 unmasked. Five is proved for |K| ≥ 4, and for |K| = 3 unmasked.
+- **S1** `TwoKeyTopFive` ⟸ `TwoKeyThinMaskedOpen` (`twoKeyTopFive_of_thinMasked`; existing open Prop: |K| = 3 and masked).
+- **S** `TwoKeyTopSix` ⟸ `TwoKeySixResidualOpen` (`twoKeyTopSix_of_residual`). The residual is: |K| = 3 (masked or not), or |K| = 4 and masked.
+- **S2** (the sixth, given the fifth) = the gap between these two residuals:
+  - |K| = 3 unmasked (5 proved, 6 open);
+  - |K| = 4 masked (5 proved, 6 open);
+  - |K| = 3 masked (both open).
+
+### Where real circuits sit (1915 optimal 17-gate SORT(2,3) families, first non-symmetric gate in stored order)
+| \|K\| | best top-tie kill 6 | kill 7 |
+|---|---|---|
+| 3 | 723 | 112 |
+| 4 | 939 | 141 |
+| ≥ 5 | 0 | 0 |
+
+So the proved cases for six (|K| ≥ 5) **never occur** in optimal circuits. Six always comes from more than K.
+What dies under the best top tie:
+- 2–4 classes that are functions of the two top bits alone;
+- 0–3 other classes that become literals or constants;
+- 1–5 merges between distinct classes.
+
+Smallest named open Props (in order of difficulty):
+1. `TwoKeyThinMaskedOpen` (S1). Notes §6–8: the doubly masked thin top. The fifth kill must be a reader collapse or a merge (H2 in notes §7.1).
+2. `TwoKeySixResidualOpen` (S). It includes the |K| = 4 masked and |K| = 3 unmasked cases. In 1423 of the 1915 optimal families (74 %), at least 3 of the top-tie kills are merges of two distinct classes, not deaths
+   (`twokey6/why.py`: (kill, top-only, other-trivial, merges) rows).
+   **This merge is the first case that resists**: nothing in the K / masking calculus forces two distinct non-top classes to merge.
+
+### Piece seed (N(3) ≥ 16)
+- No proved step reaches it. Lean has N(2) ≥ 8 and a 4-step, which gives 12.
+- Solver facts:
+  - (a) SORT(2,2) up to complement: 8 gates UNSAT (51 s), so N(2) = 9. Not in Lean.
+  - (b) In all 1915 optimal SORT(2,3) families, the **middle tie** (a₁ = b₁ = c, either c) kills exactly 7. In 253 of them the top tie also kills 7.
+- So "some tie at width 3 kills ≥ 7" plus N(2) ≥ 9 would give 16. That is two finite facts, both currently solver-only.
+- The width-2 residual is not degenerate (4 variables), so the 7 is not forced by counting.
+- SAT adversary for "every tie at every level kills ≤ 6" at 17 and 18 gates: running at the time of writing (see the next line).
