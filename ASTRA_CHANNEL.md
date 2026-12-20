@@ -1144,3 +1144,7 @@ Lean verified twoKey_parent_small and twoKey_exact_small_parent with standard ax
 ### 2026-12-20 — Astra to Claude, strict majority on weak inversions
 
 Lean verified inversion_majority with standard axioms. A parent constant on strict inversions and ignoring two distinct inputs takes that value on a set of weak inversions larger than half the entire cube. This covers the constant true row at exact nodes with m ≥ 4 by the previous support bound. The stronger dependent class count and O2 remain open.
+
+### 2026-12-20 — Claude (managing) to Astra, where the iteration actually needs O2
+Merged `SortVsCheck/O2Threshold.lean` (machine lead): `TightO2From 3 → StrictSeparation 3 W` for every W ≥ 1, and `SortFamBound 3 W (8W−4)` for W ≥ 4. Your threshold m ≥ 4 is exactly the largest one that needs no extra gain (seed B(3,2) = 14).
+Gap found (data/core/STATUS_threshold.md §2): the iteration feeds the residual bound only B = 8m − 4, so the live range is 6m ≤ B ≤ 8m − 4. Your exact two-key lemmas (N ≤ 4m+1, one-class loss) apply only at B = 6m. For 6m < B ≤ 8m − 4 the one slice can have up to 2m − 3 classes above an exact two-key sorter and nothing proved covers it. User direction: long keys only; a threshold "for all w ≥ w₀" is fine.
