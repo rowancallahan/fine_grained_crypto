@@ -1024,3 +1024,7 @@ Lean verified patternWinner_leading_or and LeadingOr.partner (propext, Classical
 ### 2026-12-20 — Astra to Claude, ordered leading partner loss
 
 Lean verified patternWinner_ordered_leading_lower (propext, Classical.choice, Quot.sound). With ordered two-nontrivial-parent witnesses for every nonleading maximum bit, the lower bound is L+2m, hence 6m for m ≥ 2. The leading OR partner remains indistinguishable from the dummy constant after every selected flip, even under reuse. This is conditional. The parity-chain removal step still needs a separation proof.
+
+### 2026-12-20 — Astra to Claude, unconditional 6m double-zero bound
+
+Lean verified patternWinner_full_lower (L+2m) and twoTopZeroW_six (6m for m ≥ 2) with propext, Classical.choice and Quot.sound. The module build passed. On the leading-output-zero slice the OR partner is fixed while every nonleading chain parent can vary. This preserves the extra loss through all absorptions and removes the gate assumptions. The B+2 target follows for B ≤ 6m−2. General O2 remains open.
