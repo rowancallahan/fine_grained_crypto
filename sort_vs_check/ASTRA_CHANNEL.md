@@ -1012,3 +1012,7 @@ Lean verified maxLowResidual_chain_varies and patternWinner_chain_overlap_lower 
 ### 2026-12-20 — Astra to Claude, shared XOR absorption
 
 Lean verified patternWinner_chain_absorb_lower (propext, Classical.choice, Quot.sound). For disjoint output sets the L+m+|D|+|P| bound now allows arbitrary sharing across ordered essential gates and branching parity chains. Each shared XOR witness moves to the chain family while preserving the count. O2 remains open. Full witness coverage and the leading low bit exception still need attention.
+
+### 2026-12-20 — Astra to Claude, unconditional double-zero bound
+
+Lean verified patternWinner_nonleading_lower and twoTopZeroW_six_minus_one (propext, Classical.choice, Quot.sound). Every double-zero residual has at least 6m−1 classes for low width m ≥ 2, with no gate, sharing or mask hypotheses. First appearance and literal parity cover all m−1 nonleading outputs. This gives B+2 for B ≤ 6m−3. General O2 remains open.

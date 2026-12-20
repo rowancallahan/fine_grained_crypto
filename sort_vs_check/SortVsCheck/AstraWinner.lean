@@ -870,9 +870,7 @@ theorem sl_class_order {n : ℕ} {T : Finset (BF n)} (hT : SL T) :
     · exact ⟨op,fun _ => rfl⟩
     exact ⟨fun a b => !op a b,fun _ => rfl⟩
 
-/-- Count outputs for which every binary realization from other classes
-uses two nontrivial parents. No gate order is required from the caller. -/
-theorem patternWinner_forced_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+private theorem forced_order {w : ℕ}
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
     {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1)))
@@ -881,10 +879,15 @@ theorem patternWinner_forced_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
       norm a ≠ norm (maxLowResidual F k i) → norm b ≠ norm (maxLowResidual F k i) →
       ∀ op : Bool → Bool → Bool,
       (∀ z, maxLowResidual F k i z = op (a z) (b z)) → ¬Triv a ∧ ¬Triv b) :
-    L + (w+1) + D.card ≤ N T := by
+    ∃ rank : Fin (w+1) → ℕ, ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
+      ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
+        (∃ x, op x false ≠ op x true) ∧
+        ∀ z, maxLowResidual F k i z = op (a z) (b z) := by
   let f := maxLowResidual F k
   obtain ⟨_,r,order⟩ := sl_class_order hT
-  apply patternWinner_ordered_essential_lower hL hF k D (fun i => r (norm (f i))) hT hW
+  refine ⟨fun i => r (norm (f i)),?_⟩
   intro i hi
   have nt : ¬Triv (f i) := fun a =>
     (maxLowResidual_zero_classes hF k).1 i (triv_cmp _ (upd_atom (pos k 0) false) a)
@@ -914,6 +917,21 @@ theorem patternWinner_forced_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
   intro z
   rw [h]
   cases b z <;> simp [hyp]
+
+/-- Count outputs for which every binary realization from other classes
+uses two nontrivial parents. No gate order is required from the caller. -/
+theorem patternWinner_forced_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1)))
+    (hT : SL T) (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p))
+    (forced : ∀ i ∈ D, ∀ a b, IsWire T a → IsWire T b →
+      norm a ≠ norm (maxLowResidual F k i) → norm b ≠ norm (maxLowResidual F k i) →
+      ∀ op : Bool → Bool → Bool,
+      (∀ z, maxLowResidual F k i z = op (a z) (b z)) → ¬Triv a ∧ ¬Triv b) :
+    L + (w+1) + D.card ≤ N T := by
+  obtain ⟨rank,gates⟩ := forced_order hF k D hT hW forced
+  exact patternWinner_ordered_essential_lower hL hF k D rank hT hW gates
 
 /-- Count a branching parity family together with ordered essential gates.
 The depth of a parity link is independent of the essential gate order. -/
@@ -1218,5 +1236,68 @@ theorem patternWinner_chain_absorb_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) 
       cases t <;> cases d <;> cases u j z <;> cases s z <;> rfl
     exact ⟨avoid a b hb (fun z => by rw [gate,ht]),
       avoid b a ha (fun z => by rw [gate,ht,Bool.xor_comm (a z)])⟩
+
+/-- All nonleading low outputs are covered, without gate assumptions. -/
+theorem patternWinner_nonleading_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))}
+    (hT : SL T) (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p)) :
+    L + (w+1) + w ≤ N T := by
+  let f := maxLowResidual F k
+  let lit := fun i => ∃ (p : Fin (3 * (w+2))) (u : BF (3 * (w+2))) (c : Bool),
+    IsWire T u ∧ ∀ z, f i z = xor c (xor (z p) (u z))
+  let A := (Finset.univ : Finset (Fin (w+1))).erase 0
+  let P := A.filter lit
+  let D := A \ P
+  have mem (i) (hi : i ∈ P) : lit i := (Finset.mem_filter.mp hi).2
+  unfold lit at mem
+  choose! p u c hu g using mem
+  have forced (i) (hi : i ∈ D) (a b) (ha : IsWire T a) (hb : IsWire T b)
+      (da : norm a ≠ norm (f i)) (db : norm b ≠ norm (f i))
+      (op : Bool → Bool → Bool) (gate : ∀ z, f i z = op (a z) (b z)) : ¬Triv a ∧ ¬Triv b := by
+    obtain ⟨hA,hP⟩ := Finset.mem_sdiff.mp hi
+    have ne := (Finset.mem_erase.mp hA).1
+    have nt : ¬Triv (f i) := fun h =>
+      (maxLowResidual_zero_classes hF k).1 i (triv_cmp _ (upd_atom (pos k 0) false) h)
+    have exclude (x y) (hy : IsWire T y) (dy : norm y ≠ norm (f i))
+        (o : Bool → Bool → Bool) (h : ∀ z, f i z = o (x z) (y z)) : ¬Triv x := by
+      rintro (⟨d,hd⟩ | ⟨q,d,hd⟩)
+      · have eq : f i = fun z => o d (y z) := funext fun z => by rw [h,hd]
+        rcases comp_bool (o d) y with hc | hc
+        · exact nt (.inl (eq.symm ▸ hc))
+        exact dy ((congrArg norm eq).trans hc).symm
+      let o' := fun r s => o (xor d r) s
+      have hg : ∀ z, f i z = o' (z q) (y z) := fun z => by rw [h,hd]
+      obtain ⟨t,ht⟩ := maxLowResidual_literal_parity hF k i ne q y o' dy hg
+      exact hP (Finset.mem_filter.mpr ⟨hA,q,y,t,hy,fun z => (hg z).trans (ht _ _)⟩)
+    exact ⟨exclude a b hb db op gate,exclude b a ha da (fun x y => op y x) gate⟩
+  obtain ⟨rank,gates⟩ := forced_order hF k D hT hW forced
+  have bound := patternWinner_chain_absorb_lower hL hF k D rank hT hW P (fun _ => 0) u c hu
+    (fun i z => z (p i)) (fun i _ => Or.inl ⟨p i,rfl⟩) (by
+      intro i hi z
+      rw [show maxLowResidual F k i z = _ from g i hi z]
+      cases c i <;> cases z (p i) <;> cases u i z <;> rfl)
+    (Finset.disjoint_left.mpr (fun _ h => (Finset.mem_sdiff.mp h).2)) gates
+  have card : D.card + P.card = A.card := Finset.card_sdiff_add_card_eq_card (Finset.filter_subset _ _)
+  have size : A.card = w := by simp [A]
+  omega
+
+theorem twoTopZeroW_six_minus_one {w : ℕ} (hw : 2 ≤ w+1)
+    {S : Finset (BF (3 * (w+2)))} {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (hS : SL S)
+    (hW : ∀ p, IsWire S (fun z => F z p))
+    {i j : Fin 3} (hij : i ≠ j) :
+    6 * (w+1) - 1 ≤ N (twoTopZeroW S i j) := by
+  obtain ⟨k,hik,hjk⟩ := (by decide : ∀ a b : Fin 3, ∃ t, a ≠ t ∧ b ≠ t) i j
+  have ht : twoTopZeroW S i j = S.image (precomp (zero ({k} : Finset (Fin 3)))) := by
+    have hR := univ_erase_pair i j k hjk hij hik
+    have hz : ({j,k} : Finset (Fin 3)).erase j = {k} := by ext a; simp [hjk]
+    rw [← hz, ← image_zero_upd, zero_pair_eq S hR]
+    rfl
+  rw [ht]
+  have h := patternWinner_nonleading_lower (sortFamBound_two_4w hw) hF k (sl_cmp _ (zero_atom {k}) hS)
+    (fun p => isWire_cmp _ (zero_atom {k}) (hW p))
+  omega
 
 end SortVsCheck
