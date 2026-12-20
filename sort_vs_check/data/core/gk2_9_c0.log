@@ -1,1 +1,4 @@
 G_key w=2 rows=64 outputs=6 cube=[0]
+  G=9 UNSAT 51.4s
+  G=10 TIMEOUT 3600.0s
+RESULT >= 10

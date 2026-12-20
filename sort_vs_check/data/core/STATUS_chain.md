@@ -60,3 +60,31 @@ Final (2026-12-20 ~11:00), all runs done:
 - Free 4-bit encoding, output part: ≥ 8.
 
 So in every fixed encoding tried, one sorter level costs strictly more than the checker's 8. Over arbitrary 4-bit encodings, only ≥ 8 is shown, so "> 8 for every encoding" is NOT established.
+
+## R2: G_key (one live key c against a free pair a,b) — interim
+
+Model (`gkey_sat.py`): real inputs are the w bits of c; any function of (a,b) is free
+(each gate's second input may be a fresh free function F(a,b)); the 3w sorted output
+bits must be gates up to complement. Normal, nondegenerate, all-gates-used WLOG.
+
+Soundness of SORT(3,w) >= G_key(w): take any B2 sorter. Call a gate c-dependent if
+its function depends on some c bit. Each c-dependent gate's inputs are c bits,
+earlier c-dependent gates, or c-independent gates/inputs — the latter compute
+functions of (a,b) only, which the model gives for free. Every sorted output bit
+depends on c (fix a,b and vary c), so all outputs are c-dependent gates (or c
+literals up to polarity, which the model also allows). Restricting to the
+c-dependent gates is a G_key circuit, so SORT >= G_key. Nothing else is free:
+the a,b-only gates are dropped, not used to hide c-work. The bound discards all
+a/b cost, so it can only be close to tight if the c-cone is the expensive part.
+
+Results:
+- G_key(1) = 4 (3 UNSAT, 4 SAT).
+- G_key(2) >= 10: G <= 8 UNSAT; G = 9 UNSAT in all 3 cubes on gate 0's input
+  option ((c0,c1), (c0,F), (c1,F)): 51 s, 380 s, 82 s. G = 10 timed out (3600 s)
+  in every cube. No upper bound yet: G = 12 timed out at 3600 s without a model.
+- Running: w=2 at G=14, 16 (upper bound), w=3 lower bound from G=10.
+
+Slope vs 8: increments so far 4 -> >=10 (>= 6). The checker per key is 4w-3+1;
+for SORT(3,w) to beat CHECK(3,w) = 8w-5 via this bound alone, G_key must exceed
+8w-5: w=1 4 > 3 yes; w=2 need >= 12, have >= 10 only. Not shown that the slope
+reaches 8; with G_key(2) <= 11 it would not.
