@@ -219,6 +219,7 @@ public import SortVsCheck.PairGap
 public import SortVsCheck.TopTie
 public import SortVsCheck.TwoKeySix
 public import SortVsCheck.TheLemma
+public import SortVsCheck.FromTheLemma
 public import SortVsCheck.BottomPeel
 public import SortVsCheck.BottomTwo
 public import SortVsCheck.LevelSep
