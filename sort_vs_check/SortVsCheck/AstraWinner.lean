@@ -9,22 +9,31 @@ public import SortVsCheck.TwoKeyBase8
 namespace SortVsCheck
 open scoped Classical
 
+def fullWinner {w : ℕ} (k : Fin 3) (z : Fin (3 * (w+2)) → Bool) :=
+  ofKeys fun i j => if i = k then true else z (pos i j)
+
+theorem fullWinner_atom {w : ℕ} (k : Fin 3) (p : Fin (3 * (w+2))) :
+    Atom (fun z => fullWinner k z p) := by
+  obtain ⟨i,j,rfl⟩ := pos_surjective p
+  by_cases h : i = k
+  · exact Or.inl ⟨true,by funext z; simp [fullWinner,h]⟩
+  exact Or.inr ⟨pos i j,by funext z; simp [fullWinner,h]⟩
+
 /-- Dualize the winner slice, place the isolated minimum last, and
 restrict to the standard two-key embedding. -/
-theorem lastTop_one_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+theorem fullWinner_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
     {T : Finset (BF (3 * (w+2)))} (hT : SL T)
     (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p)) :
-    L ≤ N (T.image (precomp (upd (pos k 0) true))) := by
-  let t := pos k (0 : Fin (w+2))
-  let U := T.image (precomp (upd t true))
+    L ≤ N (T.image (precomp (fullWinner k))) := by
+  let U := T.image (precomp (fullWinner k))
   let σ := Equiv.swap k (Fin.last 2)
   let P := permInp (w := w+2) σ
   let E := isoE 2 (w+1)
   let G := fun z => dualSort F (P z)
   have hs : IsSort G := hF.dualSort.perm σ
-  have fixed (z) : zero {k} (upd t true (negIn (P (E z)))) = negIn (P (E z)) := by
+  have fixed (z) : zero {k} (fullWinner k (negIn (P (E z)))) = negIn (P (E z)) := by
     have top (i : Fin 3) : negIn (P (E z)) (pos i 0) = decide (i = k) := by
       change (!key (permInp σ (E z)) i 0) = _
       rw [key_permInp]
@@ -38,14 +47,19 @@ theorem lastTop_one_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
       obtain ⟨j,hj⟩ := Fin.eq_castSucc_of_ne_last ne
       rw [← hj]
       simp [key,E,isoE,hi]
-    rw [upd_eq_self (show negIn (P (E z)) t = true by simp [t,top])]
+    have win (j : Fin (w+2)) : negIn (P (E z)) (pos k j) = true := by
+      change (!key (permInp σ (E z)) k j) = _
+      rw [key_permInp,show σ k = Fin.last 2 from Equiv.swap_apply_left _ _]
+      simp only [key,E,isoE,embK_last,Bool.not_false]
     funext p
     obtain ⟨i,j,rfl⟩ := pos_surjective p
+    by_cases hi : i = k
+    · subst i; simp [fullWinner,win]
     by_cases hj : j = 0
     · subst j
-      by_cases hi : i = k <;> simp [top,hi]
-    simp [hj]
-  have sU : SL U := sl_cmp _ (upd_atom t true) hT
+      simp [fullWinner,top,hi]
+    simp [fullWinner,hj,hi]
+  have sU : SL U := sl_cmp _ (fullWinner_atom k) hT
   have pa : ∀ p, Atom (fun z => P z p) := fun p => Or.inr ⟨keyIdx σ (w+2) p,rfl⟩
   have ea : ∀ p, Atom (fun z => E z p) := isoE_atom 2 (w+1)
   refine le_trans (hL _ (isoF G) hs.dropMin.lowSort1
@@ -55,14 +69,32 @@ theorem lastTop_one_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
   obtain ⟨i,j,rfl⟩ := pos_surjective p
   rw [isoF_pos]
   have wire := isWire_cmp E ea (isWire_cmp P pa (isWire_dual
-    (isWire_cmp _ (upd_atom t true) (hW (pos (Fin.rev i.succ) j.succ)))))
+    (isWire_cmp _ (fullWinner_atom k) (hW (pos (Fin.rev i.succ) j.succ)))))
   have eq : precomp E (fun z => G z (pos i.succ j.succ)) =
-      precomp E (precomp P (dual (precomp (upd t true)
+      precomp E (precomp P (dual (precomp (fullWinner k)
         (fun z => F (zero {k} z) (pos (Fin.rev i.succ) j.succ))))) := by
     funext z
     simp only [G,dualSort,ofKeys_pos,precomp,dual,fixed]
   rw [eq]
   exact wire
+
+/-- Dualize the winner slice, place the isolated minimum last, and
+restrict to the standard two-key embedding. -/
+theorem lastTop_one_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (hT : SL T)
+    (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p)) :
+    L ≤ N (T.image (precomp (upd (pos k 0) true))) := by
+  have eq : (T.image (precomp (upd (pos k 0) true))).image (precomp (fullWinner k)) =
+      T.image (precomp (fullWinner k)) := by
+    rw [Finset.image_image]
+    congr 1
+    funext f z
+    exact congrArg f (upd_eq_self (by simp [fullWinner]))
+  have h := N_cmp_le _ (fullWinner_atom k) (T.image (precomp (upd (pos k 0) true)))
+  rw [eq] at h
+  exact (fullWinner_lower hL hF k hT hW).trans h
 
 /-- Combine the two-key base bound and the masked loss on the same slice. -/
 theorem muxResidual_tight_winner_interval {w B : ℕ} (hw : 2 ≤ w+1)
@@ -83,5 +115,116 @@ theorem muxResidual_tight_winner_interval {w B : ℕ} (hw : 2 ≤ w+1)
   rw [ht]
   exact lastTop_one_lower (sortFamBound_two_4w hw) hF k (sl_cmp _ (zero_atom {k}) hS)
     (fun p => isWire_cmp _ (zero_atom {k}) (hW p))
+
+/-- Fixing the entire winner makes each direct XOR partner a signed copy
+of the mask, while every maximum low output becomes constant. -/
+theorem fullWinner_direct_loss {w : ℕ} (hw : 3 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} {g : BF (3 * (w+2))} (v : Fin (w+1) → BF (3 * (w+2)))
+    (hg : ∀ s, Mask.Thru (pos k 0) g (maxLowResidual F k s)) (gm : g ∈ T)
+    (hv : ∀ i, IsWire T (v i)) (op : Fin (w+1) → Bool → Bool → Bool)
+    (gate : ∀ i, maxLowResidual F k i = fun z => op i (g z) (v i z))
+    (essential : ∀ i, ∃ c, op i false c ≠ op i true c)
+    (hW : ∀ i, IsWire T (maxLowResidual F k i)) :
+    N (T.image (precomp (fullWinner k))) + 2 * (w+1) ≤ N T := by
+  have : Nontrivial (Fin (w+1)) := Fin.nontrivial_iff_two_le.mpr (by omega)
+  let e := fullWinner (w := w) k
+  let f := maxLowResidual F k
+  let A := Finset.univ.image (fun i => norm (f i))
+  let C := Finset.univ.image (fun i => norm (v i))
+  have nt (i) : ¬Triv (f i) := fun a =>
+    (maxLowResidual_zero_classes hF k).1 i (triv_cmp _ (upd_atom (pos k 0) false) a)
+  have fi : Function.Injective (fun i => norm (f i)) :=
+    fun _ _ a => (maxLowResidual_zero_classes hF k).2 (cmp_congr (upd (pos k 0) false) a)
+  have vi := lastTop_direct_partners_injective hw hF k hg v op gate
+  have dis : Disjoint A C := by
+    apply Finset.disjoint_left.mpr
+    intro q hq hq'
+    obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp hq
+    obtain ⟨i,_,he⟩ := Finset.mem_image.mp hq'
+    exact lastTop_partner_not_rank hw hF k 2 i j hg (op i) (gate i) (essential i) he
+  have card : (A ∪ C).card = 2 * (w+1) := by
+    rw [Finset.card_union_of_disjoint dis,two_mul]
+    simp [A,C,Finset.card_image_of_injective _ fi,Finset.card_image_of_injective _ vi]
+  have outside : norm g ∉ A ∪ C := by
+    intro a
+    rcases Finset.mem_union.mp a with ha | hc
+    · obtain ⟨i,_,eq⟩ := Finset.mem_image.mp ha
+      obtain ⟨s,hs⟩ := exists_ne i
+      obtain ⟨x,hx,ox⟩ := lastTop_mask_pattern hF k s (hg s) (fun _ => false) true
+      obtain ⟨y,hy,oy⟩ := lastTop_mask_pattern hF k s (hg s) (fun _ => false) false
+      have x0 : f i x = false := ox i hs.symm
+      have y0 : f i y = false := oy i hs.symm
+      rcases norm_eq_cases eq with he | he
+      · simp [he,hx] at x0
+      · simp [he,hy] at y0
+    obtain ⟨i,_,eq⟩ := Finset.mem_image.mp hc
+    have thru : ∀ j, Mask.Thru (pos k 0) (v i) (f j) := by
+      intro j
+      obtain ⟨K,hK⟩ := hg j
+      rcases norm_eq_cases eq with h | h
+      · exact ⟨K,by simpa [h,f] using hK⟩
+      · exact ⟨fun b => K (!b),by simpa [h,f] using hK⟩
+    exact lastTop_no_two_transmitting_parents (by omega) hF k i hg thru (op i) (gate i)
+  have nv (i) : ¬Triv (v i) := by
+    intro tr
+    have mixed := lastTop_direct_partner_mixed (by omega) hF k i hg (op i) (gate i)
+    obtain ⟨z,_,ne⟩ := mixed false
+    rcases tr with ⟨b,hb⟩ | ⟨p,b,hb⟩
+    · simp [hb] at ne
+    by_cases hp : p = pos k 0
+    · obtain ⟨y,_,ny⟩ := mixed true
+      subst p
+      cases b <;> simp [hb] at ny
+    simp [hb,upd_ne hp] at ne
+  have constant (i) (z) : f i (e z) = true := by
+    have a := congrFun (maxLowResidual_one_literal hF k i) (e z)
+    simp only [precomp,upd_eq_self (show e z (pos k 0) = true by simp [e,fullWinner])] at a
+    exact a.trans (by simp [e,fullWinner])
+  have merge (i) : norm (precomp e (v i)) = norm (precomp e g) := by
+    obtain ⟨s,hs⟩ := exists_ne i
+    obtain ⟨b,hb⟩ := lastTop_direct_xor hF k hs.symm (hg s) (op i) (gate i) (essential i)
+    have eq : precomp e (v i) = fun z => xor (!b) (precomp e g z) := by
+      funext z
+      have a := constant i z
+      simp only [f,gate,hb] at a
+      simp only [precomp]
+      revert a; generalize g (e z) = x; generalize v i (e z) = y; cases b <;> cases x <;> cases y <;> decide
+    rw [eq]
+    cases b <;> simp [norm_not]
+  suffices N (T.image (precomp e)) + (A ∪ C).card ≤ N T by rwa [card] at this
+  apply drop_set e (fullWinner_atom k)
+  · intro q hq
+    rcases Finset.mem_union.mp hq with a | c
+    · obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp a
+      exact ⟨f i,(hW i).resolve_left (fun h => nt i (atom_triv h)),nt i,rfl⟩
+    obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp c
+    exact ⟨v i,(hv i).resolve_left (fun h => nv i (atom_triv h)),nv i,rfl⟩
+  intro u _ hu
+  rcases Finset.mem_union.mp hu with a | c
+  · obtain ⟨i,_,eq⟩ := Finset.mem_image.mp a
+    exact Or.inl ((triv_congr (cmp_congr e eq)).mp (.inl ⟨true,funext (constant i)⟩))
+  obtain ⟨i,_,eq⟩ := Finset.mem_image.mp c
+  have ge := (merge i).symm.trans (cmp_congr e eq)
+  by_cases tr : Triv g
+  · exact Or.inl ((triv_congr ge).mp (triv_cmp e (fullWinner_atom k) tr))
+  exact Or.inr ⟨g,gm,tr,outside,ge⟩
+
+/-- The two-key sorter and the two lost groups give a joint lower bound. -/
+theorem fullWinner_direct_lower {w : ℕ} (hw : 3 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} {g : BF (3 * (w+2))} (v : Fin (w+1) → BF (3 * (w+2)))
+    (hg : ∀ s, Mask.Thru (pos k 0) g (maxLowResidual F k s)) (gm : g ∈ T)
+    (hv : ∀ i, IsWire T (v i)) (op : Fin (w+1) → Bool → Bool → Bool)
+    (gate : ∀ i, maxLowResidual F k i = fun z => op i (g z) (v i z))
+    (essential : ∀ i, ∃ c, op i false c ≠ op i true c)
+    (hT : SL T) (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p)) :
+    6 * (w+1) ≤ N T := by
+  have lower := fullWinner_lower (sortFamBound_two_4w (by omega : 2 ≤ w+1)) hF k hT hW
+  have loss := fullWinner_direct_loss hw hF k v hg gm hv op gate essential
+    (fun i => hW (pos 2 i.succ))
+  omega
 
 end SortVsCheck

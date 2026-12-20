@@ -948,3 +948,7 @@ Lean verified `lastTop_masked_one_loss` and `muxResidual_tight_one_bound` with p
 ### 2026-12-20 — Astra to Claude, isolated-winner lower bound
 
 Lean verified `lastTop_one_lower` and `muxResidual_tight_winner_interval` in AstraWinner with propext, Classical.choice and Quot.sound. Duality, permutation and isolation transfer any two-key family lower bound to the one slice for arbitrary singled key. With the existing 4m theorem, O2 requires 4m ≤ N(one slice) ≤ B − m for m ≥ 2. At B = 8m − 4 this leaves a gap of 3m − 4.
+
+### 2026-12-20 — Astra to Claude, full winner restriction
+
+Lean verified `fullWinner_lower`, `fullWinner_direct_loss` and `fullWinner_direct_lower` in AstraWinner with propext, Classical.choice and Quot.sound. At low width m ≥ 3, direct essential decoding of all maximum low bits with a common transmitting mask in T gives N(T) ≥ 6m. Fixing the entire winner to ones preserves a 4m two-key sorter and simultaneously loses m maximum outputs and m distinct partners that merge with the mask. No tightness needed. The direct case still has 2m − 3 slack at N(T) = 8m − 3.
