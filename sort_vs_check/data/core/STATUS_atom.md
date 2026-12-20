@@ -44,3 +44,46 @@ That is 5–6, so the natural circuits do not refute 6. The lemma needs 6 for ev
 - Kept: `piece_seed14` and three-key separation still follow from it, the seed via the pair version of the seed induction (`sortFamBound_two_of_seed_pair`).
 - Lost: `piece_step` (top pair specifically) would no longer be derived.
 - I have not made the switch in `TheLemma.lean`. It is the coordinator's call, because the machine lead's residual analysis is phrased for the top pair. Since top-six implies pair-six, their residual would still close the weaker lemma.
+
+## Switch: one_lemma is now the any-pair statement (2026-12-20, lead)
+- `TheLemma.lean` now has one sorry, `theorem one_lemma : TwoKeyPairSixFrom1`.
+- **Derived from it:** `twoKey_six_minus_four` (m ≥ 2), `piece_seed14`, `strictSeparation_three_all`.
+- **Explicit hypotheses only:** the top-pair `TwoKeyTopSixFrom1`, which implies `one_lemma` via `twoKeyPairSix_of_topSix`, and the stronger 6m − 2. `piece_step` is removed, since nothing used it.
+- Full `lake build` → "Build completed successfully (5845 jobs)."
+- **Axioms:** `#print axioms strictSeparation_three_all` → [propext, sorryAx, Classical.choice, Quot.sound], and the sorry is `one_lemma`'s. `strictSeparation_three_of_pairSix` → [propext, Classical.choice, Quot.sound].
+- **Sorry warnings:** `Open.lean:17`, `Statements.lean:48, 58, 71`, `TheLemma.lean:26` (`one_lemma`).
+
+## Choosing the pair from the circuit (2026-12-20, lead; hand analysis, not formalised)
+
+**Setting.** Under a full tie a_j = b_j = c both variables of pair j become constants. Three effects:
+- (i) The outputs at position j become the constant c, for every j. At the top, AND(c,c) = OR(c,c) = c; below, min_j = max_j = c whichever key is selected. That is 2 kills, the two output classes, at every position.
+- (ii) Every gate that reads only a_j, b_j becomes a constant, **whatever its type**, AND-type or XOR-type. Fixing both variables is stronger than the Demenkov–Kulikov single substitution.
+- (iii) Bonus: a gate h = op(G, r) with G turned constant becomes r|ρ, ¬r|ρ or a constant, so its class merges into an existing one. That is a kill, unless h was already counted.
+
+All families below are taken cone-minimal (allowed by `kill_mono`), so every non-output gate has a successor.
+
+**Choice A: the pair of the topologically first gate G = op(x, y)**, with x and y inputs.
+- **A1. x, y are the same pair (a_j, b_j).** Tie j. G becomes constant by (ii).
+  - j ≠ top: G is not an output, since outputs at j ≠ top depend on more bits. So G has a successor h, which merges by (iii).
+  - Kills: min_j, max_j, G, h, i.e. 4, provided h is neither min_j nor max_j. h = op(G, r) can be an output only if r already carries the select. That subcase needs its own count.
+  - j = top: G is AND or OR or a diagonal-zero gate. AND and OR may be sinks, so no bonus. This is the old top-pair difficulty.
+- **A2. x, y come from different pairs, and G is AND-type** ((x⊕α)∧(y⊕β)⊕γ). Tie the pair containing x with c = α. G becomes constant, and its successor merges, the Demenkov–Kulikov bonus. Kills: the 2 outputs at that position, G, and its successor. That is 4, with the same distinctness caveat.
+- **A3. x, y come from different pairs, and G is XOR-type** (x⊕y⊕γ). Fixing x turns G into the literal ±y, which is trivial, so G dies. Its successors read a variable and need not die. **This is the first failing step.**
+  - Demenkov–Kulikov close this case with y := x ⊕ c across the two variables. Here that is a substitution across *different* pairs, so it does not leave a sorter.
+  - The same masking obstruction as O2 reappears: XOR gates across pairs as first gates.
+
+**Kills still needed after A1 or A2.** Each gives about 4 guaranteed kills. Two more must come from the comparison chain: the select s, which depends on pair j, merges with the select of the remaining bits. This is the same merge that the top-pair residual needs, so choosing j by the first gate moves the difficulty to the merge but does not remove it.
+
+**Choice B: the lowest pair.**
+- No output above position j... Correction: every output at positions above j depends on the low pair through the select s. So the low pair has no special independence, except that the select's dependence on it is weakest: it matters only when all higher bits tie.
+- After the tie, the low comparison stage, i.e. gates whose only bit-j-related role is the last carry, should collapse. But a circuit may compute the carry from the top down, in which case the low pair enters last and the stage can be a single merge.
+- No general count beyond (i) + (ii) was found.
+
+**Choice C: a middle pair.** The machine lead's data says the middle tie kills exactly 7 in all 1915 optimal 3-bit families. I have not checked this data. It is untrusted until I have reproduced it.
+- If it holds, then at width 3 the middle pair has slack 1 over the required 6. A middle pair sits between the two places where the select's dependence on it is structurally forced, from above and from below.
+- A natural sub-atom: **`TwoKeyMidSixFrom1`**, the same as `TwoKeyPairSixFrom1` with j fixed to a middle index. It implies `one_lemma` directly, since j is chosen. It is not stated in Lean, because for even widths "middle" needs a convention, and the evidence exists only at width 3 for optimal (not all) families.
+
+**Which choice gives the Demenkov–Kulikov bonus in every family?** None, in general.
+- By choice A, some pair has a both-fed gate that becomes constant, unless every topologically first gate is XOR-type across pairs (A3).
+- In A3 every tie turns the first gates into literals.
+- The precise remaining atom for the "first gate" strategy: families whose topologically first gates are all of the form x⊕y with x and y in different pairs. For these the tie gives (i) plus literal collapses only, and the 6 must come from merges.
