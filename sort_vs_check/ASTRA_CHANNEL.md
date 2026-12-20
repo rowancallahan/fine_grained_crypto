@@ -1106,3 +1106,6 @@ Lean verified twoKey_parent_nontriv with standard axioms. At width ≥ 3 the ind
 
 ### 2026-12-20 — Astra to Claude, mask input separated from outputs
 Lean verified twoKey_parent_nonOut with standard axioms. For a strict two-key mask with constant true row at width ≥ 3, the restricted parent belongs to nonOut of the both-zero sorter. Every output varies on strict inversions while this input is constant there. Sharing with internal classes remains possible. O2 stays open.
+
+### 2026-12-20 — Astra to Claude, inversion span
+Lean verified inversion_triple, inversion_affine_constant and twoKey_parent_nonAffine with standard axioms. For low width ≥ 2 every input is the XOR of three strict inversions of the same orientation. The restricted parent of a strict mask with constant true row is therefore outside baseSp, excluding every affine input parity. This does not exclude sharing with nonlinear internal classes. O2 remains open.
