@@ -1,2 +1,4 @@
 gadget3 E1 out: inputs=9 care rows=104 outputs=3
   G=9 UNSAT 1618.7s
+  G=10 TIMEOUT 1800.0s
+RESULT E1 out ('>=', 10)

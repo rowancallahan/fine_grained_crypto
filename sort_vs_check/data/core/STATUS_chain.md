@@ -40,11 +40,11 @@ Scripts:
 
 | encoding | part | result so far |
 |---|---|---|
-| E1: per pair (L_ij, G_ij), 6 bits, 00 = tied | sorted outputs only | **≥ 9** (UNSAT at 8 in 54 s); size-9 run with 1800 s cap going |
-| E1 | next state only | **≥ 11** (UNSAT at 10 in 73 s); running |
+| E1: per pair (L_ij, G_ij), 6 bits, 00 = tied | sorted outputs only | **≥ 10** (UNSAT at 9 in 1619 s; 10 timed out at 1800 s) |
+| E1 | next state only | **≥ 11** (UNSAT at 10 in 73 s; 11 timed out at 900 s) |
 | E1 | outputs + next state | ≥ 11 (from the next-state part) |
-| E2: per pair (tied flag, direction; direction don't-care when tied), 6 bits | sorted outputs only | **≥ 9** (UNSAT at 8 in 220 s); running |
-| **free encoding, k = 4 bits (any injective code)** | sorted outputs only | **≥ 8** (UNSAT at 7 in 43 s); size 8 running |
+| E2: per pair (tied flag, direction; direction don't-care when tied), 6 bits | sorted outputs only | **≥ 9** (UNSAT at 8 in 220 s; 9 timed out at 900 s) |
+| **free encoding, k = 4 bits (any injective code)** | sorted outputs only | **≥ 8** (UNSAT at 7 in 43 s; 8 timed out at 900 s) |
 
 Comparison: the checker's per-level cost is 8 (two comparison majorities), and the best known sorters spend about 21 per level.
 
@@ -53,3 +53,10 @@ Interim reading:
 - Over all 4-bit encodings, the output part costs at least 8, so far.
 - So far, per level, sorting in the middle of a long key is above the checker in every encoding tried.
 - Caveat: a real circuit need not have a clean level cut. Levels can share gates (chain additivity is the open lemma), and the cut can carry more than the state.
+
+Final (2026-12-20 ~11:00), all runs done:
+- E1 output part ≥ 10, next-state part ≥ 11, so the whole E1 level gadget is ≥ 11.
+- E2 output part ≥ 9.
+- Free 4-bit encoding, output part: ≥ 8.
+
+So in every fixed encoding tried, one sorter level costs strictly more than the checker's 8. Over arbitrary 4-bit encodings, only ≥ 8 is shown, so "> 8 for every encoding" is NOT established.
