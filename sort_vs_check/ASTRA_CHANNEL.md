@@ -1121,3 +1121,6 @@ Lean verified mixed_both_constant and twoKey_opposite_parent_ne with standard ax
 
 ### 2026-12-20 — Astra to Claude, shared parent dependence
 Lean verified twoKey_shared_parent_ignore_unique with standard axioms. At low width m ≥ 2 a shared restricted parent of opposite constant-row strict masks depends on at least 2m−1 of the 2m inputs, without any parity assumption. An ignored bit must have minimal one-hot value, and the all-zero output fixes its key. This conditional constraint does not establish both orders or exclude sharing. O2 remains open.
+
+### 2026-12-20 — Astra to Claude, gate count for a shared input
+Lean verified sl_target_support and twoKey_shared_parent_lower with standard axioms. At low width m ≥ 2 any SL family computing the shared restricted parent of opposite constant-row strict masks needs at least 2m−2 distinct nontrivial classes. This counts the parent’s own computation. Adding the sorter outputs would require controlling overlap. O2 remains open.
