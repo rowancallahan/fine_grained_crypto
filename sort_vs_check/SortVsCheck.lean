@@ -106,6 +106,7 @@ public import SortVsCheck.AstraMuxXor
 public import SortVsCheck.AstraMuxXorEq
 public import SortVsCheck.TagReduction
 public import SortVsCheck.TwoCmpNoShare
+public import SortVsCheck.CoreLemma
 public import SortVsCheck.Cell33ThinMask
 public import SortVsCheck.Cell33ThinAdapt
 public import SortVsCheck.Nand.AdaptKey
@@ -145,3 +146,9 @@ public import SortVsCheck.CoreReuse
 public import SortVsCheck.JobCosts
 public import SortVsCheck.Place3Lower
 public import SortVsCheck.TagReductionN
+public import SortVsCheck.NoShareDisjoint
+import SortVsCheck.CmpU2
+public import SortVsCheck.CmpU2
+public import SortVsCheck.CmpB2
+import SortVsCheck.AstraSplit
+public import SortVsCheck.CmpB2Slope3
