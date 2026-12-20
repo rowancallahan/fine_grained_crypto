@@ -1112,6 +1112,110 @@ theorem maxLowResidual_chain_varies {w : ℕ}
     show maxLowResidual F k j (x true) = _ from ej true]
   cases c j <;> cases v j (x true) <;> decide
 
+private theorem patternWinner_chain_filter {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))}
+    (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (P : Finset (Fin (w+1))) (depth : Fin (w+1) → ℕ)
+    (u : Fin (w+1) → BF (3 * (w+2))) (c : Fin (w+1) → Bool)
+    (hu : ∀ i ∈ P, IsWire T (u i))
+    (v : Fin (w+1) → BF (3 * (w+2)))
+    (link : ∀ i ∈ P, (∃ p, v i = fun z => z p) ∨
+      ∃ j ∈ P, depth j < depth i ∧ v i = u j)
+    (g : ∀ i ∈ P, ∀ z, u i z = xor (xor (c i) (maxLowResidual F k i z)) (v i z))
+    : let U := T.filter (fun y => norm y ∉ P.image (fun i => norm (u i)))
+      (∀ i, IsWire U (maxLowResidual F k i)) ∧
+      (∀ y ∈ T, (∀ j ∈ P, norm y ≠ norm (u j)) → y ∈ U) ∧
+      N U + P.card ≤ N T ∧
+      ∀ d, N (T.image (precomp (patternWinner k d))) ≤ N (U.image (precomp (patternWinner k d))) := by
+  let B := P.image (fun i => norm (u i))
+  let U := T.filter (fun v => norm v ∉ B)
+  have fixed (d : Fin (w+1) → Bool) (i) :
+      ∃ b, ∀ z, maxLowResidual F k i (patternWinner k d z) = b := by
+    refine ⟨d i,?_⟩
+    intro z
+    have a := congrFun (maxLowResidual_one_literal hF k i) (patternWinner k d z)
+    simp only [precomp,upd_eq_self (show patternWinner k d z (pos k 0) = true by simp [patternWinner])] at a
+    exact a.trans (by simp [patternWinner])
+  have classes (d) := maxLowResidual_chain_classes hF k P depth u c v link g
+    (patternWinner k d) (patternWinner_atom k d) (fixed d)
+  obtain ⟨par,cb,_⟩ := classes (fun _ => false)
+  have keep (v) (hv : v ∈ T) (out : ∀ j ∈ P, norm v ≠ norm (u j)) : v ∈ U := by
+    refine Finset.mem_filter.mpr ⟨hv,?_⟩
+    intro h
+    obtain ⟨j,hj,eq⟩ := Finset.mem_image.mp h
+    exact out j hj eq.symm
+  have wires (i) : IsWire U (maxLowResidual F k i) :=
+    (hW i).imp_right
+      (fun h => keep _ h (fun j hj => Ne.symm ((par j hj).2 i)))
+  have cap : N U + P.card ≤ N T := by
+    change B.card = P.card at cb
+    let A := (U.image norm).filter (fun x => ¬Triv x)
+    have dis : Disjoint A B := by
+      apply Finset.disjoint_left.mpr
+      intro x hx
+      obtain ⟨v,hv,rfl⟩ := Finset.mem_image.mp (Finset.mem_filter.mp hx).1
+      exact (Finset.mem_filter.mp hv).2
+    change A.card + _ ≤ _
+    rw [← cb,← Finset.card_union_of_disjoint dis]
+    apply Finset.card_le_card
+    intro x hx
+    rcases Finset.mem_union.mp hx with a | b
+    · obtain ⟨ha,nt⟩ := Finset.mem_filter.mp a
+      exact Finset.mem_filter.mpr ⟨Finset.image_mono norm (show U ⊆ T from Finset.filter_subset _ T) ha,nt⟩
+    obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp b
+    have nt := (par i hi).1
+    exact Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ ((hu i hi).resolve_left
+      (fun h => nt (atom_triv h))),fun h => nt (triv_norm.mp h)⟩
+  refine ⟨wires,keep,cap,?_⟩
+  intro d
+  let e := patternWinner k d
+  have dead := (classes d).2.2
+  have le : N (T.image (precomp e)) ≤ N (U.image (precomp e)) := by
+    apply Finset.card_le_card
+    intro x hx
+    obtain ⟨ha,nt⟩ := Finset.mem_filter.mp hx
+    obtain ⟨_,hv,rfl⟩ := Finset.mem_image.mp ha
+    obtain ⟨v,ht,rfl⟩ := Finset.mem_image.mp hv
+    refine Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ (Finset.mem_image_of_mem _ (keep v ht ?_)),nt⟩
+    intro i hi eq
+    exact nt (triv_norm.mpr ((triv_congr (cmp_congr e eq)).mpr (dead i hi)))
+  exact le
+
+/-- A transmitting reader adds a loss to any branching parity family,
+including one covering every output, for every winner pattern. -/
+theorem patternWinner_masked_chain_loss {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))}
+    (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (P : Finset (Fin (w+1))) (depth : Fin (w+1) → ℕ)
+    (u : Fin (w+1) → BF (3 * (w+2))) (c : Fin (w+1) → Bool)
+    (hu : ∀ i ∈ P, IsWire T (u i))
+    (v : Fin (w+1) → BF (3 * (w+2)))
+    (link : ∀ i ∈ P, (∃ p, v i = fun z => z p) ∨
+      ∃ j ∈ P, depth j < depth i ∧ v i = u j)
+    (g : ∀ i ∈ P, ∀ z, u i z = xor (xor (c i) (maxLowResidual F k i z)) (v i z))
+    (hw : 2 ≤ w+1) (hm : Mask.Masked (pos k 0) false T) (d : Fin (w+1) → Bool) :
+    N (T.image (precomp (patternWinner k d))) + (w+1) + P.card + 1 ≤ N T := by
+  let U := T.filter (fun y => norm y ∉ P.image (fun i => norm (u i)))
+  obtain ⟨wires,_,cap,le⟩ := patternWinner_chain_filter hF k hW P depth u c hu v link g
+  have mask : Mask.Masked (pos k 0) false U :=
+    maxLowResidual_filter_masked_full hF k P depth u c v link g hw hW hm
+  have loss := lastTop_masked_one_loss hw hF k mask wires
+  have sub := N_cmp_le _ (patternWinner_atom k d) (U.image (precomp (upd (pos k 0) true)))
+  have comp : precomp (patternWinner k d) ∘ precomp (upd (pos k 0) true) =
+      precomp (patternWinner k d) := by
+    funext y z
+    simp only [Function.comp_apply,precomp,upd_eq_self
+      (show patternWinner k d z (pos k 0) = true by simp [patternWinner])]
+  rw [Finset.image_image,comp] at sub
+  have bound : N (T.image (precomp (patternWinner k d))) ≤ N (U.image (precomp (upd (pos k 0) true))) :=
+    (le d).trans sub
+  change N U + P.card ≤ N T at cap
+  omega
+
 /-- Count a branching parity family together with ordered essential gates.
 The depth of a parity link is independent of the essential gate order. -/
 private theorem patternWinner_chain_combined_extra {w : ℕ}
@@ -1134,26 +1238,9 @@ private theorem patternWinner_chain_combined_extra {w : ℕ}
       ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
         (∃ x, op x false ≠ op x true) ∧ ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
     ∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + P.card + extra ≤ N T := by
-  let B := P.image (fun i => norm (u i))
-  let U := T.filter (fun v => norm v ∉ B)
-  have fixed (d : Fin (w+1) → Bool) (i) :
-      ∃ b, ∀ z, maxLowResidual F k i (patternWinner k d z) = b := by
-    refine ⟨d i,?_⟩
-    intro z
-    have a := congrFun (maxLowResidual_one_literal hF k i) (patternWinner k d z)
-    simp only [precomp,upd_eq_self (show patternWinner k d z (pos k 0) = true by simp [patternWinner])] at a
-    exact a.trans (by simp [patternWinner])
-  have classes (d) := maxLowResidual_chain_classes hF k P depth u c v link g
-    (patternWinner k d) (patternWinner_atom k d) (fixed d)
-  obtain ⟨par,cb,_⟩ := classes (fun _ => false)
-  have keep (v) (hv : v ∈ T) (out : ∀ j ∈ P, norm v ≠ norm (u j)) : v ∈ U := by
-    refine Finset.mem_filter.mpr ⟨hv,?_⟩
-    intro h
-    obtain ⟨j,hj,eq⟩ := Finset.mem_image.mp h
-    exact out j hj eq.symm
-  have wires (i) : IsWire U (maxLowResidual F k i) :=
-    (show IsWire T (maxLowResidual F k i) from hW (pos 2 i.succ)).imp_right
-      (fun h => keep _ h (fun j hj => Ne.symm ((par j hj).2 i)))
+  let U := T.filter (fun y => norm y ∉ P.image (fun i => norm (u i)))
+  obtain ⟨wires,keep,cap,le⟩ := patternWinner_chain_filter hF k (fun i => hW (pos 2 i.succ)) P depth u c hu v link g
+  change N U + P.card ≤ N T at cap
   have more : extra = 0 ∨ (extra = 1 ∧ 0 ∉ D ∧ LeadingOr F k U) := by
     rcases bonus with h | ⟨h,hd,hp,y,hy,ny,ne,b,gate⟩
     · exact Or.inl h
@@ -1174,38 +1261,9 @@ private theorem patternWinner_chain_combined_extra {w : ℕ}
     intro i hi
     obtain ⟨a,ha,b,hb,na,nb,oa,ob,rest⟩ := gates i hi
     exact ⟨a,keep _ ha oa,b,keep _ hb ob,na,nb,rest⟩)
-  have cap : N U + P.card ≤ N T := by
-    change B.card = P.card at cb
-    let A := (U.image norm).filter (fun x => ¬Triv x)
-    have dis : Disjoint A B := by
-      apply Finset.disjoint_left.mpr
-      intro x hx
-      obtain ⟨v,hv,rfl⟩ := Finset.mem_image.mp (Finset.mem_filter.mp hx).1
-      exact (Finset.mem_filter.mp hv).2
-    change A.card + _ ≤ _
-    rw [← cb,← Finset.card_union_of_disjoint dis]
-    apply Finset.card_le_card
-    intro x hx
-    rcases Finset.mem_union.mp hx with a | b
-    · obtain ⟨ha,nt⟩ := Finset.mem_filter.mp a
-      exact Finset.mem_filter.mpr ⟨Finset.image_mono norm (show U ⊆ T from Finset.filter_subset _ T) ha,nt⟩
-    obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp b
-    have nt := (par i hi).1
-    exact Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ ((hu i hi).resolve_left
-      (fun h => nt (atom_triv h))),fun h => nt (triv_norm.mp h)⟩
-  let e := patternWinner k d
-  have dead := (classes d).2.2
-  have le : N (T.image (precomp e)) ≤ N (U.image (precomp e)) := by
-    apply Finset.card_le_card
-    intro x hx
-    obtain ⟨ha,nt⟩ := Finset.mem_filter.mp hx
-    obtain ⟨_,hv,rfl⟩ := Finset.mem_image.mp ha
-    obtain ⟨v,ht,rfl⟩ := Finset.mem_image.mp hv
-    refine Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ (Finset.mem_image_of_mem _ (keep v ht ?_)),nt⟩
-    intro i hi eq
-    exact nt (triv_norm.mpr ((triv_congr (cmp_congr e eq)).mpr (dead i hi)))
   refine ⟨d,?_⟩
-  unfold e at le
+  have sub : N (T.image (precomp (patternWinner k d))) ≤ N (U.image (precomp (patternWinner k d))) := le d
+  change N (U.image (precomp (patternWinner k d))) + (w+1) + D.card + extra ≤ N U at loss
   omega
 
 theorem patternWinner_chain_combined_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
