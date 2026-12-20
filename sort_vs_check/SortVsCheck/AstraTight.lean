@@ -368,4 +368,79 @@ theorem maxLowResidual_literal_cases {w : ℕ}
   intro x y
   cases x <;> cases y <;> cases h : op false false <;> grind
 
+/-- A higher bit in another key defeats the own-bit forcing exception. -/
+theorem maxLowResidual_literal_parity {w : ℕ}
+    {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
+    (hF : IsSort (n := 3) (w := w + 2) F) (k : Fin 3) (l : Fin (w+1)) (hl : l ≠ 0)
+    (p : Fin (3 * (w+2))) (v : BF (3 * (w+2))) (op : Bool → Bool → Bool)
+    (fresh : norm v ≠ norm (maxLowResidual F k l))
+    (gate : ∀ z, maxLowResidual F k l z = op (z p) (v z)) :
+    ∃ c : Bool, ∀ x y, op x y = xor c (xor x y) := by
+  rcases maxLowResidual_literal_cases hF k l p v op fresh gate with h | ⟨rfl,force⟩
+  · exact h
+  obtain ⟨a,ha⟩ := exists_ne k
+  let x := fun i => decide (i = pos a (Fin.succ (0 : Fin (w+1))) ∨ i = pos k l.succ)
+  have ht (b : Fin 3) : x (pos b 0) = false := by simp [x,pos_eq_iff,(Fin.succ_ne_zero l).symm]
+  have hz : zero ({k} : Finset (Fin 3)) x = x := by
+    funext i
+    obtain ⟨b,r,rfl⟩ := pos_surjective i
+    by_cases hr : r = 0
+    · subst r
+      simp [ht]
+    simp [hr]
+  have hm (b : Fin 3) (hb : b ≠ a) : val (key x b) < val (key x a) := by
+    rw [val_cons (key x b), val_cons (key x a)]
+    rw [val_cons (fun j : Fin (w+1) => key x b j.succ),
+        val_cons (fun j : Fin (w+1) => key x a j.succ)]
+    have hlt := val_lt (fun j : Fin w => key x b j.succ.succ)
+    have e0 : key x b 0 = key x a 0 := (ht b).trans (ht a).symm
+    have e1 : key x a (Fin.succ 0) = true := by simp [key,x]
+    have e2 : key x b (Fin.succ 0) = false := by simp [key,x,pos_eq_iff,hb,show (1 : Fin (w+2)) ≠ l.succ from fun h => hl (Fin.succ_injective _ h.symm)]
+    rw [e0,e1,e2]
+    simp only [Bool.toNat_true,Bool.toNat_false]
+    omega
+  have he := congrFun (hF.last_of_max hm 2 (by decide)) l.succ
+  have wrong := gate x
+  change F (zero {k} x) (pos 2 l.succ) = _ at wrong
+  rw [hz,show x (pos k l.succ) = true by simp [x],force] at wrong
+  change F x (pos 2 l.succ) = x (pos a l.succ) at he
+  rw [wrong] at he
+  have ne : l.succ ≠ (1 : Fin (w+2)) := fun h => hl (Fin.succ_injective _ h)
+  simp [x,pos_eq_iff,ne,ha] at he
+
+/-- Two literal parity gates for different outputs cannot share a parent
+class, even if their literal coordinates differ. -/
+theorem maxLowResidual_parity_distinct {w : ℕ}
+    {F : (Fin (3 * (w + 2)) → Bool) → Fin (3 * (w + 2)) → Bool}
+    (hF : IsSort (n := 3) (w := w + 2) F) (k : Fin 3)
+    {i j : Fin (w+1)} (hne : i ≠ j)
+    (p q : Fin (3 * (w+2))) (u v : BF (3 * (w+2))) (c d : Bool)
+    (gu : ∀ z, maxLowResidual F k i z = xor c (xor (z p) (u z)))
+    (gv : ∀ z, maxLowResidual F k j z = xor d (xor (z q) (v z))) :
+    norm u ≠ norm v := by
+  obtain ⟨b,r,rfl⟩ := pos_surjective p
+  obtain ⟨e,s,rfl⟩ := pos_surjective q
+  obtain ⟨a,ab,ae⟩ : ∃ a : Fin 3, b ≠ a ∧ e ≠ a := by clear gu gv; revert b e; decide
+  let z : Fin (3 * (w+2)) → Bool := fun _ => false
+  let x := fun h => decide (h = pos a i.succ)
+  have ht : x (pos k 0) = false := by simp [x,pos_eq_iff,(Fin.succ_ne_zero i).symm]
+  have hit (l) : maxLowResidual F k l x = decide (l = i) := by
+    have h := maxLow_zero_spike hF k a l i
+    change maxLowResidual F k l (upd (pos k 0) false x) = _ at h
+    rwa [upd_eq_self ht] at h
+  have miss (l) : maxLowResidual F k l z = false := by
+    have h := maxLow_zero_zero hF k l
+    change maxLowResidual F k l (upd (pos k 0) false z) = _ at h
+    rwa [upd_eq_self (show z (pos k 0) = false by rfl)] at h
+  have h1 := hit i
+  have h2 := hit j
+  have h3 := miss i
+  have h4 := miss j
+  have bp : x (pos b r) = false := by simp [x,pos_eq_iff,ab]
+  have eq : x (pos e s) = false := by simp [x,pos_eq_iff,ae]
+  simp only [gu,gv,bp,eq,show z (pos b r) = false by rfl,show z (pos e s) = false by rfl,
+    decide_true,decide_eq_false (Ne.symm hne),Bool.false_xor] at h1 h2 h3 h4
+  intro h
+  rcases norm_eq_cases h with rfl | rfl <;> cases c <;> cases d <;> simp_all
+
 end SortVsCheck

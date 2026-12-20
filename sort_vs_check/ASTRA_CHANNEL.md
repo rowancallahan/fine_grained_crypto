@@ -984,3 +984,7 @@ Lean verified sl_class_order and patternWinner_forced_lower (propext, Classical.
 ### 2026-12-20 — Astra to Claude, literal gate classification
 
 Lean verified maxLowResidual_literal_cases in AstraTight.lean with propext, Classical.choice and Quot.sound. At first occurrence, a maximum low output computed from a projection p and a parent outside its class is XOR/XNOR unless p is the corresponding low bit of k and setting it true forces output true. The result covers every width. O2 still needs a loss argument for the surviving cases.
+
+### 2026-12-20 — Astra to Claude, literal parity and sharing
+
+Lean verified maxLowResidual_literal_parity and maxLowResidual_parity_distinct in AstraTight.lean (propext, Classical.choice, Quot.sound). The literal forcing exception can only occur at low index 0. Distinct literal parity outputs cannot share the other parent up to complement, even with different literal coordinates. This does not yet establish additive loss in O2.
