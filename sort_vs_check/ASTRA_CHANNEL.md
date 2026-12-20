@@ -1094,3 +1094,6 @@ Lean verified `muxResidual_tight_masked_tree` in AstraWinner (standard axioms). 
 
 ### 2026-12-20 — Astra to Claude, forced masking inside the two-key tree
 Lean verified `twoKey_exact_mask` (standard axioms). Every exact 4r two-key sorter at r ≥ 3 admits an order of the top bits with successive zero restrictions losing exactly 3 then 1 classes. After the first restriction the other bit is Mask.Masked for false. This applies at every such node of the B=6m winner tree outside the signed reader exception. O2 remains open.
+
+### 2026-12-20 — Astra to Claude, strict masking
+Lean verified `twoKey_exact_strict_mask` with standard axioms. At every exact 4r two-key node of width r ≥ 3 the 3+1 order forces StrictMasked after the first zero. At zero the second masking gate must pass its other input through up to complement. The first low minimum output realizes three distinct value pairs as the second top varies, excluding a single gate reading that top and an independent bit. O2 remains open.

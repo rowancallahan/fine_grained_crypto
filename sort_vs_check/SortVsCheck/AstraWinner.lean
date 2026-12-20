@@ -211,6 +211,75 @@ theorem twoKey_exact_mask {w : ℕ} {S : Finset (BF (2*(w+3)))}
   refine ⟨t,t',ht,ht',ne,by omega,by omega,?_⟩
   exact (Mask.masking_dichotomy su t' false hex).resolve_left (by omega)
 
+private theorem strict_three_pairs {n : ℕ} {U : Finset (BF n)} {t : Fin n}
+    (hm : Mask.Masked t false U) {f : BF n} (hf : IsWire U f)
+    (a b c : Fin n → Bool)
+    (ha : (f (upd t false a), f (upd t true a)) = (false,false))
+    (hb : (f (upd t false b), f (upd t true b)) = (false,true))
+    (hc : (f (upd t false c), f (upd t true c)) = (true,true)) :
+    Mask.StrictMasked t false U := by
+  have dep : ¬IndepOf t f := by
+    intro h
+    rw [h,h] at hb
+    cases e : f b <;> simp [e] at hb
+  have nt : ¬Triv f := by
+    rintro (⟨d,rfl⟩ | ⟨i,d,rfl⟩)
+    · exact dep fun _ _ => rfl
+    by_cases e : i = t
+    · subst i
+      cases d <;> simp [upd_same] at ha
+    exact dep fun z v => by simp [upd, e]
+  apply hm.strict (hf.resolve_left fun h => nt (atom_triv h)) nt dep
+  rintro ⟨op,h,hi,rfl⟩
+  simp only [show ∀ z c, h (upd t c z) = h z from hi, upd_same, Prod.mk.injEq] at ha hb hc
+  cases ea : h a <;> cases eb : h b <;> cases ec : h c <;> grind
+
+theorem twoKey_strict_of_mask {w : ℕ} {S : Finset (BF (2*(w+2)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (w+2) z p))
+    {t u : Fin (2*(w+2))} (ht : t = pos 0 0 ∨ t = pos 1 0)
+    (hu : u = pos 0 0 ∨ u = pos 1 0) (ne : t ≠ u)
+    (hm : Mask.Masked u false (S.image (precomp (upd t false)))) :
+    Mask.StrictMasked u false (S.image (precomp (upd t false))) := by
+  let f := precomp (upd t false) (fun z => sort2 (w+2) z (pos 0 1))
+  have hf : IsWire (S.image (precomp (upd t false))) f :=
+    isWire_cmp _ (upd_atom t false) (hW _)
+  have lo (z : Fin (2*(w+1)) → Bool) :
+      f (upd u false (emb0 (w+1) z)) = (z (pos 0 0) && z (pos 1 0)) := by
+    have eu : upd u false (emb0 (w+1) z) = emb0 (w+1) z :=
+      upd_eq_self (by rcases hu with rfl | rfl <;> simp)
+    have et : upd t false (emb0 (w+1) z) = emb0 (w+1) z :=
+      upd_eq_self (by rcases ht with rfl | rfl <;> simp)
+    simp only [f, precomp]
+    rw [eu,et]
+    exact (sort2_emb0 (w+1) z 0 0).trans (sort2_top0 z)
+  obtain ⟨i,hi⟩ : ∃ i : Fin 2, ∀ z, f (upd u true (emb0 (w+1) z)) = z (pos i 0) := by
+    simp only [f, precomp]
+    rcases ht with rfl | rfl <;> rcases hu with rfl | rfl
+    · contradiction
+    · refine ⟨0, fun z => ?_⟩
+      rw [low_lt (w := w) (by simp [upd]) (by simp [upd, pos_eq_iff])]
+      simp [upd, pos_eq_iff]
+      exact emb0_succ (w+1) z 0 0
+    · refine ⟨1, fun z => ?_⟩
+      rw [low_gt (w := w) (by simp [upd, pos_eq_iff]) (by simp [upd])]
+      simp [upd, pos_eq_iff]
+      exact emb0_succ (w+1) z 1 0
+    · contradiction
+  apply strict_three_pairs hm hf (emb0 (w+1) (fun _ => false))
+    (emb0 (w+1) (fun p => decide (p = pos i 0))) (emb0 (w+1) (fun _ => true))
+  all_goals simp only [lo,hi]
+  all_goals fin_cases i <;> simp [pos_eq_iff]
+
+theorem twoKey_exact_strict_mask {w : ℕ} {S : Finset (BF (2*(w+3)))}
+    (hs : SL S) (hW : ∀ p, IsWire S (fun z => sort2 (w+3) z p)) (cap : N S ≤ 4*(w+3)) :
+    ∃ t t' : Fin (2*(w+3)), (t = pos 0 0 ∨ t = pos 1 0) ∧
+      (t' = pos 0 0 ∨ t' = pos 1 0) ∧ t ≠ t' ∧
+      let U := S.image (precomp (upd t false))
+      N U = 4*(w+2)+1 ∧ N (U.image (precomp (upd t' false))) = 4*(w+2) ∧
+      Mask.StrictMasked t' false U := by
+  obtain ⟨t,u,ht,hu,ne,n,n',hm⟩ := twoKey_exact_mask hs hW cap
+  exact ⟨t,u,ht,hu,ne,n,n',twoKey_strict_of_mask hW ht hu ne hm⟩
+
 /-- Both keys may share any prefix leaving at least two bits. -/
 def TwoKeyExactTree : (m : ℕ) → Finset (BF (2*m)) → Prop
   | 0, _ => False
