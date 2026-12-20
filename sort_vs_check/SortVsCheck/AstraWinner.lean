@@ -4265,4 +4265,213 @@ theorem muxResidual_tight_masked_tree {w : ℕ} (hw : 2 ≤ w+1)
       | succ w => exact twoKey_exact_tree hw c.1 c.2.1 c.2.2.1.le
   exact Or.inr exc
 
+def topPair {n : ℕ} (t : Fin n) (f : BF n) (x : Fin n → Bool) : Bool × Bool :=
+  (f (upd t false x), f (upd t true x))
+
+/-- One extra bit suffices to recover a dependent gate's pair from earlier
+dependent pairs, since at most one parent can be independent. -/
+theorem topPair_step {n : ℕ} {T : Finset (BF n)} (hs : SL T) (t : Fin n) :
+    ∃ r : BF n → ℕ, ∀ f ∈ topDependent T t, ∃ bit : BF n, ∀ x y,
+      bit x = bit y →
+      (∀ g ∈ topDependent T t, r g < r f → topPair t g x = topPair t g y) →
+      topPair t f x = topPair t f y := by
+  obtain ⟨_,r,ord⟩ := sl_class_order hs
+  refine ⟨r,?_⟩
+  intro f hf
+  obtain ⟨fm,nt,dep⟩ := Finset.mem_filter.mp hf
+  have fn : norm f = f := by
+    obtain ⟨u,_,rfl⟩ := Finset.mem_image.mp fm
+    rcases norm_cases u with e | e
+    · rw [e,e]
+    · exact (congrArg norm e).trans (norm_not u)
+  obtain ⟨_,a,b,wa,wb,ra,rb,op,ef⟩ := ord f (by rw [fn]; exact fm) nt
+  rw [fn] at ra rb
+  have parent (u : BF n) (hu : IsWire T u) (ru : ¬Triv u → r (norm u) < r f)
+      (x y : Fin n → Bool)
+      (prev : ∀ g ∈ topDependent T t, r g < r f → topPair t g x = topPair t g y)
+      (side : IndepOf t u → u x = u y) : topPair t u x = topPair t u y := by
+    by_cases hi : IndepOf t u
+    · simp only [topPair,show ∀ z c, u (upd t c z) = u z from hi,side hi]
+    by_cases ht : Triv u
+    · rcases ht with ⟨c,rfl⟩ | ⟨p,c,rfl⟩
+      · rfl
+      by_cases e : p = t
+      · subst p; simp [topPair]
+      exact absurd (fun z d => by simp [upd,e] : IndepOf t (fun z => xor c (z p))) hi
+    have hn : norm u ∈ topDependent T t := by
+      refine Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ (hu.resolve_left fun h => ht (atom_triv h)),
+        fun h => ht (triv_norm.mp h),?_⟩
+      rcases norm_cases u with e | e <;> simpa [IndepOf,e] using hi
+    have h := prev _ hn (ru ht)
+    rcases norm_cases u with e | e <;> simpa [e,topPair] using h
+  have nd (ia : IndepOf t a) (ib : IndepOf t b) : False := by
+    apply dep
+    intro z c
+    rw [ef,ef,ia,ib]
+  refine ⟨if IndepOf t a then a else b,?_⟩
+  intro x y h prev
+  have pa := parent a wa ra x y prev (fun ia => by simpa [ia] using h)
+  have pb := parent b wb rb x y prev (fun ib => by simpa [show ¬IndepOf t a from fun ia => nd ia ib] using h)
+  simp only [topPair,Prod.mk.injEq] at pa pb
+  simp only [topPair,ef,pa.1,pa.2,pb.1,pb.2]
+
+/-- If every dependent pair is constant, exceptional, or encodes a single
+column bijectively, then each freely variable column needs an exception. -/
+theorem topPair_count {n : ℕ} {T : Finset (BF n)} (hs : SL T) (t : Fin n)
+    {J : Type} [Fintype J] (X : (J → Bool × Bool) → (Fin n → Bool))
+    (E : Finset (BF n))
+    (classify : ∀ f ∈ topDependent T t, f ∉ E →
+      (∀ x y, topPair t f (X x) = topPair t f (X y)) ∨
+      ∃ j : J, ∀ x y, topPair t f (X x) = topPair t f (X y) ↔ x j = y j)
+    (cover : ∀ j : J, ∃ f ∈ topDependent T t,
+      ∀ x y, topPair t f (X x) = topPair t f (X y) ↔ x j = y j) :
+    Fintype.card J ≤ E.card := by
+  obtain ⟨r,step⟩ := topPair_step hs t
+  let D := topDependent T t
+  let P (j : J) (f : BF n) := ∀ x y, topPair t f (X x) = topPair t f (X y) ↔ x j = y j
+  have chooseRep (j : J) : ∃ f ∈ D, P j f ∧ ∀ g ∈ D, P j g → r f ≤ r g := by
+    obtain ⟨u,hu,pu⟩ := cover j
+    obtain ⟨f,hf,hmin⟩ := Finset.exists_min_image (D.filter (P j)) r ⟨u,Finset.mem_filter.mpr ⟨hu,pu⟩⟩
+    exact ⟨f,(Finset.mem_filter.mp hf).1,(Finset.mem_filter.mp hf).2,
+      fun g hg pg => hmin g (Finset.mem_filter.mpr ⟨hg,pg⟩)⟩
+  choose rep mem prop least using chooseRep
+  choose! bit recover using step
+  let code := fun x : J → Bool × Bool =>
+    ((fun j => bit (rep j) (X x)),fun e : E => bit e.val (X x))
+  have inj : Function.Injective code := by
+    intro x y eq
+    let bad := D.filter fun f => topPair t f (X x) ≠ topPair t f (X y)
+    by_contra diff
+    obtain ⟨j,hj⟩ := Function.ne_iff.mp diff
+    have nb : bad.Nonempty := ⟨rep j,Finset.mem_filter.mpr ⟨mem j,fun h => hj ((prop j x y).mp h)⟩⟩
+    obtain ⟨f,hf,hmin⟩ := Finset.exists_min_image bad r nb
+    obtain ⟨fm,fd⟩ := Finset.mem_filter.mp hf
+    have prev (g) (hg : g ∈ D) (lt : r g < r f) : topPair t g (X x) = topPair t g (X y) := by
+      by_contra h
+      exact lt.not_ge (hmin g (Finset.mem_filter.mpr ⟨hg,h⟩))
+    by_cases he : f ∈ E
+    · exact fd (recover f fm _ _ (congrFun (congrArg Prod.snd eq) ⟨f,he⟩) prev)
+    rcases classify f fm he with c | ⟨k,hk⟩
+    · exact fd (c x y)
+    have same := recover (rep k) (mem k) (X x) (X y) (congrFun (congrArg Prod.fst eq) k)
+      (fun g hg lt => prev g hg (lt.trans_le (least k f fm hk)))
+    exact fd ((hk x y).mpr ((prop k x y).mp same))
+  have bound := Fintype.card_le_of_injective code inj
+  simp only [Fintype.card_fun,Fintype.card_prod,Fintype.card_bool,Fintype.card_coe] at bound
+  rw [← pow_add,mul_pow,← pow_add] at bound
+  have := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp bound
+  omega
+
+private theorem pair_norm {n : ℕ} (t : Fin n) (f : BF n) (x y) :
+    topPair t (norm f) x = topPair t (norm f) y ↔ topPair t f x = topPair t f y := by
+  rcases norm_cases f with e | e <;> simp [e,topPair]
+
+theorem twoKey_extra_lower {w : ℕ} {S : Finset (BF (2*(w+3)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (w+3) z p))
+    {i k : Fin 2} (ne : i ≠ k) {g h : BF (2*(w+3))}
+    (hi : IndepOf (pos k 0) h)
+    (th : ∀ f ∈ S.image (precomp (upd (pos i 0) false)), ¬Triv f → Mask.Thru (pos k 0) g f)
+    {op : Bool → Bool → Bool} (gate : g = fun x => op (x (pos k 0)) (h x))
+    (pass : op false = id ∨ op false = not) (fixed : op true false = op true true)
+    (sl : SL (S.image (precomp (upd (pos i 0) false)))) :
+    let T := S.image (precomp (upd (pos i 0) false))
+    let D := topDependent T (pos k 0)
+    w+1 ≤ ((D.filter fun f => ¬IsLowClass (w+2) i f).erase (norm g)).card := by
+  intro T D
+  let t : Fin (2*(w+3)) := pos k 0
+  let Z (x : Fin (w+1) → Bool × Bool) : Fin (2*(w+2)) → Bool :=
+    ofKeys fun a => Fin.cons (α := fun _ => Bool) (decide (a = i))
+      (fun j => if a = i then (x j).1 else (x j).2)
+  let X := fun x => emb0 (w+2) (Z x)
+  have inv (x) : val (key (Z x) k) < val (key (Z x) i) :=
+    val_key_lt (by simp [Z,ne.symm]) (by simp [Z])
+  let F (r : Fin 2) (j : Fin (w+2)) := precomp (upd (pos i 0) false)
+    (fun z => sort2 (w+3) z (pos r j.succ))
+  have pair (r j x) : topPair t (F r j) (X x) =
+      (Z x (pos (Equiv.swap 0 k r) j), Z x (pos (Equiv.swap 0 i r) j)) := by
+    have ei : upd (pos i 0) false (X x) = X x := upd_eq_self (by simp [X])
+    have ek : upd t false (X x) = X x := upd_eq_self (by simp [t,X])
+    let y := upd (pos i 0) false (upd t true (X x))
+    have lt : val (key y i) < val (key y k) :=
+      val_key_lt (by simp [y]) (by simp [y,t,upd,pos_eq_iff,ne.symm])
+    simp only [topPair,F,precomp,ek,ei]
+    change (sort2 (w+3) (emb0 (w+2) (Z x)) _,sort2 (w+3) y _) = _
+    rw [sort2_emb0,sort2_keyFirst ne (inv x).le,sort2_keyFirst ne.symm lt.le]
+    simp [keyFirst,key,y,t,X,upd,pos_eq_iff]
+  have col (r j x y) : topPair t (norm (F r (Fin.succ j))) (X x) =
+      topPair t (norm (F r j.succ)) (X y) ↔ x j = y j := by
+    rw [pair_norm,pair,pair]
+    fin_cases i <;> fin_cases k <;> fin_cases r <;>
+      simp [Z,Prod.ext_iff,and_comm] at ne ⊢
+  rw [← Fintype.card_fin (w+1)]
+  apply topPair_count sl t X
+  · intro f hf hn
+    by_cases e : f = norm g
+    · subst f
+      left
+      obtain ⟨b,hb⟩ := twoKey_gate_parent hW ne th gate pass fixed
+      intro x y
+      rw [pair_norm]
+      have hx (u) : h (X u) = b := hb _ (inv u)
+      simp only [topPair,gate,upd_same,show ∀ z c, h (upd t c z) = h z from hi,hx,t]
+    have low : IsLowClass (w+2) i f := by
+      by_contra n
+      exact hn (Finset.mem_erase.mpr ⟨e,Finset.mem_filter.mpr ⟨hf,n⟩⟩)
+    obtain ⟨r,j,rfl⟩ := low
+    cases j using Fin.cases with
+    | zero =>
+      left
+      intro x y
+      change topPair t (norm (F r 0)) (X x) = topPair t (norm (F r 0)) (X y)
+      rw [pair_norm,pair,pair]
+      simp [Z]
+    | succ j => exact Or.inr ⟨j,col r j⟩
+  intro j
+  have fm : F 0 j.succ ∈ T := Finset.mem_image_of_mem _ ((hW _).resolve_left
+    (fun h => sort2_out_nontriv _ (atom_triv h)))
+  have nf : ¬Triv (F 0 j.succ) := by
+    intro h
+    have e : precomp (emb0 (w+2)) (F 0 j.succ) = fun z => sort2 (w+2) z (pos 0 j.succ) := by
+      funext z
+      have ez : upd (pos i 0) false (emb0 (w+2) z) = emb0 (w+2) z := upd_eq_self (by simp)
+      simp only [precomp,F,ez,sort2_emb0]
+    have hh := triv_cmp _ (emb0_atom _) h
+    rw [e] at hh
+    exact sort2_out_nontriv _ hh
+  refine ⟨_,Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ fm,fun h => nf (triv_norm.mp h),?_⟩,col 0 j⟩
+  intro h
+  have hd : IndepOf t (F 0 j.succ) := by
+    rcases norm_cases (F 0 j.succ) with e | e <;> simpa [e,IndepOf,t] using h
+  let x : Fin (w+1) → Bool × Bool := fun _ => (false,true)
+  have eq := pair 0 j.succ x
+  simp only [topPair,show ∀ z c, F 0 j.succ (upd t c z) = F 0 j.succ z from hd] at eq
+  fin_cases i <;> fin_cases k <;> simp [Z,x] at ne eq
+
+/-- At low width at least four, opposite constant-row masks cannot share
+their parent under the tight first-side budget. -/
+theorem twoKey_no_shared_wide {w : ℕ} {S : Finset (BF (2*(w+3)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (w+3) z p))
+    {i k : Fin 2} (ne : i ≠ k) {g h : BF (2*(w+3))}
+    (hg : g ∈ S.image (precomp (upd (pos i 0) false))) (nt : ¬Triv g)
+    (hi : IndepOf (pos k 0) h)
+    (th : ∀ f ∈ S.image (precomp (upd (pos i 0) false)), ¬Triv f → Mask.Thru (pos k 0) g f)
+    {op : Bool → Bool → Bool} (gate : g = fun x => op (x (pos k 0)) (h x))
+    (pass : op false = id ∨ op false = not) (fixed : op true false = op true true)
+    {g' h' : BF (2*(w+3))}
+    (th' : ∀ f ∈ S.image (precomp (upd (pos k 0) false)), ¬Triv f → Mask.Thru (pos i 0) g' f)
+    {op' : Bool → Bool → Bool} (gate' : g' = fun x => op' (x (pos i 0)) (h' x))
+    (pass' : op' false = id ∨ op' false = not) (fixed' : op' true false = op' true true)
+    (hw : IsWire (S.image (precomp (upd (pos i 0) false))) h)
+    (dep : ¬IndepOf (pos k 0) g)
+    (sl : SL (S.image (precomp (upd (pos i 0) false))))
+    (tight : N ((S.image (precomp (upd (pos i 0) false))).image
+      (precomp (upd (pos k 0) false))) + 1 = N (S.image (precomp (upd (pos i 0) false))))
+    (wide : 4 ≤ w+2) (cap : N (S.image (precomp (upd (pos i 0) false))) ≤ 4*(w+2)+1) :
+    norm (precomp (emb0 (w+2)) h) ≠ norm (precomp (emb0 (w+2)) h') := by
+  intro he
+  have lo := twoKey_extra_lower hW ne hi th gate pass fixed sl
+  have up := twoKey_shared_dependent_budget hW ne hg nt hi th gate pass fixed
+    th' gate' pass' fixed' he hw dep sl tight cap
+  exact absurd (lo.trans up) (by omega)
+
 end SortVsCheck
