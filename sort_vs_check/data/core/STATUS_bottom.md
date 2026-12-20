@@ -492,3 +492,11 @@ So **no fixed assignment of classes to levels gives a valid per-level or cumulat
   - Still one whole cube each: [1,5], [2,3], [2,4], [2,5], [3,4], [3,5], [4,5] ('*').
 - Total UNSAT cubes so far, all 4 segments: 5376 + 5642 + 7066 + 7002 = 25086.
 - Open list: `toptie/logs/seg4_w3_r9_K3.jsonl.open.json`. Segment 5 resumes from it.
+
+### Top-tie cubing w=3 r=9 K=3 — STOPPED (2026-12-20 ~22:22 UTC, coordinator retarget)
+- Segment 5 was stopped after a few minutes. It logged 61 UNSAT sub-cubes, no SAT.
+  - The script writes its open list only at exit, so the open list stays segment 5's input.
+  - That is `toptie/logs/seg5_input.open.json` = `seg4_w3_r9_K3.jsonl.open.json`, 138 cubes.
+  - The 61 UNSAT sub-cubes in `seg5_w3_r9_K3.jsonl` refine it.
+- Final state: no counterexample to TopTieOpen at w=3, r=9, K=3. 25086 + 61 cubes UNSAT; 138 cubes open.
+- Status: unknown (incomplete).
