@@ -1,0 +1,16 @@
+start 27
+  it100 13s size 27
+  it200 34s size 27
+  it300 50s size 27
+  it400 70s size 27
+  it500 93s size 27
+  it600 117s size 27
+  it700 132s size 27
+  it800 150s size 27
+  it900 169s size 27
+  it1000 191s size 27
+  it1100 208s size 27
+  it1200 227s size 27
+  it1300 248s size 27
+  it1400 283s size 27
+  it1500 332s size 27

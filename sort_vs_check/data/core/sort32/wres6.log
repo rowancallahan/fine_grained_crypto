@@ -1,0 +1,7 @@
+start 26
+  it100 25s size 26
+  it200 37s size 26
+  it300 55s size 26
+  it400 68s size 26
+  it500 92s size 26
+  it600 119s size 26
