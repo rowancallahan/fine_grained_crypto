@@ -133,3 +133,10 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Two-key lead: toy (a,b,z; readers b⊕z, a⊕b⊕z; outputs a∧b, a∨b, z) has N=4, kill=4. "Mask cancellation costs two" is false for the bare function: unmasking to a literal is free in class count. Sorter structure must be used.
 - Amortised potential Ψ = N − 2·(masked pairs). Needs: (P1) unmasked tie kills ≥ 6; (P2) ties do not create masked pairs unpaid; (P3) width-2 base N ≥ 8+2M. Fully masked pair then needs only kill ≥ 4, which is proved by hand.
 - My caveat: in all optimal width-3 data AND/OR are read directly, so M=0 there and the 134 hard families fall under P1. P1 still contains the hard part.
+
+### Update 12 — amortised potential withdrawn; atom restated as DegSix
+- Two-key lead retracted Ψ = N − 2M (sign error: masked pair would need kill ≥ 8, not 4). P1–P3 void.
+- Machine lead data: M = 0 in all 1915 width-3 and 73 width-2 circuits; no weight on partial masks gives a usable potential; ties can raise the XOR-reader count of other pairs.
+- Atom, syntactic form **DegSix**: every cone-minimal sorter circuit (width ≥ 3, distinct gate classes) has a pair j and value c such that ≥ 6 gates have, after the tie, a constant input or two equal/complementary inputs. With Lemma D (kill ≥ that count, by acyclic merges; not in Lean) this gives `one_lemma` for such circuits. Bridge from families to such circuits not formalised.
+- Seed adversary search timed out at r = 17, 18: no information.
+- Pattern: every attempt to charge per pair type fails; the count that works is purely "gates whose inputs collapse". Open: why a sorter forces six such gates.
