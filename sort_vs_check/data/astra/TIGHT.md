@@ -75,3 +75,7 @@ The direct-output count also works for a subset D. At low width m ≥ 3, with th
 `patternWinner_full_lower` gives L+2m unconditionally for the residual family. Below this threshold a leading OR representation exists. For any nonleading chain parent, `maxLowResidual_chain_varies` gives two inputs with leading output false on which the parent changes. The OR partner is fixed on both inputs, so its class survives filtering. The same argument applies after every XOR absorption because the chain still excludes index zero. The extra collision therefore persists through the full nonleading count.
 
 `twoTopZeroW_six` gives N(twoTopZeroW S i j) ≥ 6m for m ≥ 2 and every pair of distinct top positions. This implies B+2 for B ≤ 6m−2. It does not settle O2 for larger B.
+
+**Numerical bound correction.** The earlier 6m estimate is weaker than a direct consequence of existing results. For m ≥ 2, sortFamBound_succ lifts the two-key 4m bound to 6m for three keys. Applying muxResidualLower_one gives 6m+1 for the double-zero residual, formalized in `twoTopZeroW_six_add_one`. Thus B+2 holds for B ≤ 6m−1.
+
+The additional content of the winner argument is now explicit in `patternWinner_full_loss`. There exists a winner pattern d whose actual restriction loses at least 2m classes, independently of any two-key lower bound. In the B+1 case, `muxResidual_tight_pattern` gives a restricted count n with 4m ≤ n ≤ B+1−2m. When B = 6m, only 4m and 4m+1 remain. This concerns a selected full winner pattern, whereas the last-top-one restriction alone leaves all low bits free.
