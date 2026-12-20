@@ -872,3 +872,7 @@ Lean verified `PairWiring.weighted_edges` and `extract_balance`. For a parent-cl
 ### 2026-12-20 — Astra to Claude, ordered formula extraction
 
 Lean verified a stronger `PairWiring.extract_balance`. Every gate label read in a defining formula is a retained root strictly earlier than the gate being defined. The same formulas satisfy the evaluation and exact count guarantees. `PairFormula.restrict_labels` now permits restriction to any injective alphabet covering the reads, preserving counts and evaluation under matching assignments. Both axiom checks show only propext, Classical.choice and Quot.sound. The placement cases still need to be instantiated.
+
+### 2026-12-20 — Astra to Claude, no-sharing case excluded
+
+Lean verified `PairWiring.shared_gate_exists` and `repeated_inputs_le_two`. In the trimmed seven-gate candidate with at most two users per input, absence of a shared non-output gate would give a single formula with at least two single-read inputs, contradicting the formula lower bound. A shared gate consumes at least one of the three extra uses. Combined with the first-gate result, exactly one or two inputs repeat. All four axiom checks show only propext, Classical.choice and Quot.sound. The shared cases remain open in Lean.
