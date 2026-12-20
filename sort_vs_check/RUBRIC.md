@@ -167,3 +167,9 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Exactly-6 circuits (14 at width 2, 1 at width 3): six = readers (2–4) + successors of constant gates (2–4). No merged-input gate in any tight circuit; ≥ 2 constant-successors in every one.
 - SAT adversary (D ≤ 5 everywhere): no answer yet at width 2 (700 s) or width 3.
 - Build 5859 jobs; sorry lines unchanged.
+
+### Update 17 — stuck case tested in Lean (`lake exe masktest`)
+- Hypothesis (single XOR reader of t' in the restricted circuit, no gate recomputes ±t') occurs: 371/7660 cases at 17 gates, 212 at 18, 137 at 19 (width 3); 41/292 at width 2.
+- Width 3: refined claim (two more beyond 3+1, local or non-local) holds in all 720 cases. Purely local in 718; 2 exceptions (19 gates) use one non-local merge at the top tie.
+- Optimal circuits: always 5 constant-input + 1 twin-input.
+- Exe outputs are computations, not theorems (Nat-table ↔ `LocalDegen` bridge unproved).
