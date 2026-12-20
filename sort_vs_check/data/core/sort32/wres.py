@@ -3,10 +3,10 @@ Circuit: inputs 0..5 (var = level*3+key, level 0 = top), gates (a,b,tt4) with tt
 A window W (connected gate set, <= K gates, <= L leaves) is replaced by a minimum exact circuit for its externally
 used nodes, as functions of its leaves, required only on the leaf patterns that occur. usage: wres.py seed T [start.json]"""
 import sys, json, random, time, itertools
-from pysat.solvers import Cadical153
+from pysat.solvers import Cadical153, Glucose4
 from pysat.formula import IDPool
 from pysat.card import CardEnc
-M=6; ROWS=64; BUDGET=30000; ODC=0.5
+M=6; ROWS=64; BUDGET=30000; ODC=0.3; REL=0.5
 def sort_outs():
     outs=[]
     for l in range(2):
@@ -30,9 +30,11 @@ def evalc(gates):
     return v
 def check(c):
     gates,outs=c; v=evalc(gates); return all(v[o]==t for o,t in zip(outs,OUTS))
-def exact(nl, pats, req, maxg, tl):
+def exact(nl, pats, req, maxg, tl, forb=None):
     """min-gate exact circuit on nl leaves; pats = list of leaf tuples; req[j][p] = required value. returns (gates,outmap) or None"""
+    NE=len(req); req0=req
     for G in range(0,maxg+1):
+        req=req0
         P=IDPool(); V=lambda *x:P.id(x); cl=[]
         val=lambda p,x: V('v',p,x)
         for p,pt in enumerate(pats):
@@ -50,19 +52,28 @@ def exact(nl, pats, req, maxg, tl):
                             cl.append([-s,-A,-B,-f,val(p,x)]); cl.append([-s,-A,-B,f,-val(p,x)])
         else:
             nodes=nl+G
+            if forb is not None:
+                for j in range(len(req)):
+                    o=[V('o',j,x) for x in range(nodes)]; cl+=CardEnc.equals(o,1,vpool=P).clauses
+                    for x in range(nodes):
+                        for p in range(len(pats)):
+                            y=V('y',j,p); cl.append([-o[x],-y,val(p,x)]); cl.append([-o[x],y,-val(p,x)])
+                for p,fs in enumerate(forb):
+                    for tup in fs: cl.append([(-V('y',j,p) if b else V('y',j,p)) for j,b in enumerate(tup)])
+                req=[]
             for j,rq in enumerate(req):
                 o=[V('o',j,x) for x in range(nodes)]; cl+=CardEnc.equals(o,1,vpool=P).clauses
                 for x in range(nodes):
                     for p in range(len(pats)):
                         if rq[p] is not None: cl.append([-o[x], val(p,x) if rq[p] else -val(p,x)])
-            S=Cadical153(bootstrap_with=cl); S.conf_budget(BUDGET); ok=S.solve_limited()
+            S=Glucose4(bootstrap_with=cl); S.conf_budget(BUDGET); ok=S.solve_limited()
             if ok is None: S.delete(); return None
             if ok:
                 m=set(l for l in S.get_model() if l>0); gates=[]
                 for g in range(G):
                     x=nl+g; ab=[(a,b) for b in range(x) for a in range(b) if V('s',x,a,b) in m][0]
                     gates.append((ab[0],ab[1],[int(V('f',x,k) in m) for k in range(4)]))
-                om=[[x for x in range(nodes) if V('o',j,x) in m][0] for j in range(len(req))]
+                om=[[x for x in range(nodes) if V('o',j,x) in m][0] for j in range(NE)]
                 S.delete(); return gates,om
             S.delete()
     return None
@@ -102,8 +113,28 @@ def step(c, rnd, K, L, allow_equal):
         for j,x in enumerate(ext):
             if (care[j]>>r)&1: cur[j]=(v[x]>>r)&1
     P=list(pats); req=[[pats[p][j] for p in P] for j in range(len(ext))]
+    forb=None
+    if rnd.random()<REL and len(ext)<=5:
+        F=(1<<ROWS)-1; Wset=W; allowed={}
+        for tup in itertools.product((0,1),repeat=len(ext)):
+            vv=list(v)
+            for j,x in enumerate(ext): vv[x]=F if tup[j] else 0
+            for g,(a,b,tt) in enumerate(gates):
+                y=M+g
+                if y in Wset: continue
+                p_,q_=vv[a],vv[b]; t=0
+                for va in (0,1):
+                    for vb in (0,1):
+                        if tt[2*va+vb]: t|=(p_ if va else ~p_)&(q_ if vb else ~q_)
+                vv[y]=t&F
+            bad=0
+            for o,tv in zip(outs,OUTS): bad|=vv[o]^tv
+            allowed[tup]=~bad&F
+        rowsof={}
+        for r in range(ROWS): rowsof.setdefault(tuple((v[y]>>r)&1 for y in leaves),[]).append(r)
+        forb=[[tup for tup,okm in allowed.items() if any(not (okm>>r)&1 for r in rowsof[p])] for p in P]
     tgt=len(W)-(0 if allow_equal else 1)
-    res=exact(len(leaves),P,req,tgt,30)
+    res=exact(len(leaves),P,req,tgt,30,forb)
     if res is None: return c,False
     ng,om=res
     # rebuild: new node ids; topological order by DFS
