@@ -1301,6 +1301,26 @@ theorem lastTop_forced_wire_varies {w : ℕ} (hw : 2 ≤ w+1)
   change norm (precomp e (norm v)) = norm (precomp e (norm g))
   rw [norm_cmp_norm,norm_cmp_norm,eq,he]
 
+/-- A value forced by one maximum bit cannot represent another maximum
+bit, even if the other bit was computed earlier. -/
+theorem maxLowResidual_forced_outside {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3) (j : Fin (w+1))
+    {u : BF (3 * (w+2))} (ne : norm u ≠ norm (maxLowResidual F k j))
+    {d a : Bool} (forced : ∀ z, maxLowResidual F k j z = d → u z = a) :
+    ∀ i, norm u ≠ norm (maxLowResidual F k i) := by
+  intro i eq
+  by_cases hij : i = j
+  · exact ne (hij ▸ eq)
+  let x := fun c : Bool => patternWinner k (fun r => if r = j then d else c) (fun _ => false)
+  have low (c) (r) : maxLowResidual F k r (x c) = if r = j then d else c := by
+    have h := congrFun (maxLowResidual_one_literal hF k r) (x c)
+    simp only [precomp,upd_eq_self (show x c (pos k 0) = true by simp [x,patternWinner])] at h
+    exact h.trans (by simp [x,patternWinner])
+  have fixed (c) := forced (x c) (by simp [low])
+  have clash := (fixed false).trans (fixed true).symm
+  rcases norm_eq_cases eq with h | h <;> simp [h,low,hij] at clash
+
 /-- Both one-parent failures must occur on the nonforcing half of
 the top-one slice for a signed AND decoder. -/
 theorem lastTop_and_parent_patterns {w : ℕ} (hw : 2 ≤ w+1)
@@ -1470,6 +1490,47 @@ theorem patternWinner_ordered_masked_two_parity {w : ℕ} (hw : 2 ≤ w+1)
       (.inr ⟨rfl,pair⟩) gates)
   exact Or.inr ⟨g,hg,ng,dg,th,j,hj,b,lit,parity,direct,fun _ ha na oa _ hv nv ov c gate =>
     pair (lastTop_two_parity_pair hw hF k j th lit ha na oa hv nv ov c gate)⟩
+
+theorem patternWinner_ordered_masked_decoder {w : ℕ} (hw : 2 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1))) (rank : Fin (w+1) → ℕ)
+    (hW : ∀ i, IsWire T (maxLowResidual F k i))
+    (hm : Mask.Masked (pos k 0) false T)
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
+      ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
+        (∃ x, op x false ≠ op x true) ∧ ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
+    (∃ d, N (T.image (precomp (patternWinner k d))) + (w+1) + D.card + 1 ≤ N T) ∨
+      ∃ g ∈ T, ¬Triv g ∧ ¬IndepOf (pos k 0) g ∧
+        (∀ l, Mask.Thru (pos k 0) g (maxLowResidual F k l)) ∧
+        ∃ j ∈ D, ∃ b, (precomp (upd (pos k 0) true) g = fun z => xor b (z (pos k j.succ))) ∧
+          (∀ z, g z = xor (!b) (xor (z (pos k 0)) (z (pos k j.succ)))) ∧
+          ∃ u ∈ T, ∃ v ∈ T, ¬Triv u ∧ ¬Triv v ∧
+            ((∃ c : Bool, ∀ z, maxLowResidual F k j z = xor c (xor (u z) (v z))) ∨
+             ((∀ i, norm u ≠ norm (maxLowResidual F k i)) ∧
+              (∀ i, norm v ≠ norm (maxLowResidual F k i)) ∧
+              ∃ d a c : Bool, (∀ z, maxLowResidual F k j z = d ↔ u z = a ∧ v z = c) ∧
+                (∃ z, z (pos k 0) = true ∧ z (pos k j.succ) = !d ∧ u z = a ∧ v z = !c) ∧
+                (∃ z, z (pos k 0) = true ∧ z (pos k j.succ) = !d ∧ u z = !a ∧ v z = c))) := by
+  rcases patternWinner_ordered_masked_selected_xor hw hF k D rank hW hm gates with
+    loss | ⟨g,hg,ng,dg,th,j,hj,b,lit,parity⟩
+  · exact Or.inl loss
+  by_cases pair : WinnerPair F k T
+  · exact Or.inl (patternWinner_ordered_essential_extra_pair hF k D rank hW 1
+      (.inr ⟨rfl,pair⟩) gates)
+  obtain ⟨u,hu,v,hv,nu,nv,ou,ov,op,hl,hr,gate⟩ := gates j hj
+  refine Or.inr ⟨g,hg,ng,dg,th,j,hj,b,lit,parity,u,hu,v,hv,nu,nv,?_⟩
+  rcases binary_essential_cases op hl hr with ⟨c,hc⟩ | ⟨d,a,c,hc⟩
+  · exact Or.inl ⟨c,fun z => (gate z).trans (hc _ _)⟩
+  have dec (z) : maxLowResidual F k j z = d ↔ u z = a ∧ v z = c := by rw [gate,hc]
+  have left := maxLowResidual_forced_outside hF k j (ou j hj le_rfl)
+    (d := d) (a := a) (fun z h => ((dec z).mp h).1)
+  have right := maxLowResidual_forced_outside hF k j (ov j hj le_rfl)
+    (d := d) (a := c) (fun z h => ((dec z).mp h).2)
+  exact Or.inr ⟨left,right,d,a,c,dec,lastTop_and_parent_patterns hw hF k j pair hg ng th lit
+    hu nu left hv nv right d a c dec⟩
 
 theorem patternWinner_ordered_masked_selected {w : ℕ} (hw : 2 ≤ w+1)
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
