@@ -195,17 +195,18 @@ theorem ExactMaskP.dup_collision_budget (h : ExactMaskP w S) (hF : IsSort F)
   change (dupDeaths S).card + U.card ≤ 4 + V.card
   omega
 
-/-- Children of parents made constant by duplication cost a class each, provided
-their other inputs lie outside the selected children and leading ranks.
-The union counts children that themselves become trivial only once. -/
-theorem ExactMaskP.dup_constant_children (h : ExactMaskP w S) (hF : IsSort F)
+/-- After duplication, a surviving selected class must reduce to a unary
+function of an unselected wire or of a strictly earlier selected class.
+Ranks are assigned to normalized classes to exclude cycles up to complement. -/
+theorem ExactMaskP.dup_unary_chains (h : ExactMaskP w S) (hF : IsSort F)
     (hS : SL S) (hW : ∀ p, IsWire S (fun z => F z p))
     (C : Finset (BF (3 * (w+2)))) (sub : C ⊆ S)
     (fresh : ∀ u ∈ C, ¬Triv u ∧ ∀ i : Fin 3, norm u ≠ norm (isoPsi F (.inl i)))
-    (gate : ∀ u ∈ C, ∃ g v, IsWire S g ∧ IsWire S v ∧
-      (∃ b, precomp (dupLead 3 w) g = fun _ => b) ∧
-      norm v ∉ C.image norm ∧ (∀ i : Fin 3, norm v ≠ norm (isoPsi F (.inl i))) ∧
-      ∃ op : Bool → Bool → Bool, u = fun z => op (g z) (v z)) :
+    (rank : BF (3 * (w+2)) → ℕ)
+    (step : ∀ u ∈ C, ¬Triv (precomp (dupLead 3 w) u) →
+      ∃ v, IsWire S v ∧ (∀ i : Fin 3, norm v ≠ norm (isoPsi F (.inl i))) ∧
+        (norm v ∈ C.image norm → rank (norm v) < rank (norm u)) ∧
+        ∃ φ : Bool → Bool, precomp (dupLead 3 w) u = fun z => φ (precomp (dupLead 3 w) v z)) :
     (dupDeaths S ∪ C.image norm).card ≤ 4 := by
   let e := dupLead 3 w
   let K := Finset.univ.image (fun i : Fin 3 => norm (isoPsi F (.inl i)))
@@ -218,23 +219,27 @@ theorem ExactMaskP.dup_constant_children (h : ExactMaskP w S) (hF : IsSort F)
     exact hn i hi.symm
   have child (f) (hf : norm f ∈ C.image norm) (nt : ¬Triv (precomp e f)) :
       ∃ v ∈ S, ¬Triv v ∧ norm v ∉ L ∧ norm (precomp e v) = norm (precomp e f) := by
-    obtain ⟨u,hu,he⟩ := Finset.mem_image.mp hf
-    obtain ⟨g,v,_,hv,⟨b,hb⟩,out,hn,op,rfl⟩ := gate u hu
-    have eq := cmp_congr e he
-    have ev : precomp e (fun z => op (g z) (v z)) = fun z => op b (precomp e v z) := by
-      funext z
-      exact congrArg (fun a => op a (v (e z))) (congrFun hb z)
-    rw [ev] at eq
-    rcases comp_bool (op b) (precomp e v) with ⟨c,t⟩ | t
-    · exact (nt ((triv_congr eq).mp (Or.inl ⟨c,t⟩))).elim
-    have ve := t.symm.trans eq
-    have nv : ¬Triv (precomp e v) := fun a => nt ((triv_congr ve).mp a)
-    have orig : ¬Triv v := fun a => nv (triv_cmp e (dupLead_atom 3 w) a)
-    refine ⟨v,hv.resolve_left (fun a => orig (atom_triv a)),orig,?_,ve⟩
-    intro mem
-    rcases Finset.mem_union.mp mem with d | c
-    · exact (Finset.mem_union.mp d).elim (fun a => nv (dead v a)) (outside v hn)
-    exact out c
+    induction r : rank (norm f) using Nat.strong_induction_on generalizing f with
+    | ind a ih =>
+      obtain ⟨u,hu,he⟩ := Finset.mem_image.mp hf
+      have eq := cmp_congr e he
+      obtain ⟨v,hv,hn,prior,φ,ev⟩ := step u hu (fun t => nt ((triv_congr eq).mp t))
+      rw [ev] at eq
+      rcases comp_bool φ (precomp e v) with ⟨c,t⟩ | t
+      · exact (nt ((triv_congr eq).mp (Or.inl ⟨c,t⟩))).elim
+      have ve := t.symm.trans eq
+      have nv : ¬Triv (precomp e v) := fun a => nt ((triv_congr ve).mp a)
+      have orig : ¬Triv v := fun a => nv (triv_cmp e (dupLead_atom 3 w) a)
+      by_cases inside : norm v ∈ C.image norm
+      · have lt := prior inside
+        rw [he,r] at lt
+        obtain ⟨w',hw,tw,ow,ew⟩ := ih _ lt v inside nv rfl
+        exact ⟨w',hw,tw,ow,ew.trans ve⟩
+      refine ⟨v,hv.resolve_left (fun a => orig (atom_triv a)),orig,?_,ve⟩
+      intro mem
+      rcases Finset.mem_union.mp mem with d | c
+      · exact (Finset.mem_union.mp d).elim (fun a => nv (dead v a)) (outside v hn)
+      exact inside c
   have loss : N (S.image (precomp e)) + L.card ≤ N S := by
     apply drop_set e (dupLead_atom 3 w)
     · intro k hk
@@ -270,5 +275,52 @@ theorem ExactMaskP.dup_constant_children (h : ExactMaskP w S) (hF : IsSort F)
   have ceil : N S ≤ N (S.image (precomp e)) + 7 := h.dupLead_loss hF hS hW
   unfold L at loss
   omega
+
+/-- Binary gates can be counted along a chain when one input becomes
+constant or the two inputs coincide up to complement after duplication. -/
+theorem ExactMaskP.dup_gate_chains (h : ExactMaskP w S) (hF : IsSort F)
+    (hS : SL S) (hW : ∀ p, IsWire S (fun z => F z p))
+    (C : Finset (BF (3 * (w+2)))) (sub : C ⊆ S)
+    (fresh : ∀ u ∈ C, ¬Triv u ∧ ∀ i : Fin 3, norm u ≠ norm (isoPsi F (.inl i)))
+    (rank : BF (3 * (w+2)) → ℕ)
+    (gate : ∀ u ∈ C, ∃ g v, IsWire S g ∧ IsWire S v ∧
+      ((∃ b, precomp (dupLead 3 w) g = fun _ => b) ∨
+        norm (precomp (dupLead 3 w) g) = norm (precomp (dupLead 3 w) v)) ∧
+      (norm v ∈ C.image norm → rank (norm v) < rank (norm u)) ∧
+      (∀ i : Fin 3, norm v ≠ norm (isoPsi F (.inl i))) ∧
+      ∃ op : Bool → Bool → Bool, u = fun z => op (g z) (v z)) :
+    (dupDeaths S ∪ C.image norm).card ≤ 4 := by
+  apply h.dup_unary_chains hF hS hW C sub fresh rank
+  intro u hu _
+  obtain ⟨g,v,_,hv,hg,prior,hn,op,rfl⟩ := gate u hu
+  obtain ⟨φ,hφ⟩ : ∃ φ : Bool → Bool, precomp (dupLead 3 w) g =
+      fun z => φ (precomp (dupLead 3 w) v z) := by
+    rcases hg with ⟨b,hb⟩ | eq
+    · exact ⟨fun _ => b,hb⟩
+    rcases norm_eq_cases eq with t | t
+    · exact ⟨id,t⟩
+    · exact ⟨Bool.not,t⟩
+  refine ⟨v,hv,hn,prior,fun a => op (φ a) a,?_⟩
+  funext z
+  exact congrArg (fun a => op a (v (dupLead 3 w z))) (congrFun hφ z)
+
+/-- Children of parents made constant by duplication cost a class each, provided
+their other inputs lie outside the selected children and leading ranks.
+The union counts children that themselves become trivial only once. -/
+theorem ExactMaskP.dup_constant_children (h : ExactMaskP w S) (hF : IsSort F)
+    (hS : SL S) (hW : ∀ p, IsWire S (fun z => F z p))
+    (C : Finset (BF (3 * (w+2)))) (sub : C ⊆ S)
+    (fresh : ∀ u ∈ C, ¬Triv u ∧ ∀ i : Fin 3, norm u ≠ norm (isoPsi F (.inl i)))
+    (gate : ∀ u ∈ C, ∃ g v, IsWire S g ∧ IsWire S v ∧
+      (∃ b, precomp (dupLead 3 w) g = fun _ => b) ∧
+      norm v ∉ C.image norm ∧ (∀ i : Fin 3, norm v ≠ norm (isoPsi F (.inl i))) ∧
+      ∃ op : Bool → Bool → Bool, u = fun z => op (g z) (v z)) :
+    (dupDeaths S ∪ C.image norm).card ≤ 4 := by
+  apply h.dup_unary_chains hF hS hW C sub fresh (fun _ => 0)
+  intro u hu _
+  obtain ⟨g,v,_,hv,⟨b,hb⟩,out,hn,op,rfl⟩ := gate u hu
+  refine ⟨v,hv,hn,fun mem => (out mem).elim,op b,?_⟩
+  funext z
+  exact congrArg (fun a => op a (v (dupLead 3 w z))) (congrFun hb z)
 
 end SortVsCheck
