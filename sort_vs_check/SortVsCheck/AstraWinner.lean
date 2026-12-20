@@ -1128,4 +1128,95 @@ theorem patternWinner_chain_overlap_lower {w L : ℕ} (hL : SortFamBound 2 (w+1)
   exact ⟨a,ha,b,hb,na,nb,fun j hj => (both j hj).1,fun j hj => (both j hj).2,
     oa,ob,op,hl,hr,gate⟩
 
+/-- Move each shared parity witness into the chain family.
+The remaining ordered gates need no separation assumption. -/
+theorem patternWinner_chain_absorb_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (D : Finset (Fin (w+1))) (rank : Fin (w+1) → ℕ)
+    (hT : SL T) (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p))
+    (P : Finset (Fin (w+1))) (depth : Fin (w+1) → ℕ)
+    (u : Fin (w+1) → BF (3 * (w+2))) (c : Fin (w+1) → Bool)
+    (hu : ∀ i ∈ P, IsWire T (u i))
+    (v : Fin (w+1) → BF (3 * (w+2)))
+    (link : ∀ i ∈ P, (∃ p, v i = fun z => z p) ∨
+      ∃ j ∈ P, depth j < depth i ∧ v i = u j)
+    (g : ∀ i ∈ P, ∀ z, u i z = xor (xor (c i) (maxLowResidual F k i z)) (v i z))
+    (dis : Disjoint D P)
+    (gates : ∀ i ∈ D, ∃ a ∈ T, ∃ b ∈ T, ¬Triv a ∧ ¬Triv b ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm a ≠ norm (maxLowResidual F k j)) ∧
+      (∀ j ∈ D, rank i ≤ rank j → norm b ≠ norm (maxLowResidual F k j)) ∧
+      ∃ op : Bool → Bool → Bool, (∃ y, op false y ≠ op true y) ∧
+        (∃ x, op x false ≠ op x true) ∧
+        ∀ z, maxLowResidual F k i z = op (a z) (b z)) :
+    L + (w+1) + D.card + P.card ≤ N T := by
+  revert P depth u c hu v link g dis gates
+  induction D using Finset.strongInductionOn with
+  | _ D ih =>
+    intro P depth u c hu v link g dis gates
+    by_cases extend : ∃ i ∈ D, ∃ j ∈ P, ∃ b ∈ T, ∃ t : Bool, ∀ z,
+        b z = xor (xor t (maxLowResidual F k i z)) (u j z)
+    · obtain ⟨i,hi,j,hj,b,hb,t,eq⟩ := extend
+      have out : i ∉ P := Finset.disjoint_left.mp dis hi
+      let next := Function.update depth i (depth j + 1)
+      let U := Function.update u i b
+      let C := Function.update c i t
+      let V := Function.update v i (u j)
+      have old (l) (hl : l ∈ P) : l ≠ i := fun e => out (e ▸ hl)
+      have wires : ∀ l ∈ insert i P, IsWire T (U l) := by
+        intro l hl
+        rcases Finset.mem_insert.mp hl with rfl | h
+        · simp [U,IsWire,hb]
+        simpa [U,old l h] using hu l h
+      have links : ∀ l ∈ insert i P, (∃ p, V l = fun z => z p) ∨
+          ∃ m ∈ insert i P, next m < next l ∧ V l = U m := by
+        intro l hl
+        rcases Finset.mem_insert.mp hl with h | h
+        · subst l
+          exact Or.inr ⟨j,Finset.mem_insert_of_mem hj,by simp [next,old j hj],by simp [V,U,old j hj]⟩
+        rcases link l h with ⟨p,hp⟩ | ⟨m,hm,lt,he⟩
+        · exact Or.inl ⟨p,by simp [V,old l h,hp]⟩
+        exact Or.inr ⟨m,Finset.mem_insert_of_mem hm,by simpa [next,old l h,old m hm] using lt,
+          by simp [V,U,old l h,old m hm,he]⟩
+      have newg : ∀ l ∈ insert i P, ∀ z,
+          U l z = xor (xor (C l) (maxLowResidual F k l z)) (V l z) := by
+        intro l hl z
+        rcases Finset.mem_insert.mp hl with h | h
+        · subst l
+          simpa [U,C,V] using eq z
+        simpa [U,C,V,old l h] using g l h z
+      have newdis : Disjoint (D.erase i) (insert i P) := by
+        apply Finset.disjoint_left.mpr
+        intro l hl h
+        obtain ⟨ne,mem⟩ := Finset.mem_erase.mp hl
+        exact Finset.disjoint_left.mp dis mem ((Finset.mem_insert.mp h).resolve_left ne)
+      have bound := ih (D.erase i) (Finset.erase_ssubset hi) (insert i P) next U C wires V links newg newdis (by
+        intro l hl
+        obtain ⟨a,ha,b',hb',na,nb,oa,ob,rest⟩ := gates l (Finset.mem_of_mem_erase hl)
+        exact ⟨a,ha,b',hb',na,nb,fun m hm => oa m (Finset.mem_of_mem_erase hm),
+          fun m hm => ob m (Finset.mem_of_mem_erase hm),rest⟩)
+      rw [Finset.card_insert_of_notMem out] at bound
+      have := Finset.card_erase_add_one hi
+      omega
+    apply patternWinner_chain_overlap_lower hL hF k D rank hT hW P depth u c hu v link g dis
+    intro i hi
+    obtain ⟨a,ha,b,hb,na,nb,oa,ob,op,hl,hr,gate⟩ := gates i hi
+    refine ⟨a,ha,b,hb,na,nb,oa,ob,op,hl,hr,?_,gate⟩
+    rintro ⟨t,ht⟩ j hj
+    have avoid (r s : BF (3 * (w+2))) (hs : s ∈ T)
+        (h : ∀ z, maxLowResidual F k i z = xor t (xor (r z) (s z))) :
+        norm r ≠ norm (u j) := by
+      intro he
+      obtain ⟨d,hd⟩ : ∃ d : Bool, ∀ z, r z = xor d (u j z) := by
+        rcases norm_eq_cases he with e | e
+        · exact ⟨false,by simp [e]⟩
+        exact ⟨true,by simp [e]⟩
+      apply extend
+      refine ⟨i,hi,j,hj,s,hs,xor t d,?_⟩
+      intro z
+      rw [h,hd]
+      cases t <;> cases d <;> cases u j z <;> cases s z <;> rfl
+    exact ⟨avoid a b hb (fun z => by rw [gate,ht]),
+      avoid b a ha (fun z => by rw [gate,ht,Bool.xor_comm (a z)])⟩
+
 end SortVsCheck
