@@ -679,4 +679,81 @@ theorem lastTop_internal_count {w : ℕ} (hw : 3 ≤ w+1)
   exact Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem norm
     (Finset.mem_image_of_mem (precomp e) mem),fun ht => nt (triv_norm.mp ht),out⟩
 
+/-- The masking reader costs a class in addition to all maximum low
+outputs on the opposite slice, regardless of their decoding paths. -/
+theorem lastTop_masked_one_loss {w : ℕ} (hw : 2 ≤ w+1)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))} (hm : Mask.Masked (pos k 0) false T)
+    (hW : ∀ l, IsWire T (maxLowResidual F k l)) :
+    N (T.image (precomp (upd (pos k 0) true))) + (w+1) + 1 ≤ N T := by
+  let t := pos k (0 : Fin (w+2))
+  let e := upd t true
+  let f := maxLowResidual F k
+  obtain ⟨g,hg,op,h,wh,ih,ge,ng,dg,th,_⟩ := hm
+  have nt (l) : ¬Triv (f l) :=
+    fun a => (maxLowResidual_zero_classes hF k).1 l (triv_cmp _ (upd_atom t false) a)
+  have mem (l) : f l ∈ T := (hW l).resolve_left (fun a => nt l (atom_triv a))
+  let K := Finset.univ.image (fun l => norm (f l))
+  have inj : Function.Injective (fun l => norm (f l)) :=
+    fun _ _ a => (maxLowResidual_zero_classes hF k).2 (cmp_congr (upd t false) a)
+  have outside : norm g ∉ K := by
+    intro a
+    obtain ⟨l,_,eq⟩ := Finset.mem_image.mp a
+    have : Nontrivial (Fin (w+1)) := Fin.nontrivial_iff_two_le.mpr hw
+    obtain ⟨s,hs⟩ := exists_ne l
+    obtain ⟨x,hx,ox⟩ := lastTop_mask_pattern hF k s (th _ (mem s) (nt s)) (fun _ => false) true
+    obtain ⟨y,hy,oy⟩ := lastTop_mask_pattern hF k s (th _ (mem s) (nt s)) (fun _ => false) false
+    have x0 : f l x = false := ox l hs.symm
+    have y0 : f l y = false := oy l hs.symm
+    rcases norm_eq_cases eq with he | he
+    · simp [he,hx] at x0
+    · simp [he,hy] at y0
+  have card : (insert (norm g) K).card = w+1+1 := by
+    rw [Finset.card_insert_of_notMem outside]
+    simp [K,Finset.card_image_of_injective _ inj]
+  change N (T.image (precomp e)) + (w+1) + 1 ≤ N T
+  suffices N (T.image (precomp e)) + (insert (norm g) K).card ≤ N T by omega
+  apply drop_set e (upd_atom t true)
+  · intro q hq
+    rcases Finset.mem_insert.mp hq with rfl | a
+    · exact ⟨g,hg,ng,rfl⟩
+    obtain ⟨l,_,rfl⟩ := Finset.mem_image.mp a
+    exact ⟨f l,mem l,nt l,rfl⟩
+  intro u _ hu
+  rcases Finset.mem_insert.mp hu with eq | a
+  · have ue := cmp_congr e eq
+    rcases Mask.kill_g true wh ih ge with tr | ⟨v,hv,nv,iv,ve⟩
+    · exact Or.inl ((triv_congr ue).mpr tr)
+    refine Or.inr ⟨v,hv,nv,?_,ve.trans ue.symm⟩
+    intro bad
+    rcases Finset.mem_insert.mp bad with vg | vk
+    · exact dg (Mask.indepOf_congr vg iv)
+    obtain ⟨l,_,vf⟩ := Finset.mem_image.mp vk
+    exact maxLow_depends hF k l (Mask.indepOf_congr vf.symm iv)
+  obtain ⟨l,_,eq⟩ := Finset.mem_image.mp a
+  refine Or.inl ((triv_congr (cmp_congr e eq)).mp ?_)
+  rw [show precomp e (f l) = _ from maxLowResidual_one_literal hF k l]
+  exact atom_triv (.inr ⟨pos k l.succ,rfl⟩)
+
+/-- The opposite slice of the tight residual has at most B minus the
+low width many classes. No direct gate assumption is needed. -/
+theorem muxResidual_tight_one_bound {w B : ℕ} (hw : 2 ≤ w+1) (hB : SortFamBound 3 (w+1) B)
+    {S : Finset (BF (3 * (w+2)))} {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (hS : SL S)
+    (hW : ∀ p, IsWire S (fun z => F z p))
+    {i j k : Fin 3} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
+    (hN : N (twoTopZeroW S i j) = B + 1) :
+    N ((twoTopZeroW S i j).image (precomp (upd (pos k 0) true))) + (w+1) ≤ B := by
+  have hm := (muxResidual_tight hB hF hS hW hij hik hjk hN).2.2.2
+  have wires (l) : IsWire (twoTopZeroW S i j) (maxLowResidual F k l) := by
+    have ht : twoTopZeroW S i j = S.image (precomp (zero ({k} : Finset (Fin 3)))) := by
+      have hR := univ_erase_pair i j k hjk hij hik
+      have hz : ({j,k} : Finset (Fin 3)).erase j = {k} := by ext a; simp [hjk]
+      rw [← hz, ← image_zero_upd, zero_pair_eq S hR]
+      rfl
+    rw [ht]
+    exact isWire_cmp _ (zero_atom {k}) (hW (pos 2 l.succ))
+  exact Nat.le_of_succ_le_succ ((lastTop_masked_one_loss hw hF k hm wires).trans hN.le)
+
 end SortVsCheck
