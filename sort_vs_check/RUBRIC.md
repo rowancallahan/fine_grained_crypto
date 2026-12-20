@@ -153,3 +153,10 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Top pair: kill ≥ 3 + |R'| (R' = readers of the second top variable). Done if |R'| ≥ 3; 5 if a reader is AND-type (distinctness caveat); stuck at 4 when the single reader is XOR-type.
 - First unprovable sub-claim **MaskedTopReader**: single XOR reader r = t' ⊕ h ⇒ two further gates degenerate under the tie. Missing: two distinct "h meets h" gates rather than one shared.
 - Adversary for top-six (annealing + SAT neighbourhood search, m = 3, 4): ~5000 neighbourhoods UNSAT, 0 counterexamples; exact solves UNKNOWN. Heuristic evidence only.
+
+### Update 15 — shear class leaks; refined MaskedTopReader
+- Reduction: if any gate recomputes ±t' (unmasks to the literal), its consumers are degenerate (`degen_of_lit_input` counts functional readers); with two consumers the count is 6. So the stuck case is: single XOR reader r = t' ⊕ h AND no gate computes ±t'.
+- Shear class (way a) fails: after u := c the residual is the low sorter only on {h = c}; h need not have a short certificate (e.g. parity), so no bounded restriction recovers a sorter. Closure fails.
+- Two-branch count: every low output is forced to combine r with h-information (a "meeting"), but nothing forces the meeting gate to be locally degenerate; it may merge non-locally or not die.
+- Atom now: in the stuck case, two meetings are local (twin or constant input) or non-local merges. Unchecked on data whether the hypothesis even occurs in small sorters.
+- Recurring obstruction, third appearance: an arbitrary mask function h with no structure (three-key O2, masks-meet, shear closure).
