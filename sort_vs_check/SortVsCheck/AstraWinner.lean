@@ -550,6 +550,73 @@ theorem inversion_mixed_example (w : ℕ) :
     rw [sort2_of_le hz.le]
     simp [zv,z,pos_eq_iff]
 
+/-- Put key k first, independent of the values. -/
+def keyFirst {m : ℕ} (k : Fin 2) (z : Fin (2*m) → Bool) : Fin (2*m) → Bool :=
+  ofKeys fun a => key z (Equiv.swap 0 k a)
+
+theorem sort2_keyFirst {m : ℕ} {i k : Fin 2} (ne : i ≠ k)
+    {z : Fin (2*m) → Bool} (le : val (key z k) ≤ val (key z i)) :
+    sort2 m z = keyFirst k z := by
+  funext p
+  obtain ⟨a,j,rfl⟩ := pos_surjective p
+  fin_cases i <;> fin_cases k <;> simp at ne
+  · rcases le.eq_or_lt with e | lt
+    · rw [sort2_of_le e.ge]
+      have h := val_injective e
+      fin_cases a <;> simp [keyFirst,← show ∀ t, z (pos 0 t) = z (pos 1 t) from fun t => congrFun h.symm t,key]
+    · simpa [keyFirst,key] using sort2_of_gt lt a j
+  · rw [sort2_of_le le]
+    simp [keyFirst,key]
+
+/-- On inversions the output contribution uniquely fixes the input contribution
+once the common value b is specified. -/
+theorem inversion_mixed_iff {w : ℕ} {i k : Fin 2} (ne : i ≠ k)
+    {a v : PV (2*(w+2))} (ha : a ∈ baseSp _) (hv : v ∈ baseSp _) (b : ZMod 2) :
+    (∀ z, val (key z k) < val (key z i) → a z + v (sort2 (w+2) z) = b) ↔
+    ∀ z, a z + v (keyFirst k z) = b := by
+  have hm := map_baseSp (keyFirst (m := w+2) k) (by
+    intro p
+    obtain ⟨r,j,rfl⟩ := pos_surjective p
+    exact Or.inr ⟨pos (Equiv.swap 0 k r) j, by funext z; simp [keyFirst,key]⟩) (by
+    intro p
+    obtain ⟨r,j,rfl⟩ := pos_surjective p
+    exact ⟨pos (Equiv.swap 0 k r) j, by intro z; simp [keyFirst,key]⟩)
+  have h : Lψ (keyFirst k) v ∈ baseSp (2*(w+2)) := hm ▸ Submodule.mem_map_of_mem hv
+  constructor
+  · intro hc
+    apply inversion_affine_constant ne ((baseSp _).add_mem ha h)
+    intro z l
+    change a z + v (keyFirst k z) = b
+    simpa only [sort2_keyFirst ne l.le] using hc z l
+  · intro hc z l
+    rw [sort2_keyFirst ne l.le]
+    exact hc z
+
+theorem twoKey_parent_mixed {w : ℕ} {S : Finset (BF (2*(w+3)))}
+    (hW : ∀ p, IsWire S (fun z => sort2 (w+3) z p))
+    {i k : Fin 2} (ne : i ≠ k) {g h : BF (2*(w+3))}
+    (th : ∀ f ∈ S.image (precomp (upd (pos i 0) false)), ¬Triv f → Mask.Thru (pos k 0) g f)
+    {op : Bool → Bool → Bool} (gate : g = fun x => op (x (pos k 0)) (h x))
+    (pass : op false = id ∨ op false = not) (fixed : op true false = op true true)
+    {a v : PV (2*(w+2))} (ha : a ∈ baseSp _) (hv : v ∈ baseSp _)
+    (mixed : ∀ z, zv (precomp (emb0 (w+2)) h) z = a z + v (sort2 (w+2) z)) :
+    ∃ b : ZMod 2, (∀ z, zv (precomp (emb0 (w+2)) h) z =
+      b + (v (sort2 (w+2) z) - v (keyFirst k z))) ∧
+      ∀ z, val (key z k) ≤ val (key z i) → zv (precomp (emb0 (w+2)) h) z = b := by
+  obtain ⟨c,hc⟩ := twoKey_gate_parent hW ne th gate pass fixed
+  let b : ZMod 2 := if c then 1 else 0
+  have eq := (inversion_mixed_iff ne ha hv b).mp (by
+    intro z l
+    rw [← mixed]
+    simp only [zv,precomp,hc z l,b])
+  refine ⟨b,?_,?_⟩
+  · intro z
+    rw [mixed,← eq z]
+    abel
+  · intro z l
+    rw [mixed,sort2_keyFirst ne l]
+    exact eq z
+
 /-- Both keys may share any prefix leaving at least two bits. -/
 def TwoKeyExactTree : (m : ℕ) → Finset (BF (2*m)) → Prop
   | 0, _ => False
