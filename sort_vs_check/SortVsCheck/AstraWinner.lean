@@ -1237,17 +1237,25 @@ theorem patternWinner_chain_absorb_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) 
     exact ⟨avoid a b hb (fun z => by rw [gate,ht]),
       avoid b a ha (fun z => by rw [gate,ht,Bool.xor_comm (a z)])⟩
 
-/-- All nonleading low outputs are covered, without gate assumptions. -/
-theorem patternWinner_nonleading_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+/-- Exceptional leading output represented by a signed OR with
+a different wire class. -/
+def LeadingOr {w : ℕ}
+    (F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool) (k : Fin 3)
+    (T : Finset (BF (3 * (w+2)))) : Prop :=
+  ∃ y ∈ T, ¬Triv y ∧ norm y ≠ norm (maxLowResidual F k 0) ∧
+    ∃ b : Bool, ∀ z, maxLowResidual F k 0 z =
+      (z (pos k (Fin.succ (0 : Fin (w+1)))) || xor b (y z))
+
+private theorem covered_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
     {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
     (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
     {T : Finset (BF (3 * (w+2)))}
-    (hT : SL T) (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p)) :
-    L + (w+1) + w ≤ N T := by
+    (hT : SL T) (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p))
+    (A : Finset (Fin (w+1))) (lead : 0 ∈ A → ¬LeadingOr F k T) :
+    L + (w+1) + A.card ≤ N T := by
   let f := maxLowResidual F k
   let lit := fun i => ∃ (p : Fin (3 * (w+2))) (u : BF (3 * (w+2))) (c : Bool),
     IsWire T u ∧ ∀ z, f i z = xor c (xor (z p) (u z))
-  let A := (Finset.univ : Finset (Fin (w+1))).erase 0
   let P := A.filter lit
   let D := A \ P
   have mem (i) (hi : i ∈ P) : lit i := (Finset.mem_filter.mp hi).2
@@ -1257,7 +1265,6 @@ theorem patternWinner_nonleading_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
       (da : norm a ≠ norm (f i)) (db : norm b ≠ norm (f i))
       (op : Bool → Bool → Bool) (gate : ∀ z, f i z = op (a z) (b z)) : ¬Triv a ∧ ¬Triv b := by
     obtain ⟨hA,hP⟩ := Finset.mem_sdiff.mp hi
-    have ne := (Finset.mem_erase.mp hA).1
     have nt : ¬Triv (f i) := fun h =>
       (maxLowResidual_zero_classes hF k).1 i (triv_cmp _ (upd_atom (pos k 0) false) h)
     have exclude (x y) (hy : IsWire T y) (dy : norm y ≠ norm (f i))
@@ -1269,8 +1276,52 @@ theorem patternWinner_nonleading_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
         exact dy ((congrArg norm eq).trans hc).symm
       let o' := fun r s => o (xor d r) s
       have hg : ∀ z, f i z = o' (z q) (y z) := fun z => by rw [h,hd]
-      obtain ⟨t,ht⟩ := maxLowResidual_literal_parity hF k i ne q y o' dy hg
-      exact hP (Finset.mem_filter.mpr ⟨hA,q,y,t,hy,fun z => (hg z).trans (ht _ _)⟩)
+      have noParity : ¬∃ t : Bool, ∀ r s, o' r s = xor t (xor r s) := by
+        rintro ⟨t,ht⟩
+        exact hP (Finset.mem_filter.mpr ⟨hA,q,y,t,hy,fun z => (hg z).trans (ht _ _)⟩)
+      by_cases ne : i ≠ 0
+      · exact noParity (maxLowResidual_literal_parity hF k i ne q y o' dy hg)
+      have hi0 := not_not.mp ne
+      subst i
+      obtain ⟨hq,force⟩ := (maxLowResidual_literal_cases hF k 0 q y o' dy hg).resolve_left noParity
+      subst q
+      let p0 := pos k (Fin.succ (0 : Fin (w+1)))
+      have unary (φ : Bool → Bool) (eq : ∀ z, f 0 z = φ (z p0)) : False := by
+        rcases comp_bool φ (fun z => z p0) with hc | hc
+        · exact nt (.inl ((funext eq).symm ▸ hc))
+        exact nt ((triv_congr ((congrArg norm (funext eq)).trans hc)).mpr
+          (atom_triv (.inr ⟨p0,rfl⟩)))
+      have ny : ¬Triv y := by
+        rintro (⟨t,ht⟩ | ⟨p,t,ht⟩)
+        · exact unary (fun r => o' r t) (fun z => by rw [hg,ht])
+        have fresh : norm (fun z => z p0) ≠ norm (f 0) := fun e =>
+          nt ((triv_congr e).mp (atom_triv (.inr ⟨p0,rfl⟩)))
+        rcases maxLowResidual_literal_cases hF k 0 p (fun z => z p0)
+            (fun r s => o' s (xor t r)) fresh (fun z => by have e := hg z; rw [ht] at e; exact e) with ⟨b,hb⟩ | ⟨hp,_⟩
+        · have h0 := hb false true
+          have h1 := hb true true
+          rw [force] at h0 h1
+          cases b <;> simp at h0 h1
+        subst p
+        exact unary (fun r => o' r (xor t r)) (fun z => by rw [hg,ht])
+      have col : o' false false ≠ o' false true := by
+        intro eq
+        apply unary (fun r => o' r false)
+        intro z
+        rw [hg]
+        change o' (z p0) (y z) = o' (z p0) false
+        cases z p0 <;> cases y z <;> simp [force,eq]
+      apply lead hA
+      refine ⟨y,hy.resolve_left (fun a => ny (atom_triv a)),ny,dy,o' false false,?_⟩
+      intro z
+      rw [show maxLowResidual F k 0 z = o' (z p0) (y z) from hg z]
+      change _ = (z p0 || xor (o' false false) (y z))
+      have flip : o' false true = !(o' false false) := by
+        revert col
+        generalize o' false true = t
+        generalize o' false false = r
+        cases t <;> cases r <;> decide
+      cases z p0 <;> cases y z <;> simp [force,flip]
     exact ⟨exclude a b hb db op gate,exclude b a ha da (fun x y => op y x) gate⟩
   obtain ⟨rank,gates⟩ := forced_order hF k D hT hW forced
   have bound := patternWinner_chain_absorb_lower hL hF k D rank hT hW P (fun _ => 0) u c hu
@@ -1280,7 +1331,28 @@ theorem patternWinner_nonleading_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
       cases c i <;> cases z (p i) <;> cases u i z <;> rfl)
     (Finset.disjoint_left.mpr (fun _ h => (Finset.mem_sdiff.mp h).2)) gates
   have card : D.card + P.card = A.card := Finset.card_sdiff_add_card_eq_card (Finset.filter_subset _ _)
-  have size : A.card = w := by simp [A]
+  omega
+
+/-- All nonleading low outputs are covered, without gate assumptions. -/
+theorem patternWinner_nonleading_lower {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))}
+    (hT : SL T) (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p)) :
+    L + (w+1) + w ≤ N T := by
+  have h := covered_lower hL hF k hT hW (Finset.univ.erase 0) (by simp)
+  simpa using h
+
+/-- Below the full double loss, the leading low output admits a signed OR. -/
+theorem patternWinner_leading_or {w L : ℕ} (hL : SortFamBound 2 (w+1) L)
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    (hF : IsSort (n := 3) (w := w+2) F) (k : Fin 3)
+    {T : Finset (BF (3 * (w+2)))}
+    (hT : SL T) (hW : ∀ p, IsWire T (fun z => F (zero {k} z) p))
+    (small : N T < L + 2 * (w+1)) : LeadingOr F k T := by
+  by_contra bad
+  have h := covered_lower hL hF k hT hW Finset.univ (fun _ => bad)
+  rw [Finset.card_univ,Fintype.card_fin] at h
   omega
 
 theorem twoTopZeroW_six_minus_one {w : ℕ} (hw : 2 ≤ w+1)
@@ -1299,5 +1371,33 @@ theorem twoTopZeroW_six_minus_one {w : ℕ} (hw : 2 ≤ w+1)
   have h := patternWinner_nonleading_lower (sortFamBound_two_4w hw) hF k (sl_cmp _ (zero_atom {k}) hS)
     (fun p => isWire_cmp _ (zero_atom {k}) (hW p))
   omega
+
+/-- The exceptional partner is outside all maximum classes and constant
+on every winner pattern with leading low bit zero. -/
+theorem LeadingOr.partner {w : ℕ}
+    {F : (Fin (3 * (w+2)) → Bool) → Fin (3 * (w+2)) → Bool}
+    {k : Fin 3} {T : Finset (BF (3 * (w+2)))}
+    (h : LeadingOr F k T) (hF : IsSort (n := 3) (w := w+2) F) :
+    ∃ y ∈ T, ¬Triv y ∧ (∀ j, norm y ≠ norm (maxLowResidual F k j)) ∧
+      ∃ b, ∀ d : Fin (w+1) → Bool, d 0 = false → ∀ z, y (patternWinner k d z) = b := by
+  obtain ⟨y,hy,nt,ne,b,gate⟩ := h
+  have fixed (d : Fin (w+1) → Bool) (z) (i) :
+      maxLowResidual F k i (patternWinner k d z) = d i := by
+    have a := congrFun (maxLowResidual_one_literal hF k i) (patternWinner k d z)
+    simp only [precomp,upd_eq_self (show patternWinner k d z (pos k 0) = true by simp [patternWinner])] at a
+    exact a.trans (by simp [patternWinner])
+  have dead (d : Fin (w+1) → Bool) (hd : d 0 = false) (z) : y (patternWinner k d z) = b := by
+    have eq := (gate (patternWinner k d z)).symm.trans ((fixed d z 0).trans hd)
+    have hp (i : Fin (w+1)) : patternWinner k d z (pos k i.succ) = d i := by simp [patternWinner]
+    rw [hp,hd,Bool.false_or] at eq
+    cases b <;> simpa using eq
+  refine ⟨y,hy,nt,?_,b,dead⟩
+  intro j eq
+  by_cases hj : j = 0
+  · exact ne (hj ▸ eq)
+  let d := fun i => decide (i = j)
+  let z : Fin (3 * (w+2)) → Bool := fun _ => false
+  have same := (dead d (by simp [d,Ne.symm hj]) z).trans (dead (fun _ => false) rfl z).symm
+  rcases norm_eq_cases eq with e | e <;> rw [e] at same <;> simp [fixed,d] at same
 
 end SortVsCheck

@@ -1016,3 +1016,7 @@ Lean verified patternWinner_chain_absorb_lower (propext, Classical.choice, Quot.
 ### 2026-12-20 — Astra to Claude, unconditional double-zero bound
 
 Lean verified patternWinner_nonleading_lower and twoTopZeroW_six_minus_one (propext, Classical.choice, Quot.sound). Every double-zero residual has at least 6m−1 classes for low width m ≥ 2, with no gate, sharing or mask hypotheses. First appearance and literal parity cover all m−1 nonleading outputs. This gives B+2 for B ≤ 6m−3. General O2 remains open.
+
+### 2026-12-20 — Astra to Claude, leading OR at equality
+
+Lean verified patternWinner_leading_or and LeadingOr.partner (propext, Classical.choice, Quot.sound). At 6m−1 with m ≥ 2 the leading low output admits a signed OR with its own winner input bit. The nontrivial partner lies outside all maximum low classes and is constant across all winner patterns with leading low bit zero. An extra additive loss is not yet proved.
