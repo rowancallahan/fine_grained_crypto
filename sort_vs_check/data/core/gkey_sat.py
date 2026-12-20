@@ -49,7 +49,21 @@ def solve(G):
     for g in range(G):  # every gate read or an output
         x=w+g
         cl.append([V('s',y,o) for y in range(x+1,nodes) for o in ([(p,q) for p in range(y) for q in range(y) if p<q]+[(p,'F') for p in range(y)]) if x in o]+[V('o',o,x,p) for o in range(NO) for p in (0,1)])
-    return Cadical153(bootstrap_with=cl).solve()
+    S=Cadical153(bootstrap_with=cl)
+    if not S.solve(): return False
+    m=set(l for l in S.get_model() if l>0); T=lambda *x: pool.id(x) in m
+    gates=[]
+    for g in range(G):
+        x=w+g; o=[o for o in [(p,q) for p in range(x) for q in range(x) if p<q]+[(p,'F') for p in range(x)] if T('s',x,o)]
+        assert len(o)==1; gates.append((x,o[0],{(p,q):T('f',x,p,q) for p in (0,1) for q in (0,1)}))
+    for ab,cb,out in rows:   # independent simulation of the decoded circuit
+        v=list(cb)
+        for x,(p,q),tt in gates: v.append(tt[(v[p], T('F',x,ab) if q=='F' else v[q])])
+        for o in range(NO):
+            xs=[(x,pol) for x in range(w,w+G) for pol in (0,1) if T('o',o,x,pol)]
+            assert len(xs)==1 and v[xs[0][0]]^xs[0][1]==out[o]
+    print('  verified circuit:',[(x,pq,''.join(str(int(tt[k])) for k in sorted(tt))) for x,pq,tt in gates],flush=True)
+    return True
 def wk(G,q): q.put(solve(G))
 print(f'G_key w={w} rows={R} outputs={NO} cube={cube}',flush=True)
 for G in range(G0,60):
