@@ -26,9 +26,9 @@ Both residual Props are OPEN and appear only as hypotheses.
 namespace SortVsCheck
 open scoped Classical
 
-/-- S1: some top tie removes at least five classes (two keys, width `≥ 4`). -/
+/-- S1: some top tie removes at least five classes (two keys, width `w + 2 ≥ 3`). -/
 def TwoKeyTopFive : Prop :=
-  ∀ w : ℕ, 2 ≤ w → ∀ S : Finset (BF (2 * (w + 2))), SL S →
+  ∀ w : ℕ, 1 ≤ w → ∀ S : Finset (BF (2 * (w + 2))), SL S →
     (∀ p, IsWire S (fun z => sort2 (w + 2) z p)) →
     N (S.image (precomp (emb0 (w + 1)))) + 5 ≤ N S ∨
       N ((S.image dual).image (precomp (emb0 (w + 1)))) + 5 ≤ N S
@@ -81,10 +81,10 @@ theorem tieKill_of_K_unmasked {w : ℕ} {S : Finset (BF (2 * (w + 2)))} (hS : SL
   have hC := emb_le_two w S ht ht'
   omega
 
-/-- **OPEN residual of S** (width `≥ 4`): the cases `|K| = 3`, and `|K| = 4` with the family
+/-- **OPEN residual of S** (width `w + 2 ≥ 3`): the cases `|K| = 3`, and `|K| = 4` with the family
 masked at the other top bit after `t := false`. -/
 def TwoKeySixResidualOpen : Prop :=
-  ∀ (w : ℕ), 2 ≤ w → ∀ (S : Finset (BF (2 * (w + 2)))), SL S →
+  ∀ (w : ℕ), 1 ≤ w → ∀ (S : Finset (BF (2 * (w + 2)))), SL S →
     (∀ p, IsWire S (fun z => sort2 (w + 2) z p)) →
     ∀ (g : BF (2 * (w + 2))) (t t' : Fin (2 * (w + 2))), g ∈ S → ¬Triv g →
       ¬Sym2 (pos 0 0) (pos 1 0) g →
@@ -97,8 +97,13 @@ def TwoKeySixResidualOpen : Prop :=
       N (S.image (precomp (emb0 (w + 1)))) + 6 ≤ N S ∨
         N ((S.image dual).image (precomp (emb0 (w + 1)))) + 6 ≤ N S
 
-/-- **S from its residual.** All other cases of the six are proved. -/
-theorem twoKeyTopSix_of_residual (H : TwoKeySixResidualOpen) : TwoKeyTopSix := by
+/-- **S from its residual**, for every width `w + 2 ≥ 3` (the form `TwoKeyTopSixFrom1`).
+All other cases of the six are proved. -/
+theorem twoKeyTopSix_from1_of_residual (H : TwoKeySixResidualOpen) :
+    ∀ w : ℕ, 1 ≤ w → ∀ S : Finset (BF (2 * (w + 2))), SL S →
+      (∀ p, IsWire S (fun z => sort2 (w + 2) z p)) →
+      N (S.image (precomp (emb0 (w + 1)))) + 6 ≤ N S ∨
+        N ((S.image dual).image (precomp (emb0 (w + 1)))) + 6 ≤ N S := by
   intro w hw S hS hW
   have hxy : (pos 0 0 : Fin (2 * (w + 2))) ≠ pos 1 0 := by simp [pos_eq_iff]
   obtain ⟨hm, hM, hoS⟩ := top_data hW
@@ -126,6 +131,9 @@ theorem twoKeyTopSix_of_residual (H : TwoKeySixResidualOpen) : TwoKeyTopSix := b
     · have := tieKill_of_K_unmasked hS hg hgT hgP hrel (hgc false) hW hMk
       exact Or.inl (by omega)
   · exact H w hw S hS hW g t t' hg hgT hgP hrel hgc (Or.inl (by omega))
+
+theorem twoKeyTopSix_of_residual (H : TwoKeySixResidualOpen) : TwoKeyTopSix :=
+  fun w hw => twoKeyTopSix_from1_of_residual H w (by omega)
 
 end SortVsCheck
 
