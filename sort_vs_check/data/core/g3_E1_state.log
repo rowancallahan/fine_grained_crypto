@@ -1,0 +1,11 @@
+gadget3 E1 state: inputs=9 care rows=104 outputs=6
+  G=1 UNSAT 0.1s
+  G=2 UNSAT 0.1s
+  G=3 UNSAT 0.2s
+  G=4 UNSAT 0.2s
+  G=5 UNSAT 0.4s
+  G=6 UNSAT 0.4s
+  G=7 UNSAT 0.5s
+  G=8 UNSAT 2.1s
+  G=9 UNSAT 8.9s
+  G=10 UNSAT 72.6s

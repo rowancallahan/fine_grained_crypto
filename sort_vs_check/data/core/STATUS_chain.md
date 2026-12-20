@@ -26,3 +26,30 @@ There are 15 classes up to negating inputs or the output and swapping a, b. 11 w
   2. Run the shared-key pair at L = 2 (8 inputs).
   3. Look for non-additive gadgets among 4-input gadgets with 2 state bits, where Uhlig/Paul-type direct-sum failure could appear.
   4. Characterise the additive gadgets. Hypothesis: a gadget is additive when the state enters every output non-degenerately.
+
+## 2026-12-20 — resumed. Priority: the three-key sorter level gadget ("middle of a long key")
+Gadget:
+- One MSB-first level of the 3-key sorter: inputs are this level's bits (a, b, c) plus the incoming order state; outputs are the 3 sorted bits at this level, plus the outgoing state.
+- The state is the weak order of the prefixes, 13 states.
+- Care rows: valid states only.
+
+Scripts:
+- `gadget3.py`: fixed encodings, using `chain_core.mincost_rows` with don't-cares.
+- `gadget3_free.py`: the solver picks ANY injective k-bit encoding of the 13 states, so UNSAT is a lower bound over all such encodings.
+- Each line: ascending sizes, per-size cap 300–1800 s; "≥ s" means sizes < s are UNSAT and s timed out.
+
+| encoding | part | result so far |
+|---|---|---|
+| E1: per pair (L_ij, G_ij), 6 bits, 00 = tied | sorted outputs only | **≥ 9** (UNSAT at 8 in 54 s); size-9 run with 1800 s cap going |
+| E1 | next state only | **≥ 11** (UNSAT at 10 in 73 s); running |
+| E1 | outputs + next state | ≥ 11 (from the next-state part) |
+| E2: per pair (tied flag, direction; direction don't-care when tied), 6 bits | sorted outputs only | **≥ 9** (UNSAT at 8 in 220 s); running |
+| **free encoding, k = 4 bits (any injective code)** | sorted outputs only | **≥ 8** (UNSAT at 7 in 43 s); size 8 running |
+
+Comparison: the checker's per-level cost is 8 (two comparison majorities), and the best known sorters spend about 21 per level.
+
+Interim reading:
+- In the natural pairwise encodings, the output part of one sorter level alone already costs MORE than 8 (≥ 9), and the next-state part alone costs ≥ 11.
+- Over all 4-bit encodings, the output part costs at least 8, so far.
+- So far, per level, sorting in the middle of a long key is above the checker in every encoding tried.
+- Caveat: a real circuit need not have a clean level cut. Levels can share gates (chain additivity is the open lemma), and the cut can carry more than the state.

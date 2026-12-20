@@ -1,0 +1,9 @@
+gadget3 E2 out: inputs=9 care rows=208 outputs=3
+  G=1 UNSAT 0.1s
+  G=2 UNSAT 0.2s
+  G=3 UNSAT 0.3s
+  G=4 UNSAT 0.5s
+  G=5 UNSAT 0.8s
+  G=6 UNSAT 3.6s
+  G=7 UNSAT 19.4s
+  G=8 UNSAT 219.8s

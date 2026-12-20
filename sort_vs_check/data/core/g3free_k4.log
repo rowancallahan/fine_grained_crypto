@@ -1,0 +1,8 @@
+free-encoding output part, k=4 state bits, rows=104
+  G=1 UNSAT 0.0s
+  G=2 UNSAT 0.1s
+  G=3 UNSAT 0.1s
+  G=4 UNSAT 0.4s
+  G=5 UNSAT 1.1s
+  G=6 UNSAT 3.2s
+  G=7 UNSAT 42.9s
