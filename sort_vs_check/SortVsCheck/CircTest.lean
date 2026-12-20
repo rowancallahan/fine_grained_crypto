@@ -140,3 +140,60 @@ def tieClasses (n : Nat) (gs : List (Nat × Nat × Nat)) (c : Bool) : Nat × Nat
     else (a, b, d, e)) (0, 0, 0, 0)
 
 end SortVsCheck.CircTest
+
+namespace SortVsCheck.CircTest
+
+/-- In a `maskedTopHyp` case: the unique XOR reader `r` of `t'` (as a node) and its other input `h`. -/
+def maskedReader (n : Nat) (gs : List (Nat × Nat × Nat)) (t : Nat) (c : Bool) : Nat × Nat :=
+  let T := evalC n gs
+  let M := varMask n t c
+  let t' := 1 - t
+  let alive := (gs.zipIdx).filter fun (g, k) => !degenOn n T M g k
+  match alive.find? (fun (g, _) => eqOn M T[g.1]! T[t']! || eqOn M T[g.2.1]! T[t']!) with
+  | some (g, k) => (n + k, if eqOn M T[g.1]! T[t']! then g.2.1 else g.1)
+  | none => (0, 0)
+
+/-- Role of a node relative to `r`, `h` and the top literals (`0`, `1`). -/
+def role (n : Nat) (gs : List (Nat × Nat × Nat)) (r h x : Nat) : String :=
+  if x < 2 then "top" else if x < n then "lit" else if x == r then "r" else if x == h then "h"
+  else
+    let g := gs[x - n]!
+    if g.1 < 2 || g.2.1 < 2 then "topreader" else
+    if g.1 == r || g.2.1 == r then "succ(r)" else
+    if g.1 == h || g.2.1 == h then "succ(h)" else "g"
+
+/-- Local shape of the gates degenerate under the top tie at `c`, relative to `r`, `h`. -/
+def tieShape (n : Nat) (gs : List (Nat × Nat × Nat)) (t : Nat) (c : Bool) : List String :=
+  let T := evalC n gs
+  let M := tieMask n 0 c
+  let (r, h) := maskedReader n gs t c
+  let ro := role n gs r h
+  let ks := gs.zipIdx.filterMap fun (g, k) =>
+    let x := T[g.1]!
+    let y := T[g.2.1]!
+    let v := T[n + k]!
+    if g.1 < 2 && g.2.1 < 2 then some "both-reader"
+    else if g.1 < 2 || g.2.1 < 2 then
+      some s!"{if g.2.2 == 6 || g.2.2 == 9 then "mask" else "and-reader"}(other={ro (if g.1 < 2 then g.2.1 else g.1)})"
+    else if constOn M x || constOn M y then
+      some s!"const-input({ro (if constOn M x then g.1 else g.2.1)};other={ro (if constOn M x then g.2.1 else g.1)})"
+    else if eqOn M x y then
+      some s!"twin({if ro g.1 ≤ ro g.2.1 then ro g.1 else ro g.2.1},{if ro g.1 ≤ ro g.2.1 then ro g.2.1 else ro g.1})"
+    else if trivOn n T M v || eqOn M v x || eqOn M v y then some "other-local"
+    else none
+  ks.mergeSort (fun a b => decide (a ≤ b))
+
+end SortVsCheck.CircTest
+
+namespace SortVsCheck.CircTest
+
+/-- In a `maskedTopHyp` case: some gate has inputs equal or complementary on the top tie cube,
+one of them being `r` or a gate reading `r`. -/
+def twinOnR (n : Nat) (gs : List (Nat × Nat × Nat)) (t : Nat) (c : Bool) : Bool :=
+  let T := evalC n gs
+  let M := tieMask n 0 c
+  let (r, _) := maskedReader n gs t c
+  let nearR : Nat → Bool := fun x => x == r || (x ≥ n && (gs[x - n]!.1 == r || gs[x - n]!.2.1 == r))
+  gs.any fun g => g.1 ≥ 2 && g.2.1 ≥ 2 && eqOn M T[g.1]! T[g.2.1]! && (nearR g.1 || nearR g.2.1)
+
+end SortVsCheck.CircTest

@@ -566,3 +566,43 @@ So non-local merges are real but rare, and appear only off the optimum.
 - `decide +kernel` checks in `CircTestCheck.lean`.
 - Two exes, `degsix` and `masktest`. `degsix` agrees exactly with Python on 3769 circuits.
 - **Not proved:** the correctness link from these Nat-table counts to the `BF`-level Props (`LocalDegen` on `Theta.Der`). It needs a gate-list-to-`Der` bridge. Until then the exe outputs are computations, not theorems.
+
+---
+
+## Shapes of the stuck cases (Lean `tieShape`, `twinOnR`, `maskedReader` in `CircTest.lean`; `lake exe masktest`)
+
+r is the unique XOR reader of t' in U, and h its other input. The roles below are taken relative to r and h:
+- `topreader`: a gate reading a top bit;
+- `succ(r)`, `succ(h)`: a gate reading r, resp. h;
+- `g`: any other gate.
+
+### (1) Optimal width-3 circuits (371 cases): exactly 4 shapes
+| shape | degenerate gates under the top tie (besides 2 both-readers) | cases |
+|---|---|---|
+| S1 | masks t⊕h and t'⊕h (= r), a third mask t⊕succ(r), **twin(r, other mask)** | 124 |
+| S2 | 2 × const-input(top-reader; h), mask (other = succ(r)), **twin(r, succ(h))** | 115 |
+| S3 | const-input(succ(r); h), masks t⊕h, t'⊕h, **twin(r, other mask)** | 108 |
+| S4 | AND-type reader of r, mask (other = h), const-input(top-reader / succ(r)), **twin(h, r)** | 24 |
+
+- In every optimal case there is **exactly one twin gate, and one of its inputs is r**.
+  S1 and S3 are the masks-meet configuration: AND(t ⊕ h, t' ⊕ h), whose inputs merge under the tie.
+- Across all sets, "some gate has a twin input pair with one input = r or a reader of r" (`twinOnR`) holds in:
+  - **371 / 371** optimal cases;
+  - 210 / 212 (18 gates);
+  - 125 / 137 (19 gates).
+  The non-optimal circuits show many more shapes (about 20 each), so no ≤ 3-shape classification exists off the optimum.
+- Not stated as a Lean Prop: there are 4 shapes, not ≤ 3, and `twinOnR` fails off the optimum.
+  The candidate Prop for optimal circuits is "the stuck case has a twin gate with input r" (`twinOnR = true`).
+
+### (2) The two exceptions
+- Both come from the **same 19-gate circuit** (c = 0 and c = 1; t = a_top).
+- `degCount` per (j, c) there: top (5, 5), **middle (8, 8)**, bottom (5, 5).
+- So the middle pair gives 8 locally. DegSix holds there through the middle pair, as the overall count said.
+
+### (3) Bridge gate list ↔ `Theta.Der`: not done
+What is needed, in order:
+- (a) `evalBF n gs : List (BF n)` with `evalC` tables correct: bit r of the table of node v equals the function of v at the row encoded by r. This is a `foldl` induction plus a `Nat.testBit` lemma for the masks.
+- (b) Normalisation: from a gate list with distinct classes, a `Theta.Der` of its family with the same gates in order (`exists_der` only gives some derivation).
+- (c) `degCount n gs j c = (I.card)` for the set I of indices with `LocalDegen` under `embAt`. This needs the two-key variable layout (`pos i l`, 2l + i in the tables) to match `embAt w j`.
+
+Until (a)–(c) exist, the exe counts are computations only.
