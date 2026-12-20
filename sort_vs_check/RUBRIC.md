@@ -1,0 +1,38 @@
+# Rubric of things to try (2026-12-20)
+
+Source: data/core/WILD_IDEAS.md (ideas agent; all numbers there are uncertified solver runs).
+Each row: steps in order, the first test, and the condition that kills it. Status is updated as leads report.
+
+## The single hard thing (same stopping point every time)
+
+Gate elimination credits the gates on ONE fixed outcome (one winner, one tie pattern, one restricted input).
+The gates that DECIDE between outcomes, and gates reused across bit levels, get no credit.
+Seen at: `TightO2` (three-key sorter, about m gates short), `PureChainFromTwelve` (one comparison, 11 vs 12 gates on 7 inputs),
+`CmpU2Step` (no-XOR comparison, 3 vs 4 per level), M4 on the ladder (bits routed separately), tag reduction (checker bound too weak).
+Numerically: we prove 1.5 to 2.33 gates per input bit; three keys need 2.67.
+
+## Live ideas
+
+| # | Idea | Steps | First test (under an hour) | Kill condition | Owner | Status |
+|---|---|---|---|---|---|---|
+| R1 | Peel the BOTTOM bit level with free substitution. No upper output depends on the three lowest bits, so they may be replaced by constants or by any existing wire, and what remains is a sorter one bit shorter | 1. Lean: substitution of bottom bits by wires keeps a (w-1)-sorter. 2. Finite fact: the bottom level with all prefix functions free costs >= 8 (three keys, ties allowed). 3. Step lemma: some substitution removes >= 8 classes. 4. Induction gives 8w-c | Exact cost of the three-key bottom level with free prefix functions: 7 SAT or UNSAT | 7 is SAT, or a family whose bottom-dependent gates survive every substitution | three-key lead | assigned |
+| R3 | Two-ended step: if the top peel is tight, the bottom peel must be loose | 1. Compute the bottom kill on every stored top-tight family. 2. If always >= 8, state "tight at top implies >= 8 at bottom". 3. Prove with R1's substitution lemma | Bottom kill on Four8 optima and the AND/XOR-tight shapes | One family tight at both ends | three-key lead | assigned with R1 |
+| R2 | One live key against a free pair: gates depending on key c, with every function of (a,b) free, lower-bound the sorter | 1. Lean: SORT(3,w) >= G_key(w). 2. Exact G_key(2), G_key(3). 3. Slope of G_key | G_key(2): 9, 10, 11 | G_key slope below 8 | machine lead | queued |
+| R4 | Restricted model: every top-down serial sorter needs >= 8w-2 | Rests on R1's finite fact; then a Lean theorem in Restricted/ | same as R1 | same as R1 | after R1 | queued |
+| R5 | Checker top gadget in 7 gates gives checker 8w-7, separation for more widths against the proved 7w | 1. SAT at size 7. 2. Lean upper bound. 3. State widths | size 7 run | size 7 UNSAT | ladder lead | running |
+| R6 | One comparison: rule out 11 gates for the three-level chain (`PureChainFromTwelve`) | 1. Extend the wiring argument from 7 to 11 gates, or cube-split solver run. 2. Lean | 11-gate run on 7 inputs | none; it is a finite fact | placement lead | running |
+| R7 | Routing direct sum by linearising gates in the data bits; LP-found potential function; tightness for all three choices of last key at once | see WILD_IDEAS.md | see file | see file | none | parked (2-3% each) |
+
+## Killed (do not retry without a new angle)
+
+| Idea | Why it fails |
+|---|---|
+| Cheaper serial checker with slope below 7 | every one-level gadget costs >= 7 with free state encodings (solver) |
+| Reduce from the adder (5n-3) | sorter state changes at most once per pair; a carry can change at every level |
+| Compose cheap 3-sorters to contradict an n-key bound | composed cost stays above every proved n-key bound |
+| Count classes on promise domains (sorted inputs) | on the sorted domain the residual costs 0 |
+| Subsets of levels / limit slope | subadditivity gives a limit but no value |
+| Information / communication / Kolmogorov between levels | holding state is free; 13 states vs 5 is at most 2 wires |
+| Fold outputs into one output | needs a 2.33-per-input single-output bound on a non-disperser |
+| `PairKillOpen` as first stated | padded family loses only 2 (confirmed twice); replaced by `PairKillMinOpen`, which restates the target |
+| Winner-slice counting for `TightO2` | caps at about 6m+1; needs about 7m+1 |
