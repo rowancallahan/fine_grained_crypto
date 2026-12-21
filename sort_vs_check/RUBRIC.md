@@ -297,3 +297,9 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - `PairRuleProp.lean`: `InteriorSixSmall` (open: N ≤ 6m−5 ⇒ tie at j = 1 loses ≥ 6 at some value), `noMinCex_of_interiorSixSmall`, `sixMinusFour_of_interiorSixSmall` (with the width-3 seed 14). Standard axioms per lead. Untestable directly: its hypothesis describes a counterexample.
 - Proxy data: interior exact loss is 7 (8 in 8-slope designs) for all base circuits m = 3..8, and stays 7 under greedy inflation by up to 40 gates (200 at width 3). Limitation: local moves keep the original readers; Astra's construction is not reached by them.
 - Astra: `AstraPrefix.lean` (two prefix readers per non-top output and masked output) — part of the five-loss formalisation; split with three-key lead recorded.
+
+### Update 38 — interior loss 5 at only 20 gates (Astra)
+- `AstraSmall.lean`, `astraSmall_tables` (kernel-checked): 20-gate width-3 sorter (optimum 17) with exact loss 5 at the middle pair, both values. My recomputation (local0, local1, exact0, exact1): top (8,8,8,8), middle (4,4,5,5), bottom (7,7,7,7).
+- Construction: readers x = a ⊕ G, y = b ⊕ T with T, G from the top pair; only x, y, the middle swap and the two middle outputs vanish.
+- Consequences: the ladder lead's "interior loss flat at 7 under inflation" was an artefact of its move set (as it warned). Three extra gates suffice to drop a fixed interior pair to the size-free minimum 5. The best tie in this circuit is still 8.
+- So a size-aware FIXED-pair statement has little slack: the trade-off "loss 5 at a pair costs ≈ 3 gates" is cheap. SixthClass must use pair choice AND the size bound together: making every tie ≤ 5 at width 3 took 224 gates; the question is the minimum.
