@@ -213,3 +213,9 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Consequences: `InteriorSix` as stated (LocalDegen count at pair 1) is false, by Astra's hand transfer to `Der` (bridge not formal). `strictSeparation_three_of_interiorSix` is therefore vacuous. Changed statement to record in the final report. DegSix (some pair, local) still holds on this circuit via top/bottom. `one_lemma` (class loss) is untouched.
 - Lesson: local collapse at a FIXED pair is not forced; masking by parities of other levels hides a pair locally. Viable forms: exact loss at a fixed interior pair (≥ 6), or local with pair choice.
 - InteriorUses ("three uses need distinct locally collapsing gates") is false for the same reason.
+
+### Update 24 — exact-loss restatement; case analysis report
+- `InteriorSix` marked REFUTED in Lean; `InteriorSixExact` (class loss ≥ 6 at fixed pair 1) open, with `strictSeparation_three_of_interiorSixExact` proved. It is `TwoKeyPairSixFrom1` with j fixed.
+- Function-level accounting: loss = |D| − |new| (D = classes depending on the pair; new = images that are non-trivial and not already present). By hand: loss ≥ 3 at a non-top pair, ≥ 4 if no output at j is a reader. **No bound on |new|; no smaller piece isolated — the sub-claim has become the statement itself.**
+- Case analysis, top pair, local counts (`TwoKeyCases.lean`): case A 3; A1 4; A with distinct successors 5; case B only 1 local. **A-thin** (AND/OR are sinks, two single readers): true top value is 5 at width 2 (9 circuits), so a top-pair-only local proof cannot reach 6. Optimal repo circuits at width 2, 3 are case B.
+- Stopping-point note: local, fixed-pair, summed and amortised forms have each been either refuted or shown equivalent in strength to the target. Remaining live form: class loss ≥ 6 for some (or an interior) pair.
