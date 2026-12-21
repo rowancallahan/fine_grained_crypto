@@ -226,3 +226,17 @@ def perGate (n w : Nat) (gs : List (Nat × Nat × Nat)) : List (String × Nat) :
     (role, ((List.range w).filter fun j => degAt n T g j cs[j]!).length)
 
 end SortVsCheck.CircTest
+
+namespace SortVsCheck.CircTest
+
+/-- Non-trivial gate classes on the rows `M` (inputs counted as free literals; same rule as
+`astraRemaining`). -/
+def classesOn (n : Nat) (gs : List (Nat × Nat × Nat)) (M : Nat) : Nat :=
+  let T := (evalC n gs).toList.map fun x => min (x &&& M) ((full n ^^^ x) &&& M)
+  ((T.drop n).filter fun x => x != 0 && !(T.take n).contains x).eraseDups.length
+
+/-- Exact class loss under the tie `a_j = b_j = c`. -/
+def exactLoss (n : Nat) (gs : List (Nat × Nat × Nat)) (j : Nat) (c : Bool) : Nat :=
+  classesOn n gs (full n) - classesOn n gs (tieMask n j c)
+
+end SortVsCheck.CircTest
