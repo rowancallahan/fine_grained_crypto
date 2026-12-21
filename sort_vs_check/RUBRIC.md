@@ -206,3 +206,10 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Astra: exact loss (incl. non-local) has best pair ≥ 7 on all 4417 width-3 records; SumSix confirmed false at w = 2, true on held w = 3–8.
 - Interior pair has three uses of the pair (select at j; tie case AND/OR; direction for lower bits). Open core **InteriorUses**: the three uses need pairwise distinct collapsing gates; masking could merge them.
 - Searches for top-pair D ≤ 5 at width 3: 0 of 58 in three runs (inconclusive).
+
+### Update 23 — local InteriorSix REFUTED (Astra)
+- `AstraInterior.lean`, `astraInterior_tables` (kernel-checked): a 36-gate width-3 sorter, distinct classes, whose middle pair has only 4 locally degenerate gates under either tie. Exact class loss there is 11 / 12 (non-local merges).
+- My check with the Lean defs, (local c=0, local c=1, exact c=0, exact c=1): top (12,12,14,14), middle (4,4,11,12), bottom (16,16,17,17).
+- Consequences: `InteriorSix` as stated (LocalDegen count at pair 1) is false, by Astra's hand transfer to `Der` (bridge not formal). `strictSeparation_three_of_interiorSix` is therefore vacuous. Changed statement to record in the final report. DegSix (some pair, local) still holds on this circuit via top/bottom. `one_lemma` (class loss) is untouched.
+- Lesson: local collapse at a FIXED pair is not forced; masking by parities of other levels hides a pair locally. Viable forms: exact loss at a fixed interior pair (≥ 6), or local with pair choice.
+- InteriorUses ("three uses need distinct locally collapsing gates") is false for the same reason.
