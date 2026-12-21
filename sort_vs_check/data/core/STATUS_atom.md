@@ -796,3 +796,18 @@ Lean framework (`Tiny/Sort22d.lean`, `Tiny/Sort22dFin.lean`), all proved:
 Numbers (compiled `#eval` of the Lean search `cntM` equals the C++ mirror `data/twokey22/m9_canon_fam.cpp`): 9,457 nodes and 244,924 child evaluations per variable, 0 solutions (48 root children; subtree sizes up to 69k nodes, the largest from root code 13260). The unreduced ordered search has 1.57M child evaluations; canonical order gives 6.4x, the family-mask state is what makes the node count small.
 Remaining problem is cost per node in the kernel: compiled Lean takes 140 s per variable for the main search (kernel is about 50x slower per step, so hours), and the K = 5 rigid searches (4.6k nodes each, 4 of them) ran out of memory at 13 GB. Ideas not yet done: hoist per-candidate recomputation (`prevCands`, `uncT`) out of the filter lambda; restrict candidates before generating all 225 raw pairs (only target classes at nodes with budget = uncovered targets); chunk the root (48 children) and the rigid searches into separate theorems so each kernel run stays under a few GB; use p = 0 only plus the a/b swap symmetry. Estimated kernel cost with these: still tens of minutes per variable.
 Files: `Tiny/Sort22d{,Data,Fin,Base9}.lean`; scratch mirrors `data/twokey22/{m9_canon_fam,gen_fam_data}.cpp`, `cntM_eval.lean.txt`.
+
+## Top block trade-off (2026-12-21, lead)
+
+**TopBlock.lean header:** `TypedTenTwoFrontier` is recorded as **REFUTED on data as a split**, with the old statement, the new one and why. The data come from the ladder lead (typed, untyped) = (9, 4) ×791, (8, 5) ×279, (9, 5), (8, 6), and the machine lead's 14 = 7–8 + 6. The minimum of typed + untyped is 13. The proved implications stay.
+
+**`SortVsCheck/BlockTradeoff.lean`** is root-imported, with no sorry or axiom. Its theorems depend only on [propext, Classical.choice, Quot.sound].
+- **`TypedPlusUntyped`** (open): for some tie vector, in every derivation, |frontier| ≥ 2 + (10 − |typed lost|). Every missing typed class is paid by one extra frontier gate.
+  - Proved: `topBlockSplit_of_tradeoff` and `topBlock2_of_tradeoff`.
+  - It is stronger than `TopBlockSplit` when typed ≥ 11 (it still asks for 2 frontier gates). That is consistent with the data, where typed ≤ 10.
+- **Charging, easiest case (proved):**
+  - `reach_frontier` (the path lemma): a dead gate with a feed path to a non-dead gate yields a frontier gate.
+  - `bothReader_dead`: a gate whose two inputs are both block literals is dead.
+  - `bothReader_charge`: a both-reader that reaches a non-dead gate yields a lost, untyped frontier gate.
+- **Not proved:** that distinct coincidences are charged to *distinct* frontier gates. This is the injectivity of the charging map, and it is the next piece.
+- **Not started:** the ladder lead's split (level 1 hidden ⇒ the masks die under the block tie, `HiddenTopMaskColl`; not hidden ⇒ level 1 alone loses ≥ 6) would give a different route.
