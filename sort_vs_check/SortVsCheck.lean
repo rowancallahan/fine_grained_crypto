@@ -237,6 +237,7 @@ public import SortVsCheck.Isolated
 public import SortVsCheck.TopBlock
 public import SortVsCheck.TopBlockSplitRefute
 public import SortVsCheck.BlockTradeoff
+public import SortVsCheck.BlockTradeoffRefute
 public import SortVsCheck.PairReaders
 public import SortVsCheck.TwoKeyTopPiecesFrom1
 public import SortVsCheck.Seed14
