@@ -1,6 +1,9 @@
 module
 
 public import SortVsCheck.MinCex
+public import SortVsCheck.FromTheLemma
+public import SortVsCheck.O2Threshold
+public import SortVsCheck.TwoKeyBase8
 
 /-!
 # Long keys: the block route
@@ -100,8 +103,41 @@ theorem sixMinusFour_of_superadd_window (H : Superadd) {a M0 : ℕ} (ha : 1 ≤ 
     obtain ⟨k, rfl⟩ : ∃ k, m = k + a := ⟨m - a, by omega⟩
     exact sfb_mono (H k a _ _ (by omega) ha (ih k (by omega) (by omega)) hA) (by omega)
 
+/-- **From the proved width-2 base.** `BlockSix 2` and `BlockSix 3` give `6m − 4` for every
+`m ≥ 4` (every such `m` is `2 + 2k + 3l`). Uses `BlockSix 2` at residual widths `m ≥ 2` and
+`BlockSix 3` at residual width `2` only. -/
+theorem sixMinusFour_of_blockSix23 (H2 : BlockSix 2) (H3 : BlockSix 3) :
+    ∀ m, 4 ≤ m → SortFamBound 2 m (6 * m - 4) := by
+  have step : ∀ {a k : ℕ}, BlockSix a → 1 ≤ k → SortFamBound 2 k (6 * k - 4) →
+      SortFamBound 2 (k + a) (6 * (k + a) - 4) := by
+    intro a k H hk hb
+    refine twoKeyN_iff.mpr fun S hS hW => ?_
+    by_contra hc
+    obtain ⟨S', hF', hN'⟩ := H k hk S ⟨hS, hW⟩ (by omega)
+    have := twoKeyN_iff.mp hb S' hF'.1 hF'.2
+    omega
+  have b2 : SortFamBound 2 2 (6 * 2 - 4) := sortFamBound_two_4w (le_refl 2)
+  intro m
+  induction m using Nat.strong_induction_on with
+  | _ m ih =>
+    intro hm
+    rcases (show m = 4 ∨ m = 5 ∨ 6 ≤ m by omega) with h | h | h
+    · subst h; exact step H2 (by omega) b2
+    · subst h; exact step H3 (by omega) b2
+    · obtain ⟨k, rfl⟩ : ∃ k, m = k + 2 := ⟨m - 2, by omega⟩
+      exact step H2 (by omega) (ih k (by omega) (by omega))
+
+/-- `BlockSix 2` and `BlockSix 3` separate sorting from checking for three keys at every width. -/
+theorem strictSeparation_three_of_blockSix23 (H2 : BlockSix 2) (H3 : BlockSix 3) {W : ℕ}
+    (hW : 1 ≤ W) : StrictSeparation 3 W := by
+  rcases Nat.lt_or_ge W 5 with h | h
+  · exact strictSeparation_three_le_four hW (by omega)
+  · exact strictSeparation_three_of_sixMinusFour (sixMinusFour_of_blockSix23 H2 H3) (by omega)
+
 end SortVsCheck
 
 #print axioms SortVsCheck.sixMinusFour_of_blockSix
 #print axioms SortVsCheck.sixMinusFour_of_superadd
 #print axioms SortVsCheck.sixMinusFour_of_superadd_window
+#print axioms SortVsCheck.sixMinusFour_of_blockSix23
+#print axioms SortVsCheck.strictSeparation_three_of_blockSix23
