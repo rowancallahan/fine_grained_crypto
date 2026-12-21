@@ -265,7 +265,45 @@ def shrink (n w K steps seed0 : Nat) (gs0 : Circ) : IO Unit := do
   IO.println s!"final best r={best.length} K={K} loss={losses n w best}"
   IO.println s!"circ {best}"
 
+/-- annealing with care-set replacements; cost = 10·max + sum + lam·r; prints best max loss per r -/
+def anneal (n w rmax iters seed0 lam : Nat) (gs0 : Circ) : IO Unit := do
+  let mut gs := gs0
+  let mut seed := seed0
+  let cost := fun (g : Circ) => let l := losses n w g; 10 * l.foldl max 0 + l.sum + lam * g.length
+  let mut cur := cost gs
+  let mut best : Array Nat := Array.replicate (rmax + 3) 1000
+  for it in [0:iters] do
+    let temp : Float := 4.0 * (1.0 - it.toFloat / iters.toFloat) + 0.1
+    seed := lcg seed
+    let i := (seed >>> 20) % gs.length
+    seed := lcg seed
+    let cands := colReplace n w gs i ((seed >>> 40) % 2 == 0)
+    if cands.isEmpty then continue
+    seed := lcg seed
+    let g' := cands[(seed >>> 33) % cands.size]!
+    if g'.length > rmax || !isSorter n w g' then continue
+    let c' := cost g'
+    seed := lcg seed
+    let u : Float := ((seed >>> 11) % 1000000).toFloat / 1000000.0
+    if c' ≤ cur || u < Float.exp ((cur.toFloat - c'.toFloat) / temp) then
+      gs := g'; cur := c'
+      let m := (losses n w gs).foldl max 0
+      if m < best[gs.length]! then
+        best := best.set! gs.length m
+        IO.println s!"it {it}: r={gs.length} loss={losses n w gs}"
+        IO.println s!"circ {gs}"; (← IO.getStdout).flush
+  for r in [0:best.size] do
+    if best[r]! < 1000 then IO.println s!"curve r={r} minMaxLoss={best[r]!}"
+
 public def main (args : List String) : IO Unit := do
+  if args[0]! == "anneal" then
+    -- anneal N W RMAX ITERS SEED LAM FILE IDX
+    let n := args[1]!.toNat!; let w := args[2]!.toNat!
+    let j ← IO.ofExcept (Json.parse (← IO.FS.readFile args[7]!))
+    let cs ← IO.ofExcept (j.getObjValAs? (Array (Array (Array Nat))) "circuits")
+    let gs : Circ := (cs[args[8]!.toNat!]!).toList.map fun g => (g[0]!, g[1]!, g[2]!)
+    anneal n w args[3]!.toNat! args[4]!.toNat! args[5]!.toNat! args[6]!.toNat! gs
+    return
   if args[0]! == "shrink" then
     -- shrink N W K STEPS SEED FILE IDX
     let n := args[1]!.toNat!; let w := args[2]!.toNat!
