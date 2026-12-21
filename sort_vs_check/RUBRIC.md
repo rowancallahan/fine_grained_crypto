@@ -421,3 +421,14 @@ Two-key lead: `Tests/IsolatedCheck.lean` (`deepFive4_no_frontier`, kernel `decid
 - Data: no circuit isolates two levels in 1..w-2 ("NoDoubleIsolation", not formalised); mechanism observed: the prefix chain stops at an isolated level.
 - Build: `Build completed successfully (5963 jobs)`.
 - Started in-session adversary (branch lead/adversary) on the TopBlock2 split (typed >= 10, frontier >= 2).
+
+## Update 64 (2026-12-21 ~04:55 UTC)
+- Merged (in separate worktree; main checkout is held by the adversary subagent): `TopBlock3.lean`, `BlockMask.lean` (ladder lead), machine lead iso/attack data, two-key lead `TwoKeyBase9` reduction (finite checks not kernel-checked). Build: `Build completed successfully (5975 jobs)`.
+- Axioms printed by me: `strictSeparation_three_of_topBlock23`, `blockSix3_of_topBlock3`: [propext, Classical.choice, Quot.sound].
+- Live route restated: `TopBlock2 -> TopBlock3 -> forall W >= 1, StrictSeparation 3 W` (both unrestricted, no size hypothesis).
+- Forced-mask attack on block of 2 (machine lead, width 4, r <= 80): floor 14; TopBlock2 unbroken. Width 5 and block of 3 not attacked yet. Not recomputed by me.
+- CHANGED STATEMENT: the split `TypedTenTwoFrontier` (10 distinct typed + 2 untyped) is false on data as a fixed split: (typed, untyped) = (9,4), (8,5), (9,5), (8,6) occur; min sum 13. Old: typed >= 10 and untyped >= 2. New target: trade-off typed + untyped >= 12 (each typed coincidence charged to an extra untyped loss). The implication `topBlockSplit_of_ten_two` stays proved but its hypothesis is false on data.
+- Also false on data: block superadditivity (242 top blocks at w=4); every-block / non-top-block forms (deepFive4 block (2,3) loses 10). Only the top block survives.
+- New open mechanism Props: `HiddenTopMaskDep`, `HiddenTopMaskColl` (164/164 on data).
+- Note: an earlier RUBRIC commit accidentally included the adversary subagent's in-progress files (`AdversaryMain.lean`, `Adversary.lean`); they build; final versions come with its branch.
+- Fan-out: three in-session agents on TopBlock2 (frontier/trade-off, sequential ties, contradiction via masks), working outside the repo.
