@@ -413,3 +413,11 @@ Two-key lead: `Isolated.lean` (no sorry; lead reports standard axioms): P1 `outJ
 ## Update 62 (2026-12-21)
 
 Two-key lead: `Tests/IsolatedCheck.lean` (`deepFive4_no_frontier`, kernel `decide`; table-level refutation of `NoIsolatedDeep`, not yet a formal `not_noIsolatedDeep`). `TopBlock.lean` (no sorry; axioms of `blockSix2_of_topBlock2`, `blk_frontier_lost_untyped`, `topBlock2_of_split` printed by me: standard). Proved: the block tie of levels 0,1 leaves a sorter family; the four block outputs, block literals and block swap classes are dead; block frontier lemma (non-dead gate with dead gate input is lost and not block-typed); `topBlock2_of_split`, `topBlockSplit_of_ten_two`, `blockSix2_of_topBlock2` (no size hypothesis needed). Open Props: `TopBlock2` (every two-key sorter of width ≥ 3 loses ≥ 12 under the top block tie for some tie vector), `TopBlockSplit`, `TypedTenTwoFrontier`. Not proved: typed lost ≥ 10 (needs distinctness of outputs/readers across the two levels). Machine lead: on deepFive4 the bottom block of 2 loses 10–11 (so only "best/top block" can hold). Build 5961 jobs.
+
+## Update 63 (2026-12-21 ~04:05 UTC)
+- Merged `DeepLeak.lean` (ladder lead). Proved (lead reports standard axioms; not printed by me): `untyped_lost_of_leak`, `carrier_of_leakyDeep`, `deepSix_of_typedFive_leakyDeep`, `deepSix_of_typedFive_leak23`.
+- New open Prop `Leak23`: every width >= 4 sorter leaks (dead gate feeding a live gate) at level 2 or 3. Holds on 5442 circuits (exe, not kernel-checked). Off the live block route (DeepSix itself is refuted without size limit; this is the "some deep level" form).
+- `NoIsolatedDeep` refuted again at width 4 by lead's `m4_j2.json` (exe only).
+- Data: no circuit isolates two levels in 1..w-2 ("NoDoubleIsolation", not formalised); mechanism observed: the prefix chain stops at an isolated level.
+- Build: `Build completed successfully (5963 jobs)`.
+- Started in-session adversary (branch lead/adversary) on the TopBlock2 split (typed >= 10, frontier >= 2).

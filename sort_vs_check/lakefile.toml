@@ -90,3 +90,8 @@ root = "DeepSplitMain"
 [[lean_exe]]
 name = "isolated"
 root = "IsolatedMain"
+
+# Adversarial test of the TopBlock split (typed >= 10, frontier >= 2): `lake exe adversary FILE...`.
+[[lean_exe]]
+name = "adversary"
+root = "AdversaryMain"
