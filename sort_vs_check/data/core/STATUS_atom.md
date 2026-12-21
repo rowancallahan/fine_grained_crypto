@@ -386,3 +386,32 @@ Gap to 6 per pair: guaranteed 2 at every pair (masked pairs), 3 hoped for non-ma
 > **InteriorUses.** In a cone-minimal sorter circuit and an interior pair j, the gates that are LocalDegen under the tie at j include two readers and at least one gate per use (u1), (u2), (u3), and these are pairwise distinct. That gives 5. A sixth comes from a constant successor of the use-(u3) gate, whose output feeds all lower routing, so it has a non-output consumer.
 
 The "pairwise distinct" part is where masking could merge uses into one gate. It is the open core.
+
+## InteriorSix refuted; exact-loss version (2026-12-21, lead)
+
+**Refutation.** `CircTest.astraInterior_tables` (AstraInterior.lean, kernel `decide`, no native_decide) exhibits a 36-gate width-3 sorter. Its gates compute distinct classes, and the middle pair has only 4 locally degenerate gates (`degCount`) under either tie. The exact loss there is 11 and 12. So the local count at a fixed interior pair is dead, and **InteriorUses with it**: in that circuit the uses are served through masks with top and bottom parities, and the cancellations are non-local.
+- The Lean `InteriorSix` Prop is marked REFUTED in `InteriorSix.lean`.
+- The formal refutation of the Prop itself still needs the bridge `degCount` = number of `LocalDegen` gates over `Der` (machine lead's bridge step (c), pending).
+
+**Replacement (`InteriorSix.lean`):**
+- `InteriorSixExact` (open Prop) is the fixed interior tie j = 1 with **exact class loss** ≥ 6, for S or its dual. It is `TwoKeyPairSixFrom1` with j fixed.
+- Proved: `pairSix_of_interiorSixExact` and `strictSeparation_three_of_interiorSixExact` (axioms propext, Classical.choice, Quot.sound).
+- Data: the exact loss at the middle pair is 11 and 12 in Astra's circuit. The local count was 7 on the optimal circuits, and the exact count is at least that.
+
+**Function-level accounting of the exact loss at pair j.**
+- **Split.** Split S into I (classes independent of pair j) and D (classes depending on it). Classes in I are unchanged by the tie and stay distinct. So
+  `loss = |D| − |new|`, where new = the images of D that are neither trivial nor already in I.
+- **Forced members of D:**
+  - the outputs at j, min_j and max_j, which become the constant c. These are **always lost**.
+  - the lower outputs, i > j, which become residual-sorter outputs. These are lost only if S already contains those residual functions independently of the pair.
+  - the readers, which are always lost: a reader r = op(±a_j or ±b_j, y) restricts to op(c, y|), which is a constant, y| or ¬y|.
+- **Proved by hand, for a non-top pair: exact loss ≥ 3**, and ≥ 4 when no output at j is a reader.
+  - An output at j is never an AND-type reader. For example, with a_j = 0, min_j = ¬s∧b_j is not identically 0.
+  - If both outputs at j were XOR readers, min_j = a_j ⊕ y₁ and max_j = b_j ⊕ y₂, with no other readers, then y₂ cannot depend on the pair. But max_j ⊕ b_j = ¬s ∧ (a_j⊕b_j) depends on a_j, a contradiction.
+  - So |readers ∪ {min_j, max_j}| ≥ 3, and all of these classes are lost.
+  - This is not formalised yet. `pairReaders_two` supplies the readers, and it is a short addition.
+- **Gap to 6.** The remaining 2–3 must come from |D| − |new| beyond readers and outputs, i.e. from internal pair-dependent classes whose images coincide.
+  - Astra's circuit shows these can be non-local and plentiful (loss 11).
+  - A function-level argument would need a lower bound on the internal pair-dependent classes that *any* SL family must contain, minus the new classes the tie can create. The new classes are at most the residual's lower outputs not already in S, plus internal images.
+  - I do not have such a bound. In particular, nothing so far limits |new|. A circuit could make the residual-sorter outputs "new" and thereby keep the loss small.
+  - So the next precise sub-claim is: **at an interior pair, |new| ≤ |D| − 6**, equivalently exact loss ≥ 6. This is the open statement itself. No smaller function-level piece has been isolated yet.
