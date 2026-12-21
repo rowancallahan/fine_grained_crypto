@@ -99,3 +99,7 @@ root = "BlockMaskMain"
 [[lean_exe]]
 name = "adversary"
 root = "AdversaryMain"
+
+[[lean_exe]]
+name = "topsplit"
+root = "TopSplitMain"
