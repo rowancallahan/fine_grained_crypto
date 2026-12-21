@@ -656,3 +656,27 @@ Full `lake build` → "Build completed successfully"; sorry warnings unchanged.
 - Piece B (a pure-prefix class exists) is not needed for the assembly. It belongs to the proof of C.
 
 **(2) `TwoKeyBase9`:** a helper is attempting a kernel-checked proof or a reduction. It builds on `sort22_N8` plus new pruning: the top-tie residual is a width-1 family with ≤ 4 classes, and the bottom-tie residual is a 2-variable family with ≤ 5 classes.
+
+## Deep C split by reader shape (2026-12-21, lead)
+
+`SortVsCheck/DeepCShape.lean` is root-imported. No sorry or axiom; the theorems below depend only on [propext, Classical.choice, Quot.sound]. A *reader* (`ReaderJ j`) is a gate with an input equal to ±a_j or ±b_j.
+
+**Proved:**
+- `unary_cases` (the core of C-shape): a binary operation with one argument fixed is constant, the identity or negation. So under the tie a reader restricts to a constant or to ± its other input.
+- `lost_of_degen`: a `Degen` gate is lost (`lostGate`), in any derivation.
+- `lost_of_const_input` (C-const): a gate with an input restricting to a constant is lost.
+- `reader_lost`: every reader of level j is lost under the tie at j.
+- `deepC_of_pieces : CPieces → DeepC`, and `deepSix_of_A_pieces : DeepA → CPieces → DeepSix`.
+
+**Open statements:**
+- `CConstSuccAt j`: every reader of level j that restricts to a constant has a successor that is not S4-type.
+- `CMaskedAt j`: if no reader restricts to a constant, a tie at j losing ≥ 5 loses a non-S4-type gate.
+- `CPieces`: in every sorter family of width ≥ 4, some deep level j carries both statements, in every derivation of S and of its dual.
+
+**Wording changed, recorded in the file header:**
+- **(1) C-shape** is proved as the dichotomy "constant or ± co-input". The names R1, R2 and R3 only classify which tie value gives the constant, and the split on "some reader is constant" already covers that.
+- **(2) CConstSucc** requires the non-S4 successor to *exist*. A constant reader with no successor gives nothing.
+- **(3) C-masked** becomes "no reader restricts to a constant". That is the complementary case, and it includes R2 readers at their non-constant value, so **R2 needs no separate reduction**.
+- **(4) Same level.** Both pieces must hold at the same deep level, chosen per family.
+
+**Status of the reduction:** three-key separation follows from DeepA, CPieces, `PairFiveAt3` and `TwoKeyBase9`. `DeepSixSmall` is implied by DeepSix, which is implied by DeepA + CPieces. The `TwoKeyBase9` helper is still running.

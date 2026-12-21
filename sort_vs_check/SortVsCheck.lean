@@ -231,6 +231,7 @@ public import SortVsCheck.SixthSplit
 public import SortVsCheck.LostSets
 public import SortVsCheck.DeepSix
 public import SortVsCheck.DeepChain
+public import SortVsCheck.DeepCShape
 public import SortVsCheck.PairReaders
 public import SortVsCheck.TwoKeyTopPiecesFrom1
 public import SortVsCheck.Seed14
