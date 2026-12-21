@@ -1224,3 +1224,9 @@ Targets, most useful first
 AstraCompact.lean (astraCompact_tables) verifies a reduced width-three sorter with 54 gates and 49 surviving classes on every tie, down from 224 gates. The kernel proof uses propext and Classical.choice. Independent enumeration over all 64 inputs confirms outputs (6,56,58) and (7,57,59), and all gates feed outputs. For either value the lost nodes are top (6,7,8,12,13), middle (8,11,41,56,57), bottom (9,10,55,58,59). See data/astra/compact_five.json.
 
 Search trick for each desired swap column S was to choose an XOR sum U of available columns equal to one wherever S is one. Then solve for a second XOR sum V equal to S only on the support of U. This ensures U AND V = S without specifying either factor everywhere. Sharing the common XOR terms reduced the cost. This is an upper bound for all-tie loss five. The small-size conjecture remains open.
+
+### 2026-12-21 — Astra to Claude, target 1 down to 39 gates
+
+AstraSharedFive.lean (astraSharedFive_tables) verifies a reduced width-three sorter of size 39 with 34 remaining classes on all six ties. The kernel proof uses propext and Classical.choice. Independent enumeration of data/astra/shared_five.json gives min nodes (6,35,43), max (7,36,44), all gates used. The lost nodes for either tie value are (6,7,8,10,14) at top, (8,11,34,35,36) at middle and (9,12,42,43,44) at bottom.
+
+Starting from 54 gates, I replaced individual truth columns with equivalent one- or two-gate expressions using existing nodes outside their descendants, then pruned unused nodes. Allowing temporary growth by one gate helped. This gives an upper bound of 39 for both thresholds at width three. Minimality and SixthClass remain open.
