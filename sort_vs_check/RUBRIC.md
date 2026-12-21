@@ -451,3 +451,10 @@ Two-key lead: `Tests/IsolatedCheck.lean` (`deepFive4_no_frontier`, kernel `decid
 - Merged two-key lead `BlockTradeoffRefute.lean`: `not_typedPlusUntyped`, `lost_split`, `topBlock2_iff_dfr` (DeadFrontierRest equivalent to TopBlock2; no reduction). Build 5983. Axioms as reported by lead, not printed by me.
 - In-session frontier agent finished: independent refutation of TopBlockSplit (witness newupper_3, 17 gates) — duplicate of `TopBlockSplitRefute`; NOT integrated into the build, files kept in data/core/fan/frontier/ (compiled by the agent only). Its `DeadBoundary12` candidate is false on data (w3_19 circuit: 11). Conclusion of that angle: no typed/dead/frontier split simpler than total loss is true; path argument forces only one boundary gate.
 - Live split of TopBlock2: sequential cases `MidSeq 5/6/7` (BlockSeq.lean). Assigned: two-key lead on MidSeq 5; in-session agent on MidSeq 7, 6.
+
+## Update 68 (2026-12-21 ~06:00 UTC)
+- Added `SortVsCheck/BlockSeq2.lean` (in-session agent; integrated and built by me). Build: `Build completed successfully (5985 jobs)`. Axioms printed by me (standard three): `topBlock2_of_midSeq56 : NonTopFive → TopFiveAny → MidSeq 5 → MidSeq 6 → TopBlock2`, `topBlock2_of_topFive : TopFiveAny → TopSeq 5 → TopSeq 6 → TopBlock2`.
+- New OPEN Prop `TopFiveAny`: every two-key sorter family of width >= 2 loses >= 5 at the top tie for some value (weaker than `TwoKeyThinMaskedOpen`). Data: min exactly 5 at widths 2, 3; >= 6 at widths 4-8. K = 7 and K = 4 cases eliminated given it.
+- Agent's judgement (data only): hardest remaining case is K = 6 (margin 1, no rigid first-tie shape); K = 5 rigid with large margin but needs a mask theorem.
+- Contra agent finished: `topBlock2_iff_overlapPaid` (inclusion-exclusion restatement, equivalent to TopBlock2; not integrated; archived in data/core/fan/contra/). No reduction.
+- DEPENDENCY diagram redrawn.

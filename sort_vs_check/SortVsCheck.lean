@@ -293,3 +293,4 @@ public import SortVsCheck.BlockMask
 public import SortVsCheck.Tiny.Sort22dBase9
 import SortVsCheck.Adversary
 public import SortVsCheck.BlockSeq
+public import SortVsCheck.BlockSeq2
