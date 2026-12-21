@@ -1,0 +1,736 @@
+stdCirc 4
+ circuit size 24 classes 24
+  j=2 c=0 loss=7 types=[rd, oth, rd, oth, swap, out, out] P=false ppNonOut=5 sixth=[c4:oth:L[2, 3]:triv, c6:oth:L[2, 3]:triv]
+  j=2 c=1 loss=7 types=[rd, oth, rd, oth, swap, out, out] P=false ppNonOut=5 sixth=[c4:oth:L[2, 3]:triv, c6:oth:L[2, 3]:triv]
+  j=3 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=8 sixth=[]
+  j=3 c=1 loss=6 types=[rd, rd, oth, swap, out, out] P=true ppNonOut=8 sixth=[c6:oth:L[2, 3]:=c5:pp/pp]
+SUMMARY stdCirc 4: circuits 1, DeepSix holds 1, deep ties 4, loss=5 1 (typed 2out+2rd+1swap 1), loss>=6 3 (with oth/pp lost gate 3; that gate triv or merges with pp 3; P holds 1), P ties 2 (of which loss>=6 1), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 5, ties with >=5 typed lost 4, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+chainCirc 4
+ circuit size 28 classes 28
+  j=2 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=2 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=3 c=0 loss=6 types=[rd, rd, rd, swap, out, out] P=true ppNonOut=7 sixth=[]
+  j=3 c=1 loss=6 types=[rd, rd, rd, swap, out, out] P=true ppNonOut=7 sixth=[]
+SUMMARY chainCirc 4: circuits 1, DeepSix holds 1, deep ties 4, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 4 (with oth/pp lost gate 2; that gate triv or merges with pp 2; P holds 4), P ties 4 (of which loss>=6 4), P at every deep tie 1, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 4, ties with >=5 typed lost 4, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+stdCirc 5
+ circuit size 31 classes 31
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c9:oth:L[2, 3, 4]:=c7:oth, c10:oth:L[2, 3, 4]:=c7:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c9:oth:L[2, 3, 4]:=c7:oth, c10:oth:L[2, 3, 4]:=c7:oth]
+  j=3 c=0 loss=7 types=[rd, oth, rd, oth, swap, out, out] P=false ppNonOut=8 sixth=[c5:oth:L[3, 4]:triv, c7:oth:L[3, 4]:triv]
+  j=3 c=1 loss=7 types=[rd, oth, rd, oth, swap, out, out] P=false ppNonOut=8 sixth=[c5:oth:L[3, 4]:triv, c7:oth:L[3, 4]:triv]
+  j=4 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=11 sixth=[]
+  j=4 c=1 loss=6 types=[rd, rd, oth, swap, out, out] P=true ppNonOut=11 sixth=[c7:oth:L[3, 4]:=c6:pp/pp]
+SUMMARY stdCirc 5: circuits 1, DeepSix holds 1, deep ties 6, loss=5 1 (typed 2out+2rd+1swap 1), loss>=6 5 (with oth/pp lost gate 5; that gate triv or merges with pp 3; P holds 1), P ties 2 (of which loss>=6 1), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 5, ties with >=5 typed lost 6, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+chainCirc 5
+ circuit size 36 classes 36
+  j=2 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=2 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=3 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=7 sixth=[c8:oth:L[0, 1, 2, 3]:=c6:pp/pp]
+  j=3 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=7 sixth=[c8:oth:L[0, 1, 2, 3]:=c6:pp/pp]
+  j=4 c=0 loss=6 types=[rd, rd, rd, swap, out, out] P=false ppNonOut=10 sixth=[]
+  j=4 c=1 loss=6 types=[rd, rd, rd, swap, out, out] P=false ppNonOut=10 sixth=[]
+SUMMARY chainCirc 5: circuits 1, DeepSix holds 1, deep ties 6, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 6 (with oth/pp lost gate 4; that gate triv or merges with pp 4; P holds 4), P ties 4 (of which loss>=6 4), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 4, ties with >=5 typed lost 6, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+stdCirc 6
+ circuit size 38 classes 38
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c13:oth:L[2, 3, 4, 5]:=c11:oth, c14:oth:L[2, 3, 4, 5]:=c11:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c13:oth:L[2, 3, 4, 5]:=c11:oth, c14:oth:L[2, 3, 4, 5]:=c11:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c10:oth:L[3, 4, 5]:=c8:oth, c11:oth:L[3, 4, 5]:=c8:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c10:oth:L[3, 4, 5]:=c8:oth, c11:oth:L[3, 4, 5]:=c8:oth]
+  j=4 c=0 loss=7 types=[rd, oth, rd, oth, swap, out, out] P=false ppNonOut=11 sixth=[c6:oth:L[4, 5]:triv, c8:oth:L[4, 5]:triv]
+  j=4 c=1 loss=7 types=[rd, oth, rd, oth, swap, out, out] P=false ppNonOut=11 sixth=[c6:oth:L[4, 5]:triv, c8:oth:L[4, 5]:triv]
+  j=5 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=14 sixth=[]
+  j=5 c=1 loss=6 types=[rd, rd, oth, swap, out, out] P=true ppNonOut=14 sixth=[c8:oth:L[4, 5]:=c7:pp/pp]
+SUMMARY stdCirc 6: circuits 1, DeepSix holds 1, deep ties 8, loss=5 1 (typed 2out+2rd+1swap 1), loss>=6 7 (with oth/pp lost gate 7; that gate triv or merges with pp 3; P holds 1), P ties 2 (of which loss>=6 1), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 5, ties with >=5 typed lost 8, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+chainCirc 6
+ circuit size 44 classes 44
+  j=2 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=2 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=3 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=7 sixth=[c8:oth:L[0, 1, 2, 3]:=c6:pp/pp]
+  j=3 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=7 sixth=[c8:oth:L[0, 1, 2, 3]:=c6:pp/pp]
+  j=4 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=10 sixth=[c10:oth:L[0, 1, 2, 3, 4]:=c8:pp/pp]
+  j=4 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=10 sixth=[c10:oth:L[0, 1, 2, 3, 4]:=c8:pp/pp]
+  j=5 c=0 loss=6 types=[rd, rd, rd, swap, out, out] P=false ppNonOut=13 sixth=[]
+  j=5 c=1 loss=6 types=[rd, rd, rd, swap, out, out] P=false ppNonOut=13 sixth=[]
+SUMMARY chainCirc 6: circuits 1, DeepSix holds 1, deep ties 8, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 8 (with oth/pp lost gate 6; that gate triv or merges with pp 6; P holds 6), P ties 6 (of which loss>=6 6), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 4, ties with >=5 typed lost 8, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+stdCirc 7
+ circuit size 45 classes 45
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c17:oth:L[2, 3, 4, 5, 6]:=c15:oth, c18:oth:L[2, 3, 4, 5, 6]:=c15:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c17:oth:L[2, 3, 4, 5, 6]:=c15:oth, c18:oth:L[2, 3, 4, 5, 6]:=c15:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c14:oth:L[3, 4, 5, 6]:=c12:oth, c15:oth:L[3, 4, 5, 6]:=c12:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c14:oth:L[3, 4, 5, 6]:=c12:oth, c15:oth:L[3, 4, 5, 6]:=c12:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=11 sixth=[c11:oth:L[4, 5, 6]:=c9:oth, c12:oth:L[4, 5, 6]:=c9:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=11 sixth=[c11:oth:L[4, 5, 6]:=c9:oth, c12:oth:L[4, 5, 6]:=c9:oth]
+  j=5 c=0 loss=7 types=[rd, oth, rd, oth, swap, out, out] P=false ppNonOut=14 sixth=[c7:oth:L[5, 6]:triv, c9:oth:L[5, 6]:triv]
+  j=5 c=1 loss=7 types=[rd, oth, rd, oth, swap, out, out] P=false ppNonOut=14 sixth=[c7:oth:L[5, 6]:triv, c9:oth:L[5, 6]:triv]
+  j=6 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=17 sixth=[]
+  j=6 c=1 loss=6 types=[rd, rd, oth, swap, out, out] P=true ppNonOut=17 sixth=[c9:oth:L[5, 6]:=c8:pp/pp]
+SUMMARY stdCirc 7: circuits 1, DeepSix holds 1, deep ties 10, loss=5 1 (typed 2out+2rd+1swap 1), loss>=6 9 (with oth/pp lost gate 9; that gate triv or merges with pp 3; P holds 1), P ties 2 (of which loss>=6 1), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 5, ties with >=5 typed lost 10, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+chainCirc 7
+ circuit size 52 classes 52
+  j=2 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=2 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=3 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=7 sixth=[c8:oth:L[0, 1, 2, 3]:=c6:pp/pp]
+  j=3 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=7 sixth=[c8:oth:L[0, 1, 2, 3]:=c6:pp/pp]
+  j=4 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=10 sixth=[c10:oth:L[0, 1, 2, 3, 4]:=c8:pp/pp]
+  j=4 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=10 sixth=[c10:oth:L[0, 1, 2, 3, 4]:=c8:pp/pp]
+  j=5 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=13 sixth=[c12:oth:L[0, 1, 2, 3, 4, 5]:=c10:pp/pp]
+  j=5 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=13 sixth=[c12:oth:L[0, 1, 2, 3, 4, 5]:=c10:pp/pp]
+  j=6 c=0 loss=6 types=[rd, rd, rd, swap, out, out] P=false ppNonOut=16 sixth=[]
+  j=6 c=1 loss=6 types=[rd, rd, rd, swap, out, out] P=false ppNonOut=16 sixth=[]
+SUMMARY chainCirc 7: circuits 1, DeepSix holds 1, deep ties 10, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 10 (with oth/pp lost gate 8; that gate triv or merges with pp 8; P holds 8), P ties 8 (of which loss>=6 8), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 4, ties with >=5 typed lost 10, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+stdCirc 8
+ circuit size 52 classes 52
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c21:oth:L[2, 3, 4, 5, 6, 7]:=c19:oth, c22:oth:L[2, 3, 4, 5, 6, 7]:=c19:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c21:oth:L[2, 3, 4, 5, 6, 7]:=c19:oth, c22:oth:L[2, 3, 4, 5, 6, 7]:=c19:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c18:oth:L[3, 4, 5, 6, 7]:=c16:oth, c19:oth:L[3, 4, 5, 6, 7]:=c16:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c18:oth:L[3, 4, 5, 6, 7]:=c16:oth, c19:oth:L[3, 4, 5, 6, 7]:=c16:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=11 sixth=[c15:oth:L[4, 5, 6, 7]:=c13:oth, c16:oth:L[4, 5, 6, 7]:=c13:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=11 sixth=[c15:oth:L[4, 5, 6, 7]:=c13:oth, c16:oth:L[4, 5, 6, 7]:=c13:oth]
+  j=5 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c12:oth:L[5, 6, 7]:=c10:oth, c13:oth:L[5, 6, 7]:=c10:oth]
+  j=5 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c12:oth:L[5, 6, 7]:=c10:oth, c13:oth:L[5, 6, 7]:=c10:oth]
+  j=6 c=0 loss=7 types=[rd, oth, rd, oth, swap, out, out] P=false ppNonOut=17 sixth=[c8:oth:L[6, 7]:triv, c10:oth:L[6, 7]:triv]
+  j=6 c=1 loss=7 types=[rd, oth, rd, oth, swap, out, out] P=false ppNonOut=17 sixth=[c8:oth:L[6, 7]:triv, c10:oth:L[6, 7]:triv]
+  j=7 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=20 sixth=[]
+  j=7 c=1 loss=6 types=[rd, rd, oth, swap, out, out] P=true ppNonOut=20 sixth=[c10:oth:L[6, 7]:=c9:pp/pp]
+SUMMARY stdCirc 8: circuits 1, DeepSix holds 1, deep ties 12, loss=5 1 (typed 2out+2rd+1swap 1), loss>=6 11 (with oth/pp lost gate 11; that gate triv or merges with pp 3; P holds 1), P ties 2 (of which loss>=6 1), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 5, ties with >=5 typed lost 12, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+chainCirc 8
+ circuit size 60 classes 60
+  j=2 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=2 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=3 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=7 sixth=[c8:oth:L[0, 1, 2, 3]:=c6:pp/pp]
+  j=3 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=7 sixth=[c8:oth:L[0, 1, 2, 3]:=c6:pp/pp]
+  j=4 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=10 sixth=[c10:oth:L[0, 1, 2, 3, 4]:=c8:pp/pp]
+  j=4 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=10 sixth=[c10:oth:L[0, 1, 2, 3, 4]:=c8:pp/pp]
+  j=5 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=13 sixth=[c12:oth:L[0, 1, 2, 3, 4, 5]:=c10:pp/pp]
+  j=5 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=13 sixth=[c12:oth:L[0, 1, 2, 3, 4, 5]:=c10:pp/pp]
+  j=6 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=16 sixth=[c14:oth:L[0, 1, 2, 3, 4, 5, 6]:=c12:pp/pp]
+  j=6 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=16 sixth=[c14:oth:L[0, 1, 2, 3, 4, 5, 6]:=c12:pp/pp]
+  j=7 c=0 loss=6 types=[rd, rd, rd, swap, out, out] P=false ppNonOut=19 sixth=[]
+  j=7 c=1 loss=6 types=[rd, rd, rd, swap, out, out] P=false ppNonOut=19 sixth=[]
+SUMMARY chainCirc 8: circuits 1, DeepSix holds 1, deep ties 12, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 12 (with oth/pp lost gate 10; that gate triv or merges with pp 10; P holds 10), P ties 10 (of which loss>=6 10), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 4, ties with >=5 typed lost 12, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/astra/four_mask.json w=4
+ circuit size 28 classes 28
+  j=2 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=2 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=3 c=0 loss=6 types=[rd, rd, rd, swap, out, out] P=true ppNonOut=7 sixth=[]
+  j=3 c=1 loss=6 types=[rd, rd, rd, swap, out, out] P=true ppNonOut=7 sixth=[]
+SUMMARY data/astra/four_mask.json: circuits 1, DeepSix holds 1, deep ties 4, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 4 (with oth/pp lost gate 2; that gate triv or merges with pp 2; P holds 4), P ties 4 (of which loss>=6 4), P at every deep tie 1, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 4, ties with >=5 typed lost 4, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/chain/chain_4.json w=4
+ circuit size 28 classes 28
+  j=2 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=2 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=3 c=0 loss=6 types=[rd, rd, rd, swap, out, out] P=true ppNonOut=7 sixth=[]
+  j=3 c=1 loss=6 types=[rd, rd, rd, swap, out, out] P=true ppNonOut=7 sixth=[]
+SUMMARY data/core/twokey6/circuits/chain/chain_4.json: circuits 1, DeepSix holds 1, deep ties 4, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 4 (with oth/pp lost gate 2; that gate triv or merges with pp 2; P holds 4), P ties 4 (of which loss>=6 4), P at every deep tie 1, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 4, ties with >=5 typed lost 4, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/chain/chain_5.json w=5
+ circuit size 36 classes 36
+  j=2 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=2 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=3 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=7 sixth=[c8:oth:L[0, 1, 2, 3]:=c6:pp/pp]
+  j=3 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=7 sixth=[c8:oth:L[0, 1, 2, 3]:=c6:pp/pp]
+  j=4 c=0 loss=6 types=[rd, rd, rd, swap, out, out] P=false ppNonOut=10 sixth=[]
+  j=4 c=1 loss=6 types=[rd, rd, rd, swap, out, out] P=false ppNonOut=10 sixth=[]
+SUMMARY data/core/twokey6/circuits/chain/chain_5.json: circuits 1, DeepSix holds 1, deep ties 6, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 6 (with oth/pp lost gate 4; that gate triv or merges with pp 4; P holds 4), P ties 4 (of which loss>=6 4), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 4, ties with >=5 typed lost 6, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/chain/chain_6.json w=6
+ circuit size 44 classes 44
+  j=2 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=2 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=3 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=7 sixth=[c8:oth:L[0, 1, 2, 3]:=c6:pp/pp]
+  j=3 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=7 sixth=[c8:oth:L[0, 1, 2, 3]:=c6:pp/pp]
+  j=4 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=10 sixth=[c10:oth:L[0, 1, 2, 3, 4]:=c8:pp/pp]
+  j=4 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=10 sixth=[c10:oth:L[0, 1, 2, 3, 4]:=c8:pp/pp]
+  j=5 c=0 loss=6 types=[rd, rd, rd, swap, out, out] P=false ppNonOut=13 sixth=[]
+  j=5 c=1 loss=6 types=[rd, rd, rd, swap, out, out] P=false ppNonOut=13 sixth=[]
+SUMMARY data/core/twokey6/circuits/chain/chain_6.json: circuits 1, DeepSix holds 1, deep ties 8, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 8 (with oth/pp lost gate 6; that gate triv or merges with pp 6; P holds 6), P ties 6 (of which loss>=6 6), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 4, ties with >=5 typed lost 8, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/chain/chain_7.json w=7
+ circuit size 52 classes 52
+  j=2 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=2 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=3 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=7 sixth=[c8:oth:L[0, 1, 2, 3]:=c6:pp/pp]
+  j=3 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=7 sixth=[c8:oth:L[0, 1, 2, 3]:=c6:pp/pp]
+  j=4 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=10 sixth=[c10:oth:L[0, 1, 2, 3, 4]:=c8:pp/pp]
+  j=4 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=10 sixth=[c10:oth:L[0, 1, 2, 3, 4]:=c8:pp/pp]
+  j=5 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=13 sixth=[c12:oth:L[0, 1, 2, 3, 4, 5]:=c10:pp/pp]
+  j=5 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=13 sixth=[c12:oth:L[0, 1, 2, 3, 4, 5]:=c10:pp/pp]
+  j=6 c=0 loss=6 types=[rd, rd, rd, swap, out, out] P=false ppNonOut=16 sixth=[]
+  j=6 c=1 loss=6 types=[rd, rd, rd, swap, out, out] P=false ppNonOut=16 sixth=[]
+SUMMARY data/core/twokey6/circuits/chain/chain_7.json: circuits 1, DeepSix holds 1, deep ties 10, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 10 (with oth/pp lost gate 8; that gate triv or merges with pp 8; P holds 8), P ties 8 (of which loss>=6 8), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 4, ties with >=5 typed lost 10, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/chain/chain_8.json w=8
+ circuit size 60 classes 60
+  j=2 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=2 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=4 sixth=[c6:oth:L[0, 1, 2]:=c4:pp/pp]
+  j=3 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=7 sixth=[c8:oth:L[0, 1, 2, 3]:=c6:pp/pp]
+  j=3 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=7 sixth=[c8:oth:L[0, 1, 2, 3]:=c6:pp/pp]
+  j=4 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=10 sixth=[c10:oth:L[0, 1, 2, 3, 4]:=c8:pp/pp]
+  j=4 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=10 sixth=[c10:oth:L[0, 1, 2, 3, 4]:=c8:pp/pp]
+  j=5 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=13 sixth=[c12:oth:L[0, 1, 2, 3, 4, 5]:=c10:pp/pp]
+  j=5 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=13 sixth=[c12:oth:L[0, 1, 2, 3, 4, 5]:=c10:pp/pp]
+  j=6 c=0 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=16 sixth=[c14:oth:L[0, 1, 2, 3, 4, 5, 6]:=c12:pp/pp]
+  j=6 c=1 loss=6 types=[rd, oth, rd, swap, out, out] P=true ppNonOut=16 sixth=[c14:oth:L[0, 1, 2, 3, 4, 5, 6]:=c12:pp/pp]
+  j=7 c=0 loss=6 types=[rd, rd, rd, swap, out, out] P=false ppNonOut=19 sixth=[]
+  j=7 c=1 loss=6 types=[rd, rd, rd, swap, out, out] P=false ppNonOut=19 sixth=[]
+SUMMARY data/core/twokey6/circuits/chain/chain_8.json: circuits 1, DeepSix holds 1, deep ties 12, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 12 (with oth/pp lost gate 10; that gate triv or merges with pp 10; P holds 10), P ties 10 (of which loss>=6 10), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 4, ties with >=5 typed lost 12, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/long/long_4.json w=4
+ circuit size 24 classes 24
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c5:oth:L[2, 3]:triv, c6:oth:L[2, 3]:triv]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c5:oth:L[2, 3]:triv, c6:oth:L[2, 3]:triv]
+  j=3 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=8 sixth=[]
+  j=3 c=1 loss=6 types=[rd, rd, oth, swap, out, out] P=true ppNonOut=8 sixth=[c6:oth:L[2, 3]:=c4:pp/pp]
+ circuit size 26 classes 26
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=4 sixth=[c3:oth:L[2, 3]:triv, c4:oth:L[2, 3]:=c0:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=4 sixth=[c3:oth:L[2, 3]:triv, c4:oth:L[2, 3]:=c0:oth]
+  j=3 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=6 sixth=[c2:oth:L[2, 3]:triv, c4:oth:L[2, 3]:=c3:oth]
+  j=3 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=6 sixth=[c2:oth:L[2, 3]:triv, c4:oth:L[2, 3]:=c3:oth]
+ circuit size 30 classes 30
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=2 sixth=[c3:oth:L[2, 3]:triv, c4:oth:L[2, 3]:=c0:oth]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=2 sixth=[c3:oth:L[2, 3]:triv, c4:oth:L[2, 3]:=c0:oth]
+  j=3 c=0 loss=8 types=[rd, oth, oth, rd, rd, out, rd, out] P=false ppNonOut=3 sixth=[c2:oth:L[2, 3]:triv, c4:oth:L[2, 3]:=c3:oth]
+  j=3 c=1 loss=8 types=[rd, oth, oth, rd, rd, out, rd, out] P=false ppNonOut=3 sixth=[c2:oth:L[2, 3]:triv, c4:oth:L[2, 3]:=c3:oth]
+ circuit size 27 classes 27
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp]
+SUMMARY data/core/twokey6/circuits/long/long_4.json: circuits 4, DeepSix holds 4, deep ties 16, loss=5 1 (typed 2out+2rd+1swap 1), loss>=6 15 (with oth/pp lost gate 15; that gate triv or merges with pp 15; P holds 5), P ties 6 (of which loss>=6 5), P at every deep tie 1, P at some 2, some tie with loss>=6 and P 2, min #pp non-output classes 2, ties with >=5 typed lost 16, min typed lost 5, circuits with Carrier 4, circuits with carrier merging into a j-free class or trivial 4
+data/core/twokey6/circuits/long/long_5.json w=5
+ circuit size 33 classes 33
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=4 sixth=[c7:oth:L[2, 3, 4]:triv, c8:oth:L[2, 3, 4]:=c4:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=4 sixth=[c7:oth:L[2, 3, 4]:triv, c8:oth:L[2, 3, 4]:=c4:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=6 sixth=[c3:oth:L[3, 4]:triv, c4:oth:L[3, 4]:=c0:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=6 sixth=[c3:oth:L[3, 4]:triv, c4:oth:L[3, 4]:=c0:oth]
+  j=4 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=8 sixth=[c2:oth:L[3, 4]:triv, c4:oth:L[3, 4]:=c3:oth]
+  j=4 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=8 sixth=[c2:oth:L[3, 4]:triv, c4:oth:L[3, 4]:=c3:oth]
+ circuit size 38 classes 38
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=2 sixth=[c7:oth:L[2, 3, 4]:triv, c8:oth:L[2, 3, 4]:=c4:oth]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=2 sixth=[c7:oth:L[2, 3, 4]:triv, c8:oth:L[2, 3, 4]:=c4:oth]
+  j=3 c=0 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=3 sixth=[c3:oth:L[3, 4]:triv, c4:oth:L[3, 4]:=c0:oth]
+  j=3 c=1 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=3 sixth=[c3:oth:L[3, 4]:triv, c4:oth:L[3, 4]:=c0:oth]
+  j=4 c=0 loss=8 types=[rd, oth, oth, rd, rd, out, rd, out] P=false ppNonOut=4 sixth=[c2:oth:L[3, 4]:triv, c4:oth:L[3, 4]:=c3:oth]
+  j=4 c=1 loss=8 types=[rd, oth, oth, rd, rd, out, rd, out] P=false ppNonOut=4 sixth=[c2:oth:L[3, 4]:triv, c4:oth:L[3, 4]:=c3:oth]
+ circuit size 35 classes 35
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=3 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=3 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=20 sixth=[c19:oth:L[0, 1, 2, 3, 4]:triv, c20:oth:L[0, 1, 2, 3, 4]:=c15:pp/pp]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=20 sixth=[c19:oth:L[0, 1, 2, 3, 4]:triv, c20:oth:L[0, 1, 2, 3, 4]:=c15:pp/pp]
+SUMMARY data/core/twokey6/circuits/long/long_5.json: circuits 3, DeepSix holds 3, deep ties 18, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 18 (with oth/pp lost gate 18; that gate triv or merges with pp 18; P holds 6), P ties 6 (of which loss>=6 6), P at every deep tie 1, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 2, ties with >=5 typed lost 18, min typed lost 5, circuits with Carrier 3, circuits with carrier merging into a j-free class or trivial 3
+data/core/twokey6/circuits/long/long_6.json w=6
+ circuit size 40 classes 40
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=4 sixth=[c11:oth:L[2, 3, 4, 5]:triv, c12:oth:L[2, 3, 4, 5]:=c8:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=4 sixth=[c11:oth:L[2, 3, 4, 5]:triv, c12:oth:L[2, 3, 4, 5]:=c8:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=6 sixth=[c7:oth:L[3, 4, 5]:triv, c8:oth:L[3, 4, 5]:=c4:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=6 sixth=[c7:oth:L[3, 4, 5]:triv, c8:oth:L[3, 4, 5]:=c4:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c3:oth:L[4, 5]:triv, c4:oth:L[4, 5]:=c0:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c3:oth:L[4, 5]:triv, c4:oth:L[4, 5]:=c0:oth]
+  j=5 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=10 sixth=[c2:oth:L[4, 5]:triv, c4:oth:L[4, 5]:=c3:oth]
+  j=5 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=10 sixth=[c2:oth:L[4, 5]:triv, c4:oth:L[4, 5]:=c3:oth]
+ circuit size 46 classes 46
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=2 sixth=[c11:oth:L[2, 3, 4, 5]:triv, c12:oth:L[2, 3, 4, 5]:=c8:oth]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=2 sixth=[c11:oth:L[2, 3, 4, 5]:triv, c12:oth:L[2, 3, 4, 5]:=c8:oth]
+  j=3 c=0 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=3 sixth=[c7:oth:L[3, 4, 5]:triv, c8:oth:L[3, 4, 5]:=c4:oth]
+  j=3 c=1 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=3 sixth=[c7:oth:L[3, 4, 5]:triv, c8:oth:L[3, 4, 5]:=c4:oth]
+  j=4 c=0 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=4 sixth=[c3:oth:L[4, 5]:triv, c4:oth:L[4, 5]:=c0:oth]
+  j=4 c=1 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=4 sixth=[c3:oth:L[4, 5]:triv, c4:oth:L[4, 5]:=c0:oth]
+  j=5 c=0 loss=8 types=[rd, oth, oth, rd, rd, out, rd, out] P=false ppNonOut=5 sixth=[c2:oth:L[4, 5]:triv, c4:oth:L[4, 5]:=c3:oth]
+  j=5 c=1 loss=8 types=[rd, oth, oth, rd, rd, out, rd, out] P=false ppNonOut=5 sixth=[c2:oth:L[4, 5]:triv, c4:oth:L[4, 5]:=c3:oth]
+ circuit size 43 classes 43
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=3 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=3 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=4 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=20 sixth=[c19:oth:L[0, 1, 2, 3, 4]:triv, c20:oth:L[0, 1, 2, 3, 4]:=c15:pp/pp, c21:oth:L[0, 1, 2, 3, 4]:=c16:pp/pp]
+  j=4 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=20 sixth=[c19:oth:L[0, 1, 2, 3, 4]:triv, c20:oth:L[0, 1, 2, 3, 4]:=c15:pp/pp, c21:oth:L[0, 1, 2, 3, 4]:=c16:pp/pp]
+  j=5 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=26 sixth=[c24:oth:L[0, 1, 2, 3, 4, 5]:triv, c25:oth:L[0, 1, 2, 3, 4, 5]:=c20:pp/pp]
+  j=5 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=26 sixth=[c24:oth:L[0, 1, 2, 3, 4, 5]:triv, c25:oth:L[0, 1, 2, 3, 4, 5]:=c20:pp/pp]
+SUMMARY data/core/twokey6/circuits/long/long_6.json: circuits 3, DeepSix holds 3, deep ties 24, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 24 (with oth/pp lost gate 24; that gate triv or merges with pp 24; P holds 8), P ties 8 (of which loss>=6 8), P at every deep tie 1, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 2, ties with >=5 typed lost 24, min typed lost 5, circuits with Carrier 3, circuits with carrier merging into a j-free class or trivial 3
+data/core/twokey6/circuits/long/long_7.json w=7
+ circuit size 47 classes 47
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=4 sixth=[c15:oth:L[2, 3, 4, 5, 6]:triv, c16:oth:L[2, 3, 4, 5, 6]:=c12:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=4 sixth=[c15:oth:L[2, 3, 4, 5, 6]:triv, c16:oth:L[2, 3, 4, 5, 6]:=c12:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=6 sixth=[c11:oth:L[3, 4, 5, 6]:triv, c12:oth:L[3, 4, 5, 6]:=c8:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=6 sixth=[c11:oth:L[3, 4, 5, 6]:triv, c12:oth:L[3, 4, 5, 6]:=c8:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c7:oth:L[4, 5, 6]:triv, c8:oth:L[4, 5, 6]:=c4:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c7:oth:L[4, 5, 6]:triv, c8:oth:L[4, 5, 6]:=c4:oth]
+  j=5 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=10 sixth=[c3:oth:L[5, 6]:triv, c4:oth:L[5, 6]:=c0:oth]
+  j=5 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=10 sixth=[c3:oth:L[5, 6]:triv, c4:oth:L[5, 6]:=c0:oth]
+  j=6 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=12 sixth=[c2:oth:L[5, 6]:triv, c4:oth:L[5, 6]:=c3:oth]
+  j=6 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=12 sixth=[c2:oth:L[5, 6]:triv, c4:oth:L[5, 6]:=c3:oth]
+ circuit size 54 classes 54
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=2 sixth=[c15:oth:L[2, 3, 4, 5, 6]:triv, c16:oth:L[2, 3, 4, 5, 6]:=c12:oth]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=2 sixth=[c15:oth:L[2, 3, 4, 5, 6]:triv, c16:oth:L[2, 3, 4, 5, 6]:=c12:oth]
+  j=3 c=0 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=3 sixth=[c11:oth:L[3, 4, 5, 6]:triv, c12:oth:L[3, 4, 5, 6]:=c8:oth]
+  j=3 c=1 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=3 sixth=[c11:oth:L[3, 4, 5, 6]:triv, c12:oth:L[3, 4, 5, 6]:=c8:oth]
+  j=4 c=0 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=4 sixth=[c7:oth:L[4, 5, 6]:triv, c8:oth:L[4, 5, 6]:=c4:oth]
+  j=4 c=1 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=4 sixth=[c7:oth:L[4, 5, 6]:triv, c8:oth:L[4, 5, 6]:=c4:oth]
+  j=5 c=0 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=5 sixth=[c3:oth:L[5, 6]:triv, c4:oth:L[5, 6]:=c0:oth]
+  j=5 c=1 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=5 sixth=[c3:oth:L[5, 6]:triv, c4:oth:L[5, 6]:=c0:oth]
+  j=6 c=0 loss=8 types=[rd, oth, oth, rd, rd, out, rd, out] P=false ppNonOut=6 sixth=[c2:oth:L[5, 6]:triv, c4:oth:L[5, 6]:=c3:oth]
+  j=6 c=1 loss=8 types=[rd, oth, oth, rd, rd, out, rd, out] P=false ppNonOut=6 sixth=[c2:oth:L[5, 6]:triv, c4:oth:L[5, 6]:=c3:oth]
+ circuit size 51 classes 51
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=3 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=3 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=4 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=20 sixth=[c19:oth:L[0, 1, 2, 3, 4]:triv, c20:oth:L[0, 1, 2, 3, 4]:=c15:pp/pp, c21:oth:L[0, 1, 2, 3, 4]:=c16:pp/pp]
+  j=4 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=20 sixth=[c19:oth:L[0, 1, 2, 3, 4]:triv, c20:oth:L[0, 1, 2, 3, 4]:=c15:pp/pp, c21:oth:L[0, 1, 2, 3, 4]:=c16:pp/pp]
+  j=5 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=26 sixth=[c24:oth:L[0, 1, 2, 3, 4, 5]:triv, c25:oth:L[0, 1, 2, 3, 4, 5]:=c20:pp/pp, c26:oth:L[0, 1, 2, 3, 4, 5]:=c21:pp/pp]
+  j=5 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=26 sixth=[c24:oth:L[0, 1, 2, 3, 4, 5]:triv, c25:oth:L[0, 1, 2, 3, 4, 5]:=c20:pp/pp, c26:oth:L[0, 1, 2, 3, 4, 5]:=c21:pp/pp]
+  j=6 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=32 sixth=[c29:oth:L[0, 1, 2, 3, 4, 5, 6]:triv, c30:oth:L[0, 1, 2, 3, 4, 5, 6]:=c25:pp/pp]
+  j=6 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=32 sixth=[c29:oth:L[0, 1, 2, 3, 4, 5, 6]:triv, c30:oth:L[0, 1, 2, 3, 4, 5, 6]:=c25:pp/pp]
+SUMMARY data/core/twokey6/circuits/long/long_7.json: circuits 3, DeepSix holds 3, deep ties 30, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 30 (with oth/pp lost gate 30; that gate triv or merges with pp 30; P holds 10), P ties 10 (of which loss>=6 10), P at every deep tie 1, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 2, ties with >=5 typed lost 30, min typed lost 5, circuits with Carrier 3, circuits with carrier merging into a j-free class or trivial 3
+data/core/twokey6/circuits/long/long_8.json w=8
+ circuit size 52 classes 52
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c21:oth:L[2, 3, 4, 5, 6, 7]:=c19:oth, c22:oth:L[2, 3, 4, 5, 6, 7]:=c19:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c21:oth:L[2, 3, 4, 5, 6, 7]:=c19:oth, c22:oth:L[2, 3, 4, 5, 6, 7]:=c19:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c18:oth:L[3, 4, 5, 6, 7]:=c16:oth, c19:oth:L[3, 4, 5, 6, 7]:=c16:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c18:oth:L[3, 4, 5, 6, 7]:=c16:oth, c19:oth:L[3, 4, 5, 6, 7]:=c16:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=11 sixth=[c15:oth:L[4, 5, 6, 7]:=c13:oth, c16:oth:L[4, 5, 6, 7]:=c13:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=11 sixth=[c15:oth:L[4, 5, 6, 7]:=c13:oth, c16:oth:L[4, 5, 6, 7]:=c13:oth]
+  j=5 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c12:oth:L[5, 6, 7]:=c10:oth, c13:oth:L[5, 6, 7]:=c10:oth]
+  j=5 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c12:oth:L[5, 6, 7]:=c10:oth, c13:oth:L[5, 6, 7]:=c10:oth]
+  j=6 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=17 sixth=[c9:oth:L[6, 7]:triv, c10:oth:L[6, 7]:triv]
+  j=6 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=17 sixth=[c9:oth:L[6, 7]:triv, c10:oth:L[6, 7]:triv]
+  j=7 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=20 sixth=[]
+  j=7 c=1 loss=6 types=[rd, rd, oth, swap, out, out] P=true ppNonOut=20 sixth=[c10:oth:L[6, 7]:=c8:pp/pp]
+ circuit size 54 classes 54
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=4 sixth=[c19:oth:L[2, 3, 4, 5, 6, 7]:triv, c20:oth:L[2, 3, 4, 5, 6, 7]:=c16:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=4 sixth=[c19:oth:L[2, 3, 4, 5, 6, 7]:triv, c20:oth:L[2, 3, 4, 5, 6, 7]:=c16:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=6 sixth=[c15:oth:L[3, 4, 5, 6, 7]:triv, c16:oth:L[3, 4, 5, 6, 7]:=c12:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=6 sixth=[c15:oth:L[3, 4, 5, 6, 7]:triv, c16:oth:L[3, 4, 5, 6, 7]:=c12:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c11:oth:L[4, 5, 6, 7]:triv, c12:oth:L[4, 5, 6, 7]:=c8:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c11:oth:L[4, 5, 6, 7]:triv, c12:oth:L[4, 5, 6, 7]:=c8:oth]
+  j=5 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=10 sixth=[c7:oth:L[5, 6, 7]:triv, c8:oth:L[5, 6, 7]:=c4:oth]
+  j=5 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=10 sixth=[c7:oth:L[5, 6, 7]:triv, c8:oth:L[5, 6, 7]:=c4:oth]
+  j=6 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=12 sixth=[c3:oth:L[6, 7]:triv, c4:oth:L[6, 7]:=c0:oth]
+  j=6 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=12 sixth=[c3:oth:L[6, 7]:triv, c4:oth:L[6, 7]:=c0:oth]
+  j=7 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=14 sixth=[c2:oth:L[6, 7]:triv, c4:oth:L[6, 7]:=c3:oth]
+  j=7 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=14 sixth=[c2:oth:L[6, 7]:triv, c4:oth:L[6, 7]:=c3:oth]
+ circuit size 62 classes 62
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=2 sixth=[c19:oth:L[2, 3, 4, 5, 6, 7]:triv, c20:oth:L[2, 3, 4, 5, 6, 7]:=c16:oth]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=2 sixth=[c19:oth:L[2, 3, 4, 5, 6, 7]:triv, c20:oth:L[2, 3, 4, 5, 6, 7]:=c16:oth]
+  j=3 c=0 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=3 sixth=[c15:oth:L[3, 4, 5, 6, 7]:triv, c16:oth:L[3, 4, 5, 6, 7]:=c12:oth]
+  j=3 c=1 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=3 sixth=[c15:oth:L[3, 4, 5, 6, 7]:triv, c16:oth:L[3, 4, 5, 6, 7]:=c12:oth]
+  j=4 c=0 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=4 sixth=[c11:oth:L[4, 5, 6, 7]:triv, c12:oth:L[4, 5, 6, 7]:=c8:oth]
+  j=4 c=1 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=4 sixth=[c11:oth:L[4, 5, 6, 7]:triv, c12:oth:L[4, 5, 6, 7]:=c8:oth]
+  j=5 c=0 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=5 sixth=[c7:oth:L[5, 6, 7]:triv, c8:oth:L[5, 6, 7]:=c4:oth]
+  j=5 c=1 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=5 sixth=[c7:oth:L[5, 6, 7]:triv, c8:oth:L[5, 6, 7]:=c4:oth]
+  j=6 c=0 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=6 sixth=[c3:oth:L[6, 7]:triv, c4:oth:L[6, 7]:=c0:oth]
+  j=6 c=1 loss=8 types=[rd, rd, oth, oth, rd, rd, out, out] P=false ppNonOut=6 sixth=[c3:oth:L[6, 7]:triv, c4:oth:L[6, 7]:=c0:oth]
+  j=7 c=0 loss=8 types=[rd, oth, oth, rd, rd, out, rd, out] P=false ppNonOut=7 sixth=[c2:oth:L[6, 7]:triv, c4:oth:L[6, 7]:=c3:oth]
+  j=7 c=1 loss=8 types=[rd, oth, oth, rd, rd, out, rd, out] P=false ppNonOut=7 sixth=[c2:oth:L[6, 7]:triv, c4:oth:L[6, 7]:=c3:oth]
+ circuit size 59 classes 59
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=3 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=3 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=4 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=20 sixth=[c19:oth:L[0, 1, 2, 3, 4]:triv, c20:oth:L[0, 1, 2, 3, 4]:=c15:pp/pp, c21:oth:L[0, 1, 2, 3, 4]:=c16:pp/pp]
+  j=4 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=20 sixth=[c19:oth:L[0, 1, 2, 3, 4]:triv, c20:oth:L[0, 1, 2, 3, 4]:=c15:pp/pp, c21:oth:L[0, 1, 2, 3, 4]:=c16:pp/pp]
+  j=5 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=26 sixth=[c24:oth:L[0, 1, 2, 3, 4, 5]:triv, c25:oth:L[0, 1, 2, 3, 4, 5]:=c20:pp/pp, c26:oth:L[0, 1, 2, 3, 4, 5]:=c21:pp/pp]
+  j=5 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=26 sixth=[c24:oth:L[0, 1, 2, 3, 4, 5]:triv, c25:oth:L[0, 1, 2, 3, 4, 5]:=c20:pp/pp, c26:oth:L[0, 1, 2, 3, 4, 5]:=c21:pp/pp]
+  j=6 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=32 sixth=[c29:oth:L[0, 1, 2, 3, 4, 5, 6]:triv, c30:oth:L[0, 1, 2, 3, 4, 5, 6]:=c25:pp/pp, c31:oth:L[0, 1, 2, 3, 4, 5, 6]:=c26:pp/pp]
+  j=6 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=32 sixth=[c29:oth:L[0, 1, 2, 3, 4, 5, 6]:triv, c30:oth:L[0, 1, 2, 3, 4, 5, 6]:=c25:pp/pp, c31:oth:L[0, 1, 2, 3, 4, 5, 6]:=c26:pp/pp]
+  j=7 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=38 sixth=[c34:oth:L[0, 1, 2, 3, 4, 5, 6, 7]:triv, c35:oth:L[0, 1, 2, 3, 4, 5, 6, 7]:=c30:pp/pp]
+  j=7 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=38 sixth=[c34:oth:L[0, 1, 2, 3, 4, 5, 6, 7]:triv, c35:oth:L[0, 1, 2, 3, 4, 5, 6, 7]:=c30:pp/pp]
+ circuit size 52 classes 52
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c21:oth:L[2, 3, 4, 5, 6, 7]:=c19:oth, c22:oth:L[2, 3, 4, 5, 6, 7]:=c19:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c21:oth:L[2, 3, 4, 5, 6, 7]:=c19:oth, c22:oth:L[2, 3, 4, 5, 6, 7]:=c19:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c18:oth:L[3, 4, 5, 6, 7]:=c16:oth, c19:oth:L[3, 4, 5, 6, 7]:=c16:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c18:oth:L[3, 4, 5, 6, 7]:=c16:oth, c19:oth:L[3, 4, 5, 6, 7]:=c16:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=11 sixth=[c15:oth:L[4, 5, 6, 7]:=c13:oth, c16:oth:L[4, 5, 6, 7]:=c13:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=11 sixth=[c15:oth:L[4, 5, 6, 7]:=c13:oth, c16:oth:L[4, 5, 6, 7]:=c13:oth]
+  j=5 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c12:oth:L[5, 6, 7]:=c10:oth, c13:oth:L[5, 6, 7]:=c10:oth]
+  j=5 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c12:oth:L[5, 6, 7]:=c10:oth, c13:oth:L[5, 6, 7]:=c10:oth]
+  j=6 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=17 sixth=[c9:oth:L[6, 7]:triv, c10:oth:L[6, 7]:triv]
+  j=6 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=17 sixth=[c9:oth:L[6, 7]:triv, c10:oth:L[6, 7]:triv]
+  j=7 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=20 sixth=[]
+  j=7 c=1 loss=6 types=[rd, rd, oth, swap, out, out] P=true ppNonOut=20 sixth=[c10:oth:L[6, 7]:=c8:pp/pp]
+SUMMARY data/core/twokey6/circuits/long/long_8.json: circuits 5, DeepSix holds 5, deep ties 60, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 58 (with oth/pp lost gate 58; that gate triv or merges with pp 42; P holds 14), P ties 16 (of which loss>=6 14), P at every deep tie 1, P at some 3, some tie with loss>=6 and P 3, min #pp non-output classes 2, ties with >=5 typed lost 60, min typed lost 5, circuits with Carrier 5, circuits with carrier merging into a j-free class or trivial 5
+data/core/twokey6/circuits/repo2/lsb_4.json w=4
+ circuit size 25 classes 25
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c6:oth:L[2, 3]:=c1:oth, c7:oth:L[2, 3]:=c1:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c6:oth:L[2, 3]:=c1:oth, c7:oth:L[2, 3]:=c1:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c6:oth:L[2, 3]:triv, c7:oth:L[2, 3]:=c4:pp/pp]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c6:oth:L[2, 3]:triv, c7:oth:L[2, 3]:=c4:pp/pp]
+SUMMARY data/core/twokey6/circuits/repo2/lsb_4.json: circuits 1, DeepSix holds 1, deep ties 4, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 4 (with oth/pp lost gate 4; that gate triv or merges with pp 2; P holds 2), P ties 2 (of which loss>=6 2), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 5, ties with >=5 typed lost 4, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/repo2/lsb_5.json w=5
+ circuit size 32 classes 32
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c10:oth:L[2, 3, 4]:=c8:oth, c11:oth:L[2, 3, 4]:=c8:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c10:oth:L[2, 3, 4]:=c8:oth, c11:oth:L[2, 3, 4]:=c8:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c7:oth:L[3, 4]:=c1:oth, c8:oth:L[3, 4]:=c1:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c7:oth:L[3, 4]:=c1:oth, c8:oth:L[3, 4]:=c1:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=11 sixth=[c7:oth:L[3, 4]:triv, c8:oth:L[3, 4]:=c5:pp/pp]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=11 sixth=[c7:oth:L[3, 4]:triv, c8:oth:L[3, 4]:=c5:pp/pp]
+SUMMARY data/core/twokey6/circuits/repo2/lsb_5.json: circuits 1, DeepSix holds 1, deep ties 6, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 6 (with oth/pp lost gate 6; that gate triv or merges with pp 2; P holds 2), P ties 2 (of which loss>=6 2), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 5, ties with >=5 typed lost 6, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/repo2/lsb_6.json w=6
+ circuit size 39 classes 39
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c14:oth:L[2, 3, 4, 5]:=c12:oth, c15:oth:L[2, 3, 4, 5]:=c12:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c14:oth:L[2, 3, 4, 5]:=c12:oth, c15:oth:L[2, 3, 4, 5]:=c12:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c11:oth:L[3, 4, 5]:=c9:oth, c12:oth:L[3, 4, 5]:=c9:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c11:oth:L[3, 4, 5]:=c9:oth, c12:oth:L[3, 4, 5]:=c9:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=11 sixth=[c8:oth:L[4, 5]:=c1:oth, c9:oth:L[4, 5]:=c1:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=11 sixth=[c8:oth:L[4, 5]:=c1:oth, c9:oth:L[4, 5]:=c1:oth]
+  j=5 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c8:oth:L[4, 5]:triv, c9:oth:L[4, 5]:=c6:pp/pp]
+  j=5 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c8:oth:L[4, 5]:triv, c9:oth:L[4, 5]:=c6:pp/pp]
+SUMMARY data/core/twokey6/circuits/repo2/lsb_6.json: circuits 1, DeepSix holds 1, deep ties 8, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 8 (with oth/pp lost gate 8; that gate triv or merges with pp 2; P holds 2), P ties 2 (of which loss>=6 2), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 5, ties with >=5 typed lost 8, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/repo2/lsb_7.json w=7
+ circuit size 46 classes 46
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c18:oth:L[2, 3, 4, 5, 6]:=c16:oth, c19:oth:L[2, 3, 4, 5, 6]:=c16:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c18:oth:L[2, 3, 4, 5, 6]:=c16:oth, c19:oth:L[2, 3, 4, 5, 6]:=c16:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c15:oth:L[3, 4, 5, 6]:=c13:oth, c16:oth:L[3, 4, 5, 6]:=c13:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c15:oth:L[3, 4, 5, 6]:=c13:oth, c16:oth:L[3, 4, 5, 6]:=c13:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=11 sixth=[c12:oth:L[4, 5, 6]:=c10:oth, c13:oth:L[4, 5, 6]:=c10:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=11 sixth=[c12:oth:L[4, 5, 6]:=c10:oth, c13:oth:L[4, 5, 6]:=c10:oth]
+  j=5 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c9:oth:L[5, 6]:=c1:oth, c10:oth:L[5, 6]:=c1:oth]
+  j=5 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c9:oth:L[5, 6]:=c1:oth, c10:oth:L[5, 6]:=c1:oth]
+  j=6 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=17 sixth=[c9:oth:L[5, 6]:triv, c10:oth:L[5, 6]:=c7:pp/pp]
+  j=6 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=17 sixth=[c9:oth:L[5, 6]:triv, c10:oth:L[5, 6]:=c7:pp/pp]
+SUMMARY data/core/twokey6/circuits/repo2/lsb_7.json: circuits 1, DeepSix holds 1, deep ties 10, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 10 (with oth/pp lost gate 10; that gate triv or merges with pp 2; P holds 2), P ties 2 (of which loss>=6 2), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 5, ties with >=5 typed lost 10, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/repo2/lsb_8.json w=8
+ circuit size 53 classes 53
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c22:oth:L[2, 3, 4, 5, 6, 7]:=c20:oth, c23:oth:L[2, 3, 4, 5, 6, 7]:=c20:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c22:oth:L[2, 3, 4, 5, 6, 7]:=c20:oth, c23:oth:L[2, 3, 4, 5, 6, 7]:=c20:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c19:oth:L[3, 4, 5, 6, 7]:=c17:oth, c20:oth:L[3, 4, 5, 6, 7]:=c17:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c19:oth:L[3, 4, 5, 6, 7]:=c17:oth, c20:oth:L[3, 4, 5, 6, 7]:=c17:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=11 sixth=[c16:oth:L[4, 5, 6, 7]:=c14:oth, c17:oth:L[4, 5, 6, 7]:=c14:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=11 sixth=[c16:oth:L[4, 5, 6, 7]:=c14:oth, c17:oth:L[4, 5, 6, 7]:=c14:oth]
+  j=5 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c13:oth:L[5, 6, 7]:=c11:oth, c14:oth:L[5, 6, 7]:=c11:oth]
+  j=5 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c13:oth:L[5, 6, 7]:=c11:oth, c14:oth:L[5, 6, 7]:=c11:oth]
+  j=6 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=17 sixth=[c10:oth:L[6, 7]:=c1:oth, c11:oth:L[6, 7]:=c1:oth]
+  j=6 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=17 sixth=[c10:oth:L[6, 7]:=c1:oth, c11:oth:L[6, 7]:=c1:oth]
+  j=7 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=20 sixth=[c10:oth:L[6, 7]:triv, c11:oth:L[6, 7]:=c8:pp/pp]
+  j=7 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=true ppNonOut=20 sixth=[c10:oth:L[6, 7]:triv, c11:oth:L[6, 7]:=c8:pp/pp]
+SUMMARY data/core/twokey6/circuits/repo2/lsb_8.json: circuits 1, DeepSix holds 1, deep ties 12, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 12 (with oth/pp lost gate 12; that gate triv or merges with pp 2; P holds 2), P ties 2 (of which loss>=6 2), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 5, ties with >=5 typed lost 12, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/repo2/machine_4.json w=4
+ circuit size 24 classes 24
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c5:oth:L[2, 3]:triv, c6:oth:L[2, 3]:triv]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c5:oth:L[2, 3]:triv, c6:oth:L[2, 3]:triv]
+  j=3 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=8 sixth=[]
+  j=3 c=1 loss=6 types=[rd, rd, oth, swap, out, out] P=true ppNonOut=8 sixth=[c6:oth:L[2, 3]:=c4:pp/pp]
+SUMMARY data/core/twokey6/circuits/repo2/machine_4.json: circuits 1, DeepSix holds 1, deep ties 4, loss=5 1 (typed 2out+2rd+1swap 1), loss>=6 3 (with oth/pp lost gate 3; that gate triv or merges with pp 3; P holds 1), P ties 2 (of which loss>=6 1), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 5, ties with >=5 typed lost 4, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/repo2/machine_8.json w=8
+ circuit size 52 classes 52
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c21:oth:L[2, 3, 4, 5, 6, 7]:=c19:oth, c22:oth:L[2, 3, 4, 5, 6, 7]:=c19:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c21:oth:L[2, 3, 4, 5, 6, 7]:=c19:oth, c22:oth:L[2, 3, 4, 5, 6, 7]:=c19:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c18:oth:L[3, 4, 5, 6, 7]:=c16:oth, c19:oth:L[3, 4, 5, 6, 7]:=c16:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c18:oth:L[3, 4, 5, 6, 7]:=c16:oth, c19:oth:L[3, 4, 5, 6, 7]:=c16:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=11 sixth=[c15:oth:L[4, 5, 6, 7]:=c13:oth, c16:oth:L[4, 5, 6, 7]:=c13:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=11 sixth=[c15:oth:L[4, 5, 6, 7]:=c13:oth, c16:oth:L[4, 5, 6, 7]:=c13:oth]
+  j=5 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c12:oth:L[5, 6, 7]:=c10:oth, c13:oth:L[5, 6, 7]:=c10:oth]
+  j=5 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c12:oth:L[5, 6, 7]:=c10:oth, c13:oth:L[5, 6, 7]:=c10:oth]
+  j=6 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=17 sixth=[c9:oth:L[6, 7]:triv, c10:oth:L[6, 7]:triv]
+  j=6 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=17 sixth=[c9:oth:L[6, 7]:triv, c10:oth:L[6, 7]:triv]
+  j=7 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=20 sixth=[]
+  j=7 c=1 loss=6 types=[rd, rd, oth, swap, out, out] P=true ppNonOut=20 sixth=[c10:oth:L[6, 7]:=c8:pp/pp]
+SUMMARY data/core/twokey6/circuits/repo2/machine_8.json: circuits 1, DeepSix holds 1, deep ties 12, loss=5 1 (typed 2out+2rd+1swap 1), loss>=6 11 (with oth/pp lost gate 11; that gate triv or merges with pp 3; P holds 1), P ties 2 (of which loss>=6 1), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 5, ties with >=5 typed lost 12, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/repo2/msb_4.json w=4
+ circuit size 25 classes 25
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, out, swap, oth, out] P=true ppNonOut=8 sixth=[c14:oth:L[0, 1, 2]:=c7:pp/pp, c15:oth:L[0, 1, 2]:=c7:pp/pp, c18:oth:L[0, 1, 2]:=c10:pp/pp]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, out, swap, oth, out] P=true ppNonOut=8 sixth=[c14:oth:L[0, 1, 2]:triv, c15:oth:L[0, 1, 2]:=c7:pp/pp, c18:oth:L[0, 1, 2]:=c10:pp/pp]
+  j=3 c=0 loss=5 types=[rd, rd, out, swap, out] P=true ppNonOut=14 sixth=[]
+  j=3 c=1 loss=5 types=[rd, rd, out, swap, out] P=false ppNonOut=14 sixth=[]
+SUMMARY data/core/twokey6/circuits/repo2/msb_4.json: circuits 1, DeepSix holds 1, deep ties 4, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 2 (with oth/pp lost gate 2; that gate triv or merges with pp 2; P holds 2), P ties 3 (of which loss>=6 2), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 8, ties with >=5 typed lost 4, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/repo2/msb_5.json w=5
+ circuit size 33 classes 33
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, out, swap, oth, out] P=true ppNonOut=8 sixth=[c14:oth:L[0, 1, 2]:=c7:pp/pp, c15:oth:L[0, 1, 2]:=c7:pp/pp, c18:oth:L[0, 1, 2]:=c10:pp/pp]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, out, swap, oth, out] P=true ppNonOut=8 sixth=[c14:oth:L[0, 1, 2]:triv, c15:oth:L[0, 1, 2]:=c7:pp/pp, c18:oth:L[0, 1, 2]:=c10:pp/pp]
+  j=3 c=0 loss=8 types=[rd, rd, oth, oth, out, swap, oth, out] P=true ppNonOut=14 sixth=[c22:oth:L[0, 1, 2, 3]:=c15:pp/pp, c23:oth:L[0, 1, 2, 3]:=c15:pp/pp, c26:oth:L[0, 1, 2, 3]:=c18:pp/pp]
+  j=3 c=1 loss=8 types=[rd, rd, oth, oth, out, swap, oth, out] P=true ppNonOut=14 sixth=[c22:oth:L[0, 1, 2, 3]:triv, c23:oth:L[0, 1, 2, 3]:=c15:pp/pp, c26:oth:L[0, 1, 2, 3]:=c18:pp/pp]
+  j=4 c=0 loss=5 types=[rd, rd, out, swap, out] P=true ppNonOut=20 sixth=[]
+  j=4 c=1 loss=5 types=[rd, rd, out, swap, out] P=false ppNonOut=20 sixth=[]
+SUMMARY data/core/twokey6/circuits/repo2/msb_5.json: circuits 1, DeepSix holds 1, deep ties 6, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 4 (with oth/pp lost gate 4; that gate triv or merges with pp 4; P holds 4), P ties 5 (of which loss>=6 4), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 8, ties with >=5 typed lost 6, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/repo2/msb_6.json w=6
+ circuit size 41 classes 41
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, out, swap, oth, out] P=true ppNonOut=8 sixth=[c14:oth:L[0, 1, 2]:=c7:pp/pp, c15:oth:L[0, 1, 2]:=c7:pp/pp, c18:oth:L[0, 1, 2]:=c10:pp/pp]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, out, swap, oth, out] P=true ppNonOut=8 sixth=[c14:oth:L[0, 1, 2]:triv, c15:oth:L[0, 1, 2]:=c7:pp/pp, c18:oth:L[0, 1, 2]:=c10:pp/pp]
+  j=3 c=0 loss=8 types=[rd, rd, oth, oth, out, swap, oth, out] P=true ppNonOut=14 sixth=[c22:oth:L[0, 1, 2, 3]:=c15:pp/pp, c23:oth:L[0, 1, 2, 3]:=c15:pp/pp, c26:oth:L[0, 1, 2, 3]:=c18:pp/pp]
+  j=3 c=1 loss=8 types=[rd, rd, oth, oth, out, swap, oth, out] P=true ppNonOut=14 sixth=[c22:oth:L[0, 1, 2, 3]:triv, c23:oth:L[0, 1, 2, 3]:=c15:pp/pp, c26:oth:L[0, 1, 2, 3]:=c18:pp/pp]
+  j=4 c=0 loss=8 types=[rd, rd, oth, oth, out, swap, oth, out] P=true ppNonOut=20 sixth=[c30:oth:L[0, 1, 2, 3, 4]:=c23:pp/pp, c31:oth:L[0, 1, 2, 3, 4]:=c23:pp/pp, c34:oth:L[0, 1, 2, 3, 4]:=c26:pp/pp]
+  j=4 c=1 loss=8 types=[rd, rd, oth, oth, out, swap, oth, out] P=true ppNonOut=20 sixth=[c30:oth:L[0, 1, 2, 3, 4]:triv, c31:oth:L[0, 1, 2, 3, 4]:=c23:pp/pp, c34:oth:L[0, 1, 2, 3, 4]:=c26:pp/pp]
+  j=5 c=0 loss=5 types=[rd, rd, out, swap, out] P=true ppNonOut=26 sixth=[]
+  j=5 c=1 loss=5 types=[rd, rd, out, swap, out] P=false ppNonOut=26 sixth=[]
+SUMMARY data/core/twokey6/circuits/repo2/msb_6.json: circuits 1, DeepSix holds 1, deep ties 8, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 6 (with oth/pp lost gate 6; that gate triv or merges with pp 6; P holds 6), P ties 7 (of which loss>=6 6), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 8, ties with >=5 typed lost 8, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/repo2/newupper_4.json w=4
+ circuit size 24 classes 24
+  j=2 c=0 loss=7 types=[rd, oth, rd, oth, swap, out, out] P=false ppNonOut=3 sixth=[c4:oth:L[2, 3]:triv, c6:oth:L[2, 3]:triv]
+  j=2 c=1 loss=7 types=[rd, oth, rd, oth, swap, out, out] P=false ppNonOut=3 sixth=[c4:oth:L[2, 3]:triv, c6:oth:L[2, 3]:triv]
+  j=3 c=0 loss=6 types=[rd, rd, oth, swap, out, out] P=true ppNonOut=6 sixth=[c6:oth:L[2, 3]:=c5:pp/pp]
+  j=3 c=1 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=6 sixth=[]
+SUMMARY data/core/twokey6/circuits/repo2/newupper_4.json: circuits 1, DeepSix holds 1, deep ties 4, loss=5 1 (typed 2out+2rd+1swap 1), loss>=6 3 (with oth/pp lost gate 3; that gate triv or merges with pp 3; P holds 1), P ties 2 (of which loss>=6 1), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 3, ties with >=5 typed lost 4, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/repo2/newupper_5.json w=5
+ circuit size 31 classes 31
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=3 sixth=[c9:oth:L[2, 3, 4]:triv, c10:oth:L[2, 3, 4]:=c7:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=3 sixth=[c9:oth:L[2, 3, 4]:triv, c10:oth:L[2, 3, 4]:=c7:oth]
+  j=3 c=0 loss=7 types=[rd, oth, rd, oth, swap, out, out] P=false ppNonOut=5 sixth=[c5:oth:L[3, 4]:triv, c7:oth:L[3, 4]:triv]
+  j=3 c=1 loss=7 types=[rd, oth, rd, oth, swap, out, out] P=false ppNonOut=5 sixth=[c5:oth:L[3, 4]:triv, c7:oth:L[3, 4]:triv]
+  j=4 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=8 sixth=[]
+  j=4 c=1 loss=6 types=[rd, rd, oth, swap, out, out] P=true ppNonOut=8 sixth=[c7:oth:L[3, 4]:=c6:pp/pp]
+SUMMARY data/core/twokey6/circuits/repo2/newupper_5.json: circuits 1, DeepSix holds 1, deep ties 6, loss=5 1 (typed 2out+2rd+1swap 1), loss>=6 5 (with oth/pp lost gate 5; that gate triv or merges with pp 5; P holds 1), P ties 2 (of which loss>=6 1), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 3, ties with >=5 typed lost 6, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/repo2/newupper_6.json w=6
+ circuit size 38 classes 38
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=3 sixth=[c13:oth:L[2, 3, 4, 5]:triv, c14:oth:L[2, 3, 4, 5]:=c11:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=3 sixth=[c13:oth:L[2, 3, 4, 5]:triv, c14:oth:L[2, 3, 4, 5]:=c11:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c10:oth:L[3, 4, 5]:triv, c11:oth:L[3, 4, 5]:=c8:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=5 sixth=[c10:oth:L[3, 4, 5]:triv, c11:oth:L[3, 4, 5]:=c8:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=7 sixth=[c7:oth:L[4, 5]:triv, c8:oth:L[4, 5]:triv]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=7 sixth=[c7:oth:L[4, 5]:triv, c8:oth:L[4, 5]:triv]
+  j=5 c=0 loss=6 types=[rd, rd, rd, swap, out, out] P=false ppNonOut=9 sixth=[]
+  j=5 c=1 loss=6 types=[rd, rd, rd, swap, out, out] P=false ppNonOut=9 sixth=[]
+SUMMARY data/core/twokey6/circuits/repo2/newupper_6.json: circuits 1, DeepSix holds 1, deep ties 8, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 8 (with oth/pp lost gate 6; that gate triv or merges with pp 6; P holds 0), P ties 0 (of which loss>=6 0), P at every deep tie 0, P at some 0, some tie with loss>=6 and P 0, min #pp non-output classes 3, ties with >=5 typed lost 8, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/core/twokey6/circuits/w4_grow_e0_k4_s1.json w=4
+SUMMARY data/core/twokey6/circuits/w4_grow_e0_k4_s1.json: circuits 72, DeepSix holds 72, deep ties 288, loss=5 45 (typed 2out+2rd+1swap 45), loss>=6 243 (with oth/pp lost gate 243; that gate triv or merges with pp 189; P holds 95), P ties 138 (of which loss>=6 95), P at every deep tie 0, P at some 69, some tie with loss>=6 and P 69, min #pp non-output classes 3, ties with >=5 typed lost 288, min typed lost 5, circuits with Carrier 72, circuits with carrier merging into a j-free class or trivial 72
+data/core/twokey6/circuits/w4_grow_e1_k3_s2.json w=4
+SUMMARY data/core/twokey6/circuits/w4_grow_e1_k3_s2.json: circuits 99, DeepSix holds 99, deep ties 396, loss=5 54 (typed 2out+2rd+1swap 54), loss>=6 342 (with oth/pp lost gate 337; that gate triv or merges with pp 287; P holds 151), P ties 205 (of which loss>=6 151), P at every deep tie 4, P at some 99, some tie with loss>=6 and P 99, min #pp non-output classes 2, ties with >=5 typed lost 396, min typed lost 5, circuits with Carrier 99, circuits with carrier merging into a j-free class or trivial 99
+data/core/twokey6/circuits/w4_grow_e1_k4_s3.json w=4
+SUMMARY data/core/twokey6/circuits/w4_grow_e1_k4_s3.json: circuits 73, DeepSix holds 73, deep ties 292, loss=5 31 (typed 2out+2rd+1swap 31), loss>=6 261 (with oth/pp lost gate 248; that gate triv or merges with pp 220; P holds 109), P ties 138 (of which loss>=6 109), P at every deep tie 2, P at some 68, some tie with loss>=6 and P 67, min #pp non-output classes 3, ties with >=5 typed lost 292, min typed lost 5, circuits with Carrier 73, circuits with carrier merging into a j-free class or trivial 73
+data/core/twokey6/circuits/w4_grow_e2_k3_s4.json w=4
+SUMMARY data/core/twokey6/circuits/w4_grow_e2_k3_s4.json: circuits 87, DeepSix holds 87, deep ties 348, loss=5 46 (typed 2out+2rd+1swap 46), loss>=6 302 (with oth/pp lost gate 292; that gate triv or merges with pp 259; P holds 139), P ties 181 (of which loss>=6 139), P at every deep tie 7, P at some 84, some tie with loss>=6 and P 84, min #pp non-output classes 3, ties with >=5 typed lost 348, min typed lost 5, circuits with Carrier 87, circuits with carrier merging into a j-free class or trivial 87
+data/longkeys/inflate/long4_0.json w=4
+SUMMARY data/longkeys/inflate/long4_0.json: circuits 31, DeepSix holds 31, deep ties 124, loss=5 16 (typed 2out+2rd+1swap 16), loss>=6 108 (with oth/pp lost gate 108; that gate triv or merges with pp 108; P holds 90), P ties 106 (of which loss>=6 90), P at every deep tie 22, P at some 31, some tie with loss>=6 and P 31, min #pp non-output classes 5, ties with >=5 typed lost 124, min typed lost 5, circuits with Carrier 31, circuits with carrier merging into a j-free class or trivial 31
+data/longkeys/inflate/long4_1.json w=4
+SUMMARY data/longkeys/inflate/long4_1.json: circuits 31, DeepSix holds 31, deep ties 124, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 124 (with oth/pp lost gate 124; that gate triv or merges with pp 124; P holds 24), P ties 24 (of which loss>=6 24), P at every deep tie 0, P at some 13, some tie with loss>=6 and P 13, min #pp non-output classes 4, ties with >=5 typed lost 124, min typed lost 5, circuits with Carrier 31, circuits with carrier merging into a j-free class or trivial 31
+data/longkeys/inflate/long5_0.json w=5
+SUMMARY data/longkeys/inflate/long5_0.json: circuits 21, DeepSix holds 21, deep ties 126, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 126 (with oth/pp lost gate 126; that gate triv or merges with pp 126; P holds 6), P ties 6 (of which loss>=6 6), P at every deep tie 0, P at some 3, some tie with loss>=6 and P 3, min #pp non-output classes 4, ties with >=5 typed lost 126, min typed lost 5, circuits with Carrier 21, circuits with carrier merging into a j-free class or trivial 21
+data/longkeys/inflate/long8_0.json w=8
+SUMMARY data/longkeys/inflate/long8_0.json: circuits 13, DeepSix holds 13, deep ties 156, loss=5 4 (typed 2out+2rd+1swap 4), loss>=6 152 (with oth/pp lost gate 152; that gate triv or merges with pp 78; P holds 22), P ties 26 (of which loss>=6 22), P at every deep tie 0, P at some 13, some tie with loss>=6 and P 13, min #pp non-output classes 5, ties with >=5 typed lost 156, min typed lost 5, circuits with Carrier 13, circuits with carrier merging into a j-free class or trivial 13
+data/longkeys/masked/m4_j1.json w=4
+ circuit size 27 classes 27
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=6 sixth=[c5:oth:L[2, 3]:triv, c6:oth:L[2, 3]:=c2:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=6 sixth=[c5:oth:L[2, 3]:triv, c6:oth:L[2, 3]:=c2:oth]
+  j=3 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=8 sixth=[c4:oth:L[2, 3]:triv, c6:oth:L[2, 3]:=c5:oth]
+  j=3 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=8 sixth=[c4:oth:L[2, 3]:triv, c6:oth:L[2, 3]:=c5:oth]
+SUMMARY data/longkeys/masked/m4_j1.json: circuits 1, DeepSix holds 1, deep ties 4, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 4 (with oth/pp lost gate 4; that gate triv or merges with pp 4; P holds 0), P ties 0 (of which loss>=6 0), P at every deep tie 0, P at some 0, some tie with loss>=6 and P 0, min #pp non-output classes 6, ties with >=5 typed lost 4, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m4_j2.json w=4
+ circuit size 28 classes 28
+  j=2 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=8 sixth=[]
+  j=2 c=1 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=8 sixth=[]
+  j=3 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=true ppNonOut=12 sixth=[c11:oth:L[0, 1, 2, 3]:=c8:pp/pp, c13:oth:L[0, 1, 2, 3]:=c12:oth]
+  j=3 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=true ppNonOut=12 sixth=[c11:oth:L[0, 1, 2, 3]:=c8:pp/pp, c13:oth:L[0, 1, 2, 3]:=c12:oth]
+SUMMARY data/longkeys/masked/m4_j2.json: circuits 1, DeepSix holds 1, deep ties 4, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 2 (with oth/pp lost gate 2; that gate triv or merges with pp 2; P holds 2), P ties 4 (of which loss>=6 2), P at every deep tie 1, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 8, ties with >=5 typed lost 4, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m5_j1.json w=5
+ circuit size 34 classes 34
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=6 sixth=[c9:oth:L[2, 3, 4]:triv, c10:oth:L[2, 3, 4]:=c6:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=6 sixth=[c9:oth:L[2, 3, 4]:triv, c10:oth:L[2, 3, 4]:=c6:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c5:oth:L[3, 4]:triv, c6:oth:L[3, 4]:=c2:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c5:oth:L[3, 4]:triv, c6:oth:L[3, 4]:=c2:oth]
+  j=4 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=10 sixth=[c4:oth:L[3, 4]:triv, c6:oth:L[3, 4]:=c5:oth]
+  j=4 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=10 sixth=[c4:oth:L[3, 4]:triv, c6:oth:L[3, 4]:=c5:oth]
+SUMMARY data/longkeys/masked/m5_j1.json: circuits 1, DeepSix holds 1, deep ties 6, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 6 (with oth/pp lost gate 6; that gate triv or merges with pp 6; P holds 0), P ties 0 (of which loss>=6 0), P at every deep tie 0, P at some 0, some tie with loss>=6 and P 0, min #pp non-output classes 6, ties with >=5 typed lost 6, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m5_j2.json w=5
+ circuit size 35 classes 35
+  j=2 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=8 sixth=[]
+  j=2 c=1 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=8 sixth=[]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=12 sixth=[c10:oth:L[3, 4]:triv, c11:oth:L[3, 4]:=c7:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=12 sixth=[c10:oth:L[3, 4]:triv, c11:oth:L[3, 4]:=c7:oth]
+  j=4 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=14 sixth=[c9:oth:L[3, 4]:triv, c11:oth:L[3, 4]:=c10:oth]
+  j=4 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=14 sixth=[c9:oth:L[3, 4]:triv, c11:oth:L[3, 4]:=c10:oth]
+SUMMARY data/longkeys/masked/m5_j2.json: circuits 1, DeepSix holds 1, deep ties 6, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 4 (with oth/pp lost gate 4; that gate triv or merges with pp 4; P holds 0), P ties 2 (of which loss>=6 0), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 0, min #pp non-output classes 8, ties with >=5 typed lost 6, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m5_j3.json w=5
+ circuit size 36 classes 36
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=3 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=14 sixth=[]
+  j=3 c=1 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=14 sixth=[]
+  j=4 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=true ppNonOut=18 sixth=[c16:oth:L[0, 1, 2, 3, 4]:=c13:pp/pp, c18:oth:L[0, 1, 2, 3, 4]:=c17:oth]
+  j=4 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=true ppNonOut=18 sixth=[c16:oth:L[0, 1, 2, 3, 4]:=c13:pp/pp, c18:oth:L[0, 1, 2, 3, 4]:=c17:oth]
+SUMMARY data/longkeys/masked/m5_j3.json: circuits 1, DeepSix holds 1, deep ties 6, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 4 (with oth/pp lost gate 4; that gate triv or merges with pp 4; P holds 4), P ties 6 (of which loss>=6 4), P at every deep tie 1, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 8, ties with >=5 typed lost 6, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m6_j1.json w=6
+ circuit size 41 classes 41
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=6 sixth=[c13:oth:L[2, 3, 4, 5]:triv, c14:oth:L[2, 3, 4, 5]:=c10:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=6 sixth=[c13:oth:L[2, 3, 4, 5]:triv, c14:oth:L[2, 3, 4, 5]:=c10:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c9:oth:L[3, 4, 5]:triv, c10:oth:L[3, 4, 5]:=c6:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c9:oth:L[3, 4, 5]:triv, c10:oth:L[3, 4, 5]:=c6:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=10 sixth=[c5:oth:L[4, 5]:triv, c6:oth:L[4, 5]:=c2:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=10 sixth=[c5:oth:L[4, 5]:triv, c6:oth:L[4, 5]:=c2:oth]
+  j=5 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=12 sixth=[c4:oth:L[4, 5]:triv, c6:oth:L[4, 5]:=c5:oth]
+  j=5 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=12 sixth=[c4:oth:L[4, 5]:triv, c6:oth:L[4, 5]:=c5:oth]
+SUMMARY data/longkeys/masked/m6_j1.json: circuits 1, DeepSix holds 1, deep ties 8, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 8 (with oth/pp lost gate 8; that gate triv or merges with pp 8; P holds 0), P ties 0 (of which loss>=6 0), P at every deep tie 0, P at some 0, some tie with loss>=6 and P 0, min #pp non-output classes 6, ties with >=5 typed lost 8, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m6_j2.json w=6
+ circuit size 42 classes 42
+  j=2 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=8 sixth=[]
+  j=2 c=1 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=8 sixth=[]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=12 sixth=[c14:oth:L[3, 4, 5]:triv, c15:oth:L[3, 4, 5]:=c11:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=12 sixth=[c14:oth:L[3, 4, 5]:triv, c15:oth:L[3, 4, 5]:=c11:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c10:oth:L[4, 5]:triv, c11:oth:L[4, 5]:=c7:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c10:oth:L[4, 5]:triv, c11:oth:L[4, 5]:=c7:oth]
+  j=5 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=16 sixth=[c9:oth:L[4, 5]:triv, c11:oth:L[4, 5]:=c10:oth]
+  j=5 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=16 sixth=[c9:oth:L[4, 5]:triv, c11:oth:L[4, 5]:=c10:oth]
+SUMMARY data/longkeys/masked/m6_j2.json: circuits 1, DeepSix holds 1, deep ties 8, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 6 (with oth/pp lost gate 6; that gate triv or merges with pp 6; P holds 0), P ties 2 (of which loss>=6 0), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 0, min #pp non-output classes 8, ties with >=5 typed lost 8, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m6_j3.json w=6
+ circuit size 43 classes 43
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=3 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=14 sixth=[]
+  j=3 c=1 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=14 sixth=[]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=18 sixth=[c15:oth:L[4, 5]:triv, c16:oth:L[4, 5]:=c12:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=18 sixth=[c15:oth:L[4, 5]:triv, c16:oth:L[4, 5]:=c12:oth]
+  j=5 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=20 sixth=[c14:oth:L[4, 5]:triv, c16:oth:L[4, 5]:=c15:oth]
+  j=5 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=20 sixth=[c14:oth:L[4, 5]:triv, c16:oth:L[4, 5]:=c15:oth]
+SUMMARY data/longkeys/masked/m6_j3.json: circuits 1, DeepSix holds 1, deep ties 8, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 6 (with oth/pp lost gate 6; that gate triv or merges with pp 6; P holds 2), P ties 4 (of which loss>=6 2), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 8, ties with >=5 typed lost 8, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m6_j4.json w=6
+ circuit size 44 classes 44
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=3 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=3 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=4 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=20 sixth=[]
+  j=4 c=1 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=20 sixth=[]
+  j=5 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=true ppNonOut=24 sixth=[c21:oth:L[0, 1, 2, 3, 4, 5]:=c18:pp/pp, c23:oth:L[0, 1, 2, 3, 4, 5]:=c22:oth]
+  j=5 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=true ppNonOut=24 sixth=[c21:oth:L[0, 1, 2, 3, 4, 5]:=c18:pp/pp, c23:oth:L[0, 1, 2, 3, 4, 5]:=c22:oth]
+SUMMARY data/longkeys/masked/m6_j4.json: circuits 1, DeepSix holds 1, deep ties 8, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 6 (with oth/pp lost gate 6; that gate triv or merges with pp 6; P holds 6), P ties 8 (of which loss>=6 6), P at every deep tie 1, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 8, ties with >=5 typed lost 8, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m7_j1.json w=7
+ circuit size 48 classes 48
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=6 sixth=[c17:oth:L[2, 3, 4, 5, 6]:triv, c18:oth:L[2, 3, 4, 5, 6]:=c14:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=6 sixth=[c17:oth:L[2, 3, 4, 5, 6]:triv, c18:oth:L[2, 3, 4, 5, 6]:=c14:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c13:oth:L[3, 4, 5, 6]:triv, c14:oth:L[3, 4, 5, 6]:=c10:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c13:oth:L[3, 4, 5, 6]:triv, c14:oth:L[3, 4, 5, 6]:=c10:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=10 sixth=[c9:oth:L[4, 5, 6]:triv, c10:oth:L[4, 5, 6]:=c6:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=10 sixth=[c9:oth:L[4, 5, 6]:triv, c10:oth:L[4, 5, 6]:=c6:oth]
+  j=5 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=12 sixth=[c5:oth:L[5, 6]:triv, c6:oth:L[5, 6]:=c2:oth]
+  j=5 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=12 sixth=[c5:oth:L[5, 6]:triv, c6:oth:L[5, 6]:=c2:oth]
+  j=6 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=14 sixth=[c4:oth:L[5, 6]:triv, c6:oth:L[5, 6]:=c5:oth]
+  j=6 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=14 sixth=[c4:oth:L[5, 6]:triv, c6:oth:L[5, 6]:=c5:oth]
+SUMMARY data/longkeys/masked/m7_j1.json: circuits 1, DeepSix holds 1, deep ties 10, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 10 (with oth/pp lost gate 10; that gate triv or merges with pp 10; P holds 0), P ties 0 (of which loss>=6 0), P at every deep tie 0, P at some 0, some tie with loss>=6 and P 0, min #pp non-output classes 6, ties with >=5 typed lost 10, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m7_j2.json w=7
+ circuit size 49 classes 49
+  j=2 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=8 sixth=[]
+  j=2 c=1 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=8 sixth=[]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=12 sixth=[c18:oth:L[3, 4, 5, 6]:triv, c19:oth:L[3, 4, 5, 6]:=c15:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=12 sixth=[c18:oth:L[3, 4, 5, 6]:triv, c19:oth:L[3, 4, 5, 6]:=c15:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c14:oth:L[4, 5, 6]:triv, c15:oth:L[4, 5, 6]:=c11:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c14:oth:L[4, 5, 6]:triv, c15:oth:L[4, 5, 6]:=c11:oth]
+  j=5 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=16 sixth=[c10:oth:L[5, 6]:triv, c11:oth:L[5, 6]:=c7:oth]
+  j=5 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=16 sixth=[c10:oth:L[5, 6]:triv, c11:oth:L[5, 6]:=c7:oth]
+  j=6 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=18 sixth=[c9:oth:L[5, 6]:triv, c11:oth:L[5, 6]:=c10:oth]
+  j=6 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=18 sixth=[c9:oth:L[5, 6]:triv, c11:oth:L[5, 6]:=c10:oth]
+SUMMARY data/longkeys/masked/m7_j2.json: circuits 1, DeepSix holds 1, deep ties 10, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 8 (with oth/pp lost gate 8; that gate triv or merges with pp 8; P holds 0), P ties 2 (of which loss>=6 0), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 0, min #pp non-output classes 8, ties with >=5 typed lost 10, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m7_j3.json w=7
+ circuit size 50 classes 50
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=3 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=14 sixth=[]
+  j=3 c=1 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=14 sixth=[]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=18 sixth=[c19:oth:L[4, 5, 6]:triv, c20:oth:L[4, 5, 6]:=c16:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=18 sixth=[c19:oth:L[4, 5, 6]:triv, c20:oth:L[4, 5, 6]:=c16:oth]
+  j=5 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=20 sixth=[c15:oth:L[5, 6]:triv, c16:oth:L[5, 6]:=c12:oth]
+  j=5 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=20 sixth=[c15:oth:L[5, 6]:triv, c16:oth:L[5, 6]:=c12:oth]
+  j=6 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=22 sixth=[c14:oth:L[5, 6]:triv, c16:oth:L[5, 6]:=c15:oth]
+  j=6 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=22 sixth=[c14:oth:L[5, 6]:triv, c16:oth:L[5, 6]:=c15:oth]
+SUMMARY data/longkeys/masked/m7_j3.json: circuits 1, DeepSix holds 1, deep ties 10, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 8 (with oth/pp lost gate 8; that gate triv or merges with pp 8; P holds 2), P ties 4 (of which loss>=6 2), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 8, ties with >=5 typed lost 10, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m7_j4.json w=7
+ circuit size 51 classes 51
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=3 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=3 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=4 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=20 sixth=[]
+  j=4 c=1 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=20 sixth=[]
+  j=5 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=24 sixth=[c20:oth:L[5, 6]:triv, c21:oth:L[5, 6]:=c17:oth]
+  j=5 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=24 sixth=[c20:oth:L[5, 6]:triv, c21:oth:L[5, 6]:=c17:oth]
+  j=6 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=26 sixth=[c19:oth:L[5, 6]:triv, c21:oth:L[5, 6]:=c20:oth]
+  j=6 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=26 sixth=[c19:oth:L[5, 6]:triv, c21:oth:L[5, 6]:=c20:oth]
+SUMMARY data/longkeys/masked/m7_j4.json: circuits 1, DeepSix holds 1, deep ties 10, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 8 (with oth/pp lost gate 8; that gate triv or merges with pp 8; P holds 4), P ties 6 (of which loss>=6 4), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 8, ties with >=5 typed lost 10, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m7_j5.json w=7
+ circuit size 52 classes 52
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=3 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=3 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=4 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=20 sixth=[c19:oth:L[0, 1, 2, 3, 4]:triv, c20:oth:L[0, 1, 2, 3, 4]:=c15:pp/pp, c21:oth:L[0, 1, 2, 3, 4]:=c16:pp/pp]
+  j=4 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=20 sixth=[c19:oth:L[0, 1, 2, 3, 4]:triv, c20:oth:L[0, 1, 2, 3, 4]:=c15:pp/pp, c21:oth:L[0, 1, 2, 3, 4]:=c16:pp/pp]
+  j=5 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=26 sixth=[]
+  j=5 c=1 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=26 sixth=[]
+  j=6 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=true ppNonOut=30 sixth=[c26:oth:L[0, 1, 2, 3, 4, 5, 6]:=c23:pp/pp, c28:oth:L[0, 1, 2, 3, 4, 5, 6]:=c27:oth]
+  j=6 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=true ppNonOut=30 sixth=[c26:oth:L[0, 1, 2, 3, 4, 5, 6]:=c23:pp/pp, c28:oth:L[0, 1, 2, 3, 4, 5, 6]:=c27:oth]
+SUMMARY data/longkeys/masked/m7_j5.json: circuits 1, DeepSix holds 1, deep ties 10, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 8 (with oth/pp lost gate 8; that gate triv or merges with pp 8; P holds 8), P ties 10 (of which loss>=6 8), P at every deep tie 1, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 8, ties with >=5 typed lost 10, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m8_j1.json w=8
+ circuit size 55 classes 55
+  j=2 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=6 sixth=[c21:oth:L[2, 3, 4, 5, 6, 7]:triv, c22:oth:L[2, 3, 4, 5, 6, 7]:=c18:oth]
+  j=2 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=6 sixth=[c21:oth:L[2, 3, 4, 5, 6, 7]:triv, c22:oth:L[2, 3, 4, 5, 6, 7]:=c18:oth]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c17:oth:L[3, 4, 5, 6, 7]:triv, c18:oth:L[3, 4, 5, 6, 7]:=c14:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=8 sixth=[c17:oth:L[3, 4, 5, 6, 7]:triv, c18:oth:L[3, 4, 5, 6, 7]:=c14:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=10 sixth=[c13:oth:L[4, 5, 6, 7]:triv, c14:oth:L[4, 5, 6, 7]:=c10:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=10 sixth=[c13:oth:L[4, 5, 6, 7]:triv, c14:oth:L[4, 5, 6, 7]:=c10:oth]
+  j=5 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=12 sixth=[c9:oth:L[5, 6, 7]:triv, c10:oth:L[5, 6, 7]:=c6:oth]
+  j=5 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=12 sixth=[c9:oth:L[5, 6, 7]:triv, c10:oth:L[5, 6, 7]:=c6:oth]
+  j=6 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c5:oth:L[6, 7]:triv, c6:oth:L[6, 7]:=c2:oth]
+  j=6 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c5:oth:L[6, 7]:triv, c6:oth:L[6, 7]:=c2:oth]
+  j=7 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=16 sixth=[c4:oth:L[6, 7]:triv, c6:oth:L[6, 7]:=c5:oth]
+  j=7 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=16 sixth=[c4:oth:L[6, 7]:triv, c6:oth:L[6, 7]:=c5:oth]
+SUMMARY data/longkeys/masked/m8_j1.json: circuits 1, DeepSix holds 1, deep ties 12, loss=5 0 (typed 2out+2rd+1swap 0), loss>=6 12 (with oth/pp lost gate 12; that gate triv or merges with pp 12; P holds 0), P ties 0 (of which loss>=6 0), P at every deep tie 0, P at some 0, some tie with loss>=6 and P 0, min #pp non-output classes 6, ties with >=5 typed lost 12, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m8_j2.json w=8
+ circuit size 56 classes 56
+  j=2 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=8 sixth=[]
+  j=2 c=1 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=8 sixth=[]
+  j=3 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=12 sixth=[c22:oth:L[3, 4, 5, 6, 7]:triv, c23:oth:L[3, 4, 5, 6, 7]:=c19:oth]
+  j=3 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=12 sixth=[c22:oth:L[3, 4, 5, 6, 7]:triv, c23:oth:L[3, 4, 5, 6, 7]:=c19:oth]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c18:oth:L[4, 5, 6, 7]:triv, c19:oth:L[4, 5, 6, 7]:=c15:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=14 sixth=[c18:oth:L[4, 5, 6, 7]:triv, c19:oth:L[4, 5, 6, 7]:=c15:oth]
+  j=5 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=16 sixth=[c14:oth:L[5, 6, 7]:triv, c15:oth:L[5, 6, 7]:=c11:oth]
+  j=5 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=16 sixth=[c14:oth:L[5, 6, 7]:triv, c15:oth:L[5, 6, 7]:=c11:oth]
+  j=6 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=18 sixth=[c10:oth:L[6, 7]:triv, c11:oth:L[6, 7]:=c7:oth]
+  j=6 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=18 sixth=[c10:oth:L[6, 7]:triv, c11:oth:L[6, 7]:=c7:oth]
+  j=7 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=20 sixth=[c9:oth:L[6, 7]:triv, c11:oth:L[6, 7]:=c10:oth]
+  j=7 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=20 sixth=[c9:oth:L[6, 7]:triv, c11:oth:L[6, 7]:=c10:oth]
+SUMMARY data/longkeys/masked/m8_j2.json: circuits 1, DeepSix holds 1, deep ties 12, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 10 (with oth/pp lost gate 10; that gate triv or merges with pp 10; P holds 0), P ties 2 (of which loss>=6 0), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 0, min #pp non-output classes 8, ties with >=5 typed lost 12, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m8_j3.json w=8
+ circuit size 57 classes 57
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=3 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=14 sixth=[]
+  j=3 c=1 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=14 sixth=[]
+  j=4 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=18 sixth=[c23:oth:L[4, 5, 6, 7]:triv, c24:oth:L[4, 5, 6, 7]:=c20:oth]
+  j=4 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=18 sixth=[c23:oth:L[4, 5, 6, 7]:triv, c24:oth:L[4, 5, 6, 7]:=c20:oth]
+  j=5 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=20 sixth=[c19:oth:L[5, 6, 7]:triv, c20:oth:L[5, 6, 7]:=c16:oth]
+  j=5 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=20 sixth=[c19:oth:L[5, 6, 7]:triv, c20:oth:L[5, 6, 7]:=c16:oth]
+  j=6 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=22 sixth=[c15:oth:L[6, 7]:triv, c16:oth:L[6, 7]:=c12:oth]
+  j=6 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=22 sixth=[c15:oth:L[6, 7]:triv, c16:oth:L[6, 7]:=c12:oth]
+  j=7 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=24 sixth=[c14:oth:L[6, 7]:triv, c16:oth:L[6, 7]:=c15:oth]
+  j=7 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=24 sixth=[c14:oth:L[6, 7]:triv, c16:oth:L[6, 7]:=c15:oth]
+SUMMARY data/longkeys/masked/m8_j3.json: circuits 1, DeepSix holds 1, deep ties 12, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 10 (with oth/pp lost gate 10; that gate triv or merges with pp 10; P holds 2), P ties 4 (of which loss>=6 2), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 8, ties with >=5 typed lost 12, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m8_j4.json w=8
+ circuit size 58 classes 58
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=3 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=3 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=4 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=20 sixth=[]
+  j=4 c=1 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=20 sixth=[]
+  j=5 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=24 sixth=[c24:oth:L[5, 6, 7]:triv, c25:oth:L[5, 6, 7]:=c21:oth]
+  j=5 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=24 sixth=[c24:oth:L[5, 6, 7]:triv, c25:oth:L[5, 6, 7]:=c21:oth]
+  j=6 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=26 sixth=[c20:oth:L[6, 7]:triv, c21:oth:L[6, 7]:=c17:oth]
+  j=6 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=26 sixth=[c20:oth:L[6, 7]:triv, c21:oth:L[6, 7]:=c17:oth]
+  j=7 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=28 sixth=[c19:oth:L[6, 7]:triv, c21:oth:L[6, 7]:=c20:oth]
+  j=7 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=28 sixth=[c19:oth:L[6, 7]:triv, c21:oth:L[6, 7]:=c20:oth]
+SUMMARY data/longkeys/masked/m8_j4.json: circuits 1, DeepSix holds 1, deep ties 12, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 10 (with oth/pp lost gate 10; that gate triv or merges with pp 10; P holds 4), P ties 6 (of which loss>=6 4), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 8, ties with >=5 typed lost 12, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m8_j5.json w=8
+ circuit size 59 classes 59
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=3 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=3 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=4 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=20 sixth=[c19:oth:L[0, 1, 2, 3, 4]:triv, c20:oth:L[0, 1, 2, 3, 4]:=c15:pp/pp, c21:oth:L[0, 1, 2, 3, 4]:=c16:pp/pp]
+  j=4 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=20 sixth=[c19:oth:L[0, 1, 2, 3, 4]:triv, c20:oth:L[0, 1, 2, 3, 4]:=c15:pp/pp, c21:oth:L[0, 1, 2, 3, 4]:=c16:pp/pp]
+  j=5 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=26 sixth=[]
+  j=5 c=1 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=26 sixth=[]
+  j=6 c=0 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=30 sixth=[c25:oth:L[6, 7]:triv, c26:oth:L[6, 7]:=c22:oth]
+  j=6 c=1 loss=7 types=[rd, rd, oth, oth, swap, out, out] P=false ppNonOut=30 sixth=[c25:oth:L[6, 7]:triv, c26:oth:L[6, 7]:=c22:oth]
+  j=7 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=32 sixth=[c24:oth:L[6, 7]:triv, c26:oth:L[6, 7]:=c25:oth]
+  j=7 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=false ppNonOut=32 sixth=[c24:oth:L[6, 7]:triv, c26:oth:L[6, 7]:=c25:oth]
+SUMMARY data/longkeys/masked/m8_j5.json: circuits 1, DeepSix holds 1, deep ties 12, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 10 (with oth/pp lost gate 10; that gate triv or merges with pp 10; P holds 6), P ties 8 (of which loss>=6 6), P at every deep tie 0, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 8, ties with >=5 typed lost 12, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+data/longkeys/masked/m8_j6.json w=8
+ circuit size 60 classes 60
+  j=2 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=2 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=8 sixth=[c9:oth:L[0, 1, 2]:triv, c10:oth:L[0, 1, 2]:=c5:pp/pp, c11:oth:L[0, 1, 2]:=c6:pp/pp]
+  j=3 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=3 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=14 sixth=[c14:oth:L[0, 1, 2, 3]:triv, c15:oth:L[0, 1, 2, 3]:=c10:pp/pp, c16:oth:L[0, 1, 2, 3]:=c11:pp/pp]
+  j=4 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=20 sixth=[c19:oth:L[0, 1, 2, 3, 4]:triv, c20:oth:L[0, 1, 2, 3, 4]:=c15:pp/pp, c21:oth:L[0, 1, 2, 3, 4]:=c16:pp/pp]
+  j=4 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=20 sixth=[c19:oth:L[0, 1, 2, 3, 4]:triv, c20:oth:L[0, 1, 2, 3, 4]:=c15:pp/pp, c21:oth:L[0, 1, 2, 3, 4]:=c16:pp/pp]
+  j=5 c=0 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=26 sixth=[c24:oth:L[0, 1, 2, 3, 4, 5]:triv, c25:oth:L[0, 1, 2, 3, 4, 5]:=c20:pp/pp, c26:oth:L[0, 1, 2, 3, 4, 5]:=c21:pp/pp]
+  j=5 c=1 loss=8 types=[rd, rd, oth, oth, oth, swap, out, out] P=true ppNonOut=26 sixth=[c24:oth:L[0, 1, 2, 3, 4, 5]:triv, c25:oth:L[0, 1, 2, 3, 4, 5]:=c20:pp/pp, c26:oth:L[0, 1, 2, 3, 4, 5]:=c21:pp/pp]
+  j=6 c=0 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=32 sixth=[]
+  j=6 c=1 loss=5 types=[rd, rd, swap, out, out] P=true ppNonOut=32 sixth=[]
+  j=7 c=0 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=true ppNonOut=36 sixth=[c31:oth:L[0, 1, 2, 3, 4, 5, 6, 7]:=c28:pp/pp, c33:oth:L[0, 1, 2, 3, 4, 5, 6, 7]:=c32:oth]
+  j=7 c=1 loss=7 types=[rd, oth, oth, rd, swap, out, out] P=true ppNonOut=36 sixth=[c31:oth:L[0, 1, 2, 3, 4, 5, 6, 7]:=c28:pp/pp, c33:oth:L[0, 1, 2, 3, 4, 5, 6, 7]:=c32:oth]
+SUMMARY data/longkeys/masked/m8_j6.json: circuits 1, DeepSix holds 1, deep ties 12, loss=5 2 (typed 2out+2rd+1swap 2), loss>=6 10 (with oth/pp lost gate 10; that gate triv or merges with pp 10; P holds 10), P ties 12 (of which loss>=6 10), P at every deep tie 1, P at some 1, some tie with loss>=6 and P 1, min #pp non-output classes 8, ties with >=5 typed lost 12, min typed lost 5, circuits with Carrier 1, circuits with carrier merging into a j-free class or trivial 1
+SUMMARY TOTAL: circuits 494, DeepSix holds 494, deep ties 2398, loss=5 244 (typed 2out+2rd+1swap 244), loss>=6 2154 (with oth/pp lost gate 2102; that gate triv or merges with pp 1789; P holds 828), P ties 1061 (of which loss>=6 828), P at every deep tie 48, P at some 431, some tie with loss>=6 and P 426, min #pp non-output classes 2, ties with >=5 typed lost 2398, min typed lost 5, circuits with Carrier 494, circuits with carrier merging into a j-free class or trivial 494

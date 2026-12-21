@@ -82,3 +82,7 @@ root = "BlockLossMain"
 [[lean_exe]]
 name = "blocklossall"
 root = "BlockLossAllMain"
+
+[[lean_exe]]
+name = "deepsplit"
+root = "DeepSplitMain"
