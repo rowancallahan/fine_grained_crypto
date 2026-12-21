@@ -198,3 +198,11 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Repo circuits: interior pairs give 7 (8 in msb); the weak pairs are the two ends.
 - Per-gate: at width 3 almost every gate is counted for exactly one pair (94 of 32555 uncounted, never 3 times; Σ D − r = 1 or 2 on optimal circuits). So Σ_j D_j ≈ r.
 - **My warning**: Σ_j D_j ≈ gate count means SumSix ≈ "r ≥ 6w", i.e. the bound we want, restated. It is not an easier statement. What it does give: gates partition by the pair whose tie kills them; the claim becomes "each bit level owns ≥ 6 gates on average", ends weaker, interior 7.
+
+### Update 22 — two readers per pair proved; InteriorSix; case analysis started
+- Proved (`PairReaders.lean`): `pairReaders_two` — every pair, every derivation, two distinct reader gates; Σ_j ≥ 2w; `sumSix_imp_degSix`.
+- `InteriorSix.lean`: open Prop `InteriorSix` (fixed pair j = 1 loses ≥ 6); proved `strictSeparation_three_of_interiorSix`. No pair choice.
+- `TwoKeyCases.lean` (three-key lead): `first_nonsym_reads`, `caseA_three`, `caseA_succ`, `caseA1_four` — case A (direct AND/OR readers) gives 3, 4 with a successor. No STATUS text yet.
+- Astra: exact loss (incl. non-local) has best pair ≥ 7 on all 4417 width-3 records; SumSix confirmed false at w = 2, true on held w = 3–8.
+- Interior pair has three uses of the pair (select at j; tie case AND/OR; direction for lower bits). Open core **InteriorUses**: the three uses need pairwise distinct collapsing gates; masking could merge them.
+- Searches for top-pair D ≤ 5 at width 3: 0 of 58 in three runs (inconclusive).
