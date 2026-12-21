@@ -266,3 +266,4 @@ import SortVsCheck.AstraSharedFive
 import SortVsCheck.AstraCareFive
 import SortVsCheck.AstraCareSix
 import SortVsCheck.AstraTwentySixLoss
+import SortVsCheck.AstraFourMask
