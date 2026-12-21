@@ -704,3 +704,41 @@ For each gate: its role (`out` = computes a sorter output up to complement; `rea
   - (i) every gate at least once, except the rare uncounted "other" gates (94 of 32555);
   - (ii) at least 1 + (#uncounted) double counts.
   On optimal width-3 circuits, Σ D − r = 1 or 2.
+
+---
+
+## Interior pairs, uncounted gates, the 6-circuit, exact loss, and the all-pairs attack
+
+### Exact loss in the exes
+`exactLoss n gs j c = classesOn n gs full − classesOn n gs (tieMask j c)` (`CircTest.lean`; same class rule as Astra's `astraRemaining`). `lake exe tradeoff` now prints it next to local D.
+- Optimal width-3 circuits: exact loss = local D except at the top pair, where it is sometimes 1 higher (253 circuits: D = [6,7,6], loss = [7,7,6]).
+- Astra's interior circuit (`circuits/astra_interior.json`, 36 gates): D = [12, 4, 16], exact loss = [14, 12, 17].
+
+### (1) Interior pairs at width 4: 331 non-optimal circuits (`grow4.py`, window resynthesis of the repo 24/25-gate circuits)
+| r | circuits | min D per pair (top … bottom) | min interior D | min max D | min exact loss per pair |
+|---|---|---|---|---|---|
+| 24 | 44 | 6, 7, 7, 5 | 7 | 7 | 6, 7, 7, 5 |
+| 25 | 143 | 6, 6, 7, 5 | **6** | 7 | 6, 7, 7, 5 |
+| 26 | 130 | 6, 7, 7, 5 | 7 | 7 | 6, 7, 7, 5 |
+| 27 | 14 | 7, 7, 7, 7 | 7 | 8 | 8, 7, 7, 7 |
+
+- In these resynthesised circuits the interior pairs stay at 6–7 locally (one r = 25 circuit at 6). These are near-optimal circuits only.
+- Astra's construction shows the interior local count can be driven to 4 by masking with other levels' parities. That costs extra gates, and here it raises the end pairs to 12 and 16.
+- SAT minimising the middle pair alone (`adv_deg_pair.py`, PAIRS=1, width 3, K = 5): r = 17 and r = 18 gave no answer in 1800 s.
+
+### (2) The 94 uncounted gates (width 3, optimal)
+`lake exe inspect`. **All are XOR gates (tt 6)** whose inputs are one pair-reader gate and one internal "other" gate.
+Example: g = g4 ⊕ g5 with g4 internal and g5 reading two pairs. Under each pair's best tie neither input becomes constant and the two do not merge.
+
+### (3) The 18-gate circuit with max D = 6
+`[(0,1,6),(3,5,6),(2,3,6),(4,5,6),(1,6,4),(7,10,6),(7,8,4),(11,12,6),(5,13,6),(1,6,14),(6,14,2),(1,16,6),(9,17,4),(8,17,4),(2,19,6),(5,18,6),(9,21,6),(3,19,6)]` (tt indexed 2·va + vb).
+- pair 0 (c = 0): gates 0, 4, 9, 11 (readers), 5, 10 (constant input);
+- pair 1: gates 1, 2, 14, 17 (readers), 6, 13 (constant input);
+- pair 2: gates 1, 3, 8, 15 (readers), 12, 16 (constant input).
+Every pair is 4 direct readers + 2 constant-input successors, with no twin. Gate 1 (it reads pairs 1 and 2) is counted twice.
+
+### All pairs ≤ 5 locally: the decisive test (in progress)
+- Astra's trick fails for all pairs at once in its plain form. The masks a0 ⊕ b0 and a2 ⊕ b2 become **constant** under their own pair's tie, so every gate reading them is a constant-input gate. That is why its top and bottom counts are 12 and 16.
+- A working construction needs masks that never become constant under a single tie, e.g. mixed parities such as a0 ⊕ a2 instead of a0 ⊕ b0, and no gate reading a mask together with its own unmasking partner.
+- SAT (`adv_deg.py 3 r 5`, all pairs K = 5, distinct classes, every gate used): r = 24 and r = 30 started, 3600 s each. No result yet.
+- Full `lake build` → `Build completed successfully (5883 jobs).`
