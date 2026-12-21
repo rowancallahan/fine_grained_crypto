@@ -24,7 +24,7 @@ Proved assemblies (only finite base hypotheses remain):
 namespace SortVsCheck
 open scoped Classical
 
-/-- **OPEN (DeepSix).** -/
+/-- **REFUTED:** `SortVsCheck.CircTest.not_deepSix` (DeepSixRefute.lean), from a 28-gate width-4 sorter losing exactly 5 at every tie of levels 2 and 3. Kept for reference; `DeepSixSmall` is unaffected. -/
 def DeepSix : Prop :=
   ∀ w : ℕ, 2 ≤ w → ∀ S : Finset (BF (2 * (w + 2))), SortFam w S →
     ∃ j : Fin (w + 2), 2 ≤ j.val ∧

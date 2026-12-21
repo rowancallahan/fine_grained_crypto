@@ -995,3 +995,22 @@ Logs: grow/deep_w{4..8}.out; summary script grow/deepsumm.py.
 - At loss-6 interior ties the sixth class is a **C-const successor**: a gate fed by diff_j (R1, constant on the tie). For example, the four_mask accumulator 14 = diff₂ ⊕ mask.
 - At the bottom, the sixth is a third reader (four_mask 15 = d⊕f, read at levels 2 and 3).
 - So C-masked has no instance to test yet. All data sixths are C-const or third reader.
+
+## **DeepSix is false** (DeepSixRefute.lean)
+`theorem SortVsCheck.CircTest.not_deepSix : ¬ DeepSix`, with axioms `[propext, Classical.choice, Quot.sound]`.
+Full build: `Build completed successfully (5951 jobs).` The DeepSix docstring now cites it. DeepSixSmall is unaffected: N = 28 > 6·4 − 5.
+
+**Witness `deepFive4`.** 28 gates, width 4, reduced. Exact losses by level, both values: top 8, level 1 9, **level 2 5, level 3 5**. Lost sets:
+- level 2: {17, 18 readers; 27 swap; 28, 31 outputs};
+- level 3: {8 = e⊕f (R1, both-reader); 21 reader; 29 swap; 30, 32 outputs}.
+
+So both deep levels have exactly the S4 five, and the cost moves to the top (8) and level 1 (9, with 4 constant successors).
+- Level-2 readers are **XOR-masked**: 17 = c ⊕ g16 and 18 = d ⊕ 17. Under the tie both restrict to ±g16; that is all-R3 at level 2.
+- So C-masked fails as stated (no sixth class at a deep level with all readers masked). The masking prefix class g16 survives the level-2 tie.
+- How it was found: `DEEP=2 lake exe grow anneal 8 4 60 …` from w4_grow_e1_k3_s2 circuit 0 (24 gates). The objective was max loss over levels ≥ 2 plus a penalty unless every non-output level-2 reader is XOR with a non-level-2 co-input and the co-inputs differ.
+- A second witness at 31 gates (from four_mask) has deep losses 5/5 too: grow/found/deep5_w4_bn.json.
+- Without the mask penalty (DEEP=1) the same annealer stays at deep max 6 (from four_mask) or 7 (from optimal circuits). Forcing the masked readers is what breaks it.
+- Files: grow/found/deep5_w4_an.json (normalized), logs grow/deep4_*.out.
+- The proof is the same bridge as not_twoKeyPairSixFrom1, at w = 2: 23 representative classes at each deep tie for the circuit and its dual, wires for all 8 outputs checked on 256 rows.
+
+**Consequence for long keys.** At width 4 the "deep" levels can be made to lose only the S4 five, at the price of larger top/level-1 losses (8, 9). Any long-key argument has to charge those, i.e. work with a sum over levels or with block losses, not a single deep tie. The width-5 attack (DEEP=1 and DEEP=2 from chain_5) is running.
