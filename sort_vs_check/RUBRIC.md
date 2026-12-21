@@ -491,3 +491,9 @@ Two-key lead: `Tests/IsolatedCheck.lean` (`deepFive4_no_frontier`, kernel `decid
 - Also proved (lead's report): `blk3_loss_twelve` (unconditional 12), `topBlock3_of_blkSeq3 : TopBlock2 → BlkSeq3 12 → BlkSeq3 13 → TopBlock3`.
 - New OPEN Props `TopSeq3 K` (K = 4, 5): top tie loses exactly K ⇒ some (c1, c2) bring block-3 loss to 18. Lead's data (491 circuits, widths 4-8, before Astra's circuit): cases never occur there; astraFourFive has top loss 5, block-3 loss 211 (my run).
 - Live route for three keys, every key length: NonTopFive, MidSeq 5/6/7 (⇒ TopBlock2), TopSeq3 4/5 (⇒ TopBlock3). No fixed single-tie bound above the proved ones is used any more.
+
+## Update 74 (2026-12-21 ~08:45 UTC)
+- Merged machine lead `TopSixRefute.lean`. Build: `Build completed successfully (6001 jobs)`. REFUTED IN LEAN (axioms printed by me, standard three): `CircTest.not_twoKeyTopSix : ¬TwoKeyTopSix`. Witness `topFive4`: 28 gates, width 4, top tie loses exactly 5 at both values. (Astra's 215-gate table said the same; this is the formal negation, with a small circuit.)
+- Ladder lead marked theorems resting on TwoKeyTopSix / TopFiveAny; TopBlock3 trade-off holds on four_five (211) and padded topFour3 (30).
+- Machine lead `OBJ=mid7` attack at width 4: residual top loss floor 6 (need <= 4 to break). MidSeq 7 unbroken.
+- Started three in-session proof agents (k7, top45, mask) on the exact cases.
