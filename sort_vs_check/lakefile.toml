@@ -90,3 +90,7 @@ root = "DeepSplitMain"
 [[lean_exe]]
 name = "isolated"
 root = "IsolatedMain"
+
+[[lean_exe]]
+name = "blockmask"
+root = "BlockMaskMain"
