@@ -849,3 +849,93 @@ All of this is already proved in TopBlock3Seq.lean.
 - Both are open atoms. Block 3 adds no block-level atom beyond `TopBlock2`.
 
 Full build after merging main and marking the refuted hypotheses: `lake build` → "Build completed successfully (5999 jobs)".
+
+## After TopBlock2/TopBlock3 refutations: marks, hidden-level cost, amortised view (2026-12-21)
+
+Main was merged first; only lakefile.toml and the root import list conflicted, and a duplicate import line was removed.
+
+### (1) Marks: old / new / why
+
+Docstrings are updated in each file. Nothing was deleted.
+
+| item (file) | old | new | why |
+|---|---|---|---|
+| `TopBlock3` (TopBlock3.lean) | open block atom | **REFUTED** (`CircTest.Hid.not_topBlock3`, hid5) | hidden levels masked by bottom inputs |
+| `strictSeparation_three_of_topBlock23` (TopBlock3.lean) | route | rests on refuted `TopBlock2` and `TopBlock3` | same |
+| `TopBlock3SplitD`, `TopBlock2SplitD` (BlockSplitGen) | open atoms | REFUTED on main (`not_topBlock3SplitD`, `not_topBlock2SplitD`) | they imply the refuted targets |
+| `Typed15Front3`, `Typed10Front2` (BlockSplitGen) | open, false on data | **REFUTED in Lean**, `SortVsCheck/BlockRefuteMarks.lean`: `not_typed15Front3`, `not_typed10Front2` | they imply the `SplitD` forms |
+| `TopSeq3 4`, `TopSeq3 5` (TopBlock3Seq) | open exact cases | REFUTED on main (`not_topSeq3_4`, `not_topSeq3_5`) | hid5 |
+| `topBlock3_of_topSeq3`, `…_of_blkSeq3`, `…_of_topFive`, `…_of_topSix` | live route | correct implications with false hypotheses | as above |
+| `HiddenTopMaskDep`, `HiddenTopMaskColl` (BlockMask) | mechanism | not refuted as stated, but no longer a route | in blockTen4 and hid5 the level-1 masks are bottom input *literals* (a3, b3), and level 1 loses 6, so the hypothesis "loses exactly 5 with gate masks" never fires. "Masks of level 1 come from level 0" is false at width ≥ 4 |
+
+**Still valid and reusable:**
+- `frontierE_lost`, `loss_of_split`, `N_tie_true` (BlockSplitGen);
+- `blk3_image_top`, `blk3_image_blk`, `blk3_loss_twelve` (TopBlock3Seq);
+- `BlockSix a` and the size-restricted forms.
+
+`#print axioms` for `not_typed15Front3` and `not_typed10Front2`: `[propext, Classical.choice, Quot.sound]`.
+
+### (2) Hidden-level designs at long keys (`lake exe hidgen`, `data/longkeys/hidgen.out`)
+
+**Generator.** `hidCirc w masks` (LongCircs.lean) generalises hid5 to any width:
+- a selector chain from the bottom;
+- one 11-gate block per level j ≤ w−3, with readers a_j ⊕ M_j and b_j ⊕ M_j, where M_j is a bottom-level input;
+- a mask change M_j ⊕ M_{j+1} and 8 gates updating the masked selector;
+- a 4-gate output stage per level ≥ 1;
+- top outputs a0 ∧ b0 and a0 ∨ b0.
+
+Its size is **15w − 19**, one gate above hid5 (55 at w = 5). Every instance is asserted to sort exhaustively (w ≤ 8).
+
+**Results, exact for w = 4..8.**
+
+| design | w | N | 6w−4 | excess | best single-tie loss per level | best block-2 per adjacent block | greedy top-chain profile (to width 2) |
+|---|---|---|---|---|---|---|---|
+| hid, masks (b_L, b_P, a_L) cycled | 4 | 40 | 20 | 20 | 4,6,11,10 | 10,24,29 | 4,6 |
+| | 5 | 55 | 26 | 29 | 4,6,6,11,14 | 10,12,24,36 | 4,6,6 |
+| | 6 | 69 | 32 | 37 | 5,6,6,6,11,20 | 11,12,12,24,42 | 5,6,7,9 |
+| | 8 | 97 | 44 | 53 | 4,6,7,6,6,6,13,22 | 10,13,13,12,12,26,54 | 4,6,8,14,14,9 |
+| hid, masks (b_L, a_L) (2-cycle) | 8 | 95 | 44 | 51 | 5,7,7,7,7,6,7,40 | 14,16,16,16,13,20,52 | 5,9,14,14,14,9 |
+| std 7w−4 | 8 | 52 | 44 | 8 | 7 ×7, 6 | 14 ×6, 13 | 7 ×6 |
+| Astra chain 8w−4 | 8 | 60 | 44 | 16 | 6,5,6,… | 17,11,14,… | 6,11,8,8,8,8 |
+
+Sizes for w = 9..16 (N ≤ size; these classes were not enumerated): hid 15w − 19 (116..221), std 7w − 4 (59..108), chain 8w − 4 (68..124), against 6w − 4 (50..92).
+
+**Cost of hiding.**
+- A hidden level costs 11 + 4 = 15 gates in this design, against 7 per level in std: **+8 gates per hidden level**.
+- What that buys is small: the level's single-tie loss drops from 7 to about 6, and the top tie drops to 4.
+- So N − (6w−4) grows by about 8 per level: hid's excess is about 8w, chain's 2w, std's w.
+
+**Can masks be shared?**
+- A 3-cycle of bottom masks (b_L, b_P, a_L, repeating every 3 levels) hides every level 1..w−3: they lose 6.
+- A 2-cycle (b_L, a_L) does **not** hide: those levels lose 7.
+- So a mask can be reused at distance 3 but not at distance 2. No sharing below one fresh reader pair per level was found.
+- Whether 15 per hidden level is optimal was not searched (no care-set shrink run). Only upper bounds.
+
+**The binding design at long keys is std 7w − 4.**
+- It has the smallest excess on the data, w (5..8 at w = 5..8), against chain 2w and hid about 8w.
+- All refutations of unrestricted tie statements sit at large excess: blockTen4 16, hid5 29, astraFourFive 195, deepFive4 8.
+- Across all 5446 held circuits:
+  - circuits of width ≥ 4 whose best top tie loses < 6 have **excess ≥ 8 at w = 4, ≥ 29 at w = 5, and none exist at w ≥ 6**;
+  - the minimum excess overall is 4, 5, 6, 8, 8 at w = 4..8 (std-like circuits; size is used as an upper bound for N).
+- So the data say every held sorter satisfies N ≥ 6w − 4, with a margin of about w at the cheapest design. Cheap designs never hide the top.
+
+### (3) Amortised candidates as Props: `SortVsCheck/Amortised.lean` (root-imported)
+
+- **`TopSixNear E` (OPEN):** at width m ≥ 4, N ≤ 6m − 4 + E implies some top tie loses ≥ 6.
+  - The data are consistent with **E ≤ 7**: the smallest excess with a top loss < 6 at w ≥ 4 is 8.
+- **`TopSixSmall` (OPEN):** the N ≤ 6m − 5 case. `topSixSmall_of_near` proves it follows from `TopSixNear E` for every E.
+- **PROVED:**
+  - `sixMinusFour_of_topSixSmall : TopSixSmall → BlockSix2At2 → ∀ m ≥ 4, SortFamBound 2 m (6m − 4)`;
+  - `strictSeparation_three_of_topSixSmall` (three keys at every width).
+  - These are the single-level analogue of `TopBlock2Small`.
+- **`SumSingleSix` (OPEN, no implication):** the best single-tie losses summed over all levels are ≥ 6m − 4.
+  - It holds on all 5446 circuits and is tight on astraFourFive (5 at all 4 levels = 20).
+  - It bounds N only together with a disjointness statement for lost sets across levels (LostSets.lean `Disj`), so it is not a route by itself.
+- **Why only size-restricted (near-optimal) statements survive.**
+  - Unrestricted per-tie and per-block statements fail as soon as about 8 extra gates per level are spent hiding levels (masks from bottom inputs never die under top ties).
+  - The residual then carries the extra classes: hid w = 8 keeps 42 classes at width 2.
+  - The full chain identity N = (top-chain losses) + N(residual) makes any unrestricted amortised chain statement equivalent to the target itself, unless it is size-restricted.
+
+`#print axioms` for `sixMinusFour_of_topSixSmall` and `strictSeparation_three_of_topSixSmall`: `[propext, Classical.choice, Quot.sound]`.
+
+Full build: `lake build` → "Build completed successfully (6013 jobs)".
