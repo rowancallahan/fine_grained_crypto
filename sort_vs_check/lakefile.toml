@@ -70,3 +70,7 @@ root = "PairRuleMain"
 [[lean_exe]]
 name = "interiorloss"
 root = "InteriorLossMain"
+
+[[lean_exe]]
+name = "grow"
+root = "GrowMain"
