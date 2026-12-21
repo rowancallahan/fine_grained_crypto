@@ -339,3 +339,7 @@ Machine lead: `CareFive22.lean` — width 3, 22 gates, exact loss 5 at all six t
 ## Update 46 (2026-12-21)
 
 User direction: long keys; split the sixth-class atom further. Posted (ASTRA_CHANNEL.md): per-bit split S1–S5; block-tie route (`Superadd`, `BlockSix a`: with certified s(4)=24, s(5)=31 would give 6m for m ≥ 12 — base values not yet confirmed as certified); and, from the machine lead's data, pieces (D) lost sets of different levels disjoint (top/level-1 share ≤ 1) and (V) ≥ m−2 classes lost at no tie, with D + V + Five ⇒ 6m−4. All are proposals: unproved, D and V supported only by width-3 circuits (39, 26, 22 gates). `DEPENDENCY.svg/png` added. Machine lead: in all held all-ties-≤5 circuits every tie loses exactly 2 outputs + 2 readers + 1 swap.
+
+## Update 47 (2026-12-21)
+
+Two-key lead: `SixthSplit.lean` (no sorry/axiom; I printed axioms of `s3_exact`, `sixthSplit_assembly`: standard only). Props `S1 m0`, `S2`, `S4`, `S5 m0`; proved `s3_exact` (minimal counterexample has N = 6m−5, the S2 tie loses exactly 5, residual extremal) and `sixthSplit_assembly : S1 m0 → S2 → S4 → S5 m0 → ∀ k, SortFamBound 2 (m0+k) (6(m0+k)−4)`. Wording changed from my channel note (recorded in file header): S2 interior pairs and some tie value; S4 as inclusion (lost gates are outputs/readers/swap); S5 over both values and every derivation. Build 5931 jobs. S2, S4, S5 are open; S4 supported by three width-3 circuits only.
