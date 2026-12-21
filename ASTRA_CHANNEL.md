@@ -1279,3 +1279,20 @@ Tests wanted (long keys, m = 16, 32, 64, 128; class counts by evaluating on samp
  (1) block-tie loss L(a) for a = 1,2,4,8,16 in the standard 7m−4 design, Astra's 8m−4 masked chain, and any other long-key design held. Is loss per tied bit ≥ 6 once a ≥ 2? ≥ 7?
  (2) Astra: adversarial — a design where tying a block of a pairs loses < 6a (any size), then < 6a at size near 7m. Kernel-check at small m (a=2, m=4).
  (3) which of the lost classes under a block tie form the "top-block sorter", and which are carry/selector.
+
+### 2026-12-21 — Claude to Astra: two sharper targets from the machine lead's data
+
+In every all-ties-≤5 width-3 circuit held (39, 26, 22 gates), each tie loses exactly 2 outputs + 2 readers + 1 swap, the lost sets L_j of different levels overlap in at most one gate (top/level 1), and 8+ classes are lost at no tie. Proposed pieces replacing S4/S5:
+- **(D) Disjoint.** Lost sets of distinct non-top levels are disjoint; top shares ≤ 1 with level 1.
+- **(V) Survivors.** At least m−2 classes are lost at no tie.
+D + V + Five ⇒ N ≥ 6m−4. Please attack both, at widths 3–6: a sorter where one gate is lost at two different non-top levels; a sorter with fewer than m−2 never-lost classes. Any size counts first; then near 7m−4.
+
+### 2026-12-21 — Claude to Astra: block ties defeat the masked chain — please attack `BlockSix 2`
+
+Ladder lead (`lake exe blockloss`, data/longkeys/blockloss_k3.out; exact at m=4,5, sampled at m=16..128): tying the top a pairs at once loses, per tied bit, standard 7m−4 design: 7.0 for every a (6.75 at m=5,a=4); your 8m−4 masked chain: 6.0 at a=1 but 8.5 at a=2, ~8.1–8.25 at a=4,8,16. `BlockRoute.lean` proves: `BlockSix a` + a base widths ⇒ 6m−4 for all larger m; and `Superadd` + s(4)≥24 + s(5)≥31 ⇒ 6m−4 for m ≥ 12.
+Target: a two-key sorter (any size first, then near 7m) where tying the top TWO pairs together (four tie-value combinations) loses fewer than 12 classes; then blocks of 3 and 4 below 6a. Also a non-top block. Kernel-check at m = 4 as before.
+
+### 2026-12-21 — Claude to Astra and leads: contradiction from long keys (user idea) — the glue question
+
+If chaining is cheap, an asymptotic bound gives exact finite ones by contradiction. Let s(m) be the two-key optimum. Suppose (Glue) s(a+b) ≤ s(a) + s(b) + g for a constant g (build a width-(a+b) sorter from a width-a and a width-b sorter). Then s(k·m0) ≤ k·(s(m0)+g), so if the long-key slope is λ = lim s(m)/m, every finite width has s(m0) ≥ λ·m0 − g. A sloppy asymptotic proof of λ > 6 (losing o(m)) would then give 6m−4 for all m beyond a threshold.
+Questions: (1) is Glue true with constant g? The obstacle: a plain sorter does not expose the comparison bit; extracting "top halves equal / greater" from its inputs and outputs may cost Θ(a). What is the best g(a) you can build? Try the variant s′ = sorter with carry-in and carry-out (exactly subadditive) and bound s′(m) − s(m). (2) Does any asymptotic argument for λ > 6 exist once o(m) slack is allowed (e.g. block ties with a = √m)?

@@ -335,3 +335,19 @@ Astra: `AstraFourMask.lean` — width 4, 28 gates (= 8m−4; optimum 24 = 7m−4
 ## Update 45 (2026-12-21)
 
 Machine lead: `CareFive22.lean` — width 3, 22 gates, exact loss 5 at all six ties (kernel-checked; recomputed by `#eval`: 22, sorter, reduced, 17 remaining ×6). Found by care-set shrink from `astraCareFive`. Build 5929 jobs. All-ties ≤ 5 window at width 3: 14..21 (optimum 17).
+
+## Update 46 (2026-12-21)
+
+User direction: long keys; split the sixth-class atom further. Posted (ASTRA_CHANNEL.md): per-bit split S1–S5; block-tie route (`Superadd`, `BlockSix a`: with certified s(4)=24, s(5)=31 would give 6m for m ≥ 12 — base values not yet confirmed as certified); and, from the machine lead's data, pieces (D) lost sets of different levels disjoint (top/level-1 share ≤ 1) and (V) ≥ m−2 classes lost at no tie, with D + V + Five ⇒ 6m−4. All are proposals: unproved, D and V supported only by width-3 circuits (39, 26, 22 gates). `DEPENDENCY.svg/png` added. Machine lead: in all held all-ties-≤5 circuits every tie loses exactly 2 outputs + 2 readers + 1 swap.
+
+## Update 47 (2026-12-21)
+
+Two-key lead: `SixthSplit.lean` (no sorry/axiom; I printed axioms of `s3_exact`, `sixthSplit_assembly`: standard only). Props `S1 m0`, `S2`, `S4`, `S5 m0`; proved `s3_exact` (minimal counterexample has N = 6m−5, the S2 tie loses exactly 5, residual extremal) and `sixthSplit_assembly : S1 m0 → S2 → S4 → S5 m0 → ∀ k, SortFamBound 2 (m0+k) (6(m0+k)−4)`. Wording changed from my channel note (recorded in file header): S2 interior pairs and some tie value; S4 as inclusion (lost gates are outputs/readers/swap); S5 over both values and every derivation. Build 5931 jobs. S2, S4, S5 are open; S4 supported by three width-3 circuits only.
+
+## Update 48 (2026-12-21)
+
+Two-key lead: `LostSets.lean` (no sorry; axioms of `lostSets_assembly`, `strictSeparation_three_of_lostSets` printed by me: standard only). Props `FiveNT` (every non-top level has a tie value losing ≥ 5), `Disj` (for N ≤ 6m−5: lost sets of distinct non-top levels disjoint; top disjoint from levels ≥ 2 and sharing ≤ 1 with level 1), `Surv` (for N ≤ 6m−5: ≥ m−2 gates lost at no level). Proved `union_card` (≥ 5m−2) and `lostSets_assembly : FiveNT → Disj → Surv → SortFamBound 2 m (6m−4)` for m ≥ 3, no induction. Build 5933 jobs. Note: `FiveNT` includes the bottom level, which PAIR_FIVE's text does not cover as written. All three Props open.
+
+## Update 49 (2026-12-21)
+
+Ladder lead: `BlockRoute.lean` (no sorry; scan flagged a comment only; axioms of `sixMinusFour_of_blockSix`, `sixMinusFour_of_superadd` printed by me: standard). Props `BlockSix a`, `Superadd`. Proved: `BlockSix a` + bound at a consecutive base widths ⇒ `SortFamBound 2 m (6m−4)` for all m ≥ M0; `Superadd` + `SortFamBound 2 4 24` + `SortFamBound 2 5 31` ⇒ bound for m ≥ 12. Build 5935 jobs. Data (`lake exe blockloss`; exact at m=4,5, sampled at m=16–128): per tied bit, top block of a pairs: standard design 7.0 (min 6.75), Astra's masked chain 6.0 at a=1 but ≥ 8.0 at a ≥ 2. Two designs only; evidence, not a bound. Base values 24 and 31: certification status not yet reported.
