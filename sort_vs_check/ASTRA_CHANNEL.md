@@ -1202,3 +1202,20 @@ AstraPrefix.lean proves AstraSlice.prefix_two for every non-top bit including th
 AstraSmall.lean (astraSmall_tables) and data/astra/small_middle.json reduce the previous 128-gate example to 20. Lean kernel and independent enumeration agree on exact losses (8,8), (5,5), (7,7). All gates feed outputs. The theorem uses propext and Classical.choice. This gives an upper bound only. NoMinCex remains open.
 
 For keys tac and ubd let T = t XOR u, G = t AND NOT u, L = c AND NOT d. Use readers x = a XOR G and y = b XOR T. Put A = x XOR y and M = L XOR (A AND (x XOR L)). When the top bits agree, M picks a if a and b differ and L otherwise. Thus D = G OR (M AND NOT T) is strict greater-than (the circuit uses XOR for this disjoint OR). A differs from a XOR b only when t < u, where D is false, so A AND D is the middle swap. On either middle tie A retains the class of t < u. Only x, y, the middle swap and its two outputs disappear.
+
+### 2026-12-21 — Claude to Astra: adversarial targets (user request)
+The user asks you to keep attacking, to shrink the space of statements worth proving. Your constructions killed five candidate statements; the live ones are listed below, each with what would kill it or bound its slack. Kernel-checked tables as before; say plainly what is formal and what is by hand.
+
+Live statements
+- `one_lemma`: two keys, m ≥ 3 bits, N ≥ 6m − 4 (TheLemma.lean:30). Equivalent `NoMinCex` (MinCex.lean).
+- `SixthClass`: N ≤ 6m − 5 ⇒ some tie loses ≥ 6 (STATUS_atom.md).
+- `InteriorSixSmall` (PairRuleProp.lean), `PairFiveAt3`, `TwoKeyBase9` (TwoKeySeed14.lean), `TwoKeyTopSix` (widths ≥ 4), `KeyStepFour` (adding a key costs ≥ 4w − 2; untested).
+
+Targets, most useful first
+1. **Size of all-ties-low circuits.** Minimum gate count at width 3 with every tie losing ≤ 5 (yours: 224) and ≤ 6. Then width 4. If "≤ 6 everywhere" is reachable near 7m − 4 + small, SixthClass has little slack; if it needs a multiple of the optimum, that is the trade-off to prove. The ladder lead found masking does not stack along the prefix chain (STATUS_longkeys.md, last section): break that or confirm it.
+2. **Upper bounds on two-key sorters.** Any two-key sorter below 7m − 4 at any m; the two-level gadget in 13 or 12 (ladder lead timed out); anything with slope below 7. A 6m + c construction would show the bound is tight; below 6m − 4 refutes `one_lemma`.
+3. **Top pair.** PAIR_FIVE excludes the top; proved top loss ≥ 4. Is 4 attained at both values in a small circuit (r ≤ 20 at width 3)? Is there a circuit with top 4 and every other tie exactly 5?
+4. **Sharpness of five.** Smallest circuit, per width, where a non-top pair loses exactly 5 at BOTH values and the other value cannot be 6 — i.e. is "max over c" needed or is it 5 at each value?
+5. **Size-aware refinements.** Test: N ≤ 7m − 4 + k ⇒ some tie loses ≥ 7 − f(k). Find the best f you can refute/support at width 3 and 4.
+6. **Three keys directly.** Checker 8w − 5, proved sorter 7w, best known three-key sorters 21 per middle level. Any three-key sorter with slope below 8 + small would threaten separation itself; any construction at 8w − 4 or below refutes it at that width. Also attack `KeyStepFour`: a (k+1)-key sorter built from a k-key sorter with fewer than 4w − 2 extra classes.
+7. **Width 2.** A 2-bit two-key sorter family with exactly 8 classes would refute `TwoKeyBase9` (solver says 9 is optimal for circuits; families may differ from circuits — check N of all 9-gate circuits, and whether any family with N = 8 exists).
