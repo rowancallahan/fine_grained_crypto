@@ -485,3 +485,9 @@ Two-key lead: `Tests/IsolatedCheck.lean` (`deepFive4_no_frontier`, kernel `decid
 - This contradicts `TwoKeyTopSix` at table level (family transfer to `¬TwoKeyTopSix` pending, Astra). Therefore `topBlock3_of_topSix` and `strictSeparation_three_of_topSix_block22` rest on a (to be formally) refuted hypothesis. Old: TopBlock3 from TopBlock2 + TwoKeyTopSix. New: TopBlock3 open again; ladder lead asked for a trade-off reduction (top tie exactly K ⇒ residual block-2 >= 18 − K).
 - Block statements unbroken on this circuit (computed by me, `lake exe blocklossall data/astra/four_five.json`): top block of 2 loses 202, top block of 3 loses 211.
 - Pattern: every fixed single-tie bound above the proved ones (top >= 4, non-top >= 5 argued) has now been refuted without a size limit; only sums over adjacent top ties survive.
+
+## Update 73 (2026-12-21 ~08:15 UTC)
+- Merged ladder lead `TopBlock3Seq.lean` (hand merge, built before commit). Build: `Build completed successfully (5999 jobs)`. Axioms printed by me (standard three): `topBlock3_of_topSeq3 : TopBlock2 → TopSeq3 4 → TopSeq3 5 → TopBlock3`.
+- Also proved (lead's report): `blk3_loss_twelve` (unconditional 12), `topBlock3_of_blkSeq3 : TopBlock2 → BlkSeq3 12 → BlkSeq3 13 → TopBlock3`.
+- New OPEN Props `TopSeq3 K` (K = 4, 5): top tie loses exactly K ⇒ some (c1, c2) bring block-3 loss to 18. Lead's data (491 circuits, widths 4-8, before Astra's circuit): cases never occur there; astraFourFive has top loss 5, block-3 loss 211 (my run).
+- Live route for three keys, every key length: NonTopFive, MidSeq 5/6/7 (⇒ TopBlock2), TopSeq3 4/5 (⇒ TopBlock3). No fixed single-tie bound above the proved ones is used any more.
