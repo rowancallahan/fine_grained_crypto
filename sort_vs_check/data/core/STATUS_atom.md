@@ -491,3 +491,36 @@ Full `lake build` → "Build completed successfully (5893 jobs)."; sorry warning
   - Output dependence alone gives Σ_j |D_j ∩ outputs| = m(m+1), against N ≤ 6m − 5. So for m ≥ 6 the average output class depends on more than one pair, which is automatic for outputs and gives nothing.
   - The needed piece is about *internal* classes. With N ≤ 6m − 5 and 2m outputs, at most 4m − 5 internal classes exist. Each pair j needs its lower-output routing (2(m−1−j) outputs) re-built in the residual from images of pair-j-dependent internal classes, and these are mostly new because loss_j ≤ 5.
   - A counting lemma of the form "the residual of the tie at j needs ≥ f(m−j) new internal images" would, summed over j, exceed 4m − 5 once Σ_j f(m−j) is superlinear. I have no such f.
+
+## After the switch to `one_lemma : 6m − 4` (2026-12-21, lead)
+
+**Marked refuted (table level, `astraFive_tables`: a 224-gate width-3 sorter losing exactly 5 under all six ties; the transfer to `N` is by hand), nothing deleted:**
+- `TwoKeyPairSixFrom1` (PairTie.lean);
+- `TwoKeyTopSixFrom1` (SeedFree.lean), which implies it;
+- `TwoKeyPairTieSixDegenerate` (TwoKeyPairDegenerate.lean), which implies it;
+- `TwoKeySixResidualOpen` (TwoKeyTopPieces.lean), which implies `TwoKeyTopSixFrom1`.
+- **Not marked:** `TwoKeyTopSix` (widths ≥ 4 only). Width-3 circuits do not touch it, and it has no known refutation.
+- **Pointer updated:** `InteriorSix`'s note now cites the formal `not_interiorSix`.
+- Full `lake build` → "Build completed successfully (5899 jobs)." The sorry warnings are the statement files plus `TheLemma.lean:30` (`one_lemma`).
+
+**(a) Width 3, size-aware: the structure of a hypothetical counterexample.** The first possible counterexample to NoMinCex is a 3-bit sorter family S with N(S) ≤ 13. By `minCex_frame` with the proved base 8 at width 2:
+- every one of the six tie residuals is a 2-bit sorter family with 8 ≤ N ≤ 11;
+- the two top residuals have N ≤ 9, since the top loss is ≥ 4.
+
+If `Width2Nine` (N ≥ 9 at width 2, supported by exhaustive search but not kernel-checked) is assumed:
+- both top residuals are **optimal 2-bit families** (N = 9 exactly), and the top losses are exactly 4;
+- every other tie loses 2–4.
+
+**Structured route** (a plan, not done):
+- A 6-variable function f is determined by its four top-pair cofactors f00, f01, f10, f11. The two top ties see f00 and f11. So every class of S has (f00, f11) ∈ (R0 ∪ trivial) × (R1 ∪ trivial), where R0 and R1 are optimal 2-bit sorter families.
+- The machine data list 33 optimal 9-gate 2-bit circuits; up to symmetry there are fewer families.
+- The outputs fix their own cofactors. The low outputs on the 01 and 10 quadrants are literals: there the top pair decides the order.
+- So the search is over pairs (R0, R1) of optimal families, plus 13 − |outputs| internal classes whose 00 and 11 cofactors come from R0, R1 and whose 01 and 10 cofactors are constrained by the SL derivation. This is far smaller than blind enumeration, and it is the analogue of the "rigid restricted family" method behind `sort22_N8`.
+- Its prerequisites:
+  - `Width2Nine` in Lean, for the exact top residual; without it the residuals have N ∈ {8, 9} and the search also needs the 8-class near-families;
+  - the list of optimal 2-bit families, as a kernel-checked classification.
+
+**(b) A lemma "all ties lose ≤ 5 ⇒ N ≥ f(m)" with f above 6m − 5: none found.**
+- `astraFive` shows that without a size bound N can be large while every loss is 5. So f must be proved by a counting argument that uses smallness, not by contradiction with losses alone.
+- The data say otherwise in the small regime. The optimal circuits have some tie loss ≥ 6: the min over optimal 3-bit circuits of the max exact loss is ≥ 7.
+- So the expected shape is: **small N forces a large loss at some pair, while large N allows small losses**. That is a trade-off with N on both sides. I have not found the counting invariant.
