@@ -524,3 +524,38 @@ If `Width2Nine` (N ≥ 9 at width 2, supported by exhaustive search but not kern
 - `astraFive` shows that without a size bound N can be large while every loss is 5. So f must be proved by a counting argument that uses smallness, not by contradiction with losses alone.
 - The data say otherwise in the small regime. The optimal circuits have some tie loss ≥ 6: the min over optimal 3-bit circuits of the max exact loss is ≥ 7.
 - So the expected shape is: **small N forces a large loss at some pair, while large N allows small losses**. That is a trade-off with N on both sides. I have not found the counting invariant.
+
+## TwoKeyBase9 and the size-aware sixth (2026-12-21, lead; hand analysis)
+
+**Frame at width 2.** Let S be a 2-bit sorter family with N(S) = 8, the hypothetical counterexample to `TwoKeyBase9` (8 is proved by `sort22_N8`).
+- Each tie residual is a family on 2 variables. On 2 variables there are only **5 non-trivial classes** up to complement: four AND-type and one XOR. So N(residual) ≤ 5 always.
+- **Bottom tie** (a1 = b1 = c): the residual R1 contains AND(a0,b0) and OR(a0,b0), the top outputs, which are untouched. Every class of S independent of pair 1 lies in R1 unchanged.
+- **Top tie:** the residual R0 contains AND(a1,b1) and OR(a1,b1), the images of the bottom outputs. Loss ≥ 4 (`top_loss_ge_four`), so N(R0) ≤ 4.
+
+**Does Astra's interior-five argument (PAIR_FIVE.md) apply to the bottom pair?**
+- Read for this purpose, not verified line by line. Its slices use only the *higher* bits: order them strictly to get the projections, tie them to get AND and OR.
+- I see no use of lower bits, so it appears to cover the bottom pair at every width ≥ 2. It cannot cover the top pair, which has no higher bits. This needs the reviewer (three-key lead) to confirm.
+- **If it holds,** the bottom tie loses ≥ 5, so N(R1) ≤ 3: R1 = {AND0, OR0} plus at most one class.
+  - Hence at most 3 classes of S are independent of pair 1, and at most 4 are independent of pair 0.
+  - The two bottom outputs depend on both pairs. So |D0 ∩ D1| ≥ 2, and the remaining classes are tightly constrained.
+- **The route to 9.** This is exactly the rigidity the `sort22_N8` kernel search exploited one level weaker. With "R1 has ≤ 3 classes, for both tie values" the search space shrinks by a large factor:
+  - every class's two bottom-tie cofactors lie in a 3-element set;
+  - every class's top-tie cofactors lie in a 4-element set.
+  - Whether it then fits kernel `decide` is untested.
+  - **Plan:** (1) formalise the bottom-five argument for the bottom pair at width 2; (2) a kernel search over 4-variable families with both cofactor constraints.
+
+**The size-aware atom at general width.** Taking Astra's interior-five as given (size-free):
+> **SixthClass.** If S is a two-key sorter family of width m ≥ 3 with N(S) ≤ 6m − 5, and the width-(m−1) bound holds, then some tie loses ≥ 6.
+
+This is `NoMinCex` restated, now with 5 available unconditionally at interior pairs. So the size-aware gap is exactly one class per level.
+
+**What Astra's proof structure says the sixth must be.**
+- The proof shows that losses ≤ 4 are impossible, because the lost set always contains 2 outputs plus ≥ 2 readers, and these cannot be all.
+- At loss exactly 5 the lost set is the 2 outputs, the readers, and one more of:
+  - (i) a third reader;
+  - (ii) the class X = output ⊕ x, when an output reads a literal x (X vanishes on both ties);
+  - (iii) a successor of a reader that is constant on that tie;
+  - (iv) a non-local merge.
+- In Astra's 224-gate circuit, loss 5 at all six ties is bought with a large N.
+- **Size-aware sixth.** In a small family, a pair with loss exactly 5 at both values should force one of (i)–(iv) to occur twice. The guess is that the masks needed to avoid it cost about (m − j) extra classes for the routing below pair j, which violates N ≤ 6m − 5.
+- Not proved. The next concrete step is to enumerate, in Lean on the machine lead's tables, the loss-5 configurations at width 3. Which of (i)–(iv) supplies the fifth, and what is N in those circuits?
