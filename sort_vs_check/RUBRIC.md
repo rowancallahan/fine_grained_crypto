@@ -292,3 +292,8 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Atom **SixthClass** (= NoMinCex with 5 available): N ≤ 6m−5 ⇒ some tie loses ≥ 6. Gap is exactly one class per level, size-aware. Candidate sources of the sixth: third reader; X = output ⊕ literal; constant successor; non-local merge.
 - `TwoKeyBase9` route: at width 2 residuals have ≤ 5 classes; with bottom-five, bottom residual has ≤ 3; kernel search with both cofactor constraints (untested size).
 - Formal `not_twoKeyPairSixFrom1` (axioms standard, printed by me).
+
+### Update 37 — size-aware interior statement in Lean; inflation data
+- `PairRuleProp.lean`: `InteriorSixSmall` (open: N ≤ 6m−5 ⇒ tie at j = 1 loses ≥ 6 at some value), `noMinCex_of_interiorSixSmall`, `sixMinusFour_of_interiorSixSmall` (with the width-3 seed 14). Standard axioms per lead. Untestable directly: its hypothesis describes a counterexample.
+- Proxy data: interior exact loss is 7 (8 in 8-slope designs) for all base circuits m = 3..8, and stays 7 under greedy inflation by up to 40 gates (200 at width 3). Limitation: local moves keep the original readers; Astra's construction is not reached by them.
+- Astra: `AstraPrefix.lean` (two prefix readers per non-top output and masked output) — part of the five-loss formalisation; split with three-key lead recorded.
