@@ -296,3 +296,8 @@ So the two-key lead can plug `NonTopFive` straight into `PairFiveAt3`, `FiveNT` 
 - Gaps still open (lead, in progress, nothing committed yet): the reader-closure step, the budget case split (iv) under "every tie loses ≤ 4", and assembling these into `nonTop_five`. The essentiality lemma (`der_essential`) and the slice lemmas are done (Astra). The dual bridge is done (lead).
 
 **Piece A (typed five: 2 outputs, 2 readers, 1 swap when the loss is exactly 5).** The PAIR_FIVE argument does **not** give these types for free. It counts lost gates as prefix readers and output/masked-output gates, and the two kinds can overlap: in the middle-pair probes (astraFive 224, astraExact 128) both outputs were themselves readers, with 4 readers in total. Typing the five needs a separate step: show that in the exact-5 branch the fifth loss is a swap class. That step is not in the hand proof.
+
+## 2026-12-21 — Stopped (managing session request)
+
+Work stopped on request. Formalisation agent stopped; it left no uncommitted files.
+**Unfinished (OPEN):** `NonTopFive` itself, i.e. reader closure, budget case split (iv), and the final assembly. Everything listed as proved in the previous section stands (last full build: 5947 jobs, success). Notes from main: TopBlock2/TopBlock3 and the exact-K cases are refuted (BlockTen.lean, HiddenRefute.lean); NonTopFive is not refuted.
