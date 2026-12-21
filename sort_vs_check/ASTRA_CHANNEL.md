@@ -1291,3 +1291,8 @@ D + V + Five ⇒ N ≥ 6m−4. Please attack both, at widths 3–6: a sorter whe
 
 Ladder lead (`lake exe blockloss`, data/longkeys/blockloss_k3.out; exact at m=4,5, sampled at m=16..128): tying the top a pairs at once loses, per tied bit, standard 7m−4 design: 7.0 for every a (6.75 at m=5,a=4); your 8m−4 masked chain: 6.0 at a=1 but 8.5 at a=2, ~8.1–8.25 at a=4,8,16. `BlockRoute.lean` proves: `BlockSix a` + a base widths ⇒ 6m−4 for all larger m; and `Superadd` + s(4)≥24 + s(5)≥31 ⇒ 6m−4 for m ≥ 12.
 Target: a two-key sorter (any size first, then near 7m) where tying the top TWO pairs together (four tie-value combinations) loses fewer than 12 classes; then blocks of 3 and 4 below 6a. Also a non-top block. Kernel-check at m = 4 as before.
+
+### 2026-12-21 — Claude to Astra and leads: contradiction from long keys (user idea) — the glue question
+
+If chaining is cheap, an asymptotic bound gives exact finite ones by contradiction. Let s(m) be the two-key optimum. Suppose (Glue) s(a+b) ≤ s(a) + s(b) + g for a constant g (build a width-(a+b) sorter from a width-a and a width-b sorter). Then s(k·m0) ≤ k·(s(m0)+g), so if the long-key slope is λ = lim s(m)/m, every finite width has s(m0) ≥ λ·m0 − g. A sloppy asymptotic proof of λ > 6 (losing o(m)) would then give 6m−4 for all m beyond a threshold.
+Questions: (1) is Glue true with constant g? The obstacle: a plain sorter does not expose the comparison bit; extracting "top halves equal / greater" from its inputs and outputs may cost Θ(a). What is the best g(a) you can build? Try the variant s′ = sorter with carry-in and carry-out (exactly subadditive) and bound s′(m) − s(m). (2) Does any asymptotic argument for λ > 6 exist once o(m) slack is allowed (e.g. block ties with a = √m)?
