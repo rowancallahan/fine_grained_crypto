@@ -288,3 +288,4 @@ public import SortVsCheck.DeepLeak
 public import SortVsCheck.TopBlock3
 public import SortVsCheck.BlockMask
 public import SortVsCheck.Tiny.Sort22dBase9
+import SortVsCheck.Adversary
