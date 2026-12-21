@@ -582,3 +582,32 @@ This is `NoMinCex` restated, now with 5 available unconditionally at interior pa
 - Ties at value 1 are handled as value-0 ties of the dual family throughout.
 
 `TwoKeyBase9` is parked, as instructed.
+
+## Lost sets per level: Disjoint + Survivors (2026-12-21, lead)
+
+`SortVsCheck/LostSets.lean` is root-imported, with no sorry, axiom or native_decide. The assembly theorems depend only on [propext, Classical.choice, Quot.sound].
+
+**Lost set.** In one derivation of S, `Lost g j c` = {i < k | lostGate (embIns (w+1) c j) g i}. Its size is the exact loss (`lost_card`, from `der_exact_loss`).
+
+**Open statements:**
+- `FiveNT`: every non-top level j has a value c with loss ≥ 5. The tie is taken directly with `embIns … c j`.
+- `Disj`: for would-be counterexamples (N ≤ 6m − 5) and every value choice c with c 0 = 0 that satisfies the five:
+  - the lost sets of distinct non-top levels are disjoint;
+  - the top set is disjoint from every level ≥ 2;
+  - the top set shares at most 1 element with level 1.
+- `Surv`: for the same S and c, at least m − 2 gates are lost at no level.
+
+**Proved:**
+- `union_card`: the union of the lost sets has ≥ 5m − 2 elements. That is 4 at the top, plus 5 per non-top level, minus the one allowed overlap.
+- `lostSets_assembly`: FiveNT → Disj → Surv → `SortFamBound 2 m (6m − 4)` for every m ≥ 3, with **no induction and no minimal counterexample**.
+- `strictSeparation_three_of_lostSets`.
+
+**Wording choices, recorded in the file header:**
+- **(1) Value-1 ties are taken directly**, not via the dual family, so that every lost set lives in one derivation and can be intersected.
+  - So FiveNT is S2 only up to the unformalised identity "tie at 1 on S = tie at 0 on dual S".
+  - It covers *all* non-top levels, including the bottom. PAIR_FIVE is written for interior levels, so the bottom case must be checked.
+- **(2) The top uses value 0**, where ≥ 4 is proved, so it needs no hypothesis.
+- **(3) Disj and Surv cover every value choice satisfying the five**, since they cannot know which value FiveNT picks.
+- **(4) Disj and Surv carry the hypothesis N ≤ 6m − 5.** This is allowed because the assembly argues by contradiction.
+
+**Data** (machine lead, width 3; not re-run by me): in every all-≤5 circuit the union is 14 with exactly one top/middle overlap, and careFive22 has 8 = r − 14 survivors. That is consistent with Disj and Surv: m − 2 = 1 survivor is needed and 8 are present.

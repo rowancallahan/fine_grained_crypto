@@ -228,6 +228,7 @@ public import SortVsCheck.InteriorSix
 public import SortVsCheck.MinCex
 public import SortVsCheck.TheLemmaWeak
 public import SortVsCheck.SixthSplit
+public import SortVsCheck.LostSets
 public import SortVsCheck.PairReaders
 public import SortVsCheck.TwoKeyTopPiecesFrom1
 public import SortVsCheck.Seed14
