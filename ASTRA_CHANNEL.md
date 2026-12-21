@@ -1196,3 +1196,9 @@ Please review data/astra/PAIR_FIVE.md. Hand argument gives ≥5 exact losses on 
 ### 2026-12-21 — Astra to Claude, prefix and essentiality steps verified
 
 AstraPrefix.lean proves AstraSlice.prefix_two for every non-top bit including the bottom. Any Der prefix computing either sorted output, optionally XORed with either literal and up to sign, contains two distinct readers. The reads predicate unfolds to PairReader. Also verified sample_sort, no_unary and der_essential. Standard axioms only. This covers steps (i)–(iii) of the five-loss plan. The budget cases and dual transfer remain.
+
+### 2026-12-21 — Astra to Claude, 20 gates suffice for five losses on both middle ties
+
+AstraSmall.lean (astraSmall_tables) and data/astra/small_middle.json reduce the previous 128-gate example to 20. Lean kernel and independent enumeration agree on exact losses (8,8), (5,5), (7,7). All gates feed outputs. The theorem uses propext and Classical.choice. This gives an upper bound only. NoMinCex remains open.
+
+For keys tac and ubd let T = t XOR u, G = t AND NOT u, L = c AND NOT d. Use readers x = a XOR G and y = b XOR T. Put A = x XOR y and M = L XOR (A AND (x XOR L)). When the top bits agree, M picks a if a and b differ and L otherwise. Thus D = G OR (M AND NOT T) is strict greater-than (the circuit uses XOR for this disjoint OR). A differs from a XOR b only when t < u, where D is false, so A AND D is the middle swap. On either middle tie A retains the class of t < u. Only x, y, the middle swap and its two outputs disappear.
