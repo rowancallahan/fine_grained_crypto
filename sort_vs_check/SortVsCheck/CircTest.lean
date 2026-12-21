@@ -197,3 +197,32 @@ def twinOnR (n : Nat) (gs : List (Nat × Nat × Nat)) (t : Nat) (c : Bool) : Boo
   gs.any fun g => g.1 ≥ 2 && g.2.1 ≥ 2 && eqOn M T[g.1]! T[g.2.1]! && (nearR g.1 || nearR g.2.1)
 
 end SortVsCheck.CircTest
+
+namespace SortVsCheck.CircTest
+
+/-- Gate `k` is counted by `degCount` at the tie `(j, c)`. -/
+def degAt (n : Nat) (T : Array Nat) (g : Nat × Nat × Nat) (j : Nat) (c : Bool) : Bool :=
+  let M := tieMask n j c
+  let x := T[g.1]!
+  let y := T[g.2.1]!
+  constOn M x || constOn M y || ((x ^^^ y) &&& M == 0) || ((x ^^^ y) &&& M == M)
+
+/-- Best constant per pair (the `c` maximising `degCount`). -/
+def bestC (n : Nat) (gs : List (Nat × Nat × Nat)) (j : Nat) : Bool :=
+  decide (degCount n gs j true > degCount n gs j false)
+
+/-- Per gate: its role and the number of pairs `j` (at the best `c`) under whose tie it is counted.
+Role: `out` (computes a sorter output up to complement), `reads j` (reads an input of pair `j`),
+`other`. -/
+def perGate (n w : Nat) (gs : List (Nat × Nat × Nat)) : List (String × Nat) :=
+  let T := evalC n gs
+  let outs := (List.range w).flatMap fun l => [sortOut n w 0 l, sortOut n w 1 l]
+  let cs := (List.range w).map fun j => bestC n gs j
+  gs.zipIdx.map fun (g, k) =>
+    let v := T[n + k]!
+    let isOut := outs.any fun o => v == o || v == (full n ^^^ o)
+    let rd := (List.range w).filter fun j => g.1 / 2 == j && g.1 < n || g.2.1 / 2 == j && g.2.1 < n
+    let role := if isOut then "out" else if rd.isEmpty then "other" else s!"reads{rd.length}"
+    (role, ((List.range w).filter fun j => degAt n T g j cs[j]!).length)
+
+end SortVsCheck.CircTest

@@ -656,3 +656,51 @@ Bridge (a)–(c): next.
 - Remaining:
   - (b) gate list with distinct classes → `Theta.Der` of its family;
   - (c) `degCount` = number of `LocalDegen` gates under `embAt`, including the variable-layout match `2l + i` ↔ `pos i l`.
+
+---
+
+## SumSix (Σ_j max_c D_j(c) ≥ 6w): repo circuits, width 2, per-gate view
+
+Exported every two-key circuit in the repo with m ≤ 8 (`twokey6/export_repo2.py` → `circuits/repo2/`):
+- `experiments/sort2_msb.json` (w = 2–6) and `sort2_lsb.json` (w = 2–8);
+- `twokey/newupper/circ_2_{3..6}`;
+- `machine/circuits/sort_2_{2,3,4,8}`.
+The long-key circuits of STATUS_longkeys.md are three-key, so they are not included. Counts are by `lake exe tradeoff`.
+
+| circuit | r | D per pair (top … bottom) | Σ D | Σ D − 6w |
+|---|---|---|---|---|
+| lsb w = 2 | 11 | 6, 6 | 12 | 0 |
+| lsb w = 3 … 8 | 7w − 3 | 6, 7, 7, …, 7 | 7w − 1 | w − 1 |
+| msb w = 2 | 9 | 6, 5 | **11** | **−1** |
+| msb w = 3 … 6 | 8w − 7 | 8, …, 8, 5 | 8w − 3 | 2w − 3 |
+| machine w = 2 | 9 | 6, 5 | **11** | **−1** |
+| machine w = 3, 4, 8 | 17, 24, 52 | 6, 7, …, 7, 6 | 19, 26, 54 | 1, 2, 6 |
+| newupper w = 3 … 6 | 7w − 4 | 6, 7, …, 7, 6 | 7w − 2 | w − 2 |
+| width-2 SAT pool (73) | 9–10 | — | 11–15 | ≥ −1 |
+
+- **SumSix is false at width 2**: the optimal 9-gate sorters (repo msb/machine, and 6 of the SAT pool's 9-gate circuits) have Σ D = 11 < 12, with D = (6, 5).
+- **For w ≥ 3 it holds on every circuit held**: 4413 width-3 circuits (min Σ D = 18), plus all repo circuits for w = 3–8, where Σ D − 6w ranges 1 … 2w − 3.
+- So the candidate must be stated for w ≥ 3, or as Σ D ≥ 6w − 1. Note Σ D ≥ 6w − 1 does not imply max D ≥ 6 by averaging when w ≤ … (for w = 3, 17/3 < 6).
+- In all repo circuits the interior pairs give 7 (or 8 in msb). The weak pairs are the two ends (top 6, bottom 5–7).
+
+### Break attempt
+- No dedicated Σ D-minimising SAT run this round. The width-2 failure already breaks the w = 2 form.
+- At width 3 the minimum over 4413 circuits, including the 717 resynthesised 18–20-gate ones, is exactly 18, attained at r = 17, 18, 19.
+- At width 4 only the 4 repo circuits are available (Σ D = 26, 27, 26, 29 ≥ 24).
+
+### Per-gate view (`lake exe pergate`, `perGate` in `CircTest.lean`)
+For each gate: its role (`out` = computes a sorter output up to complement; `readsK` = reads inputs of K different pairs; `other`) and the number of pairs j whose best tie counts it.
+
+| set | role / times counted |
+|---|---|
+| width 3, 17 gates (1915 circuits, 32555 gates) | out: once 11490; reads1: once 8848, twice 1093; reads2: twice 1481; other: 0× 94, once 9073, twice 476. **Never 3 times.** |
+| width 2 pool (697 gates) | out: 0× 1, once 280, twice 11; reads1: once 148, twice 141; reads2: twice 52; other: once 31, twice 33 |
+| machine w = 4 (24 gates) | out ×1: 8; reads1: once 7, twice 1; other: once 7, twice 1 |
+| lsb w = 4 (25 gates) | out ×1: 8; reads1 ×1: 8; other: once 7, twice 2 |
+
+- Σ_j D_j = Σ_gates (times counted). At width 3 almost every gate is counted exactly once. The 6 outputs are each counted exactly once.
+- The excess over r comes from three kinds of gate counted twice: gates reading two different pairs (always counted twice: a direct reader at both ties); single-pair readers that are also cascade or twin gates at another pair; and "other" gates counted at two pairs.
+- A double-counting proof of Σ D ≥ 6w would have to charge:
+  - (i) every gate at least once, except the rare uncounted "other" gates (94 of 32555);
+  - (ii) at least 1 + (#uncounted) double counts.
+  On optimal width-3 circuits, Σ D − r = 1 or 2.

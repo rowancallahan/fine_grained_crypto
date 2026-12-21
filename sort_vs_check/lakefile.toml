@@ -54,3 +54,7 @@ root = "MaskTestMain"
 [[lean_exe]]
 name = "tradeoff"
 root = "TradeoffMain"
+
+[[lean_exe]]
+name = "pergate"
+root = "PerGateMain"
