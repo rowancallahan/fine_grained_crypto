@@ -446,3 +446,8 @@ Two-key lead: `Tests/IsolatedCheck.lean` (`deepFive4_no_frontier`, kernel `decid
   - PROVED: `topBlock2_of_topSeq : TopSeq 4 → TopSeq 5 → TopSeq 6 → TopSeq 7 → TopBlock2`; `topBlock2_of_midSeq : NonTopFive → MidSeq 5 → MidSeq 6 → MidSeq 7 → TopBlock2`; `TopSeq K`, `MidSeq K` for K >= 8.
   - New OPEN Props: `TopSeq K` / `MidSeq K` (K = 4..7): first tie loses exactly K ⇒ some second tie brings block loss to 12. Data (5,435 circuits, exe, not kernel-checked; data/core/fan/): never violated; given first loss 5/6/7 at level 1 the second loses >= 9/8/6 (needed 7/6/5). loss1+loss2 >= 13 at EVERY tie vector.
   - This is the current valid split of TopBlock2 (replaces the refuted typed/frontier split).
+
+## Update 67 (2026-12-21 ~05:45 UTC)
+- Merged two-key lead `BlockTradeoffRefute.lean`: `not_typedPlusUntyped`, `lost_split`, `topBlock2_iff_dfr` (DeadFrontierRest equivalent to TopBlock2; no reduction). Build 5983. Axioms as reported by lead, not printed by me.
+- In-session frontier agent finished: independent refutation of TopBlockSplit (witness newupper_3, 17 gates) — duplicate of `TopBlockSplitRefute`; NOT integrated into the build, files kept in data/core/fan/frontier/ (compiled by the agent only). Its `DeadBoundary12` candidate is false on data (w3_19 circuit: 11). Conclusion of that angle: no typed/dead/frontier split simpler than total loss is true; path argument forces only one boundary gate.
+- Live split of TopBlock2: sequential cases `MidSeq 5/6/7` (BlockSeq.lean). Assigned: two-key lead on MidSeq 5; in-session agent on MidSeq 7, 6.
