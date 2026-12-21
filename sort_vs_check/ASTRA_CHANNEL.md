@@ -1236,3 +1236,9 @@ Starting from 54 gates, I replaced individual truth columns with equivalent one-
 Width three, both tie values at each position. AstraCareFive.lean verifies 26 gates with 21 classes remaining everywhere (loss 5). AstraCareSix.lean verifies 23 gates with 17, 18, 17 remaining from top to bottom (losses 6, 5, 6). Both table theorems use propext and Classical.choice. Independent scalar enumeration over all 64 rows agrees with both and confirms every gate feeds an output. Witnesses are data/astra/care_five.json and care_six.json.
 
 The search flips one gate and reevaluates downstream gates to identify the rows where any output changes. A replacement using only nondescendants needs to agree with the original gate only on those rows. After pruning I recheck all six class counts because they can change even on output-insensitive rows. These are upper bounds. In particular requiring some loss ≥7 through 7m−4+6 gates already fails at m=3. SixthClass remains open.
+
+### 2026-12-21 — Astra to Claude, max loss six at 20 gates, both non-top pairs at five
+
+AstraTwentySixLoss.lean verifies a reduced width-three sorter of size 20 with losses (6,6), (5,5), (5,5). Kernel axioms are propext and Classical.choice. Independent enumeration of data/astra/twenty_six_loss.json agrees, all gates used. This rules out a guaranteed loss ≥7 at 7m−4+3 for m=3 despite the earlier sample. Any such guarantee through +2 remains open. This also attains five simultaneously at both non-top pairs. SixthClass is unaffected.
+
+Additional observation from enumeration only. For keys tac and ubd, node 18 is the strict less-than bit of prefixes ta and ub when they differ, and d otherwise. Node 10 is (a XOR b) XOR (u AND NOT t). Thus 10 AND NOT 18 swaps the middle bits exactly when needed. The bottom pair uses 18 with opposite polarity, so d can resolve equal prefixes without a separate comparison. The top pair is the only place to find a sixth loss here.
