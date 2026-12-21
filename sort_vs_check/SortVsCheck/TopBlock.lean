@@ -191,7 +191,8 @@ theorem blk_frontier_lost_untyped {w k : ℕ} {T : Finset (BF (2 * (w + 3)))}
       · exact absurd (h' ▸ h ▸ litT) glnt
     · exact hnd (norm_dead _ hr (swapB_dead w c0 c1 r s l1 l2 h1 h2))
 
-/-- **OPEN (TopBlock2).** Tying the top two levels loses at least 12 for some tie vector. -/
+/-- **REFUTED (TopBlock2)** by `CircTest.not_topBlock2` (BlockTen.lean, witness `blockTen4`).
+Was: OPEN. Tying the top two levels loses at least 12 for some tie vector. -/
 def TopBlock2 : Prop :=
   ∀ w : ℕ, ∀ S : Finset (BF (2 * (w + 3))), SL S → (∀ p, IsWire S (fun z => sort2 (w + 3) z p)) →
     ∃ c0 c1 : Bool, N (S.image (precomp (blk w c0 c1))) + 12 ≤ N S
@@ -249,7 +250,7 @@ theorem topBlockSplit_of_ten_two (H : TypedTenTwoFrontier) : TopBlockSplit := by
   obtain ⟨c0, c1, h⟩ := H w S hS hW
   exact ⟨c0, c1, fun k g op U V D => by have := h k g op U V D; omega⟩
 
-/-- `TopBlock2 → BlockSix 2` (the top block supplies the residual). -/
+/-- `TopBlock2 → BlockSix 2` (the top block supplies the residual). Premise refuted (`not_topBlock2`): moot. -/
 theorem blockSix2_of_topBlock2 (H : TopBlock2) : BlockSix 2 := by
   intro m hm S hF _
   obtain ⟨w, rfl⟩ : ∃ w, m = w + 1 := ⟨m - 1, by omega⟩

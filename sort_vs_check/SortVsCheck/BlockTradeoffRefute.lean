@@ -69,7 +69,8 @@ theorem lost_split {w k : ℕ} {T : Finset (BF (2 * (w + 3)))} {g U V : ℕ → 
     · exact hx'.2.2.1 hx.2
     · exact hx'.2.2.2 hx.2.2
 
-/-- **OPEN (DeadFrontierRest)**, equivalent to `TopBlock2`. -/
+/-- **REFUTED (DeadFrontierRest)**, equivalent to `TopBlock2`, refuted by `not_deadFrontierRest`
+(BlockRefuted.lean). Was: OPEN. -/
 def DeadFrontierRest : Prop :=
   ∀ w : ℕ, ∀ S : Finset (BF (2 * (w + 3))), SL S → (∀ p, IsWire S (fun z => sort2 (w + 3) z p)) →
     ∃ c0 c1 : Bool, ∀ (k : ℕ) (g : ℕ → BF (2 * (w + 3))) (op : ℕ → Bool → Bool → Bool)
