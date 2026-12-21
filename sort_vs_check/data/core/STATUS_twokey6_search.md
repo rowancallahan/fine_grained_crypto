@@ -195,3 +195,27 @@ So, for the top pair:
 - The two outputs at that position and the ≤ 3 readers then account for all of the loss. **No other class may vanish under either tie of that pair**: no merges among masked classes, and no lower output becoming equal to an existing class.
 - So case II must supply: for some case-II pair, a sixth lost class under one of the two ties. The masked readers give |R| ≤ 3, and the masks must be cancelled before the mask-free outputs at other positions, so the target is one extra merge where the mask meets itself.
   - Formal next step: put Lemma 1 in Lean, as `drop_set` on readers ∪ {min_j, max_j}. Then state `CaseIIMerge`: in case II some tie loses a class outside readers ∪ outputs.
+
+## Width-3 seed `piece_seed14` by structure (2026-12-21; after `AstraFive.lean` refuted `TwoKeyPairSixFrom1`)
+
+`SortVsCheck/TwoKeySeed14.lean` is root-imported. Both theorems depend on [propext, Classical.choice, Quot.sound]. Full `lake build` → "Build completed successfully (5901 jobs)".
+
+| Lean name | status | content |
+|---|---|---|
+| `TwoKeyBase9` | **OPEN** (solver-exact: SORT(2,2) = 9 gates) | `SortFamBound 2 2 9`; proved value 8 (`sort22_N8`) |
+| `PairFiveAt3` | **OPEN** | every width-3 sorter family with N ≤ 13 has a pair j and value c whose tie loses ≥ 5 |
+| `seed14_of_base9` | proved | `TwoKeyBase9 → PairFiveAt3 → SortFamBound 2 3 14` |
+| `seed14_frame` | proved | under `TwoKeyBase9`, a width-3 family with N ≤ 13 has **N = 13**, both top residuals have **exactly 9** classes (top loss exactly 4), and **every** tie loses ≤ 4 |
+
+**How this splits the seed:**
+- **Width 2:** `TwoKeyBase9`. The kernel route extends `Sort22c` from 8 to 9.
+  - `Sort22c` restricts by the first non-symmetric variable, where a ≤ 7-class family has a ≤ 4-class rigid residual.
+  - For 9 the same scheme must exclude 8-class families, whose residuals have ≤ 5 classes.
+- **Width 3:** `PairFiveAt3`, needed only for families with N = 13 (by `seed14_frame`).
+  - Such a family loses ≤ 4 at all six ties.
+  - Its two top residuals are optimal (9-class) width-2 sorter families.
+  - Its four other residuals have 9 to 11 classes.
+  - The width-2 9-class families are few (33 nine-gate circuits in the machine lead's data; 25 enumerated here, `twokey6/top5.py w2 25`).
+  - So the remaining step is: no 13-class width-3 family has *both* top residuals among the 9-class width-2 families *and* lose ≤ 4 at the middle and bottom ties.
+- **Consistency:** Astra's 224-gate family loses exactly 5 at every tie, so it satisfies `PairFiveAt3`. No known family violates it. (It is a statement only about N ≤ 13, which no Astra family meets.)
+- **Not done:** listing the 9-class width-2 families in Lean (they would be a finite list of `Finset`s, checked by kernel `decide` as in `Sort22b`), and the lifting argument from a top residual back to S. No width-3 enumeration is used or needed for the stated split.
