@@ -260,3 +260,4 @@ public import SortVsCheck.TwoKeySeed14
 import SortVsCheck.PairRule
 import SortVsCheck.AstraSlice
 import SortVsCheck.AstraPrefix
+import SortVsCheck.AstraSmall
