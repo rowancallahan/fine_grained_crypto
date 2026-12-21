@@ -285,3 +285,10 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 ### Update 35 — old `one_lemma` formally refuted
 - `AstraFiveRefute.lean`: `not_twoKeyPairSixFrom1` (class-loss bridge `CircTestLoss.lean`). Axioms printed by me: see commit. The change of `one_lemma` on 2026-12-21 is now backed by a Lean theorem, not a hand transfer.
 - Class-level SAT adversary logs at r = 20, 24, 28 (every tie ≤ 6): empty so far.
+
+### Update 36 — review of Astra's five-loss argument: no fatal gap (NOT yet in Lean)
+- Three-key lead's line-by-line review: every step holds by hand; two minor omissions (both closable); the argument uses only higher bits, so it covers every NON-TOP pair including the bottom; top pair excluded. Formal gaps: essentiality lemma for `Der`, slice lemmas, "pair enters only through readers" closure, budget case split, and a dual bridge for tie value 1. Several hundred lines.
+- If formalised: every non-top tie loses ≥ 5 at some value ⇒ two-key N(m) ≥ 5m − 2 (from base 8), up from 4m. Not enough for three keys beyond width 4 (needs 6m − 4).
+- Atom **SixthClass** (= NoMinCex with 5 available): N ≤ 6m−5 ⇒ some tie loses ≥ 6. Gap is exactly one class per level, size-aware. Candidate sources of the sixth: third reader; X = output ⊕ literal; constant successor; non-local merge.
+- `TwoKeyBase9` route: at width 2 residuals have ≤ 5 classes; with bottom-five, bottom residual has ≤ 3; kernel search with both cofactor constraints (untested size).
+- Formal `not_twoKeyPairSixFrom1` (axioms standard, printed by me).
