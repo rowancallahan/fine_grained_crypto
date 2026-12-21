@@ -33,12 +33,12 @@
 <text x="572" y="419" font-size="12.5" fill="#333">Every two-key sorter, key length 3</text>
 <text x="572" y="436" font-size="12.5" fill="#333">or more. No size condition now.</text>
 <text x="572" y="453" font-size="12.5" fill="#333">TopBlock2 (TopBlock.lean)</text>
-<rect x="865" y="360" width="285" height="110" rx="8" fill="#fdf1d6" stroke="#a86b00" stroke-width="2"/>
-<text x="877" y="380" font-size="11" font-weight="bold" fill="#a86b00">PROVED IF ITS INGREDIENTS HOLD</text>
+<rect x="865" y="360" width="285" height="110" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="877" y="380" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
 <text x="877" y="400" font-size="15" font-weight="bold" fill="#222">Tie top 3 bits: waste 18</text>
-<text x="877" y="419" font-size="12.5" fill="#333">Follows from the 2-bit block plus</text>
-<text x="877" y="436" font-size="12.5" fill="#333">"top tie wastes 6" (proved link,</text>
-<text x="877" y="453" font-size="12.5" fill="#333">topBlock3_of_topSix).</text>
+<text x="877" y="419" font-size="12.5" fill="#333">Open again: its reduction used</text>
+<text x="877" y="436" font-size="12.5" fill="#333">"top tie wastes 6", now refuted.</text>
+<text x="877" y="453" font-size="12.5" fill="#333">Itself unbroken (attack floor 20).</text>
 <rect x="30" y="540" width="666" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
 <text x="42" y="560" font-size="11" font-weight="bold" fill="#b3312b">OPEN — THE HARD ATOM</text>
 <text x="42" y="580" font-size="15" font-weight="bold" fill="#222">First tie wastes exactly K (K = 5, 6 or 7): then the two ties together waste 12</text>
@@ -54,13 +54,14 @@
 <text x="723" y="616" font-size="12.5" fill="#333">wastes 5. Argued; two</text>
 <text x="723" y="633" font-size="12.5" fill="#333">steps left in Lean.</text>
 <text x="723" y="650" font-size="12.5" fill="#333">Three-key lead.</text>
-<rect x="938" y="540" width="212" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="950" y="560" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
+<rect x="938" y="540" width="212" height="150" rx="8" fill="#ececec" stroke="#666" stroke-width="2"/>
+<text x="950" y="560" font-size="11" font-weight="bold" fill="#666">REFUTED WITHOUT A SIZE LIMIT</text>
 <text x="950" y="580" font-size="15" font-weight="bold" fill="#222">Top tie wastes 6</text>
 <text x="950" y="599" font-size="12.5" fill="#333">Key length 4 or more.</text>
-<text x="950" y="616" font-size="12.5" fill="#333">Lowest seen: 6, no margin.</text>
-<text x="950" y="633" font-size="12.5" fill="#333">At risk: the 3-bit-key version</text>
-<text x="950" y="650" font-size="12.5" fill="#333">just fell. Under attack now.</text>
+<text x="950" y="616" font-size="12.5" fill="#333">A 215-gate sorter wastes</text>
+<text x="950" y="633" font-size="12.5" fill="#333">exactly 5 at every tie</text>
+<text x="950" y="650" font-size="12.5" fill="#333">(kernel-checked table;</text>
+<text x="950" y="667" font-size="12.5" fill="#333">transfer step pending).</text>
 <rect x="30" y="750" width="515" height="150" rx="8" fill="#ececec" stroke="#666" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="42" y="770" font-size="11" font-weight="bold" fill="#666">EVIDENCE</text>
 <text x="42" y="790" font-size="15" font-weight="bold" fill="#222">Off the live route, kept</text>
@@ -84,10 +85,8 @@
 <line x1="950.5" y1="360" x2="708.8000000000001" y2="303" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="529.5" y1="540" x2="647.0" y2="473" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="795.8" y1="540" x2="777.5" y2="473" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="1044.0" y1="540" x2="1036.0" y2="473" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="850" y1="415" x2="862" y2="415" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="30" y="945" font-size="13" font-weight="bold" fill="#444">Count</text>
-<text x="30" y="968" font-size="13" fill="#333">Three keys at every key length now rests on the three boxes in the bottom red row. All are about a single tie. None is proved.</text>
-<text x="30" y="990" font-size="13" fill="#333">Every arrow is a Lean theorem (topBlock2_of_midSeq, topBlock3_of_topSix, strictSeparation_three_of_topBlock23).</text>
-<text x="30" y="1012" font-size="13" fill="#333">Last full build on main: 5995 jobs, success. No open statement is assumed as an axiom.</text>
+<text x="30" y="968" font-size="13" fill="#333">Three keys at every key length now rests on: the exact-K box, five-loss, and the 3-bit block (needs a new split). None is proved.</text>
+<text x="30" y="990" font-size="13" fill="#333">Every arrow is a Lean theorem (topBlock2_of_midSeq, strictSeparation_three_of_topBlock23).</text>
+<text x="30" y="1012" font-size="13" fill="#333">Last full build on main: 5997 jobs, success. No open statement is assumed as an axiom.</text>
 </svg>
