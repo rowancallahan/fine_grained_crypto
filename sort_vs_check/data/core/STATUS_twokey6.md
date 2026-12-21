@@ -876,3 +876,34 @@ Greedy and annealing (2 × 20 runs × 40k proposals, from all held r = 17–20 c
 - The shared gate is the only cross-level loss seen. It is a reader of a level-1 input XOR a top output, which goes trivial at the top tie. Non-adjacent levels and middle/bottom never share a lost gate in the data.
 - Candidate lemma (general m): lost sets of distinct non-top levels are disjoint, and the top shares at most one gate with level 1. With PAIR_FIVE (≥ 5 per non-top level) and top ≥ 4, this gives N ≥ 5(m−1) + 4 − 1 = 5m − 2 from lost classes alone. For SixthClass that leaves ≥ m − 2 surviving classes to find (careFive22 has 8 = r − 14).
 - Also: every input has exactly one non-output reader, except that the bottom pair may use one reader of both inputs (careFive22 node 6 = c ⊕ d). Each output is input ⊕ swap.
+
+## LostSets (FiveAt / Disj / Surv) as computable checks (`lake exe grow lost N W FILE...`)
+For each circuit and each value choice c with c₀ = 0, the exe prints:
+- the per-level lost sets L_j(c_j), as `lostList` = the `lostGate` predicate of AstraLoss.lean (trivial, or equal up to complement to an earlier nontrivial restriction);
+- FiveAt (every non-top |L_j| ≥ 5);
+- the three Disj clauses: (i) non-top levels pairwise disjoint; (ii) top disjoint from levels ≥ 2; (iii) |L₀ ∩ L₁| ≤ 1;
+- the overlapping gates, with their kind at each level;
+- the never-lost count, against m − 2.
+
+Logs: grow/lost_w3.out (4432 circuits), grow/lost_w4.out (340 circuits).
+
+**Disj without the size hypothesis is false almost everywhere.** It holds (for every c) only on the five all-ties-5 circuits: care_five, careFive22, shared_five, compact_five, exact_five.
+
+Clause pattern among value choices with FiveAt true:
+
+| width | (i) only | (i)+(ii) | (i)+(iii) | (i)+(ii)+(iii) | (iii) only | (ii) only | (ii)+(iii) |
+|---|---|---|---|---|---|---|---|
+| 3 | 14092 | 1920 | 1311 | 348 | 23 | 12 | 2 |
+| 4 | 2256 | 208 | 232 | 8 | 16 | 0 | 0 |
+
+- **Clause (i), a gate lost at two non-top levels, is the typical failure.** Kinds of these doubly-lost gates (level j, level j'), top counts:
+  - width 3: (rd, rd) 12912, (cs, rd) 8874, (cs, cs) 2333, (rd, cs) 370, then non-local combinations;
+  - width 4: (cs, cs) 2552, (cs, rd) 1880, (rd, rd) 184.
+- Typical shapes: a cross-level reader such as an XOR of inputs from two levels, or a constant successor of one level's reader that also reads another level.
+- Smallest example: w3_17.json circuit 0 (r = 17), c = 000, losses (7,7,5). L₁ ∩ L₂ = {node 10} (cs at level 1, rd at level 2), L₀ ∩ L₁ = {17}, never-lost = 0.
+- **Width 4, 28 gates (four_mask = chain_4):** losses (6,5,6,6). L₂ ∩ L₃ = {15} (a reader at both levels) violates (i), and |L₀ ∩ L₁| = 2 ({10 rd/rd, 11 X/rd}) violates (iii). So Disj fails at r = 28 = 7m.
+- **care_six (23) and twenty_six_loss (20) violate only clause (iii)**, |L₀ ∩ L₁| = 2: the two gates are a reader of level 1 that also reads the top (kind rd/rd) and b ⊕ (t∧u) (X/rd). Clauses (i) and (ii) hold there.
+- **Surv** (never-lost ≥ m − 2) fails on 4108/4432 width-3 and 337/340 width-4 circuits; most have never-lost = 0. On Astra-type circuits never-lost is large: 8 (careFive22, care_six, four_mask), 12 (care_five), 6 (twenty_six_loss).
+- **The size hypothesis N ≤ 6m − 5 holds for no circuit held.** At m = 3, N ≥ 14 is already proved (Cell32Fourteen), so Disj and Surv are vacuous there. At m = 4, every circuit has N ≥ 24 > 19. The data therefore say nothing about Disj/Surv under the hypothesis. They say only that both fail without it, already at the smallest sizes (r = 17 at width 3, r = 24 at width 4).
+
+**Hunting violations:** the smallest violators of both Disj and Surv are the optimal circuits themselves (r = 17 / 24, FiveAt true). Shrinking cannot go below optimal, so there is nothing smaller to find. Under the size hypothesis no sorter exists at m = 3, and none is known at m = 4 (the minimum known is 24).
