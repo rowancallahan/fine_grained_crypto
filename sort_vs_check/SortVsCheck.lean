@@ -233,6 +233,8 @@ public import SortVsCheck.DeepSix
 public import SortVsCheck.DeepChain
 public import SortVsCheck.DeepCShape
 public import SortVsCheck.DeepInterior
+public import SortVsCheck.Isolated
+public import SortVsCheck.TopBlock
 public import SortVsCheck.PairReaders
 public import SortVsCheck.TwoKeyTopPiecesFrom1
 public import SortVsCheck.Seed14
@@ -262,6 +264,7 @@ public import SortVsCheck.CircTestLoss
 public import SortVsCheck.AstraFiveRefute
 public import SortVsCheck.CareFive22
 public import SortVsCheck.NonTopFive18
+public import SortVsCheck.DeepSixRefute
 import SortVsCheck.AstraFive
 public import SortVsCheck.PairRuleProp
 public import SortVsCheck.TwoKeySeed14

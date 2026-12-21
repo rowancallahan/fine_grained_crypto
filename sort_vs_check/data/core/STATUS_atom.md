@@ -702,3 +702,76 @@ Full `lake build` → "Build completed successfully"; sorry warnings unchanged.
 - `CConstSucc`: a constant reader at an interior level should feed the comparison of the lower levels, so it should have a non-output, non-reader successor. Semantically, the lower outputs depend on diff_j through the comparison. But that dependence can route through a reader or a swap gate first. No proof yet.
 - **The third-reader count** is a counting fact once the six gates are known to be distinct lost indices. Distinctness of outputs from readers is the missing step.
 - **Proved in general:** every reader is lost, and every successor of a constant reader is lost (`reader_lost`, `lost_of_const_input`).
+
+## Isolated levels: path lemma proved, NoIsolatedDeep the atom (2026-12-21, lead)
+
+`SortVsCheck/Isolated.lean` is root-imported, with no sorry or axiom. `frontier_lost_untyped` and `strictSeparation_three_of_isolated` depend only on [propext, Classical.choice, Quot.sound]. Full `lake build` → "Build completed successfully (5957 jobs)." Sorry warnings unchanged.
+
+**Proved:**
+- **P1** `outJ_dead`, `swap_dead`: under the tie at j (value 0), both level-j outputs restrict to the constant 0, and so does every swap class (output_j ⊕ literal_j).
+- `dead_iff_norm` and `norm_dead`: deadness depends only on the normal form.
+- **P2:** already proved (`lost_of_const_input`).
+- **P3 (frontier form)** `frontier_lost_untyped`: a gate that is *not dead* but has a *dead gate input* is lost and is **not S4-type**.
+- **P5** `iDeepC_of_noIsolated : NoIsolatedDeep → IDeepC`, and `deepSix_of_IA_noIsolated : IDeepA → NoIsolatedDeep → DeepSix`.
+- **Corollary** `strictSeparation_three_of_isolated : IDeepA → NoIsolatedDeep → PairFiveAt3 → TwoKeyBase9 →` three-key separation at every width.
+
+**Open:**
+- `NoIsolatedDeep`: every sorter family of width ≥ 4 has an interior deep level j such that every derivation of S and of its dual has a frontier gate at j.
+- Also still open: `IDeepA`, `PairFiveAt3`, `TwoKeyBase9`.
+
+**The coordinator's P3 argument, checked; all three claims hold:**
+- **"A reader whose other input is a dead gate is dead": true.** Its literal input and the dead gate both restrict to constants, so the gate restricts to op(const, const).
+- **"g_{k+1} is lost, even when its other input's class is itself lost": true.** g_{k+1} is not dead, so it restricts to ± v|, where v is its other input.
+  - If v is a literal, or v| is trivial, then g_{k+1}| is trivial.
+  - Otherwise v is an earlier gate with a nontrivial restriction and the same normal form, which is `lostGate`'s second clause.
+  - Whether v is lost elsewhere does not matter (`lost_of_degen`).
+- **"Untyped": true.**
+  - Outputs and swaps are dead (P1), so a gate with their normal form is dead.
+  - A reader clause would put a level-j literal in the other slot, which makes the gate dead.
+  - A gate input is never a literal (`Der.nt`), so the dead-gate slot cannot also be the literal slot.
+- **Tie value 1** is handled through the derivation of S.image dual, as in the other files.
+
+**Wording change: Isolated is defined by the frontier.** "No non-dead gate has a dead gate input" replaces "no dead gate has a path to an output of another level".
+- The path version implies a frontier gate whenever the other-level outputs are not dead (P4), since the first non-dead gate on the path is one.
+- So `NoIsolatedDeep` in the frontier form is the weaker statement, hence easier to prove, and the assembly needs neither the path argument nor P4.
+
+## NoIsolatedDeep is refuted at table level by deepFive4 (2026-12-21, lead)
+
+**Logically, what `not_deepSix` gives** (DeepSixRefute.lean, machine lead) together with `deepSix_of_IA_noIsolated`:
+- It refutes `IDeepA ∧ NoIsolatedDeep`.
+- It does **not** refute `NoIsolatedDeep` alone, because `IDeepA` is unproved.
+
+**Direct check (`SortVsCheck/Tests/IsolatedCheck.lean`, not root-imported).** The theorem `deepFive4_no_frontier` (kernel `decide +kernel`, axioms [propext, Classical.choice]):
+- In the gate list `deepFive4` (width 4, input layout 2l + i), **no gate is a frontier gate** at level 2 or level 3, for either tie value.
+- The dead gates are {19, 20, 23} at level 2 and {0, 21, 22, 24} at level 3 (outputs and swaps). None of them feeds a non-dead gate.
+- Width 4 has only one interior deep level (j = 2). So **`NoIsolatedDeep` fails on this family at table level**.
+- Deadness at value 1 is checked directly on the rows a_j = b_j = 1. This equals deadness at value 0 in the dual derivation, since a dual gate is the complement of the original gate under input complement.
+- **Not formal yet:** carrying this over to `FrontierJ` over `Der` would use the gate-list ↔ `Der` bridge (CircTestDer.lean) plus a `DeadJ` ↔ table lemma. That transfer is by hand, so `not_noIsolatedDeep` is not a Lean theorem yet.
+- **Still valid:** P1, P3 and the assembly theorems.
+
+## Top block of two levels: dead gates, frontier, and a split of BlockSix 2 (2026-12-21, lead)
+
+`SortVsCheck/TopBlock.lean` is root-imported, with no sorry or axiom. The main theorems depend only on [propext, Classical.choice, Quot.sound]. The block tie on width w + 3 fixes levels 0 and 1 to the values (c0, c1). It is a single atom substitution, `blk w c0 c1` (two `embIns` inserts, with *any* values, so no dual detour is needed).
+
+**Proved:**
+- `blk_atom`, `blk_image` (the block residual equals two successive single ties), `sort2_embIns_wires` (single ties with any value keep the sorter wires), and `blk_fam` (the residual is a sorter family of width w + 1).
+- `out0_dead`, `out1_dead`, `out_blk_const`, `lit_blk_const`, `swapB_dead`: the four block outputs, the four block literals, and every swap class output_l ⊕ literal_l′ (l, l′ ∈ {0, 1}) restrict to constants.
+- `blk_frontier_lost_untyped`: a gate that is not dead under the block tie but has a dead gate input is lost and **not block-typed**. Block-typed means a block output, a reader of a block literal, or a block swap.
+- `topBlock2_of_split : TopBlockSplit → TopBlock2`. The frontier gates are lost and untyped, so they are disjoint from the typed lost gates.
+- `topBlockSplit_of_ten_two : TypedTenTwoFrontier → TopBlockSplit`.
+- `blockSix2_of_topBlock2 : TopBlock2 → BlockSix 2`, which holds even without the size hypothesis.
+
+**Open statements:**
+- `TopBlock2`: every sorter family of width ≥ 3 loses ≥ 12 under the top block tie, for some tie vector.
+- `TopBlockSplit`: for some tie vector, in every derivation, |typed lost| + |frontier| ≥ 12.
+- `TypedTenTwoFrontier`: for some tie vector, in every derivation, |typed lost| ≥ 10 and |frontier| ≥ 2. These are the coordinator's 10 (4 outputs, ≥ 4 readers, 2 swaps, when distinct) and 2.
+
+**Not proved: a typed lower bound.** "Typed lost ≥ 10" needs those gates to be distinct indices.
+- Outputs can be XOR readers of literals, and a reader can read literals of both levels.
+- Only these are proved in general:
+  - the 4 outputs are dead;
+  - readers are lost, with ≥ 2 distinct readers per level (`pairReaders_two`);
+  - any frontier gate is an extra lost gate.
+- A provable typed count needs the outputs and the readers to be shown distinct, and the readers of the two levels to be shown distinct. That is open, and it is the precise next sub-piece.
+
+**Route status:** `BlockSix 2` now follows from `TopBlock2`. `strictSeparation_three_of_blockSix23` still also needs `BlockSix 3`, or a base at width 5 (BlockRoute.lean).
