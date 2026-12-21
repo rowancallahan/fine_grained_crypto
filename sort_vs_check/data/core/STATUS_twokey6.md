@@ -680,7 +680,7 @@ The long-key circuits of STATUS_longkeys.md are three-key, so they are not inclu
 
 - **SumSix is false at width 2**: the optimal 9-gate sorters (repo msb/machine, and 6 of the SAT pool's 9-gate circuits) have Σ D = 11 < 12, with D = (6, 5).
 - **For w ≥ 3 it holds on every circuit held**: 4413 width-3 circuits (min Σ D = 18), plus all repo circuits for w = 3–8, where Σ D − 6w ranges 1 … 2w − 3.
-- So the candidate must be stated for w ≥ 3, or as Σ D ≥ 6w − 1. Note Σ D ≥ 6w − 1 does not imply max D ≥ 6 by averaging when w ≤ … (for w = 3, 17/3 < 6).
+- So the candidate must be stated for w ≥ 3, or as Σ D ≥ 6w − 1. The weaker form still gives max D ≥ 6 for every w ≥ 2: (6w − 1)/w > 5, so some pair has D ≥ 6.
 - In all repo circuits the interior pairs give 7 (or 8 in msb). The weak pairs are the two ends (top 6, bottom 5–7).
 
 ### Break attempt
