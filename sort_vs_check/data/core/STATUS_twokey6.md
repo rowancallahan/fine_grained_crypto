@@ -1018,3 +1018,38 @@ So both deep levels have exactly the S4 five, and the cost moves to the top (8) 
   - 2-blocks: top block (levels 0–1) 17, block (1,2) 16, **deep block (2,3) 10–11 < 12**;
   - 3-blocks: 23–24 ≥ 18.
   - BlockSix 2/3 still hold here because they only need some block ≥ 6a. But a "deep block of two loses ≥ 12" statement would be false.
+
+## Isolation (`lake exe grow iso N W FILE...`)
+A level j is *isolated* at value c if no **dead** gate (constant on the tie cube) has a directed path to an output gate of another level. Logs: grow/iso_w{3..7}.out; summary grow/isosumm.py. Width 8 timed out.
+
+Ties per (level class, isolated) and their loss histogram:
+
+| width | level class | isolated | not isolated |
+|---|---|---|---|
+| 3 | level 1 | 5:22, 8:25, 9:5, larger: 4 | 6:2, 7:5936, 8:1852, … |
+| 3 | bottom | **5:3851**, 6:2381, 7:739, … | 6:921, 7:434, … |
+| 3 | top | 6:158, … | **5:10**, 6:5059, … |
+| 4 | level 1 | 5:4 | 6:3, 7:511, … |
+| 4 | interior deep (level 2) | **5:4** (deepFive4 and the 31-gate witness) | 6:4, 7:480, 8:158, 9:40 |
+| 4 | bottom | 5:185, 6:40, 7:15 | 6:172, 7:211, 8:63 |
+| 5–7 | level 1 | 5:2 each (chain) | 7, 8 |
+| 5–7 | interior deep | none | 6–8 |
+| 5–7 | bottom | 5:3/2/0, 6:… | 6–8 |
+
+- **"Non-top level, not isolated ⇒ loss ≥ 6" has no counterexample in the data** (0 cases, widths 3–7).
+- **At the top it fails:** 10 non-isolated top ties lose 5 (careFive22, care_five, …; the top output AND(t,u) feeds the level-1 masks).
+- The converse fails too: isolated ties with loss 6–9 are common.
+- Isolated interior deep levels occur **only** in the DeepSix witnesses. deepFive4 has levels 2 and 3 isolated at both values, with dead gates {27, 28, 31} and {8, 29, 30, 32}. So the width-4 sorter with level 2 isolated already exists, and its level-2 loss is 5.
+
+## Forced-mask attack on blocks (BlockSix 2), width 4
+Objective: maximum block-of-2 loss over all blocks and tie vectors (the prover's choice), +30 per non-masked reader at every level (`BLOCK=2 MASKALL=1`; also MASKALL=0). r ≤ 80, seeded from deepFive4 and the 31-gate witness, 3 runs × ~35 min.
+- **Floor reached: 14** (r = 24–26). It never went below 14, so BlockSix 2 is unbroken.
+- The best circuit (25 gates, grow/found/deep5_w4_25n.json) has block losses top (0,1) 14, (1,2) 12, (2,3) 12–14.
+- It is **also a smaller DeepSix witness**: single-tie losses (7,7,5,5) at 25 gates (not kernel-checked; deepFive4 is).
+- **Block (1,2), the lowest at exactly 12:** 4 outputs + 4 readers + 2 swaps + **2 constant successors**. The 11th and 12th classes are constant successors of the block's readers that reach the deep levels.
+- **Top block (14):** 4 outputs + 2 readers + 1 swap + 6 constant successors + 1 reader∧swap.
+- So the floor 12 is set by the constant successors at the block boundary, which no run removed.
+- Width 5 and the block-of-3 attack: not run yet.
+- **Width 5, block of 2** (`BLOCK=2 MASKALL=1`, from chain_5, ~20 min): floor **14** (r = 33).
+- **Width 4, block of 3** (`BLOCK=3`, MASKALL 1 and 0, from deepFive4 and the 25-gate circuit, ~20 min): floor **20** (r = 24), against target 18.
+- These runs continue with logs in the scratchpad; the copies here are snapshots. No block statement has been broken.

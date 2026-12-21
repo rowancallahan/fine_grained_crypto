@@ -421,3 +421,47 @@ Two-key lead: `Tests/IsolatedCheck.lean` (`deepFive4_no_frontier`, kernel `decid
 - Data: no circuit isolates two levels in 1..w-2 ("NoDoubleIsolation", not formalised); mechanism observed: the prefix chain stops at an isolated level.
 - Build: `Build completed successfully (5963 jobs)`.
 - Started in-session adversary (branch lead/adversary) on the TopBlock2 split (typed >= 10, frontier >= 2).
+
+## Update 64 (2026-12-21 ~04:55 UTC)
+- Merged (in separate worktree; main checkout is held by the adversary subagent): `TopBlock3.lean`, `BlockMask.lean` (ladder lead), machine lead iso/attack data, two-key lead `TwoKeyBase9` reduction (finite checks not kernel-checked). Build: `Build completed successfully (5975 jobs)`.
+- Axioms printed by me: `strictSeparation_three_of_topBlock23`, `blockSix3_of_topBlock3`: [propext, Classical.choice, Quot.sound].
+- Live route restated: `TopBlock2 -> TopBlock3 -> forall W >= 1, StrictSeparation 3 W` (both unrestricted, no size hypothesis).
+- Forced-mask attack on block of 2 (machine lead, width 4, r <= 80): floor 14; TopBlock2 unbroken. Width 5 and block of 3 not attacked yet. Not recomputed by me.
+- CHANGED STATEMENT: the split `TypedTenTwoFrontier` (10 distinct typed + 2 untyped) is false on data as a fixed split: (typed, untyped) = (9,4), (8,5), (9,5), (8,6) occur; min sum 13. Old: typed >= 10 and untyped >= 2. New target: trade-off typed + untyped >= 12 (each typed coincidence charged to an extra untyped loss). The implication `topBlockSplit_of_ten_two` stays proved but its hypothesis is false on data.
+- Also false on data: block superadditivity (242 top blocks at w=4); every-block / non-top-block forms (deepFive4 block (2,3) loses 10). Only the top block survives.
+- New open mechanism Props: `HiddenTopMaskDep`, `HiddenTopMaskColl` (164/164 on data).
+- Note: an earlier RUBRIC commit accidentally included the adversary subagent's in-progress files (`AdversaryMain.lean`, `Adversary.lean`); they build; final versions come with its branch.
+- Fan-out: three in-session agents on TopBlock2 (frontier/trade-off, sequential ties, contradiction via masks), working outside the repo.
+
+## Update 65 (2026-12-21 ~05:05 UTC)
+- Merged `lead/adversary`: `TopBlockSplitRefute.lean`. Build: `Build completed successfully (5977 jobs)`.
+- REFUTED IN LEAN (axioms printed by me, standard three): `not_topBlockSplit : ¬TopBlockSplit`, `not_typedTenTwoFrontier`. Witness `advC` (17 gates, width 3): typed 8, frontier 2 at every tie vector (loss 13 by table).
+- Old: TopBlockSplit / TypedTenTwoFrontier (typed >= 10, frontier >= 2). New: none with fixed parts. Data (5389 circuits, exe): typed >= 8, untyped >= 2, total >= 13; typed + frontier can be 10; frontier can be 0 (advFront0, kernel-checked counts). Untyped lost gates are not all frontier gates (dead gates computed from dead gates only; at width 3 also lost gates with no dead input).
+- `TopBlock2` itself unrefuted (min 13 everywhere). `topBlock2_of_split` remains a proved implication from a false hypothesis.
+
+## Update 66 (2026-12-21 ~05:30 UTC)
+- Merged two-key lead `BlockTradeoff.lean` (`TypedPlusUntyped`): contradicted by `adv_counts` (advC typed 8, frontier 2); lead asked to add `¬TypedPlusUntyped` and restate over all lost classes. Build 5979.
+- Added `SortVsCheck/BlockSeq.lean` (from in-session sequential agent; integrated and built by me). Build: `Build completed successfully (5981 jobs)`. Axioms printed by me: standard three.
+  - PROVED unconditional: `blk_loss_eight` (every top-block tie vector loses >= 8); `blk_comm` (block tie = two successive single ties, either order).
+  - PROVED: `topBlock2_of_topSeq : TopSeq 4 → TopSeq 5 → TopSeq 6 → TopSeq 7 → TopBlock2`; `topBlock2_of_midSeq : NonTopFive → MidSeq 5 → MidSeq 6 → MidSeq 7 → TopBlock2`; `TopSeq K`, `MidSeq K` for K >= 8.
+  - New OPEN Props: `TopSeq K` / `MidSeq K` (K = 4..7): first tie loses exactly K ⇒ some second tie brings block loss to 12. Data (5,435 circuits, exe, not kernel-checked; data/core/fan/): never violated; given first loss 5/6/7 at level 1 the second loses >= 9/8/6 (needed 7/6/5). loss1+loss2 >= 13 at EVERY tie vector.
+  - This is the current valid split of TopBlock2 (replaces the refuted typed/frontier split).
+
+## Update 67 (2026-12-21 ~05:45 UTC)
+- Merged two-key lead `BlockTradeoffRefute.lean`: `not_typedPlusUntyped`, `lost_split`, `topBlock2_iff_dfr` (DeadFrontierRest equivalent to TopBlock2; no reduction). Build 5983. Axioms as reported by lead, not printed by me.
+- In-session frontier agent finished: independent refutation of TopBlockSplit (witness newupper_3, 17 gates) — duplicate of `TopBlockSplitRefute`; NOT integrated into the build, files kept in data/core/fan/frontier/ (compiled by the agent only). Its `DeadBoundary12` candidate is false on data (w3_19 circuit: 11). Conclusion of that angle: no typed/dead/frontier split simpler than total loss is true; path argument forces only one boundary gate.
+- Live split of TopBlock2: sequential cases `MidSeq 5/6/7` (BlockSeq.lean). Assigned: two-key lead on MidSeq 5; in-session agent on MidSeq 7, 6.
+
+## Update 68 (2026-12-21 ~06:00 UTC)
+- Added `SortVsCheck/BlockSeq2.lean` (in-session agent; integrated and built by me). Build: `Build completed successfully (5985 jobs)`. Axioms printed by me (standard three): `topBlock2_of_midSeq56 : NonTopFive → TopFiveAny → MidSeq 5 → MidSeq 6 → TopBlock2`, `topBlock2_of_topFive : TopFiveAny → TopSeq 5 → TopSeq 6 → TopBlock2`.
+- New OPEN Prop `TopFiveAny`: every two-key sorter family of width >= 2 loses >= 5 at the top tie for some value (weaker than `TwoKeyThinMaskedOpen`). Data: min exactly 5 at widths 2, 3; >= 6 at widths 4-8. K = 7 and K = 4 cases eliminated given it.
+- Agent's judgement (data only): hardest remaining case is K = 6 (margin 1, no rigid first-tie shape); K = 5 rigid with large margin but needs a mask theorem.
+- Contra agent finished: `topBlock2_iff_overlapPaid` (inclusion-exclusion restatement, equivalent to TopBlock2; not integrated; archived in data/core/fan/contra/). No reduction.
+- DEPENDENCY diagram redrawn.
+
+## Update 69 (2026-12-21 ~06:25 UTC)
+- Merged two-key lead `MidFive.lean` (`Hidden5Extra → MidSeq 5`; build 5987; content not reviewed by me).
+- Added `SortVsCheck/BlockSeq3.lean` (in-session agent; integrated and built by me). Axioms printed by me: standard three.
+  - `topBlock2_of_midSeqMax : NonTopFive → TopFiveAny → MidSeqMax 5 → MidSeqMax 6 → TopBlock2` (weaker hypotheses than MidSeq: the other level-1 value loses at most K).
+  - `topFiveAny_of_adaptive : TwoKeyAM0OpenAdaptive → TopFiveAny`.
+- Data (exe, not kernel-checked): `MidSeqMax 6` has no instance on 5,435 circuits (best level-1 loss is 5 or >= 7); the open case of `TopFiveAny` (thin masked top with <= 4 contraction-type deaths at both constants) has no instance on the corpus. Neither is proved.

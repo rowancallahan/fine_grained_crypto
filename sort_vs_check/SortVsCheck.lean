@@ -235,6 +235,9 @@ public import SortVsCheck.DeepCShape
 public import SortVsCheck.DeepInterior
 public import SortVsCheck.Isolated
 public import SortVsCheck.TopBlock
+public import SortVsCheck.TopBlockSplitRefute
+public import SortVsCheck.BlockTradeoff
+public import SortVsCheck.BlockTradeoffRefute
 public import SortVsCheck.PairReaders
 public import SortVsCheck.TwoKeyTopPiecesFrom1
 public import SortVsCheck.Seed14
@@ -288,3 +291,9 @@ public import SortVsCheck.DeepLeak
 public import SortVsCheck.TopBlock3
 public import SortVsCheck.BlockMask
 public import SortVsCheck.BlockSplitGen
+public import SortVsCheck.Tiny.Sort22dBase9
+import SortVsCheck.Adversary
+public import SortVsCheck.BlockSeq
+public import SortVsCheck.BlockSeq2
+public import SortVsCheck.MidFive
+public import SortVsCheck.BlockSeq3
