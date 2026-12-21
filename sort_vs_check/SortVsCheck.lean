@@ -262,3 +262,4 @@ import SortVsCheck.AstraSlice
 import SortVsCheck.AstraPrefix
 import SortVsCheck.AstraSmall
 import SortVsCheck.AstraCompact
+import SortVsCheck.AstraSharedFive
