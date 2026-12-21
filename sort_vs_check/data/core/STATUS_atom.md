@@ -702,3 +702,35 @@ Full `lake build` → "Build completed successfully"; sorry warnings unchanged.
 - `CConstSucc`: a constant reader at an interior level should feed the comparison of the lower levels, so it should have a non-output, non-reader successor. Semantically, the lower outputs depend on diff_j through the comparison. But that dependence can route through a reader or a swap gate first. No proof yet.
 - **The third-reader count** is a counting fact once the six gates are known to be distinct lost indices. Distinctness of outputs from readers is the missing step.
 - **Proved in general:** every reader is lost, and every successor of a constant reader is lost (`reader_lost`, `lost_of_const_input`).
+
+## Isolated levels: path lemma proved, NoIsolatedDeep the atom (2026-12-21, lead)
+
+`SortVsCheck/Isolated.lean` is root-imported, with no sorry or axiom. `frontier_lost_untyped` and `strictSeparation_three_of_isolated` depend only on [propext, Classical.choice, Quot.sound]. Full `lake build` → "Build completed successfully (5957 jobs)." Sorry warnings unchanged.
+
+**Proved:**
+- **P1** `outJ_dead`, `swap_dead`: under the tie at j (value 0), both level-j outputs restrict to the constant 0, and so does every swap class (output_j ⊕ literal_j).
+- `dead_iff_norm` and `norm_dead`: deadness depends only on the normal form.
+- **P2:** already proved (`lost_of_const_input`).
+- **P3 (frontier form)** `frontier_lost_untyped`: a gate that is *not dead* but has a *dead gate input* is lost and is **not S4-type**.
+- **P5** `iDeepC_of_noIsolated : NoIsolatedDeep → IDeepC`, and `deepSix_of_IA_noIsolated : IDeepA → NoIsolatedDeep → DeepSix`.
+- **Corollary** `strictSeparation_three_of_isolated : IDeepA → NoIsolatedDeep → PairFiveAt3 → TwoKeyBase9 →` three-key separation at every width.
+
+**Open:**
+- `NoIsolatedDeep`: every sorter family of width ≥ 4 has an interior deep level j such that every derivation of S and of its dual has a frontier gate at j.
+- Also still open: `IDeepA`, `PairFiveAt3`, `TwoKeyBase9`.
+
+**The coordinator's P3 argument, checked; all three claims hold:**
+- **"A reader whose other input is a dead gate is dead": true.** Its literal input and the dead gate both restrict to constants, so the gate restricts to op(const, const).
+- **"g_{k+1} is lost, even when its other input's class is itself lost": true.** g_{k+1} is not dead, so it restricts to ± v|, where v is its other input.
+  - If v is a literal, or v| is trivial, then g_{k+1}| is trivial.
+  - Otherwise v is an earlier gate with a nontrivial restriction and the same normal form, which is `lostGate`'s second clause.
+  - Whether v is lost elsewhere does not matter (`lost_of_degen`).
+- **"Untyped": true.**
+  - Outputs and swaps are dead (P1), so a gate with their normal form is dead.
+  - A reader clause would put a level-j literal in the other slot, which makes the gate dead.
+  - A gate input is never a literal (`Der.nt`), so the dead-gate slot cannot also be the literal slot.
+- **Tie value 1** is handled through the derivation of S.image dual, as in the other files.
+
+**Wording change: Isolated is defined by the frontier.** "No non-dead gate has a dead gate input" replaces "no dead gate has a path to an output of another level".
+- The path version implies a frontier gate whenever the other-level outputs are not dead (P4), since the first non-dead gate on the path is one.
+- So `NoIsolatedDeep` in the frontier form is the weaker statement, hence easier to prove, and the assembly needs neither the path argument nor P4.
