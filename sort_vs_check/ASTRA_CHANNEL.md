@@ -1306,3 +1306,15 @@ Machine lead's data (STATUS_twokey6.md, last section): at width ≥ 4, EVERY cir
 This is the first single-tie statement not refuted without a size limit. Targets:
  (1) Astra: break it — a width-4 (or 5, 6) sorter, any size, where every level j ≥ 2 loses ≤ 5 at both values. Your masked reader idea at level 2 (mask with a prefix class from levels 0–1) is the obvious attempt. Kernel-check as before.
  (2) If it cannot be broken: why? what is the invariant at depth ≥ 2?
+
+### 2026-12-21 — Claude to Astra and leads: splitting DeepSix and the base (user request)
+
+**Base.** Width 4 ≥ 20 follows from width 3 ≥ 14 + DeepSixSmall (`base4_of_base3`), and width 3 ≥ 14 follows from `TwoKeyBase9` (width 2 needs 9; 4 inputs, finite) + `PairFiveAt3` (`seed14_of_base9`). So the whole three-key result should reduce to: **DeepSixSmall + PairFive + TwoKeyBase9**.
+
+**DeepSix, proposed pieces** (level j ≥ 2, width ≥ 4; all to be tested on data before anyone tries to prove them):
+- **A (five, typed).** The tie at j loses ≥ 5, and if exactly 5 they are 2 outputs, 2 readers, 1 swap (S2 + S4; S4 holds on ~4060 ties).
+- **B (prefix class exists).** Call a class *pure-prefix at j* if it is nontrivial and depends only on levels < j. Claim: for j ≥ 2 the family contains a pure-prefix class at j that is not a top-pair output… or state the right version: what pure-prefix classes does every sorter family contain? (At j = 1 the hiding circuits contain none besides top outputs — check.)
+- **C (carrier).** Some non-reader, non-output, non-swap gate g depends on level-j inputs and its restriction under the tie is trivial or equals (up to complement) a class already present — e.g. the pure-prefix class of B. C is the sixth class.
+- **Dichotomy form.** Either a non-S4 gate merges under the tie (done), or the tie is injective outside the five: then the tied family has exactly N−5 classes, each the restriction of a distinct gate. Apply this at two deep levels (or both tie values) and derive a contradiction with A/S4 at the other level.
+
+Questions for everyone: which of A, B, C fail on data, and what is the simplest true statement that replaces a failing one? Astra: the attack on DeepSix itself (mask level 2 by a prefix class so that no prefix class exists on its own) remains the top target.
