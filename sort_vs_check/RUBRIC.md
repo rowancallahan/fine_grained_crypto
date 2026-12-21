@@ -373,3 +373,7 @@ Machine lead: `NonTopFive18.lean` — width 3, 18 gates, non-top ties lose 5, to
 ## Update 54 (2026-12-21)
 
 Two-key lead: `DeepSix.lean` (no sorry; axioms of `strictSeparation_three_of_deepSix4`, `strictSeparation_three_of_deepSix_block` printed by me: standard). Props `DeepSix` (width ≥ 4: some level j ≥ 2 and tie value with exact loss ≥ 6; no size hypothesis), `DeepSixSmall` (same with N ≤ 6m−5), `BlockSix2At2` (finite instance). Proved: `deepSix_step`, `deepSix_from_width3`, `deepSix_from_width4`, `base4_of_base3`, `base4_of_blockSix2At2`, `strictSeparation_three_of_deepSix4 : DeepSixSmall → SortFamBound 2 4 20 → ∀ W ≥ 1, StrictSeparation 3 W`, `strictSeparation_three_of_deepSix_block`. So three keys at every width reduces to `DeepSixSmall` + one finite fact (width 4 ≥ 20, or `BlockSix2At2`, or width 3 ≥ 14). Build 5941 jobs. `DeepSix` is supported by all held circuits at widths 4–8 but has had no completed adversarial search.
+
+## Update 55 (2026-12-21)
+
+Two-key lead: `DeepChain.lean` (no sorry; axioms printed by me: standard). Proved `strictSeparation_three_of_deep_pair_base9 : DeepSixSmall → PairFiveAt3 → TwoKeyBase9 → ∀ W ≥ 1, StrictSeparation 3 W` and `deepSix_of_A_C : DeepA → DeepC → DeepSix`. Open Props: `DeepA` (deep levels: some tie loses ≥ 5, and an exact-5 tie loses only outputs/readers/swap), `DeepC` (some deep level loses a gate of another kind). Build 5943 jobs. Three keys at every width now reduces to three open statements: `DeepSixSmall` (or DeepA + DeepC), `PairFiveAt3`, `TwoKeyBase9`. Diagram updated.

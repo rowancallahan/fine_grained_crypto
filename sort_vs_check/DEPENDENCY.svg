@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1210" font-family="Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1400" font-family="Helvetica,Arial,sans-serif">
 <rect width="100%" height="100%" fill="#fff"/>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555"/></marker></defs>
 <text x="30" y="36" font-size="22" font-weight="bold" fill="#222">Sorting vs checking: what depends on what</text>
@@ -29,15 +29,15 @@
 <text x="302" y="459" font-size="12.5" fill="#333">sortFamBound_succ, and</text>
 <text x="302" y="476" font-size="12.5" fill="#333">FromTheLemma.lean:155</text>
 <text x="302" y="493" font-size="12.5" fill="#333">checker for 3 keys: at most 8w−5</text>
-<rect x="900" y="400" width="250" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="912" y="420" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
-<text x="912" y="440" font-size="15" font-weight="bold" fill="#222">LONG-KEY ROUTE (DeepSix)</text>
-<text x="912" y="459" font-size="12.5" fill="#333">Width ≥ 4: some deep level (third</text>
-<text x="912" y="476" font-size="12.5" fill="#333">pair or lower) has a tie losing 6.</text>
-<text x="912" y="493" font-size="12.5" fill="#333">Plus ONE small base fact, e.g.</text>
-<text x="912" y="510" font-size="12.5" fill="#333">width 4 needs 20 gates.</text>
-<text x="912" y="527" font-size="12.5" fill="#333">Step proved: DeepSix.lean.</text>
-<text x="912" y="544" font-size="12.5" fill="#333">Not broken in any circuit held.</text>
+<rect x="900" y="400" width="250" height="150" rx="8" fill="#fdf1d6" stroke="#a86b00" stroke-width="2"/>
+<text x="912" y="420" font-size="11" font-weight="bold" fill="#a86b00">PROVED IF 3 STATEMENTS HOLD</text>
+<text x="912" y="440" font-size="15" font-weight="bold" fill="#222">LONG-KEY ROUTE</text>
+<text x="912" y="459" font-size="12.5" fill="#333">Three open statements give</text>
+<text x="912" y="476" font-size="12.5" fill="#333">three keys at every width:</text>
+<text x="912" y="493" font-size="12.5" fill="#333">deep-level tie, five-loss,</text>
+<text x="912" y="510" font-size="12.5" fill="#333">width 2 needs 9 gates.</text>
+<text x="912" y="527" font-size="12.5" fill="#333">Proved: DeepChain.lean</text>
+<text x="912" y="544" font-size="12.5" fill="#333">(see bottom row)</text>
 <rect x="580" y="400" width="300" height="100" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
 <text x="592" y="420" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
 <text x="592" y="440" font-size="15" font-weight="bold" fill="#222">THE ONE LEMMA</text>
@@ -67,23 +67,23 @@
 <text x="817" y="649" font-size="12.5" fill="#333">If a sorter is small (≤ 6m−5 gates),</text>
 <text x="817" y="666" font-size="12.5" fill="#333">some tie makes 6 gates useless.</text>
 <text x="817" y="683" font-size="12.5" fill="#333">False for bigger circuits, so it must use size.</text>
-<rect x="30" y="990" width="540" height="190" rx="8" fill="#ececec" stroke="#666" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="42" y="1010" font-size="11" font-weight="bold" fill="#666">REFUTED</text>
-<text x="42" y="1030" font-size="15" font-weight="bold" fill="#222">Shortcuts tried and refuted (kernel-checked circuits)</text>
-<text x="42" y="1049" font-size="12.5" fill="#333">• 6 gates read the tied pair directly (any pair, or summed)</text>
-<text x="42" y="1066" font-size="12.5" fill="#333">• 6 gates lost at a fixed middle pair</text>
-<text x="42" y="1083" font-size="12.5" fill="#333">• 6 gates lost at some pair, with no size limit</text>
-<text x="42" y="1100" font-size="12.5" fill="#333">• potential-function and mask arguments</text>
-<text x="42" y="1117" font-size="12.5" fill="#333">All false for larger circuits. They stay in the repo as refutations.</text>
-<rect x="600" y="990" width="545" height="190" rx="8" fill="#ececec" stroke="#666" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="612" y="1010" font-size="11" font-weight="bold" fill="#666">DATA (kernel-checked circuits)</text>
-<text x="612" y="1030" font-size="15" font-weight="bold" fill="#222">Adversarial circuits: how little a tie can lose</text>
-<text x="612" y="1049" font-size="12.5" fill="#333">Width 3 (optimum 17 gates):</text>
-<text x="612" y="1066" font-size="12.5" fill="#333">   22 gates: every tie loses only 5     (was 224, 54, 39, 26)</text>
-<text x="612" y="1083" font-size="12.5" fill="#333">   20 gates: top loses 6, others 5</text>
-<text x="612" y="1100" font-size="12.5" fill="#333">Width 4 (optimum 24): 28 gates, no tie loses more than 6</text>
-<text x="612" y="1117" font-size="12.5" fill="#333">Optimal-size circuits sampled (about 4,400): all lose 7 or more</text>
-<text x="612" y="1134" font-size="12.5" fill="#333">So the proof has almost no slack and must count exactly.</text>
+<rect x="30" y="1180" width="540" height="190" rx="8" fill="#ececec" stroke="#666" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="42" y="1200" font-size="11" font-weight="bold" fill="#666">REFUTED</text>
+<text x="42" y="1220" font-size="15" font-weight="bold" fill="#222">Shortcuts tried and refuted (kernel-checked circuits)</text>
+<text x="42" y="1239" font-size="12.5" fill="#333">• 6 gates read the tied pair directly (any pair, or summed)</text>
+<text x="42" y="1256" font-size="12.5" fill="#333">• 6 gates lost at a fixed middle pair</text>
+<text x="42" y="1273" font-size="12.5" fill="#333">• 6 gates lost at some pair, with no size limit</text>
+<text x="42" y="1290" font-size="12.5" fill="#333">• potential-function and mask arguments</text>
+<text x="42" y="1307" font-size="12.5" fill="#333">All false for larger circuits. They stay in the repo as refutations.</text>
+<rect x="600" y="1180" width="545" height="190" rx="8" fill="#ececec" stroke="#666" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="612" y="1200" font-size="11" font-weight="bold" fill="#666">DATA (kernel-checked circuits)</text>
+<text x="612" y="1220" font-size="15" font-weight="bold" fill="#222">Adversarial circuits: how little a tie can lose</text>
+<text x="612" y="1239" font-size="12.5" fill="#333">Width 3 (optimum 17 gates):</text>
+<text x="612" y="1256" font-size="12.5" fill="#333">   22 gates: every tie loses only 5     (was 224, 54, 39, 26)</text>
+<text x="612" y="1273" font-size="12.5" fill="#333">   20 gates: top loses 6, others 5</text>
+<text x="612" y="1290" font-size="12.5" fill="#333">Width 4 (optimum 24): 28 gates, no tie loses more than 6</text>
+<text x="612" y="1307" font-size="12.5" fill="#333">Optimal-size circuits sampled (about 4,400): all lose 7 or more</text>
+<text x="612" y="1324" font-size="12.5" fill="#333">So the proof has almost no slack and must count exactly.</text>
 <rect x="330" y="790" width="260" height="120" rx="8" fill="#e3f1e6" stroke="#2e7d4f" stroke-width="2"/>
 <text x="342" y="810" font-size="11" font-weight="bold" fill="#2e7d4f">PROVED</text>
 <text x="342" y="830" font-size="15" font-weight="bold" fill="#222">S3 Exactness + assembly</text>
@@ -116,5 +116,33 @@
 <line x1="390.0" y1="590" x2="670.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="660.0" y1="590" x2="745.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="839.0" y1="590" x2="820.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="30" y="970" font-size="13" font-weight="bold" fill="#444">Evidence that shapes the search (not part of the proof chain)</text>
+<text x="30" y="965" font-size="13" font-weight="bold" fill="#444">Long-key route: the three open statements (all three together give three keys at every width)</text>
+<rect x="30" y="980" width="250" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="42" y="1000" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
+<text x="42" y="1020" font-size="15" font-weight="bold" fill="#222">Width 2 needs 9 gates</text>
+<text x="42" y="1039" font-size="12.5" fill="#333">TwoKeyBase9. Finite: 4 input bits.</text>
+<text x="42" y="1056" font-size="12.5" fill="#333">Proved so far: 8.</text>
+<text x="42" y="1073" font-size="12.5" fill="#333">Kernel-checked proof</text>
+<text x="42" y="1090" font-size="12.5" fill="#333">being attempted.</text>
+<rect x="295" y="980" width="250" height="150" rx="8" fill="#eef1f8" stroke="#4a5a8a" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="307" y="1000" font-size="11" font-weight="bold" fill="#4a5a8a">CLAIMED, NOT IN LEAN</text>
+<text x="307" y="1020" font-size="15" font-weight="bold" fill="#222">Five-loss</text>
+<text x="307" y="1039" font-size="12.5" fill="#333">PairFiveAt3. Every lower tie</text>
+<text x="307" y="1056" font-size="12.5" fill="#333">loses 5. Paper argument,</text>
+<text x="307" y="1073" font-size="12.5" fill="#333">reviewed; going into Lean.</text>
+<rect x="560" y="980" width="285" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="572" y="1000" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
+<text x="572" y="1020" font-size="15" font-weight="bold" fill="#222">Deep A: typed five</text>
+<text x="572" y="1039" font-size="12.5" fill="#333">At a deep level a tie loses 5; if</text>
+<text x="572" y="1056" font-size="12.5" fill="#333">exactly 5: 2 outputs, 2 readers,</text>
+<text x="572" y="1073" font-size="12.5" fill="#333">1 swap. Second half holds on</text>
+<text x="572" y="1090" font-size="12.5" fill="#333">about 4,060 ties, unproved.</text>
+<rect x="860" y="980" width="290" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="872" y="1000" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
+<text x="872" y="1020" font-size="15" font-weight="bold" fill="#222">Deep C: the carrier (hard)</text>
+<text x="872" y="1039" font-size="12.5" fill="#333">Some deep level loses a gate of</text>
+<text x="872" y="1056" font-size="12.5" fill="#333">another kind: the one folding this</text>
+<text x="872" y="1073" font-size="12.5" fill="#333">level into the running comparison.</text>
+<text x="872" y="1090" font-size="12.5" fill="#333">Unbroken in data; attack running.</text>
+<text x="30" y="1160" font-size="13" font-weight="bold" fill="#444">Evidence that shapes the search (not part of the proof chain)</text>
 </svg>
