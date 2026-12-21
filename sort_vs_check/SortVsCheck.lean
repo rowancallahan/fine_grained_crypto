@@ -235,6 +235,7 @@ public import SortVsCheck.DeepCShape
 public import SortVsCheck.DeepInterior
 public import SortVsCheck.Isolated
 public import SortVsCheck.TopBlock
+public import SortVsCheck.TopBlockSplitRefute
 public import SortVsCheck.PairReaders
 public import SortVsCheck.TwoKeyTopPiecesFrom1
 public import SortVsCheck.Seed14
