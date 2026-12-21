@@ -458,3 +458,10 @@ Two-key lead: `Tests/IsolatedCheck.lean` (`deepFive4_no_frontier`, kernel `decid
 - Agent's judgement (data only): hardest remaining case is K = 6 (margin 1, no rigid first-tie shape); K = 5 rigid with large margin but needs a mask theorem.
 - Contra agent finished: `topBlock2_iff_overlapPaid` (inclusion-exclusion restatement, equivalent to TopBlock2; not integrated; archived in data/core/fan/contra/). No reduction.
 - DEPENDENCY diagram redrawn.
+
+## Update 69 (2026-12-21 ~06:25 UTC)
+- Merged two-key lead `MidFive.lean` (`Hidden5Extra → MidSeq 5`; build 5987; content not reviewed by me).
+- Added `SortVsCheck/BlockSeq3.lean` (in-session agent; integrated and built by me). Axioms printed by me: standard three.
+  - `topBlock2_of_midSeqMax : NonTopFive → TopFiveAny → MidSeqMax 5 → MidSeqMax 6 → TopBlock2` (weaker hypotheses than MidSeq: the other level-1 value loses at most K).
+  - `topFiveAny_of_adaptive : TwoKeyAM0OpenAdaptive → TopFiveAny`.
+- Data (exe, not kernel-checked): `MidSeqMax 6` has no instance on 5,435 circuits (best level-1 loss is 5 or >= 7); the open case of `TopFiveAny` (thin masked top with <= 4 contraction-type deaths at both constants) has no instance on the corpus. Neither is proved.

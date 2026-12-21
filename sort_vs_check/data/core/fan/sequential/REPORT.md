@@ -87,3 +87,33 @@ constant-successor losses. No exact-K characterisation is proved in Lean.
   circuits), margin exactly 1 (needs 6, data min 7), first tie has no rigid shape (8+ signatures),
   and it says "after a 6-loss top tie the residual's top tie loses >= 6", i.e. a top-six statement
   for a non-minimal family. `MidSeq 6` is rare on data (10 ties, never the best value) with margin 2.
+
+# Round 3 (Seq3.lean, Kinds2.lean -> kinds2_out.txt)
+
+## Lean (Seq3.lean, imports SortVsCheck.BlockSeq2 + TwoKeyAdaptive; compiled in mainwt; axioms standard)
+- `embc_eq_embIns`, `topFiveAny_of_adaptive : TwoKeyAM0OpenAdaptive → TopFiveAny`.
+- `MidSeqMax K`: `MidSeq K` with the extra hypothesis that the other level-1 value loses at most K.
+- `midSeqMax_of_midSeq : MidSeq K → MidSeqMax K`.
+- `topBlock2_of_midSeqMax : NonTopFive → TopFiveAny → MidSeqMax 5 → MidSeqMax 6 → TopBlock2`
+  (c1 := the better level-1 value).
+Not proved: MidSeq 6, MidSeqMax 6, TopFiveAny, TwoKeyAM0OpenAdaptive.
+
+## (A) level-1 loss exactly 6
+- 5 reduced circuits (10 ties with c0), widths 3 and 4. Shape always out2 swap1 rd2 cs1; residual top tie
+  loses 8-10 with >= 4 constant successors. Details per circuit in kinds2_out.txt (MID6 lines).
+- In all 5 the OTHER level-1 value loses 7 or 8. Over all 5,435 circuits the best level-1 loss is 5 or
+  >= 7, never 6. So `MidSeqMax 6` has no instance on the corpus, and the live route no longer needs
+  `MidSeq 6` itself.
+- `MidSeqMax 6` is not vacuous in general (pad a hidden-level circuit with one gate lost at both values),
+  so it still needs a proof; no proof found. With TopFiveAny it is one class short (6 + 5 = 11).
+
+## (B) TopFiveAny: what exactly remains
+- Weakest repo hypothesis: `TwoKeyAM0OpenAdaptive` (TwoKeyAdaptive.lean). Its case: first non-symmetric
+  gate g with |KSet| = 3, masked at t', and at BOTH constants at most 4 contraction-type deaths
+  (`TopKillsCc c`: gate with an input constant on the tie, or inputs equal up to complement, plus AND, OR).
+  Then the fifth loss must be a non-local merge.
+- Corpus test (Kinds2.lean, widths 2-6, 5,6xx circuits): every circuit has >= 5 contraction-type deaths
+  at some constant (min over circuits of max_c = 5 at widths 2 and 3, 6 at widths 4-6). So the open case
+  has NO instance on the corpus; on data TopFiveAny always follows from the proved `step5_of_contr5c`.
+- Width-2 split: not done. Width 2 is not a finite kernel check as stated (families are arbitrary SL
+  subsets of BF 4; no size bound), and the repo's width-2 results bound N from below only.

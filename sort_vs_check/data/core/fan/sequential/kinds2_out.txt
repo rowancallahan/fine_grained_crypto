@@ -1,0 +1,52 @@
+MID6 /home/user/fine_grained_crypto/sort_vs_check/data/core/twokey6/circuits/w4_grow_e2_k3_s4.json#19 w=4 gates=26 lvl1 loss c=0:6 c=1:8 gates=[(0, (1, 6)), (2, (3, 6)), (4, (5, 6)), (6, (7, 6)), (4, (5, 4)), (7, (10, 14)), (12, (13, 6)), (3, (8, 14)), (8, (9, 14)), (13, (15, 6)), (12, (17, 6)), (16, (18, 8)), (1, (8, 2)), (14, (19, 6)), (20, (21, 2)), (0, (1, 8)), (0, (1, 14)), (9, (22, 4)), (2, (25, 6)), (9, (26, 6)), (10, (22, 4)), (4, (28, 6)), (5, (28, 6)), (11, (22, 4)), (6, (31, 6)), (7, (31, 6))]
+   c1=false lost gates (index+n)=[9, 15, 16, 25, 26, 27] kinds(rev)=[out, out, swap, cs, rd, rd]
+      then top c0=false: lost [8, 17, 18, 19, 20, 21, 22, 23, 24, 28] kinds(rev)=[nl, out, out, cs, cs, swap, cs, nl, cs, rd]
+      then top c0=true: lost [8, 17, 18, 19, 20, 21, 22, 23, 24, 28] kinds(rev)=[nl, out, out, cs, cs, swap, cs, nl, cs, rd]
+MID6 /home/user/fine_grained_crypto/sort_vs_check/data/core/twokey6/circuits/w4_grow_e2_k3_s4.json#18 w=4 gates=26 lvl1 loss c=0:6 c=1:7 gates=[(0, (1, 6)), (2, (3, 6)), (4, (5, 6)), (6, (7, 6)), (4, (5, 4)), (7, (10, 14)), (12, (13, 2)), (8, (9, 14)), (3, (8, 14)), (14, (16, 6)), (15, (17, 8)), (12, (18, 6)), (0, (8, 8)), (13, (19, 6)), (20, (21, 2)), (0, (1, 8)), (1, (8, 14)), (9, (22, 4)), (2, (25, 6)), (9, (26, 6)), (10, (22, 4)), (4, (28, 6)), (5, (28, 6)), (11, (22, 4)), (6, (31, 6)), (11, (32, 6))]
+   c1=false lost gates (index+n)=[9, 15, 16, 25, 26, 27] kinds(rev)=[out, out, swap, rd, cs, rd]
+      then top c0=false: lost [8, 17, 18, 19, 20, 21, 22, 23, 24, 28] kinds(rev)=[nl, out, out, cs, nl, swap, cs, cs, cs, rd]
+      then top c0=true: lost [8, 17, 18, 19, 20, 21, 22, 23, 24, 28] kinds(rev)=[nl, out, out, cs, nl, swap, cs, cs, cs, rd]
+MID6 /home/user/fine_grained_crypto/sort_vs_check/data/core/twokey6/circuits/w4_grow_e1_k4_s3.json#16 w=4 gates=25 lvl1 loss c=0:7 c=1:6 gates=[(0, (1, 6)), (2, (3, 6)), (4, (5, 6)), (6, (7, 6)), (7, (10, 4)), (5, (10, 8)), (12, (13, 6)), (2, (14, 6)), (1, (8, 2)), (8, (9, 14)), (15, (17, 2)), (14, (18, 6)), (8, (19, 14)), (16, (20, 2)), (9, (21, 4)), (10, (21, 4)), (11, (21, 4)), (0, (16, 4)), (2, (22, 6)), (4, (23, 6)), (6, (24, 6)), (8, (25, 6)), (9, (26, 6)), (10, (27, 6)), (11, (28, 6))]
+   c1=true lost gates (index+n)=[9, 15, 17, 22, 26, 30] kinds(rev)=[out, out, swap, cs, rd, rd]
+      then top c0=false: lost [8, 16, 18, 19, 20, 21, 25, 29] kinds(rev)=[out, out, cs, cs, cs, cs, swap, rd]
+      then top c0=true: lost [8, 16, 18, 19, 20, 21, 25, 29] kinds(rev)=[out, out, cs, cs, cs, cs, swap, rd]
+MID6 /home/user/fine_grained_crypto/sort_vs_check/data/core/twokey6/circuits/w3_19.json#671 w=3 gates=19 lvl1 loss c=0:6 c=1:7 gates=[(3, (5, 6)), (2, (3, 6)), (4, (5, 6)), (0, (1, 6)), (7, (9, 14)), (0, (1, 2)), (0, (1, 8)), (6, (10, 8)), (5, (13, 6)), (9, (14, 14)), (0, (11, 6)), (15, (16, 6)), (1, (17, 6)), (7, (18, 8)), (3, (19, 6)), (7, (20, 6)), (8, (18, 8)), (5, (22, 6)), (4, (22, 6))]
+   c1=false lost gates (index+n)=[6, 7, 10, 19, 20, 21] kinds(rev)=[out, out, swap, cs, rd, rd]
+      then top c0=false: lost [9, 11, 12, 13, 14, 15, 16, 17, 18] kinds(rev)=[rd, cs, out, cs, cs, cs, out, swap, rd]
+      then top c0=true: lost [9, 11, 12, 13, 14, 15, 16, 17, 18] kinds(rev)=[rd, cs, out, cs, cs, cs, out, swap, rd]
+MID6 /home/user/fine_grained_crypto/sort_vs_check/data/core/twokey6/circuits/w3_18.json#910 w=3 gates=18 lvl1 loss c=0:8 c=1:6 gates=[(0, (1, 6)), (2, (3, 6)), (4, (5, 6)), (3, (6, 4)), (5, (9, 6)), (6, (7, 14)), (10, (11, 4)), (0, (6, 4)), (9, (12, 6)), (6, (13, 14)), (0, (14, 6)), (15, (16, 6)), (7, (17, 8)), (2, (18, 6)), (3, (18, 6)), (8, (17, 8)), (5, (21, 6)), (8, (22, 6))]
+   c1=true lost gates (index+n)=[7, 9, 11, 18, 19, 20] kinds(rev)=[out, out, swap, cs, rd, rd]
+      then top c0=false: lost [6, 10, 12, 13, 14, 15, 16, 17] kinds(rev)=[cs, rd, out, cs, out, cs, cs, rd]
+      then top c0=true: lost [6, 10, 12, 13, 14, 15, 16, 17] kinds(rev)=[cs, rd, out, cs, out, cs, cs, rd]
+355	CONTR w=3 maxc=8 minc=8
+39	CONTR w=4 maxc=8 minc=8
+17	CONTR w=2 maxc=7 minc=7
+2	CONTR w=4 maxc=7 minc=6
+19	CONTR w=3 maxc=9 minc=7
+12	CONTR w=3 maxc=5 minc=5
+1	CONTR w=2 maxc=8 minc=8
+3213	CONTR w=3 maxc=6 minc=6
+12	CONTR w=5 maxc=9 minc=9
+91	CONTR w=4 maxc=7 minc=7
+2	CONTR w=2 maxc=6 minc=4
+26	CONTR w=3 maxc=9 minc=8
+3	CONTR w=6 maxc=8 minc=8
+93	CONTR w=3 maxc=8 minc=7
+18	CONTR w=2 maxc=6 minc=6
+226	CONTR w=4 maxc=6 minc=6
+15	CONTR w=2 maxc=6 minc=5
+5	CONTR w=6 maxc=7 minc=7
+5	CONTR w=5 maxc=8 minc=8
+11	CONTR w=5 maxc=7 minc=7
+1	CONTR w=3 maxc=6 minc=5
+3	CONTR w=6 maxc=6 minc=6
+14	CONTR w=2 maxc=5 minc=4
+532	CONTR w=3 maxc=9 minc=9
+51	CONTR w=4 maxc=9 minc=9
+1	CONTR w=4 maxc=8 minc=7
+11	CONTR w=3 maxc=8 minc=6
+652	CONTR w=3 maxc=7 minc=7
+32	CONTR w=3 maxc=7 minc=6
+1	CONTR w=2 maxc=5 minc=5
+3	CONTR w=5 maxc=6 minc=6
+8	CONTR w=2 maxc=7 minc=6
