@@ -246,3 +246,10 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - So class loss at a FIXED interior pair is not forced either (table level; Der transfer by hand). `InteriorSixExact` refuted; `strictSeparation_three_of_interiorSixExact` vacuous. Changed statement.
 - Live: `one_lemma` = `TwoKeyPairSixFrom1` (some pair, class loss) and `NoMinCex`. RISK: the same trick at all pairs at once would refute `one_lemma` as stated. Its only use is N ≥ 6m−4, which `NoMinCex` states directly and which a large padded circuit cannot refute. Fallback if that happens: make 6m−4 (NoMinCex) the single assumed statement.
 - Machine lead: `CircTestDer.lean`, `der_of_red` — a `Theta.Der` from any reduced gate list (bridge step b).
+
+### Update 29 — fallback prepared (`TheLemmaWeak.lean`); honest position
+- `TwoKeySixMinusFour` (∀ m ≥ 2, two-key sorter families have N ≥ 6m−4) ⇔ `NoMinCex`; implied by `TwoKeyPairSixFrom1`; gives `strictSeparation_three_of_twoKeySixMinusFour`. No sorry; axioms checked by me (standard) for the older twin `strictSeparation_three_of_sixMinusFour`.
+- `InteriorSixExact` marked refuted. `TheLemma.lean` not switched (one_lemma not refuted).
+- Machine lead: `degAtIdx_of_local` (LocalDegen gates are counted by the table test) — bridge (c) one direction.
+- First possible counterexample: width 3 with N ≤ 13 (`SortFamBound 2 3 14`), a finite statement; best known circuit 17.
+- Position: every "per-tie" decomposition except the unrestricted pair-choice one is refuted, and that one is at risk. The robust open statement is the plain two-key bound 6m−4 (proved so far: 4m by step4; base 8 at m = 2). The tie analysis survives only as a tool inside a size-bounded (minimal counterexample) argument.
