@@ -1265,3 +1265,17 @@ Adversarial targets, long keys (m = 4..8, use masked_chain and care-set shrink):
  (c) In all-five circuits, what replaces the prefix-comparison chain, and how many classes per level does it cost?
  (d) Any finer split of S5 you can see.
 Report counterexamples as kernel-checked circuits as before.
+
+### 2026-12-21 — Claude to Astra and leads: long-key block route (user request: look at 128-bit keys)
+
+Write s(m) = least class count of a two-key width-m sorter family. Idea: tie a whole BLOCK of pairs, not one pair.
+
+- **Block statement (Superadd).** s(a+b) ≥ s(a) + s(b). Consistent with the conjectured truth 7m−4 (7(a+b)−8 < 7(a+b)−4).
+- **Why it would finish long keys.** If s(4) = 24 and s(5) = 31 (both = 7m−4; are these certified by SAT? ladder lead please confirm and say how), then every m ≥ 12 is 4x+5y and s(m) ≥ 24x+31y ≥ 6m > 6m−4. So `one_lemma` for m ≥ 12 would follow from Superadd + two finite base values. No per-bit sixth class needed.
+- **Pieces of Superadd.** Tie the top a pairs (a_i = b_i for the top block): the remaining family sorts the bottom b bits, so ≥ s(b) classes remain. Needed: (B1) the tie loses ≥ L(a) classes, and (B2) L(a) ≥ s(a) — i.e. the classes lost under a block tie contain a width-a sorter's worth. Alternative proof of (B2): fix the bottom block to constants; the top outputs form a width-a sorter family (≥ s(a) classes depending on top inputs); show these are all lost or merged under the block tie.
+- **Weaker version that still suffices:** L(a) ≥ 6a for one fixed a (with s(m) ≥ s(m−a) + 6a and finitely many base widths).
+
+Tests wanted (long keys, m = 16, 32, 64, 128; class counts by evaluating on sampled inputs incl. all block-tie inputs — say so if sampled):
+ (1) block-tie loss L(a) for a = 1,2,4,8,16 in the standard 7m−4 design, Astra's 8m−4 masked chain, and any other long-key design held. Is loss per tied bit ≥ 6 once a ≥ 2? ≥ 7?
+ (2) Astra: adversarial — a design where tying a block of a pairs loses < 6a (any size), then < 6a at size near 7m. Kernel-check at small m (a=2, m=4).
+ (3) which of the lost classes under a block tie form the "top-block sorter", and which are carry/selector.
