@@ -271,3 +271,8 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Width-3 counterexample would have N ≤ 13; all six residuals are width-2 families with 8 ≤ N ≤ 11, the two top ones ≤ 9. With `Width2Nine` (N ≥ 9 at width 2; search-supported, not kernel-checked) both top residuals are optimal with top loss exactly 4.
 - Structured route for width 3 (plan only): classes determined by top-pair cofactors drawn from two optimal width-2 families; needs `Width2Nine` and a classification of optimal width-2 families in Lean. This is structured enumeration — near the brute force the user ruled out; flag before starting.
 - No lemma "all ties lose ≤ 5 ⇒ N large" found; expected shape is a trade-off with N on both sides; no counting invariant yet.
+
+### Update 33 — pair rule (already refuted as stated); width-3 seed split
+- Ladder lead (worked before the refutations landed): rule "j = 1" gives local count ≥ 6 on all 4413 width-3 circuits and 39 long/repo circuits m = 3..8 (interior pairs 7–8 at m ≥ 4); all other rules fail somewhere. `PairRuleProp.lean`: `TwoKeySecondPairCount`, `pairCount_of_second`. **But `TwoKeySecondPairCount` is false**: it implies `TwoKeyPairTieCount`, and `not_twoKeyPairTieCount` is proved. Valid only as data about near-optimal circuits.
+- Three-key lead, `TwoKeySeed14.lean`: `seed14_of_base9 : TwoKeyBase9 → PairFiveAt3 → SortFamBound 2 3 14`; `seed14_frame`: under `TwoKeyBase9` a width-3 family with N ≤ 13 has N = 13, both top residuals exactly 9 classes, every tie loses ≤ 4. Open: `TwoKeyBase9` (width 2 needs 9; proved 8), `PairFiveAt3` (size-bounded: N ≤ 13 ⇒ some tie loses ≥ 5).
+- `PairFiveAt3` is the first size-aware per-tie statement; no known family violates it.
