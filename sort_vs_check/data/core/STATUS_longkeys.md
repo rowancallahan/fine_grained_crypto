@@ -435,3 +435,67 @@ The BlockSix 2/3 route needs no base beyond the proved width-2 value.
   - A form demanding every position or every tie vector would fail on these circuits.
   - It is not a formal refutation: they are far above the size restriction `N ≤ 6(m+a) − 5`.
 - **Astra's small adversarial circuits** (care_six 23, twenty_six_loss and small_middle 20, at w = 3, a = 2) lose 16–19 at the top block, and so do masked m*_j1 at w ≥ 4 (15). None of them gets the best loss below 13.
+
+## DeepSix pieces B, C and the dichotomy on data; split proved (2026-12-21)
+
+### Data: EXACT (`lake exe deepsplit`, all 2^(2w) rows)
+
+**Inputs.** 494 circuits of widths 4–8, `data/longkeys/deepsplit.out`:
+- every held file with n = 2w and w ≥ 4: long_*, repo2, w4_grow (331), the masked single-pair designs, four_mask, chain_*, the inflation chains;
+- stdCirc and chainCirc for m = 4..8.
+
+**Method.**
+- Gates are reduced to classes, in order, as in `der_exact_loss`.
+- Deep ties: every level j ≥ 2, including the bottom level, at c ∈ {0,1}. That makes 2398 ties.
+- Lost gates (`lostGate`) are typed at level j, in this priority order:
+  - out: a level-j output;
+  - swap: an output XOR a level-j literal;
+  - rd: an operand is a level-j input;
+  - pp: pure prefix, depending only on levels < j;
+  - oth: anything else.
+
+**Results.**
+
+- **DeepSix:** holds on all 494 circuits.
+- **A (five, typed):**
+  - all 244 ties with loss exactly 5 lose exactly 2 out + 2 rd + 1 swap;
+  - **every one of the 2398 deep ties loses at least 5 typed gates** (out/swap/rd; minimum 5).
+- **B, pure-prefix classes present:** at every deep j, every circuit has at least 2 pure-prefix classes that are not outputs; the counts grow with j (e.g. stdCirc 5: 5, 8, 11 at j = 2, 3, 4).
+- **(i)/(ii), the sixth lost gate.** In 2102 of the 2154 ties with loss ≥ 6, a pp/oth gate is lost. In the other 52 the sixth is a third reader.
+  - **MSB-prefix designs** (Astra's chain, four_mask, msb): the sixth gate depends on levels 0..j and merges with the pure-prefix parity/accumulator class of the level above. Example, chainCirc 5 at j = 2: `c6:L[0,1,2] = c4:pp`.
+  - **LSB-carry designs** (std, long_*, lsb): the sixth depends on levels ≥ j. Either it merges with the carry from below (stdCirc 5 at j = 2: `c9, c10 : L[2,3,4] = c7`, which is not pure prefix), or it becomes trivial (at j = 3: `c5, c7 : L[3,4] triv`).
+  - **What does not change:** the merge partner never depends on level j, but it is pure prefix only in the MSB-side designs.
+- **(iii) "some gate with level j in its support restricts to ± a pure-prefix class present": FAILS as a universal statement.**
+  - It holds at only 1061 of 2398 ties.
+  - It holds at every deep tie in only 48 circuits.
+  - It holds at some deep tie in 431 of 494 circuits.
+  - It fails at every deep tie on 63 circuits: stdCirc, masked m*_j1, newupper_6, and part of long_*, w4_grow and the inflation chains. These are the LSB-carry circuits.
+  - It is also not sufficient: 233 ties satisfy it yet lose only 5, because the merge is inside the typed five.
+- **Corrected carrier, true on all data.** Every circuit has a deep tie where an untyped gate is lost. In all 494 circuits that gate can be chosen to depend on level j and to become trivial or merge with a class that does not depend on level j.
+- **Dichotomy form.** On data the injective branch (only the typed five lost) occurs at 244 ties. It never occurs at all deep ties of one circuit.
+
+### Lean: `SortVsCheck/DeepSplit.lean` (root-imported)
+
+**Definition.** `TypedAt j g U V t` holds when gate t is one of:
+- ± a level-j output `sort2 (w+2) z (pos i j)`;
+- ± (output ⊕ `z (pos i' j)`), a swap;
+- a gate with U t or V t equal to ± the literal `z (pos i' j)`, a reader.
+
+**Open Props.**
+- **`TypedFive` (OPEN):** for every derivation of a width-(w+2) sorter family (w ≥ 2) and every j ≥ 2, the value-0 tie has a set T ⊆ `Lost g j false` with |T| ≥ 5, all typed.
+  - Value 1 is the same statement applied to `S.image dual`, which is again a `SortFam`.
+- **`Carrier` (OPEN):** for derivations of S and of `S.image dual`, some j ≥ 2 has a lost gate that is not typed, in one of them.
+  - This is the weakest carrier form the proof needs. The data support the stronger form above (it depends on j and merges into a j-free class or becomes trivial).
+
+**Proved.**
+- `deepSix_of_typedFive_carrier : TypedFive → Carrier → DeepSix`.
+  - Five typed plus one untyped gives 6 lost, by `lost_card`/`der_exact_loss`.
+  - For the dual side it uses `N_dual`.
+- `strictSeparation_three_of_typedFive_carrier : TypedFive → Carrier → SortFamBound 2 4 20 → ∀ W ≥ 1, StrictSeparation 3 W`.
+- `#print axioms` for both: `[propext, Classical.choice, Quot.sound]`.
+- Full build: `lake build` → "Build completed successfully (5943 jobs)".
+
+**Remarks.**
+- `TypedFive` for exactly-5 ties is A/S4. For larger losses it only asks that the typed five are among the lost gates, which holds at all 2398 ties.
+- `Carrier` is where the long-key content sits. On data its witness is the gate folding diff_j into the running comparison. That is the prefix accumulator in MSB designs, and the carry in LSB designs, which collapses onto the carry from below.
+- So a proof of Carrier has to cover both directions. A prefix-only statement (B + P) is false on the LSB designs.

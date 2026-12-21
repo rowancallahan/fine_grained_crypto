@@ -274,3 +274,4 @@ import SortVsCheck.AstraTwentySixLoss
 import SortVsCheck.AstraFourMask
 public import SortVsCheck.BlockRoute
 import SortVsCheck.LongCircs
+public import SortVsCheck.DeepSplit
