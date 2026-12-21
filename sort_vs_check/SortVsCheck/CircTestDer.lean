@@ -465,4 +465,64 @@ theorem degAtIdx_of_local {w : Nat} {gs : List (Nat × Nat × Nat)} (j : Fin (w 
     · exact Or.inl (Or.inr (beq_iff_eq.mpr h0))
     · exact Or.inr (beq_iff_eq.mpr h1)
 
+/-- The dual gate table: `(x, y) ↦ ¬ tt (¬x, ¬y)`. -/
+def dualTT (tt : Nat) : Nat :=
+  (if ttBit tt true true then 0 else 1) + 2 * (if ttBit tt true false then 0 else 1) +
+    4 * (if ttBit tt false true then 0 else 1) + 8 * (if ttBit tt false false then 0 else 1)
+
+theorem ttBit_dualTT (tt : Nat) (x y : Bool) : ttBit (dualTT tt) x y = !ttBit tt (!x) (!y) := by
+  unfold dualTT
+  cases h1 : ttBit tt true true <;> cases h2 : ttBit tt true false <;>
+    cases h3 : ttBit tt false true <;> cases h4 : ttBit tt false false <;>
+    cases x <;> cases y <;> simp_all [ttBit] <;> decide
+
+def dualGates (gs : List (Nat × Nat × Nat)) : List (Nat × Nat × Nat) :=
+  gs.map fun g => (g.1, g.2.1, dualTT g.2.2)
+
+theorem getElem_dualGates (gs : List (Nat × Nat × Nat)) (i : Nat) (h : i < gs.length) :
+    (dualGates gs)[i]'(by simpa [dualGates] using h) = (gs[i].1, gs[i].2.1, dualTT gs[i].2.2) := by
+  simp [dualGates]
+
+theorem wf_dualGates {n : Nat} {gs : List (Nat × Nat × Nat)} (h : WF n gs) : WF n (dualGates gs) := by
+  intro i hi
+  simp only [dualGates, List.length_map] at hi
+  simpa [dualGates] using h i hi
+
+/-- Every node of the dual circuit computes the dual function. -/
+theorem nodeF_dual {m : Nat} {gs : List (Nat × Nat × Nat)} (hwf : WF (2 * m) gs) :
+    ∀ v, v < 2 * m + gs.length → nodeF m (dualGates gs) v = dual (nodeF m gs v) := by
+  intro v
+  induction v using Nat.strong_induction_on with
+  | _ v ih =>
+    intro hv
+    by_cases hin : v < 2 * m
+    · rw [nodeF_input (wf_dualGates hwf) hin, nodeF_input hwf hin]
+      funext z
+      simp [dual, negIn, zb, show v / 2 < m by omega]
+    · obtain ⟨i, rfl⟩ : ∃ i, v = 2 * m + i := ⟨v - 2 * m, by omega⟩
+      have hi : i < gs.length := by omega
+      have hi' : i < (dualGates gs).length := by simp [dualGates]; exact hi
+      rw [nodeF_gate (wf_dualGates hwf) hi', nodeF_gate hwf hi]
+      have ha := (hwf i hi).1
+      have hb := (hwf i hi).2
+      rw [getElem_dualGates gs i hi]
+      dsimp only
+      rw [ih _ (by omega) (by omega), ih _ (by omega) (by omega)]
+      funext z
+      simp only [dual, ttBit_dualTT, Bool.not_not]
+
+theorem SD_dual {m : Nat} {gs : List (Nat × Nat × Nat)} (hwf : WF (2 * m) gs) :
+    (SD m gs).image dual = SD m (dualGates gs) := by
+  ext f
+  simp only [SD, Finset.mem_image, List.mem_toFinset, List.mem_map, List.mem_range, dualGates,
+    List.length_map]
+  constructor
+  · rintro ⟨_, ⟨i, hi, rfl⟩, rfl⟩
+    exact ⟨i, hi, by rw [← nodeF_dual (gs := gs) hwf _ (by omega)]; rfl⟩
+  · rintro ⟨i, hi, rfl⟩
+    refine ⟨nodeF m gs (2 * m + i), ⟨i, hi, rfl⟩, ?_⟩
+    have := nodeF_dual (gs := gs) hwf (2 * m + i) (by omega)
+    simp only [dualGates] at this
+    exact this.symm
+
 end SortVsCheck.CircTest

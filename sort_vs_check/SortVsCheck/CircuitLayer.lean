@@ -57,7 +57,7 @@ theorem lemmaD_local {w k : ℕ} (j : Fin (w + 2)) {S : Finset (BF (2 * (w + 2))
   lemmaD_atom (embAt w j) (embAt_atom w j) D I fun i hi =>
     ⟨(hI i hi).1, degen_of_local j g U V op i (D.gate i (hI i hi).1) (hI i hi).2⟩
 
-/-- **OPEN (DegSix); REFUTED at table level: `SortVsCheck.CircTest.astraAllPairs_tables` (AstraAllPairs.lean) is a 74-gate width-3 sorter with local count 5 at every pair and both constants. A formal `¬` needs the gate-list ↔ `Theta.Der` bridge (CircTestBridge.lean, steps (b), (c)); not yet proved.** Every derivation of a two-key sorter family of width at least 3 (and of its
+/-- **OPEN (DegSix); REFUTED: `SortVsCheck.CircTest.not_twoKeyPairTieCount` (AstraRefute.lean) proves `¬ TwoKeyPairTieCount` from Astra's 74-gate width-3 sorter (local count 5 at every pair and both constants), via the gate-list ↔ `Theta.Der` bridge in CircTestDer.lean.** Every derivation of a two-key sorter family of width at least 3 (and of its
 dual) has a pair `j` with six locally degenerate gates under the tie. Same statement as
 `TwoKeyPairTieCount`. -/
 def DegSix : Prop := TwoKeyPairTieCount

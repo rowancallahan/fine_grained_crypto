@@ -247,3 +247,6 @@ public import SortVsCheck.TwoKeyCases
 public import SortVsCheck.Tiny.DegCount
 import SortVsCheck.AstraInterior
 import SortVsCheck.AstraAllPairs
+public import SortVsCheck.CircTestDer
+public import SortVsCheck.AstraRefute
+public import SortVsCheck.AstraRefuteCor
