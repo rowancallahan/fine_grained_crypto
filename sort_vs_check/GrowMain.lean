@@ -66,19 +66,19 @@ def lostList (n w : Nat) (T : Array Nat) (gs : Circ) (j : Nat) (c : Bool) : List
       seenR := kr :: seenR; continue
     let kind :=
       if outs.any (fun o => key F F o == kf) then 0
-      else if [a, b].any (fun u => u == 2 * j || u == 2 * j + 1) then 1
-      else if outs.any (fun o => (List.range n).any fun v => key F F (o ^^^ T[v]!) == 0 ||
-          key F F (o ^^^ t ^^^ T[v]!) == 0) then 2
+      else if [a, b].any (fun u => u == 2 * j || u == 2 * j + 1) then
+        (if outs.any (fun o => (List.range n).any fun v => key F F (o ^^^ t ^^^ T[v]!) == 0) then 6 else 1)
+      else if outs.any (fun o => (List.range n).any fun v => key F F (o ^^^ t ^^^ T[v]!) == 0) then 2
       else if key F M T[a]! == 0 || key F M T[b]! == 0 then 3
       else if key F M (T[a]! ^^^ T[b]!) == 0 then 4
       else 5
     cnt := cnt ++ [(n + i, kind)]
   return cnt
 
-/-- lost-class kinds at tie (j, c): [out, rd, X, cs, eq, nl] -/
+/-- lost-class kinds at tie (j, c): [out, rd, X, cs, eq, nl, rd∧X] -/
 def lostKinds (n w : Nat) (T : Array Nat) (gs : Circ) (j : Nat) (c : Bool) : List Nat :=
   let l := lostList n w T gs j c
-  (List.range 6).map fun k => (l.filter (·.2 == k)).length
+  (List.range 7).map fun k => (l.filter (·.2 == k)).length
 
 def losses (n w : Nat) (gs : Circ) : List Nat :=
   (List.range w).flatMap fun j => [false, true].map fun c => exactLoss n gs j c
@@ -326,7 +326,41 @@ def lostReport (n w : Nat) (gs : Circ) : IO (List Bool) := do
     IO.println s!"  c={c.map fun b => if b then 1 else 0} loss={S.map (·.length)} five={five} disj={ok} L0∩L1={o01.map fun g => (g, (L[0]!.lookup g).get!, (L[1]!.lookup g).get!)} {d1} {d2} never={never.length} (m-2={m - 2})"
   return flags
 
+/-- steepest descent on (max non-top loss, sum non-top, r) over all care-set replacements, r ≤ rmax -/
+def repair (n w rmax steps seed0 : Nat) (gs0 : Circ) : IO Unit := do
+  let mut gs := gs0
+  let mut seed := seed0
+  let sc := fun (g : Circ) => let l := (losses n w g).drop 2; (l.foldl max 0, l.sum, g.length)
+  let lt := fun (a b : Nat × Nat × Nat) => a.1 < b.1 || (a.1 == b.1 && (a.2.1 < b.2.1 ||
+    (a.2.1 == b.2.1 && a.2.2 < b.2.2)))
+  let mut seen : List Circ := [gs]
+  for st in [0:steps] do
+    let cur := sc gs
+    let mut bestS := (1000, 0, 0)
+    let mut pool : Array Circ := #[]
+    for i in [0:gs.length] do
+      for g in colReplace n w gs i true do
+        if g.length ≤ rmax && !seen.contains g && isSorter n w g then
+          let s' := sc g
+          if lt s' bestS then bestS := s'; pool := #[g]
+          else if s' == bestS then pool := pool.push g
+    if pool.isEmpty then IO.println s!"step {st}: no move"; break
+    seed := lcg seed
+    gs := pool[(seed >>> 33) % pool.size]!
+    seen := gs :: seen
+    IO.println s!"step {st}: r={gs.length} loss={losses n w gs} (from {cur})"
+    if lt (sc gs) cur then IO.println s!"circ {gs}"
+    (← IO.getStdout).flush
+
 public def main (args : List String) : IO Unit := do
+  if args[0]! == "repair" then
+    -- repair N W RMAX STEPS SEED FILE IDX
+    let n := args[1]!.toNat!; let w := args[2]!.toNat!
+    let j ← IO.ofExcept (Json.parse (← IO.FS.readFile args[6]!))
+    let cs ← IO.ofExcept (j.getObjValAs? (Array (Array (Array Nat))) "circuits")
+    let gs : Circ := (cs[args[7]!.toNat!]!).toList.map fun g => (g[0]!, g[1]!, g[2]!)
+    repair n w args[3]!.toNat! args[4]!.toNat! args[5]!.toNat! gs
+    return
   if args[0]! == "lost" then
     -- lost N W FILE...: LostSets checks (kinds: 0 out 1 rd 2 X 3 cs 4 eq 5 nl)
     let n := args[1]!.toNat!; let w := args[2]!.toNat!
