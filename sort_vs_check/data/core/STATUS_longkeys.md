@@ -184,3 +184,47 @@ No circuit under 7m − 4 was found, and none under 6m − 2.
 - The proved 3 (unconditional) and 4 (family level) come from readers only. The missing step is a guaranteed pair of constant-successors.
 - The interior position helps because the level has both a carry in and a carry out: a gate on (a_1, b_1) that turns constant must have a reader, since the carry chain passes through it. At the top that carry out is absent, which is why j = 0 fails at 5.
 - This is a sketch, not a proof. The precise statement to attack is `TwoKeySecondPairCount`.
+
+# Size-aware interior tie — 2026-12-21
+
+**The fixed-rule Prop is refuted.** `TwoKeySecondPairCount` is false by `not_twoKeySecondPairCount`, which goes through Astra's `not_twoKeyPairTieCount`. The Prop is kept and marked REFUTED in `PairRuleProp.lean`. The data above remain size-aware evidence only.
+
+## Lean: the size-aware statement and its consequence
+
+`SortVsCheck/PairRuleProp.lean`:
+- `InteriorSixSmall` (OPEN): a width-(w + 2) ≥ 3 two-key sorter family with N ≤ 6(w + 2) − 5 classes has exact loss ≥ 6 under the tie at j = 1, for c = 0 or c = 1.
+- `noMinCex_of_interiorSixSmall : InteriorSixSmall → NoMinCex` (via `cex_loss_le_five`).
+- `sixMinusFour_of_interiorSixSmall : InteriorSixSmall → SortFamBound 2 3 14 → ∀ m ≥ 3, SortFamBound 2 m (6m − 4)`. That is `one_lemma`, given the seed.
+- `#print axioms` = [propext, Classical.choice, Quot.sound]. `lake build SortVsCheck.PairRuleProp` → "Build completed successfully (5542 jobs)".
+- Astra's counterexamples (224 gates at width 3) are far above the size threshold, so they do not touch this Prop.
+- **Caveat:** its hypothesis describes a counterexample to 6m − 4 itself. Every circuit we hold has N ≥ 7m − 4, so it is untestable on data. The testable proxy is the loss of circuits near the best size.
+
+## Interior exact loss vs added gates
+
+Exact loss here is `CircTest.exactLoss`, the class count; every number is re-measured in Lean by `lake exe interiorloss`.
+
+**Base circuits** (`circuits/long/long_m.json`):
+
+| m | machine 7m − 4 | lsb_xorswap 7m − 2 | lsb_muxswap 8m − 2 | msb_xorswap 8m − 4 |
+|---|---|---|---|---|
+| 3 | 7 | 7 | 8 | 8 |
+| 4 | 7 | 7 | 8 | 8 |
+| 5–7 | — | 7 | 8 | 8 |
+| 8 | 7 (also the resynthesis output) | 7 | 8 | 8 |
+
+**Inflation** (`data/longkeys/inflate.py`; outputs in `data/longkeys/inflate/`, Lean check in `interiorloss*.out`).
+- Moves: replace a gate by an equivalent 2-gate sub-circuit over its inputs plus one other wire (+1 gate), optionally mixed with appended gates (`MODE=mix`).
+- Each step is greedy: the best of 40–60 random moves, minimising max_c loss at j = 1.
+
+| start | added gates k | min interior loss over all k |
+|---|---|---|
+| width 3, 4 optimal circuits (17 gates) | 0..40 | 7 |
+| width 3, one optimal circuit | 0..200 (217 gates) | 7 |
+| width 3, mixed moves | 0..60 | 7 |
+| m = 3 machine and lsb | 0..40 | 7 |
+| m = 4 machine and lsb | 0..30 | 7 |
+| m = 5 lsb | 0..20 | 7 |
+| m = 8 machine | 0..12 | 7 |
+
+- **The curve is flat at 7.** No circuit within 7m − 4 + k (k ≤ 40, and up to 200 at width 3) has interior loss ≤ 6, let alone ≤ 5.
+- **Limitation:** these local moves leave the original interior readers in place. Astra's 224-gate circuit, which loses 5, is built differently (long XOR chains). So the flat curve says little beyond this move set.
