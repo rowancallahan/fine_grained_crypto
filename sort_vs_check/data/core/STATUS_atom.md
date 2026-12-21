@@ -464,3 +464,30 @@ The "pairwise distinct" part is where masking could merge uses into one gate. It
 **Quadrant route, status.**
 - The (0,1) restriction at pair j inserts different constants into the two keys. It needs a variant of `embIns` with two constants. Under it, with the higher pairs tied, the order is decided at j and every lower output becomes a literal.
 - Not formalised this round. The two-constant embedding and its sorter lemma (residual = "higher pairs decide, else route a below j") are the next Lean step.
+
+## InteriorSixExact refuted; weak form prepared (2026-12-21, lead)
+
+**Refutation.** `CircTest.astraExact_tables` (AstraExact.lean) is a 128-gate width-3 sorter whose exact loss at the middle pair is 5 under both ties; the coordinator recomputed top (65, 52), middle (5, 5), bottom (53, 53). `InteriorSixExact` is marked REFUTED in InteriorSix.lean and kept for reference. The transfer from tables to `N` is by hand.
+
+**Live forms:**
+- `TwoKeyPairSixFrom1`, the current `one_lemma`. Large circuits could refute it with the same trick at every pair.
+- `NoMinCex`, equivalently `TwoKeySixMinusFour`. Large circuits cannot refute these, since a counterexample must have N ≤ 6m − 5.
+
+**Prepared `SortVsCheck/TheLemmaWeak.lean`** (root-imported; no sorry; axioms propext, Classical.choice, Quot.sound):
+- `TwoKeySixMinusFour := ∀ m ≥ 2, SortFamBound 2 m (6m − 4)`.
+- `twoKeySixMinusFour_of_noMinCex` and `noMinCex_of_twoKeySixMinusFour`: the two are equivalent.
+- `twoKeySixMinusFour_of_pairSix`: the current one lemma implies the weak form.
+- `strictSeparation_three_of_twoKeySixMinusFour`.
+- The switch of `TheLemma.lean` to `one_lemma : TwoKeySixMinusFour` is a two-line change. It is not made, as instructed.
+
+Full `lake build` → "Build completed successfully (5893 jobs)."; sorry warnings unchanged.
+
+**What the size bound adds inside MinCex**, where a counterexample has N ≤ 6m − 5 and width m − 1 satisfies 6m − 4:
+- Every residual satisfies 6m − 10 ≤ N(S|tie) ≤ 6m − 7, so every residual sorter family is within 3 of tight.
+- With the proved base 8 at width 2, the **first possible counterexample is at width 3 with N ≤ 13**. This is exactly the seed question `SortFamBound 2 3 14` (`piece_seed14`). The earlier seed helper estimated the kernel-checked search at about 35× the `sort22_N8` search, so it was not done, and nothing has refuted it computationally.
+  - Data: no 3-bit sorter family with N ≤ 13 is known. The best circuit has 17 gates, and SAT runs never found one below 17.
+  - So NoMinCex at width 3 is a finite statement that is plausibly checkable with enough engineering.
+- **Trade-off using the size bound, not yet proved.** In a MinCex, Σ_j loss_j ≤ 5m and Σ_j loss_j ≥ 2m.
+  - Output dependence alone gives Σ_j |D_j ∩ outputs| = m(m+1), against N ≤ 6m − 5. So for m ≥ 6 the average output class depends on more than one pair, which is automatic for outputs and gives nothing.
+  - The needed piece is about *internal* classes. With N ≤ 6m − 5 and 2m outputs, at most 4m − 5 internal classes exist. Each pair j needs its lower-output routing (2(m−1−j) outputs) re-built in the residual from images of pair-j-dependent internal classes, and these are mostly new because loss_j ≤ 5.
+  - A counting lemma of the form "the residual of the tie at j needs ≥ f(m−j) new internal images" would, summed over j, exceed 4m − 5 once Σ_j f(m−j) is superlinear. I have no such f.
