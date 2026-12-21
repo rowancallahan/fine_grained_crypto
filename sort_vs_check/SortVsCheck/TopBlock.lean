@@ -85,8 +85,8 @@ theorem sort2_embIns_same (m : ℕ) (c : Bool) (j : Fin (m + 1)) (z : Fin (2 * m
   · rw [sort2_of_gt h, embIns_same]
 
 /-- Block outputs and literals. -/
-def outB (w : ℕ) (r : Fin 2) (l : Fin (w + 3)) : BF (2 * (w + 3)) := fun z => sort2 (w + 3) z (pos r l)
-def litB (w : ℕ) (r : Fin 2) (l : Fin (w + 3)) : BF (2 * (w + 3)) := fun z => z (pos r l)
+def outBk (w : ℕ) (r : Fin 2) (l : Fin (w + 3)) : BF (2 * (w + 3)) := fun z => sort2 (w + 3) z (pos r l)
+def litBk (w : ℕ) (r : Fin 2) (l : Fin (w + 3)) : BF (2 * (w + 3)) := fun z => z (pos r l)
 
 theorem blk_val0 (w : ℕ) (c0 c1 : Bool) (r : Fin 2) (y : Fin (2 * (w + 1)) → Bool) :
     blk w c0 c1 y (pos r 0) = c0 := by simp [blk]
@@ -98,25 +98,25 @@ theorem blk_val1 (w : ℕ) (c0 c1 : Bool) (r : Fin 2) (y : Fin (2 * (w + 1)) →
   simp only [blk]; rw [this, embIns_succAbove, embIns_same]
 
 theorem out0_dead (w : ℕ) (c0 c1 : Bool) (r : Fin 2) :
-    precomp (blk w c0 c1) (outB w r 0) = fun _ => c0 := by
-  funext y; simp only [precomp, outB, blk]; exact sort2_embIns_same _ _ _ _ _
+    precomp (blk w c0 c1) (outBk w r 0) = fun _ => c0 := by
+  funext y; simp only [precomp, outBk, blk]; exact sort2_embIns_same _ _ _ _ _
 
 theorem out1_dead (w : ℕ) (c0 c1 : Bool) (r : Fin 2) :
-    precomp (blk w c0 c1) (outB w r 1) = fun _ => c1 := by
+    precomp (blk w c0 c1) (outBk w r 1) = fun _ => c1 := by
   funext y
   have h1 : (1 : Fin (w + 3)) = (0 : Fin (w + 3)).succAbove 0 := by ext; simp [Fin.succAbove]
-  simp only [precomp, outB, blk]
+  simp only [precomp, outBk, blk]
   rw [h1, sort2_embIns, sort2_embIns_same]
 
 theorem lit_blk_const (w : ℕ) (c0 c1 : Bool) (r : Fin 2) (l : Fin (w + 3)) (hl : l.val < 2) :
-    ∃ b, precomp (blk w c0 c1) (litB w r l) = fun _ => b := by
+    ∃ b, precomp (blk w c0 c1) (litBk w r l) = fun _ => b := by
   rcases (show l = 0 ∨ l = 1 by
       rcases l with ⟨_ | _ | l, h⟩ <;> simp_all) with rfl | rfl
   · exact ⟨c0, funext fun y => blk_val0 w c0 c1 r y⟩
   · exact ⟨c1, funext fun y => blk_val1 w c0 c1 r y⟩
 
 theorem out_blk_const (w : ℕ) (c0 c1 : Bool) (r : Fin 2) (l : Fin (w + 3)) (hl : l.val < 2) :
-    ∃ b, precomp (blk w c0 c1) (outB w r l) = fun _ => b := by
+    ∃ b, precomp (blk w c0 c1) (outBk w r l) = fun _ => b := by
   rcases (show l = 0 ∨ l = 1 by
       rcases l with ⟨_ | _ | l, h⟩ <;> simp_all) with rfl | rfl
   · exact ⟨c0, out0_dead w c0 c1 r⟩
@@ -124,7 +124,7 @@ theorem out_blk_const (w : ℕ) (c0 c1 : Bool) (r : Fin 2) (l : Fin (w + 3)) (hl
 
 theorem swapB_dead (w : ℕ) (c0 c1 : Bool) (r s : Fin 2) (l l' : Fin (w + 3)) (hl : l.val < 2)
     (hl' : l'.val < 2) :
-    ∃ b, precomp (blk w c0 c1) (fun z => xor (outB w r l z) (litB w s l' z)) = fun _ => b := by
+    ∃ b, precomp (blk w c0 c1) (fun z => xor (outBk w r l z) (litBk w s l' z)) = fun _ => b := by
   obtain ⟨a, ha⟩ := out_blk_const w c0 c1 r l hl
   obtain ⟨b, hb⟩ := lit_blk_const w c0 c1 s l' hl'
   exact ⟨xor a b, funext fun y => by
@@ -133,11 +133,11 @@ theorem swapB_dead (w : ℕ) (c0 c1 : Bool) (r s : Fin 2) (l l' : Fin (w + 3)) (
 
 /-- Block-typed gate: a block output, a block reader, or a block swap. -/
 def BlkTyped (w : ℕ) (g U V : ℕ → BF (2 * (w + 3))) (i : ℕ) : Prop :=
-  (∃ (r : Fin 2) (l : Fin (w + 3)), l.val < 2 ∧ norm (g i) = norm (outB w r l)) ∨
+  (∃ (r : Fin 2) (l : Fin (w + 3)), l.val < 2 ∧ norm (g i) = norm (outBk w r l)) ∨
   (∃ (r : Fin 2) (l : Fin (w + 3)) (b : Bool), l.val < 2 ∧
-    (U i = (fun z => xor b (litB w r l z)) ∨ V i = (fun z => xor b (litB w r l z)))) ∨
+    (U i = (fun z => xor b (litBk w r l z)) ∨ V i = (fun z => xor b (litBk w r l z)))) ∨
   (∃ (r s : Fin 2) (l l' : Fin (w + 3)), l.val < 2 ∧ l'.val < 2 ∧
-    norm (g i) = norm (fun z => xor (outB w r l z) (litB w s l' z)))
+    norm (g i) = norm (fun z => xor (outBk w r l z) (litBk w s l' z)))
 
 def DeadB (w : ℕ) (c0 c1 : Bool) (g : ℕ → BF (2 * (w + 3))) (i : ℕ) : Prop :=
   ∃ b, precomp (blk w c0 c1) (g i) = fun _ => b
@@ -167,13 +167,13 @@ theorem blk_frontier_lost_untyped {w k : ℕ} {T : Finset (BF (2 * (w + 3)))}
   · rintro (⟨r, l', hl', hr⟩ | ⟨r, l', b, hl', hr⟩ | ⟨r, s, l1, l2, h1, h2, hr⟩)
     · exact hnd (norm_dead _ hr (out_blk_const w c0 c1 r l' hl'))
     · obtain ⟨a, ha⟩ := lit_blk_const w c0 c1 r l' hl'
-      have hlit : ∃ c, precomp (blk w c0 c1) (fun z => xor b (litB w r l' z)) = fun _ => c :=
+      have hlit : ∃ c, precomp (blk w c0 c1) (fun z => xor b (litBk w r l' z)) = fun _ => c :=
         ⟨xor b a, funext fun y => by have := congrFun ha y; simp only [precomp] at this ⊢; rw [this]⟩
       have glnt : ¬ Triv (g l) := D.nt l (hli.trans hi)
-      have litT : Triv (fun z : Fin (2 * (w + 3)) → Bool => xor b (litB w r l' z)) := by
+      have litT : Triv (fun z : Fin (2 * (w + 3)) → Bool => xor b (litBk w r l' z)) := by
         cases b
-        · exact Or.inr ⟨pos r l', false, by funext z; simp [litB]⟩
-        · exact Or.inr ⟨pos r l', true, by funext z; simp [litB]⟩
+        · exact Or.inr ⟨pos r l', false, by funext z; simp [litBk]⟩
+        · exact Or.inr ⟨pos r l', true, by funext z; simp [litBk]⟩
       rcases hr with h | h <;> rcases hin with h' | h'
       · exact absurd (h' ▸ h ▸ litT) glnt
       · exact hnd (hdead hlit hl (Or.inl ⟨h, h'⟩))
