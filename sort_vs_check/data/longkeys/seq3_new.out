@@ -1,0 +1,12 @@
+== data/astra/four_five.json
+circuits 1 (w ≥ 4), min best block-3 loss 211
+top-first, c0 = 0: (K0, K0+B ≥ 18) -> circuits [((5, true), 1)]
+top-first, best c0 with K0 ≥ 5: (K0, ok) -> circuits [((5, true), 1)]
+block-first, all (c0,c1): (K, K+R ≥ 18) -> vectors [((199, true), 2), ((201, true), 1), ((202, true), 1)]
+  size 215 exact loss per pair (c=0, c=1), top..bottom: [(5, 5), (5, 5), (5, 5), (5, 5)]
+== data/longkeys/witness/topFour3_pad4.json
+circuits 1 (w ≥ 4), min best block-3 loss 30
+top-first, c0 = 0: (K0, K0+B ≥ 18) -> circuits [((8, true), 1)]
+top-first, best c0 with K0 ≥ 5: (K0, ok) -> circuits [((8, true), 1)]
+block-first, all (c0,c1): (K, K+R ≥ 18) -> vectors [((24, true), 4)]
+  size 38 exact loss per pair (c=0, c=1), top..bottom: [(8, 8), (11, 11), (12, 11), (7, 7)]

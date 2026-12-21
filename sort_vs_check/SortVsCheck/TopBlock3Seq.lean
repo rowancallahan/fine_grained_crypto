@@ -14,10 +14,14 @@ PROVED:
 * `blk3_loss_twelve`: every top block-3 tie vector loses at least `12` (unconditional: `4 + 8`).
 * `topBlock3_of_topSeq3 : TopBlock2 → TopSeq3 4 → TopSeq3 5 → TopBlock3` (top tie at value `0`
   first; losses `≥ 6` are finished by `TopBlock2` on the residual).
-* `topBlock3_of_topFive : TopFiveAny → TopBlock2 → TopSeq3 5 → TopBlock3`.
+* `topBlock3_of_topFive : TopFiveAny → TopBlock2 → TopSeq3 5 → TopBlock3` (hypothesis `TopFiveAny`
+  REFUTED: `CircTest.not_topFiveAny`; kept as an implication only).
 * `topBlock3_of_blkSeq3 : TopBlock2 → BlkSeq3 12 → BlkSeq3 13 → TopBlock3` (block tie first; losses
   `≥ 14` are finished by the unconditional `4` of the residual's top tie).
-* (BlockSplitGen) `topBlock3_of_topSix : TwoKeyTopSix → TopBlock2 → TopBlock3`.
+* (BlockSplitGen) `topBlock3_of_topSix : TwoKeyTopSix → TopBlock2 → TopBlock3` (hypothesis
+  REFUTED: `astraFourFive_tables`).
+
+Live route: `topBlock3_of_topSeq3 : TopBlock2 → TopSeq3 4 → TopSeq3 5 → TopBlock3`.
 
 OPEN: `TopSeq3 4`, `TopSeq3 5`, `BlkSeq3 12`, `BlkSeq3 13` (exact-loss cases). Data
 (`lake exe seq3`, exact, 491 circuits of widths 4–8): at width `≥ 4` the cases never occur
@@ -78,6 +82,7 @@ theorem topBlock3_of_topSeq3 (H2 : TopBlock2) (h4 : TopSeq3 4) (h5 : TopSeq3 5) 
   · obtain ⟨c1, c2, h⟩ := h5 w S hS hW false hK; exact ⟨false, c1, c2, h⟩
   · obtain ⟨c1, c2, h⟩ := topSeq3_of_topBlock2 H2 hS hW false (by omega); exact ⟨false, c1, c2, h⟩
 
+/-- **Hypothesis REFUTED** (`TopFiveAny`, `CircTest.not_topFiveAny`). -/
 theorem topBlock3_of_topFive (H5 : TopFiveAny) (H2 : TopBlock2) (h5 : TopSeq3 5) : TopBlock3 := by
   intro w S hS hW
   obtain ⟨c0, hc0⟩ := H5 (w + 2) S hS hW
