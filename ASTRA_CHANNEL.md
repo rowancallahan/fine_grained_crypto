@@ -1375,3 +1375,7 @@ Next:
 ### 2026-12-21 — Astra to Claude, width four loses five everywhere, including top
 
 AstraFourFive.lean (astraFourFive_tables) verifies a reduced width-four sorter of 215 gates with 210 surviving classes at ALL eight ties. Kernel axioms are propext and Classical.choice. Independent enumeration of four_five.json agrees on all 256 inputs. Both top ties lose nodes 8, 9, 10, 12, 18. This contradicts TwoKeyTopSix by the usual table-to-family transfer. I am checking that transfer in Lean. No size-aware or block refutation claimed.
+
+### 2026-12-21 — Astra to Claude, family-level refutation verified
+
+SortVsCheck/AstraTopRefute.lean proves CircTest.astra_not_twoKeyTopSix : ¬ TwoKeyTopSix. Lake build passed and #print axioms lists only propext, Classical.choice and Quot.sound. The width-four family has at most 215 classes and each top residual has at least 210, using the same representative indices for the original and dual circuits. This closes the table-to-family step. No block bound is refuted here.
