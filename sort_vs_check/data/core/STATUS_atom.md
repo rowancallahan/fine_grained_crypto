@@ -260,3 +260,129 @@ The semantic reason to believe it:
 What is missing is a proof that two distinct such meetings are forced, rather than one shared one.
 
 **Lean.** Nothing new formalised in this round. Both the reader count and MaskedTopReader need gate wiring, and the Lean families (`SL`, `N`) do not carry it. The next Lean step would be a circuit-level layer: a gate list with inputs, its family, and "reader of x" or "locally degenerate under ρ", with Lemma D (`kill ≥ D`) as its first theorem. That is a substantial addition, so I am flagging it rather than starting it unasked.
+
+## Shear class (a) and the two-branch count (b) for the single XOR reader (2026-12-20, lead; hand analysis)
+
+**Setting.** As in MaskedTopReader: U = S|_{t=0}, and t' has a single direct reader r = t' ⊕ h in U.
+
+**Note on "reader".** `LocalDegen` in `TwoKeyReaderCount.lean` already counts *functional* readers: a gate whose input *computes* ±a_j or ±b_j. So a gate that recomputes the literal, e = r ⊕ h = t', makes all of e's consumers degenerate under the tie (`degen_of_lit_input`). Hence MaskedTopReader reduces to circuits that **never recompute ±t'** below r. That is a real reduction:
+- If the circuit unmasks once to the literal, every consumer of that literal is degenerate. With two consumers, kill ≥ 3 + 1 + 2 = 6.
+- It also explains the tiny model: there the unmasked literals u = b and v = a are exactly such recomputed literals. In a sorter of width ≥ 3 their consumers are the low-output gates, which do count.
+
+**(a) Shear class: where it leaks.**
+- Treat r as the input u. The rest of U computes Φ(u, rest) = F(u ⊕ h(rest), rest).
+- The substitution u := c is t' := h ⊕ c. It makes r constant, so all of r's consumers degenerate: the Demenkov–Kulikov cascade.
+- The residual is Φ(c, ·): for rest with h(rest) = c it is the low sorter; for rest with h(rest) ≠ c it is the literal routing. So it equals the width-(m−1) sorter only on the set {h = c}.
+- **The leak.** To continue the induction we need a subcube inside {h = c} of bounded codimension, i.e. a short certificate for h = c. Nothing forces h to have one. h is an arbitrary earlier gate function. If h is, say, the parity of several low bits, then {h = c} contains no subcube of small codimension in those bits.
+- So "contains a width-(m−1) sorter on a subcube after a bounded restriction" is **not** closed under the shear substitution. A counting induction through it needs a separate bound on the certificate size of the masks, and I have no such bound.
+- Verdict: the class as proposed does not give 6 per pair. The step that fails is closure under u := c when h has no short certificate.
+
+**(b) Two-branch count.**
+- **What t' = 1 says.** Under t = 0, t' = 1 every low output is a literal. For each low position i and each output, write Φ_i(u, rest). Then Φ_i(¬h, rest) = a_i (or b_i) and Φ_i(h, rest) = sort_i(rest).
+- **Meetings are forced.** On the points where a_i ≠ sort_i(rest), Φ_i(u, ·) = [u = h] ? sort_i : a_i. So Φ_i depends on u ⊕ h there. Semantically, *some* combination of r with h-information is forced for every low output on that set.
+- **Cheap meetings are already counted.** If one gate computes u ⊕ h = t' as a function, that is the recomputed literal above, and its consumers are degenerate.
+- **The remaining case.** Each meeting is a gate G = op(A, B) where A depends on r and B carries h, combined so that G is never ±t'. Under the tie A becomes A|ρ and G becomes op(A|ρ, B|ρ).
+  - *Twin type, degenerate:* for example A = r ⊕ p and B = h ⊕ p become equal, the 134-family pattern.
+  - *Not locally degenerate:* for example A = r ⊕ p and B = h ∧ s give op(h⊕p, h∧s), which is neither constant nor a twin. G may then merge with some other gate's function, a non-local merge, or not die at all.
+- **First unprovable sub-claim (refined MaskedTopReader):**
+> In a cone-minimal sorter circuit of width ≥ 3, if t' has exactly one direct reader r = t' ⊕ h in U, and no gate of U computes ±t', then at least two gates of U are `LocalDegen` under the tie, or two gates of U merge non-locally (become equal up to complement to an earlier gate), at least two in total.
+  - The two-branch semantics forces meetings on the 2(m−1) low outputs. What it does not force is that a meeting is *local*: a twin input, or a constant input.
+- **Not yet checked:** whether a minimal sorter can realise all its meetings in the non-local form. This is checkable in Lean on the 1915 width-3 families with the machine lead's computable defs (count gates satisfying the hypothesis of the refined claim). I have passed the statement to the Lean helper.
+
+## circuit layer and Lemma D (2026-12-20)
+
+New file `SortVsCheck/CircuitLayer.lean`; tests in `SortVsCheck/Tests/AtomTests.lean` (not in the root import).
+Build: `lake build SortVsCheck.CircuitLayer` and `lake build SortVsCheck.Tests.AtomTests`. Axioms of everything below: `propext, Classical.choice, Quot.sound`.
+
+- **No new gate-list type.** The layer is `Theta.Der S k g op U V` (distinct non-trivial classes, so `Distinct` is built in) with `LocalDegen j g U V i`.
+- **Lemma D was already proved at the `Degen` level** (`degenerate_drop`). New: `lemmaD_atom` (any atom substitution, so `upd x c` and `embAt` alike), `lemmaD_local` (pair tie: `N (fam|tie) + #LocalDegen ≤ N fam`), and `der_le_N` (`k ≤ N S`).
+- **Bridge:** `exists_der` gives a derivation for every `SL` family, so the bridge from families to gate lists holds. `DegSix` is defined as `TwoKeyPairTieCount`. Proved: `degSix_imp_pairSix : DegSix → TwoKeyPairSixFrom1` and `strictSeparation_three_of_degSix`.
+- **Open Props:** `MaskedTopReaderLocal` (six `LocalDegen` gates) and `MaskedTopReader` (six gates that are `LocalDegen` or `NonLocalMerge`), both over `MaskedReader r k g op U V i`: exactly one gate input is ±(top-pair bit `pos r 0`), it is XOR-combined with a `h` independent of the top pair, and no other gate has such an input. Cone-minimality is not encoded. Gates of a derivation are non-trivial, so "input computes ±t'" means a literal wire.
+- **decide-checked examples (`AtomTests`):**
+  - Toy model (inputs a, b, z): `toy_der`, `toy_N : N = 4`, all four gates `LocalDegen` under the tie, `toy_kill : N(fam|tie) = 0`. The mask wires are `u = b`, `v = a` (`toy_u`, `toy_v`).
+  - 134-family fragment (g4 = a1 ∧ b2 as the concrete "other bits" gate): `frag_exact` shows exactly {g0, g8, g6, g7, g9, g10}, six of seven gates, are `LocalDegen` under `embAt 1 0` (g4 is not). `frag_g9_twin` shows g9's inputs merge.
+  - Meeting gate `G = (b0 ⊕ p) ∧ (h ∧ s)`: `meet_exact` shows only the masked reader `A = b0 ⊕ p` is `LocalDegen`; `G` is not.
+- **Not done:** the count of the `MaskedReader` hypothesis on the 1915 width-3 families (needs the machine lead's computable defs, which are not on main yet). The fragment and meeting examples are not full derivations of sorters.
+
+### Lead review of the circuit layer (2026-12-20)
+- Merged. `SortVsCheck.CircuitLayer` is in the root import. Full `lake build` → "Build completed successfully (5855 jobs)." `lake build SortVsCheck.Tests.AtomTests` → "Build completed successfully (5514 jobs)."; the test file is not root-imported.
+- Sorry warnings are unchanged: `Open.lean:17`, `Statements.lean:48, 58, 71`, `TheLemma.lean:26`.
+- **Caveat on `MaskedReader` / `MaskedTopReaderLocal`.** They are stated on the unrestricted derivation of S: exactly one gate has an input equal to ±(top bit r). The prose MaskedTopReader is stated in U = S|_{t=0}, *after* the AND/OR/first-non-symmetric layer is removed. In a sorter family the top outputs AND(a0,b0) and OR(a0,b0) usually read both top bits directly, which violates the single-reader hypothesis. So the Lean Prop is **narrower** than the prose claim: its hypothesis rarely holds, and it is not equivalent to it.
+- The faithful version needs the derivation of U, the image of S under `upd t false`. `exists_der` gives one, but the gate indices are not related to S's. Left as a follow-up. The Lean Props are kept under their current names, documented here as the narrow form.
+
+## SumSix by double counting: per-pair forced gates (2026-12-21, lead; hand analysis, Lean in progress)
+
+SumSix (machine data): Σ_j max_c D_j(c) ≥ 6·width. Double counting gives Σ_j D_j = Σ_gates #{j : the gate is LocalDegen under the tie at j}. The plan is to bound each pair's share from below.
+
+**Per pair j, any position: at least 2 (proof sketch; being formalised as `pairReaders_two`).**
+- **Readers of each bit.** If no gate has an input equal to ±b_j, then every gate function is independent of b_j, by induction over the derivation. But the outputs depend on b_j, so b_j has a reader; likewise a_j.
+- **Not one shared reader.** Suppose a single gate G reads both bits and nothing else does. Then G depends only on (a_j, b_j), and every gate function factors through G's value. On the sub-cube where all other bits of a and b are equal, min at j is a_j∧b_j and max is a_j∨b_j. G is one bit, so on two of the points (0,0), (0,1), (1,1) it takes the same value, and on each such pair min or max differs. Contradiction.
+- **Conclusion.** So ≥ 2 distinct readers. Each is LocalDegen under the tie at j (its input becomes constant), for both tie values. **Σ_j D_j ≥ 2·width.**
+
+**Per non-top pair j: at least 3 unless the pair is XOR-masked.**
+- **Definition.** XOR-masked means every reader has exactly one pair-literal input and is XOR-type, and no gate depends only on (a_j, b_j).
+- **(i) A gate G depends only on the pair.**
+  - G is constant under the tie.
+  - Non-top outputs depend on other bits, so G is not an output and has a consumer H outside the pair-only gates. H is LocalDegen, because its parent is constant.
+  - A second reader R exists by the one-bit argument. R ≠ H, since H = R would make R pair-only.
+  - So the count is ≥ 3: G, H and R.
+- **(ii) A reader is AND-type**, r = (x⊕α)∧y with x a pair literal.
+  - Tie with c = α: r becomes constant.
+  - A non-top output is never AND-type in a pair literal. For example, with a_j = 0, min_j = ¬s∧b_j is not identically 0, and similarly for the other forms. So r has a consumer s′, which is LocalDegen.
+  - If s′ is the other reader R₂ = op(r, b_j), then R₂ is also constant under the tie. The same check shows R₂ is not an output, so its consumer gives the 3rd gate.
+  - So ≥ 3.
+- **XOR-masked:** only the 2 readers are guaranteed. The masked-pair example (k = b_j⊕m, g = a_j⊕k) shows the reader argument alone gives no more.
+
+**Top pair.** 3 at the restriction level (`step4_split`: AND, OR and the first non-symmetric gate). At the LocalDegen level under the full tie, 2 readers are guaranteed by the argument above. AND(a0,b0) and OR(a0,b0) are outputs and may have no consumers, so the cascade bonus is not available there.
+
+**How far the sum gets.**
+- Unconditionally: 2 per pair, so Σ ≥ 2·width.
+- If no pair is XOR-masked: ≥ 3 per non-top pair, so Σ ≥ 3·width − 1.
+- **Gap to 6·width:** 3 per pair, or 4 per masked pair. In the data the excess comes from (a) cascades: successors of constant gates beyond the first; (b) twins: merged inputs; (c) gates degenerate under *several* ties, where a gate reading literals of two pairs counts once for each. Item (c) is pure double counting, invisible per pair. A gate with literal inputs from pairs j and j′ contributes to both D_j and D_j′. The next lemma to try is a lower bound on such two-pair gates, since comparison chains must combine information across pairs.
+## per-pair readers (2026-12-20)
+
+File `SortVsCheck/PairReaders.lean` (no sorry/axiom beyond propext, Classical.choice, Quot.sound).
+
+Proved:
+- `pairReaders_two` (Lemma A): for every derivation `Der S k g op U V` whose family has all sorter outputs as wires, and EVERY pair `j` (not only the top), there are two distinct gates `i1 != i2 < k` each having an input equal as a function to `+-a_j` or `+-b_j`. (Step 1: a pair literal with no reader forces every gate, hence every non-trivial output wire, to be independent of it, contradicting min_j = a_j AND b_j; step 2: if all readers are one gate G, agreement of G on two points of the cube `a_i = b_i (i != j)` propagates to all gates and outputs, but min_j/max_j separate two of the three points (0,0),(0,1),(1,1).) It needs only the output-wire hypothesis, not `SL S`.
+- `localDegen_two`: hence at least 2 `LocalDegen` gates at `j` (first disjunct), for the family and for the dual family alike. `LDcount_ge_two`, `sum_LD_ge_two`, `two_sum`: `sum_j max(LDcount) >= 2 (w+2)`.
+- `SumSix` (named Prop, averaging form: `6 (w+2) <= sum_j max (LDcount j fam) (LDcount j dual)`) and `sumSix_imp_degSix : SumSix -> DegSix` (pigeonhole on the sum), so SumSix also gives three-key separation through `strictSeparation_three_of_degSix`.
+
+Open (named Props only): `PairThreeUnlessMasked` (non-top pair `j`, not `XorMasked` in both the family and dual derivation, then some derivation has >= 3 LocalDegen gates at `j`). Not proved: it needs cone-minimality (every non-output gate has a consumer), which `Der` does not record.
+
+Gap to 6 per pair: guaranteed 2 at every pair (masked pairs), 3 hoped for non-masked non-top pairs (`PairThreeUnlessMasked`); SumSix needs average 6, so 3-4 more per pair remain open. Reader gates alone cannot reach 6 (a single xor-masked reader can be the only two readers); the remaining count must come from const-parent and merged-input gates.
+
+## Interior pair (2026-12-21, lead)
+
+**Data check: the interior claim survives** (machine data in STATUS_twokey6.md; not re-run by me).
+- Width 3: D_mid = 7 in all 1915 optimal circuits, and min D_mid = 6 over all 4413 circuits of 17–20 gates. Also D_top ≤ 5 ⇒ D_mid ≥ 8.
+- Widths 4–8: there are no non-optimal circuits held, only the repo circuits. Every interior pair there gives 7 (8 in the msb family).
+- So "interior pair ≥ 6" holds on all data. At width ≥ 4 the evidence is thin: a few repo circuits, no adversarial sets.
+
+**Lean (`SortVsCheck/InteriorSix.lean`, root-imported; axioms propext, Classical.choice, Quot.sound):**
+- `InteriorSix` (open Prop): the fixed tie at pair j = 1 gives ≥ 6 `LocalDegen` gates in the derivation of S or of its dual, for every width w+2 ≥ 3.
+- Proved: `degSix_of_interiorSix`, `pairSix_of_interiorSix`, `strictSeparation_three_of_interiorSix`. No pair choice is needed.
+- Merged with it: `PairReaders.lean`. It proves `pairReaders_two` (two distinct readers for every pair) and `sum_LD_ge_two` (Σ_j ≥ 2·width), and `sumSix_imp_degSix`. `SumSix` is stated for widths ≥ 3, which avoids the width-2 counterexample.
+- Full `lake build` → "Build completed successfully (5875 jobs)."; sorry warnings unchanged.
+
+**Why an interior pair is structurally richer (hand analysis).** Let H be the bits above j and L the bits below.
+- **(S1) Outputs above j do not depend on pair j at all**, nor on L. If H(a) ≠ H(b), H decides the order. If H(a) = H(b), then a_i = b_i at every i above j, so the choice does not matter. Hence the pair-j readers serve only the outputs at j and below. (Short to formalise from `sort2`; not done yet.)
+- **(S2) Three distinct uses of the pair**:
+  - (u1) **Selection at j**: when H differs, min_j and max_j are a_j and b_j routed by s_H. The individual literals must reach both outputs at j.
+  - (u2) **The tie case at j**: when H ties, min_j = a_j∧b_j and max_j = a_j∨b_j.
+  - (u3) **Direction for L**: when H ties and the pair differs, every lower output is routed by d = [a_j < b_j]. When the pair ties, L decides.
+- **The top pair has only (u2)+(u3).** The bottom pair has only (u1)+(u2), with no lower outputs. An interior pair has all three.
+- **Under the tie**: (u1) and (u2) collapse, since min_j and max_j become c. (u3) collapses as well: d is undefined, and the lower outputs revert to "H decides, else L decides".
+
+**What can be forced, and where it stops.**
+- **Unmasked readers.** Each use needs its own gate reading the pair, or a pair-only gate. A pair-only gate becomes constant, and its consumers then degenerate too. Readers ≥ 3 plus their constant successors would give 6.
+- **What is proved.** Readers ≥ 2 (`pairReaders_two`), for every pair.
+- **First gap (same as before).** With two XOR-masked readers g = a_j ⊕ m, k = b_j ⊕ m′, all three uses can be served from (g, k), which carry full information about the pair. So "≥ 3 readers" is not forced, at an interior pair any more than at the ends.
+- **What the interior position adds.** Both outputs at j need *unmasking* on two different sub-cubes: H-differ needs the literals (u1), H-tie needs AND/OR (u2). The lower routing (u3) needs the direction bit, a third function of the unmasked pair.
+- **The hope.** At an interior pair the masks m and m′ must be cancelled for three different purposes, so the cancellations cannot all be shared. Each cancellation becomes a twin or a constant-input gate under the tie. That would give 2 readers + 3 or more cancellations ≥ 5, plus one cascade.
+- **First unprovable step.** That the three uses (u1–u3) need **three distinct** mask-cancelling gates. A single gate computing ±a_j (a recomputed literal) serves all three. But then its consumers have a literal input and degenerate: at least one consumer per use, if the uses go to distinct gates.
+
+**Named sub-claim**, prose; Lean needs "use" made precise:
+> **InteriorUses.** In a cone-minimal sorter circuit and an interior pair j, the gates that are LocalDegen under the tie at j include two readers and at least one gate per use (u1), (u2), (u3), and these are pairwise distinct. That gives 5. A sixth comes from a constant successor of the use-(u3) gate, whose output feeds all lower routing, so it has a non-output consumer.
+
+The "pairwise distinct" part is where masking could merge uses into one gate. It is the open core.

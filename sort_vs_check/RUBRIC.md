@@ -146,3 +146,70 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Top pair alone fails off-optimum (5 in 4 circuits): the pair choice is necessary.
 - Lemma D is already in Lean (`degenerate_drop` + `LocalDegen`); DegSix = `TwoKeyPairTieCount`, already wired to three-key separation. Only gap: cone reduction (Lean statement quantifies over all derivations, stronger than needed).
 - No evidence of a non-local merge. Margin is thin (6 = bound) at width 2 and at 18 gates.
+
+### Update 14 — literature tie-back; sub-claim MaskedTopReader; top-six adversary
+- Literature (two-key lead, from memory, unverified): Blum 3n, Demenkov–Kulikov 3n−o(n), Find–Golovnev–Hirsch–Kulikov (3+1/86)n all hit "substituted variable feeds only XOR gates" and resolve it by a substitution that stays in the function class (other variable / affine / quadratic). **Sorters are not closed under affine substitutions; only same-pair ties are known to stay in class.** That is the precise gap.
+- Ways out: (a) enlarge the class to one closed under the needed substitutions; (b) sorter semantics.
+- Top pair: kill ≥ 3 + |R'| (R' = readers of the second top variable). Done if |R'| ≥ 3; 5 if a reader is AND-type (distinctness caveat); stuck at 4 when the single reader is XOR-type.
+- First unprovable sub-claim **MaskedTopReader**: single XOR reader r = t' ⊕ h ⇒ two further gates degenerate under the tie. Missing: two distinct "h meets h" gates rather than one shared.
+- Adversary for top-six (annealing + SAT neighbourhood search, m = 3, 4): ~5000 neighbourhoods UNSAT, 0 counterexamples; exact solves UNKNOWN. Heuristic evidence only.
+
+### Update 15 — shear class leaks; refined MaskedTopReader
+- Reduction: if any gate recomputes ±t' (unmasks to the literal), its consumers are degenerate (`degen_of_lit_input` counts functional readers); with two consumers the count is 6. So the stuck case is: single XOR reader r = t' ⊕ h AND no gate computes ±t'.
+- Shear class (way a) fails: after u := c the residual is the low sorter only on {h = c}; h need not have a short certificate (e.g. parity), so no bounded restriction recovers a sorter. Closure fails.
+- Two-branch count: every low output is forced to combine r with h-information (a "meeting"), but nothing forces the meeting gate to be locally degenerate; it may merge non-locally or not die.
+- Atom now: in the stuck case, two meetings are local (twin or constant input) or non-local merges. Unchecked on data whether the hypothesis even occurs in small sorters.
+- Recurring obstruction, third appearance: an arbitrary mask function h with no structure (three-key O2, masks-meet, shear closure).
+
+### Update 16 — Lean test harness; circuit layer; exactly-6 configurations
+- `CircTest.lean` (computable `degCount`, `maxDeg`, `isSorter`), `lake exe degsix`: agrees with Python on all 3769 circuits, all are sorters. Link `degCount` ↔ `LocalDegen` NOT proved (stated in file header).
+- `CircuitLayer.lean`: `lemmaD_local`, `DegSix := TwoKeyPairTieCount`, `degSix_imp_pairSix`, `strictSeparation_three_of_degSix`. Open Props `MaskedTopReader(Local)` are narrower than the prose claim (stated on S, not on U = S|t=0); follow-up needed.
+- Exactly-6 circuits (14 at width 2, 1 at width 3): six = readers (2–4) + successors of constant gates (2–4). No merged-input gate in any tight circuit; ≥ 2 constant-successors in every one.
+- SAT adversary (D ≤ 5 everywhere): no answer yet at width 2 (700 s) or width 3.
+- Build 5859 jobs; sorry lines unchanged.
+
+### Update 17 — stuck case tested in Lean (`lake exe masktest`)
+- Hypothesis (single XOR reader of t' in the restricted circuit, no gate recomputes ±t') occurs: 371/7660 cases at 17 gates, 212 at 18, 137 at 19 (width 3); 41/292 at width 2.
+- Width 3: refined claim (two more beyond 3+1, local or non-local) holds in all 720 cases. Purely local in 718; 2 exceptions (19 gates) use one non-local merge at the top tie.
+- Optimal circuits: always 5 constant-input + 1 twin-input.
+- Exe outputs are computations, not theorems (Nat-table ↔ `LocalDegen` bridge unproved).
+
+### Update 18 — shapes of the stuck case; Astra lemma
+- Optimal width-3 stuck cases (371): 4 shapes; always exactly one twin gate with r as an input (S1/S3 = masks meet, 232 cases). Off optimum ~20 shapes each; "twin at r" fails in 2/212 (18 gates), 12/137 (19 gates). No small shape classification for general circuits.
+- The 2 non-local exceptions are one 19-gate circuit: top (5,5), middle (8,8), bottom (5,5). Pair choice rescues it.
+- Astra: `twoKey_constant_three_add_one` (≥ 3m+1 classes depend on remaining top bit under a mask hypothesis); Astra says it does not give six losses under a tie.
+- Reading: local structure is clean only at the optimum. A proof for all circuits cannot go through shapes at one fixed pair; it needs the pair choice (when top is weak, another pair is strong) or a trade-off (weak tie ⇒ extra gates).
+
+### Update 19 — trade-off tables; candidate averaged statement
+- Width 3, 4413 circuits (17–20 gates, non-uniform): **D_top + D_mid + D_bot ≥ 18 = 6w on every circuit**; D_top ≤ 5 ⇒ D_mid ≥ 8; best D = 6 only once, at r = 18; at r = 17 best D ≥ 7.
+- Candidate **SumSix**: Σ_j max_c D_j(c) ≥ 6w. Implies DegSix by averaging. Untested at width 2 and ≥ 4.
+- Σ_j D_j = Σ over gates of (number of pairs whose tie collapses it): a double-counting target, no pair choice needed.
+- SAT adversary for D ≤ 5 everywhere: timed out at widths 2, 3. No conclusion.
+- Astra: `der_exact_loss` (AstraLoss.lean): exact class loss = gates trivial or merging non-locally.
+
+### Update 20 — SumSix double counting, first pass (hand analysis)
+- Per pair, any position: ≥ 2 readers forced (being formalised as `pairReaders_two`). Σ ≥ 2w.
+- Non-top pair not XOR-masked: ≥ 3 (pair-only gate + its consumer + second reader; or AND-type reader + consumer). Σ ≥ 3w − 1 if no pair is masked.
+- Gap to 6w: 3 per pair (4 per masked pair). Sources of the excess on data: cascades beyond the first, twins, and gates counted for several pairs (a gate reading literals of two pairs). The last is invisible per pair; next lemma to try is a lower bound on two-pair gates.
+- Machine lead: bridge step (a) proved (`CircTestBridge.lean`).
+
+### Update 21 — SumSix across widths; per-gate view; circularity warning
+- SumSix false at width 2 (optimal 9-gate sorters: 6+5 = 11 < 12). Holds for w ≥ 3 on all held circuits (4413 at width 3; repo circuits w = 3–8, excess 1 … 2w−3). Weak form Σ ≥ 6w−1 still gives some pair ≥ 6.
+- Repo circuits: interior pairs give 7 (8 in msb); the weak pairs are the two ends.
+- Per-gate: at width 3 almost every gate is counted for exactly one pair (94 of 32555 uncounted, never 3 times; Σ D − r = 1 or 2 on optimal circuits). So Σ_j D_j ≈ r.
+- **My warning**: Σ_j D_j ≈ gate count means SumSix ≈ "r ≥ 6w", i.e. the bound we want, restated. It is not an easier statement. What it does give: gates partition by the pair whose tie kills them; the claim becomes "each bit level owns ≥ 6 gates on average", ends weaker, interior 7.
+
+### Update 22 — two readers per pair proved; InteriorSix; case analysis started
+- Proved (`PairReaders.lean`): `pairReaders_two` — every pair, every derivation, two distinct reader gates; Σ_j ≥ 2w; `sumSix_imp_degSix`.
+- `InteriorSix.lean`: open Prop `InteriorSix` (fixed pair j = 1 loses ≥ 6); proved `strictSeparation_three_of_interiorSix`. No pair choice.
+- `TwoKeyCases.lean` (three-key lead): `first_nonsym_reads`, `caseA_three`, `caseA_succ`, `caseA1_four` — case A (direct AND/OR readers) gives 3, 4 with a successor. No STATUS text yet.
+- Astra: exact loss (incl. non-local) has best pair ≥ 7 on all 4417 width-3 records; SumSix confirmed false at w = 2, true on held w = 3–8.
+- Interior pair has three uses of the pair (select at j; tie case AND/OR; direction for lower bits). Open core **InteriorUses**: the three uses need pairwise distinct collapsing gates; masking could merge them.
+- Searches for top-pair D ≤ 5 at width 3: 0 of 58 in three runs (inconclusive).
+
+### Update 23 — local InteriorSix REFUTED (Astra)
+- `AstraInterior.lean`, `astraInterior_tables` (kernel-checked): a 36-gate width-3 sorter, distinct classes, whose middle pair has only 4 locally degenerate gates under either tie. Exact class loss there is 11 / 12 (non-local merges).
+- My check with the Lean defs, (local c=0, local c=1, exact c=0, exact c=1): top (12,12,14,14), middle (4,4,11,12), bottom (16,16,17,17).
+- Consequences: `InteriorSix` as stated (LocalDegen count at pair 1) is false, by Astra's hand transfer to `Der` (bridge not formal). `strictSeparation_three_of_interiorSix` is therefore vacuous. Changed statement to record in the final report. DegSix (some pair, local) still holds on this circuit via top/bottom. `one_lemma` (class loss) is untouched.
+- Lesson: local collapse at a FIXED pair is not forced; masking by parities of other levels hides a pair locally. Viable forms: exact loss at a fixed interior pair (≥ 6), or local with pair choice.
+- InteriorUses ("three uses need distinct locally collapsing gates") is false for the same reason.

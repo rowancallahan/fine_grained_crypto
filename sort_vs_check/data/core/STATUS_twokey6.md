@@ -473,3 +473,234 @@ D_j(c) is the number of gates with an input whose restriction under a_j = b_j = 
 - **DegSix is `TwoKeyPairTieCount`** (for every derivation, some j has six `LocalDegen` gates, on the family or its dual). `strictSeparation_three_of_pairCount` already derives three-key separation from it.
 - One difference: DegSix as stated quantifies over cone-minimal circuits. `TwoKeyPairTieCount` quantifies over every derivation of every SL family, so it is a stronger statement.
   The cone reduction (kills only grow with extra gates) is not formalized; that is the bridge noted in STATUS_atom.md.
+
+---
+
+## Attack on DegSix, the exactly-6 configurations, and the Lean test harness
+
+### (1) Attack: SAT for D ≤ 5 at every (j, c)
+- `twokey6/adv_deg.py w r K T` encodes: an r-gate two-key sorter, distinct classes, every gate used, with D_j(c) ≤ K for all j, c. D is counted from the gates' own inputs, exactly as in `degCount`.
+- Sanity: w = 2, r = 9, K = 6 is SAT in 2.2 s. The circuit is `s22` in `CircTestCheck.lean`, `maxDeg = 6` by `decide +kernel`.
+- Runs at the time of writing:
+  - w = 2, r = 9, K = 5: **no answer in 700 s** (killed);
+  - w = 2, r = 10, 11, 12, K = 5: running;
+  - w = 3, r = 17, 18, K = 5: running, 1800 s each.
+- No circuit with D ≤ 5 everywhere found so far. The lowest max-D value reached is 6, at width 2 by the SAT sanity run and at width 3 by one 18-gate circuit.
+- The window hill-climb was not run separately: the direct SAT encoding is the stronger version of the same search.
+
+### (2) The exactly-6 circuits: which six gates (`twokey6/six.py`)
+| circuits | best tie | the six |
+|---|---|---|
+| width 2, 6 circuits | bottom | 1 both-reader, 1 single reader, 4 constant-successors |
+| width 2, 3 | top | 4 both-readers, 2 constant-successors |
+| width 2, 2 | top | 3 both-readers, 1 single reader, 2 constant-successors |
+| width 2, 2 | bottom | 4 single readers, 2 constant-successors |
+| width 2, 1 | top | 2 both-readers, 2 single readers, 2 constant-successors |
+| width 3, 18 gates, 1 | bottom (also middle) | 1 both-reader, 3 single readers, 2 constant-successors |
+
+- **No merged-input gate appears in any exactly-6 circuit.** The six are always readers plus successors of constant gates, with **at least 2 constant-successors** in every case.
+- The guess "2 both-readers + ≥ 2 single readers + 2 more" is **not** the pattern. The stable part is: readers (2 to 4) + constant-successors (2 to 4) = 6.
+
+### (3) Cone reduction
+Already on main: `kill_mono` and `topTieOpen_of_min` in `TopTie.lean` (two-key lead). I wrote a duplicate; the full build rejected the name clash, and I removed it before committing.
+
+### Lean test harness (user policy: tests as computable Lean)
+- `SortVsCheck/CircTest.lean` holds the computable defs on gate lists with `Nat` truth tables: `evalC`, `tieMask`, `degCount n gs j c`, `maxDeg n w gs`, `sortOut`, `isSorter`.
+- `SortVsCheck/CircTestCheck.lean` has checks by `decide +kernel` (kernel reduction, no `native_decide`):
+  - the AND/OR one-bit sorter;
+  - a non-sorter;
+  - the 9-gate width-2 sorter `s22` with `isSorter = true` and `maxDeg = 6`.
+- `DegSixMain.lean` with `lake exe degsix FILE.json …` (lakefile `[[lean_exe]] degsix`, not a default target) reads the exported circuits (`twokey6/circuits/*.json`, via `export_json.py`), asserts `isSorter` on each, and prints min / distribution of `maxDeg`.
+- **Comparison on all 3769 circuits: identical** to `degsix_json.py` (Python, same count) on every file:
+  - w3_17: all 7;
+  - w3_18: 6 / 7 / 8 = 1 / 590 / 475;
+  - w3_19: 7 / 8 / 9 = 77 / 397 / 241;
+  - w2: 6 / 7 / 8 = 14 / 50 / 9.
+  All circuits are sorters.
+- Run times: Lean `lake exe degsix` **1.9 s** (including JSON parsing and the sorter checks), Python **1.2 s**.
+- **Link to `LocalDegen`: NOT proved.** `degCount` counts the three `LocalDegen` kinds on the circuit's own gate list.
+  The correspondence needs a bridge from gate lists with `Nat` tables to `Theta.Der` with `BF` functions, and that bridge is not written. This is stated in the file header.
+- Full `lake build` → `Build completed successfully (5857 jobs).`
+
+---
+
+## Refined MaskedTopReader on all held circuits (Lean `lake exe masktest`)
+
+New computable defs in `SortVsCheck/CircTest.lean`:
+- `varMask`, `eqOn`, `trivOn`, `degenOn`;
+- `maskedTopHyp n gs t c` (the hypothesis);
+- `maskedTopStats` (diagnostics);
+- `tieClasses n gs c`: classifies the gates degenerate under the top tie as constant input / twin input / other local (restriction trivial or equal to an input) / non-local merge (equal up to complement to an earlier node that is not an input).
+
+`MaskTestMain.lean` is the exe `masktest` (lakefile, not a default target). Run time 1.8 s for all files.
+Full `lake build` → `Build completed successfully (5857 jobs).`
+
+- **The hypothesis** (t := c for t ∈ {a_top, b_top}; t' the other top bit):
+  - in the restricted circuit (non-degenerate gates), t' has exactly one direct reader;
+  - that reader is XOR-type;
+  - no restricted gate computes ± t'.
+- A first version also forbade degenerate gates computing ± t'. That made the hypothesis **never** hold, because OR(t, t') restricts to t' under t := 0 (AND does so under t := 1).
+  Excluding degenerate gates, as in the restricted circuit U of STATUS_atom.md, it occurs:
+
+| set | (circuit, t, c) cases | hypothesis holds |
+|---|---|---|
+| width 2 (73 circuits) | 292 | 41 |
+| width 3, 17 gates (1915) | 7660 | 371 |
+| width 3, 18 gates (1066) | 4264 | 212 |
+| width 3, 19 gates (715) | 2860 | 137 |
+
+The gates degenerate under the tie in those cases, as (constant input, twin input, other local, non-local):
+- **width 3, 17 gates:** (5,1,0,0) 332, (5,1,0,1) 39. Local total is 6 in every case, i.e. 2 beyond the proved 3+1.
+- **width 3, 18 gates:** local total ≥ 6 in all 212 cases. The non-local count ranges 0–2.
+- **width 3, 19 gates:** local total ≥ 6 in 135 of 137. The two exceptions are **(5, 0, 0, 1)**: 5 local + 1 non-local merge.
+- **width 2:** local total 4–6, with 0–1 non-local. For example (4,0,0,1) and (4,0,1,0) ×12. Width 2 is outside the claim's range (≥ 3).
+
+Verdict on the refined claim ("at least two beyond 3+1, local or non-local"):
+- **holds in all 720 width-3 cases**;
+- the purely local version (two `LocalDegen` beyond 3+1) holds in 718 of 720;
+- the 2 exceptions are 19-gate circuits where one of the two extra kills is a non-local merge.
+So non-local merges are real but rare, and appear only off the optimum.
+
+### Where the Lean test tool stands
+- Computable: `evalC`, `degCount`, `maxDeg`, `isSorter`, `maskedTopHyp`, `tieClasses`.
+- `decide +kernel` checks in `CircTestCheck.lean`.
+- Two exes, `degsix` and `masktest`. `degsix` agrees exactly with Python on 3769 circuits.
+- **Not proved:** the correctness link from these Nat-table counts to the `BF`-level Props (`LocalDegen` on `Theta.Der`). It needs a gate-list-to-`Der` bridge. Until then the exe outputs are computations, not theorems.
+
+---
+
+## Shapes of the stuck cases (Lean `tieShape`, `twinOnR`, `maskedReader` in `CircTest.lean`; `lake exe masktest`)
+
+r is the unique XOR reader of t' in U, and h its other input. The roles below are taken relative to r and h:
+- `topreader`: a gate reading a top bit;
+- `succ(r)`, `succ(h)`: a gate reading r, resp. h;
+- `g`: any other gate.
+
+### (1) Optimal width-3 circuits (371 cases): exactly 4 shapes
+| shape | degenerate gates under the top tie (besides 2 both-readers) | cases |
+|---|---|---|
+| S1 | masks t⊕h and t'⊕h (= r), a third mask t⊕succ(r), **twin(r, other mask)** | 124 |
+| S2 | 2 × const-input(top-reader; h), mask (other = succ(r)), **twin(r, succ(h))** | 115 |
+| S3 | const-input(succ(r); h), masks t⊕h, t'⊕h, **twin(r, other mask)** | 108 |
+| S4 | AND-type reader of r, mask (other = h), const-input(top-reader / succ(r)), **twin(h, r)** | 24 |
+
+- In every optimal case there is **exactly one twin gate, and one of its inputs is r**.
+  S1 and S3 are the masks-meet configuration: AND(t ⊕ h, t' ⊕ h), whose inputs merge under the tie.
+- Across all sets, "some gate has a twin input pair with one input = r or a reader of r" (`twinOnR`) holds in:
+  - **371 / 371** optimal cases;
+  - 210 / 212 (18 gates);
+  - 125 / 137 (19 gates).
+  The non-optimal circuits show many more shapes (about 20 each), so no ≤ 3-shape classification exists off the optimum.
+- Not stated as a Lean Prop: there are 4 shapes, not ≤ 3, and `twinOnR` fails off the optimum.
+  The candidate Prop for optimal circuits is "the stuck case has a twin gate with input r" (`twinOnR = true`).
+
+### (2) The two exceptions
+- Both come from the **same 19-gate circuit** (c = 0 and c = 1; t = a_top).
+- `degCount` per (j, c) there: top (5, 5), **middle (8, 8)**, bottom (5, 5).
+- So the middle pair gives 8 locally. DegSix holds there through the middle pair, as the overall count said.
+
+### (3) Bridge gate list ↔ `Theta.Der`: not done
+What is needed, in order:
+- (a) `evalBF n gs : List (BF n)` with `evalC` tables correct: bit r of the table of node v equals the function of v at the row encoded by r. This is a `foldl` induction plus a `Nat.testBit` lemma for the masks.
+- (b) Normalisation: from a gate list with distinct classes, a `Theta.Der` of its family with the same gates in order (`exists_der` only gives some derivation).
+- (c) `degCount n gs j c = (I.card)` for the set I of indices with `LocalDegen` under `embAt`. This needs the two-key variable layout (`pos i l`, 2l + i in the tables) to match `embAt w j`.
+
+Until (a)–(c) exist, the exe counts are computations only.
+
+---
+
+## Trade-off tests T1 / T2 (Lean `lake exe tradeoff`, `TradeoffMain.lean`)
+
+- Data: all held width-3 circuits.
+  - The earlier sets: 17 gates (1915), 18 (1066), 19 (715).
+  - New non-optimal sets from `grow18.py` with other windows: 18 gates k = 4 (232), 19 gates k = 4 (191), 20 gates k = 3 (185), 20 gates k = 4 (109).
+  - Counts per r include duplicates between files.
+- Every circuit is asserted to be a sorter.
+- Per circuit: r (gates) and D_j = max_c `degCount` for j = top, middle, bottom.
+
+| r | circuits | min D_top | min D_mid | min D_bot | min (D_top + D_mid + D_bot) | min max D | circuits with max D = 6 |
+|---|---|---|---|---|---|---|---|
+| 17 | 1915 | 6 | 7 | 5 | 18 | 7 | 0 |
+| 18 | 1298 | 5 | 6 | 5 | 18 | 6 | 1 |
+| 19 | 906 | 5 | 6 | 5 | 18 | 7 | 0 |
+| 20 | 294 | 6 | 6 | 4 | 20 | 7 | 0 |
+
+### T1: inequalities that hold on all data
+- **D_top + D_mid + D_bot ≥ 18 = 6·w**, for every r. Strongest affine versions in r: sum ≥ 18, sum ≥ 16 + (r − 17), sum ≥ 14 + 2(r − 17).
+  With the r-term, the r = 17 case binds for slope ≤ 2.
+- **D_top ≤ 5 ⇒ D_mid ≥ 8**: every circuit with a weak top pair has middle pair 8.
+- max D ≥ 6 (best constant). Also max D ≥ 7 for every r ≠ 18.
+- D_mid ≥ 6 always. D_top + D_mid ≥ 12 always.
+- The pair-sum form is the most suggestive: **the per-pair counts average at least 6** on every circuit, which would give max D ≥ 6 by averaging.
+  A width-general version, Σ_j D_j ≥ 6w, is the natural candidate statement. It is not tested at width 4 (no width-4 circuits held).
+
+### T2: does a weak tie cost an extra gate?
+- At r = 17 (optimal), max D ≥ 7 on all 1915.
+- **The only circuit with max D = 6 has r = 18.**
+- On data, then: "best tie 6 only with an extra gate". The potential would be r − 17 ≥ 6 − max D + … against max D ≥ 7 at the optimum.
+- Caveat: it is one circuit. The non-optimal sets are resynthesised windows of optimal circuits, not uniform samples, and there are no width-4 data.
+
+### DegSix SAT runs (final)
+- w = 2, r = 9, K = 5: no answer in 700 s.
+- w = 3, r = 17, 18, K = 5: no answer in 1800 s each.
+- w = 2, r = 10–12: no answers recorded (the shell loop's output file is empty, so they timed out).
+- No counterexample to DegSix.
+
+Bridge (a)–(c): next.
+
+### Bridge step (a): done (`SortVsCheck/CircTestBridge.lean`, standard axioms)
+- `evalRow n gs r` evaluates the gate list on one row as Booleans. `ttBit tt a b` is the gate truth table.
+- `evalC_testBit (hr : r < 2^n) gs v : Nat.testBit (evalC n gs)[v]! r = (evalRow n gs r)[v]!`. The `Nat` truth tables are correct row by row.
+- Supporting lemmas: `testBit_foldl_set`, `inputTable_testBit`, `full_testBit`, `gateTable_testBit`, `push_nat`, `push_bool`, `fold_inv`.
+- Full `lake build` → `Build completed successfully (5867 jobs).`
+- Remaining:
+  - (b) gate list with distinct classes → `Theta.Der` of its family;
+  - (c) `degCount` = number of `LocalDegen` gates under `embAt`, including the variable-layout match `2l + i` ↔ `pos i l`.
+
+---
+
+## SumSix (Σ_j max_c D_j(c) ≥ 6w): repo circuits, width 2, per-gate view
+
+Exported every two-key circuit in the repo with m ≤ 8 (`twokey6/export_repo2.py` → `circuits/repo2/`):
+- `experiments/sort2_msb.json` (w = 2–6) and `sort2_lsb.json` (w = 2–8);
+- `twokey/newupper/circ_2_{3..6}`;
+- `machine/circuits/sort_2_{2,3,4,8}`.
+The long-key circuits of STATUS_longkeys.md are three-key, so they are not included. Counts are by `lake exe tradeoff`.
+
+| circuit | r | D per pair (top … bottom) | Σ D | Σ D − 6w |
+|---|---|---|---|---|
+| lsb w = 2 | 11 | 6, 6 | 12 | 0 |
+| lsb w = 3 … 8 | 7w − 3 | 6, 7, 7, …, 7 | 7w − 1 | w − 1 |
+| msb w = 2 | 9 | 6, 5 | **11** | **−1** |
+| msb w = 3 … 6 | 8w − 7 | 8, …, 8, 5 | 8w − 3 | 2w − 3 |
+| machine w = 2 | 9 | 6, 5 | **11** | **−1** |
+| machine w = 3, 4, 8 | 17, 24, 52 | 6, 7, …, 7, 6 | 19, 26, 54 | 1, 2, 6 |
+| newupper w = 3 … 6 | 7w − 4 | 6, 7, …, 7, 6 | 7w − 2 | w − 2 |
+| width-2 SAT pool (73) | 9–10 | — | 11–15 | ≥ −1 |
+
+- **SumSix is false at width 2**: the optimal 9-gate sorters (repo msb/machine, and 6 of the SAT pool's 9-gate circuits) have Σ D = 11 < 12, with D = (6, 5).
+- **For w ≥ 3 it holds on every circuit held**: 4413 width-3 circuits (min Σ D = 18), plus all repo circuits for w = 3–8, where Σ D − 6w ranges 1 … 2w − 3.
+- So the candidate must be stated for w ≥ 3, or as Σ D ≥ 6w − 1. The weaker form still gives max D ≥ 6 for every w ≥ 2: (6w − 1)/w > 5, so some pair has D ≥ 6.
+- In all repo circuits the interior pairs give 7 (or 8 in msb). The weak pairs are the two ends (top 6, bottom 5–7).
+
+### Break attempt
+- No dedicated Σ D-minimising SAT run this round. The width-2 failure already breaks the w = 2 form.
+- At width 3 the minimum over 4413 circuits, including the 717 resynthesised 18–20-gate ones, is exactly 18, attained at r = 17, 18, 19.
+- At width 4 only the 4 repo circuits are available (Σ D = 26, 27, 26, 29 ≥ 24).
+
+### Per-gate view (`lake exe pergate`, `perGate` in `CircTest.lean`)
+For each gate: its role (`out` = computes a sorter output up to complement; `readsK` = reads inputs of K different pairs; `other`) and the number of pairs j whose best tie counts it.
+
+| set | role / times counted |
+|---|---|
+| width 3, 17 gates (1915 circuits, 32555 gates) | out: once 11490; reads1: once 8848, twice 1093; reads2: twice 1481; other: 0× 94, once 9073, twice 476. **Never 3 times.** |
+| width 2 pool (697 gates) | out: 0× 1, once 280, twice 11; reads1: once 148, twice 141; reads2: twice 52; other: once 31, twice 33 |
+| machine w = 4 (24 gates) | out ×1: 8; reads1: once 7, twice 1; other: once 7, twice 1 |
+| lsb w = 4 (25 gates) | out ×1: 8; reads1 ×1: 8; other: once 7, twice 2 |
+
+- Σ_j D_j = Σ_gates (times counted). At width 3 almost every gate is counted exactly once. The 6 outputs are each counted exactly once.
+- The excess over r comes from three kinds of gate counted twice: gates reading two different pairs (always counted twice: a direct reader at both ties); single-pair readers that are also cascade or twin gates at another pair; and "other" gates counted at two pairs.
+- A double-counting proof of Σ D ≥ 6w would have to charge:
+  - (i) every gate at least once, except the rare uncounted "other" gates (94 of 32555);
+  - (ii) at least 1 + (#uncounted) double counts.
+  On optimal width-3 circuits, Σ D − r = 1 or 2.
