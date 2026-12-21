@@ -780,3 +780,17 @@ Min over circuits of the best exact loss (max over j, c), from `lake exe tradeof
 - Per pair, the minima are top 6, interior 7, bottom 5 (width 3 and 4).
 - Astra-style re-encodings raise exact loss (19–25), so they are not a threat to the exact form.
 - The SAT attack on the exact form is the class-level adversary `adv2all.py 3 r 6` (every tie kills ≤ 6 classes). r = 17 and 18 gave no answer in 3600 s each (earlier round). The all-pairs local SAT runs were stopped as instructed.
+
+## `¬ TwoKeyPairSixFrom1`, formal (AstraFiveRefute.lean)
+`theorem SortVsCheck.CircTest.not_twoKeyPairSixFrom1 : ¬ TwoKeyPairSixFrom1`, with axioms `[propext, Classical.choice, Quot.sound]`.
+Build line: `Build completed successfully (5911 jobs).` Commit 4dda637.
+- Bridge for class loss (CircTestLoss.lean, general):
+  - `card_le_N_res` / `length_le_N_res`: if a list of gate indices has restricted tables on the tie cube that are non-trivial (`resNontriv`: not constant, not ± an input) and pairwise distinct up to complement (`pairOK`), then its length is ≤ `N ((SD (w+2) gs).image (precomp (embAt w j)))`.
+  - `N_SD_le : N (SD m gs) ≤ gs.length`.
+- Concrete part (kernel `decide`, literal tables `fiveT`, `fiveTD`):
+  - `five_red`, `five_redD` (reducedness gives WF);
+  - `five_T`, `five_TD` (evalC equals the literal);
+  - `five_reps`, `five_repsD`: for each j < 3, there are 219 representatives with all checks passing;
+  - `five_tabs`, `five_sorts`: the outputs are gates 0, 1, 220–223.
+- Proof: N S ≤ 224, and the restricted family (tie at 0 on S, or tie at 1 via dual through `SD_dual`) has N ≥ 219. So no tie drops 6.
+- The `TwoKeyPairSixFrom1` docstring (PairTie.lean) now cites the theorem.
