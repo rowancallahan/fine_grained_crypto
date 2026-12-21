@@ -249,7 +249,7 @@ Exact loss here is `CircTest.exactLoss`, the class count; every number is re-mea
 | 8 | 1 | 55 | +3 | 8, **5**, 7, 7, 7, 7, 7, 7 |
 | 8 | 6 | 60 | +8 | 8 × 6, **5**, 7 |
 
-(m = 5 and m = 7 follow the same pattern; all j were measured.)
+(Measured: every j at m = 3..6; j = 1, 3, 5 at m = 7; j = 1, 3, 6 at m = 8. All follow the same pattern.)
 
 - **Neighbours go up only above the masked pair:** the MSB-chain levels lose 8 instead of 7, and pairs below stay at 7.
 - **Cost per masked pair:** r/m = 7 + O(1)/m. Loss 5 at one chosen pair costs only +3 gates (j = 1), at every m. So a fixed-pair size-aware statement has essentially no slack at any length.
