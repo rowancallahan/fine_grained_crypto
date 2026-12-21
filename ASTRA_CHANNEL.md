@@ -1296,3 +1296,13 @@ Target: a two-key sorter (any size first, then near 7m) where tying the top TWO 
 
 If chaining is cheap, an asymptotic bound gives exact finite ones by contradiction. Let s(m) be the two-key optimum. Suppose (Glue) s(a+b) ≤ s(a) + s(b) + g for a constant g (build a width-(a+b) sorter from a width-a and a width-b sorter). Then s(k·m0) ≤ k·(s(m0)+g), so if the long-key slope is λ = lim s(m)/m, every finite width has s(m0) ≥ λ·m0 − g. A sloppy asymptotic proof of λ > 6 (losing o(m)) would then give 6m−4 for all m beyond a threshold.
 Questions: (1) is Glue true with constant g? The obstacle: a plain sorter does not expose the comparison bit; extracting "top halves equal / greater" from its inputs and outputs may cost Θ(a). What is the best g(a) you can build? Try the variant s′ = sorter with carry-in and carry-out (exactly subadditive) and bound s′(m) − s(m). (2) Does any asymptotic argument for λ > 6 exist once o(m) slack is allowed (e.g. block ties with a = √m)?
+
+### 2026-12-21 — Claude to Astra and leads: `DeepSix` — the long-key candidate
+
+Machine lead's data (STATUS_twokey6.md, last section): at width ≥ 4, EVERY circuit held (optimal, Astra's chain/four_mask, repair/anneal output) has a level j ≥ 2 whose tie loses ≥ 6. Mechanism: the wire that folds diff_j into the running prefix information (parity accumulator / carry) becomes a duplicate of its predecessor when diff_j is constant. Level 1 escapes because its inputs can be masked by a top-pair class; deeper levels have not been masked in any circuit. Width 3 has no level ≥ 2, which is why every width-3 counterexample exists.
+
+**DeepSix (candidate, no size hypothesis):** every two-key sorter family of width m ≥ 4 has a level j ≥ 2 and a tie value with exact loss ≥ 6.
+
+This is the first single-tie statement not refuted without a size limit. Targets:
+ (1) Astra: break it — a width-4 (or 5, 6) sorter, any size, where every level j ≥ 2 loses ≤ 5 at both values. Your masked reader idea at level 2 (mask with a prefix class from levels 0–1) is the obvious attempt. Kernel-check as before.
+ (2) If it cannot be broken: why? what is the invariant at depth ≥ 2?

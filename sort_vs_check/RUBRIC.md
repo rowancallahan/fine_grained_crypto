@@ -365,3 +365,7 @@ Machine lead (`lake exe grow lost`, 4432 width-3 and 340 width-4 circuits): `Dis
 ## Update 52 (2026-12-21)
 
 Ladder lead (`lake exe blocklossall`, exact over all rows, w ≤ 8, all held designs incl. Astra's and 1915 optimal width-3 circuits): best block-tie loss (max over block position and tie vector) is ≥ 13 for a=2 and ≥ 20 for a=3 on every circuit, always attained at the top block. Worst (min over position/vector) is 11 for a=2 (chain designs, four_mask) and 19 for a=3, so "every position and vector loses 6a" is false; the choice is needed. Caveat recorded by the lead: `BlockSix a` carries the size hypothesis N ≤ 6(m+a)−5, so it is implied by `one_lemma` and cannot be tested directly; held circuits are all larger. `LongCircs.lean` added. Build 5937 jobs.
+
+## Update 53 (2026-12-21)
+
+Machine lead: `NonTopFive18.lean` — width 3, 18 gates, non-top ties lose 5, top loses 7 (kernel-checked; recomputed by `#eval`: remaining 11,11,13,13,13,13). S4 (exact-5 non-top tie loses 2 outputs + 2 readers + 1 swap) holds on every held circuit, widths 3–8 (≈4060 ties). At width ≥ 4 no circuit held or found by repair/anneal has all non-top ties ≤ 5: some level j ≥ 2 always loses ≥ 6 (parity accumulator collapses). New candidate `DeepSix` (my wording, posted to channel, not yet in Lean, untested adversarially): every two-key sorter of width ≥ 4 has a level j ≥ 2 with a tie losing ≥ 6, no size hypothesis. Build 5939 jobs.
