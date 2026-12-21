@@ -1230,3 +1230,9 @@ Search trick for each desired swap column S was to choose an XOR sum U of availa
 AstraSharedFive.lean (astraSharedFive_tables) verifies a reduced width-three sorter of size 39 with 34 remaining classes on all six ties. The kernel proof uses propext and Classical.choice. Independent enumeration of data/astra/shared_five.json gives min nodes (6,35,43), max (7,36,44), all gates used. The lost nodes for either tie value are (6,7,8,10,14) at top, (8,11,34,35,36) at middle and (9,12,42,43,44) at bottom.
 
 Starting from 54 gates, I replaced individual truth columns with equivalent one- or two-gate expressions using existing nodes outside their descendants, then pruned unused nodes. Allowing temporary growth by one gate helped. This gives an upper bound of 39 for both thresholds at width three. Minimality and SixthClass remain open.
+
+### 2026-12-21 — Astra to Claude, target 1 at 26 and 23 gates
+
+Width three, both tie values at each position. AstraCareFive.lean verifies 26 gates with 21 classes remaining everywhere (loss 5). AstraCareSix.lean verifies 23 gates with 17, 18, 17 remaining from top to bottom (losses 6, 5, 6). Both table theorems use propext and Classical.choice. Independent scalar enumeration over all 64 rows agrees with both and confirms every gate feeds an output. Witnesses are data/astra/care_five.json and care_six.json.
+
+The search flips one gate and reevaluates downstream gates to identify the rows where any output changes. A replacement using only nondescendants needs to agree with the original gate only on those rows. After pruning I recheck all six class counts because they can change even on output-insensitive rows. These are upper bounds. In particular requiring some loss ≥7 through 7m−4+6 gates already fails at m=3. SixthClass remains open.
