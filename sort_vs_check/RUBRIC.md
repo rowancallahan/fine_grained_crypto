@@ -68,3 +68,159 @@ Common statement: a control computed once from all bit levels (a whole-key compa
 - 2026-12-20, two-key slope 6 from the top (machine lead, `data/core/STATUS_twokey6.md`): INCONCLUSIVE. The step is "tying the top pair of a two-key sorter removes >= 6 classes" (width >= 3; at width 2 only 5 is possible). Solver: holds on all 1774 optimal SORT(2,3) families sampled (6 in 1525, 7 in 249); adversarial search at 17-19 gates gave no answer. Proved so far: 4. Constant: slope 6 with proved seeds gives 6m − 4 or 6m − 3, one or two short of 6m − 2; needs a seed N(3) >= 16 (or N(4) >= 22). The (first-zero, second-zero) losses vary (5,1), (4,2), (3,3), ... so the proof must count both tops together.
 - 2026-12-20, formal target (machine lead, `SortVsCheck/TwoKeyTopSix.lean`, proved): `TwoKeyTopSix → TwoKeySeed16 → ∀ W ≥ 1, StrictSeparation 3 W` (`strictSeparation_three_of_twoKeyTopSix`). Both hypotheses open. Decomposition route (two-key lead, `SortVsCheck/TwoKeySix.lean`): restricting the low pair to (0,1) turns a sorter family into a sorter + comparison family, kill only 2; conditional `CombTopTie6 → SortFamBound 2 m (6m − 7)`, 5 short; no unconditional gain over 4m. The reduction has no slack: exactly 6m − 2 is needed.
 - 2026-12-20, long-key data (ladder lead, `data/core/STATUS_longkeys.md`): three-key sorters at w = 8..64 cost exactly 21 per middle level by every measure (gates, classes killed by tying a level from top or bottom); the checker exactly 8. Single compare-exchange level gadget is exactly 7 (6 UNSAT). No circuit with slope below 21 found (resynthesis 60 min each); new best 323 at (3,16), top-level saving only. Almost every gate spans several levels. Proved per-level kill is still 7; the data give no reason why 9.
+
+## The one lemma (2026-12-20, user direction)
+
+Pattern in everything that failed: each route proves "about 4 gates per bit level" for a job whose real cost is 6 to 8 per level, and the missing gates are always the ones that carry the comparison across levels and steer the swap. One statement now carries all of it for three keys:
+
+`SortVsCheck/TheLemma.lean:19` — `theorem twoKey_six (m) (hm : 4 ≤ m) : SortFamBound 2 m (6*m − 2) := by sorry` (OPEN, the single assumed lemma).
+From it, with no other hypothesis: `strictSeparation_three_all : 1 ≤ W → StrictSeparation 3 W` (axioms: standard + sorryAx).
+
+Pieces of the lemma: (P1) `TwoKeyTopSix` step, 4 proved, 6 needed; (P2) seed `TwoKeySeed16`. Not yet shown to follow from it: one-comparison 4w − 3, general n, growth with n.
+
+### Pieces of the one lemma (2026-12-20)
+
+`twoKey_six` is now proved from two smaller open theorems in `SortVsCheck/TheLemma.lean` (`piece_step` :26, `piece_seed` :30).
+
+| piece | statement | proved so far | attack | owner |
+|---|---|---|---|---|
+| S (step) | tying the top pair of a two-key sorter (width ≥ 4) removes ≥ 6 classes | 4: the two top outputs (AND, OR) and the first reader of each tied bit | S1: a fifth class (the gate that tells "tops differ" from "tops equal"); S2: a sixth (the swap control for the lower levels); count both tops together | machine lead |
+| S-test | is S false? | holds on 1774 optimal 3-bit families | cubed solver search for a circuit with kill ≤ 5 at 17–19 gates; cheaper long-key two-key circuits | three-key lead; ladder lead |
+| D (seed) | no two-key 3-bit sorter with ≤ 15 classes | 12 | solver UNSAT at 15, then a Lean certificate | three-key lead |
+| C (slack) | one more class in the three-key residual lemma (`twoTopZeroW_twoKey_add`: L + 2m → L + 2m + 1) | — | would lower the need to 6m − 3 and make D unnecessary (N(2) ≥ 9 plus S from width 3) | two-key lead (after its current task) |
+
+**Update, same day (two-key lead, `SortVsCheck/FromTheLemma.lean`, `data/core/STATUS_onelemma.md`).** The lemma can be lowered by 2: `∀ m ≥ 4, SortFamBound 2 m (6m − 4)` already separates three keys (one key step adds 2w: 8w − 4 > 8w − 5; `strictSeparation_three_of_sixMinusFour`, standard axioms). So the seed drops from 16 to **14**: `TheLemma.lean` now has `piece_seed14 : SortFamBound 2 3 14` and `strictSeparation_three_all` rests on `piece_step` + `piece_seed14` only. Proved towards the seed: N(2) ≥ 8 and 4 per step, i.e. 12. The seed follows from the step taken once more at width 3 → 2 (kill ≥ 6, seen on all 1774 optimal families), or from a finite fact (no 13-class two-key 3-bit family).
+From `twoKey_six` alone: nothing for one comparison (gives only 2m + 2), and for n ≥ 4 keys nothing (key step adds 2w per key, checker needs 4w − 2). Proposed companion `KeyStepFour` (adding a key costs ≥ 4w − 2): with it, separation for all n ≥ 3, w ≥ 3 is proved (`strictSeparation_open_of_keyStepFour`). Constant-ratio and n log n statements are not derivable from any linear lemma.
+
+**Update 2 (two-key lead, `SortVsCheck/SeedFree.lean`, proved, standard axioms).** No seed is needed: `strictSeparation_three_of_from1 : TwoKeyTopSixFrom1 → ∀ W ≥ 1, StrictSeparation 3 W`, where `TwoKeyTopSixFrom1` is the top-six step for every two-key width ≥ 3 (so it also runs from width 3 to width 2), starting from the proved `SortFamBound 2 2 8`. The single lemma is therefore: **tying the top bit pair of any two-key sorter of width ≥ 3 removes at least 6 gate classes** (4 proved). Evidence: all 1774 optimal 3-bit families; non-optimal circuits untested (solver search running). Lean clean-up to exactly one sorry (`one_lemma`) is with the two-key lead.
+Pieces now: S1 fifth class, S2 sixth class (machine lead); width 3 → 2 case by hand (two-key lead); counterexample search (three-key lead); cheaper long-key two-key circuits (ladder lead).
+
+**Update 3 (machine lead, `SortVsCheck/TwoKeyTopPieces.lean`, `data/core/STATUS_twokey6.md`).** Step split in Lean. K = the first non-symmetric gate plus every class that is a function of the two top bits alone (|K| ≥ 3 proved). Proved: the tie kills ≥ |K| + 1, and ≥ |K| + 2 when the family is unmasked at the other top bit. So six is proved for |K| ≥ 5 and for |K| = 4 unmasked; five for |K| ≥ 4 and |K| = 3 unmasked. Open residual (`TwoKeySixResidualOpen`): |K| = 3, or |K| = 4 masked. Data: optimal circuits always have |K| = 3 or 4, so the proved cases never occur there; in 74% of optimal families at least 3 of the kills are MERGES of two distinct classes that do not read the top bits alone. **First case that resists: nothing in the current calculus forces two distinct non-top classes to merge under the tie.** This is the same thing as before in its smallest form: the gates that carry the comparison to the lower levels.
+
+**The atom (2026-12-20, user direction: isolate the single hardest part).** Lean now has exactly one new sorry: `one_lemma : TwoKeyTopSixFrom1` (`SortVsCheck/TheLemma.lean:26`); `strictSeparation_three_all` rests on it alone. Inside it, the proved part is everything except `TwoKeySixResidualOpen` (thin top: |K| = 3, or |K| = 4 masked), and inside that the resisting core is the **forced merge**: under the top tie, two distinct gates that are not functions of the top bits alone must become equal.
+Tie-back to known hard things: the lemma asks for 6m − 4 gates on 2m input bits, i.e. **3 gates per input bit** for the two-key sorter. The best explicit lower bounds known for any function over the full binary basis are 3n − o(n) (Blum 1984) and about 3.01n to 3.1n (Find–Golovnev–Hirsch–Kulikov 2016; Li–Yang 2022), all by gate elimination with exactly this kind of merge / case analysis. So the atom sits at the known frontier of the gate-elimination method, not beyond it: the same technique that gives Blum's 3n should be the right tool, and nothing stronger than that is being asked.
+
+**Update 4 (machine lead, `data/core/STATUS_twokey6.md`, "Forced merges").** On all 1662 optimal families where the tie removes exactly 6: every removed gate is either dead (constant or a copy of an input bit after the tie) or **absorbing** (after the tie it equals one of its own two inputs). So the atom in its simplest form: *after tying the top pair, at least 6 gates become degenerate* (constant, or equal to one of their inputs up to negation). This is literally the counting unit of classical gate elimination (Blum, Demenkov–Kulikov). The split between "dead" and "absorbing" is not stable (2+0+4, 2+3+1, 4+0+2, ...); only the sum is. The suggested sub-claim "≥ 2 absorbing gates when |K| = 3" is false on data (29 families have 1).
+
+**Update 5 (machine lead `SortVsCheck/TwoKeyDegenerate.lean`; two-key lead `SortVsCheck/PairTie.lean`, `data/core/STATUS_atom.md`).**
+- Atom, current smallest form: under the tie, gates that read a tied bit directly are degenerate (proved; r = 3, 4 or 5 of them on data); the rest of the six must be a **cascade of 6 − r further degenerate gates that do not read a tied bit**. Degenerate count is exactly 6 in all 1915 optimal families. Hardest pattern: r = 3 (615 families), needing a cascade of 3.
+- Why the Demenkov–Kulikov 3n argument does not close it: there a gate fed by both substituted variables becomes CONSTANT, so its successors die for free. In the sorter the gates fed by both top bits that every circuit must have are the outputs AND/OR, which become a LITERAL under the tie, so their successors need not die. The substitution that would make them constant (b_top := not a_top) destroys the sorter, so it cannot drive the induction.
+- Weaker lemma: tie ANY bit pair, chosen per circuit (`TwoKeyPairSixFrom1`; three-key separation proved from it). Gate elimination's freedom to choose the variable from the circuit is now available.
+
+**Update 6.** `one_lemma` is now the any-pair statement `TwoKeyPairSixFrom1` (`TheLemma.lean:26`, the only new sorry; `strictSeparation_three_all` checked: standard axioms + sorryAx). Pair-choice analysis (two-key lead, `STATUS_atom.md`, by hand): choosing the pair of the topologically first gate gives about 4 guaranteed kills when that gate reads one pair (A1) or is AND-type across two pairs (A2). **First failing step: the first gate is an XOR of bits from two DIFFERENT pairs (A3).** Fixing one bit turns it into a copy of the other, so its successors need not die; the Demenkov–Kulikov fix (substitute y := x ⊕ c) would tie bits of different pairs, which does not leave a sorter. Same obstruction as in the three-key crux (XOR masks across levels). Remaining two kills in A1/A2 are again the comparison-select merge.
+
+**Feebly one-way literature (agent, `data/core/FEEBLY.md`).** Their lower-bound tools (Lamagna–Savage output counting; "two gates per variable unless it is an output"; block additivity) are 2-per-input methods; applied to the two-key sorter they give 2m, with ceilings 4m to 4m + 1, already proved. They contain no step where a constant gate kills its successors. Sort vs check is not the compute-vs-invert shape (their gaps come from many outputs each depending on all inputs; the sorter's dependency pattern is triangular). "Does something already do what we want": no; largest proved general-model gap is a factor 2 (Hiltgen), trapdoor 25/22 to 7/5; bigger gaps only in the random-oracle model, against constant-depth adversaries, or under conjectures. Sources read vs abstract-only are listed in the file. One bookkeeping idea: wire count shows 6m − 4 is the same as "average fan-out 4 per input bit"; inputs supply 2, the missing part is fan-out excess of internal control wires.
+
+**Update 7 (machine lead, "Every level").** Width 3, 1915 optimal families, degenerate gates under the best tie: top 6 always, **middle 7 always**, bottom 5 or 6. The cascade is almost entirely successors of readers that became CONSTANT (AND-type readers); XOR-type readers only become copies and add nothing beyond themselves. `degen_of_const_parent`, `degen_of_pair_reader` proved. A general "cancelling an irrelevant variable costs k gates" lemma is FALSE (p = v⊕a, q = v⊕b, s = p⊕q). Choice rule "pair of the first gate" fails (5 in 29 families). Next atom to isolate: a statement about the TYPES of the gates reading the tied pair (AND-type vs XOR-type).
+
+**Update 8 (two-key lead, `data/core/STATUS_atom.md` "The XOR-reader case", by hand).** The atom, isolated one step further. Two cases for the tied pair j:
+- AND case (some reader is AND-type): choosing c at its controlling value makes it constant and its successor degenerate: about 5 guaranteed, the 6th open.
+- XOR case (every reader of a_j, b_j is XOR-type, none reads both): proved by hand kill ≥ |R| + 2 with |R| ≥ 2, i.e. only 4, and the readers alone cannot give more: the "masked pair" k = b_j ⊕ m, g = a_j ⊕ k carries all the pair's information through two gates. Kills 5 and 6 must come from cancelling the mask m before the other outputs.
+**Atom: "mask cancellation costs two"** — in a sorter where a pair enters only through masked XOR readers, at least two further classes merge under the tie. Same XOR-masking obstruction as the three-key crux (O2), now localised to one bit pair of a two-key sorter. Data: even so, the middle tie gives 7 in all optimal 3-bit families.
+Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lead.
+
+**Update 9 (machine lead, `SortVsCheck/TwoKeyReaderCount.lean`, "Reader types").** Independent confirmation of the atom from data. Three local moves are proved (a gate reading a tied bit; a gate reading a constant gate; a gate whose two inputs become equal), and `TwoKeyPairTieCount` (some pair has six such gates) implies three-key separation. On data: middle tie = readers + successors of constant gates = 7 in all 1915; top = 6 in 1781, and 5 + one "inputs merged" gate in 134. The only way below the simple count is the **doubly XOR-masked pair**: g6 = a ⊕ h, g7 = b ⊕ h, then g9 = AND(g6, g7) whose inputs merge under a = b. Single-bit readers are mostly XOR-type (so "some reader is AND-type" is false); the constants come from gates reading both bits. **Atom, both leads agree: in the XOR-masked case the two masked wires must meet in a common gate (a forced "inputs merge"), or another merge occurs.**
+
+### Update 10 — unconditional 3; masks-meet test
+- Proved (`TwoKeyTopThree.lean`, `top_three_degenerate`): in every derivation the top tie makes 3 gates degenerate (AND, OR, first non-symmetric gate). Target is 6.
+- "Constant gate has a successor" is false without a minimality hypothesis (unused gates allowed). Not formalised.
+- Data, 134 width-3 families where readers + constant-successors give only 5: the sixth gate is always an AND-type gate whose two inputs merge under the tie. 89: the two masks directly; 33: two deeper wires; 12: one mask, one deeper wire.
+- AND(a0,b0) and OR(a0,b0) are always computed directly in optimal circuits.
+- Atom now: **masks-meet lemma** (stated, not proved): if all single-bit readers of the top pair are XOR masks, some AND-type gate has inputs that agree up to complement under the tie, one depending on a_top and one on b_top.
+
+### Update 11 — per-step atom refuted on a toy; amortised form
+- Machine lead: "first non-affine gate merges" fails (431 counterexamples). MasksMeet(c) is the same size as the remaining case, not smaller. Smaller dichotomy true on all 1915: (D1) affine-input AND gate not merging ⇒ count ≥ 6; (D2) none and count ≤ 5 ⇒ two non-affine wires merge. Neither proved.
+- Two-key lead: toy (a,b,z; readers b⊕z, a⊕b⊕z; outputs a∧b, a∨b, z) has N=4, kill=4. "Mask cancellation costs two" is false for the bare function: unmasking to a literal is free in class count. Sorter structure must be used.
+- Amortised potential Ψ = N − 2·(masked pairs). Needs: (P1) unmasked tie kills ≥ 6; (P2) ties do not create masked pairs unpaid; (P3) width-2 base N ≥ 8+2M. Fully masked pair then needs only kill ≥ 4, which is proved by hand.
+- My caveat: in all optimal width-3 data AND/OR are read directly, so M=0 there and the 134 hard families fall under P1. P1 still contains the hard part.
+
+### Update 12 — amortised potential withdrawn; atom restated as DegSix
+- Two-key lead retracted Ψ = N − 2M (sign error: masked pair would need kill ≥ 8, not 4). P1–P3 void.
+- Machine lead data: M = 0 in all 1915 width-3 and 73 width-2 circuits; no weight on partial masks gives a usable potential; ties can raise the XOR-reader count of other pairs.
+- Atom, syntactic form **DegSix**: every cone-minimal sorter circuit (width ≥ 3, distinct gate classes) has a pair j and value c such that ≥ 6 gates have, after the tie, a constant input or two equal/complementary inputs. With Lemma D (kill ≥ that count, by acyclic merges; not in Lean) this gives `one_lemma` for such circuits. Bridge from families to such circuits not formalised.
+- Seed adversary search timed out at r = 17, 18: no information.
+- Pattern: every attempt to charge per pair type fails; the count that works is purely "gates whose inputs collapse". Open: why a sorter forces six such gates.
+
+### Update 13 — DegSix tested
+- Holds on all 3769 circuits (solver/resynthesis data, not uniform, uncertified): min over circuits of best-(j,c) count is 7 on optimal width 3, 6 on 18-gate, 7 on 19-gate, 6 at width 2. No circuit has ≤ 5 at every (j,c).
+- Top pair alone fails off-optimum (5 in 4 circuits): the pair choice is necessary.
+- Lemma D is already in Lean (`degenerate_drop` + `LocalDegen`); DegSix = `TwoKeyPairTieCount`, already wired to three-key separation. Only gap: cone reduction (Lean statement quantifies over all derivations, stronger than needed).
+- No evidence of a non-local merge. Margin is thin (6 = bound) at width 2 and at 18 gates.
+
+### Update 14 — literature tie-back; sub-claim MaskedTopReader; top-six adversary
+- Literature (two-key lead, from memory, unverified): Blum 3n, Demenkov–Kulikov 3n−o(n), Find–Golovnev–Hirsch–Kulikov (3+1/86)n all hit "substituted variable feeds only XOR gates" and resolve it by a substitution that stays in the function class (other variable / affine / quadratic). **Sorters are not closed under affine substitutions; only same-pair ties are known to stay in class.** That is the precise gap.
+- Ways out: (a) enlarge the class to one closed under the needed substitutions; (b) sorter semantics.
+- Top pair: kill ≥ 3 + |R'| (R' = readers of the second top variable). Done if |R'| ≥ 3; 5 if a reader is AND-type (distinctness caveat); stuck at 4 when the single reader is XOR-type.
+- First unprovable sub-claim **MaskedTopReader**: single XOR reader r = t' ⊕ h ⇒ two further gates degenerate under the tie. Missing: two distinct "h meets h" gates rather than one shared.
+- Adversary for top-six (annealing + SAT neighbourhood search, m = 3, 4): ~5000 neighbourhoods UNSAT, 0 counterexamples; exact solves UNKNOWN. Heuristic evidence only.
+
+### Update 15 — shear class leaks; refined MaskedTopReader
+- Reduction: if any gate recomputes ±t' (unmasks to the literal), its consumers are degenerate (`degen_of_lit_input` counts functional readers); with two consumers the count is 6. So the stuck case is: single XOR reader r = t' ⊕ h AND no gate computes ±t'.
+- Shear class (way a) fails: after u := c the residual is the low sorter only on {h = c}; h need not have a short certificate (e.g. parity), so no bounded restriction recovers a sorter. Closure fails.
+- Two-branch count: every low output is forced to combine r with h-information (a "meeting"), but nothing forces the meeting gate to be locally degenerate; it may merge non-locally or not die.
+- Atom now: in the stuck case, two meetings are local (twin or constant input) or non-local merges. Unchecked on data whether the hypothesis even occurs in small sorters.
+- Recurring obstruction, third appearance: an arbitrary mask function h with no structure (three-key O2, masks-meet, shear closure).
+
+### Update 16 — Lean test harness; circuit layer; exactly-6 configurations
+- `CircTest.lean` (computable `degCount`, `maxDeg`, `isSorter`), `lake exe degsix`: agrees with Python on all 3769 circuits, all are sorters. Link `degCount` ↔ `LocalDegen` NOT proved (stated in file header).
+- `CircuitLayer.lean`: `lemmaD_local`, `DegSix := TwoKeyPairTieCount`, `degSix_imp_pairSix`, `strictSeparation_three_of_degSix`. Open Props `MaskedTopReader(Local)` are narrower than the prose claim (stated on S, not on U = S|t=0); follow-up needed.
+- Exactly-6 circuits (14 at width 2, 1 at width 3): six = readers (2–4) + successors of constant gates (2–4). No merged-input gate in any tight circuit; ≥ 2 constant-successors in every one.
+- SAT adversary (D ≤ 5 everywhere): no answer yet at width 2 (700 s) or width 3.
+- Build 5859 jobs; sorry lines unchanged.
+
+### Update 17 — stuck case tested in Lean (`lake exe masktest`)
+- Hypothesis (single XOR reader of t' in the restricted circuit, no gate recomputes ±t') occurs: 371/7660 cases at 17 gates, 212 at 18, 137 at 19 (width 3); 41/292 at width 2.
+- Width 3: refined claim (two more beyond 3+1, local or non-local) holds in all 720 cases. Purely local in 718; 2 exceptions (19 gates) use one non-local merge at the top tie.
+- Optimal circuits: always 5 constant-input + 1 twin-input.
+- Exe outputs are computations, not theorems (Nat-table ↔ `LocalDegen` bridge unproved).
+
+### Update 18 — shapes of the stuck case; Astra lemma
+- Optimal width-3 stuck cases (371): 4 shapes; always exactly one twin gate with r as an input (S1/S3 = masks meet, 232 cases). Off optimum ~20 shapes each; "twin at r" fails in 2/212 (18 gates), 12/137 (19 gates). No small shape classification for general circuits.
+- The 2 non-local exceptions are one 19-gate circuit: top (5,5), middle (8,8), bottom (5,5). Pair choice rescues it.
+- Astra: `twoKey_constant_three_add_one` (≥ 3m+1 classes depend on remaining top bit under a mask hypothesis); Astra says it does not give six losses under a tie.
+- Reading: local structure is clean only at the optimum. A proof for all circuits cannot go through shapes at one fixed pair; it needs the pair choice (when top is weak, another pair is strong) or a trade-off (weak tie ⇒ extra gates).
+
+### Update 19 — trade-off tables; candidate averaged statement
+- Width 3, 4413 circuits (17–20 gates, non-uniform): **D_top + D_mid + D_bot ≥ 18 = 6w on every circuit**; D_top ≤ 5 ⇒ D_mid ≥ 8; best D = 6 only once, at r = 18; at r = 17 best D ≥ 7.
+- Candidate **SumSix**: Σ_j max_c D_j(c) ≥ 6w. Implies DegSix by averaging. Untested at width 2 and ≥ 4.
+- Σ_j D_j = Σ over gates of (number of pairs whose tie collapses it): a double-counting target, no pair choice needed.
+- SAT adversary for D ≤ 5 everywhere: timed out at widths 2, 3. No conclusion.
+- Astra: `der_exact_loss` (AstraLoss.lean): exact class loss = gates trivial or merging non-locally.
+
+### Update 20 — SumSix double counting, first pass (hand analysis)
+- Per pair, any position: ≥ 2 readers forced (being formalised as `pairReaders_two`). Σ ≥ 2w.
+- Non-top pair not XOR-masked: ≥ 3 (pair-only gate + its consumer + second reader; or AND-type reader + consumer). Σ ≥ 3w − 1 if no pair is masked.
+- Gap to 6w: 3 per pair (4 per masked pair). Sources of the excess on data: cascades beyond the first, twins, and gates counted for several pairs (a gate reading literals of two pairs). The last is invisible per pair; next lemma to try is a lower bound on two-pair gates.
+- Machine lead: bridge step (a) proved (`CircTestBridge.lean`).
+
+### Update 21 — SumSix across widths; per-gate view; circularity warning
+- SumSix false at width 2 (optimal 9-gate sorters: 6+5 = 11 < 12). Holds for w ≥ 3 on all held circuits (4413 at width 3; repo circuits w = 3–8, excess 1 … 2w−3). Weak form Σ ≥ 6w−1 still gives some pair ≥ 6.
+- Repo circuits: interior pairs give 7 (8 in msb); the weak pairs are the two ends.
+- Per-gate: at width 3 almost every gate is counted for exactly one pair (94 of 32555 uncounted, never 3 times; Σ D − r = 1 or 2 on optimal circuits). So Σ_j D_j ≈ r.
+- **My warning**: Σ_j D_j ≈ gate count means SumSix ≈ "r ≥ 6w", i.e. the bound we want, restated. It is not an easier statement. What it does give: gates partition by the pair whose tie kills them; the claim becomes "each bit level owns ≥ 6 gates on average", ends weaker, interior 7.
+
+### Update 22 — two readers per pair proved; InteriorSix; case analysis started
+- Proved (`PairReaders.lean`): `pairReaders_two` — every pair, every derivation, two distinct reader gates; Σ_j ≥ 2w; `sumSix_imp_degSix`.
+- `InteriorSix.lean`: open Prop `InteriorSix` (fixed pair j = 1 loses ≥ 6); proved `strictSeparation_three_of_interiorSix`. No pair choice.
+- `TwoKeyCases.lean` (three-key lead): `first_nonsym_reads`, `caseA_three`, `caseA_succ`, `caseA1_four` — case A (direct AND/OR readers) gives 3, 4 with a successor. No STATUS text yet.
+- Astra: exact loss (incl. non-local) has best pair ≥ 7 on all 4417 width-3 records; SumSix confirmed false at w = 2, true on held w = 3–8.
+- Interior pair has three uses of the pair (select at j; tie case AND/OR; direction for lower bits). Open core **InteriorUses**: the three uses need pairwise distinct collapsing gates; masking could merge them.
+- Searches for top-pair D ≤ 5 at width 3: 0 of 58 in three runs (inconclusive).
+
+### Update 23 — local InteriorSix REFUTED (Astra)
+- `AstraInterior.lean`, `astraInterior_tables` (kernel-checked): a 36-gate width-3 sorter, distinct classes, whose middle pair has only 4 locally degenerate gates under either tie. Exact class loss there is 11 / 12 (non-local merges).
+- My check with the Lean defs, (local c=0, local c=1, exact c=0, exact c=1): top (12,12,14,14), middle (4,4,11,12), bottom (16,16,17,17).
+- Consequences: `InteriorSix` as stated (LocalDegen count at pair 1) is false, by Astra's hand transfer to `Der` (bridge not formal). `strictSeparation_three_of_interiorSix` is therefore vacuous. Changed statement to record in the final report. DegSix (some pair, local) still holds on this circuit via top/bottom. `one_lemma` (class loss) is untouched.
+- Lesson: local collapse at a FIXED pair is not forced; masking by parities of other levels hides a pair locally. Viable forms: exact loss at a fixed interior pair (≥ 6), or local with pair choice.
+- InteriorUses ("three uses need distinct locally collapsing gates") is false for the same reason.
+
+### Update 24 — exact-loss restatement; case analysis report
+- `InteriorSix` marked REFUTED in Lean; `InteriorSixExact` (class loss ≥ 6 at fixed pair 1) open, with `strictSeparation_three_of_interiorSixExact` proved. It is `TwoKeyPairSixFrom1` with j fixed.
+- Function-level accounting: loss = |D| − |new| (D = classes depending on the pair; new = images that are non-trivial and not already present). By hand: loss ≥ 3 at a non-top pair, ≥ 4 if no output at j is a reader. **No bound on |new|; no smaller piece isolated — the sub-claim has become the statement itself.**
+- Case analysis, top pair, local counts (`TwoKeyCases.lean`): case A 3; A1 4; A with distinct successors 5; case B only 1 local. **A-thin** (AND/OR are sinks, two single readers): true top value is 5 at width 2 (9 circuits), so a top-pair-only local proof cannot reach 6. Optimal repo circuits at width 2, 3 are case B.
+- Stopping-point note: local, fixed-pair, summed and amortised forms have each been either refuted or shown equivalent in strength to the target. Remaining live form: class loss ≥ 6 for some (or an interior) pair.
+
+### Update 25 — case I/II write-up; minimal-counterexample frame in Lean
+- Three-key lead: case I counts 3/4/5 in Lean, not closed (needs pair choice and cone-minimality); case II target stated as class loss (two beyond readers + outputs).
+- `MinCex.lean` (two-key lead, standard axioms per lead): in a minimal violation of 6m−4, every tie at every pair and both values loses between 2 and 5; top pair between 4 and 5 (`minCex_frame`). Open Prop `NoMinCex`; proved `sixMinusFour_of_noMinCex`, `strictSeparation_three_of_noMinCex`. Same strength as the one lemma's use, but gives all 2m constraints at once.
+- Not yet extracted: quadrant argument (00/11 nearly injective vs 01/10 collapsing); joint double count gives no contradiction by itself.

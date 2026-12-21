@@ -1,0 +1,174 @@
+# Two-key searches at width 3: TwoKeyTopSix adversary and the SORT(2,3) ≥ 16 seed
+
+All solver results here are uncertified (CaDiCaL 1.5.3 via pysat). A cube is UNSAT only if its solve finished; a 30 s timeout means unknown, and the cube is split.
+
+## Set-up (`twokey6/cube2.py`, `twokey6/verify2.py`)
+
+**Encoding**
+- `lib.synth` from `crazy/lib.py`: normal gates (f(0,0) = 0, 5 non-degenerate ops), outputs up to complement. This is the same as B2 circuit size.
+- The adversary constraint is `extra` from `adv2.py`, executed from that file unchanged. Both top ties (a_top = b_top = c, c ∈ {0,1}) must keep ≥ r − K distinct non-trivial classes.
+- In `adv` mode the gates are distinct and all used, so N = r, and SAT ⇔ both top-tie kills ≤ K.
+
+**Cubing**
+- Adaptive cubes on gate prefixes (pair, then op), the same loop as `toptie/adv_tie.py`.
+- Symmetry breaking: key swap (input i ↔ i⊕1). The first-gate cube is kept only if it is ≤ its swap image.
+  - This is sound: the spec (min, max) and both ties are invariant under the swap, and the swap keeps gate order.
+
+**Verification and tests**
+- `verify2.py` truth-table-checks a gate list (sorter outputs up to complement) and recomputes the kills with `tk.py`.
+- Width-2 runs reproduce the known values:
+  - seed r=8 UNSAT (48 s), r=9 SAT;
+  - adversary r=9, K=5 SAT (105 s), verified: top-tie kills [5, 5], 9 classes.
+
+## What a result would and would not prove
+
+**Adversary (r = 17, 18, 19; K = 5)**
+- SAT gives a two-key 3-bit sorter with both top ties killing ≤ 5.
+  - A minimal circuit's family is an SL family with N = r, so it would be a counterexample to "the top tie at width 3 kills ≥ 6".
+  - Note: Lean `TwoKeyTopSix` is stated for width w+2 ≥ 4. A width-3 SAT would not refute it as stated; it would refute the width-3 step only.
+- UNSAT at r means: no used-and-distinct circuit of exactly r gates has both kills ≤ 5.
+  - Removing an unused class never raises the kill. So any counterexample family reduces to a used/distinct circuit of some size r' ≥ 17.
+  - UNSAT at 17–19 therefore covers only r' ∈ {17, 18, 19}, not all families.
+
+**Seed (r = 15, padding allowed)**
+- `used=False, distinct=False`, so one r=15 run covers every circuit of ≤ 15 gates.
+- UNSAT would give B2 circuit size of SORT(2,3) ≥ 16 (uncertified).
+- **Transfer to `TwoKeySeed16 = SortFamBound 2 3 16`** (paper argument, not in Lean): take an SL family S with N(S) = N that contains the sorter wires.
+  - Take the first-inserted element of each non-trivial class.
+  - Its two inputs are atoms, trivial elements (atom or constant up to complement, free), or elements of earlier classes. Those are available up to complement, and a complement is absorbed into the op.
+  - This gives a B2 circuit with N gates computing every output up to complement, so N ≥ 16.
+- **It would not give a Lean proof.** The UNSAT is an uncertified solver claim (no DRAT check), and it cannot enter Lean without `native_decide`. The transfer lemma (SL family ⇒ circuit of N gates) is also not formalised.
+
+## Seed retarget (2026-12-20 ~22:45): `piece_seed14 = SortFamBound 2 3 14`
+- Proved already: 12, from `sort22_N8` (8) plus 4 for the step. So only family sizes 12 and 13 need excluding.
+- One run, seed r=13 with padding, covers every circuit of ≤ 13 gates. By the transfer argument above it therefore covers every SL family with N ≤ 13. UNSAT at r=13 ⇒ `SortFamBound 2 3 14` (uncertified + paper transfer).
+- **What a Lean certificate would need:**
+  - (a) The transfer lemma SL family → B2 circuit of N gates, or a family-level search directly over SL steps.
+  - (b) A kernel-checkable refutation of all ≤ 13-gate circuits on 64-row truth tables.
+    - `sort22_N8` did (b) on 16-row tables, using restriction rigidity plus an exhaustive gate-list search under `decide +kernel`.
+    - At 6 inputs, the unpruned space is far beyond kernel `decide`. A Lean proof would need the same structural pruning as `sort22_N8`:
+      - for N ≤ 13, the proved top-tie kill ≥ 4 leaves a residual width-2 sorter family with ≤ 9 classes, i.e. N ∈ {8, 9} by `sort22_N8`;
+      - then a kernel enumeration of those residual families (`Sort22c` did this for ≤ 4-class restrictions), plus a proof that no 13-class family lifts to them with kill 4 or 5.
+      - Not attempted; the list of 8- and 9-class SORT(2,2) families has not been enumerated; its size is unknown.
+    - Alternatively, a DRAT/LRAT proof checked by a verified checker in Lean (none in this repo).
+- **Mode `exact` replaces padding.** Every minimal circuit has distinct, non-trivial, all-used gates. A family with N ≤ 13 classes gives such a circuit with r' ≤ 13 gates, and r' ≥ 12 by the proved bound. So UNSAT for `exact` at r = 12 and at r = 13 together ⇒ `SortFamBound 2 3 14` (uncertified + paper transfer).
+  - Tested at width 2: r=8 UNSAT (57 s), r=9 SAT.
+- Equivalent route (step 3 → 2 kills ≥ 6, so N(3) ≥ 8 + 6): this is the adversary below. Adversary UNSAT at r = 12, 13 would also be needed for that route; the seed run already covers those sizes.
+
+## Runs
+
+### Session 1 (started 2026-12-20 ~22:40 UTC; 4 jobs in parallel, NW=1 each, TL=30 s, budget 6900 s)
+
+| job | log |
+|---|---|
+| adv r=17 K=5 | `twokey6/cube_logs/s1_adv_3_17_5.*` |
+| adv r=18 K=5 | `twokey6/cube_logs/s1_adv_3_18_5.*` |
+| adv r=19 K=5 | `twokey6/cube_logs/s1_adv_3_19_5.*` |
+| seed r=15 | stopped ~22:45 after retarget: 95 UNSAT cubes, 284 open; the traceback in `.out` is from the kill |
+| seed r=13, padded (~22:47–22:55) | replaced by `exact` (too slow: 1 UNSAT, 97 open) |
+| exact r=12 (from ~22:56) | `twokey6/cube_logs/s1_exact_3_12.*` |
+| exact r=13 (from ~22:56) | `twokey6/cube_logs/s1_exact_3_13.*` |
+
+Results: all stopped ~23:40 UTC on a coordinator retarget (SIGTERM; open lists written). **No SAT anywhere.** All INCOMPLETE.
+
+| job | UNSAT cubes | splits | open cubes | time |
+|---|---|---|---|---|
+| adv r=17 K=5 | 463 | 24 | 263 | 4302 s |
+| adv r=18 K=5 | 529 | 25 | 266 | 4302 s |
+| adv r=19 K=5 | 734 | 31 | 554 | 4302 s |
+| exact r=12 | 524 | 25 | 110 | 2923 s |
+| exact r=13 | 569 | 25 | 133 | 2923 s |
+
+Open lists: `twokey6/cube_logs/s1_*.jsonl.open.json`; resume with `RESUME=<file>`. Status: unknown (incomplete) for all.
+
+## Case analysis (2026-12-21; retarget to `TwoKeyPairTieCount` / DegSix)
+
+Solver searches stopped (section above). Target: some pair j and value c with ≥ 6 `LocalDegen` gates under a_j = b_j = c. This section treats the **top pair, c = 0**; c = 1 is the same on the dual family.
+
+Terms used below:
+- **Reader:** a gate with a literal ±a_top or ±b_top as a direct input. Readers are `LocalDegen`.
+- **Both-reader:** both inputs are top literals. It restricts to a constant, so each of its successors is `LocalDegen` too.
+- **i0:** the first gate not symmetric in (a_top, b_top).
+
+### Lean theorems (`SortVsCheck/TwoKeyCases.lean`; full `lake build`: "Build completed successfully (5857 jobs).")
+All four depend on axioms [propext, Classical.choice, Quot.sound].
+
+| case | hypotheses (case conditions, not conjectures) | proved count | theorem |
+|---|---|---|---|
+| every derivation | — | i0 is a reader, and all earlier gates are symmetric | `first_nonsym_reads` |
+| A | a∧b and a∨b (any two distinct symmetric both-readers) computed directly | **3** (AND, OR, i0) | `caseA_three` |
+| A1 | A, and i0 is itself a both-reader (a∧¬b or ¬a∧b) with a successor s | **4** | `caseA1_four` |
+| A + successors | A, AND has a successor sa, OR has a successor so; sa, so, i0 distinct | **5** | `caseA_succ` |
+| B | AND or OR is not a both-reader | **1** local (i0); the 3 of `top_three_degenerate` is `Degen`, not `LocalDegen` | — |
+
+Lemmas proved along the way:
+- `bothReader_const`: a both-reader restricts to a constant.
+- `Succ.lt`: a successor comes later.
+- `Succ.not_bothReader`: a both-reader reads no gate, so a successor is never AND or OR in case A.
+- `localDegen_of_succ_both`: a successor of a both-reader is `LocalDegen`.
+
+### Test calculations in Lean (`SortVsCheck/Tiny/DegCount.lean`)
+- Computable D_j(c) and a case classifier `topCase`, on `Nat` truth tables, with all checks by `decide +kernel`.
+- This is a test layer only; no proof imports it.
+
+| circuit | case | top D (c = 0, 1) | max_c D per pair | theorem |
+|---|---|---|---|---|
+| repo SORT(2,2), 9 gates | B (OR direct, AND not) | 6, 6 | [6, 5] | `sort22_case`, `sort22_table` |
+| repo SORT(2,3), 17 gates | B (neither direct; i0 = a∧¬b both-reader; AND = a⊕i0, OR = b⊕i0) | 6, 6 | [6, 7, 6] | `sort23_case`, `sort23_table` |
+| width-2 optimal with top max_c D ≤ 5 (9 of 25 enumerated, `twokey6/top5.py w2 25`) | **all 9: A-thin** | 5, 4 or 4, 5 (one has 5, 5) | [5, 7] | `w2_thin_case` (circuit 0) |
+
+### The case where only 5 is obtained: **A-thin**
+The conditions, all from `topCase`:
+- a∧b and a∨b are both-readers with **no successors**: they are sink outputs, so being constant cascades to nothing;
+- i0 is a single reader, not a both-reader;
+- the asymmetric information enters through exactly **two single readers**, one per top variable. In 8 of the 9 circuits one is XOR-type and one is AND-type; in the other, both are AND-type.
+
+The count at the better c is then:
+- AND and OR (2);
+- the two single readers (2);
+- the successor of the AND-type single reader at its controlling value (1).
+
+That is **5**, and in all 9 width-2 circuits it is exactly 5. At the other value of c, the AND-type reader becomes a copy, giving 4. Those circuits reach 7 at the bottom pair.
+
+So, for the top pair:
+- in A-thin, 5 is the true value at width 2, so a top-pair-only proof cannot give 6 there;
+- the proved count in A-thin is 3 (`caseA_three`);
+- the gap to 5 is the two single readers and the one successor. They are forced semantically: dependence on each variable, and a reader controlling at some c. None of this is formalised.
+
+### Width 3
+- Resynthesis around the repo circuit (3 runs × 1100 s, `top5.py w3 1 1100 s`) found 58 circuits of 18 gates; **none** has top max_c D ≤ 5. The machine lead found 3 in 1066 at 18 gates and 1 in 715 at 19 (`STATUS_twokey6.md`); those circuits are not available here, so they are not classified.
+- Both optimal repo circuits are in **case B**, so case A is not the typical case at the optimum.
+  - In case B the local count rests on i0 being a both-reader: AND and OR are then XOR-readers of i0, so they become readers (kind 1) and successors (kind 2) at once.
+  - That is not proved: case B has only `first_nonsym_reads`.
+
+### Next steps for a 6
+1. **Case B, i0 a both-reader.** Show that AND and OR are readers or successors of a constant gate. In both repo circuits they compute b⊕i0 and a⊕i0.
+2. **A-thin at width ≥ 3.** Either show that a 6th top-pair gate is forced, or, as the width-2 data suggests, move to another pair (bottom: 7 in all 9 A-thin circuits).
+3. **Forcing the two single readers in Lean.** Use a closure argument per variable: the functions not depending on b_top are closed under ops, so some gate reads b_top. This is the same pattern as `first_nonsym_reads`.
+
+### Reorganised as (I) / (II), after Astra's interior counterexample (2026-12-21)
+
+**Input from main.**
+- `AstraInterior.lean`: a 36-gate width-3 sorter whose middle pair has only **4** `LocalDegen` gates on either tie, while the exact class loss is 11.
+- Masking a pair's bits with parities of other levels hides the loss from any local count.
+- So a `LocalDegen` count at a *fixed* pair is refuted. My counts are still valid lower bounds on the loss, since `LocalDegen` ⇒ `Degen` ⇒ drop by `degenerate_drop`.
+
+**(I) Some reader of the tied pair is AND-type, or a both-reader, with a successor.** The count is readers plus successors of gates that became constant.
+- **Proved in Lean** (top pair; the lemmas are stated for any j except `first_nonsym_reads`, which is top-specific):
+  - every reader is local (`localDegen_of_reads`);
+  - every both-reader is constant, and its successors are local (`bothReader_const`, `localDegen_of_succ_both`);
+  - a successor is strictly later and never a both-reader (`Succ.lt`, `Succ.not_bothReader`);
+  - so the counts 3 / 4 / 5 hold in cases A / A1 / A-with-successors.
+- **Not yet in Lean:**
+  - (a) An AND-type *single* reader at its controlling value is constant, so its successors are local. This needs a `ctrl`-value lemma: the same proof as `bothReader_const` with one literal input and op(c, ·) constant.
+  - (b) Forcing enough readers and successors to reach 6. Each per-variable dependence argument (a closure like `first_nonsym_reads`) gives one reader per variable. Cone-minimality gives successors, but the Lean `Der` does not have it: it allows unused gates, which is the cone-reduction gap in RUBRIC update 13.
+- **(I) is not closed.** The width-2 A-thin data shows readers plus constant successors can be exactly 5 at the top pair. So (I) needs the pair choice, and its count has to be shown at a pair chosen from the circuit.
+
+**(II) Every single-bit reader of the pair is XOR-type, and there is no both-reader.** Under the tie each reader x ⊕ h becomes h|ρ ⊕ c, a merge rather than a constant, so there is no cascade.
+- **What is known**, in class-loss terms, by the hand Lemma 1 in STATUS_atom.md (not in Lean): N(S) − N(S|tie) ≥ |R| + 2 ≥ 4. Here R is the set of readers, and the +2 counts the two outputs at position j.
+- **Target for (II), stated as class loss, not `LocalDegen`.** For some pair j in case (II) and some c,
+  **N(S) − N(S|a_j = b_j = c) ≥ 6**,
+  i.e. at least **two classes beyond the readers and the two outputs** must vanish under the tie.
+  - Astra's circuit shows these can come from non-local merges: total loss 11 against 4 local gates.
+  - So the proof must count merged classes of the restricted family (`degenerate_drop` with `Degen`, or a direct N computation), not gates with collapsed inputs.
+- In prose this is the two-key lead's MaskedTopReader / "mask cancellation costs two": the masks h must be removed before the mask-free outputs at other positions, and the claim is that this forces two classes to merge.
