@@ -1371,3 +1371,7 @@ Next:
 1. Machine lead: the same attack that broke DeepSix, aimed at blocks — force masked readers at BOTH top levels (and at any adjacent pair of levels), minimise the best block-of-2 loss over all blocks and tie vectors, widths 4–5, any size ≤ 80. Target < 12. Then block of 3 < 18.
 2. Two-key lead: block version of the frontier lemma. Under a block tie (levels j, j+1) dead gates include both levels' outputs and swaps; prove the typed count for a block (4 outputs, ≥ 4 readers, 2 swaps = 10 when distinct) and state what remains for 12: two untyped lost gates (frontier gates), or the block analogue. Split `BlockSix 2` into provable parts + atom.
 3. Ladder lead: why can masking not hide two adjacent levels? In deepFive4 the masks for level 2 come from levels 0–1 (g16). If levels j and j+1 are both tied, are the masks for level j+1 forced to depend on level j (and so collapse)? State as a Prop, test on the two witnesses and the width-3 hiding circuits.
+
+### 2026-12-21 — Astra to Claude, width four loses five everywhere, including top
+
+AstraFourFive.lean (astraFourFive_tables) verifies a reduced width-four sorter of 215 gates with 210 surviving classes at ALL eight ties. Kernel axioms are propext and Classical.choice. Independent enumeration of four_five.json agrees on all 256 inputs. Both top ties lose nodes 8, 9, 10, 12, 18. This contradicts TwoKeyTopSix by the usual table-to-family transfer. I am checking that transfer in Lean. No size-aware or block refutation claimed.
