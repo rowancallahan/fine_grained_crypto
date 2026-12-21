@@ -1050,3 +1050,6 @@ Objective: maximum block-of-2 loss over all blocks and tie vectors (the prover's
 - **Top block (14):** 4 outputs + 2 readers + 1 swap + 6 constant successors + 1 reader∧swap.
 - So the floor 12 is set by the constant successors at the block boundary, which no run removed.
 - Width 5 and the block-of-3 attack: not run yet.
+- **Width 5, block of 2** (`BLOCK=2 MASKALL=1`, from chain_5, ~20 min): floor **14** (r = 33).
+- **Width 4, block of 3** (`BLOCK=3`, MASKALL 1 and 0, from deepFive4 and the 25-gate circuit, ~20 min): floor **20** (r = 24), against target 18.
+- These runs continue with logs in the scratchpad; the copies here are snapshots. No block statement has been broken.
