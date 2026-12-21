@@ -235,7 +235,7 @@ def colReplace (n w : Nat) (gs : Circ) (i : Nat) (two : Bool) : Array Circ := Id
   return out
 
 /-- shrink search: keep max tie loss ≤ K, allow r ≤ current + 1, minimise r -/
-def shrink (n w K steps seed0 : Nat) (gs0 : Circ) : IO Unit := do
+def shrink (n w K steps seed0 : Nat) (gs0 : Circ) (Ktop : Nat := K) : IO Unit := do
   let mut gs := gs0
   let mut best := gs0
   let mut seed := seed0
@@ -250,7 +250,7 @@ def shrink (n w K steps seed0 : Nat) (gs0 : Circ) : IO Unit := do
       for g in colReplace n w gs i true do
         if g.length ≤ r + 1 && isSorter n w g then
           let l := losses n w g
-          if l.foldl max 0 ≤ K then cands := cands.push g
+          if (l.drop 2).foldl max 0 ≤ K && (l.take 2).foldl max 0 ≤ Ktop then cands := cands.push g
     if cands.isEmpty then IO.println s!"step {st}: stuck at r={r}"; (← IO.getStdout).flush; break
     let rmin := cands.foldl (fun a g => min a g.length) 1000
     let pool := if rmin < r then cands.filter (·.length == rmin)
@@ -269,7 +269,8 @@ def shrink (n w K steps seed0 : Nat) (gs0 : Circ) : IO Unit := do
 def anneal (n w rmax iters seed0 lam : Nat) (gs0 : Circ) : IO Unit := do
   let mut gs := gs0
   let mut seed := seed0
-  let cost := fun (g : Circ) => let l := losses n w g; 10 * l.foldl max 0 + l.sum + lam * g.length
+  let cost := fun (g : Circ) => let l := losses n w g; let nt := l.drop 2
+    10 * nt.foldl max 0 + nt.sum + (l.take 2).foldl max 0 + lam * g.length
   let mut cur := cost gs
   let mut best : Array Nat := Array.replicate (rmax + 3) 1000
   for it in [0:iters] do
@@ -287,7 +288,7 @@ def anneal (n w rmax iters seed0 lam : Nat) (gs0 : Circ) : IO Unit := do
     let u : Float := ((seed >>> 11) % 1000000).toFloat / 1000000.0
     if c' ≤ cur || u < Float.exp ((cur.toFloat - c'.toFloat) / temp) then
       gs := g'; cur := c'
-      let m := (losses n w gs).foldl max 0
+      let m := ((losses n w gs).drop 2).foldl max 0
       if m < best[gs.length]! then
         best := best.set! gs.length m
         IO.println s!"it {it}: r={gs.length} loss={losses n w gs}"
@@ -295,7 +296,53 @@ def anneal (n w rmax iters seed0 lam : Nat) (gs0 : Circ) : IO Unit := do
   for r in [0:best.size] do
     if best[r]! < 1000 then IO.println s!"curve r={r} minMaxLoss={best[r]!}"
 
+/-- LostSets checks for one circuit: per value choice `c` (c₀ = false) returns
+(c, losses per level, FiveAt, Disj (i) violations, (ii) violations, |top ∩ L₁|, never-lost count, overlap detail) -/
+def lostReport (n w : Nat) (gs : Circ) : IO (List Bool) := do
+  let T := evalC n gs
+  let m := w
+  let mut flags : List Bool := []
+  for code in [0:2 ^ (m - 1)] do
+    let c : List Bool := false :: (List.range (m - 1)).map fun j => (code >>> j) % 2 == 1
+    let L := (List.range m).map fun j => (lostList n w T gs j c[j]!)
+    let S := L.map fun l => l.map (·.1)
+    let five := (List.range m).all fun j => j == 0 || S[j]!.length ≥ 5
+    let mut d1 : List String := []
+    for j in [1:m] do
+      for j' in [j + 1:m] do
+        let o := S[j]!.filter (S[j']!.contains ·)
+        if !o.isEmpty then
+          d1 := d1 ++ [s!"L{j}∩L{j'}={o.map fun g => (g, (L[j]!.lookup g).get!, (L[j']!.lookup g).get!)}"]
+    let mut d2 : List String := []
+    for j in [2:m] do
+      let o := S[0]!.filter (S[j]!.contains ·)
+      if !o.isEmpty then
+        d2 := d2 ++ [s!"L0∩L{j}={o.map fun g => (g, (L[0]!.lookup g).get!, (L[j]!.lookup g).get!)}"]
+    let o01 := S[0]!.filter (S[1]!.contains ·)
+    let never := (List.range gs.length).filter fun i => !S.any (·.contains (n + i))
+    let ok := d1.isEmpty && d2.isEmpty && o01.length ≤ 1
+    let survOk := never.length ≥ m - 2
+    flags := flags ++ [five && !ok, five && !survOk]
+    IO.println s!"  c={c.map fun b => if b then 1 else 0} loss={S.map (·.length)} five={five} disj={ok} L0∩L1={o01.map fun g => (g, (L[0]!.lookup g).get!, (L[1]!.lookup g).get!)} {d1} {d2} never={never.length} (m-2={m - 2})"
+  return flags
+
 public def main (args : List String) : IO Unit := do
+  if args[0]! == "lost" then
+    -- lost N W FILE...: LostSets checks (kinds: 0 out 1 rd 2 X 3 cs 4 eq 5 nl)
+    let n := args[1]!.toNat!; let w := args[2]!.toNat!
+    for path in args.drop 3 do
+      let j ← IO.ofExcept (Json.parse (← IO.FS.readFile path))
+      let cs ← IO.ofExcept (j.getObjValAs? (Array (Array (Array Nat))) "circuits")
+      for c in cs do
+        let gs : Circ := c.toList.map fun g => (g[0]!, g[1]!, g[2]!)
+        let F := full n
+        let T := evalC n gs
+        let N := ((T.toList.drop n).map (key F F)).eraseDups.filter (fun k =>
+          k != 0 && !((List.range n).any fun v => key F F T[v]! == k)) |>.length
+        IO.println s!"circuit {path} r={gs.length} N={N} 6m-5={6 * w - 5}"
+        let fl ← lostReport n w gs
+        IO.println s!"  summary disjFail={fl.zipIdx.any fun (b, i) => i % 2 == 0 && b} survFail={fl.zipIdx.any fun (b, i) => i % 2 == 1 && b}"
+    return
   if args[0]! == "anneal" then
     -- anneal N W RMAX ITERS SEED LAM FILE IDX
     let n := args[1]!.toNat!; let w := args[2]!.toNat!
@@ -310,7 +357,7 @@ public def main (args : List String) : IO Unit := do
     let j ← IO.ofExcept (Json.parse (← IO.FS.readFile args[6]!))
     let cs ← IO.ofExcept (j.getObjValAs? (Array (Array (Array Nat))) "circuits")
     let gs : Circ := (cs[args[7]!.toNat!]!).toList.map fun g => (g[0]!, g[1]!, g[2]!)
-    shrink n w args[3]!.toNat! args[4]!.toNat! args[5]!.toNat! gs
+    shrink n w args[3]!.toNat! args[4]!.toNat! args[5]!.toNat! gs (if args.length > 8 then args[8]!.toNat! else args[3]!.toNat!)
     return
   let n := args[0]!.toNat!
   let w := args[1]!.toNat!
