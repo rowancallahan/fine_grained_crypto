@@ -415,3 +415,17 @@ The "pairwise distinct" part is where masking could merge uses into one gate. It
   - A function-level argument would need a lower bound on the internal pair-dependent classes that *any* SL family must contain, minus the new classes the tie can create. The new classes are at most the residual's lower outputs not already in S, plus internal images.
   - I do not have such a bound. In particular, nothing so far limits |new|. A circuit could make the residual-sorter outputs "new" and thereby keep the loss small.
   - So the next precise sub-claim is: **at an interior pair, |new| ≤ |D| − 6**, equivalently exact loss ≥ 6. This is the open statement itself. No smaller function-level piece has been isolated yet.
+
+## Minimal-counterexample frame (2026-12-21, lead)
+
+`SortVsCheck/MinCex.lean` is root-imported. Every theorem depends only on [propext, Classical.choice, Quot.sound]. Full `lake build` → "Build completed successfully" (see the commit); sorry warnings unchanged.
+- **`Cex w S`:** S is an SL sorter family of width w+2 with N S ≤ 6(w+2) − 5, i.e. a violation of 6m − 4.
+- **`cex_loss_le_five`:** if width w+1 satisfies 6m − 4, which is minimality, then in a counterexample **every tie at every pair, for both values, loses ≤ 5**. Proof: the residual is a sorter family of width w+1 (`tie0_fam`, `tie1_fam`).
+- **`loss_ge_two`:** every pair, both values, loses ≥ 2, for any sorter family (`pairReaders_two` + Lemma D).
+- **`top_loss_ge_four`:** the top pair, both values, loses ≥ 4 (`step4` and `step4` on the dual).
+- **`minCex_frame`:** in a minimal counterexample every one of the 2·width losses lies in [2, 5], and the two top losses lie in [4, 5].
+- **`NoMinCex`** (open Prop): no minimal counterexample exists at any width ≥ 3. Proved: `sixMinusFour_of_noMinCex` (it gives 6m − 4 for all m ≥ 2) and `strictSeparation_three_of_noMinCex`. NoMinCex is equivalent in strength to the one lemma's use, but it hands the prover all 2m constraints at once, instead of asking for one good pair.
+
+**Next consequences to extract, not yet done:**
+- **(i) Quadrants.** For each class f depending on pair j, its four cofactors f00, f01, f10, f11. Both ties lose ≤ 5, so the cofactor maps on the 00 and 11 quadrants are injective on D away from ≤ 5 collisions each. On the 01 and 10 quadrants, with the higher bits tied, the lower outputs are literals. So a nearly injective cofactor map on 00 must coexist with a heavily collapsing one on 01. The question is whether one class can be "new" under 00, under 11, *and* collapse under 01 for every j. Formalising needs the 01 restriction (insert (0,1) at j) as a second embedding, which is a one-line variant of `embIns`.
+- **(ii) Joint double counting.** Σ_j (loss_j^0 + loss_j^1) ≤ 10m. The per-gate data (machine lead) say each gate is lost under about one pair's best tie, so Σ_j loss ≈ N ≈ 6m. That is not a contradiction by itself. A contradiction needs a per-gate lower bound on the number of ties under which a gate is lost. Per the data that number is mostly 1, sometimes 2, never 3 (width 3).

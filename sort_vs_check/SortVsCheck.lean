@@ -225,6 +225,7 @@ public import SortVsCheck.SeedFree
 public import SortVsCheck.PairTie
 public import SortVsCheck.CircuitLayer
 public import SortVsCheck.InteriorSix
+public import SortVsCheck.MinCex
 public import SortVsCheck.PairReaders
 public import SortVsCheck.TwoKeyTopPiecesFrom1
 public import SortVsCheck.Seed14
