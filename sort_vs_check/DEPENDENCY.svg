@@ -29,14 +29,15 @@
 <text x="302" y="459" font-size="12.5" fill="#333">sortFamBound_succ, and</text>
 <text x="302" y="476" font-size="12.5" fill="#333">FromTheLemma.lean:155</text>
 <text x="302" y="493" font-size="12.5" fill="#333">checker for 3 keys: at most 8w−5</text>
-<rect x="900" y="400" width="250" height="135" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<rect x="900" y="400" width="250" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
 <text x="912" y="420" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
-<text x="912" y="440" font-size="15" font-weight="bold" fill="#222">LONG-KEY BLOCK ROUTE</text>
-<text x="912" y="459" font-size="12.5" fill="#333">Tie 2 bits at once: lose ≥ 12.</text>
-<text x="912" y="476" font-size="12.5" fill="#333">Tie 3 bits at once: lose ≥ 18.</text>
-<text x="912" y="493" font-size="12.5" fill="#333">Both together give three keys</text>
-<text x="912" y="510" font-size="12.5" fill="#333">at every width (step proved in</text>
-<text x="912" y="527" font-size="12.5" fill="#333">BlockRoute.lean). No base case.</text>
+<text x="912" y="440" font-size="15" font-weight="bold" fill="#222">LONG-KEY ROUTE (DeepSix)</text>
+<text x="912" y="459" font-size="12.5" fill="#333">Width ≥ 4: some deep level (third</text>
+<text x="912" y="476" font-size="12.5" fill="#333">pair or lower) has a tie losing 6.</text>
+<text x="912" y="493" font-size="12.5" fill="#333">Plus ONE small base fact, e.g.</text>
+<text x="912" y="510" font-size="12.5" fill="#333">width 4 needs 20 gates.</text>
+<text x="912" y="527" font-size="12.5" fill="#333">Step proved: DeepSix.lean.</text>
+<text x="912" y="544" font-size="12.5" fill="#333">Not broken in any circuit held.</text>
 <rect x="580" y="400" width="300" height="100" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
 <text x="592" y="420" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
 <text x="592" y="440" font-size="15" font-weight="bold" fill="#222">THE ONE LEMMA</text>
@@ -114,6 +115,6 @@
 <line x1="140.0" y1="590" x2="610.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="390.0" y1="590" x2="670.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="660.0" y1="590" x2="745.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="856.0" y1="590" x2="820.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="839.0" y1="590" x2="820.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="30" y="970" font-size="13" font-weight="bold" fill="#444">Evidence that shapes the search (not part of the proof chain)</text>
 </svg>
