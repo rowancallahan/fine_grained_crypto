@@ -1014,3 +1014,7 @@ So both deep levels have exactly the S4 five, and the cost moves to the top (8) 
 - The proof is the same bridge as not_twoKeyPairSixFrom1, at w = 2: 23 representative classes at each deep tie for the circuit and its dual, wires for all 8 outputs checked on 256 rows.
 
 **Consequence for long keys.** At width 4 the "deep" levels can be made to lose only the S4 five, at the price of larger top/level-1 losses (8, 9). Any long-key argument has to charge those, i.e. work with a sum over levels or with block losses, not a single deep tie. The width-5 attack (DEEP=1 and DEEP=2 from chain_5) is running.
+- Blocks on deepFive4:
+  - 2-blocks: top block (levels 0–1) 17, block (1,2) 16, **deep block (2,3) 10–11 < 12**;
+  - 3-blocks: 23–24 ≥ 18.
+  - BlockSix 2/3 still hold here because they only need some block ≥ 6a. But a "deep block of two loses ≥ 12" statement would be false.
