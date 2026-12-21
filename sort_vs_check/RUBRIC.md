@@ -192,3 +192,9 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Non-top pair not XOR-masked: ≥ 3 (pair-only gate + its consumer + second reader; or AND-type reader + consumer). Σ ≥ 3w − 1 if no pair is masked.
 - Gap to 6w: 3 per pair (4 per masked pair). Sources of the excess on data: cascades beyond the first, twins, and gates counted for several pairs (a gate reading literals of two pairs). The last is invisible per pair; next lemma to try is a lower bound on two-pair gates.
 - Machine lead: bridge step (a) proved (`CircTestBridge.lean`).
+
+### Update 21 — SumSix across widths; per-gate view; circularity warning
+- SumSix false at width 2 (optimal 9-gate sorters: 6+5 = 11 < 12). Holds for w ≥ 3 on all held circuits (4413 at width 3; repo circuits w = 3–8, excess 1 … 2w−3). Weak form Σ ≥ 6w−1 still gives some pair ≥ 6.
+- Repo circuits: interior pairs give 7 (8 in msb); the weak pairs are the two ends.
+- Per-gate: at width 3 almost every gate is counted for exactly one pair (94 of 32555 uncounted, never 3 times; Σ D − r = 1 or 2 on optimal circuits). So Σ_j D_j ≈ r.
+- **My warning**: Σ_j D_j ≈ gate count means SumSix ≈ "r ≥ 6w", i.e. the bound we want, restated. It is not an easier statement. What it does give: gates partition by the pair whose tie kills them; the claim becomes "each bit level owns ≥ 6 gates on average", ends weaker, interior 7.
