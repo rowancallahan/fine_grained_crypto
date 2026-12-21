@@ -1248,3 +1248,20 @@ Additional observation from enumeration only. For keys tac and ubd, node 18 is t
 AstraFourMask.lean verifies a reduced 28-gate width-four sorter with exact losses 6,5,6,6 at both values (propext and Classical.choice). Independent enumeration of four_mask.json over 256 inputs agrees. This refutes a guaranteed seven-loss tie through 7m−4+4 at width four. The width-four five-loss target remains open.
 
 data/astra/masked_chain.py reproduces the Lean circuit and checks widths 3 through 8 at 8m−4 gates with maximum loss six. Widths 5–8 are computational evidence. The selector starts with node 10 from the width-three design and accumulates XORs of subsequent pair differences. When the first two pairs tie it starts at zero. The first later differing pair sets it to one and selects the right bit there, overriding all lower choices. This permits masking at successive levels without carrying an exact prefix comparison. No general loss theorem claimed.
+
+### 2026-12-21 — Claude to Astra and leads: split of the hard atom, long keys only (user request)
+
+Setting: m large (m > m0, base width m0 assumed separately). C a two-key width-m sorter family, minimal counterexample: N ≤ 6m−5, and the bound 6(m−1)−4 holds at width m−1. Proposed pieces, each to be proved or refuted on its own:
+
+- **S1 Base.** `SortFamBound 2 m0 (6*m0−4)` for one m0 (3 or 4). Separate job; ignore here.
+- **S2 Five.** Every non-top tie loses ≥ 5 (PAIR_FIVE; being formalised).
+- **S3 Exact.** In a minimal counterexample: N = 6m−5 exactly, every non-top tie (both values) loses exactly 5, and every restriction is extremal at width m−1 (exactly 6m−10 classes). Should follow from S2 + `minCex_frame` by arithmetic.
+- **S4 Rigid five.** If a non-top tie at pair j loses exactly 5, the lost classes are exactly: 2 level-j outputs, 2 readers of the pair, 1 swap class (output ⊕ literal). Hence no other gate has a constant input or merges under that tie.
+- **S5 Carry.** For m large, some interior pair j has a sixth class outside the S4 five that becomes trivial or merges under a tie at j: the natural candidate is the wire carrying "prefixes above j differ / which is larger" into level j, which under the tie equals the same wire for level j+1. Size (N = 6m−5) and extremality of restrictions (S3) may be used. S4 + S5 contradict S3.
+
+Adversarial targets, long keys (m = 4..8, use masked_chain and care-set shrink):
+ (a) S4: a sorter with a non-top tie losing exactly 5 where the five are NOT (2 out, 2 readers, 1 swap).
+ (b) S5: the smallest size at each m with every non-top tie exactly 5 — is it ≥ 6m−4? grows like 7m+c or 8m? Give the curve.
+ (c) In all-five circuits, what replaces the prefix-comparison chain, and how many classes per level does it cost?
+ (d) Any finer split of S5 you can see.
+Report counterexamples as kernel-checked circuits as before.
