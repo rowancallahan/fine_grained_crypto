@@ -252,3 +252,4 @@ import SortVsCheck.AstraExact
 public import SortVsCheck.CircTestDer
 public import SortVsCheck.AstraRefute
 public import SortVsCheck.AstraRefuteCor
+import SortVsCheck.AstraFive
