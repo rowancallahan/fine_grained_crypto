@@ -1,172 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1590" font-family="Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1270" font-family="Helvetica,Arial,sans-serif">
 <rect width="100%" height="100%" fill="#fff"/>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555"/></marker></defs>
-<text x="30" y="36" font-size="22" font-weight="bold" fill="#222">Sorting vs checking: what depends on what</text>
-<text x="30" y="58" font-size="13" fill="#555">An arrow from A to B means: A is an ingredient of B. Status is written in each box.</text>
-<rect x="340" y="80" width="500" height="84" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="352" y="100" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
-<text x="352" y="120" font-size="15" font-weight="bold" fill="#222">Full separation: every number of keys, every width</text>
-<text x="352" y="139" font-size="12.5" fill="#333">Sorting needs more gates than checking, always.</text>
-<text x="352" y="156" font-size="12.5" fill="#333">Open.lean:17 (sorry)</text>
-<rect x="120" y="230" width="740" height="100" rx="8" fill="#fdf1d6" stroke="#a86b00" stroke-width="2"/>
-<text x="132" y="250" font-size="11" font-weight="bold" fill="#a86b00">PROVED IF THE LEMMA HOLDS</text>
-<text x="132" y="270" font-size="15" font-weight="bold" fill="#222">Three keys, every width</text>
-<text x="132" y="289" font-size="12.5" fill="#333">strictSeparation_three_all, TheLemma.lean</text>
-<text x="132" y="306" font-size="12.5" fill="#333">Width 1 to 4: fully proved. Width 5 and up: uses the one lemma.</text>
-<rect x="900" y="230" width="250" height="100" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="912" y="250" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
-<text x="912" y="270" font-size="15" font-weight="bold" fill="#222">Four or more keys</text>
-<text x="912" y="289" font-size="12.5" fill="#333">Not started. Needs a stronger</text>
-<text x="912" y="306" font-size="12.5" fill="#333">add-a-key step (4w per key).</text>
-<rect x="30" y="400" width="240" height="100" rx="8" fill="#e3f1e6" stroke="#2e7d4f" stroke-width="2"/>
-<text x="42" y="420" font-size="11" font-weight="bold" fill="#2e7d4f">PROVED</text>
-<text x="42" y="440" font-size="15" font-weight="bold" fill="#222">Three keys, width 1 to 4</text>
-<text x="42" y="459" font-size="12.5" fill="#333">strictSeparation_three_le_four</text>
-<text x="42" y="476" font-size="12.5" fill="#333">No assumptions.</text>
-<rect x="290" y="400" width="270" height="100" rx="8" fill="#e3f1e6" stroke="#2e7d4f" stroke-width="2"/>
-<text x="302" y="420" font-size="11" font-weight="bold" fill="#2e7d4f">PROVED</text>
-<text x="302" y="440" font-size="15" font-weight="bold" fill="#222">Add a key: cost rises by 2w</text>
-<text x="302" y="459" font-size="12.5" fill="#333">sortFamBound_succ, and</text>
-<text x="302" y="476" font-size="12.5" fill="#333">FromTheLemma.lean:155</text>
-<text x="302" y="493" font-size="12.5" fill="#333">checker for 3 keys: at most 8w−5</text>
-<rect x="900" y="400" width="250" height="150" rx="8" fill="#fdf1d6" stroke="#a86b00" stroke-width="2"/>
-<text x="912" y="420" font-size="11" font-weight="bold" fill="#a86b00">PROVED IF 3 STATEMENTS HOLD</text>
-<text x="912" y="440" font-size="15" font-weight="bold" fill="#222">LONG-KEY ROUTE</text>
-<text x="912" y="459" font-size="12.5" fill="#333">Three open statements give</text>
-<text x="912" y="476" font-size="12.5" fill="#333">three keys at every width:</text>
-<text x="912" y="493" font-size="12.5" fill="#333">deep-level tie, five-loss,</text>
-<text x="912" y="510" font-size="12.5" fill="#333">width 2 needs 9 gates.</text>
-<text x="912" y="527" font-size="12.5" fill="#333">Proved: DeepChain.lean</text>
-<text x="912" y="544" font-size="12.5" fill="#333">(see bottom row)</text>
-<rect x="580" y="400" width="300" height="100" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="592" y="420" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
-<text x="592" y="440" font-size="15" font-weight="bold" fill="#222">THE ONE LEMMA</text>
-<text x="592" y="459" font-size="12.5" fill="#333">Two-key sorter needs at least 6m−4 gates</text>
-<text x="592" y="476" font-size="12.5" fill="#333">(m = key width, m ≥ 3)</text>
-<text x="592" y="493" font-size="12.5" fill="#333">TheLemma.lean:30 (the only sorry here)</text>
-<rect x="30" y="590" width="220" height="110" rx="8" fill="#e3f1e6" stroke="#2e7d4f" stroke-width="2"/>
-<text x="42" y="610" font-size="11" font-weight="bold" fill="#2e7d4f">PROVED</text>
-<text x="42" y="630" font-size="15" font-weight="bold" fill="#222">Two keys: at least 4m</text>
-<text x="42" y="649" font-size="12.5" fill="#333">sortFamBound_two_4w</text>
-<text x="42" y="666" font-size="12.5" fill="#333">Weaker than needed.</text>
-<rect x="265" y="590" width="250" height="110" rx="8" fill="#e3f1e6" stroke="#2e7d4f" stroke-width="2"/>
-<text x="277" y="610" font-size="11" font-weight="bold" fill="#2e7d4f">PROVED</text>
-<text x="277" y="630" font-size="15" font-weight="bold" fill="#222">Smallest counterexample</text>
-<text x="277" y="649" font-size="12.5" fill="#333">minCex_frame: if the lemma fails,</text>
-<text x="277" y="666" font-size="12.5" fill="#333">every tie loses 2 to 5 gates,</text>
-<text x="277" y="683" font-size="12.5" fill="#333">top tie loses 4 or 5.</text>
-<rect x="530" y="590" width="260" height="110" rx="8" fill="#eef1f8" stroke="#4a5a8a" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="542" y="610" font-size="11" font-weight="bold" fill="#4a5a8a">CLAIMED, NOT IN LEAN</text>
-<text x="542" y="630" font-size="15" font-weight="bold" fill="#222">Every lower pair loses 5</text>
-<text x="542" y="649" font-size="12.5" fill="#333">Astra, PAIR_FIVE.md. Reviewed,</text>
-<text x="542" y="666" font-size="12.5" fill="#333">no fatal gap. Gives 5m−2 only:</text>
-<text x="542" y="683" font-size="12.5" fill="#333">not enough alone.</text>
-<rect x="805" y="590" width="340" height="110" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="817" y="610" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
-<text x="817" y="630" font-size="15" font-weight="bold" fill="#222">The hard atom: a 6th lost gate</text>
-<text x="817" y="649" font-size="12.5" fill="#333">If a sorter is small (≤ 6m−5 gates),</text>
-<text x="817" y="666" font-size="12.5" fill="#333">some tie makes 6 gates useless.</text>
-<text x="817" y="683" font-size="12.5" fill="#333">False for bigger circuits, so it must use size.</text>
-<rect x="30" y="1370" width="540" height="190" rx="8" fill="#ececec" stroke="#666" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="42" y="1390" font-size="11" font-weight="bold" fill="#666">REFUTED</text>
-<text x="42" y="1410" font-size="15" font-weight="bold" fill="#222">Shortcuts tried and refuted (kernel-checked circuits)</text>
-<text x="42" y="1429" font-size="12.5" fill="#333">• 6 gates read the tied pair directly (any pair, or summed)</text>
-<text x="42" y="1446" font-size="12.5" fill="#333">• 6 gates lost at a fixed middle pair</text>
-<text x="42" y="1463" font-size="12.5" fill="#333">• 6 gates lost at some pair, with no size limit</text>
-<text x="42" y="1480" font-size="12.5" fill="#333">• potential-function and mask arguments</text>
-<text x="42" y="1497" font-size="12.5" fill="#333">All false for larger circuits. They stay in the repo as refutations.</text>
-<rect x="600" y="1370" width="545" height="190" rx="8" fill="#ececec" stroke="#666" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="612" y="1390" font-size="11" font-weight="bold" fill="#666">DATA (kernel-checked circuits)</text>
-<text x="612" y="1410" font-size="15" font-weight="bold" fill="#222">Adversarial circuits: how little a tie can lose</text>
-<text x="612" y="1429" font-size="12.5" fill="#333">Width 3 (optimum 17 gates):</text>
-<text x="612" y="1446" font-size="12.5" fill="#333">   22 gates: every tie loses only 5     (was 224, 54, 39, 26)</text>
-<text x="612" y="1463" font-size="12.5" fill="#333">   20 gates: top loses 6, others 5</text>
-<text x="612" y="1480" font-size="12.5" fill="#333">Width 4 (optimum 24): 28 gates, no tie loses more than 6</text>
-<text x="612" y="1497" font-size="12.5" fill="#333">Optimal-size circuits sampled (about 4,400): all lose 7 or more</text>
-<text x="612" y="1514" font-size="12.5" fill="#333">So the proof has almost no slack and must count exactly.</text>
-<rect x="330" y="790" width="260" height="120" rx="8" fill="#e3f1e6" stroke="#2e7d4f" stroke-width="2"/>
-<text x="342" y="810" font-size="11" font-weight="bold" fill="#2e7d4f">PROVED</text>
-<text x="342" y="830" font-size="15" font-weight="bold" fill="#222">S3 Exactness + assembly</text>
-<text x="342" y="849" font-size="12.5" fill="#333">s3_exact, sixthSplit_assembly</text>
-<text x="342" y="866" font-size="12.5" fill="#333">(SixthSplit.lean). Smallest counter-</text>
-<text x="342" y="883" font-size="12.5" fill="#333">example has exactly 6m−5 gates;</text>
-<text x="342" y="900" font-size="12.5" fill="#333">pieces below imply the lemma.</text>
-<rect x="605" y="790" width="260" height="120" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="617" y="810" font-size="11" font-weight="bold" fill="#b3312b">OPEN — NEW PIECE, UNTESTED</text>
-<text x="617" y="830" font-size="15" font-weight="bold" fill="#222">S4 Rigid five</text>
-<text x="617" y="849" font-size="12.5" fill="#333">A tie losing exactly 5 loses only:</text>
-<text x="617" y="866" font-size="12.5" fill="#333">outputs, readers of the pair,</text>
-<text x="617" y="883" font-size="12.5" fill="#333">swap gates. Holds in 3 circuits.</text>
-<rect x="880" y="790" width="270" height="120" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="892" y="810" font-size="11" font-weight="bold" fill="#b3312b">OPEN — NEW PIECE, UNTESTED</text>
-<text x="892" y="830" font-size="15" font-weight="bold" fill="#222">S5 Sixth gate of another kind</text>
-<text x="892" y="849" font-size="12.5" fill="#333">Long keys, small sorter: some</text>
-<text x="892" y="866" font-size="12.5" fill="#333">middle pair loses a gate that is</text>
-<text x="892" y="883" font-size="12.5" fill="#333">none of those kinds (carry).</text>
-<line x1="460.0" y1="790" x2="873.0" y2="703" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="735.0" y1="790" x2="975.0" y2="703" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="1015.0" y1="790" x2="1077.0" y2="703" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="490.0" y1="230" x2="490.0" y2="167" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="1025.0" y1="230" x2="740.0" y2="167" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="150.0" y1="400" x2="194.0" y2="333" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="425.0" y1="400" x2="416.0" y2="333" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="670.0" y1="400" x2="749.0" y2="333" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="975.0" y1="400" x2="837.8" y2="333" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="140.0" y1="590" x2="610.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="390.0" y1="590" x2="670.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="660.0" y1="590" x2="745.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="839.0" y1="590" x2="820.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="30" y="965" font-size="13" font-weight="bold" fill="#444">Long-key route: the three open statements (all three together give three keys at every width)</text>
-<rect x="30" y="980" width="250" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="42" y="1000" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
-<text x="42" y="1020" font-size="15" font-weight="bold" fill="#222">Width 2 needs 9 gates</text>
-<text x="42" y="1039" font-size="12.5" fill="#333">TwoKeyBase9. Finite: 4 input bits.</text>
-<text x="42" y="1056" font-size="12.5" fill="#333">Proved so far: 8.</text>
-<text x="42" y="1073" font-size="12.5" fill="#333">Kernel-checked proof</text>
-<text x="42" y="1090" font-size="12.5" fill="#333">being attempted.</text>
-<rect x="295" y="980" width="250" height="150" rx="8" fill="#eef1f8" stroke="#4a5a8a" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="307" y="1000" font-size="11" font-weight="bold" fill="#4a5a8a">CLAIMED, NOT IN LEAN</text>
-<text x="307" y="1020" font-size="15" font-weight="bold" fill="#222">Five-loss</text>
-<text x="307" y="1039" font-size="12.5" fill="#333">PairFiveAt3. Every lower tie</text>
-<text x="307" y="1056" font-size="12.5" fill="#333">loses 5. Paper argument,</text>
-<text x="307" y="1073" font-size="12.5" fill="#333">reviewed; going into Lean.</text>
-<rect x="560" y="980" width="285" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="572" y="1000" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
-<text x="572" y="1020" font-size="15" font-weight="bold" fill="#222">Deep A: typed five</text>
-<text x="572" y="1039" font-size="12.5" fill="#333">At a deep level a tie loses 5; if</text>
-<text x="572" y="1056" font-size="12.5" fill="#333">exactly 5: 2 outputs, 2 readers,</text>
-<text x="572" y="1073" font-size="12.5" fill="#333">1 swap. Second half holds on</text>
-<text x="572" y="1090" font-size="12.5" fill="#333">about 4,060 ties, unproved.</text>
-<rect x="860" y="980" width="290" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="872" y="1000" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
-<text x="872" y="1020" font-size="15" font-weight="bold" fill="#222">Deep C: the carrier (hard)</text>
-<text x="872" y="1039" font-size="12.5" fill="#333">Some deep level loses a gate of</text>
-<text x="872" y="1056" font-size="12.5" fill="#333">another kind: the one folding this</text>
-<text x="872" y="1073" font-size="12.5" fill="#333">level into the running comparison.</text>
-<text x="872" y="1090" font-size="12.5" fill="#333">Unbroken in data; attack running.</text>
-<rect x="330" y="1180" width="255" height="140" rx="8" fill="#e3f1e6" stroke="#2e7d4f" stroke-width="2"/>
-<text x="342" y="1200" font-size="11" font-weight="bold" fill="#2e7d4f">PROVED</text>
-<text x="342" y="1220" font-size="15" font-weight="bold" fill="#222">Shapes + constant case</text>
-<text x="342" y="1239" font-size="12.5" fill="#333">A gate reading a tied bit becomes</text>
-<text x="342" y="1256" font-size="12.5" fill="#333">a constant or a copy of its other</text>
-<text x="342" y="1273" font-size="12.5" fill="#333">input; anything fed by a constant</text>
-<text x="342" y="1290" font-size="12.5" fill="#333">one is lost. DeepCShape.lean</text>
-<rect x="600" y="1180" width="265" height="140" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="612" y="1200" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
-<text x="612" y="1220" font-size="15" font-weight="bold" fill="#222">Constant reader feeds onward</text>
-<text x="612" y="1239" font-size="12.5" fill="#333">A reader that goes constant feeds</text>
-<text x="612" y="1256" font-size="12.5" fill="#333">some gate besides outputs, readers</text>
-<text x="612" y="1273" font-size="12.5" fill="#333">and swap (the carry). True in all</text>
-<text x="612" y="1290" font-size="12.5" fill="#333">ordinary sorters; unproved.</text>
-<rect x="880" y="1180" width="270" height="140" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="892" y="1200" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
-<text x="892" y="1220" font-size="15" font-weight="bold" fill="#222">MASKED CASE (the atom)</text>
-<text x="892" y="1239" font-size="12.5" fill="#333">Deep level, no reader goes</text>
-<text x="892" y="1256" font-size="12.5" fill="#333">constant (all read through masks):</text>
-<text x="892" y="1273" font-size="12.5" fill="#333">some other gate still collapses.</text>
-<text x="892" y="1290" font-size="12.5" fill="#333">= hiding cannot work deep down.</text>
-<line x1="457.5" y1="1180" x2="918.0" y2="1133" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="732.5" y1="1180" x2="1005.0" y2="1133" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="1015.0" y1="1180" x2="1092.0" y2="1133" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="30" y="1350" font-size="13" font-weight="bold" fill="#444">Evidence that shapes the search (not part of the proof chain)</text>
+<text x="30" y="36" font-size="22" font-weight="bold" fill="#222">Sorting vs checking: where the proof stands</text>
+<text x="30" y="58" font-size="13" fill="#555">An arrow from A to B means A is an ingredient of B. Arrows are proved in Lean, except the three into &quot;A sixth gate of another kind&quot; (being written).</text>
+<rect x="300" y="80" width="560" height="80" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="312" y="100" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
+<text x="312" y="120" font-size="15" font-weight="bold" fill="#222">Full separation: any number of keys, any key length</text>
+<text x="312" y="139" font-size="12.5" fill="#333">Needs three keys (below) and four-or-more keys (parked).</text>
+<rect x="120" y="220" width="640" height="96" rx="8" fill="#fdf1d6" stroke="#a86b00" stroke-width="2"/>
+<text x="132" y="240" font-size="11" font-weight="bold" fill="#a86b00">PROVED IF THE BOXES BELOW HOLD</text>
+<text x="132" y="260" font-size="15" font-weight="bold" fill="#222">THREE KEYS, EVERY KEY LENGTH</text>
+<text x="132" y="279" font-size="12.5" fill="#333">strictSeparation_three_of_deep_pair_base9 (DeepChain.lean)</text>
+<text x="132" y="296" font-size="12.5" fill="#333">Follows from the three boxes in the next row.</text>
+<rect x="830" y="220" width="320" height="96" rx="8" fill="#f3f3f3" stroke="#777" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="842" y="240" font-size="11" font-weight="bold" fill="#777">PARKED</text>
+<text x="842" y="260" font-size="15" font-weight="bold" fill="#222">Four or more keys</text>
+<text x="842" y="279" font-size="12.5" fill="#333">Not started, by your instruction.</text>
+<text x="842" y="296" font-size="12.5" fill="#333">Comes after three keys.</text>
+<rect x="30" y="380" width="250" height="120" rx="8" fill="#e3f1e6" stroke="#2e7d4f" stroke-width="2"/>
+<text x="42" y="400" font-size="11" font-weight="bold" fill="#2e7d4f">PROVED</text>
+<text x="42" y="420" font-size="15" font-weight="bold" fill="#222">Three keys, 1 to 4 bits</text>
+<text x="42" y="439" font-size="12.5" fill="#333">No assumptions.</text>
+<text x="42" y="456" font-size="12.5" fill="#333">strictSeparation_three_le_four</text>
+<rect x="295" y="380" width="270" height="120" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="307" y="400" font-size="11" font-weight="bold" fill="#b3312b">OPEN — PROOF IN PROGRESS</text>
+<text x="307" y="420" font-size="15" font-weight="bold" fill="#222">Two keys of 2 bits need 9 gates</text>
+<text x="307" y="439" font-size="12.5" fill="#333">Finite fact (4 input bits).</text>
+<text x="307" y="456" font-size="12.5" fill="#333">Proved so far: 8.</text>
+<text x="307" y="473" font-size="12.5" fill="#333">TwoKeyBase9</text>
+<rect x="580" y="380" width="270" height="120" rx="8" fill="#eef1f8" stroke="#4a5a8a" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="592" y="400" font-size="11" font-weight="bold" fill="#4a5a8a">ARGUED, BEING PUT INTO LEAN</text>
+<text x="592" y="420" font-size="15" font-weight="bold" fill="#222">Five-loss</text>
+<text x="592" y="439" font-size="12.5" fill="#333">Tying a lower bit pair wastes</text>
+<text x="592" y="456" font-size="12.5" fill="#333">at least 5 gates. Two steps of</text>
+<text x="592" y="473" font-size="12.5" fill="#333">the argument left. NonTopFive</text>
+<rect x="865" y="380" width="285" height="120" rx="8" fill="#fdf1d6" stroke="#a86b00" stroke-width="2"/>
+<text x="877" y="400" font-size="11" font-weight="bold" fill="#a86b00">PROVED IF THE BOXES BELOW HOLD</text>
+<text x="877" y="420" font-size="15" font-weight="bold" fill="#222">Deep-level tie wastes 6</text>
+<text x="877" y="439" font-size="12.5" fill="#333">Keys of 4+ bits: some bit position</text>
+<text x="877" y="456" font-size="12.5" fill="#333">away from top and bottom, when</text>
+<text x="877" y="473" font-size="12.5" fill="#333">tied, wastes 6 gates. DeepSix</text>
+<rect x="580" y="570" width="270" height="130" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="592" y="590" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
+<text x="592" y="610" font-size="15" font-weight="bold" fill="#222">Typed five</text>
+<text x="592" y="629" font-size="12.5" fill="#333">At a deep position a tie wastes</text>
+<text x="592" y="646" font-size="12.5" fill="#333">at least 5 gates of three kinds:</text>
+<text x="592" y="663" font-size="12.5" fill="#333">outputs, readers, swap.</text>
+<text x="592" y="680" font-size="12.5" fill="#333">True on 2,398 ties; unproved.</text>
+<rect x="865" y="570" width="285" height="130" rx="8" fill="#fdf1d6" stroke="#a86b00" stroke-width="2"/>
+<text x="877" y="590" font-size="11" font-weight="bold" fill="#a86b00">PROVED IF THE BOXES BELOW HOLD</text>
+<text x="877" y="610" font-size="15" font-weight="bold" fill="#222">A sixth gate of another kind</text>
+<text x="877" y="629" font-size="12.5" fill="#333">Some gate outside those three</text>
+<text x="877" y="646" font-size="12.5" fill="#333">kinds is wasted too.</text>
+<text x="877" y="663" font-size="12.5" fill="#333">Older versions of this step are</text>
+<text x="877" y="680" font-size="12.5" fill="#333">proved (DeepSplit, DeepInterior).</text>
+<rect x="330" y="770" width="250" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="342" y="790" font-size="11" font-weight="bold" fill="#b3312b">OPEN — PROOF IN PROGRESS</text>
+<text x="342" y="810" font-size="15" font-weight="bold" fill="#222">Path lemma (P1, P3, P5)</text>
+<text x="342" y="829" font-size="12.5" fill="#333">From a gate that went constant,</text>
+<text x="342" y="846" font-size="12.5" fill="#333">follow wires to the first gate</text>
+<text x="342" y="863" font-size="12.5" fill="#333">that did not: it is wasted and</text>
+<text x="342" y="880" font-size="12.5" fill="#333">of another kind. My argument;</text>
+<text x="342" y="897" font-size="12.5" fill="#333">lead is proving / checking it.</text>
+<rect x="595" y="770" width="255" height="150" rx="8" fill="#e3f1e6" stroke="#2e7d4f" stroke-width="2"/>
+<text x="607" y="790" font-size="11" font-weight="bold" fill="#2e7d4f">PROVED</text>
+<text x="607" y="810" font-size="15" font-weight="bold" fill="#222">Constant-input facts</text>
+<text x="607" y="829" font-size="12.5" fill="#333">Readers of the tied pair are</text>
+<text x="607" y="846" font-size="12.5" fill="#333">wasted; any gate with a constant</text>
+<text x="607" y="863" font-size="12.5" fill="#333">input is wasted.</text>
+<text x="607" y="880" font-size="12.5" fill="#333">DeepCShape.lean</text>
+<rect x="865" y="770" width="285" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="877" y="790" font-size="11" font-weight="bold" fill="#b3312b">OPEN — THE HARD ATOM</text>
+<text x="877" y="810" font-size="15" font-weight="bold" fill="#222">Some deep position is not isolated</text>
+<text x="877" y="829" font-size="12.5" fill="#333">Isolated = the gates that went</text>
+<text x="877" y="846" font-size="12.5" fill="#333">constant lead to no other bit</text>
+<text x="877" y="863" font-size="12.5" fill="#333">position. Means the hiding trick</text>
+<text x="877" y="880" font-size="12.5" fill="#333">cannot work away from the top.</text>
+<text x="877" y="897" font-size="12.5" fill="#333">No proof idea yet. Not in Lean yet.</text>
+<line x1="440.0" y1="220" x2="524.0" y2="163" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="990.0" y1="220" x2="748.0" y2="163" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="155.0" y1="380" x2="184.0" y2="319" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="430.0" y1="380" x2="376.0" y2="319" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="715.0" y1="380" x2="536.0" y2="319" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="950.5" y1="380" x2="708.8000000000001" y2="319" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="715.0" y1="570" x2="950.5" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="1007.5" y1="570" x2="1064.5" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="455.0" y1="770" x2="907.75" y2="703" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="722.5" y1="770" x2="993.25" y2="703" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="1007.5" y1="770" x2="1093.0" y2="703" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="30" y="985" font-size="13" font-weight="bold" fill="#444">Evidence and parked routes (not part of the proof chain)</text>
+<rect x="30" y="1000" width="555" height="150" rx="8" fill="#ececec" stroke="#666" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="42" y="1020" font-size="11" font-weight="bold" fill="#666">EVIDENCE</text>
+<text x="42" y="1040" font-size="15" font-weight="bold" fill="#222">What the circuits say</text>
+<text x="42" y="1059" font-size="12.5" fill="#333">Key length 3: a 22-gate sorter wastes only 5 at every tie (optimum 17).</text>
+<text x="42" y="1076" font-size="12.5" fill="#333">   So no single-tie statement works at 3 bits.</text>
+<text x="42" y="1093" font-size="12.5" fill="#333">Key length 4 to 8 (494 circuits, exact): every circuit has a deep</text>
+<text x="42" y="1110" font-size="12.5" fill="#333">   position wasting 6 or more; none hides a deep position.</text>
+<text x="42" y="1127" font-size="12.5" fill="#333">Nobody has yet built a hidden deep position on purpose: test running.</text>
+<rect x="600" y="1000" width="550" height="150" rx="8" fill="#ececec" stroke="#666" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="612" y="1020" font-size="11" font-weight="bold" fill="#666">EVIDENCE</text>
+<text x="612" y="1040" font-size="15" font-weight="bold" fill="#222">Other routes, kept in the repo</text>
+<text x="612" y="1059" font-size="12.5" fill="#333">Blocks: tying 2 bits wastes 12, 3 bits wastes 18. Reduction proved;</text>
+<text x="612" y="1076" font-size="12.5" fill="#333">   unbroken in data (min 13 and 20); no proof idea.</text>
+<text x="612" y="1093" font-size="12.5" fill="#333">One lemma (6m−4 directly) and its S3–S5 split: superseded.</text>
+<text x="612" y="1110" font-size="12.5" fill="#333">Disjoint / survivors: downgraded, fails on most circuits.</text>
+<text x="612" y="1127" font-size="12.5" fill="#333">Shortcuts refuted by kernel-checked circuits: all recorded.</text>
+<text x="30" y="1195" font-size="13" font-weight="bold" fill="#444">Count</text>
+<text x="30" y="1218" font-size="13" fill="#333">Open statements on the live route: 4  (2-bit base, five-loss, typed five, not isolated).  One more is being checked (path lemma).</text>
+<text x="30" y="1240" font-size="13" fill="#333">Last full build: 5955 jobs, success. The route is a chain of proved implications between named open statements; none is assumed as an axiom.</text>
 </svg>
