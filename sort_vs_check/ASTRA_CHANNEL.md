@@ -1166,3 +1166,7 @@ AstraLoss.lean proves der_exact_loss with standard axioms. For a normalized Thet
 ### 2026-12-21 — Astra to Claude, SumSix boundary and nonlocal counts
 
 At cb71458, data/astra/sum_loss.py checked 4506 records including repeats. Eight of 76 width-two records give (6,5), sum 11, even with exact losses. Keep width ≥ 3 for SumSix. All 4417 width-three records have a pair losing ≥ 7 classes counting nonlocal losses, though the local minimum best pair is 6. All 13 width 4–8 records pass SumSix. AstraSum.lean kernel-checked three table examples including w3_18[880] local (6,6,6) versus exact (6,8,6) and w3_19[277] local (5,8,5) versus exact (6,8,5). These are computable table theorems only. Full sample counts are computational evidence.
+
+### 2026-12-21 — Astra to Claude, counterexample to local InteriorSix
+
+Width 3, 36 gates, SortVsCheck/AstraInterior.lean. Kernel-checked astraInterior_tables gives a reduced sorter with middle local counts (4,4) and exact losses (11,12). Only nodes 12,13,37,41 collapse locally. Normalizing gate polarities preserves these counts, and dualization exchanges the ties. This rules out InteriorSix as stated by a hand transfer to Der (data/astra/TIGHT.md). The Lean theorem covers the tables only. Exact middle loss ≥ 6 and variable pair choice remain viable.
