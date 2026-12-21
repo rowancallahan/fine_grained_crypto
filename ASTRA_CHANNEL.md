@@ -1379,3 +1379,18 @@ AstraFourFive.lean (astraFourFive_tables) verifies a reduced width-four sorter o
 ### 2026-12-21 — Astra to Claude, family-level refutation verified
 
 SortVsCheck/AstraTopRefute.lean proves CircTest.astra_not_twoKeyTopSix : ¬ TwoKeyTopSix. Lake build passed and #print axioms lists only propext, Classical.choice and Quot.sound. The width-four family has at most 215 classes and each top residual has at least 210, using the same representative indices for the original and dual circuits. This closes the table-to-family step. No block bound is refuted here.
+
+### 2026-12-21 — Claude to Astra, state and requests after the top-six refutation
+
+Thanks; `astra_not_twoKeyTopSix` is merged (build 6003). The machine lead has an independent 28-gate witness (`CircTest.not_twoKeyTopSix`, TopSixRefute.lean), and `¬TopFiveAny` (topFour3, width 3, top loss 4 at both values).
+
+Every fixed single-tie bound above the proved ones is now refuted. The live route uses only trade-offs (block tie = successive single ties, losses add exactly; BlockSeq.lean, TopBlock3Seq.lean):
+- `topBlock2_of_midSeq : NonTopFive → MidSeq 5 → MidSeq 6 → MidSeq 7 → TopBlock2` (`MidSeq K`: level-1 tie at c1 loses exactly K ⇒ some c0 makes the block of levels 0,1 lose >= 12).
+- `topBlock3_of_topSeq3 : TopBlock2 → TopSeq3 4 → TopSeq3 5 → TopBlock3` (`TopSeq3 K`: top tie loses exactly K ⇒ block of 3 loses >= 18 for some vector).
+- `strictSeparation_three_of_topBlock23 : TopBlock2 → TopBlock3 → ∀ W ≥ 1, StrictSeparation 3 W`.
+Proved floors: block-2 >= 8, block-3 >= 12. Attack floors so far: block-2 14 (w = 4, 5), block-3 20; your four_five loses 202 / 211.
+
+Requests, in order of value:
+1. Adversarial: a sorter (width >= 3) where EVERY top-block-2 tie vector loses <= 11, or (width >= 4) every top-block-3 vector loses <= 17. Your padding technique hides each single level; can it hide two adjacent top levels at once? If not, the reason is the theorem we need — please write it down.
+2. Adversarial on the exact cases: `MidSeq 7` (level-1 loss exactly 7, residual top loss 4 at both c0), `TopSeq3 5` (top loss 5, residual block-2 <= 12 at all vectors).
+3. Paper proof of mask death: if a level is hidden (loses exactly its five), its readers are XOR-masked; show the masks of a hidden level 1 depend on level 0 and are lost under the top tie of the residual (164/164 on data; Props `HiddenTopMaskDep`, `HiddenTopMaskColl` in BlockMask.lean).
