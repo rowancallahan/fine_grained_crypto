@@ -429,3 +429,38 @@ The "pairwise distinct" part is where masking could merge uses into one gate. It
 **Next consequences to extract, not yet done:**
 - **(i) Quadrants.** For each class f depending on pair j, its four cofactors f00, f01, f10, f11. Both ties lose ≤ 5, so the cofactor maps on the 00 and 11 quadrants are injective on D away from ≤ 5 collisions each. On the 01 and 10 quadrants, with the higher bits tied, the lower outputs are literals. So a nearly injective cofactor map on 00 must coexist with a heavily collapsing one on 01. The question is whether one class can be "new" under 00, under 11, *and* collapse under 01 for every j. Formalising needs the 01 restriction (insert (0,1) at j) as a second embedding, which is a one-line variant of `embIns`.
 - **(ii) Joint double counting.** Σ_j (loss_j^0 + loss_j^1) ≤ 10m. The per-gate data (machine lead) say each gate is lost under about one pair's best tie, so Σ_j loss ≈ N ≈ 6m. That is not a contradiction by itself. A contradiction needs a per-gate lower bound on the number of ties under which a gate is lost. Per the data that number is mostly 1, sometimes 2, never 3 (width 3).
+
+## All local counts refuted; trade-off accounting for MinCex (2026-12-21, lead)
+
+**Marked refuted** (kernel `decide` on tables; the transfer from `degCount` to `LocalDegen` over `Der` is by hand):
+- `SumSix` in PairReaders.lean and `DegSix` in CircuitLayer.lean, by `CircTest.astraAllPairs_tables`: a 74-gate width-3 sorter with local count 5 at every pair and both values, and exact losses 19–25.
+- `InteriorSix` was already marked.
+- Kept, and still valid: `pairReaders_two`, `localDegen_two`, `sum_LD_ge_two`, `lemmaD_local`, and every implication theorem.
+- **Intact open statements:** `one_lemma` (`TwoKeyPairSixFrom1`), `InteriorSixExact`, `NoMinCex`.
+- Full `lake build` → "Build completed successfully (5887 jobs)."
+
+**Exact-loss accounting at pair j.** Split S into I_j (classes independent of pair j) and D_j (classes depending on it). Then loss_j = |D_j| − |new_j|, where new_j is the set of images of D_j that are non-trivial and not in I_j.
+
+**Output part, exact:**
+- For i ≥ j, the outputs min_i and max_i depend on pairs 0..i exactly. If the pairs above i disagree, they decide the order; if all pairs 0..i tie, then a_i = b_i. So **outputs at position i lie in D_j iff j ≤ i**, and Σ_j |D_j ∩ outputs| = Σ_i 2(i+1) = m(m+1). Output dependence is quadratic in m, while N is linear.
+- Under the tie at j:
+  - the outputs at j become constant (lost: 2);
+  - the outputs at i > j become the residual sorter's outputs r_i, which are lost only if r_i ∈ I_j already (S computes r_i independently of pair j);
+  - the outputs at i < j are untouched.
+- So loss_j = 2 + #{i > j : r_i ∈ S} + (|Int_j| − |new images of Int_j|), where Int_j = D_j minus outputs.
+
+**What a minimal counterexample must look like (consequences of `minCex_frame`):**
+- For every j and both values: #{i > j : r_i ∈ S} + |Int_j| − |new internal images| ≤ 3.
+- For each j, the internal pair-dependent classes almost all map to *new* classes. The circuit's internal classes that depend on pair j are re-encoded injectively by the tie, apart from 3.
+- Astra's circuits do the opposite: many internal classes depend on several pairs and collapse together, giving loss 11–25. They pay for low *local* counts with large N.
+
+**Trade-off target:**
+> **Trade-off.** For a sorter family S of width m and a pair j, if the tie at j loses ≤ 5 classes, then S has at least c·(number of pairs below j) classes depending on pair j that map injectively to new classes. These classes, counted over all j with small loss, push N above 6m − 5.
+
+- The structural reason to expect it: tying pair j turns every lower output into a residual output. If S does not already contain those, the residual must build them from images of S's classes. Each lower output needs pair-j-dependent internal classes whose images are new.
+- The missing quantitative piece: a lower bound on |Int_j|, the internal classes depending on pair j, in terms of m − j, together with the fact that their images are distinct.
+- That is a statement about how many intermediate functions a sorter needs that depend on a given pair. It is not proved, and I have not isolated it further.
+
+**Quadrant route, status.**
+- The (0,1) restriction at pair j inserts different constants into the two keys. It needs a variant of `embIns` with two constants. Under it, with the higher pairs tied, the order is decided at j and every lower output becomes a literal.
+- Not formalised this round. The two-constant embedding and its sorter lemma (residual = "higher pairs decide, else route a below j") are the next Lean step.
