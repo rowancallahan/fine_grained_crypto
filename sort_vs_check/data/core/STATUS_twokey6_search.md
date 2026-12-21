@@ -256,3 +256,12 @@ Both sit exactly in the claim's first branch ("the earlier output reads x"). The
 - (v) The dual bridge, to get `PairFiveAt3`.
 
 Estimated several hundred lines; (iii) and (iv) are the bulk.
+
+### Formalisation of PAIR_FIVE: who does what (2026-12-21)
+- **Astra** (`SortVsCheck/AstraPrefix.lean`, on main): slice assignments `sample_sort` (j ≠ 0), `prefix_two` (two distinct prefix readers for every non-top output and masked output), `no_unary`, `der_essential`. These cover plan items (i), (ii) and part of (iii).
+- **This lead** (in progress, not yet committed):
+  - (iv) the budget case split;
+  - (v) the dual bridge;
+  - `nonTop_five` (width ≥ 2, any j ≠ 0);
+  - `PairFiveAt3`;
+  - `SortFamBound 2 m (5m − 2)` by bottom-tie induction from `sort22_N8`.
