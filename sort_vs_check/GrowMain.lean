@@ -239,6 +239,10 @@ def colReplace (n w : Nat) (gs : Circ) (i : Nat) (two : Bool) : Array Circ := Id
 
 /-- shrink search: keep max tie loss ≤ K, allow r ≤ current + 1, minimise r -/
 def shrink (n w K steps seed0 : Nat) (gs0 : Circ) (Ktop : Nat := K) : IO Unit := do
+  let kl : List Nat := (((← IO.getEnv "KLEVELS").getD "").splitOn ",").filterMap (·.toNat?)
+  let okL := fun (l : List Nat) => if kl.isEmpty then
+      (l.drop 2).foldl max 0 ≤ K && (l.take 2).foldl max 0 ≤ Ktop
+    else (List.range w).all fun j => max l[2 * j]! l[2 * j + 1]! ≤ kl.getD j 1000
   let mut gs := gs0
   let mut best := gs0
   let mut seed := seed0
@@ -253,7 +257,7 @@ def shrink (n w K steps seed0 : Nat) (gs0 : Circ) (Ktop : Nat := K) : IO Unit :=
       for g in colReplace n w gs i true do
         if g.length ≤ r + 1 && isSorter n w g then
           let l := losses n w g
-          if (l.drop 2).foldl max 0 ≤ K && (l.take 2).foldl max 0 ≤ Ktop then cands := cands.push g
+          if okL l then cands := cands.push g
     if cands.isEmpty then IO.println s!"step {st}: stuck at r={r}"; (← IO.getStdout).flush; break
     let rmin := cands.foldl (fun a g => min a g.length) 1000
     let pool := if rmin < r then cands.filter (·.length == rmin)
