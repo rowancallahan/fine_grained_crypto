@@ -244,3 +244,4 @@ public import SortVsCheck.CircTestBridge
 import SortVsCheck.AstraSum
 public import SortVsCheck.TwoKeyCases
 public import SortVsCheck.Tiny.DegCount
+import SortVsCheck.AstraInterior
