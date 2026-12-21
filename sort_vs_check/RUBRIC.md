@@ -259,3 +259,9 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Exact loss near the optimum (width 3 and 4, r − r_opt ≤ 3): every held circuit has a tie losing ≥ 7. Per-pair minima: top 6, interior 7, bottom 5.
 - Class-level SAT adversary at width 3 (every tie ≤ 6): no answer in 3600 s.
 - Merge conflicts (comments, root imports) resolved by hand; build 5897 jobs.
+
+### Update 31 — `one_lemma` CHANGED: TwoKeyPairSixFrom1 refuted (Astra); now the plain bound
+- `AstraFive.lean`, `astraFive_tables` (kernel-checked): 224-gate width-3 sorter, distinct classes, losing exactly 5 classes under every one of the six ties. My recomputation (local0, local1, exact0, exact1): top (5,5,5,5), middle (4,4,5,5), bottom (4,4,5,5). Transfer from tables to `N` by hand (bridge covers the local count only so far).
+- **Old** `one_lemma : TwoKeyPairSixFrom1` (some pair tie loses ≥ 6 classes, width ≥ 3). **New** `one_lemma (m) (hm : 3 ≤ m) : SortFamBound 2 m (6*m − 4)` (TheLemma.lean:30). **Why**: old statement refuted; it was only used to derive the new one, which is weaker and cannot be refuted by large circuits. Equivalent: `NoMinCex`.
+- `twoKey_six_minus_four`, `piece_seed14`, `strictSeparation_three_all` rederived; axioms of the last: standard + sorryAx. Build 5899 jobs, sorry lines: Statements 48/58/71, Open 17, TheLemma 30.
+- No per-tie statement survives without a size bound. Tie arguments are valid only inside `MinCex` (N ≤ 6m−5).
