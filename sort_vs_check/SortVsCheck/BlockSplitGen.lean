@@ -23,8 +23,8 @@ Block 3 (`blk3`, `TopBlock3.lean`), block 2 (`blk`, `TopBlock.lean`):
 * `Typed15Front3`, `Typed10Front2` (OPEN, and FALSE on held circuits: see STATUS): fixed splits;
   PROVED they imply the `SplitD` forms.
 
-Reduction to one level (PROVED): `topBlock3_of_topSix : TwoKeyTopSix → TopBlock2 → TopBlock3`
-(tie the top level, then the top block of the residual).
+Reduction to one level (PROVED, but its hypothesis `TwoKeyTopSix` is REFUTED by Astra's
+`astraFourFive_tables`): `topBlock3_of_topSix : TwoKeyTopSix → TopBlock2 → TopBlock3`.
 -/
 
 @[expose] public section
@@ -170,7 +170,10 @@ theorem N_tie_true (m : ℕ) (j : Fin (m + 1)) (S : Finset (BF (2 * (m + 1)))) :
     simp
   rw [this, N_dual]
 
-/-- `TwoKeyTopSix` (top level loses six at widths ≥ 4) plus `TopBlock2` give `TopBlock3`. -/
+/-- `TwoKeyTopSix` (top level loses six at widths ≥ 4) plus `TopBlock2` give `TopBlock3`.
+**Rests on a REFUTED hypothesis:** `TwoKeyTopSix` is false at table level (Astra,
+`astraFourFive_tables`: a width-4 sorter losing exactly five at all eight single ties). Kept as a
+correct implication; use `topBlock3_of_topSeq3` (TopBlock3Seq.lean) instead. -/
 theorem topBlock3_of_topSix (H6 : TwoKeyTopSix) (H2 : TopBlock2) : TopBlock3 := by
   intro w S hS hW
   have h6 : ∃ c0, N (S.image (precomp (embIns (w + 3) c0 0))) + 6 ≤ N S := by
@@ -189,7 +192,7 @@ theorem topBlock3_of_topSix (H6 : TwoKeyTopSix) (H2 : TopBlock2) : TopBlock3 := 
   rw [e] at h12
   omega
 
-/-- One step with `TwoKeyTopSix` (widths `≥ 4`). -/
+/-- One step with `TwoKeyTopSix` (widths `≥ 4`). **Hypothesis REFUTED** (`astraFourFive_tables`). -/
 theorem topSix_step (H : TwoKeyTopSix) {w : ℕ} (hw : 2 ≤ w)
     (hb : SortFamBound 2 (w + 1) (6 * (w + 1) - 4)) : SortFamBound 2 (w + 2) (6 * (w + 2) - 4) := by
   refine twoKeyN_iff.mpr fun S hS hW => ?_
@@ -202,8 +205,8 @@ theorem topSix_step (H : TwoKeyTopSix) {w : ℕ} (hw : 2 ≤ w)
     have := twoKeyN_iff.mp hb _ (tie1_fam 0 hS hW).1 (tie1_fam 0 hS hW).2
     omega
 
-/-- **Everything from one level plus a finite base:** `TwoKeyTopSix` and `BlockSix2At2` (width 4)
-give `6m − 4` for every `m ≥ 4`, hence three keys at every width. -/
+/-- `TwoKeyTopSix` and `BlockSix2At2` (width 4) give `6m − 4` for every `m ≥ 4`, hence three keys.
+**Rests on a REFUTED hypothesis** (`TwoKeyTopSix`, `astraFourFive_tables`); vacuous route. -/
 theorem sixMinusFour_of_topSix_block22 (H : TwoKeyTopSix) (hB : BlockSix2At2) :
     ∀ m, 4 ≤ m → SortFamBound 2 m (6 * m - 4) := by
   intro m hm

@@ -799,3 +799,53 @@ So **block 3 needs no new block atom**: `TopBlock2` plus one single-tie statemen
 - **Two-level two-key gadget g2l at 13 gates, `exact.synth`:** TIMEOUT at 14400 s (`data/longkeys/g2l_13_long.log`). No result: 13 is neither excluded nor found. Sizes 12 and 13 stay open, and the best known is 14.
 - **Same gadget, `gsat` encoder:** the process ended without writing anything (`gs_g2l_13_long.log` is empty). No result.
 - **Interior-pair SAT runs** (`adv_deg_pair.py 3 17|18 5 7200`, PAIRS=1): still running at about 220 CPU-min each, with empty logs. Nothing to report.
+
+## TopBlock3 trade-off after the TwoKeyTopSix refutation (2026-12-21)
+
+### Hypotheses refuted: old / new / why
+
+- **`TwoKeyTopSix`** is REFUTED at table level by Astra's `astraFourFive_tables` (AstraFourFive.lean): a width-4 sorter with 215 gates loses exactly 5 at all eight single ties. Affected theorems in BlockSplitGen.lean, now marked in their docstrings:
+  - `topBlock3_of_topSix`;
+  - `topSix_step`;
+  - `sixMinusFour_of_topSix_block22`;
+  - `strictSeparation_three_of_topSix_block22`.
+- **`TopFiveAny`** is REFUTED (`CircTest.not_topFiveAny`, topFour3: width 3, top loss 4 at both values). Affected theorem in TopBlock3Seq.lean: `topBlock3_of_topFive`, now marked.
+- **Old:** "pursue `TwoKeyTopSix + TopBlock2`" (previous section).
+- **New:** the live route is **`topBlock3_of_topSeq3 : TopBlock2 → TopSeq3 4 → TopSeq3 5 → TopBlock3`** (TopBlock3Seq.lean:70). It was already proved in the previous round, with no sorry and standard axioms.
+- **Why:** the single-level ≥ 6 at the top is false, so the exact cases K0 = 4 and K0 = 5 of the top tie must be handled by the trade-off.
+- The implications themselves remain correct; nothing was deleted.
+
+### The trade-off, as asked
+
+All of this is already proved in TopBlock3Seq.lean.
+- blk3 = the top tie, then `blk` on the residual (`blk3_image_top`, :31). It also equals `blk` on levels 0 and 1, then the top tie of the residual (`blk3_image_blk`, :36). Losses add exactly.
+- **Unconditional:** `blk3_loss_twelve` gives at least 12.
+- `TopSeq3 K`: if the top tie at c0 loses exactly K, the residual's block of 2 loses at least 18 − K for some vector.
+  - For K ≥ 6 this follows from `TopBlock2`, by `topSeq3_of_topBlock2`.
+  - The open cases are K = 4 and K = 5.
+
+### Exact margins (`lake exe seq3`; `data/longkeys/seq3.out`, `seq3_new.out`)
+
+| corpus | top-tie loss K0 at c0 = 0 | residual best block-2 B | K0 + B (target 18) |
+|---|---|---|---|
+| 491 held circuits, w = 4–8 | ≥ 6 everywhere (6 ×96, 7 ×203, …) | ≥ 12 | ≥ 18 everywhere (min best block-3 loss 20) |
+| `data/astra/four_five.json` (Astra, 215 gates, w = 4) | **5**: the TopSeq3 5 case occurs | 206 | 211 |
+| `data/longkeys/witness/topFour3_pad4.json` (topFour3 padded to w = 4, 38 gates) | 8 | 22 | 30 |
+
+**How the padding was built.**
+- The topFour3 gates are kept for levels 0–2.
+- A bottom level 3 is added, selected by s = [a-prefix is min] ∧ (prefix unequal ∨ a3 ≤ b3).
+- s is built from topFour3's outputs and the inputs.
+- It is asserted to be a sorter by the exe.
+- Its top tie loses 8, not 4: the padding's comparison gates die under the top tie. So topFour3's top loss of 4 does not carry over to this width-4 padding, and **no width-4 circuit with K0 = 4 is held.**
+
+**Single-tie losses (`interiorloss -all`).**
+- four_five: (5,5) at every level.
+- topFour3_pad4: (8,8), (11,11), (12,11), (7,7).
+
+**Summary.**
+- `TopSeq3 5` occurs on four_five, with a huge margin (206 against 13 needed).
+- `TopSeq3 4` has no instance at width ≥ 4.
+- Both are open atoms. Block 3 adds no block-level atom beyond `TopBlock2`.
+
+Full build after merging main and marking the refuted hypotheses: `lake build` → "Build completed successfully (5999 jobs)".
