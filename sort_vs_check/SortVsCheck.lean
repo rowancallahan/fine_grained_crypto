@@ -285,3 +285,5 @@ public import SortVsCheck.InteriorFiveSeed
 public import SortVsCheck.InteriorFiveBridge
 public import SortVsCheck.DeepSplit
 public import SortVsCheck.DeepLeak
+public import SortVsCheck.TopBlock3
+public import SortVsCheck.BlockMask

@@ -95,3 +95,6 @@ root = "IsolatedMain"
 [[lean_exe]]
 name = "adversary"
 root = "AdversaryMain"
+[[lean_exe]]
+name = "blockmask"
+root = "BlockMaskMain"

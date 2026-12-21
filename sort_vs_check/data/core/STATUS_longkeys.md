@@ -579,3 +579,79 @@ Each claim below has its status and data. The Lean file is `SortVsCheck/DeepLeak
 - The j levels above lose 8 instead of 7: the 5-gate MSB prefix step, against 4 for an LSB carry, adds one class per level above j, and that class is lost.
 - So isolating one deep level costs O(j), not O(m). The 8m − 4 chain isolates only level 1 (and the bottom).
 - No data bears on the cost of isolating every interior level, since stacking never occurs.
+
+## Blocks after DeepSix: masks under block ties (2026-12-21)
+
+### Lean
+
+- **`TopBlock2` and `blockSix2_of_topBlock2`** are already on main, from the two-key lead in `TopBlock.lean`.
+  - I had briefly overwritten that file when the merge brought it in. It is restored to main's version.
+  - My `sort2_embIns_same` in DeepLeak.lean is renamed `sort2_embIns_at` to avoid the clash.
+- **New, `SortVsCheck/TopBlock3.lean`:**
+  - `blk3`, the block substitution of levels 0–2, and `blk3_fam` (the residual is a width-(w+1) sorter family);
+  - **`TopBlock3` (OPEN, no size hypothesis):** some tie vector of the top three levels loses at least 18;
+  - PROVED `blockSix3_of_topBlock3 : TopBlock3 → BlockSix 3`;
+  - PROVED `strictSeparation_three_of_topBlock23 : TopBlock2 → TopBlock3 → ∀ W ≥ 1, StrictSeparation 3 W`.
+- `#print axioms` for both: `[propext, Classical.choice, Quot.sound]`.
+- **New, `SortVsCheck/BlockMask.lean`:** `HiddenTopMaskDep` and `HiddenTopMaskColl` (OPEN mechanism statements, below). No implication from them is proved.
+- Full build: "Build completed successfully (5967 jobs)".
+
+### Data: EXACT (`lake exe blockmask`, all 2^(2w) rows)
+
+**Inputs.** 5436 circuits of widths 3–8, with both refutations added as `data/longkeys/witness/{deepFive4,careFive22}.json`. Output in `data/longkeys/blockmask.out`.
+
+**Method.**
+- Every adjacent block (j, j+1) at all four tie vectors: 46208 block ties.
+- A level-L reader restricts under its own tie to ± its mask (the other input). So the reader is always lost and the mask carries the information.
+- Tested: for masks of live level-(j+1) readers that survive the single tie,
+  - (dep) does the mask depend on level j?
+  - (coll) is the mask lost under the block tie?
+
+**Where the masks of level 2 in deepFive4 come from.**
+- The level-2 readers are a2 ⊕ node16 and b2 ⊕ node16, where node16 = a0 ∧ ¬b0 depends on **level 0 only; it skips level 1**.
+- So under the block tie (1,2) the mask neither depends on level 1 nor collapses (`c9: mask c8 NODEP LIVE`).
+  - Block (1,2) still loses 16 (typed 10 + untyped 6), because level 1 alone loses 9.
+- The level-3 mask (c6) does not depend on level 2 either.
+  - **Block (2,3) loses only 10 or 11** (typed 10, untyped 0 or 1): two hidden adjacent levels whose losses simply add.
+  - So masking **can** hide two adjacent non-top levels. A form of BlockSix 2 for every block or for a non-top block is false. Only the top block survives.
+
+**careFive22, block of levels 0 and 1.**
+- Each single tie loses 5, so both top levels are hidden.
+- The block loses 18: typed 9 + untyped 9.
+- Both live level-1 masks (c2, c6) depend on level 0 and are lost under the block tie (`dep lostB`).
+
+**Totals over all data.**
+
+| hypothesis | top block (0,1) | non-top blocks |
+|---|---|---|
+| masks of a *hidden* level j+1 (single-tie loss exactly 5) depend on level j | 164/164 | fails 58/2524 |
+| those masks are lost under the block tie | 164/164 | fails 66/2524 |
+| block loss when both levels are hidden (5, 5) | min **18** | min **10** |
+| same two hypotheses without "hidden" | fail 1084 and 1352 of 3760 (LSB-carry designs, where the level-1 mask is the lower carry; level 1 then loses 7) | — |
+| superadditivity, block ≥ L_j + L_{j+1} | fails, including 242 top blocks at w = 4 | fails |
+| best top-block loss | min **13** at every width 3–8 | — |
+
+**The two-key lead's "10 typed + 2 untyped" form** of the top-block split is false on data, with typed counted as distinct block-level outputs, swaps and readers.
+- At the best top vector, (typed, untyped) is often (9, 4) (791 circuits), (8, 5) (279), (9, 5), or (8, 6). The untyped count makes up for it.
+- The minimum of typed + untyped over all observed pairs is 13. No split into a fixed typed count plus a fixed untyped count holds.
+
+### Mechanism and the simplest true statement
+
+**Why the top block is different.**
+- A mask for level j+1 can come from any level above j+1. For j+1 ≥ 2 it can skip level j (deepFive4 takes level 2's mask from level 0), and then a block tie at (j, j+1) leaves it alive.
+- For level 1 the only level above is level 0. On data, whenever level 1 is hidden, all its surviving masks depend on level 0 (`HiddenTopMaskDep`), and they all die under the block tie (`HiddenTopMaskColl`). So hiding level 1 costs classes that the block tie collects.
+- This is the precise version of "masks for level j+1 depend on level j and collapse". It holds for j = 0 only.
+
+**Simplest true statement implying BlockSix 2.** It is `TopBlock2` itself.
+- It holds on all data, with min 13.
+- Its pieces fail as fixed splits:
+  - typed + untyped with fixed parts fails;
+  - superadditivity fails;
+  - every-block forms fail (10).
+- It is needed only at widths m + 2 with m ∈ {2} ∪ [4, ∞), by `sixMinusFour_of_blockSix23`. `TopBlock3` is needed only from width 5 to 2.
+
+**A route to TopBlock2 through the mechanism.** Split on whether level 1 is hidden at the chosen c1:
+- **Not hidden:** level 1 loses ≥ 6 alone. The block then needs ≥ 6 more from level 0 after the level-1 tie.
+- **Hidden:** `HiddenTopMaskColl` supplies extra lost masks under the block tie.
+
+The counting that would combine these is not done.
