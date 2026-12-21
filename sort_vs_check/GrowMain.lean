@@ -45,13 +45,12 @@ def split (n : Nat) (gs : Circ) (i y : Nat) (side : Nat) : Option Circ :=
 
 def key (F M x : Nat) : Nat := min (x &&& M) ((F ^^^ x) &&& M)
 
-/-- lost gates `(node, kind)` at tie (j, c) -/
-def lostList (n w : Nat) (T : Array Nat) (gs : Circ) (j : Nat) (c : Bool) : List (Nat × Nat) := Id.run do
+/-- lost gates `(node, kind)` under the restriction to rows `M`, tied levels `lv` -/
+def lostListM (n w : Nat) (T : Array Nat) (gs : Circ) (lv : List Nat) (M : Nat) : List (Nat × Nat) := Id.run do
   let F := full n
-  let M := tieMask n j c
   let inK := (List.range n).map fun v => key F F T[v]!
   let inR := (List.range n).map fun v => key F M T[v]!
-  let outs := [sortOut n w 0 j, sortOut n w 1 j]
+  let outs := lv.flatMap fun j => [sortOut n w 0 j, sortOut n w 1 j]
   let mut seenF : List Nat := []
   let mut seenR : List Nat := []
   let mut cnt : List (Nat × Nat) := []
@@ -66,7 +65,7 @@ def lostList (n w : Nat) (T : Array Nat) (gs : Circ) (j : Nat) (c : Bool) : List
       seenR := kr :: seenR; continue
     let kind :=
       if outs.any (fun o => key F F o == kf) then 0
-      else if [a, b].any (fun u => u == 2 * j || u == 2 * j + 1) then
+      else if [a, b].any (fun u => lv.any fun j => u == 2 * j || u == 2 * j + 1) then
         (if outs.any (fun o => (List.range n).any fun v => key F F (o ^^^ t ^^^ T[v]!) == 0) then 6 else 1)
       else if outs.any (fun o => (List.range n).any fun v => key F F (o ^^^ t ^^^ T[v]!) == 0) then 2
       else if key F M T[a]! == 0 || key F M T[b]! == 0 then 3
@@ -74,6 +73,10 @@ def lostList (n w : Nat) (T : Array Nat) (gs : Circ) (j : Nat) (c : Bool) : List
       else 5
     cnt := cnt ++ [(n + i, kind)]
   return cnt
+
+/-- lost gates `(node, kind)` at tie (j, c) -/
+def lostList (n w : Nat) (T : Array Nat) (gs : Circ) (j : Nat) (c : Bool) : List (Nat × Nat) :=
+  lostListM n w T gs [j] (tieMask n j c)
 
 /-- lost-class kinds at tie (j, c): [out, rd, X, cs, eq, nl, rd∧X] -/
 def lostKinds (n w : Nat) (T : Array Nat) (gs : Circ) (j : Nat) (c : Bool) : List Nat :=
@@ -265,12 +268,28 @@ def shrink (n w K steps seed0 : Nat) (gs0 : Circ) (Ktop : Nat := K) : IO Unit :=
   IO.println s!"final best r={best.length} K={K} loss={losses n w best}"
   IO.println s!"circ {best}"
 
+/-- block ties: for each block start `j` (levels j..j+a-1) and values, (j, values, loss) -/
+def blockLosses (n w a : Nat) (gs : Circ) : List (Nat × Nat × Nat) :=
+  let full' := classesOn n gs (full n)
+  (List.range (w - a + 1)).flatMap fun j => (List.range (2 ^ a)).map fun code =>
+    let M := (List.range a).foldl (fun M l => M &&& tieMask n (j + l) ((code >>> l) % 2 == 1)) (full n)
+    (j, code, full' - classesOn n gs M)
+
+def blockMask (n a j code : Nat) : Nat :=
+  (List.range a).foldl (fun M l => M &&& tieMask n (j + l) ((code >>> l) % 2 == 1)) (full n)
+
 /-- annealing with care-set replacements; cost = 10·max + sum + lam·r; prints best max loss per r -/
 def anneal (n w rmax iters seed0 lam : Nat) (gs0 : Circ) : IO Unit := do
   let mut gs := gs0
   let mut seed := seed0
-  let cost := fun (g : Circ) => let l := losses n w g; let nt := l.drop 2
-    10 * nt.foldl max 0 + nt.sum + (l.take 2).foldl max 0 + lam * g.length
+  let blk := ((← IO.getEnv "BLOCK").getD "0").toNat!
+  let mval := fun (g : Circ) => if blk == 0 then ((losses n w g).drop 2).foldl max 0
+    else (blockLosses n w blk g).foldl (fun m x => max m x.2.2) 0
+  let cost := fun (g : Circ) =>
+    if blk == 0 then let l := losses n w g; let nt := l.drop 2
+      10 * nt.foldl max 0 + nt.sum + (l.take 2).foldl max 0 + lam * g.length
+    else let bl := (blockLosses n w blk g).map (·.2.2)
+      10 * bl.foldl max 0 + bl.sum + lam * g.length
   let mut cur := cost gs
   let mut best : Array Nat := Array.replicate (rmax + 3) 1000
   for it in [0:iters] do
@@ -288,13 +307,14 @@ def anneal (n w rmax iters seed0 lam : Nat) (gs0 : Circ) : IO Unit := do
     let u : Float := ((seed >>> 11) % 1000000).toFloat / 1000000.0
     if c' ≤ cur || u < Float.exp ((cur.toFloat - c'.toFloat) / temp) then
       gs := g'; cur := c'
-      let m := ((losses n w gs).drop 2).foldl max 0
+      let m := mval gs
       if m < best[gs.length]! then
         best := best.set! gs.length m
-        IO.println s!"it {it}: r={gs.length} loss={losses n w gs}"
+        IO.println s!"it {it}: r={gs.length} max={m} loss={losses n w gs}"
         IO.println s!"circ {gs}"; (← IO.getStdout).flush
   for r in [0:best.size] do
     if best[r]! < 1000 then IO.println s!"curve r={r} minMaxLoss={best[r]!}"
+
 
 /-- LostSets checks for one circuit: per value choice `c` (c₀ = false) returns
 (c, losses per level, FiveAt, Disj (i) violations, (ii) violations, |top ∩ L₁|, never-lost count, overlap detail) -/
@@ -353,6 +373,24 @@ def repair (n w rmax steps seed0 : Nat) (gs0 : Circ) : IO Unit := do
     (← IO.getStdout).flush
 
 public def main (args : List String) : IO Unit := do
+  if args[0]! == "block" then
+    -- block N W A FILE...: block-tie losses; kinds 0 out 1 rd 2 X 3 cs 4 eq 5 nl 6 rd∧X
+    let n := args[1]!.toNat!; let w := args[2]!.toNat!; let a := args[3]!.toNat!
+    for path in args.drop 4 do
+      let j ← IO.ofExcept (Json.parse (← IO.FS.readFile path))
+      let cs ← IO.ofExcept (j.getObjValAs? (Array (Array (Array Nat))) "circuits")
+      for c in cs do
+        let gs : Circ := c.toList.map fun g => (g[0]!, g[1]!, g[2]!)
+        let bl := blockLosses n w a gs
+        let T := evalC n gs
+        let mx := bl.foldl (fun m x => max m x.2.2) 0
+        let topMx := (bl.filter (·.1 == 0)).foldl (fun m x => max m x.2.2) 0
+        let ntMx := (bl.filter (·.1 != 0)).foldl (fun m x => max m x.2.2) 0
+        let kinds := bl.map fun (j0, code, _) =>
+          let l := lostListM n w T gs ((List.range a).map (j0 + ·)) (blockMask n a j0 code)
+          (List.range 7).map fun k => (l.filter (fun (p : Nat × Nat) => p.2 == k)).length
+        IO.println s!"block a={a} {path} r={gs.length} max={mx} top={topMx} nontop={ntMx} target={6 * a} losses={bl.map (·.2.2)} kinds={kinds}"
+    return
   if args[0]! == "repair" then
     -- repair N W RMAX STEPS SEED FILE IDX
     let n := args[1]!.toNat!; let w := args[2]!.toNat!
