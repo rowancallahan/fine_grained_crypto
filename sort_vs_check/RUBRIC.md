@@ -438,3 +438,11 @@ Two-key lead: `Tests/IsolatedCheck.lean` (`deepFive4_no_frontier`, kernel `decid
 - REFUTED IN LEAN (axioms printed by me, standard three): `not_topBlockSplit : ¬TopBlockSplit`, `not_typedTenTwoFrontier`. Witness `advC` (17 gates, width 3): typed 8, frontier 2 at every tie vector (loss 13 by table).
 - Old: TopBlockSplit / TypedTenTwoFrontier (typed >= 10, frontier >= 2). New: none with fixed parts. Data (5389 circuits, exe): typed >= 8, untyped >= 2, total >= 13; typed + frontier can be 10; frontier can be 0 (advFront0, kernel-checked counts). Untyped lost gates are not all frontier gates (dead gates computed from dead gates only; at width 3 also lost gates with no dead input).
 - `TopBlock2` itself unrefuted (min 13 everywhere). `topBlock2_of_split` remains a proved implication from a false hypothesis.
+
+## Update 66 (2026-12-21 ~05:30 UTC)
+- Merged two-key lead `BlockTradeoff.lean` (`TypedPlusUntyped`): contradicted by `adv_counts` (advC typed 8, frontier 2); lead asked to add `¬TypedPlusUntyped` and restate over all lost classes. Build 5979.
+- Added `SortVsCheck/BlockSeq.lean` (from in-session sequential agent; integrated and built by me). Build: `Build completed successfully (5981 jobs)`. Axioms printed by me: standard three.
+  - PROVED unconditional: `blk_loss_eight` (every top-block tie vector loses >= 8); `blk_comm` (block tie = two successive single ties, either order).
+  - PROVED: `topBlock2_of_topSeq : TopSeq 4 → TopSeq 5 → TopSeq 6 → TopSeq 7 → TopBlock2`; `topBlock2_of_midSeq : NonTopFive → MidSeq 5 → MidSeq 6 → MidSeq 7 → TopBlock2`; `TopSeq K`, `MidSeq K` for K >= 8.
+  - New OPEN Props: `TopSeq K` / `MidSeq K` (K = 4..7): first tie loses exactly K ⇒ some second tie brings block loss to 12. Data (5,435 circuits, exe, not kernel-checked; data/core/fan/): never violated; given first loss 5/6/7 at level 1 the second loses >= 9/8/6 (needed 7/6/5). loss1+loss2 >= 13 at EVERY tie vector.
+  - This is the current valid split of TopBlock2 (replaces the refuted typed/frontier split).
