@@ -132,3 +132,55 @@ No circuit under 7m − 4 was found, and none under 6m − 2.
 - The data support the target: every two-key circuit I can build has slope ≥ 7, and its middle ties kill ≥ 7.
 - Nothing refutes 6m − 2, and nothing proves it.
 - The decisive cheap experiment is the two-level gadget at 13. It timed out at 1 hour; a longer run, or a single-output projection of it, is the next step.
+
+# Pair choice rule — 2026-12-21
+
+**Question.** Is there a deterministic rule for (j, c) under which `degCount` (the `LocalDegen` count, `CircTest.lean`) is ≥ 6 on every two-key sorter of width ≥ 3?
+
+**Answer from data: yes. The rule "j = 1, the second pair from the top" never fails.**
+
+**Tool.**
+- `SortVsCheck/PairRule.lean` holds the computable rules and the score `max_c degCount n gs j c`. The constant c stays existential, as in `TwoKeyPairTieCount`.
+- `PairRuleMain.lean` is the exe `lake exe pairrule [-v] FILE…` (lakefile, not a default target). It asserts every circuit is a two-key sorter.
+- Outputs: `data/longkeys/pairrule_small.out`, `pairrule_long.out`.
+
+**Data.**
+- All twokey6 sets: w3_17 / 18 / 19, s23plus*, w2_pool.
+- All repo2 circuits (lsb, msb, machine, newupper, w ≤ 8).
+- New long-key two-key circuits in `circuits/long/long_{3..8}.json`: machine 7m − 4, `lsb_xorswap` 7m − 2, `lsb_muxswap` 8m − 2, `msb_xorswap` 8m − 4, and the m = 8 resynthesis output. These are converted from `data/longkeys` to the interleaved layout; machine_4 is byte-identical to repo2's.
+- Width ≥ 3: 4413 small-set circuits plus 37 repo/long circuits, m = 3..8.
+- Run time: 4 s for the small sets, 7 min for the long sets (m = 8 means 2^16-row tables).
+
+**Circuits scoring below 6 per rule** (width ≥ 3; "—" = none):
+
+| rule | w3_17 (1915) | w3_18 (1066) | w3_19 (715) | s23plus (717) | long + repo2, m = 3..8 (37) | width 2 (pool 73 + repo 3) |
+|---|---|---|---|---|---|---|
+| top (j = 0) | — | 3 | 1 | 1 | — | 15 |
+| bottom | 874 | 325 | 142 | 164 | 5 (msb, bottom 5) | 12 |
+| **second (j = 1)** | **—** | **—** | **—** | **—** | **—** | 12 (= bottom at w = 2) |
+| second lowest (j = w − 2) | — | — | — | — | — | 15 |
+| max direct readers | — | — | — | 2 | — | 14 |
+| pair of max-fan-out input | — | 3 | — | 1 | — | 15 |
+| first both-reader | 30 | 5 | 8 | 4 | — | 1 |
+| last both-reader | 176 | 72 | 41 | 48 | — | 17 |
+| pair of first gate | 29 | 5 | 7 | 2 | — | 5 |
+| max (constant gates with successor) | 177 | 20 | 8 | 7 | — | 8 |
+
+- **Interior pairs.** At width 3, j = 1 is both "second" and "second lowest", and it is the only interior pair. For m ≥ 4, every interior pair scores 7 (7-slope circuits) or 8 (8-slope circuits) in every long-key circuit. The ends score 6 at the top and 5–7 at the bottom; msb has bottom 5.
+  So "any interior pair" is the robust form on the data, and j = 1 is the simplest fixed instance.
+- **Width 2** has no interior pair, and every rule fails on some circuit there. That is consistent with the statement's range w ≥ 3.
+- **Caveat.** The long-key data are only 4 architectures (plus one resynthesis output that did not change the circuit). They are not adversarial. The width-3 sets are the broad evidence. The minimum of "second" over everything is 6, attained only at width 3.
+
+**Lean.** `SortVsCheck/PairRuleProp.lean`:
+- `TwoKeySecondPairCount` (OPEN): `TwoKeyPairTieCount` with the pair fixed to j = 1.
+- `pairCount_of_second : TwoKeySecondPairCount → TwoKeyPairTieCount`.
+- `strictSeparation_three_of_second`.
+- `#print axioms SortVsCheck.strictSeparation_three_of_second` = [propext, Classical.choice, Quot.sound].
+- Full `lake build` → "Build completed successfully (5887 jobs)".
+- No new sorry. The files with sorry are the pre-existing Open.lean, Statements.lean and TheLemma.lean.
+
+**Proof attempt.** Not proved; only the reduction to the fixed rule is formalised. What a proof must show at an interior pair, from the counted gates in the data:
+- In the 7-slope circuits the 7 are four direct readers of a_1/b_1 (the XNOR, the carry XOR reading b, the two output XORs) plus three gates fed by the constant a_1 ⊕ b_1 (carry AND, swap AND, and one more).
+- The proved 3 (unconditional) and 4 (family level) come from readers only. The missing step is a guaranteed pair of constant-successors.
+- The interior position helps because the level has both a carry in and a carry out: a gate on (a_1, b_1) that turns constant must have a reader, since the carry chain passes through it. At the top that carry out is absent, which is why j = 0 fails at 5.
+- This is a sketch, not a proof. The precise statement to attack is `TwoKeySecondPairCount`.

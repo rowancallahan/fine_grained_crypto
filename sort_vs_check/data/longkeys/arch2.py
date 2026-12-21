@@ -41,7 +41,7 @@ def build(name, m):
     return d
 for name in ('lsb_xorswap', 'lsb_muxswap', 'msb_xorswap'):
     sz = {}
-    for m in (2, 3, 4, 8, 16, 32, 64):
+    for m in (2, 3, 4, 5, 6, 7, 8, 16, 32, 64):
         d = build(name, m); sz[m] = d.size
         json.dump(d.to_json('sort', 2, m), open(f'arch_{name}_{m}.json', 'w'))
     print(name, sz, 'slope(32->64)', (sz[64] - sz[32]) / 32, 'const', sz[64] - 64 * (sz[64] - sz[32]) // 32)

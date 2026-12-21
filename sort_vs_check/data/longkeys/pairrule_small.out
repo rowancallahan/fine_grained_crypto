@@ -1,0 +1,96 @@
+data/core/twokey6/circuits/w3_17.json: w 3, circuits 1915 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 5, below 6: 874
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 5, below 6: 30
+    bothReaderLast: min 5, below 6: 176
+    firstGate: min 5, below 6: 29
+    maxConstSucc: min 5, below 6: 177
+    best: min 7, below 6: 0
+data/core/twokey6/circuits/w3_18.json: w 3, circuits 1066 (all sorters, asserted)
+    top: min 5, below 6: 3
+    bottom: min 5, below 6: 325
+    second: min 6, below 6: 0
+    secondLowest: min 6, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 5, below 6: 3
+    bothReaderFirst: min 5, below 6: 5
+    bothReaderLast: min 5, below 6: 72
+    firstGate: min 5, below 6: 5
+    maxConstSucc: min 5, below 6: 20
+    best: min 6, below 6: 0
+data/core/twokey6/circuits/w3_19.json: w 3, circuits 715 (all sorters, asserted)
+    top: min 5, below 6: 1
+    bottom: min 5, below 6: 142
+    second: min 6, below 6: 0
+    secondLowest: min 6, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 5, below 6: 8
+    bothReaderLast: min 5, below 6: 41
+    firstGate: min 5, below 6: 7
+    maxConstSucc: min 5, below 6: 8
+    best: min 7, below 6: 0
+data/core/twokey6/circuits/s23plus1_k4.json: w 3, circuits 232 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 5, below 6: 89
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 5, below 6: 1
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 6, below 6: 0
+    bothReaderLast: min 5, below 6: 18
+    firstGate: min 6, below 6: 0
+    maxConstSucc: min 5, below 6: 7
+    best: min 7, below 6: 0
+data/core/twokey6/circuits/s23plus2_k4.json: w 3, circuits 191 (all sorters, asserted)
+    top: min 5, below 6: 1
+    bottom: min 5, below 6: 28
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 5, below 6: 1
+    maxFanoutInput: min 5, below 6: 1
+    bothReaderFirst: min 5, below 6: 1
+    bothReaderLast: min 5, below 6: 13
+    firstGate: min 5, below 6: 1
+    maxConstSucc: min 6, below 6: 0
+    best: min 7, below 6: 0
+data/core/twokey6/circuits/s23plus3_k3.json: w 3, circuits 185 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 4, below 6: 34
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 6, below 6: 0
+    bothReaderLast: min 5, below 6: 15
+    firstGate: min 6, below 6: 0
+    maxConstSucc: min 6, below 6: 0
+    best: min 7, below 6: 0
+data/core/twokey6/circuits/s23plus3_k4.json: w 3, circuits 109 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 5, below 6: 13
+    second: min 6, below 6: 0
+    secondLowest: min 6, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 5, below 6: 3
+    bothReaderLast: min 5, below 6: 2
+    firstGate: min 5, below 6: 1
+    maxConstSucc: min 6, below 6: 0
+    best: min 7, below 6: 0
+data/core/twokey6/circuits/w2_pool.json: w 2, circuits 73 (all sorters, asserted)
+    top: min 5, below 6: 15
+    bottom: min 5, below 6: 10
+    second: min 5, below 6: 10
+    secondLowest: min 5, below 6: 15
+    maxReaders: min 5, below 6: 14
+    maxFanoutInput: min 5, below 6: 15
+    bothReaderFirst: min 5, below 6: 1
+    bothReaderLast: min 5, below 6: 16
+    firstGate: min 5, below 6: 5
+    maxConstSucc: min 5, below 6: 7
+    best: min 6, below 6: 0
