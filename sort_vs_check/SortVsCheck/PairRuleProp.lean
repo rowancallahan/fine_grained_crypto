@@ -1,11 +1,11 @@
 module
 
-public import SortVsCheck.TwoKeyReaderCount
+public import SortVsCheck.AstraRefute
 
 /-!
 # A fixed pair rule: the second pair from the top
 
-`TwoKeySecondPairCount` (OPEN) is `TwoKeyPairTieCount` with the pair fixed to `j = 1` (second from
+`TwoKeySecondPairCount` (REFUTED, `not_twoKeySecondPairCount`) is `TwoKeyPairTieCount` with the pair fixed to `j = 1` (second from
 the top), the rule that never scores below 6 on any held circuit of width ≥ 3
 (`lake exe pairrule`, `data/core/STATUS_longkeys.md`, "Pair choice rule"). It implies
 `TwoKeyPairTieCount`, hence three-key separation.
@@ -16,7 +16,8 @@ namespace SortVsCheck
 open scoped Classical
 open Theta
 
-/-- **OPEN.** Tying the second pair from the top makes six gates `LocalDegen` (family or dual). -/
+/-- **REFUTED** (`not_twoKeySecondPairCount`, via Astra's `not_twoKeyPairTieCount`). Kept as stated.
+Tying the second pair from the top makes six gates `LocalDegen` (family or dual). -/
 def TwoKeySecondPairCount : Prop :=
   ∀ w : ℕ, (hw : 1 ≤ w) → ∀ S : Finset (BF (2 * (w + 2))), SL S →
     (∀ p, IsWire S (fun z => sort2 (w + 2) z p)) →
@@ -35,6 +36,11 @@ theorem strictSeparation_three_of_second (H : TwoKeySecondPairCount) {W : ℕ} (
     StrictSeparation 3 W :=
   strictSeparation_three_of_pairCount (pairCount_of_second H) hW
 
+/-- `TwoKeySecondPairCount` is false: it would imply `TwoKeyPairTieCount`, refuted by Astra. -/
+theorem not_twoKeySecondPairCount : ¬ TwoKeySecondPairCount :=
+  fun h => CircTest.not_twoKeyPairTieCount (pairCount_of_second h)
+
 end SortVsCheck
 
 #print axioms SortVsCheck.strictSeparation_three_of_second
+#print axioms SortVsCheck.not_twoKeySecondPairCount
