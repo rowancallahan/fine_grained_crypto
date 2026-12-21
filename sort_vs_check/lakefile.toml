@@ -107,3 +107,7 @@ root = "TopSplitMain"
 [[lean_exe]]
 name = "seq3"
 root = "Seq3Main"
+
+[[lean_exe]]
+name = "hidgen"
+root = "HidGenMain"

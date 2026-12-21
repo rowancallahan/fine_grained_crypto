@@ -6,6 +6,11 @@ public import SortVsCheck.DeepLeak
 /-!
 # Masks under the top block tie (mechanism statements)
 
+**Status update.** Not refuted as stated, but no longer a route: in `blockTen4` and `hid5`
+(main) the level-1 masks are bottom-level input LITERALS (`a3`, `b3`), which `MaskOf` (gate masks)
+does not see, and level 1 loses 6, not 5, so the hypothesis never fires. The mechanism
+"masks of level 1 come from level 0" is false at width `≥ 4`.
+
 Width `w + 3`, derivation `D` of a sorter family. A *level-1 reader* is a gate `t` with one input
 `± a_1` or `± b_1`; its *mask* is the other input `g l`. Level 1 is *hidden* at value `c` if the
 single tie at level 1 loses exactly five classes.

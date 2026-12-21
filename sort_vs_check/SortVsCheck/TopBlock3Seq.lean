@@ -6,6 +6,11 @@ public import SortVsCheck.BlockSeq2
 /-!
 # TopBlock3 as a sequence of ties
 
+**Status update.** `TopSeq3 4`, `TopSeq3 5`, `TopBlock2`, `TopBlock3` are REFUTED
+(`CircTest.Hid.not_topSeq3_4`, `not_topSeq3_5`, `not_topBlock2`, `not_topBlock3`). The reductions
+below remain correct implications with false hypotheses. `blk3_loss_twelve`, `blk3_image_top`,
+`blk3_image_blk` stay valid. `BlkSeq3 12/13`: status unknown, but only used with `TopBlock2`.
+
 `blk3 w c0 c1 c2` is, definitionally, the top tie at level `0` followed by the block tie `blk` of
 the residual's top two levels, and also the block tie `blk` of levels `0, 1` followed by the top tie
 of the residual (`blk3_image_top`, `blk3_image_blk`). Class losses therefore add exactly.
