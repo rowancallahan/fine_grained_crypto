@@ -309,3 +309,16 @@ Build: `lake build SortVsCheck.CircuitLayer` and `lake build SortVsCheck.Tests.A
 - Sorry warnings are unchanged: `Open.lean:17`, `Statements.lean:48, 58, 71`, `TheLemma.lean:26`.
 - **Caveat on `MaskedReader` / `MaskedTopReaderLocal`.** They are stated on the unrestricted derivation of S: exactly one gate has an input equal to ±(top bit r). The prose MaskedTopReader is stated in U = S|_{t=0}, *after* the AND/OR/first-non-symmetric layer is removed. In a sorter family the top outputs AND(a0,b0) and OR(a0,b0) usually read both top bits directly, which violates the single-reader hypothesis. So the Lean Prop is **narrower** than the prose claim: its hypothesis rarely holds, and it is not equivalent to it.
 - The faithful version needs the derivation of U, the image of S under `upd t false`. `exists_der` gives one, but the gate indices are not related to S's. Left as a follow-up. The Lean Props are kept under their current names, documented here as the narrow form.
+
+## per-pair readers (2026-12-20)
+
+File `SortVsCheck/PairReaders.lean` (no sorry/axiom beyond propext, Classical.choice, Quot.sound).
+
+Proved:
+- `pairReaders_two` (Lemma A): for every derivation `Der S k g op U V` whose family has all sorter outputs as wires, and EVERY pair `j` (not only the top), there are two distinct gates `i1 != i2 < k` each having an input equal as a function to `+-a_j` or `+-b_j`. (Step 1: a pair literal with no reader forces every gate, hence every non-trivial output wire, to be independent of it, contradicting min_j = a_j AND b_j; step 2: if all readers are one gate G, agreement of G on two points of the cube `a_i = b_i (i != j)` propagates to all gates and outputs, but min_j/max_j separate two of the three points (0,0),(0,1),(1,1).) It needs only the output-wire hypothesis, not `SL S`.
+- `localDegen_two`: hence at least 2 `LocalDegen` gates at `j` (first disjunct), for the family and for the dual family alike. `LDcount_ge_two`, `sum_LD_ge_two`, `two_sum`: `sum_j max(LDcount) >= 2 (w+2)`.
+- `SumSix` (named Prop, averaging form: `6 (w+2) <= sum_j max (LDcount j fam) (LDcount j dual)`) and `sumSix_imp_degSix : SumSix -> DegSix` (pigeonhole on the sum), so SumSix also gives three-key separation through `strictSeparation_three_of_degSix`.
+
+Open (named Props only): `PairThreeUnlessMasked` (non-top pair `j`, not `XorMasked` in both the family and dual derivation, then some derivation has >= 3 LocalDegen gates at `j`). Not proved: it needs cone-minimality (every non-output gate has a consumer), which `Der` does not record.
+
+Gap to 6 per pair: guaranteed 2 at every pair (masked pairs), 3 hoped for non-masked non-top pairs (`PairThreeUnlessMasked`); SumSix needs average 6, so 3-4 more per pair remain open. Reader gates alone cannot reach 6 (a single xor-masked reader can be the only two readers); the remaining count must come from const-parent and merged-input gates.
