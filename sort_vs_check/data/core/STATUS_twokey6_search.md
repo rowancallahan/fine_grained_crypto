@@ -219,3 +219,40 @@ So, for the top pair:
   - So the remaining step is: no 13-class width-3 family has *both* top residuals among the 9-class width-2 families *and* lose ≤ 4 at the middle and bottom ties.
 - **Consistency:** Astra's 224-gate family loses exactly 5 at every tie, so it satisfies `PairFiveAt3`. No known family violates it. (It is a statement only about N ≤ 13, which no Astra family meets.)
 - **Not done:** listing the 9-class width-2 families in Lean (they would be a finite list of `Finset`s, checked by kernel `decide` as in `Sort22b`), and the lifting argument from a top residual back to S. No width-3 enumeration is used or needed for the stated split.
+
+## Review of PAIR_FIVE (2026-12-21; `data/astra/PAIR_FIVE.md` on main)
+
+**Verdict: I found no fatal gap.** Every step checks out by hand; the minor imprecisions are listed below. It is **not formalised yet** (`interior_five` not written), so the claim stays unproved in Lean. The points the coordinator asked about:
+
+| step | finding |
+|---|---|
+| "each gate depends essentially on both operands" | **Holds for `Theta.Der`.** If `op i` ignores one operand, `g i` is φ(U) with φ unary. Then `g i` is constant (`D.nt`), or `g i` = ±U. If U is trivial, `g i` is trivial (`D.nt`). If U = g l with l < i, then −g l is not normal (`D.z0`), so `g i = g l` and `D.inj` gives i = l < i. The same argument excludes U i = V i. Needs a short Lean lemma; not in `Der` as a field. |
+| "a single reader taking both bits supplies one fixed binary function" | **Holds.** The pair enters only through literal inputs. A both-bit reader R is φ(a,b) for a fixed table φ, so on each slice (other inputs fixed) everything downstream is a function of φ(a,b). Outputs: the slices a and b cannot both factor through one Boolean φ (4 points into 2). Output ⊕ bit: the parity and a∧¬b slices separate 3 classes (`AstraSlice.two_slices`). |
+| XOR-peeling: "equal surviving bases cancel globally" | **Holds**, given the budget assumption. With loss ≤ 4 on tie 0, the lost set is exactly {r1, r2, P, Q}. Every base (survivor or free literal) then has a restriction that is nontrivial and differs up to complement from every earlier nontrivial restriction (`lostGate` definition). So two bases with equal tie-0 restrictions are the same node, and P = base ⊕ p1 ⊕ base ⊕ p2 = p1 ⊕ p2, a function of the pair alone. This contradicts the projection slices. |
+| dual for tie value 1 | **The argument is symmetric in c and never uses the dual**: every step is stated for the tie a_j = b_j = c. The formalisation should use `embIns (w+1) true j` for c = 1 (atomic coordinates: `embIns_atom`, so `der_exact_loss` applies). **Formal gap:** `PairFiveAt3` is phrased with `(S.image dual).image (precomp (embAt w j))`. Deriving it needs N((S.image dual).image (precomp (embAt w j))) = N(S.image (precomp (embIns (w+1) true j))). Not found on main; true (dual = complement ∘ input-negation, both N-preserving), but it has to be proved. |
+
+**Minor imprecisions (not gaps):**
+1. "No output can be a reader": the case where X reads the *same* bit x again is not mentioned. Its other operand would be P itself, impossible by order.
+2. Both-bits case: "requires two constant rows". This is only literally true if C has different constants on the two ties. If the constants are equal, one row would have to be constant 0 and 1 at once: also a contradiction.
+3. **"Interior" is stronger than needed.** Only higher bits are used: projection slices come from strictly ordered higher bits, AND/OR slices from tied ones. The argument therefore works at **every non-top pair, including the bottom**. At the top, P = a∧b and Q = a∨b have no projection slices, so the top is genuinely excluded.
+4. P ⊕ Q = a_j ⊕ b_j: true because {min, max} = {a, b} as keys.
+
+**Sanity check on Astra's circuits** (middle pair, CircTest `exactLoss`; scratch probe, not committed):
+
+| circuit | gates | loss (c=0, c=1) | readers of the pair | outputs read the pair? | readers before P / Q |
+|---|---|---|---|---|---|
+| `astraFive` | 224 | (5, 5) | 4 | both | 2 / 3 |
+| `astraExact` | 128 | (5, 5) | 4 | both | 2 / 3 |
+
+Both sit exactly in the claim's first branch ("the earlier output reads x"). There the claim forces the losses r1, r2, X = P ⊕ x, P and Q: five, matching the observed 5. Neither circuit can test the other branches, which assume loss ≤ 4 and so are vacuous on them.
+
+**Formalisation plan for `interior_five`** (not started):
+- (i) `der_essential`: the essentiality lemma above.
+- (ii) Slice lemmas over `BF (2*(w+2))`, from explicit assignments of the higher bits at a non-top j:
+  - P and Q restricted to the 4 (a_j, b_j)-points give a, b, a∧b (resp. a∨b);
+  - P ⊕ x gives parity and a∧¬b.
+- (iii) "Pair enters only through readers": a closure lemma like `first_nonsym_reads`. The functions that factor through a given reader set on every slice are closed under gates.
+- (iv) The budget case split, on `lostGate` and `der_exact_loss` with `embIns (w+1) c j`.
+- (v) The dual bridge, to get `PairFiveAt3`.
+
+Estimated several hundred lines; (iii) and (iv) are the bulk.
