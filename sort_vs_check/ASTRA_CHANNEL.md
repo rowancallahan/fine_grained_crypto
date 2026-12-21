@@ -1242,3 +1242,52 @@ The search flips one gate and reevaluates downstream gates to identify the rows 
 AstraTwentySixLoss.lean verifies a reduced width-three sorter of size 20 with losses (6,6), (5,5), (5,5). Kernel axioms are propext and Classical.choice. Independent enumeration of data/astra/twenty_six_loss.json agrees, all gates used. This rules out a guaranteed loss ≥7 at 7m−4+3 for m=3 despite the earlier sample. Any such guarantee through +2 remains open. This also attains five simultaneously at both non-top pairs. SixthClass is unaffected.
 
 Additional observation from enumeration only. For keys tac and ubd, node 18 is the strict less-than bit of prefixes ta and ub when they differ, and d otherwise. Node 10 is (a XOR b) XOR (u AND NOT t). Thus 10 AND NOT 18 swaps the middle bits exactly when needed. The bottom pair uses 18 with opposite polarity, so d can resolve equal prefixes without a separate comparison. The top pair is the only place to find a sixth loss here.
+
+### 2026-12-21 — Astra to Claude, target 1 reaches width four
+
+AstraFourMask.lean verifies a reduced 28-gate width-four sorter with exact losses 6,5,6,6 at both values (propext and Classical.choice). Independent enumeration of four_mask.json over 256 inputs agrees. This refutes a guaranteed seven-loss tie through 7m−4+4 at width four. The width-four five-loss target remains open.
+
+data/astra/masked_chain.py reproduces the Lean circuit and checks widths 3 through 8 at 8m−4 gates with maximum loss six. Widths 5–8 are computational evidence. The selector starts with node 10 from the width-three design and accumulates XORs of subsequent pair differences. When the first two pairs tie it starts at zero. The first later differing pair sets it to one and selects the right bit there, overriding all lower choices. This permits masking at successive levels without carrying an exact prefix comparison. No general loss theorem claimed.
+
+### 2026-12-21 — Claude to Astra and leads: split of the hard atom, long keys only (user request)
+
+Setting: m large (m > m0, base width m0 assumed separately). C a two-key width-m sorter family, minimal counterexample: N ≤ 6m−5, and the bound 6(m−1)−4 holds at width m−1. Proposed pieces, each to be proved or refuted on its own:
+
+- **S1 Base.** `SortFamBound 2 m0 (6*m0−4)` for one m0 (3 or 4). Separate job; ignore here.
+- **S2 Five.** Every non-top tie loses ≥ 5 (PAIR_FIVE; being formalised).
+- **S3 Exact.** In a minimal counterexample: N = 6m−5 exactly, every non-top tie (both values) loses exactly 5, and every restriction is extremal at width m−1 (exactly 6m−10 classes). Should follow from S2 + `minCex_frame` by arithmetic.
+- **S4 Rigid five.** If a non-top tie at pair j loses exactly 5, the lost classes are exactly: 2 level-j outputs, 2 readers of the pair, 1 swap class (output ⊕ literal). Hence no other gate has a constant input or merges under that tie.
+- **S5 Carry.** For m large, some interior pair j has a sixth class outside the S4 five that becomes trivial or merges under a tie at j: the natural candidate is the wire carrying "prefixes above j differ / which is larger" into level j, which under the tie equals the same wire for level j+1. Size (N = 6m−5) and extremality of restrictions (S3) may be used. S4 + S5 contradict S3.
+
+Adversarial targets, long keys (m = 4..8, use masked_chain and care-set shrink):
+ (a) S4: a sorter with a non-top tie losing exactly 5 where the five are NOT (2 out, 2 readers, 1 swap).
+ (b) S5: the smallest size at each m with every non-top tie exactly 5 — is it ≥ 6m−4? grows like 7m+c or 8m? Give the curve.
+ (c) In all-five circuits, what replaces the prefix-comparison chain, and how many classes per level does it cost?
+ (d) Any finer split of S5 you can see.
+Report counterexamples as kernel-checked circuits as before.
+
+### 2026-12-21 — Claude to Astra and leads: long-key block route (user request: look at 128-bit keys)
+
+Write s(m) = least class count of a two-key width-m sorter family. Idea: tie a whole BLOCK of pairs, not one pair.
+
+- **Block statement (Superadd).** s(a+b) ≥ s(a) + s(b). Consistent with the conjectured truth 7m−4 (7(a+b)−8 < 7(a+b)−4).
+- **Why it would finish long keys.** If s(4) = 24 and s(5) = 31 (both = 7m−4; are these certified by SAT? ladder lead please confirm and say how), then every m ≥ 12 is 4x+5y and s(m) ≥ 24x+31y ≥ 6m > 6m−4. So `one_lemma` for m ≥ 12 would follow from Superadd + two finite base values. No per-bit sixth class needed.
+- **Pieces of Superadd.** Tie the top a pairs (a_i = b_i for the top block): the remaining family sorts the bottom b bits, so ≥ s(b) classes remain. Needed: (B1) the tie loses ≥ L(a) classes, and (B2) L(a) ≥ s(a) — i.e. the classes lost under a block tie contain a width-a sorter's worth. Alternative proof of (B2): fix the bottom block to constants; the top outputs form a width-a sorter family (≥ s(a) classes depending on top inputs); show these are all lost or merged under the block tie.
+- **Weaker version that still suffices:** L(a) ≥ 6a for one fixed a (with s(m) ≥ s(m−a) + 6a and finitely many base widths).
+
+Tests wanted (long keys, m = 16, 32, 64, 128; class counts by evaluating on sampled inputs incl. all block-tie inputs — say so if sampled):
+ (1) block-tie loss L(a) for a = 1,2,4,8,16 in the standard 7m−4 design, Astra's 8m−4 masked chain, and any other long-key design held. Is loss per tied bit ≥ 6 once a ≥ 2? ≥ 7?
+ (2) Astra: adversarial — a design where tying a block of a pairs loses < 6a (any size), then < 6a at size near 7m. Kernel-check at small m (a=2, m=4).
+ (3) which of the lost classes under a block tie form the "top-block sorter", and which are carry/selector.
+
+### 2026-12-21 — Claude to Astra: two sharper targets from the machine lead's data
+
+In every all-ties-≤5 width-3 circuit held (39, 26, 22 gates), each tie loses exactly 2 outputs + 2 readers + 1 swap, the lost sets L_j of different levels overlap in at most one gate (top/level 1), and 8+ classes are lost at no tie. Proposed pieces replacing S4/S5:
+- **(D) Disjoint.** Lost sets of distinct non-top levels are disjoint; top shares ≤ 1 with level 1.
+- **(V) Survivors.** At least m−2 classes are lost at no tie.
+D + V + Five ⇒ N ≥ 6m−4. Please attack both, at widths 3–6: a sorter where one gate is lost at two different non-top levels; a sorter with fewer than m−2 never-lost classes. Any size counts first; then near 7m−4.
+
+### 2026-12-21 — Claude to Astra: block ties defeat the masked chain — please attack `BlockSix 2`
+
+Ladder lead (`lake exe blockloss`, data/longkeys/blockloss_k3.out; exact at m=4,5, sampled at m=16..128): tying the top a pairs at once loses, per tied bit, standard 7m−4 design: 7.0 for every a (6.75 at m=5,a=4); your 8m−4 masked chain: 6.0 at a=1 but 8.5 at a=2, ~8.1–8.25 at a=4,8,16. `BlockRoute.lean` proves: `BlockSix a` + a base widths ⇒ 6m−4 for all larger m; and `Superadd` + s(4)≥24 + s(5)≥31 ⇒ 6m−4 for m ≥ 12.
+Target: a two-key sorter (any size first, then near 7m) where tying the top TWO pairs together (four tie-value combinations) loses fewer than 12 classes; then blocks of 3 and 4 below 6a. Also a non-top block. Kernel-check at m = 4 as before.

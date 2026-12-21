@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1210" font-family="Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555"/></marker></defs>
+<text x="30" y="36" font-size="22" font-weight="bold" fill="#222">Sorting vs checking: what depends on what</text>
+<text x="30" y="58" font-size="13" fill="#555">An arrow from A to B means: A is an ingredient of B. Status is written in each box.</text>
+<rect x="340" y="80" width="500" height="84" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="352" y="100" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
+<text x="352" y="120" font-size="15" font-weight="bold" fill="#222">Full separation: every number of keys, every width</text>
+<text x="352" y="139" font-size="12.5" fill="#333">Sorting needs more gates than checking, always.</text>
+<text x="352" y="156" font-size="12.5" fill="#333">Open.lean:17 (sorry)</text>
+<rect x="120" y="230" width="430" height="100" rx="8" fill="#fdf1d6" stroke="#a86b00" stroke-width="2"/>
+<text x="132" y="250" font-size="11" font-weight="bold" fill="#a86b00">PROVED IF THE LEMMA HOLDS</text>
+<text x="132" y="270" font-size="15" font-weight="bold" fill="#222">Three keys, every width</text>
+<text x="132" y="289" font-size="12.5" fill="#333">strictSeparation_three_all, TheLemma.lean</text>
+<text x="132" y="306" font-size="12.5" fill="#333">Width 1 to 4: fully proved. Width 5 and up: uses the one lemma.</text>
+<rect x="640" y="230" width="420" height="100" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="652" y="250" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
+<text x="652" y="270" font-size="15" font-weight="bold" fill="#222">Four or more keys</text>
+<text x="652" y="289" font-size="12.5" fill="#333">Not started. Candidate step (KeyStepFour) is untested.</text>
+<text x="652" y="306" font-size="12.5" fill="#333">Would reuse the &quot;add a key&quot; step if it extends.</text>
+<rect x="30" y="400" width="240" height="100" rx="8" fill="#e3f1e6" stroke="#2e7d4f" stroke-width="2"/>
+<text x="42" y="420" font-size="11" font-weight="bold" fill="#2e7d4f">PROVED</text>
+<text x="42" y="440" font-size="15" font-weight="bold" fill="#222">Three keys, width 1 to 4</text>
+<text x="42" y="459" font-size="12.5" fill="#333">strictSeparation_three_le_four</text>
+<text x="42" y="476" font-size="12.5" fill="#333">No assumptions.</text>
+<rect x="290" y="400" width="270" height="100" rx="8" fill="#e3f1e6" stroke="#2e7d4f" stroke-width="2"/>
+<text x="302" y="420" font-size="11" font-weight="bold" fill="#2e7d4f">PROVED</text>
+<text x="302" y="440" font-size="15" font-weight="bold" fill="#222">Add a key: cost rises by 2w</text>
+<text x="302" y="459" font-size="12.5" fill="#333">sortFamBound_succ, and</text>
+<text x="302" y="476" font-size="12.5" fill="#333">FromTheLemma.lean:155</text>
+<text x="302" y="493" font-size="12.5" fill="#333">checker for 3 keys: at most 8w−5</text>
+<rect x="580" y="400" width="300" height="100" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="592" y="420" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
+<text x="592" y="440" font-size="15" font-weight="bold" fill="#222">THE ONE LEMMA</text>
+<text x="592" y="459" font-size="12.5" fill="#333">Two-key sorter needs at least 6m−4 gates</text>
+<text x="592" y="476" font-size="12.5" fill="#333">(m = key width, m ≥ 3)</text>
+<text x="592" y="493" font-size="12.5" fill="#333">TheLemma.lean:30 (the only sorry here)</text>
+<rect x="30" y="590" width="220" height="110" rx="8" fill="#e3f1e6" stroke="#2e7d4f" stroke-width="2"/>
+<text x="42" y="610" font-size="11" font-weight="bold" fill="#2e7d4f">PROVED</text>
+<text x="42" y="630" font-size="15" font-weight="bold" fill="#222">Two keys: at least 4m</text>
+<text x="42" y="649" font-size="12.5" fill="#333">sortFamBound_two_4w</text>
+<text x="42" y="666" font-size="12.5" fill="#333">Weaker than needed.</text>
+<rect x="265" y="590" width="250" height="110" rx="8" fill="#e3f1e6" stroke="#2e7d4f" stroke-width="2"/>
+<text x="277" y="610" font-size="11" font-weight="bold" fill="#2e7d4f">PROVED</text>
+<text x="277" y="630" font-size="15" font-weight="bold" fill="#222">Smallest counterexample</text>
+<text x="277" y="649" font-size="12.5" fill="#333">minCex_frame: if the lemma fails,</text>
+<text x="277" y="666" font-size="12.5" fill="#333">every tie loses 2 to 5 gates,</text>
+<text x="277" y="683" font-size="12.5" fill="#333">top tie loses 4 or 5.</text>
+<rect x="530" y="590" width="260" height="110" rx="8" fill="#eef1f8" stroke="#4a5a8a" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="542" y="610" font-size="11" font-weight="bold" fill="#4a5a8a">CLAIMED, NOT IN LEAN</text>
+<text x="542" y="630" font-size="15" font-weight="bold" fill="#222">Every lower pair loses 5</text>
+<text x="542" y="649" font-size="12.5" fill="#333">Astra, PAIR_FIVE.md. Reviewed,</text>
+<text x="542" y="666" font-size="12.5" fill="#333">no fatal gap. Gives 5m−2 only:</text>
+<text x="542" y="683" font-size="12.5" fill="#333">not enough alone.</text>
+<rect x="805" y="590" width="340" height="110" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="817" y="610" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
+<text x="817" y="630" font-size="15" font-weight="bold" fill="#222">The hard atom: a 6th lost gate</text>
+<text x="817" y="649" font-size="12.5" fill="#333">If a sorter is small (≤ 6m−5 gates),</text>
+<text x="817" y="666" font-size="12.5" fill="#333">some tie makes 6 gates useless.</text>
+<text x="817" y="683" font-size="12.5" fill="#333">False for bigger circuits, so it must use size.</text>
+<rect x="30" y="990" width="540" height="190" rx="8" fill="#ececec" stroke="#666" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="42" y="1010" font-size="11" font-weight="bold" fill="#666">REFUTED</text>
+<text x="42" y="1030" font-size="15" font-weight="bold" fill="#222">Shortcuts tried and refuted (kernel-checked circuits)</text>
+<text x="42" y="1049" font-size="12.5" fill="#333">• 6 gates read the tied pair directly (any pair, or summed)</text>
+<text x="42" y="1066" font-size="12.5" fill="#333">• 6 gates lost at a fixed middle pair</text>
+<text x="42" y="1083" font-size="12.5" fill="#333">• 6 gates lost at some pair, with no size limit</text>
+<text x="42" y="1100" font-size="12.5" fill="#333">• potential-function and mask arguments</text>
+<text x="42" y="1117" font-size="12.5" fill="#333">All false for larger circuits. They stay in the repo as refutations.</text>
+<rect x="600" y="990" width="545" height="190" rx="8" fill="#ececec" stroke="#666" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="612" y="1010" font-size="11" font-weight="bold" fill="#666">DATA (kernel-checked circuits)</text>
+<text x="612" y="1030" font-size="15" font-weight="bold" fill="#222">Adversarial circuits: how little a tie can lose</text>
+<text x="612" y="1049" font-size="12.5" fill="#333">Width 3 (optimum 17 gates):</text>
+<text x="612" y="1066" font-size="12.5" fill="#333">   22 gates: every tie loses only 5     (was 224, 54, 39, 26)</text>
+<text x="612" y="1083" font-size="12.5" fill="#333">   20 gates: top loses 6, others 5</text>
+<text x="612" y="1100" font-size="12.5" fill="#333">Width 4 (optimum 24): 28 gates, no tie loses more than 6</text>
+<text x="612" y="1117" font-size="12.5" fill="#333">Optimal-size circuits sampled (about 4,400): all lose 7 or more</text>
+<text x="612" y="1134" font-size="12.5" fill="#333">So the proof has almost no slack and must count exactly.</text>
+<rect x="330" y="790" width="260" height="120" rx="8" fill="#e3f1e6" stroke="#2e7d4f" stroke-width="2"/>
+<text x="342" y="810" font-size="11" font-weight="bold" fill="#2e7d4f">PROVED</text>
+<text x="342" y="830" font-size="15" font-weight="bold" fill="#222">S3 Exactness + assembly</text>
+<text x="342" y="849" font-size="12.5" fill="#333">s3_exact, sixthSplit_assembly</text>
+<text x="342" y="866" font-size="12.5" fill="#333">(SixthSplit.lean). Smallest counter-</text>
+<text x="342" y="883" font-size="12.5" fill="#333">example has exactly 6m−5 gates;</text>
+<text x="342" y="900" font-size="12.5" fill="#333">pieces below imply the lemma.</text>
+<rect x="605" y="790" width="260" height="120" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="617" y="810" font-size="11" font-weight="bold" fill="#b3312b">OPEN — NEW PIECE, UNTESTED</text>
+<text x="617" y="830" font-size="15" font-weight="bold" fill="#222">S4 Rigid five</text>
+<text x="617" y="849" font-size="12.5" fill="#333">A tie losing exactly 5 loses only:</text>
+<text x="617" y="866" font-size="12.5" fill="#333">outputs, readers of the pair,</text>
+<text x="617" y="883" font-size="12.5" fill="#333">swap gates. Holds in 3 circuits.</text>
+<rect x="880" y="790" width="270" height="120" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="892" y="810" font-size="11" font-weight="bold" fill="#b3312b">OPEN — NEW PIECE, UNTESTED</text>
+<text x="892" y="830" font-size="15" font-weight="bold" fill="#222">S5 Sixth gate of another kind</text>
+<text x="892" y="849" font-size="12.5" fill="#333">Long keys, small sorter: some</text>
+<text x="892" y="866" font-size="12.5" fill="#333">middle pair loses a gate that is</text>
+<text x="892" y="883" font-size="12.5" fill="#333">none of those kinds (carry).</text>
+<line x1="460.0" y1="790" x2="873.0" y2="703" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="735.0" y1="790" x2="975.0" y2="703" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="1015.0" y1="790" x2="1077.0" y2="703" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="335.0" y1="230" x2="490.0" y2="167" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="850.0" y1="230" x2="690.0" y2="167" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="150.0" y1="400" x2="206.0" y2="333" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="425.0" y1="400" x2="356.5" y2="333" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="670.0" y1="400" x2="485.5" y2="333" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="140.0" y1="590" x2="610.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="390.0" y1="590" x2="670.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="660.0" y1="590" x2="745.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="975.0" y1="590" x2="820.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="30" y="970" font-size="13" font-weight="bold" fill="#444">Evidence that shapes the search (not part of the proof chain)</text>
+</svg>
