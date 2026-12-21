@@ -822,3 +822,28 @@ Files: `Tiny/Sort22d{,Data,Fin,Base9}.lean`; scratch mirrors `data/twokey22/{m9_
   - `topBlock2_iff_dfr` proves this is **equivalent** to `TopBlock2`. It is the coordinator's suggested restatement, but as a bookkeeping identity it is not weaker.
   - Progress needs separate lower bounds on the three terms. Data: the total is ≥ 13 everywhere, the frontier can be 0, and typed + frontier can be 10.
   - The natural next piece is a lower bound on |dead|. The dead classes include the 4 block outputs, both-readers, swaps, and anything computed only from dead gates (e.g. a0 ⊕ b0 from the two level-0 outputs). These are all functions of the block bits alone, up to the constant tie.
+
+## MidSeq 5: the hidden level 1 (2026-12-21, lead)
+
+`SortVsCheck/MidFive.lean` is root-imported, with no sorry or axiom. Its theorems depend only on [propext, Classical.choice, Quot.sound]. Setting: width w + 3, the level-1 tie at c1 first, then level 0 at c0, whose composite is `blk w c0 c1` (`blk_comm`, BlockSeq.lean). In one derivation, L1 is the set of gates lost under the level-1 tie and LB the set lost under the block tie.
+
+**Proved:**
+- `lost_mono`: **L1 ⊆ LB**. A gate lost under the first tie stays lost under the block tie: triviality and normal-form equality survive a further atom substitution, and a merge partner that becomes trivial makes the gate trivial.
+- `extra_card`: **|LB \ L1| + N(block residual) = N(R1)**. The extra block losses are exactly the second (top) tie's loss on the level-1 residual.
+- `midSeq5_of_extra : Hidden5Extra → MidSeq 5`.
+- `masks_extra`: under `HiddenTopMaskColl`, every mask of a level-1 reader (of a hidden level 1) that survives the level-1 tie lies in LB \ L1. In other words the masks are extra block losses.
+
+**Open: `Hidden5Extra`.** If the level-1 tie at c1 loses exactly 5, then for some c0, |LB \ L1| ≥ 7 in every derivation.
+- By `extra_card` it is **equivalent to MidSeq 5**. Its use is that the mechanism statements now place *gates* in the extra set.
+- Data (coordinator): the second tie loses ≥ 9 given K = 5, so there is slack 2.
+- **Candidate sources of the 7, still to be counted distinctly:**
+  - the two level-0 outputs (dead under the block tie);
+  - the ≥ 2 level-0 readers (`pairReaders_two`);
+  - the masks of the level-1 readers (`masks_extra`, given `HiddenTopMaskColl`);
+  - successors of dead level-0 gates (the frontier lemma).
+- **The distinctness obstacles:**
+  - (i) a level-0 output or reader might already be in L1 (merged under the level-1 tie);
+  - (ii) a mask can itself be a level-0 reader (a mask a0 ⊕ X).
+  - The next step is a case split on whether the masks are level-0 readers.
+
+The corpus test of `Hidden5Extra` is the coordinator's figure (second-tie loss ≥ 9 given K = 5 on 5,435 circuits), because the extra set equals the second-tie loss by `extra_card`. I did not run a separate test.
