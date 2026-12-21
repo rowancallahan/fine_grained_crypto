@@ -246,3 +246,4 @@ import SortVsCheck.AstraSum
 public import SortVsCheck.TwoKeyCases
 public import SortVsCheck.Tiny.DegCount
 import SortVsCheck.AstraInterior
+import SortVsCheck.AstraAllPairs
