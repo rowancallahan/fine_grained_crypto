@@ -1,0 +1,7 @@
+mid data/core/twokey6/circuits/chain/chain_6.json r=44 top=(6,6) lvl1=(5,5) K=5 blockMax=17 residualTop=12
+mid data/core/twokey6/circuits/long/long_6.json r=40 top=(7,7) lvl1=(7,7) K=7 blockMax=14 residualTop=7
+mid data/core/twokey6/circuits/long/long_6.json r=46 top=(8,8) lvl1=(8,8) K=8 blockMax=16 residualTop=8
+mid data/core/twokey6/circuits/long/long_6.json r=43 top=(8,8) lvl1=(8,8) K=8 blockMax=16 residualTop=8
+mid data/core/twokey6/circuits/repo2/lsb_6.json r=39 top=(7,7) lvl1=(7,7) K=7 blockMax=14 residualTop=7
+mid data/core/twokey6/circuits/repo2/msb_6.json r=41 top=(8,8) lvl1=(8,8) K=8 blockMax=16 residualTop=8
+mid data/core/twokey6/circuits/repo2/newupper_6.json r=38 top=(6,6) lvl1=(7,7) K=7 blockMax=13 residualTop=6
