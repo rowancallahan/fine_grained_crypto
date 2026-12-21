@@ -8,16 +8,16 @@
 <text x="352" y="120" font-size="15" font-weight="bold" fill="#222">Full separation: every number of keys, every width</text>
 <text x="352" y="139" font-size="12.5" fill="#333">Sorting needs more gates than checking, always.</text>
 <text x="352" y="156" font-size="12.5" fill="#333">Open.lean:17 (sorry)</text>
-<rect x="120" y="230" width="430" height="100" rx="8" fill="#fdf1d6" stroke="#a86b00" stroke-width="2"/>
+<rect x="120" y="230" width="740" height="100" rx="8" fill="#fdf1d6" stroke="#a86b00" stroke-width="2"/>
 <text x="132" y="250" font-size="11" font-weight="bold" fill="#a86b00">PROVED IF THE LEMMA HOLDS</text>
 <text x="132" y="270" font-size="15" font-weight="bold" fill="#222">Three keys, every width</text>
 <text x="132" y="289" font-size="12.5" fill="#333">strictSeparation_three_all, TheLemma.lean</text>
 <text x="132" y="306" font-size="12.5" fill="#333">Width 1 to 4: fully proved. Width 5 and up: uses the one lemma.</text>
-<rect x="640" y="230" width="420" height="100" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="652" y="250" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
-<text x="652" y="270" font-size="15" font-weight="bold" fill="#222">Four or more keys</text>
-<text x="652" y="289" font-size="12.5" fill="#333">Not started. Candidate step (KeyStepFour) is untested.</text>
-<text x="652" y="306" font-size="12.5" fill="#333">Would reuse the &quot;add a key&quot; step if it extends.</text>
+<rect x="900" y="230" width="250" height="100" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="912" y="250" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
+<text x="912" y="270" font-size="15" font-weight="bold" fill="#222">Four or more keys</text>
+<text x="912" y="289" font-size="12.5" fill="#333">Not started. Needs a stronger</text>
+<text x="912" y="306" font-size="12.5" fill="#333">add-a-key step (4w per key).</text>
 <rect x="30" y="400" width="240" height="100" rx="8" fill="#e3f1e6" stroke="#2e7d4f" stroke-width="2"/>
 <text x="42" y="420" font-size="11" font-weight="bold" fill="#2e7d4f">PROVED</text>
 <text x="42" y="440" font-size="15" font-weight="bold" fill="#222">Three keys, width 1 to 4</text>
@@ -29,6 +29,14 @@
 <text x="302" y="459" font-size="12.5" fill="#333">sortFamBound_succ, and</text>
 <text x="302" y="476" font-size="12.5" fill="#333">FromTheLemma.lean:155</text>
 <text x="302" y="493" font-size="12.5" fill="#333">checker for 3 keys: at most 8w−5</text>
+<rect x="900" y="400" width="250" height="135" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="912" y="420" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
+<text x="912" y="440" font-size="15" font-weight="bold" fill="#222">LONG-KEY BLOCK ROUTE</text>
+<text x="912" y="459" font-size="12.5" fill="#333">Tie 2 bits at once: lose ≥ 12.</text>
+<text x="912" y="476" font-size="12.5" fill="#333">Tie 3 bits at once: lose ≥ 18.</text>
+<text x="912" y="493" font-size="12.5" fill="#333">Both together give three keys</text>
+<text x="912" y="510" font-size="12.5" fill="#333">at every width (step proved in</text>
+<text x="912" y="527" font-size="12.5" fill="#333">BlockRoute.lean). No base case.</text>
 <rect x="580" y="400" width="300" height="100" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
 <text x="592" y="420" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
 <text x="592" y="440" font-size="15" font-weight="bold" fill="#222">THE ONE LEMMA</text>
@@ -97,14 +105,15 @@
 <line x1="460.0" y1="790" x2="873.0" y2="703" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="735.0" y1="790" x2="975.0" y2="703" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="1015.0" y1="790" x2="1077.0" y2="703" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="335.0" y1="230" x2="490.0" y2="167" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="850.0" y1="230" x2="690.0" y2="167" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="150.0" y1="400" x2="206.0" y2="333" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="425.0" y1="400" x2="356.5" y2="333" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="670.0" y1="400" x2="485.5" y2="333" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="490.0" y1="230" x2="490.0" y2="167" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="1025.0" y1="230" x2="740.0" y2="167" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="150.0" y1="400" x2="194.0" y2="333" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="425.0" y1="400" x2="416.0" y2="333" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="670.0" y1="400" x2="749.0" y2="333" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="975.0" y1="400" x2="837.8" y2="333" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="140.0" y1="590" x2="610.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="390.0" y1="590" x2="670.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="660.0" y1="590" x2="745.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="975.0" y1="590" x2="820.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="856.0" y1="590" x2="820.0" y2="503" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="30" y="970" font-size="13" font-weight="bold" fill="#444">Evidence that shapes the search (not part of the proof chain)</text>
 </svg>
