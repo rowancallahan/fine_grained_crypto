@@ -472,3 +472,10 @@ Two-key lead: `Tests/IsolatedCheck.lean` (`deepFive4_no_frontier`, kernel `decid
 - So TopBlock3 is no longer a separate atom: it follows from TopBlock2 plus `TwoKeyTopSix` (top tie loses >= 6 at width >= 4; open). Also `strictSeparation_three_of_topSix_block22 : TwoKeyTopSix → BlockSix2At2 → ∀ W ≥ 1, StrictSeparation 3 W` (as reported by lead).
 - Machine lead attacks (not recomputed by me): block of 2 at width 5 floor 14; block of 3 at width 4 floor 20.
 - Ladder lead data: with dead gates counted, min (deadTyped + frontier) = 13 for block 2 at w >= 4, 20 for block 3; 11 at w = 3 (where BlockSix 2 is not needed).
+
+## Update 71 (2026-12-21 ~07:30 UTC)
+- Merged machine lead `TopFiveRefute.lean`, `CircTestLossC.lean` (hand merge; scan hit was a comment). Build: `Build completed successfully (5995 jobs)`.
+- REFUTED IN LEAN (axioms printed by me, standard three): `CircTest.not_topFiveAny : ¬TopFiveAny`; also `not_twoKeyThinMaskedOpen`, `not_twoKeyAM0OpenAdaptive`. Witness `topFour3`: 21 gates, width 3, top tie loses exactly 4 at both values (top readers masked by a bottom input).
+- CHANGED: route `topBlock2_of_midSeqMax` / `topBlock2_of_midSeq56` (hypothesis TopFiveAny) is dead as stated (true implications from a false hypothesis). Live block-2 route reverts to `topBlock2_of_midSeq : NonTopFive → MidSeq 5 → MidSeq 6 → MidSeq 7 → TopBlock2` (or `topBlock2_of_topSeq`). Old: TopFiveAny (some top tie loses >= 5, width >= 2). New: MidSeq 7 (level-1 tie loses exactly 7 ⇒ residual top tie loses >= 5 for some value; data min 6).
+- AT RISK: `TwoKeyTopSix` (top tie >= 6 at width >= 4; data min 6, never attacked) — used by `topBlock3_of_topSix` and `strictSeparation_three_of_topSix_block22`. Machine lead asked to attack at widths 4, 5.
+- Machine lead data: level-1 best loss exactly 6 does occur (4 circuits; residual top loss >= 8), correcting the in-session agent's "never"; annealing did not break MidSeqMax 5/6 (floors: residual 9 and 7).
