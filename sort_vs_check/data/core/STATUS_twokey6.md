@@ -1074,3 +1074,21 @@ Full build: `Build completed successfully (5993 jobs).` The three definitions' d
 - At K = 5: width 3 has 11 circuits with min residual 9 (need < 7); widths 4–6 have min residual 12.
 - Annealing (`OBJ=mid6` from care_six, `OBJ=mid5` from careFive22, ~10 min each): best block-max 13 at K = 6 (residual 7) and 14 at K = 5 (residual 9). **MidSeqMax 5 and 6 are unbroken.**
 - `OBJ=top` at width 2 (from w2_pool): floor 5, so TopFiveAny holds on all width-2 circuits found. The refutation is at width 3.
+
+## **TwoKeyTopSix is false** (TopSixRefute.lean)
+`theorem SortVsCheck.CircTest.not_twoKeyTopSix : ¬ TwoKeyTopSix`, with axioms `[propext, Classical.choice, Quot.sound]`.
+Full build: `Build completed successfully (5997 jobs).` The docstring now cites it. `topBlock3_of_topSix` and `strictSeparation_three_of_topSix_block22` now rest on a false hypothesis.
+
+**Witness `topFive4`.** 28 gates, width 4, reduced (grow/found/top5_w4n.json). Exact losses by level, both values: (5, 7, 7, 6/5). The top tie loses exactly:
+- 9 = t ⊕ u (both-reader, constant);
+- 13 = t ∧ u and 14 = 13 ∨ 9 (= t ∨ u), the outputs;
+- **17 = u ⊕ g16** (masked top reader);
+- 22 = ¬(t⊕u) ∧ g20 (constant successor).
+So 2 outputs + 2 readers + 1 constant successor; the masked reader replaces the second raw reader.
+
+- Found by `OBJ=top lake exe grow anneal 8 4 60 …` from four_mask in under 10 minutes. The run from deepFive4 stays at 6.
+- Proof: the original class-loss bridge at j = 0 for the circuit and its dual (23 representatives each), with `embAt_zero` to match `emb0`.
+- Width 5 OBJ=top: not run yet.
+
+## MidSeq 7 / MidSeqMax 7 attack (width 4)
+`OBJ=mid7` (level-1 best loss exactly 7, minimise the max over c0 of block loss), from the 25-gate deep-5 circuit, ~10 min: best block loss 13, residual top loss 6. A counterexample needs a block < 12, i.e. residual ≤ 4. **Unbroken.** No width-4 circuit with a topFour3-like residual has been built yet.

@@ -19,6 +19,7 @@ Both are OPEN; they appear only as hypotheses.
 namespace SortVsCheck
 open scoped Classical
 
+/-- **REFUTED:** `SortVsCheck.CircTest.not_twoKeyTopSix` (TopSixRefute.lean), from a 28-gate width-4 sorter whose top tie loses exactly 5 at both values. Kept for reference; do not use. -/
 def TwoKeyTopSix : Prop :=
   ∀ w : ℕ, 2 ≤ w → ∀ S : Finset (BF (2 * (w + 2))), SL S →
     (∀ p, IsWire S (fun z => sort2 (w + 2) z p)) →
