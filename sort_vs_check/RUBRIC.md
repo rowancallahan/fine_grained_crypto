@@ -281,3 +281,7 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - `data/astra/PAIR_FIVE.md`: claim — in any two-key sorter of width ≥ 3, at each interior pair some tie value loses ≥ 5 classes, no size bound. Sharp by the 224-gate circuit. Only Boolean slice facts are machine-checked (`AstraSlice.lean`). Would give `PairFiveAt3`, and with `TwoKeyBase9` the width-3 seed 14.
 - Under review/formalisation by the three-key lead. Not counted as proved.
 - If it holds: size-free 5 per interior tie (so 5m − O(1) for two keys, up from 4m), and the remaining atom is exactly one class per level under a size bound: N ≤ 6m−5 ⇒ some tie loses ≥ 6.
+
+### Update 35 — old `one_lemma` formally refuted
+- `AstraFiveRefute.lean`: `not_twoKeyPairSixFrom1` (class-loss bridge `CircTestLoss.lean`). Axioms printed by me: see commit. The change of `one_lemma` on 2026-12-21 is now backed by a Lean theorem, not a hand transfer.
+- Class-level SAT adversary logs at r = 20, 24, 28 (every tie ≤ 6): empty so far.
