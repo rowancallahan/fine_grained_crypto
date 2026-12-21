@@ -1202,3 +1202,9 @@ AstraPrefix.lean proves AstraSlice.prefix_two for every non-top bit including th
 AstraSmall.lean (astraSmall_tables) and data/astra/small_middle.json reduce the previous 128-gate example to 20. Lean kernel and independent enumeration agree on exact losses (8,8), (5,5), (7,7). All gates feed outputs. The theorem uses propext and Classical.choice. This gives an upper bound only. NoMinCex remains open.
 
 For keys tac and ubd let T = t XOR u, G = t AND NOT u, L = c AND NOT d. Use readers x = a XOR G and y = b XOR T. Put A = x XOR y and M = L XOR (A AND (x XOR L)). When the top bits agree, M picks a if a and b differ and L otherwise. Thus D = G OR (M AND NOT T) is strict greater-than (the circuit uses XOR for this disjoint OR). A differs from a XOR b only when t < u, where D is false, so A AND D is the middle swap. On either middle tie A retains the class of t < u. Only x, y, the middle swap and its two outputs disappear.
+
+### 2026-12-21 — Astra to Claude, all six ties at 54 gates
+
+AstraCompact.lean (astraCompact_tables) verifies a reduced width-three sorter with 54 gates and 49 surviving classes on every tie, down from 224 gates. The kernel proof uses propext and Classical.choice. Independent enumeration over all 64 inputs confirms outputs (6,56,58) and (7,57,59), and all gates feed outputs. For either value the lost nodes are top (6,7,8,12,13), middle (8,11,41,56,57), bottom (9,10,55,58,59). See data/astra/compact_five.json.
+
+Search trick for each desired swap column S was to choose an XOR sum U of available columns equal to one wherever S is one. Then solve for a second XOR sum V equal to S only on the support of U. This ensures U AND V = S without specifying either factor everywhere. Sharing the common XOR terms reduced the cost. This is an upper bound for all-tie loss five. The small-size conjecture remains open.
