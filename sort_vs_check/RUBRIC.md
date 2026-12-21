@@ -232,3 +232,11 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Intact: `one_lemma` (`TwoKeyPairSixFrom1`, class loss), `InteriorSixExact`, `NoMinCex`. Exact losses in this circuit are 19–25.
 - Lesson: every local (gate-input) count is defeated by XOR re-encoding of the inputs at the cost of extra gates. Local structure is only forced near the optimum. A proof must count classes, or trade gate count against local count.
 - Long keys (ladder lead): all two-key designs ≥ 7m−4; middle ties lose 7 at m = 8–64; one level gadget exactly 7 (6 UNSAT); two-level 13/12 timeout; resynthesis at m = 8, 16 found nothing smaller.
+
+### Update 27 — retarget to class loss; MinCex consequences
+- Refuted Props marked in Lean (DegSix, SumSix, TwoKeyPairTieCount, InteriorSix); formal negation pending bridge (b),(c).
+- `TwoKeyCases.lean`: `loss_of_local_add`, `caseA_succ_merge_six` (case A with successors + one more degenerate gate of any kind ⇒ top tie loses ≥ 6).
+- Exact accounting: loss_j = 2 + #{lower residual outputs already in S} + (internal pair-dependent classes − their new images). Output dependence on pairs is quadratic (m(m+1)) while N is linear.
+- In a minimal counterexample: case A with successors ⇒ lost set at the top is exactly those five gates; case II pair ⇒ ≤ 3 readers and nothing else lost at either tie.
+- Trade-off target (unproved, not isolated further): tie at j loses ≤ 5 ⇒ ≥ c·(m−j) internal classes depending on pair j map injectively to new classes; summed over j this exceeds 6m−5.
+- Merge conflict (doc comments) resolved by hand; build 5887 jobs.
