@@ -793,3 +793,9 @@ So **block 3 needs no new block atom**: `TopBlock2` plus one single-tie statemen
 - On data, `TwoKeyTopSix` (≥ 6 at the top, widths ≥ 4) is exactly what makes the exact cases vacuous.
 - `TopBlock2` is needed anyway for BlockSix 2.
 - The alternative `BlkSeq3 13` is a residual single-tie statement (top tie ≥ 5 after a 13-loss block). It holds on data, but it is a new conditional atom.
+
+### Background runs (update)
+
+- **Two-level two-key gadget g2l at 13 gates, `exact.synth`:** TIMEOUT at 14400 s (`data/longkeys/g2l_13_long.log`). No result: 13 is neither excluded nor found. Sizes 12 and 13 stay open, and the best known is 14.
+- **Same gadget, `gsat` encoder:** the process ended without writing anything (`gs_g2l_13_long.log` is empty). No result.
+- **Interior-pair SAT runs** (`adv_deg_pair.py 3 17|18 5 7200`, PAIRS=1): still running at about 220 CPU-min each, with empty logs. Nothing to report.
