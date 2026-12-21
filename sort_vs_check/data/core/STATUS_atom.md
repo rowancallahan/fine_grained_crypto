@@ -309,3 +309,33 @@ Build: `lake build SortVsCheck.CircuitLayer` and `lake build SortVsCheck.Tests.A
 - Sorry warnings are unchanged: `Open.lean:17`, `Statements.lean:48, 58, 71`, `TheLemma.lean:26`.
 - **Caveat on `MaskedReader` / `MaskedTopReaderLocal`.** They are stated on the unrestricted derivation of S: exactly one gate has an input equal to ±(top bit r). The prose MaskedTopReader is stated in U = S|_{t=0}, *after* the AND/OR/first-non-symmetric layer is removed. In a sorter family the top outputs AND(a0,b0) and OR(a0,b0) usually read both top bits directly, which violates the single-reader hypothesis. So the Lean Prop is **narrower** than the prose claim: its hypothesis rarely holds, and it is not equivalent to it.
 - The faithful version needs the derivation of U, the image of S under `upd t false`. `exists_der` gives one, but the gate indices are not related to S's. Left as a follow-up. The Lean Props are kept under their current names, documented here as the narrow form.
+
+## SumSix by double counting: per-pair forced gates (2026-12-21, lead; hand analysis, Lean in progress)
+
+SumSix (machine data): Σ_j max_c D_j(c) ≥ 6·width. Double counting gives Σ_j D_j = Σ_gates #{j : the gate is LocalDegen under the tie at j}. The plan is to bound each pair's share from below.
+
+**Per pair j, any position: at least 2 (proof sketch; being formalised as `pairReaders_two`).**
+- **Readers of each bit.** If no gate has an input equal to ±b_j, then every gate function is independent of b_j, by induction over the derivation. But the outputs depend on b_j, so b_j has a reader; likewise a_j.
+- **Not one shared reader.** Suppose a single gate G reads both bits and nothing else does. Then G depends only on (a_j, b_j), and every gate function factors through G's value. On the sub-cube where all other bits of a and b are equal, min at j is a_j∧b_j and max is a_j∨b_j. G is one bit, so on two of the points (0,0), (0,1), (1,1) it takes the same value, and on each such pair min or max differs. Contradiction.
+- **Conclusion.** So ≥ 2 distinct readers. Each is LocalDegen under the tie at j (its input becomes constant), for both tie values. **Σ_j D_j ≥ 2·width.**
+
+**Per non-top pair j: at least 3 unless the pair is XOR-masked.**
+- **Definition.** XOR-masked means every reader has exactly one pair-literal input and is XOR-type, and no gate depends only on (a_j, b_j).
+- **(i) A gate G depends only on the pair.**
+  - G is constant under the tie.
+  - Non-top outputs depend on other bits, so G is not an output and has a consumer H outside the pair-only gates. H is LocalDegen, because its parent is constant.
+  - A second reader R exists by the one-bit argument. R ≠ H, since H = R would make R pair-only.
+  - So the count is ≥ 3: G, H and R.
+- **(ii) A reader is AND-type**, r = (x⊕α)∧y with x a pair literal.
+  - Tie with c = α: r becomes constant.
+  - A non-top output is never AND-type in a pair literal. For example, with a_j = 0, min_j = ¬s∧b_j is not identically 0, and similarly for the other forms. So r has a consumer s′, which is LocalDegen.
+  - If s′ is the other reader R₂ = op(r, b_j), then R₂ is also constant under the tie. The same check shows R₂ is not an output, so its consumer gives the 3rd gate.
+  - So ≥ 3.
+- **XOR-masked:** only the 2 readers are guaranteed. The masked-pair example (k = b_j⊕m, g = a_j⊕k) shows the reader argument alone gives no more.
+
+**Top pair.** 3 at the restriction level (`step4_split`: AND, OR and the first non-symmetric gate). At the LocalDegen level under the full tie, 2 readers are guaranteed by the argument above. AND(a0,b0) and OR(a0,b0) are outputs and may have no consumers, so the cascade bonus is not available there.
+
+**How far the sum gets.**
+- Unconditionally: 2 per pair, so Σ ≥ 2·width.
+- If no pair is XOR-masked: ≥ 3 per non-top pair, so Σ ≥ 3·width − 1.
+- **Gap to 6·width:** 3 per pair, or 4 per masked pair. In the data the excess comes from (a) cascades: successors of constant gates beyond the first; (b) twins: merged inputs; (c) gates degenerate under *several* ties, where a gate reading literals of two pairs counts once for each. Item (c) is pure double counting, invisible per pair. A gate with literal inputs from pairs j and j′ contributes to both D_j and D_j′. The next lemma to try is a lower bound on such two-pair gates, since comparison chains must combine information across pairs.
