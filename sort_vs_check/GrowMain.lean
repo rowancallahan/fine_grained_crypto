@@ -283,10 +283,30 @@ def anneal (n w rmax iters seed0 lam : Nat) (gs0 : Circ) : IO Unit := do
   let mut gs := gs0
   let mut seed := seed0
   let blk := ((← IO.getEnv "BLOCK").getD "0").toNat!
-  let mval := fun (g : Circ) => if blk == 0 then ((losses n w g).drop 2).foldl max 0
+  let deep := ((← IO.getEnv "DEEP").getD "0").toNat!
+  -- level-2 mask penalty: non-output readers of level 2 that are not XOR-masked, plus equal masks
+  let maskPen := fun (g : Circ) => Id.run do
+    let T := evalC n g
+    let F := full n
+    let outs := [sortOut n w 0 2, sortOut n w 1 2].map (key F F)
+    let mut bad := 0
+    let mut cos : List Nat := []
+    for h : i in [0:g.length] do
+      let (a, b, tt) := g[i]!
+      let ia := a == 4 || a == 5
+      let ib := b == 4 || b == 5
+      if (ia || ib) && !outs.contains (key F F T[n + i]!) then
+        if (ia && ib) || !(tt == 6 || tt == 9) then bad := bad + 1
+        else cos := (key F F T[if ia then b else a]!) :: cos
+    if cos.length != cos.eraseDups.length then bad := bad + 1
+    return bad
+  let mval := fun (g : Circ) => if deep > 0 then ((losses n w g).drop 4).foldl max 0
+    else if blk == 0 then ((losses n w g).drop 2).foldl max 0
     else (blockLosses n w blk g).foldl (fun m x => max m x.2.2) 0
   let cost := fun (g : Circ) =>
-    if blk == 0 then let l := losses n w g; let nt := l.drop 2
+    if deep > 0 then let d := (losses n w g).drop 4
+      10 * d.foldl max 0 + d.sum + lam * g.length + (if deep == 2 then 30 * maskPen g else 0)
+    else if blk == 0 then let l := losses n w g; let nt := l.drop 2
       10 * nt.foldl max 0 + nt.sum + (l.take 2).foldl max 0 + lam * g.length
     else let bl := (blockLosses n w blk g).map (·.2.2)
       10 * bl.foldl max 0 + bl.sum + lam * g.length
@@ -308,13 +328,40 @@ def anneal (n w rmax iters seed0 lam : Nat) (gs0 : Circ) : IO Unit := do
     if c' ≤ cur || u < Float.exp ((cur.toFloat - c'.toFloat) / temp) then
       gs := g'; cur := c'
       let m := mval gs
-      if m < best[gs.length]! then
+      if m < best[gs.length]! && (deep != 2 || maskPen gs == 0) then
         best := best.set! gs.length m
         IO.println s!"it {it}: r={gs.length} max={m} loss={losses n w gs}"
         IO.println s!"circ {gs}"; (← IO.getStdout).flush
   for r in [0:best.size] do
     if best[r]! < 1000 then IO.println s!"curve r={r} minMaxLoss={best[r]!}"
 
+
+/-- deep-tie reader report: readers of level j with shape (1 both, 2 AND-type, 3 XOR-masked) and
+restriction (`c0`/`c1` constant, `+v`/`-v` equal to node v up to sign, `new`), lost list, extra-loss tags -/
+def deepTie (n w : Nat) (T : Array Nat) (gs : Circ) (j : Nat) (c : Bool) :
+    List (Nat × Nat × String) × List (Nat × Nat) × List (Nat × String) × Bool := Id.run do
+  let F := full n
+  let M := tieMask n j c
+  let isIn := fun u => u == 2 * j || u == 2 * j + 1
+  let restr := fun (x : Nat) =>
+    if x &&& M == 0 then "c0" else if x &&& M == M then "c1" else
+    match (List.range (n + gs.length)).find? (fun v => key F M T[v]! == key F M x && T[v]! != x) with
+    | some v => s!"±{v}" | none => "new"
+  let mut rds : List (Nat × Nat × String) := []
+  for h : i in [0:gs.length] do
+    let (a, b, tt) := gs[i]!
+    if isIn a || isIn b then
+      let isOut := [sortOut n w 0 j, sortOut n w 1 j].any fun o => key F F o == key F F T[n + i]!
+      let shape := if isOut then 0 else if isIn a && isIn b then 1 else if tt == 6 || tt == 9 then 3 else 2
+      rds := rds ++ [(n + i, shape, restr T[n + i]!)]
+  let lost := lostList n w T gs j c
+  let constRd := (rds.filter fun r => r.2.1 != 0 && (r.2.2 == "c0" || r.2.2 == "c1")).map (·.1)
+  let nonOut := rds.filter (·.2.1 != 0)
+  let extra := (lost.filter fun p => p.2 == 3 || p.2 == 4 || p.2 == 5).map fun (v, _) =>
+    let (a, b, _) := gs[v - n]!
+    (v, if constRd.contains a || constRd.contains b then "C-const"
+        else if nonOut.all (·.2.1 == 3) then "C-masked" else "other")
+  return (rds, lost, extra, nonOut.all (·.2.1 == 3))
 
 /-- LostSets checks for one circuit: per value choice `c` (c₀ = false) returns
 (c, losses per level, FiveAt, Disj (i) violations, (ii) violations, |top ∩ L₁|, never-lost count, overlap detail) -/
@@ -373,6 +420,21 @@ def repair (n w rmax steps seed0 : Nat) (gs0 : Circ) : IO Unit := do
     (← IO.getStdout).flush
 
 public def main (args : List String) : IO Unit := do
+  if args[0]! == "deep" then
+    -- deep N W FILE...: reader shapes at deep ties (levels ≥ 2)
+    let n := args[1]!.toNat!; let w := args[2]!.toNat!
+    for path in args.drop 3 do
+      let js ← IO.ofExcept (Json.parse (← IO.FS.readFile path))
+      let cs ← IO.ofExcept (js.getObjValAs? (Array (Array (Array Nat))) "circuits")
+      for c in cs do
+        let gs : Circ := c.toList.map fun g => (g[0]!, g[1]!, g[2]!)
+        let T := evalC n gs
+        IO.println s!"circuit {path} r={gs.length}"
+        for j in [2:w] do
+          for cv in [false, true] do
+            let (rds, lost, extra, allR3) := deepTie n w T gs j cv
+            IO.println s!"  tie ({j},{if cv then 1 else 0}) loss={lost.length} allR3={allR3} readers={rds} extra={extra}"
+    return
   if args[0]! == "block" then
     -- block N W A FILE...: block-tie losses; kinds 0 out 1 rd 2 X 3 cs 4 eq 5 nl 6 rd∧X
     let n := args[1]!.toNat!; let w := args[2]!.toNat!; let a := args[3]!.toNat!

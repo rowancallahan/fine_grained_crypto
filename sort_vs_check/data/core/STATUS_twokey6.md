@@ -971,3 +971,27 @@ Lost kinds at the worst block, averaged over the circuits attaining the minimum:
 | 6, A=3 (r = 38, loss 21) | 6 | 6 | 3 | 6 | 0 | 0 |
 
 Per block level the pattern is 2 outputs + 2 readers + 1 swap + 2 constant successors ≈ 7 per level, i.e. 14 for A = 2 and 21 for A = 3. The constant successors are the carry/selector gates fed by the block's readers (the parity/diff accumulators of the previous section). Equal-parents and non-local losses are rare.
+
+## Deep ties: reader shapes, C-const vs C-masked (`lake exe grow deep N W FILE...`)
+For each deep tie (level j ≥ 2, both values), the exe prints:
+- every reader of a_j / b_j with its shape: R1 = reads both, R2 = AND-type, R3 = XOR with a non-level-j co-input, plus outputs separately;
+- what each reader restricts to: constant, ± an existing node, or new;
+- each loss outside out/rd/swap, tagged **C-const** (a parent is a non-output reader that went constant), **C-masked** (all non-output readers are R3), or other.
+
+Logs: grow/deep_w{4..8}.out; summary script grow/deepsumm.py.
+
+| width | deep ties | loss distribution | all-R3 ties | source of the 6th+ class at loss ≥ 6 ties |
+|---|---|---|---|---|
+| 4 | 1364 | 5:181, 6:216, 7:706, 8:221, 9:40 | **0** | C-const 842, C-const+other 293, third reader 23, other 16, S4-kinds only 9 |
+| 5 | 42 | 5:3, 6:7, 7:18, 8:14 | 0 | C-const(+other) 37, third reader 2 |
+| 6 | 56 | 5:2, 6:10, 7:24, 8:20 | 0 | C-const(+other) 50, third reader 4 |
+| 7 | 50 | 6:10, 7:22, 8:18 | 0 | C-const(+other) 48, third reader 2 |
+| 8 | 96 | 5:3, 6:15, 7:56, 8:22 | 0 | C-const(+other) 91, third reader 2 |
+
+- **No deep tie in any held circuit has all readers XOR-masked.** Every deep tie has an R1 (both-reader, typically diff_j) or an R2 reader.
+- The common non-output reader sets are {R1, R2} (width 4: 750), {R1, R1} (398), {R1, R3} and {R1, R2, R3}.
+- **Every deep tie with loss 5 is at the bottom level** (width 4: 181, all level 3; widths 5, 6, 8: level m−1).
+- No interior deep level (2 ≤ j ≤ m−2) loses ≤ 5 in any held circuit.
+- At loss-6 interior ties the sixth class is a **C-const successor**: a gate fed by diff_j (R1, constant on the tie). For example, the four_mask accumulator 14 = diff₂ ⊕ mask.
+- At the bottom, the sixth is a third reader (four_mask 15 = d⊕f, read at levels 2 and 3).
+- So C-masked has no instance to test yet. All data sixths are C-const or third reader.
