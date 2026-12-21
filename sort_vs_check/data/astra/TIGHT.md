@@ -159,3 +159,9 @@ Write m for the low width at a two-key node of width m+1. With one class lost on
 ### Strict majority after two ignored inputs
 
 For a constant true row, twoKey_gate_parent fixes the low parent to b on strict inversions. With two distinct ignored inputs, inversion_majority proves that weak inversions with parent b occupy strictly more than half the low cube. Each ignored bit admits ties satisfying one literal by changing that bit to force strict inversion. The two literals are distinct, even for opposite keys in one column. Swap the keys off the diagonal and complement both on the diagonal. This involution injects the excluded assignments into the admitted ones and misses an admitted tie whose complement is also admitted. At m ≥ 4 the m+2 support bound leaves at least two ignored inputs. Applying topPair_capacity on this smaller domain with the mask class erased remains to be formalized.
+
+### One additional dependent class for a constant true row
+
+Lean theorem twoKey_constant_three_add_one applies after fixing one top bit to zero in a two-key sorter of width m+1, m ≥ 2. Assume a nontrivial dependent mask through which every nontrivial wire factors, with a passing false row, a constant true row, and a top-independent parent whose low restriction ignores two distinct coordinates. Then at least 3m+1 classes depend on the remaining top bit.
+
+On the majority from inversion_majority the mask's evaluation pair is constant. The generalized capacity argument still requires m non-output classes after omitting that mask. The mask itself is outside the 2m low output classes by twoKey_parent_nonOut. This count requires no size hypothesis. At N(T) = 4m+1 it leaves at most m independent classes. The support argument guarantees the two ignored coordinates for the selected exact mask at m ≥ 4. A dependent class can survive tying the pair, so this does not imply TwoKeyPairSixFrom1.

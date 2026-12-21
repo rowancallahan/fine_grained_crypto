@@ -160,3 +160,29 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Two-branch count: every low output is forced to combine r with h-information (a "meeting"), but nothing forces the meeting gate to be locally degenerate; it may merge non-locally or not die.
 - Atom now: in the stuck case, two meetings are local (twin or constant input) or non-local merges. Unchecked on data whether the hypothesis even occurs in small sorters.
 - Recurring obstruction, third appearance: an arbitrary mask function h with no structure (three-key O2, masks-meet, shear closure).
+
+### Update 16 — Lean test harness; circuit layer; exactly-6 configurations
+- `CircTest.lean` (computable `degCount`, `maxDeg`, `isSorter`), `lake exe degsix`: agrees with Python on all 3769 circuits, all are sorters. Link `degCount` ↔ `LocalDegen` NOT proved (stated in file header).
+- `CircuitLayer.lean`: `lemmaD_local`, `DegSix := TwoKeyPairTieCount`, `degSix_imp_pairSix`, `strictSeparation_three_of_degSix`. Open Props `MaskedTopReader(Local)` are narrower than the prose claim (stated on S, not on U = S|t=0); follow-up needed.
+- Exactly-6 circuits (14 at width 2, 1 at width 3): six = readers (2–4) + successors of constant gates (2–4). No merged-input gate in any tight circuit; ≥ 2 constant-successors in every one.
+- SAT adversary (D ≤ 5 everywhere): no answer yet at width 2 (700 s) or width 3.
+- Build 5859 jobs; sorry lines unchanged.
+
+### Update 17 — stuck case tested in Lean (`lake exe masktest`)
+- Hypothesis (single XOR reader of t' in the restricted circuit, no gate recomputes ±t') occurs: 371/7660 cases at 17 gates, 212 at 18, 137 at 19 (width 3); 41/292 at width 2.
+- Width 3: refined claim (two more beyond 3+1, local or non-local) holds in all 720 cases. Purely local in 718; 2 exceptions (19 gates) use one non-local merge at the top tie.
+- Optimal circuits: always 5 constant-input + 1 twin-input.
+- Exe outputs are computations, not theorems (Nat-table ↔ `LocalDegen` bridge unproved).
+
+### Update 18 — shapes of the stuck case; Astra lemma
+- Optimal width-3 stuck cases (371): 4 shapes; always exactly one twin gate with r as an input (S1/S3 = masks meet, 232 cases). Off optimum ~20 shapes each; "twin at r" fails in 2/212 (18 gates), 12/137 (19 gates). No small shape classification for general circuits.
+- The 2 non-local exceptions are one 19-gate circuit: top (5,5), middle (8,8), bottom (5,5). Pair choice rescues it.
+- Astra: `twoKey_constant_three_add_one` (≥ 3m+1 classes depend on remaining top bit under a mask hypothesis); Astra says it does not give six losses under a tie.
+- Reading: local structure is clean only at the optimum. A proof for all circuits cannot go through shapes at one fixed pair; it needs the pair choice (when top is weak, another pair is strong) or a trade-off (weak tie ⇒ extra gates).
+
+### Update 19 — trade-off tables; candidate averaged statement
+- Width 3, 4413 circuits (17–20 gates, non-uniform): **D_top + D_mid + D_bot ≥ 18 = 6w on every circuit**; D_top ≤ 5 ⇒ D_mid ≥ 8; best D = 6 only once, at r = 18; at r = 17 best D ≥ 7.
+- Candidate **SumSix**: Σ_j max_c D_j(c) ≥ 6w. Implies DegSix by averaging. Untested at width 2 and ≥ 4.
+- Σ_j D_j = Σ over gates of (number of pairs whose tie collapses it): a double-counting target, no pair choice needed.
+- SAT adversary for D ≤ 5 everywhere: timed out at widths 2, 3. No conclusion.
+- Astra: `der_exact_loss` (AstraLoss.lean): exact class loss = gates trivial or merging non-locally.
