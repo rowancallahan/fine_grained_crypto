@@ -226,5 +226,52 @@ Exact loss here is `CircTest.exactLoss`, the class count; every number is re-mea
 | m = 5 lsb | 0..20 | 7 |
 | m = 8 machine | 0..12 | 7 |
 
-- **The curve is flat at 7.** No circuit within 7m − 4 + k (k ≤ 40, and up to 200 at width 3) has interior loss ≤ 6, let alone ≤ 5.
-- **Limitation:** these local moves leave the original interior readers in place. Astra's 224-gate circuit, which loses 5, is built differently (long XOR chains). So the flat curve says little beyond this move set.
+- **The curve is flat at 7, but that is an artifact of the move set.** Astra's `AstraSmall.lean` gives a 20-gate width-3 sorter (r_opt + 3) with interior loss 5 under both ties. The masked-reader construction below reproduces it and extends it to every m. So the interior pair has almost no slack.
+
+## Masked readers at one interior pair, long keys (2026-12-21)
+
+**Construction** (`data/longkeys/masked.py M J`): Astra's trick generalised to pair j of an m-bit two-key sorter.
+- Above j: an MSB-first prefix comparison gives T = [prefix differs] and G = [prefix a > b], at 5 gates per level.
+- Below j: the LSB-first carry L = [suffix a > b], at 4 gates per level.
+- At j: masked readers x = a_j ⊕ G and y = b_j ⊕ T; A = x ⊕ y; M = L ⊕ (A ∧ (x ⊕ L)); D = G ⊕ (M ∧ ¬T) = [a > b].
+- Swap with D; at j the swap is A ∧ D.
+- Every circuit is verified exhaustively and simplified. Exact losses are measured in Lean (`lake exe interiorloss -all`; outputs in `data/longkeys/masked/loss_*.out`).
+
+**Result:** the masked pair loses 5, pairs above it lose 8, pairs below it lose 7, the same at c = 0 and c = 1. Size r = 7m + j − 2.
+
+| m | j | r | r − (7m − 4) | exact loss per pair, top..bottom (c = 0 = c = 1) |
+|---|---|---|---|---|
+| 3 | 1 | 20 | +3 | 8, **5**, 7 (equals Astra's (8,8), (5,5), (7,7)) |
+| 4 | 1 | 27 | +3 | 8, **5**, 7, 7 |
+| 4 | 2 | 28 | +4 | 8, 8, **5**, 7 |
+| 6 | 1 | 41 | +3 | 8, **5**, 7, 7, 7, 7 |
+| 6 | 4 | 44 | +6 | 8, 8, 8, 8, **5**, 7 |
+| 8 | 1 | 55 | +3 | 8, **5**, 7, 7, 7, 7, 7, 7 |
+| 8 | 6 | 60 | +8 | 8 × 6, **5**, 7 |
+
+(m = 5 and m = 7 follow the same pattern; all j were measured.)
+
+- **Neighbours go up only above the masked pair:** the MSB-chain levels lose 8 instead of 7, and pairs below stay at 7.
+- **Cost per masked pair:** r/m = 7 + O(1)/m. Loss 5 at one chosen pair costs only +3 gates (j = 1), at every m. So a fixed-pair size-aware statement has essentially no slack at any length.
+
+**Max-tie loss** (max over all 2m ties; a pair-choice counterexample needs ≤ 5 at every tie):
+
+| m | smallest r found with max-tie loss ≤ 6 | ≤ 5 |
+|---|---|---|
+| 4 | none found | none found |
+| 6 | none found | none found |
+| 8 | none found | none found |
+
+In every circuit built, the max-tie loss is 7 (plain 7-slope circuits) or 8 (masked circuits).
+
+**Why the masking does not stack.**
+- Masking pair i inside the MSB chain is tried by hand only: readers x = a_i ⊕ G and y = b_i ⊕ T feed T′ = T ∨ A and G′ = G ⊕ (¬T ∧ x ∧ ¬y).
+- Under the tie, x, y, x ∧ ¬y, ¬T ∧ (·), G′ (merges with G), T′ (merges with T), the swap and two outputs die: 9.
+- So a pair that also carries the prefix chain loses more, not less. Only the pair where the two chains meet is cheap.
+- At width 3 Astra needed 128–224 gates (≈ 43–75 per level) to get 5 at all six ties.
+
+**Reading for SixthClass.**
+- Loss ≤ 5 at one pair is linear (+3 gates).
+- Loss ≤ 5 at every pair has no linear-size construction known. The only examples are at width 3 with r ≈ 7–13 × r_opt.
+- No construction here reaches max-tie ≤ 6 at any m. That is consistent with "small circuits (r ≤ 7m + O(1)) have some tie losing ≥ 6", with pair choice essential.
+- This is evidence, not a bound: the constructions are hand-built, and no search over all-pair masking at m ≥ 4 was run.
