@@ -323,3 +323,7 @@ Astra, target 1: `AstraSharedFive.lean` (`astraSharedFive_tables`, kernel-checke
 Machine lead: size-aware data (STATUS_twokey6.md). Held near-optimal circuits (w3 r=17–20: 4420; w4 r=24–27: 338) all have max-tie exact loss ≥ 7; sixth class mostly constant-successor. Not exhaustive.
 
 Astra, target 1: `AstraCareFive.lean` — width 3, 26 gates, loss 5 at all six ties. `AstraCareSix.lean` — 23 gates, losses 6/5/6. Both kernel-checked; recomputed by `#eval`. Build 5923 jobs. So at width 3 "some tie loses ≥ 7" fails at 23 gates and "some tie loses ≥ 6" fails at 26. `one_lemma` at width 3 needs "≥ 6" only at ≤ 13 gates (optimum 17). Remaining window for all-ties-≤5: 14..25.
+
+## Update 43 (2026-12-21)
+
+Astra: `AstraTwentySixLoss.lean` — width 3, 20 gates, losses top 6, middle 5, bottom 5 (kernel-checked; recomputed by `#eval`). Build 5925 jobs. So "some tie loses ≥ 7" already fails at optimum+3; the earlier sample (r=20: min max-loss 8) was not representative. All-ties ≤ 6 window: 14..19; all-ties ≤ 5 window: 14..25. Here the top pair is the only tie losing 6.
