@@ -284,3 +284,4 @@ public import SortVsCheck.InteriorFiveDual
 public import SortVsCheck.InteriorFiveSeed
 public import SortVsCheck.InteriorFiveBridge
 public import SortVsCheck.DeepSplit
+public import SortVsCheck.Tiny.Sort22dBase9

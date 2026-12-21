@@ -1,0 +1,21 @@
+import SortVsCheck.Tiny.Sort22d
+import SortVsCheck.Tiny.Sort22dData
+open SortVsCheck SortVsCheck.Sort22d SortVsCheck.Sort22b SortVsCheck.Sort22c
+
+def cntM (p : ℕ) (U0 U1 : List ℕ) (tg : List ℕ) (K : ℕ) :
+    ℕ → List ℕ → List (ℕ × ℕ) → List (ℕ × ℕ) → ℕ × ℕ
+  | 0, L, S0, S1 => if okS p K L S0 S1 then (1, 0) else (0, 0)
+  | k + 1, L, S0, S1 =>
+    if !(okS p K L S0 S1) then (0, 0) else
+    if (uncT tg L).length == 0 then (1, 0) else
+    if decide (k + 1 < (uncT tg L).length) then (1, 0) else
+    let cs := dedupN ((pairsFrom (ws L)).filter fun x =>
+          ((uncT tg L).length != k + 1 || (uncT tg L).any (fun t => hit t x)) &&
+            !((ws L).contains x) && (x != 0) && canonP 2 L (prevCands L) x)
+    cs.foldl (fun (a : ℕ × ℕ) x => let r := cntM p U0 U1 tg K k (x :: L) (stepF p false U0 x S0) (stepF p true U1 x S1); (a.1 + r.1, a.2 + r.2)) (1, cs.length)
+
+def B : List ℕ := [41120, 64250]
+#eval cntM 0 U9_00 U9_01 tgM 8 6 B (stF 0 false U9_00 FM9_00 B) (stF 0 true U9_01 FM9_01 B)
+def rootKids (p : ℕ) (L : List ℕ) (k : ℕ) : List ℕ := dedupN ((pairsFrom (ws L)).filter fun x =>
+          ((uncT tgM L).length != k + 1 || (uncT tgM L).any (fun t => hit t x)) &&
+            !((ws L).contains x) && (x != 0) && canonP 2 L (prevCands L) x)
