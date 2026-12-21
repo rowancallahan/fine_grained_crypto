@@ -308,3 +308,8 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Astra's trick generalises: for every m = 3..8 and interior j, a sorter of size 7m + j − 2 with exact loss 5 at pair j (both values); pairs above lose 8, pairs below 7. Cost +3 gates at j = 1 for every m. Fixed-pair size-aware statements have no slack at any length.
 - Masking does not stack: a masked pair that also carries the prefix comparison loses 9 by hand. No construction reaches max-tie loss ≤ 6 at m = 4, 6, 8; every circuit built has max-tie 7 or 8. All-ties ≤ 5 known only at width 3 with 128–224 gates.
 - Reading: evidence for SixthClass with pair choice (small circuits have a tie losing ≥ 6, in fact ≥ 7 on everything built). Not a proof; constructions are by hand, not adversarial searches.
+
+### Update 40 — all six ties at loss 5 with 54 gates (Astra)
+- `AstraCompact.lean`, `astraCompact_tables`: width-3 sorter, 54 gates, exact loss 5 at every tie (recomputed by me: (5,5) ×3). Down from 224; optimum is 17, so 3.2× optimal.
+- Slack for SixthClass at width 3: counterexample needs N ≤ 13; all-ties-≤-5 currently needs ≤ 54. Gap between 13 and 54 is the room left; expect Astra to keep lowering it.
+- Adversarial target list posted in ASTRA_CHANNEL.md (user request).
