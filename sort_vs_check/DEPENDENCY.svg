@@ -39,29 +39,14 @@
 <text x="877" y="419" font-size="12.5" fill="#333">Follows from the 2-bit block plus</text>
 <text x="877" y="436" font-size="12.5" fill="#333">"top tie wastes 6" (proved link,</text>
 <text x="877" y="453" font-size="12.5" fill="#333">topBlock3_of_topSix).</text>
-<rect x="30" y="540" width="212" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<rect x="30" y="540" width="666" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
 <text x="42" y="560" font-size="11" font-weight="bold" fill="#b3312b">OPEN — THE HARD ATOM</text>
-<text x="42" y="580" font-size="15" font-weight="bold" fill="#222">First tie wastes 5</text>
-<text x="42" y="599" font-size="12.5" fill="#333">...exactly. Then the second</text>
-<text x="42" y="616" font-size="12.5" fill="#333">tie must waste 7. Lowest</text>
-<text x="42" y="633" font-size="12.5" fill="#333">seen: 9. Rigid shape; needs</text>
-<text x="42" y="650" font-size="12.5" fill="#333">a mask theorem.</text>
-<text x="42" y="667" font-size="12.5" fill="#333">Two-key lead.</text>
-<rect x="257" y="540" width="212" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="269" y="560" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
-<text x="269" y="580" font-size="15" font-weight="bold" fill="#222">First tie wastes 6</text>
-<text x="269" y="599" font-size="12.5" fill="#333">...exactly, and it is the</text>
-<text x="269" y="616" font-size="12.5" fill="#333">better tie value. Then the</text>
-<text x="269" y="633" font-size="12.5" fill="#333">second must waste 6. No</text>
-<text x="269" y="650" font-size="12.5" fill="#333">such case in 5,435 circuits.</text>
-<rect x="484" y="540" width="212" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="496" y="560" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
-<text x="496" y="580" font-size="15" font-weight="bold" fill="#222">First tie wastes 7</text>
-<text x="496" y="599" font-size="12.5" fill="#333">...exactly. Then the second</text>
-<text x="496" y="616" font-size="12.5" fill="#333">must waste 5. Lowest seen: 6.</text>
-<text x="496" y="633" font-size="12.5" fill="#333">Its shortcut ("some top tie</text>
-<text x="496" y="650" font-size="12.5" fill="#333">wastes 5") was REFUTED:</text>
-<text x="496" y="667" font-size="12.5" fill="#333">21 gates, 3-bit keys, wastes 4.</text>
+<text x="42" y="580" font-size="15" font-weight="bold" fill="#222">First tie wastes exactly K (K = 5, 6 or 7): then the two ties together waste 12</text>
+<text x="42" y="599" font-size="12.5" fill="#333">One statement, three sub-cases. Second tie must waste 12 - K.</text>
+<text x="42" y="616" font-size="12.5" fill="#333">K = 5: needs 7, lowest seen 9. Rigid shape; needs a mask theorem. Two-key lead.</text>
+<text x="42" y="633" font-size="12.5" fill="#333">K = 6: needs 6, lowest seen 8. Rare (4 circuits).</text>
+<text x="42" y="650" font-size="12.5" fill="#333">K = 7: needs 5, lowest seen 6. Its shortcut "some top tie wastes 5" was REFUTED</text>
+<text x="42" y="667" font-size="12.5" fill="#333">(21 gates, 3-bit keys, top tie wastes 4), so this sub-case is back.</text>
 <rect x="711" y="540" width="212" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
 <text x="723" y="560" font-size="11" font-weight="bold" fill="#b3312b">OPEN — PROOF IN PROGRESS</text>
 <text x="723" y="580" font-size="15" font-weight="bold" fill="#222">Five-loss</text>
@@ -97,14 +82,12 @@
 <line x1="420.0" y1="360" x2="344.0" y2="303" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="676.0" y1="360" x2="536.0" y2="303" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="950.5" y1="360" x2="708.8000000000001" y2="303" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="157.2" y1="540" x2="589.0" y2="473" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="384.2" y1="540" x2="647.0" y2="473" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="611.2" y1="540" x2="705.0" y2="473" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="529.5" y1="540" x2="647.0" y2="473" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="795.8" y1="540" x2="777.5" y2="473" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="1044.0" y1="540" x2="1036.0" y2="473" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="850" y1="415" x2="862" y2="415" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="30" y="945" font-size="13" font-weight="bold" fill="#444">Count</text>
-<text x="30" y="968" font-size="13" fill="#333">Three keys at every key length now rests on the five boxes in the bottom red row. All five are about a single tie. None is proved.</text>
+<text x="30" y="968" font-size="13" fill="#333">Three keys at every key length now rests on the three boxes in the bottom red row. All are about a single tie. None is proved.</text>
 <text x="30" y="990" font-size="13" fill="#333">Every arrow is a Lean theorem (topBlock2_of_midSeq, topBlock3_of_topSix, strictSeparation_three_of_topBlock23).</text>
 <text x="30" y="1012" font-size="13" fill="#333">Last full build on main: 5995 jobs, success. No open statement is assumed as an axiom.</text>
 </svg>
