@@ -559,3 +559,26 @@ This is `NoMinCex` restated, now with 5 available unconditionally at interior pa
 - In Astra's 224-gate circuit, loss 5 at all six ties is bought with a large N.
 - **Size-aware sixth.** In a small family, a pair with loss exactly 5 at both values should force one of (i)–(iv) to occur twice. The guess is that the masks needed to avoid it cost about (m − j) extra classes for the routing below pair j, which violates N ≤ 6m − 5.
 - Not proved. The next concrete step is to enumerate, in Lean on the machine lead's tables, the loss-5 configurations at width 3. Which of (i)–(iv) supplies the fifth, and what is N in those circuits?
+
+## SixthSplit: S1–S5 in Lean (2026-12-21, lead)
+
+`SortVsCheck/SixthSplit.lean` is root-imported, with no sorry, axiom or native_decide. `s3_exact` and `sixthSplit_assembly` depend only on [propext, Classical.choice, Quot.sound]. Full `lake build` → "Build completed successfully" (commit below).
+
+**Open statements (all `def … : Prop`):**
+- `S1 m0`: `SortFamBound 2 m0 (6m0 − 4)`.
+- `S2`: at every interior pair (0 < j < m−1), some tie value loses ≥ 5. This is PAIR_FIVE's claim.
+- `S4`: a tie at an interior pair losing exactly 5 loses only S4-type gates. A gate is S4-type if it is ±output at level j (min or max), or has an input equal to ±a_j or ±b_j (a reader), or is ±(output_j ⊕ literal_j) (a swap class).
+- `S5 m0`: for widths > m0, a minimal counterexample (N ≤ 6m − 5, bound at width m − 1) has an interior pair j such that every tie at j (on S or on its dual) losing ≥ 5 also loses a non-S4-type gate, in every derivation.
+
+**Proved:**
+- `s3_exact` (S3 from S2 and minimality): in a minimal counterexample, **N = 6m − 5**. At every interior pair, the tie value given by S2 loses exactly 5, and its residual has exactly 6(m−1) − 4 classes.
+- `sixthSplit_step` and `sixthSplit_assembly`: S1 m0 → S2 → S4 → S5 m0 → ∀ k, `SortFamBound 2 (m0+k) (6(m0+k) − 4)`.
+
+**Wording changed from the channel** (recorded in the file header):
+- **S2:** "interior" and "some value", which is what PAIR_FIVE claims, instead of "every non-top tie".
+- **S3:** exact 5 only for the S2 value. The other value is only known to lose ≤ 5.
+- **S4:** the inclusion "every lost gate is S4-type", instead of "exactly 2 outputs + 2 readers + 1 swap". The assembly needs only the inclusion.
+- **S5:** "every tie at j with loss ≥ 5 loses a non-S4 gate", over both values and every derivation. The sixth class must sit at the tie S2 supplies, and S5 does not know that tie's value.
+- Ties at value 1 are handled as value-0 ties of the dual family throughout.
+
+`TwoKeyBase9` is parked, as instructed.
