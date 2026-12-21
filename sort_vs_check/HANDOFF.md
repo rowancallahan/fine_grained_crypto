@@ -85,3 +85,9 @@ Local tie-counting is exhausted. A new strategy is needed for the two-key 6-per-
   statements, attempts log) and a clean-up pass. Many theorems now rest on refuted hypotheses;
   they are true implications and are kept, marked in docstrings or in RUBRIC.
 - Unanswered user decision from earlier: allow structured width-3 case analysis or not.
+
+## Addendum at shutdown
+- All four lead sessions are ARCHIVED (containers released); they can be unarchived, but start with fresh checkouts.
+- Final lead pushes merged into main; last build `Build completed successfully (6015 jobs)`.
+- Unreviewed, unmerged work-in-progress branches on origin: `lead/two-key-wip-fin9` (unbuilt Fin9 kernel-check helper for TwoKeyBase9) and about 47 `lead/k8-column-wip-*` helper branches. Not scanned, not built, not merged.
+- Astra was told to stop via ASTRA_CHANNEL.md; it cannot be archived from here.
