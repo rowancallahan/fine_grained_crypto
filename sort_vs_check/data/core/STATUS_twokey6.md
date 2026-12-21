@@ -794,3 +794,57 @@ Build line: `Build completed successfully (5911 jobs).` Commit 4dda637.
   - `five_tabs`, `five_sorts`: the outputs are gates 0, 1, 220–223.
 - Proof: N S ≤ 224, and the restricted family (tie at 0 on S, or tie at 1 via dual through `SD_dual`) has N ≥ 219. So no tie drops 6.
 - The `TwoKeyPairSixFrom1` docstring (PairTie.lean) now cites the theorem.
+
+## Size-aware exact-loss data, width 3 (lake exe grow; data/core/twokey6/grow/)
+`lake exe grow N W RMAX RUNS SEED ITERS FILE...` prints, for each circuit: r, the exact loss at all six ties (j, c), and the kind of each lost class. Set `DIAG=1` for the per-node list. Kinds:
+- out: a level-j output;
+- rd: reads a_j or b_j;
+- X: equals a level-j output ⊕ a literal, up to sign;
+- cs: has a parent that is constant on the tie;
+- eq: its parents are equal up to sign on the tie;
+- nl: none of these (non-local merge).
+
+**Held circuits** (held_w3.out, held_w4.out; summary via summ.awk). Min over circuits of max-tie loss; the totals are kinds at each circuit's worst tie:
+
+| width | r | circuits | min max-tie loss | worst-tie kinds out/rd/X/cs/eq/nl | circuits with ≥ 3 readers |
+|---|---|---|---|---|---|
+| 3 | 17 | 1919 | 7 | 3838/4736/1663/2926/16/255 | 955 |
+| 3 | 18 | 1299 | 7 | 2598/3555/802/2537/132/196 | 781 |
+| 3 | 19 | 908 | 7 | 1816/2768/521/2140/117/286 | 645 |
+| 3 | 20 | 294 | 8 | 588/948/174/852/44/124 | 225 |
+| 3 | 20 (astraSmall) | 1 | 8 — losses (8,8,5,5,7,7) | top: 2/2/0/4/0/0 | – |
+| 3 | 74 (all_pairs) | 1 | 25 | 2/3/0/0/0/20 | – |
+| 3 | 128 (exact_middle) | 1 | 65 | – | – |
+| 3 | 224 (astraFive) | 1 | **5** — 2/2/1/0/0/0 at every tie | – | – |
+| 4 | 24 / 25 / 26 / 27 | 47 / 145 / 131 / 15 | 7 / 7 / 7 / 8 | e.g. r=25: 290/352/56/322/2/61 | – |
+
+- The sixth class and beyond, at the worst tie, is mostly **constant successor**, then X, then non-local, then third reader.
+- In astraSmall:
+  - the middle 5 is out 2 + readers x, y + swap (X);
+  - the top 8 is 4 readers (2 of them outputs) + 4 cs (x, y and the T/G-masked gates 18, 19);
+  - the bottom 7 is out 2 + rd 2 + X + cs 2 (x⊕L and M, with L = c∧¬d constant on the tie).
+
+**Growth by function-preserving moves gives nothing.** Moves tried:
+- Astra share split: R = op(x, b) becomes t = x⊕y, op(t, b) ⊕ y·(c₁⊕b) (+3), or op(t, b) ⊕ y (+2);
+- reroute: re-derive a gate from two other existing wires;
+- prune dead gates, and dedupe wires equal to another wire up to sign.
+
+Greedy and annealing (2 × 20 runs × 40k proposals, from all held r = 17–20 circuits, cap r ≤ 60), and 3 runs from astraSmall: max-tie loss never went below 7 from the optimal circuits, or below 8 from astraSmall, at any r up to 60. Reason: loss = |F| − |F restricted|. Adding a function never lowers it, so loss can only drop by removing functions, i.e. by redesigning beyond these moves.
+
+**Structural obstruction found while hand-designing a bottom analogue of Astra's trick** (circuits/masked/m23.json, 23 gates, losses (10,10,9,9,8,8)):
+- At the middle tie, every gate whose support lies in top-pair wires and middle readers x, y restricts to one of the 5 nontrivial two-variable top classes (T, G, H = ¬t∧u, AND, OR). So at most 5 such gates survive, and comparison prefixes like G2 = "top+middle greater" and T2 = "top+middle differ" are always lost (they restrict to G, T).
+- The same holds at the bottom tie for gates on bottom readers plus top wires.
+- In astraSmall, mux(A; x, L) needs 2 gates, and one of them is always lost at the bottom tie (it is cs or a duplicate). So the bottom stays ≥ 7 unless L itself is replaced by masked readers whose restrictions are new classes. The obvious masks (c⊕G, d⊕T), (c⊕T, d⊕G) and (c⊕A, d⊕T) each lose one more class (G∧¬T = 0, or two gates both restricting to H), or break the A'∧D swap identity.
+- Conclusion: each gate must mix levels immediately. This is consistent with astraFive needing 224 gates.
+
+**SAT (exact-loss encoding, adv2all.py / new adv_prefix.py with per-tie bounds and fixed gate tables):**
+- `adv2all 3 r 6` (all ties ≤ 6): no answer at r = 17, 18 (3600 s each) or r = 20, 24 (41 min); r = 22, 28 were stopped.
+- `adv_prefix 3 20 8,8,5,5,7,7` with astraSmall's 7 gate tables fixed (T, G, AND, OR, x, y, A), where a solution is known to exist: not solved in 20 min.
+- So SAT cannot give the curve at r ≥ 20 here.
+
+**Answer to "smallest r with all ties ≤ 6 / ≤ 5" at width 3:**
+- ≤ 5: 224 (astraFive) is the only upper bound held.
+- ≤ 6: no circuit with r < 224 is known to me.
+- On held and grown circuits (r ≤ 60), the min max-tie loss is 7 (8 at r = 20 among the near-optimal ones).
+- Lower side: the near-optimal data suggest ≥ 7 for r ≤ 19, but this is not exhaustive.
+- The bound needs only N ≥ 14 at width 3. No data point comes close to threatening SixthClass at small r. The smallest circuit with max loss ≤ 7 is r = 17, with ≤ 6 or ≤ 5 unknown below 224.
