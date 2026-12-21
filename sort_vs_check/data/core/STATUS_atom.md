@@ -640,3 +640,19 @@ This is `NoMinCex` restated, now with 5 available unconditionally at interior pa
 The width-5 base and `BlockSix 3` are **not** needed: DeepSix applies at width 5 (level 2 or 3 exists), so the step 4 → 5 is covered.
 
 Full `lake build` → "Build completed successfully"; sorry warnings unchanged.
+
+## Reduction to three open statements; DeepSix = A + C (2026-12-21, lead)
+
+`SortVsCheck/DeepChain.lean` is root-imported. Both theorems depend only on [propext, Classical.choice, Quot.sound]. Full `lake build` → "Build completed successfully (5943 jobs)."
+
+**(1) `strictSeparation_three_of_deep_pair_base9`:** `DeepSixSmall → PairFiveAt3 → TwoKeyBase9 →` three-key separation at every width W ≥ 1.
+- The chain: `seed14_of_base9` gives 14 at width 3, `base4_of_base3` gives 20 at width 4, and `strictSeparation_three_of_deepSix4` finishes.
+- `PairFiveAt3` fits as stated, with no change.
+
+**(3) DeepSix split** (deep levels j ≥ 2, width ≥ 4, ties as in `SixthSplit`):
+- `DeepA` (open): at every deep level, (S2) some tie value loses ≥ 5, and (S4) in every derivation of S or of its dual, a tie losing exactly 5 loses only S4-type gates.
+- `DeepC` (open): some deep level j at which every tie losing ≥ 5 loses a gate that is not S4-type. That gate is the "carrier", the sixth class.
+- `deepSix_of_A_C : DeepA → DeepC → DeepSix` (proved).
+- Piece B (a pure-prefix class exists) is not needed for the assembly. It belongs to the proof of C.
+
+**(2) `TwoKeyBase9`:** a helper is attempting a kernel-checked proof or a reduction. It builds on `sort22_N8` plus new pruning: the top-tie residual is a width-1 family with ≤ 4 classes, and the bottom-tie residual is a 2-variable family with ≤ 5 classes.
