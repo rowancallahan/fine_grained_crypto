@@ -172,3 +172,26 @@ So, for the top pair:
   - Astra's circuit shows these can come from non-local merges: total loss 11 against 4 local gates.
   - So the proof must count merged classes of the restricted family (`degenerate_drop` with `Degen`, or a direct N computation), not gates with collapsed inputs.
 - In prose this is the two-key lead's MaskedTopReader / "mask cancellation costs two": the masks h must be removed before the mask-free outputs at other positions, and the claim is that this forces two classes to merge.
+
+### Retarget to class loss (`TwoKeyPairSixFrom1`), after `AstraAllPairs.lean` (2026-12-21)
+
+**Why.** Astra's 74-gate width-3 sorter has 5 `LocalDegen` gates at every pair and value, while the exact losses are 19–25. So the local statement `TwoKeyPairTieCount` is false. The case-I counts stay valid as lower bounds on class loss.
+
+**New Lean** (`TwoKeyCases.lean`; axioms [propext, Classical.choice, Quot.sound]; `lake build SortVsCheck.TwoKeyCases` → "Build completed successfully (5514 jobs)"):
+- `loss_of_local_add`: a set I of `LocalDegen` gates at pair j, plus one more gate m ∉ I that is `Degen` in any way (including a non-local merge), gives N(S) − N(S|a_j = b_j = 0) ≥ |I| + 1. Proof: `degenerate_drop` on insert m I.
+- `caseA_succ_merge_six`: case A with successors (the five gates of `caseA_succ`, whose conclusion now names the set {ia, io, i0, sa, so}), plus one degenerate gate outside it, gives **top 0-tie loss ≥ 6**.
+  - This is the "local 5 + one non-local merge" form of case I.
+
+**Case I inside the MinCex frame.**
+- In a minimal counterexample, every tie loses ≤ 5 (`cex_loss_le_five`).
+- By `der_exact_loss`, the loss equals the number of gates that are trivial or merge with an earlier class (`lostGate`).
+- So if case A with successors holds at the top, then by `caseA_succ_merge_six` **no gate outside {ia, io, i0, sa, so} is lost under the top 0-tie**: the lost set is exactly those five.
+- That is the constraint a case-I proof must contradict. Find one more lost gate, for example a successor of the AND-type single reader at its controlling value (case (I)(a) above, not yet in Lean), or any merge.
+- Whether such a gate must exist is exactly what is open.
+
+**Case II inside the MinCex frame** (every single reader of the pair is XOR-type, no both-reader).
+- Hand Lemma 1 (STATUS_atom.md, not in Lean): loss ≥ |R| + 2. With loss ≤ 5 this gives:
+  **in a minimal counterexample every case-II pair has at most 3 reader classes, at both values of c.**
+- The two outputs at that position and the ≤ 3 readers then account for all of the loss. **No other class may vanish under either tie of that pair**: no merges among masked classes, and no lower output becoming equal to an existing class.
+- So case II must supply: for some case-II pair, a sixth lost class under one of the two ties. The masked readers give |R| ≤ 3, and the masks must be cancelled before the mask-free outputs at other positions, so the target is one extra merge where the mask meets itself.
+  - Formal next step: put Lemma 1 in Lean, as `drop_set` on readers ∪ {min_j, max_j}. Then state `CaseIIMerge`: in case II some tie loses a class outside readers ∪ outputs.

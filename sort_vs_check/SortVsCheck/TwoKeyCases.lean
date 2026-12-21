@@ -135,10 +135,11 @@ theorem caseA_succ (D : Der S k g op U V) {ia io i0 sa so : ℕ} (hia : ia < k) 
     (hbA : BothReader 0 U V ia) (hbO : BothReader 0 U V io) (hr : Reads 0 U V i0)
     (h0A : ia ≠ i0) (h0O : io ≠ i0)
     (hA : Succ U V g ia sa) (hO : Succ U V g io so) (h1 : sa ≠ i0) (h2 : so ≠ i0) (h3 : sa ≠ so) :
-    ∃ I : Finset ℕ, I.card = 5 ∧ ∀ i ∈ I, i < k ∧ LocalDegen 0 g U V i := by
+    ({ia, io, i0, sa, so} : Finset ℕ).card = 5 ∧
+      ∀ i ∈ ({ia, io, i0, sa, so} : Finset ℕ), i < k ∧ LocalDegen 0 g U V i := by
   have nA : ∀ x, BothReader 0 U V x → sa ≠ x := fun x hx h => hA.not_bothReader D hia (h ▸ hx)
   have nO : ∀ x, BothReader 0 U V x → so ≠ x := fun x hx h => hO.not_bothReader D hio (h ▸ hx)
-  refine ⟨{ia, io, i0, sa, so}, ?_, ?_⟩
+  refine ⟨?_, ?_⟩
   · have a1 := nA ia hbA; have a2 := nA io hbO; have b1 := nO ia hbA; have b2 := nO io hbO
     rw [Finset.card_insert_of_notMem (by simp [hne, h0A, Ne.symm a1, Ne.symm b1]),
       Finset.card_insert_of_notMem (by simp [h0O, Ne.symm a2, Ne.symm b2]),
@@ -173,9 +174,37 @@ theorem caseA1_four (D : Der S k g op U V) {ia io i0 s : ℕ} (hia : ia < k) (hi
     · exact ⟨hi0, localDegen_of_reads hb0.reads⟩
     · exact ⟨hs, localDegen_of_succ_both D hs hi0 hb0 hS⟩
 
+/-- **Class loss from local gates plus one merge.** A set `I` of `LocalDegen` gates and one more
+gate `m ∉ I` that is degenerate in any way (e.g. merges non-locally with an earlier class) lose
+`|I| + 1` classes under the tie at `j`. -/
+theorem loss_of_local_add (D : Der S k g op U V) (j : Fin (w + 2)) (I : Finset ℕ)
+    (hI : ∀ i ∈ I, i < k ∧ LocalDegen j g U V i) {m : ℕ} (hm : m < k) (hmI : m ∉ I)
+    (hd : Degen (embAt w j) g U V m) :
+    N (S.image (precomp (embAt w j))) + (I.card + 1) ≤ N S := by
+  have := degenerate_drop (embAt w j) (embAt_atom w j) D (insert m I) (by
+    intro i hi
+    rcases Finset.mem_insert.mp hi with rfl | hi
+    · exact ⟨hm, hd⟩
+    · exact ⟨(hI i hi).1, degen_of_local j g U V op i (D.gate i (hI i hi).1) (hI i hi).2⟩)
+  rwa [Finset.card_insert_of_notMem hmI] at this
+
+/-- **Case A with successors, plus one merge: loss ≥ 6** under the top `0`-tie. -/
+theorem caseA_succ_merge_six (D : Der S k g op U V) {ia io i0 sa so m : ℕ} (hia : ia < k)
+    (hio : io < k) (hi0 : i0 < k) (hsa : sa < k) (hso : so < k) (hne : ia ≠ io)
+    (hbA : BothReader 0 U V ia) (hbO : BothReader 0 U V io) (hr : Reads 0 U V i0)
+    (h0A : ia ≠ i0) (h0O : io ≠ i0)
+    (hA : Succ U V g ia sa) (hO : Succ U V g io so) (h1 : sa ≠ i0) (h2 : so ≠ i0) (h3 : sa ≠ so)
+    (hm : m < k) (hmI : m ∉ ({ia, io, i0, sa, so} : Finset ℕ)) (hd : Degen (embAt w 0) g U V m) :
+    N (S.image (precomp (embAt w 0))) + 6 ≤ N S := by
+  obtain ⟨hc, hI⟩ := caseA_succ D hia hio hi0 hsa hso hne hbA hbO hr h0A h0O hA hO h1 h2 h3
+  have := loss_of_local_add D 0 _ hI hm hmI hd
+  rwa [hc] at this
+
 end SortVsCheck
 
 #print axioms SortVsCheck.first_nonsym_reads
 #print axioms SortVsCheck.caseA_three
 #print axioms SortVsCheck.caseA_succ
 #print axioms SortVsCheck.caseA1_four
+#print axioms SortVsCheck.loss_of_local_add
+#print axioms SortVsCheck.caseA_succ_merge_six
