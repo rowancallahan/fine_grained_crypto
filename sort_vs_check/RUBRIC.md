@@ -377,3 +377,7 @@ Two-key lead: `DeepSix.lean` (no sorry; axioms of `strictSeparation_three_of_dee
 ## Update 55 (2026-12-21)
 
 Two-key lead: `DeepChain.lean` (no sorry; axioms printed by me: standard). Proved `strictSeparation_three_of_deep_pair_base9 : DeepSixSmall → PairFiveAt3 → TwoKeyBase9 → ∀ W ≥ 1, StrictSeparation 3 W` and `deepSix_of_A_C : DeepA → DeepC → DeepSix`. Open Props: `DeepA` (deep levels: some tie loses ≥ 5, and an exact-5 tie loses only outputs/readers/swap), `DeepC` (some deep level loses a gate of another kind). Build 5943 jobs. Three keys at every width now reduces to three open statements: `DeepSixSmall` (or DeepA + DeepC), `PairFiveAt3`, `TwoKeyBase9`. Diagram updated.
+
+## Update 56 (2026-12-21)
+
+Three-key lead: `InteriorFiveDual.lean`, `InteriorFiveSeed.lean`, `InteriorFiveBridge.lean` (no sorry; lead reports standard axioms; not printed by me). Open Prop `NonTopFive` (every non-top pair, bottom included, width ≥ 2: one tie value loses ≥ 5). Proved from it: `pairFiveAt3_of_nonTopFive`, `twoKey_five_m_of_nonTopFive` (5m−2 for m ≥ 2), `fiveNT_of_nonTopFive`, `s2_of_nonTopFive`; and the dual bridge `N_dual_embIns`/`N_dual_embAt` (tie at 1 = dual tie at 0). Gaps toward `NonTopFive` itself: reader closure, budget case split, assembly (essentiality and slice lemmas done by Astra). The paper argument does not give the "types" of the five; typing needs a separate step. Build 5949 jobs.
