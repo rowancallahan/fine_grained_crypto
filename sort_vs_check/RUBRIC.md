@@ -276,3 +276,8 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Ladder lead (worked before the refutations landed): rule "j = 1" gives local count ≥ 6 on all 4413 width-3 circuits and 39 long/repo circuits m = 3..8 (interior pairs 7–8 at m ≥ 4); all other rules fail somewhere. `PairRuleProp.lean`: `TwoKeySecondPairCount`, `pairCount_of_second`. **But `TwoKeySecondPairCount` is false**: it implies `TwoKeyPairTieCount`, and `not_twoKeyPairTieCount` is proved. Valid only as data about near-optimal circuits.
 - Three-key lead, `TwoKeySeed14.lean`: `seed14_of_base9 : TwoKeyBase9 → PairFiveAt3 → SortFamBound 2 3 14`; `seed14_frame`: under `TwoKeyBase9` a width-3 family with N ≤ 13 has N = 13, both top residuals exactly 9 classes, every tie loses ≤ 4. Open: `TwoKeyBase9` (width 2 needs 9; proved 8), `PairFiveAt3` (size-bounded: N ≤ 13 ⇒ some tie loses ≥ 5).
 - `PairFiveAt3` is the first size-aware per-tie statement; no known family violates it.
+
+### Update 34 — Astra: claimed hand proof of 5 at any interior pair (UNVERIFIED)
+- `data/astra/PAIR_FIVE.md`: claim — in any two-key sorter of width ≥ 3, at each interior pair some tie value loses ≥ 5 classes, no size bound. Sharp by the 224-gate circuit. Only Boolean slice facts are machine-checked (`AstraSlice.lean`). Would give `PairFiveAt3`, and with `TwoKeyBase9` the width-3 seed 14.
+- Under review/formalisation by the three-key lead. Not counted as proved.
+- If it holds: size-free 5 per interior tie (so 5m − O(1) for two keys, up from 4m), and the remaining atom is exactly one class per level under a size bound: N ≤ 6m−5 ⇒ some tie loses ≥ 6.
