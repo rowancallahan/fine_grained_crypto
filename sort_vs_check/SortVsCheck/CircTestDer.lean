@@ -1,0 +1,336 @@
+module
+
+public import SortVsCheck.CircTestBridge
+public import SortVsCheck.TwoKeyReaderCount
+
+/-!
+# Bridge steps (b), (c): gate lists as derivations
+
+Two-key inputs of width `m`: table variable `v = 2 l + i` is bit `l` of key `i`, i.e. `pos i l`.
+
+* `zb`, `rowOf`, `zOf`: assignments `Fin (2 m) → Bool` ↔ rows `r < 2^(2m)`.
+* `nodeF m gs v`: the function computed by node `v` (row evaluation `evalRow` at `rowOf z`).
+-/
+
+@[expose] public section
+namespace SortVsCheck.CircTest
+open SortVsCheck
+
+/-- Bit `v` of an assignment (variable `2 l + i` is `pos i l`). -/
+def zb (m : Nat) (z : Fin (2 * m) → Bool) (v : Nat) : Bool :=
+  if h : v / 2 < m then z (pos ⟨v % 2, Nat.mod_lt _ (by omega)⟩ ⟨v / 2, h⟩) else false
+
+def rowOf (m : Nat) (z : Fin (2 * m) → Bool) : Nat :=
+  (List.range (2 * m)).foldl (fun t v => if zb m z v = true then t ||| (1 <<< v) else t) 0
+
+def zOf (m r : Nat) : Fin (2 * m) → Bool := ofKeys fun i l => r.testBit (2 * l + i)
+
+theorem testBit_rowOf (m : Nat) (z : Fin (2 * m) → Bool) (v : Nat) :
+    (rowOf m z).testBit v = (decide (v < 2 * m) && zb m z v) := by
+  unfold rowOf
+  rw [testBit_foldl_set (fun v => zb m z v = true)]
+  simp [List.mem_range]
+
+theorem rowOf_lt (m : Nat) (z : Fin (2 * m) → Bool) : rowOf m z < 2 ^ (2 * m) :=
+  Nat.lt_pow_two_of_testBit _ fun i hi => by rw [testBit_rowOf]; simp; omega
+
+theorem zb_pos (m : Nat) (z : Fin (2 * m) → Bool) (i : Fin 2) (l : Fin m) :
+    zb m z (2 * l + i) = z (pos i l) := by
+  unfold zb
+  have h1 : (2 * (l : Nat) + i) / 2 = l := by omega
+  have h2 : (2 * (l : Nat) + i) % 2 = i := by omega
+  rw [dif_pos (by omega)]
+  congr 1
+  apply pos_eq_iff.mpr
+  exact ⟨Fin.ext h2, Fin.ext h1⟩
+
+theorem zOf_rowOf (m : Nat) (z : Fin (2 * m) → Bool) : zOf m (rowOf m z) = z := by
+  funext p
+  obtain ⟨i, l, rfl⟩ := pos_surjective p
+  rw [zOf, ofKeys_pos, testBit_rowOf, zb_pos]
+  simp; omega
+
+theorem rowOf_zOf {m r : Nat} (hr : r < 2 ^ (2 * m)) : rowOf m (zOf m r) = r := by
+  apply Nat.eq_of_testBit_eq
+  intro v
+  rw [testBit_rowOf]
+  by_cases hv : v < 2 * m
+  · have hl : v / 2 < m := by omega
+    have := zb_pos m (zOf m r) ⟨v % 2, by omega⟩ ⟨v / 2, hl⟩
+    simp only at this
+    rw [show 2 * (v / 2) + v % 2 = v by omega] at this
+    rw [this, zOf, ofKeys_pos]
+    simp [hv, show 2 * (v / 2) + v % 2 = v by omega]
+  · have hle : 2 ^ (2 * m) ≤ 2 ^ v := Nat.pow_le_pow_right (by omega) (by omega)
+    simp [hv, Nat.testBit_lt_two_pow (lt_of_lt_of_le hr hle)]
+
+/-- Every gate reads earlier nodes only. -/
+def WF (n : Nat) (gs : List (Nat × Nat × Nat)) : Prop :=
+  ∀ i (h : i < gs.length), gs[i].1 < n + i ∧ gs[i].2.1 < n + i
+
+theorem fold_push_prefix (gs : List (Nat × Nat × Nat)) :
+    ∀ (acc : Array Bool), (∀ i (h : i < gs.length), gs[i].1 < acc.size + i ∧ gs[i].2.1 < acc.size + i) →
+      let F := gs.foldl (fun acc g => acc.push (ttBit g.2.2 acc[g.1]! acc[g.2.1]!)) acc
+      F.size = acc.size + gs.length ∧ (∀ v < acc.size, F[v]! = acc[v]!) ∧
+        ∀ i (h : i < gs.length), F[acc.size + i]! = ttBit gs[i].2.2 F[gs[i].1]! F[gs[i].2.1]! := by
+  induction gs with
+  | nil => intro acc _; simp
+  | cons g gs ih =>
+    intro acc hwf
+    simp only [List.foldl_cons]
+    have hwf' : ∀ i (h : i < gs.length), gs[i].1 < (acc.push (ttBit g.2.2 acc[g.1]! acc[g.2.1]!)).size + i ∧
+        gs[i].2.1 < (acc.push (ttBit g.2.2 acc[g.1]! acc[g.2.1]!)).size + i := by
+      intro i h
+      have := hwf (i + 1) (by simp; omega)
+      simp at this ⊢; omega
+    obtain ⟨hs, hpre, hg⟩ := ih _ hwf'
+    simp only [Array.size_push] at hs hpre hg
+    have h0 := hwf 0 (by simp)
+    simp only [List.getElem_cons_zero] at h0
+    refine ⟨by simp [hs]; omega, fun v hv => ?_, fun i h => ?_⟩
+    · rw [hpre v (by omega), push_bool]; simp [hv]
+    · rcases i with _ | i
+      · simp only [List.getElem_cons_zero, Nat.add_zero]
+        rw [hpre acc.size (by omega), hpre _ (by omega), hpre _ (by omega), push_bool, push_bool, push_bool]
+        have a1 : g.1 < acc.size := by omega
+        have a2 : g.2.1 < acc.size := by omega
+        simp [a1, a2]
+      · have := hg i (by simp at h; omega)
+        simp only [List.getElem_cons_succ]
+        rw [show acc.size + (i + 1) = acc.size + 1 + i by omega]
+        exact this
+
+/-- The function of node `v`. -/
+def nodeF (m : Nat) (gs : List (Nat × Nat × Nat)) (v : Nat) : (Fin (2 * m) → Bool) → Bool :=
+  fun z => (evalRow (2 * m) gs (rowOf m z))[v]!
+
+theorem evalRow_props {n : Nat} {gs : List (Nat × Nat × Nat)} (hwf : WF n gs) (r : Nat) :
+    (evalRow n gs r).size = n + gs.length ∧
+      (∀ v < n, (evalRow n gs r)[v]! = decide ((r >>> v) % 2 = 1)) ∧
+      ∀ i (h : i < gs.length), (evalRow n gs r)[n + i]! =
+        ttBit gs[i].2.2 (evalRow n gs r)[gs[i].1]! (evalRow n gs r)[gs[i].2.1]! := by
+  have hs : ((List.range n).toArray.map fun i => decide ((r >>> i) % 2 = 1)).size = n := by simp
+  obtain ⟨h1, h2, h3⟩ := fold_push_prefix gs ((List.range n).toArray.map fun i => decide ((r >>> i) % 2 = 1))
+    (by rw [hs]; exact hwf)
+  rw [hs] at h1 h2 h3
+  refine ⟨h1, fun v hv => ?_, h3⟩
+  rw [evalRow, h2 v hv]
+  simp only [getElem!_def, Array.getElem?_map, List.getElem?_toArray, List.getElem?_range, hv]
+  simp
+
+theorem testBit_eq_shift (x v : Nat) : x.testBit v = decide ((x >>> v) % 2 = 1) := by
+  rw [Nat.testBit_eq_decide_div_mod_eq, Nat.shiftRight_eq_div_pow]
+
+theorem nodeF_input {m : Nat} {gs : List (Nat × Nat × Nat)} (hwf : WF (2 * m) gs) {v : Nat}
+    (hv : v < 2 * m) : nodeF m gs v = fun z => zb m z v := by
+  funext z
+  rw [nodeF, (evalRow_props hwf _).2.1 v hv, ← testBit_eq_shift, testBit_rowOf]
+  simp [hv]
+
+theorem nodeF_gate {m : Nat} {gs : List (Nat × Nat × Nat)} (hwf : WF (2 * m) gs) {i : Nat}
+    (h : i < gs.length) :
+    nodeF m gs (2 * m + i) = fun z => ttBit gs[i].2.2 (nodeF m gs gs[i].1 z) (nodeF m gs gs[i].2.1 z) := by
+  funext z
+  exact (evalRow_props hwf _).2.2 i h
+
+/-- Node functions agree with the `Nat` tables. -/
+theorem nodeF_table {m : Nat} (gs : List (Nat × Nat × Nat)) (v : Nat) (z : Fin (2 * m) → Bool) :
+    nodeF m gs v z = (evalC (2 * m) gs)[v]!.testBit (rowOf m z) :=
+  (evalC_testBit (rowOf_lt m z) gs v).symm
+
+/-- Computable check: gates read earlier nodes; every table lies below `2^(2^n)` and is not
+constant; tables are pairwise distinct up to complement (inputs included). -/
+def redChk (n : Nat) (gs : List (Nat × Nat × Nat)) : Bool :=
+  let T := evalC n gs
+  let N := n + gs.length
+  let cls := fun v => min T[v]! (full n ^^^ T[v]!)
+  ((List.range gs.length).all fun i => gs[i]!.1 < n + i && gs[i]!.2.1 < n + i) &&
+  ((List.range N).all fun v => (T[v]! &&& full n == T[v]!) && cls v != 0) &&
+  ((List.range N).all fun a => (List.range N).all fun b => a == b || cls a != cls b)
+
+section Red
+variable {m : Nat} {gs : List (Nat × Nat × Nat)}
+
+/-- Class of node `v` up to complement, as a table. -/
+def cls (m : Nat) (gs : List (Nat × Nat × Nat)) (v : Nat) : Nat :=
+  min (evalC (2 * m) gs)[v]! (full (2 * m) ^^^ (evalC (2 * m) gs)[v]!)
+
+theorem red_facts (hred : redChk (2 * m) gs = true) :
+    WF (2 * m) gs ∧
+    (∀ v < 2 * m + gs.length, (evalC (2 * m) gs)[v]! &&& full (2 * m) = (evalC (2 * m) gs)[v]! ∧
+        cls m gs v ≠ 0) ∧
+    ∀ a < 2 * m + gs.length, ∀ b < 2 * m + gs.length, cls m gs a = cls m gs b → a = b := by
+  have H := hred
+  simp [redChk] at H
+  obtain ⟨⟨h1, h2⟩, h3⟩ := H
+  refine ⟨fun i h => by simpa [getElem!_def, h] using h1 i h, fun v hv => ⟨(h2 v hv).1, ?_⟩,
+    fun a ha b hb e => (h3 a ha b hb).resolve_right (by simpa [cls] using e)⟩
+  simp only [cls]
+  rcases Nat.le_total (evalC (2 * m) gs)[v]! (full (2 * m) ^^^ (evalC (2 * m) gs)[v]!) with hle | hle
+  · rw [Nat.min_eq_left hle]; exact (h2 v hv).2.1
+  · rw [Nat.min_eq_right hle]; exact (h2 v hv).2.2
+
+theorem tab_bit {v r : Nat} (hb : (evalC (2 * m) gs)[v]! &&& full (2 * m) = (evalC (2 * m) gs)[v]!)
+    (hr : ¬ r < 2 ^ (2 * m)) : (evalC (2 * m) gs)[v]!.testBit r = false := by
+  rw [← hb, Nat.testBit_and, full_testBit]; simp [hr]
+
+theorem cls_eq_of_fun (hred : redChk (2 * m) gs = true) {u v : Nat} (hu : u < 2 * m + gs.length)
+    (hv : v < 2 * m + gs.length) (d : Bool) (h : ∀ z, nodeF m gs v z = xor d (nodeF m gs u z)) :
+    cls m gs v = cls m gs u := by
+  obtain ⟨-, hb, -⟩ := red_facts hred
+  have bits : ∀ r, r < 2 ^ (2 * m) →
+      (evalC (2 * m) gs)[v]!.testBit r = xor d ((evalC (2 * m) gs)[u]!.testBit r) := by
+    intro r hr
+    have := h (zOf m r)
+    rwa [nodeF_table, nodeF_table, rowOf_zOf hr] at this
+  cases d
+  · have e : (evalC (2 * m) gs)[v]! = (evalC (2 * m) gs)[u]! := by
+      apply Nat.eq_of_testBit_eq; intro r
+      by_cases hr : r < 2 ^ (2 * m)
+      · simpa using bits r hr
+      · rw [tab_bit (hb v hv).1 hr, tab_bit (hb u hu).1 hr]
+    simp [cls, e]
+  · have e : (evalC (2 * m) gs)[v]! = full (2 * m) ^^^ (evalC (2 * m) gs)[u]! := by
+      apply Nat.eq_of_testBit_eq; intro r
+      rw [Nat.testBit_xor, full_testBit]
+      by_cases hr : r < 2 ^ (2 * m)
+      · simpa [hr] using bits r hr
+      · rw [tab_bit (hb v hv).1 hr, tab_bit (hb u hu).1 hr]; simp [hr]
+    have e2 : full (2 * m) ^^^ (evalC (2 * m) gs)[v]! = (evalC (2 * m) gs)[u]! := by
+      rw [e, ← Nat.xor_assoc, Nat.xor_self, Nat.zero_xor]
+    simp only [cls, e2]
+    rw [e, Nat.min_comm]
+
+theorem cls_zero_of_const (hred : redChk (2 * m) gs = true) {v : Nat}
+    (hv : v < 2 * m + gs.length) (d : Bool) (h : ∀ z, nodeF m gs v z = d) : cls m gs v = 0 := by
+  obtain ⟨-, hb, -⟩ := red_facts hred
+  have bits : ∀ r, r < 2 ^ (2 * m) → (evalC (2 * m) gs)[v]!.testBit r = d := by
+    intro r hr
+    have := h (zOf m r)
+    rwa [nodeF_table, rowOf_zOf hr] at this
+  cases d
+  · have e : (evalC (2 * m) gs)[v]! = 0 := by
+      apply Nat.eq_of_testBit_eq; intro r
+      by_cases hr : r < 2 ^ (2 * m)
+      · simpa using bits r hr
+      · rw [tab_bit (hb v hv).1 hr]; simp
+    simp [cls, e]
+  · have e : (evalC (2 * m) gs)[v]! = full (2 * m) := by
+      apply Nat.eq_of_testBit_eq; intro r
+      rw [full_testBit]
+      by_cases hr : r < 2 ^ (2 * m)
+      · simpa [hr] using bits r hr
+      · rw [tab_bit (hb v hv).1 hr]; simp [hr]
+    simp [cls, e]
+
+/-- Complement flag of node `v` (its value at the all-zero input). -/
+def cf (m : Nat) (gs : List (Nat × Nat × Nat)) (v : Nat) : Bool := nodeF m gs v (fun _ => false)
+
+/-- Normalised gate functions. -/
+def gD (m : Nat) (gs : List (Nat × Nat × Nat)) (i : Nat) : BF (2 * m) :=
+  fun z => xor (cf m gs (2 * m + i)) (nodeF m gs (2 * m + i) z)
+
+def flagOf (m : Nat) (gs : List (Nat × Nat × Nat)) (a : Nat) : Bool :=
+  if a < 2 * m then false else cf m gs a
+
+/-- The wire seen by a gate: an input literal or a normalised earlier gate. -/
+def wireD (m : Nat) (gs : List (Nat × Nat × Nat)) (a : Nat) : BF (2 * m) :=
+  if a < 2 * m then nodeF m gs a else gD m gs (a - 2 * m)
+
+def UD (m : Nat) (gs : List (Nat × Nat × Nat)) (i : Nat) : BF (2 * m) := wireD m gs gs[i]!.1
+def VD (m : Nat) (gs : List (Nat × Nat × Nat)) (i : Nat) : BF (2 * m) := wireD m gs gs[i]!.2.1
+
+def opD (m : Nat) (gs : List (Nat × Nat × Nat)) (i : Nat) : Bool → Bool → Bool := fun x y =>
+  xor (cf m gs (2 * m + i))
+    (ttBit gs[i]!.2.2 (xor x (flagOf m gs gs[i]!.1)) (xor y (flagOf m gs gs[i]!.2.1)))
+
+/-- The family of the circuit (raw gate functions). -/
+def SD (m : Nat) (gs : List (Nat × Nat × Nat)) : Finset (BF (2 * m)) :=
+  ((List.range gs.length).map fun i => nodeF m gs (2 * m + i)).toFinset
+
+theorem nodeF_wire (m : Nat) (gs : List (Nat × Nat × Nat)) (a : Nat) (z : Fin (2 * m) → Bool) :
+    nodeF m gs a z = xor (flagOf m gs a) (wireD m gs a z) := by
+  unfold flagOf wireD gD
+  split_ifs with h
+  · simp
+  · rw [show 2 * m + (a - 2 * m) = a by omega]; simp
+
+theorem triv_input {m : Nat} {gs : List (Nat × Nat × Nat)} (hwf : WF (2 * m) gs) {a : Nat}
+    (ha : a < 2 * m) : Triv (nodeF m gs a) := by
+  rw [nodeF_input hwf ha]
+  refine Or.inr ⟨pos ⟨a % 2, by omega⟩ ⟨a / 2, by omega⟩, false, ?_⟩
+  funext z; simp [zb, show a / 2 < m by omega]
+
+theorem norm_nodeF (m : Nat) (gs : List (Nat × Nat × Nat)) (i : Nat) :
+    norm (nodeF m gs (2 * m + i)) = gD m gs i := by
+  unfold norm gD cf
+  split_ifs with h <;> funext z <;> simp [h]
+
+theorem der_of_red (hred : redChk (2 * m) gs = true) :
+    Theta.Der (SD m gs) gs.length (gD m gs) (opD m gs) (UD m gs) (VD m gs) := by
+  obtain ⟨hwf, hb, hinj⟩ := red_facts hred
+  have get : ∀ i (h : i < gs.length), gs[i]! = gs[i] := fun i h => by simp [h]
+  -- a gate function equal to a literal or a constant contradicts reducedness
+  have nt : ∀ i < gs.length, ¬Triv (gD m gs i) := by
+    intro i hi hT
+    rcases hT with ⟨b, hbz⟩ | ⟨p, b, hp⟩
+    · have := cls_zero_of_const hred (v := 2 * m + i) (by omega) (xor (cf m gs (2 * m + i)) b)
+        (fun z => by have := congrFun hbz z; simp only [gD] at this; rw [← this]; simp)
+      exact (hb _ (by omega)).2 this
+    · obtain ⟨i', l, rfl⟩ := pos_surjective p
+      have hl : 2 * (l : Nat) + i' < 2 * m := by omega
+      have e := cls_eq_of_fun hred (u := 2 * l + i') (v := 2 * m + i) (by omega) (by omega)
+        (xor (cf m gs (2 * m + i)) b) (fun z => by
+          have h1 := congrFun hp z
+          simp only [gD] at h1
+          have hz : nodeF m gs (2 * l + i') z = z (pos i' l) := by
+            rw [nodeF_input hwf hl]; exact zb_pos m z i' l
+          rw [hz]
+          rw [show nodeF m gs (2 * m + i) z = xor (cf m gs (2 * m + i)) (xor b (z (pos i' l))) by
+            rw [← h1]; simp]
+          simp)
+      have := hinj _ (by omega) _ (by omega) e
+      omega
+  refine ⟨fun i hi => ?_, fun i hi => ?_, fun i hi => ?_, nt, fun i hi => ?_, fun i hi j hj e => ?_,
+    fun f hf hfT => ?_, fun i hi => ?_⟩
+  · -- gate
+    funext z
+    have hg := congrFun (nodeF_gate hwf hi) z
+    simp only [gD, opD, UD, VD, get i hi]
+    rw [hg, nodeF_wire m gs gs[i].1 z, nodeF_wire m gs gs[i].2.1 z]
+    rw [Bool.xor_comm (flagOf m gs gs[i].1), Bool.xor_comm (flagOf m gs gs[i].2.1)]
+  · -- left wire
+    unfold UD wireD
+    rw [get i hi]
+    split_ifs with ha
+    · exact Or.inl (triv_input hwf ha)
+    · exact Or.inr ⟨gs[i].1 - 2 * m, by have := (hwf i hi).1; omega, rfl⟩
+  · -- right wire
+    unfold VD wireD
+    rw [get i hi]
+    split_ifs with ha
+    · exact Or.inl (triv_input hwf ha)
+    · exact Or.inr ⟨gs[i].2.1 - 2 * m, by have := (hwf i hi).2; omega, rfl⟩
+  · -- normalised
+    simp [gD, cf]
+  · -- injective
+    have e2 := cls_eq_of_fun hred (u := 2 * m + j) (v := 2 * m + i) (by omega) (by omega)
+      (xor (cf m gs (2 * m + i)) (cf m gs (2 * m + j))) (fun z => by
+        have h1 := congrFun e z
+        simp only [gD] at h1
+        rw [show nodeF m gs (2 * m + i) z =
+            xor (cf m gs (2 * m + i)) (xor (cf m gs (2 * m + j)) (nodeF m gs (2 * m + j) z)) by
+          rw [← h1]; simp]
+        simp)
+    have := hinj _ (by omega) _ (by omega) e2
+    omega
+  · -- cover
+    simp only [SD, List.mem_toFinset, List.mem_map, List.mem_range] at hf
+    obtain ⟨i, hi, rfl⟩ := hf
+    exact ⟨i, hi, norm_nodeF m gs i⟩
+  · -- mem
+    exact ⟨nodeF m gs (2 * m + i), by simp [SD]; exact ⟨i, hi, rfl⟩, norm_nodeF m gs i⟩
+
+end Red
+
+end SortVsCheck.CircTest
