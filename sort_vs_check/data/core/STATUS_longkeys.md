@@ -499,3 +499,83 @@ The BlockSix 2/3 route needs no base beyond the proved width-2 value.
 - `TypedFive` for exactly-5 ties is A/S4. For larger losses it only asks that the typed five are among the lost gates, which holds at all 2398 ties.
 - `Carrier` is where the long-key content sits. On data its witness is the gate folding diff_j into the running comparison. That is the prefix accumulator in MSB designs, and the carry in LSB designs, which collapses onto the carry from below.
 - So a proof of Carrier has to cover both directions. A prefix-only statement (B + P) is false on the LSB designs.
+
+## Isolated levels: NoIsolatedDeep on data, finer split for long keys (2026-12-21)
+
+### (1) Data: EXACT (`lake exe isolated`, all 2^(2w) rows)
+
+**Inputs.** 5442 circuits of widths 3–8, `data/longkeys/isolated.out`: every held file with n = 2w (including the w = 3 pools), plus stdCirc and chainCirc for m = 3..8.
+
+**Definitions.**
+- Dead: constant on the tie cube.
+- Isolated(j, c): no dead *gate* lies in the ancestor cone of an output of another level. Inputs are not gates.
+
+**Results.**
+
+- **NoIsolatedDeep as stated (an interior deep level 2 ≤ j ≤ w−2 that is not isolated) is REFUTED at width 4** by my masked design `data/longkeys/masked/m4_j2.json`.
+  - It has 28 gates.
+  - Level 2, the only interior deep level at w = 4, is isolated at both c, with loss exactly 5 (typed: 2 out, 2 rd, 1 swap).
+  - Its live readers are a2 ⊕ G and b2 ⊕ E, with G = [prefix A > B] and E = [prefix A ≠ B] on levels 0–1.
+  - DeepSix still holds there, through the bottom level 3 (loss 7).
+  - This is also the circuit for request 3 (a width-4 sorter with level 2 isolated): it exists, and its level-2 loss is 5.
+  - The refutation is computational (Lean exe, exact). It is not kernel-checked.
+- **Isolated interior deep instances:** 30 in total, all in my masked designs m{4..8}_j{2..m−2}, one level each, at both c.
+- **Interior form at width ≥ 5:** holds on all data (0 circuits fail).
+- **No circuit has every deep level (bottom included) isolated at both c.** So "some deep level, bottom included, is not isolated" holds on all 5442 circuits.
+- **Isolated levels per circuit:** at most 6 (j, c) pairs.
+  - Bottom levels are isolated very often: 7838 instances, e.g. the stdCirc bottom at c = 0.
+  - Level 0: 246 instances; level 1: 96 instances.
+  - **No circuit isolates two levels in 1..w−2** (stacking never occurs).
+
+### (2) Finer split for long keys
+
+Each claim below has its status and data. The Lean file is `SortVsCheck/DeepLeak.lean`, root-imported.
+
+**(L) Leak.**
+- `Leaky j` holds when a dead gate g_i (i < k) is an input of a live gate (value 0; value 1 via the dual).
+- If level j is not isolated, the first live gate on a dead→output path gives a leak. So leaks are weaker than non-isolation.
+- PROVED `untyped_lost_of_leak` (path lemma P3, one edge): the live end of a leak is lost (`lost_of_const_input`) and untyped. It is:
+  - not a level-j output, since both level-j outputs equal c on the cube (`sort2_embIns_same`, proved);
+  - not a swap;
+  - not a reader, since a reader whose other input is dead would be dead; and if both sides coincide the dead gate is a literal, contradicting `Der.nt`.
+- PROVED `carrier_of_leakyDeep : LeakyDeep → Carrier`.
+- PROVED `deepSix_of_typedFive_leakyDeep : TypedFive → LeakyDeep → DeepSix`.
+- **Consequence:** at the m4_j2 level-2 tie the loss is exactly the typed five, so by this lemma that level has no leak at all, not just isolation.
+
+**(L23) Simplest atom true on all data.**
+- `Leak23 (OPEN)`: every width ≥ 4 sorter family leaks at level 2 or level 3, in S or its dual.
+- At width 4, level 3 is the bottom level, which is where m4_j2 leaks.
+- PROVED `leakyDeep_of_leak23` and `deepSix_of_typedFive_leak23 : TypedFive → Leak23 → DeepSix`.
+- **Data:** no circuit has both level 2 and level 3 isolated at both values.
+  - Interior isolation occurs only in the masked designs, one level each, and m4_j2 does not isolate level 3.
+  - So non-isolation, and hence a leak, holds at level 2 or 3 everywhere.
+- `#print axioms` for all three theorems: `[propext, Classical.choice, Quot.sound]`.
+- Full build: "Build completed successfully (5957 jobs)".
+
+**(M) MaskPrefix: masks carry the whole prefix comparison.** Not formalised.
+- Claim: if level j ≥ 2 is isolated at c, the live cone readers of a_j and b_j are XOR-type, and their masks are ±G_j and ±E_j.
+- Holds at all 30 deep instances, all from one construction family, so this is weak evidence.
+- FALSE at j = 1. Only 14 of the 96 j = 1 instances have masks exactly {G, E}.
+  - Others use an input literal (x = a1 ⊕ b0, as in Astra's hiding design: u = b0) or a mask depending on lower levels (care_five: L[0,1,2]).
+- So "X, Y must be the prefix comparison" is not a theorem even at j = 1. What the masks must achieve is that, on {prefix equal}, the pair (x, y) still decides a_j vs b_j.
+
+**(S) NoDoubleIsolation.** Not formalised.
+- Claim: no sorter isolates two levels in 1..w−2.
+- Holds on all 5442 circuits.
+- At width ≥ 5 it implies the interior NoIsolatedDeep, because there are at least 2 interior deep levels.
+
+**(C) ChainStops: the mechanism behind S.**
+- Observation: at every isolated level j (all masked designs, Astra's care_five, care_six, twenty_six_loss, four_mask, chain_5), **no gate computes the prefix comparison through level j**, ±G_{j+1} or ±E_{j+1}.
+  - The MSB prefix chain that supplies the masks stops at the isolated level, and the levels below use an LSB carry instead.
+  - Isolating a second level j' > j would need masks G_{j'}, E_{j'}, if (M) holds there. Those are functions of a_j, b_j.
+- (C) is a conjecture, not forced by any argument here.
+  - E_{j+1} = E_j ∨ (x ⊕ y), with x = a_j ⊕ G_j and y = b_j ⊕ E_j, is leak-free on paper, because x ⊕ y restricts to G_j ⊕ E_j.
+  - The obstruction appears to be G_{j+1} = G_j ∨ (¬E_j ∧ a_j ∧ ¬b_j). The new term is identically 0 on the tie cube at c = 0, so a gate computing it is dead and feeds G_{j+1}, which is a leak.
+  - Unless G_{j+1} is formed in one gate from two live operands, which no held circuit does.
+  - This is the sharpest open question for stacking.
+
+**Cost (the "+1 per bit").**
+- My masked construction isolates level j at r = 7m + j − 2, which is +(j+2) over 7m − 4.
+- The j levels above lose 8 instead of 7: the 5-gate MSB prefix step, against 4 for an LSB carry, adds one class per level above j, and that class is lost.
+- So isolating one deep level costs O(j), not O(m). The 8m − 4 chain isolates only level 1 (and the bottom).
+- No data bears on the cost of isolating every interior level, since stacking never occurs.
