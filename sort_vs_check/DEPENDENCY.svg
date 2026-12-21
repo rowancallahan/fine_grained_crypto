@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1000" font-family="Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1040" font-family="Helvetica,Arial,sans-serif">
 <rect width="100%" height="100%" fill="#fff"/>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555"/></marker></defs>
 <text x="30" y="36" font-size="22" font-weight="bold" fill="#222">Sorting vs checking: where the proof stands</text>
@@ -8,10 +8,10 @@
 <text x="312" y="120" font-size="15" font-weight="bold" fill="#222">Full separation: any number of keys, any key length</text>
 <text x="312" y="139" font-size="12.5" fill="#333">Needs three keys (below) and four-or-more keys (parked).</text>
 <rect x="120" y="210" width="640" height="90" rx="8" fill="#fdf1d6" stroke="#a86b00" stroke-width="2"/>
-<text x="132" y="230" font-size="11" font-weight="bold" fill="#a86b00">PROVED IF THE TWO BLOCK BOXES HOLD</text>
+<text x="132" y="230" font-size="11" font-weight="bold" fill="#a86b00">PROVED IF THE BOXES BELOW HOLD</text>
 <text x="132" y="250" font-size="15" font-weight="bold" fill="#222">THREE KEYS, EVERY KEY LENGTH</text>
 <text x="132" y="269" font-size="12.5" fill="#333">strictSeparation_three_of_blockSix23 (BlockRoute.lean)</text>
-<text x="132" y="286" font-size="12.5" fill="#333">Holds if both red block boxes below hold. Both are needed.</text>
+<text x="132" y="286" font-size="12.5" fill="#333">Holds if both block boxes below hold.</text>
 <rect x="830" y="210" width="320" height="90" rx="8" fill="#f3f3f3" stroke="#777" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="842" y="230" font-size="11" font-weight="bold" fill="#777">PARKED</text>
 <text x="842" y="250" font-size="15" font-weight="bold" fill="#222">Four or more keys</text>
@@ -33,67 +33,77 @@
 <text x="572" y="419" font-size="12.5" fill="#333">Every two-key sorter, key length 3</text>
 <text x="572" y="436" font-size="12.5" fill="#333">or more. No size condition now.</text>
 <text x="572" y="453" font-size="12.5" fill="#333">TopBlock2 (TopBlock.lean)</text>
-<rect x="865" y="360" width="285" height="110" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="877" y="380" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
+<rect x="865" y="360" width="285" height="110" rx="8" fill="#fdf1d6" stroke="#a86b00" stroke-width="2"/>
+<text x="877" y="380" font-size="11" font-weight="bold" fill="#a86b00">PROVED IF ITS INGREDIENTS HOLD</text>
 <text x="877" y="400" font-size="15" font-weight="bold" fill="#222">Tie top 3 bits: waste 18</text>
-<text x="877" y="419" font-size="12.5" fill="#333">Same for three bit positions.</text>
-<text x="877" y="436" font-size="12.5" fill="#333">TopBlock3. Link upward proved and merged.</text>
-<text x="877" y="453" font-size="12.5" fill="#333">Not split yet; ladder lead on it.</text>
-<rect x="430" y="540" width="232" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="442" y="560" font-size="11" font-weight="bold" fill="#b3312b">OPEN — THE HARD ATOM</text>
-<text x="442" y="580" font-size="15" font-weight="bold" fill="#222">First tie wastes exactly 5</text>
-<text x="442" y="599" font-size="12.5" fill="#333">Then the second tie must</text>
-<text x="442" y="616" font-size="12.5" fill="#333">waste 7. Lowest seen: 9.</text>
-<text x="442" y="633" font-size="12.5" fill="#333">The "hidden position" case:</text>
-<text x="442" y="650" font-size="12.5" fill="#333">rigid shape, needs a mask</text>
-<text x="442" y="667" font-size="12.5" fill="#333">theorem. Two-key lead.</text>
-<rect x="674" y="540" width="232" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="686" y="560" font-size="11" font-weight="bold" fill="#b3312b">OPEN — THE HARD ATOM</text>
-<text x="686" y="580" font-size="15" font-weight="bold" fill="#222">First tie wastes exactly 6</text>
-<text x="686" y="599" font-size="12.5" fill="#333">Then the second tie must</text>
-<text x="686" y="616" font-size="12.5" fill="#333">waste 6. Lowest seen: 8.</text>
-<text x="686" y="633" font-size="12.5" fill="#333">Rare on data (10 ties), rigid</text>
-<text x="686" y="650" font-size="12.5" fill="#333">shape. In-session agent next.</text>
-<rect x="918" y="540" width="232" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
-<text x="930" y="560" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
-<text x="930" y="580" font-size="15" font-weight="bold" fill="#222">Top tie wastes 5</text>
-<text x="930" y="599" font-size="12.5" fill="#333">Some top tie of any two-key</text>
-<text x="930" y="616" font-size="12.5" fill="#333">sorter wastes 5. Replaces the</text>
-<text x="930" y="633" font-size="12.5" fill="#333">"exactly 7" case (proved link).</text>
-<text x="930" y="650" font-size="12.5" fill="#333">Holds on data with no margin.</text>
-<text x="930" y="667" font-size="12.5" fill="#333">TopFiveAny.</text>
-<rect x="430" y="750" width="720" height="110" rx="8" fill="#ececec" stroke="#666" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="442" y="770" font-size="11" font-weight="bold" fill="#666">EVIDENCE</text>
-<text x="442" y="790" font-size="15" font-weight="bold" fill="#222">Proved around the three cases, and evidence</text>
-<text x="442" y="809" font-size="12.5" fill="#333">Proved: tying 2 positions = tying one, then the next (exact). Every block tie wastes at least 8.</text>
-<text x="442" y="826" font-size="12.5" fill="#333">Proved: first waste of 8 or more is enough. Also needed: five-loss (two steps left in Lean).</text>
-<text x="442" y="843" font-size="12.5" fill="#333">Refuted in Lean: the earlier split by gate type (10 typed + 2 frozen-fed). Data: 5,435 circuits, total always 13+.</text>
-<rect x="30" y="540" width="380" height="320" rx="8" fill="#ececec" stroke="#666" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="42" y="560" font-size="11" font-weight="bold" fill="#666">EVIDENCE</text>
-<text x="42" y="580" font-size="15" font-weight="bold" fill="#222">Off the live route, kept</text>
-<text x="42" y="599" font-size="12.5" fill="#333">Single tie at a deep position wastes 6: refuted</text>
-<text x="42" y="616" font-size="12.5" fill="#333">(28 gates, 4-bit keys, kernel-checked).</text>
-<text x="42" y="633" font-size="12.5" fill="#333">Weaker form still alive: SOME deep position</text>
-<text x="42" y="650" font-size="12.5" fill="#333">wastes 6. Follows from two open statements:</text>
-<text x="42" y="667" font-size="12.5" fill="#333">five typed gates (data only) and "a leak at</text>
-<text x="42" y="684" font-size="12.5" fill="#333">position 2 or 3" (holds on 5,442 circuits).</text>
-<text x="42" y="701" font-size="12.5" fill="#333">Two keys of 2 bits need 9: reduced to two</text>
-<text x="42" y="718" font-size="12.5" fill="#333">finite checks, not yet kernel-checked.</text>
-<text x="42" y="735" font-size="12.5" fill="#333">Lower blocks of 2 can waste only 10, so the</text>
-<text x="42" y="752" font-size="12.5" fill="#333">argument must use the top block.</text>
-<text x="42" y="769" font-size="12.5" fill="#333">Counting wasted gates by type: closed off</text>
-<text x="42" y="786" font-size="12.5" fill="#333">by three independent workers.</text>
+<text x="877" y="419" font-size="12.5" fill="#333">Follows from the 2-bit block plus</text>
+<text x="877" y="436" font-size="12.5" fill="#333">"top tie wastes 6" (proved link,</text>
+<text x="877" y="453" font-size="12.5" fill="#333">topBlock3_of_topSix).</text>
+<rect x="30" y="540" width="212" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="42" y="560" font-size="11" font-weight="bold" fill="#b3312b">OPEN — THE HARD ATOM</text>
+<text x="42" y="580" font-size="15" font-weight="bold" fill="#222">First tie wastes 5</text>
+<text x="42" y="599" font-size="12.5" fill="#333">...exactly. Then the second</text>
+<text x="42" y="616" font-size="12.5" fill="#333">tie must waste 7. Lowest</text>
+<text x="42" y="633" font-size="12.5" fill="#333">seen: 9. Rigid shape; needs</text>
+<text x="42" y="650" font-size="12.5" fill="#333">a mask theorem.</text>
+<text x="42" y="667" font-size="12.5" fill="#333">Two-key lead.</text>
+<rect x="257" y="540" width="212" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="269" y="560" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
+<text x="269" y="580" font-size="15" font-weight="bold" fill="#222">First tie wastes 6</text>
+<text x="269" y="599" font-size="12.5" fill="#333">...exactly, and it is the</text>
+<text x="269" y="616" font-size="12.5" fill="#333">better tie value. Then the</text>
+<text x="269" y="633" font-size="12.5" fill="#333">second must waste 6. No</text>
+<text x="269" y="650" font-size="12.5" fill="#333">such case in 5,435 circuits.</text>
+<rect x="484" y="540" width="212" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="496" y="560" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
+<text x="496" y="580" font-size="15" font-weight="bold" fill="#222">Top tie wastes 5</text>
+<text x="496" y="599" font-size="12.5" fill="#333">Some top tie of any two-</text>
+<text x="496" y="616" font-size="12.5" fill="#333">key sorter. Lowest seen:</text>
+<text x="496" y="633" font-size="12.5" fill="#333">exactly 5 at key lengths</text>
+<text x="496" y="650" font-size="12.5" fill="#333">2 and 3. No margin.</text>
+<rect x="711" y="540" width="212" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="723" y="560" font-size="11" font-weight="bold" fill="#b3312b">OPEN — PROOF IN PROGRESS</text>
+<text x="723" y="580" font-size="15" font-weight="bold" fill="#222">Five-loss</text>
+<text x="723" y="599" font-size="12.5" fill="#333">Every tie below the top</text>
+<text x="723" y="616" font-size="12.5" fill="#333">wastes 5. Argued; two</text>
+<text x="723" y="633" font-size="12.5" fill="#333">steps left in Lean.</text>
+<text x="723" y="650" font-size="12.5" fill="#333">Three-key lead.</text>
+<rect x="938" y="540" width="212" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
+<text x="950" y="560" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
+<text x="950" y="580" font-size="15" font-weight="bold" fill="#222">Top tie wastes 6</text>
+<text x="950" y="599" font-size="12.5" fill="#333">Key length 4 or more.</text>
+<text x="950" y="616" font-size="12.5" fill="#333">Lowest seen: 6.</text>
+<text x="950" y="633" font-size="12.5" fill="#333">Only the 3-bit block</text>
+<text x="950" y="650" font-size="12.5" fill="#333">needs it. NEW.</text>
+<rect x="30" y="750" width="515" height="150" rx="8" fill="#ececec" stroke="#666" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="42" y="770" font-size="11" font-weight="bold" fill="#666">EVIDENCE</text>
+<text x="42" y="790" font-size="15" font-weight="bold" fill="#222">Off the live route, kept</text>
+<text x="42" y="809" font-size="12.5" fill="#333">Refuted in Lean: single deep tie wastes 6; the split by gate type</text>
+<text x="42" y="826" font-size="12.5" fill="#333">(10 typed + 2 frozen-fed) and its trade-off version.</text>
+<text x="42" y="843" font-size="12.5" fill="#333">Still alive: SOME deep position wastes 6 (needs two open statements).</text>
+<text x="42" y="860" font-size="12.5" fill="#333">Two keys of 2 bits need 9: reduced to two finite checks, not kernel-checked.</text>
+<text x="42" y="877" font-size="12.5" fill="#333">Lower blocks of 2 can waste only 10; only the top block works.</text>
+<rect x="560" y="750" width="590" height="150" rx="8" fill="#ececec" stroke="#666" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="572" y="770" font-size="11" font-weight="bold" fill="#666">EVIDENCE</text>
+<text x="572" y="790" font-size="15" font-weight="bold" fill="#222">Proved around the cases, and evidence</text>
+<text x="572" y="809" font-size="12.5" fill="#333">Proved: tying 2 positions = tying one, then the next; waste adds exactly.</text>
+<text x="572" y="826" font-size="12.5" fill="#333">Proved: every block-of-2 tie wastes at least 8.</text>
+<text x="572" y="843" font-size="12.5" fill="#333">Attacks (constructed circuits, not recomputed by me): block of 2 lowest 14</text>
+<text x="572" y="860" font-size="12.5" fill="#333">at key lengths 4 and 5 (need 12); block of 3 lowest 20 (need 18).</text>
 <line x1="440.0" y1="210" x2="524.0" y2="163" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="990.0" y1="210" x2="748.0" y2="163" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="155.0" y1="360" x2="184.0" y2="303" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="420.0" y1="360" x2="344.0" y2="303" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="676.0" y1="360" x2="536.0" y2="303" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
 <line x1="950.5" y1="360" x2="708.8000000000001" y2="303" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="546.0" y1="540" x2="632.5" y2="473" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="790.0" y1="540" x2="705.0" y2="473" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="1010.8" y1="540" x2="792.0" y2="473" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="30" y="905" font-size="13" font-weight="bold" fill="#444">Count</text>
-<text x="30" y="928" font-size="13" fill="#333">To finish three keys at every key length: exact-waste cases 5 and 6, top tie wastes 5, five-loss, and block of 3 (not split yet).</text>
-<text x="30" y="950" font-size="13" fill="#333">Arrow from the three cases to block of 2 is proved in Lean (topBlock2_of_midSeq56, BlockSeq2.lean), given five-loss.</text>
-<text x="30" y="972" font-size="13" fill="#333">Last full build on main: 5985 jobs, success. No open statement is assumed as an axiom.</text>
+<line x1="157.2" y1="540" x2="589.0" y2="473" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="384.2" y1="540" x2="647.0" y2="473" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="611.2" y1="540" x2="705.0" y2="473" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="795.8" y1="540" x2="777.5" y2="473" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="1044.0" y1="540" x2="1036.0" y2="473" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="850" y1="415" x2="862" y2="415" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="30" y="945" font-size="13" font-weight="bold" fill="#444">Count</text>
+<text x="30" y="968" font-size="13" fill="#333">Three keys at every key length now rests on the five boxes in the bottom red row. All five are about a single tie. None is proved.</text>
+<text x="30" y="990" font-size="13" fill="#333">Every arrow is a Lean theorem (topBlock2_of_midSeqMax, topBlock3_of_topSix, strictSeparation_three_of_topBlock23).</text>
+<text x="30" y="1012" font-size="13" fill="#333">Last full build on main: 5991 jobs, success. No open statement is assumed as an axiom.</text>
 </svg>
