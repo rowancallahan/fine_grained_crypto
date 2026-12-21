@@ -299,3 +299,4 @@ public import SortVsCheck.BlockSeq2
 public import SortVsCheck.MidFive
 public import SortVsCheck.BlockSeq3
 public import SortVsCheck.BlockSplitGen
+import SortVsCheck.AstraFourFive
