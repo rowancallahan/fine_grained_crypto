@@ -80,3 +80,68 @@ Results: all stopped ~23:40 UTC on a coordinator retarget (SIGTERM; open lists w
 | exact r=13 | 569 | 25 | 133 | 2923 s |
 
 Open lists: `twokey6/cube_logs/s1_*.jsonl.open.json`; resume with `RESUME=<file>`. Status: unknown (incomplete) for all.
+
+## Case analysis (2026-12-21; retarget to `TwoKeyPairTieCount` / DegSix)
+
+Solver searches stopped (section above). Target: some pair j and value c with ≥ 6 `LocalDegen` gates under a_j = b_j = c. This section treats the **top pair, c = 0**; c = 1 is the same on the dual family.
+
+Terms used below:
+- **Reader:** a gate with a literal ±a_top or ±b_top as a direct input. Readers are `LocalDegen`.
+- **Both-reader:** both inputs are top literals. It restricts to a constant, so each of its successors is `LocalDegen` too.
+- **i0:** the first gate not symmetric in (a_top, b_top).
+
+### Lean theorems (`SortVsCheck/TwoKeyCases.lean`; full `lake build`: "Build completed successfully (5857 jobs).")
+All four depend on axioms [propext, Classical.choice, Quot.sound].
+
+| case | hypotheses (case conditions, not conjectures) | proved count | theorem |
+|---|---|---|---|
+| every derivation | — | i0 is a reader, and all earlier gates are symmetric | `first_nonsym_reads` |
+| A | a∧b and a∨b (any two distinct symmetric both-readers) computed directly | **3** (AND, OR, i0) | `caseA_three` |
+| A1 | A, and i0 is itself a both-reader (a∧¬b or ¬a∧b) with a successor s | **4** | `caseA1_four` |
+| A + successors | A, AND has a successor sa, OR has a successor so; sa, so, i0 distinct | **5** | `caseA_succ` |
+| B | AND or OR is not a both-reader | **1** local (i0); the 3 of `top_three_degenerate` is `Degen`, not `LocalDegen` | — |
+
+Lemmas proved along the way:
+- `bothReader_const`: a both-reader restricts to a constant.
+- `Succ.lt`: a successor comes later.
+- `Succ.not_bothReader`: a both-reader reads no gate, so a successor is never AND or OR in case A.
+- `localDegen_of_succ_both`: a successor of a both-reader is `LocalDegen`.
+
+### Test calculations in Lean (`SortVsCheck/Tiny/DegCount.lean`)
+- Computable D_j(c) and a case classifier `topCase`, on `Nat` truth tables, with all checks by `decide +kernel`.
+- This is a test layer only; no proof imports it.
+
+| circuit | case | top D (c = 0, 1) | max_c D per pair | theorem |
+|---|---|---|---|---|
+| repo SORT(2,2), 9 gates | B (OR direct, AND not) | 6, 6 | [6, 5] | `sort22_case`, `sort22_table` |
+| repo SORT(2,3), 17 gates | B (neither direct; i0 = a∧¬b both-reader; AND = a⊕i0, OR = b⊕i0) | 6, 6 | [6, 7, 6] | `sort23_case`, `sort23_table` |
+| width-2 optimal with top max_c D ≤ 5 (9 of 25 enumerated, `twokey6/top5.py w2 25`) | **all 9: A-thin** | 5, 4 or 4, 5 (one has 5, 5) | [5, 7] | `w2_thin_case` (circuit 0) |
+
+### The case where only 5 is obtained: **A-thin**
+The conditions, all from `topCase`:
+- a∧b and a∨b are both-readers with **no successors**: they are sink outputs, so being constant cascades to nothing;
+- i0 is a single reader, not a both-reader;
+- the asymmetric information enters through exactly **two single readers**, one per top variable. In 8 of the 9 circuits one is XOR-type and one is AND-type; in the other, both are AND-type.
+
+The count at the better c is then:
+- AND and OR (2);
+- the two single readers (2);
+- the successor of the AND-type single reader at its controlling value (1).
+
+That is **5**, and in all 9 width-2 circuits it is exactly 5. At the other value of c, the AND-type reader becomes a copy, giving 4. Those circuits reach 7 at the bottom pair.
+
+So, for the top pair:
+- in A-thin, 5 is the true value at width 2, so a top-pair-only proof cannot give 6 there;
+- the proved count in A-thin is 3 (`caseA_three`);
+- the gap to 5 is the two single readers and the one successor. They are forced semantically: dependence on each variable, and a reader controlling at some c. None of this is formalised.
+
+### Width 3
+- Resynthesis around the repo circuit (3 runs × 1100 s, `top5.py w3 1 1100 s`) found 58 circuits of 18 gates; **none** has top max_c D ≤ 5. The machine lead found 3 in 1066 at 18 gates and 1 in 715 at 19 (`STATUS_twokey6.md`); those circuits are not available here, so they are not classified.
+- Both optimal repo circuits are in **case B**, so case A is not the typical case at the optimum.
+  - In case B the local count rests on i0 being a both-reader: AND and OR are then XOR-readers of i0, so they become readers (kind 1) and successors (kind 2) at once.
+  - That is not proved: case B has only `first_nonsym_reads`.
+
+### Next steps for a 6
+1. **Case B, i0 a both-reader.** Show that AND and OR are readers or successors of a constant gate. In both repo circuits they compute b⊕i0 and a⊕i0.
+2. **A-thin at width ≥ 3.** Either show that a 6th top-pair gate is forced, or, as the width-2 data suggests, move to another pair (bottom: 7 in all 9 A-thin circuits).
+3. **Forcing the two single readers in Lean.** Use a closure argument per variable: the functions not depending on b_top are closed under ops, so some gate reads b_top. This is the same pattern as `first_nonsym_reads`.
