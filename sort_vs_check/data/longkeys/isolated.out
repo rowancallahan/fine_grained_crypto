@@ -1,0 +1,445 @@
+stdCirc 3
+ size 17: 1 isolated (j,c)
+  isolated j=2 c=0: live cone readers [g9(b2&|X=node7 L[1] pp)]
+SUMMARY stdCirc 3: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 1, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 1 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+chainCirc 3
+ size 20: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g8(a1^X=node1 L[0] pp), g9(b1^X=node6 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g8(a1^X=node1 L[0] pp), g9(b1^X=node6 L[0] pp)]
+  isolated j=2 c=0: live cone readers [g11(b2^X=node9 L[0, 1] pp)]
+  isolated j=2 c=1: live cone readers [g11(b2^X=node9 L[0, 1] pp)]
+SUMMARY chainCirc 3: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 6 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+stdCirc 4
+ size 24: 1 isolated (j,c)
+  isolated j=3 c=0: live cone readers [g12(b3&|X=node10 L[2] pp)]
+SUMMARY stdCirc 4: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 1, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 1 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+chainCirc 4
+ size 28: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g10(a1^X=node1 L[0] pp), g11(b1^X=node8 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g10(a1^X=node1 L[0] pp), g11(b1^X=node8 L[0] pp)]
+  isolated j=3 c=0: live cone readers [g15(b3^X=node5 L[2] pp), g16(b3^X=node11 L[0, 1] pp)]
+  isolated j=3 c=1: live cone readers [g15(b3^X=node5 L[2] pp), g16(b3^X=node11 L[0, 1] pp)]
+SUMMARY chainCirc 4: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 8 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+stdCirc 5
+ size 31: 1 isolated (j,c)
+  isolated j=4 c=0: live cone readers [g15(b4&|X=node13 L[3] pp)]
+SUMMARY stdCirc 5: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 1, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 1 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+chainCirc 5
+ size 36: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g12(a1^X=node1 L[0] pp), g13(b1^X=node10 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g12(a1^X=node1 L[0] pp), g13(b1^X=node10 L[0] pp)]
+  isolated j=4 c=0: live cone readers [g19(b4^X=node7 L[3] pp), g21(b4^X=node20 L[0, 1, 2, 3, 4])]
+  isolated j=4 c=1: live cone readers [g19(b4^X=node7 L[3] pp), g21(b4^X=node20 L[0, 1, 2, 3, 4])]
+SUMMARY chainCirc 5: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 6 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+stdCirc 6
+ size 38: 1 isolated (j,c)
+  isolated j=5 c=0: live cone readers [g18(b5&|X=node16 L[4] pp)]
+SUMMARY stdCirc 6: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 1, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 1 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+chainCirc 6
+ size 44: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g14(a1^X=node1 L[0] pp), g15(b1^X=node12 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g14(a1^X=node1 L[0] pp), g15(b1^X=node12 L[0] pp)]
+  isolated j=5 c=0: live cone readers [g23(b5^X=node9 L[4] pp), g25(b5^X=node24 L[0, 1, 2, 3, 4, 5])]
+  isolated j=5 c=1: live cone readers [g23(b5^X=node9 L[4] pp), g25(b5^X=node24 L[0, 1, 2, 3, 4, 5])]
+SUMMARY chainCirc 6: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 6 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+stdCirc 7
+ size 45: 1 isolated (j,c)
+  isolated j=6 c=0: live cone readers [g21(b6&|X=node19 L[5] pp)]
+SUMMARY stdCirc 7: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 1, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 1 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+chainCirc 7
+ size 52: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g16(a1^X=node1 L[0] pp), g17(b1^X=node14 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g16(a1^X=node1 L[0] pp), g17(b1^X=node14 L[0] pp)]
+  isolated j=6 c=0: live cone readers [g27(b6^X=node11 L[5] pp), g29(b6^X=node28 L[0, 1, 2, 3, 4, 5, 6])]
+  isolated j=6 c=1: live cone readers [g27(b6^X=node11 L[5] pp), g29(b6^X=node28 L[0, 1, 2, 3, 4, 5, 6])]
+SUMMARY chainCirc 7: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 6 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+stdCirc 8
+ size 52: 1 isolated (j,c)
+  isolated j=7 c=0: live cone readers [g24(b7&|X=node22 L[6] pp)]
+SUMMARY stdCirc 8: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 1, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 1 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+chainCirc 8
+ size 60: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g18(a1^X=node1 L[0] pp), g19(b1^X=node16 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g18(a1^X=node1 L[0] pp), g19(b1^X=node16 L[0] pp)]
+  isolated j=7 c=0: live cone readers [g31(b7^X=node13 L[6] pp), g33(b7^X=node32 L[0, 1, 2, 3, 4, 5, 6, 7])]
+  isolated j=7 c=1: live cone readers [g31(b7^X=node13 L[6] pp), g33(b7^X=node32 L[0, 1, 2, 3, 4, 5, 6, 7])]
+SUMMARY chainCirc 8: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 6 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+data/astra/all_pairs.json w=3
+ size 74: 6 isolated (j,c)
+  isolated j=0 c=0: live cone readers [g6(a0^X=node3 L[1]), g8(b0^X=node4 L[2]), g9(a0^X=node7 L[1, 2])]
+  isolated j=0 c=1: live cone readers [g6(a0^X=node3 L[1]), g8(b0^X=node4 L[2]), g9(a0^X=node7 L[1, 2])]
+  isolated j=1 c=0: live cone readers [g6(b1^X=node0 L[0] pp), g7(a1^X=node5 L[2]), g10(a1^X=node8 L[0, 2])]
+  isolated j=1 c=1: live cone readers [g6(b1^X=node0 L[0] pp), g7(a1^X=node5 L[2]), g10(a1^X=node8 L[0, 2])]
+  isolated j=2 c=0: live cone readers [g7(b2^X=node2 L[1] pp), g8(a2^X=node1 L[0] pp), g11(a2^X=node6 L[0, 1] pp)]
+  isolated j=2 c=1: live cone readers [g7(b2^X=node2 L[1] pp), g8(a2^X=node1 L[0] pp), g11(a2^X=node6 L[0, 1] pp)]
+SUMMARY data/astra/all_pairs.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 2, circuits with any isolated level 1, max isolated (j,c) per circuit 6, cone-reader masks pure-prefix 8 / other 10; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 23
+data/astra/care_five.json w=3
+ size 26: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g8(b1^X=node6 L[0] pp), g12(a1^X=node11 L[0, 1, 2])]
+  isolated j=1 c=1: live cone readers [g8(b1^X=node6 L[0] pp), g12(a1^X=node11 L[0, 1, 2])]
+  isolated j=2 c=0: live cone readers [g9(b2^X=node8 L[0, 1] pp)]
+  isolated j=2 c=1: live cone readers [g9(b2^X=node8 L[0, 1] pp)]
+SUMMARY data/astra/care_five.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 4 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 5
+data/astra/care_six.json w=3
+ size 23: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g8(a1^X=node1 L[0] pp), g9(b1^X=node6 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g8(a1^X=node1 L[0] pp), g9(b1^X=node6 L[0] pp)]
+  isolated j=2 c=0: live cone readers [g10(b2^X=node9 L[0, 1] pp)]
+  isolated j=2 c=1: live cone readers [g10(b2^X=node9 L[0, 1] pp)]
+SUMMARY data/astra/care_six.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 6 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+data/astra/compact_five.json w=3
+ size 54: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g8(b1^X=node6 L[0] pp), g11(a1^X=node10 L[0, 1, 2])]
+  isolated j=1 c=1: live cone readers [g8(b1^X=node6 L[0] pp), g11(a1^X=node10 L[0, 1, 2])]
+  isolated j=2 c=0: live cone readers [g9(a2^X=node8 L[0, 1] pp), g10(b2^X=node8 L[0, 1] pp)]
+  isolated j=2 c=1: live cone readers [g9(a2^X=node8 L[0, 1] pp), g10(b2^X=node8 L[0, 1] pp)]
+SUMMARY data/astra/compact_five.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 6 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 5
+data/astra/exact_five.json w=3
+ size 224: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g8(a1^X=node7 L[0] pp), g11(b1^X=node10 L[0, 1, 2])]
+  isolated j=1 c=1: live cone readers [g8(a1^X=node7 L[0] pp), g11(b1^X=node10 L[0, 1, 2])]
+  isolated j=2 c=0: live cone readers [g9(a2^X=node8 L[0, 1] pp), g13(b2^X=node8 L[0, 1] pp)]
+  isolated j=2 c=1: live cone readers [g9(a2^X=node8 L[0, 1] pp), g13(b2^X=node8 L[0, 1] pp)]
+SUMMARY data/astra/exact_five.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 6 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 5
+data/astra/exact_middle.json w=3
+ size 128: 2 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g8(a1^X=node4 L[2]), g9(b1^X=node0 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g8(a1^X=node4 L[2]), g9(b1^X=node0 L[0] pp)]
+SUMMARY data/astra/exact_middle.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 2 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 65
+data/astra/four_mask.json w=4
+ size 28: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g10(a1^X=node1 L[0] pp), g11(b1^X=node8 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g10(a1^X=node1 L[0] pp), g11(b1^X=node8 L[0] pp)]
+  isolated j=3 c=0: live cone readers [g15(b3^X=node5 L[2] pp), g16(b3^X=node11 L[0, 1] pp)]
+  isolated j=3 c=1: live cone readers [g15(b3^X=node5 L[2] pp), g16(b3^X=node11 L[0, 1] pp)]
+SUMMARY data/astra/four_mask.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 8 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+data/astra/shared_five.json w=3
+ size 39: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g8(b1^X=node6 L[0] pp), g11(a1^X=node9 L[0, 1, 2])]
+  isolated j=1 c=1: live cone readers [g8(b1^X=node6 L[0] pp), g11(a1^X=node9 L[0, 1, 2])]
+  isolated j=2 c=0: live cone readers [g9(b2^X=node8 L[0, 1] pp), g12(a2^X=node8 L[0, 1] pp)]
+  isolated j=2 c=1: live cone readers [g9(b2^X=node8 L[0, 1] pp), g12(a2^X=node8 L[0, 1] pp)]
+SUMMARY data/astra/shared_five.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 6 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 5
+data/astra/small_middle.json w=3
+ size 20: 2 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g12(a1^X=node7 L[0] pp), g13(b1^X=node6 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g12(a1^X=node7 L[0] pp), g13(b1^X=node6 L[0] pp)]
+SUMMARY data/astra/small_middle.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/astra/twenty_six_loss.json w=3
+ size 20: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g8(a1^X=node1 L[0] pp), g9(b1^X=node6 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g8(a1^X=node1 L[0] pp), g9(b1^X=node6 L[0] pp)]
+  isolated j=2 c=0: live cone readers [g11(b2^X=node9 L[0, 1] pp)]
+  isolated j=2 c=1: live cone readers [g11(b2^X=node9 L[0, 1] pp)]
+SUMMARY data/astra/twenty_six_loss.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 6 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+data/core/twokey6/circuits/astra_interior.json w=3
+ size 36: 2 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g12(a1^X=node11 L[2]), g13(b1^X=node6 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g12(a1^X=node11 L[2]), g13(b1^X=node6 L[0] pp)]
+SUMMARY data/core/twokey6/circuits/astra_interior.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 2 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 14
+data/core/twokey6/circuits/chain/chain_3.json w=3
+ size 20: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g8(a1^X=node1 L[0] pp), g9(b1^X=node6 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g8(a1^X=node1 L[0] pp), g9(b1^X=node6 L[0] pp)]
+  isolated j=2 c=0: live cone readers [g11(b2^X=node9 L[0, 1] pp)]
+  isolated j=2 c=1: live cone readers [g11(b2^X=node9 L[0, 1] pp)]
+SUMMARY data/core/twokey6/circuits/chain/chain_3.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 6 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+data/core/twokey6/circuits/chain/chain_4.json w=4
+ size 28: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g10(a1^X=node1 L[0] pp), g11(b1^X=node8 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g10(a1^X=node1 L[0] pp), g11(b1^X=node8 L[0] pp)]
+  isolated j=3 c=0: live cone readers [g15(b3^X=node5 L[2] pp), g16(b3^X=node11 L[0, 1] pp)]
+  isolated j=3 c=1: live cone readers [g15(b3^X=node5 L[2] pp), g16(b3^X=node11 L[0, 1] pp)]
+SUMMARY data/core/twokey6/circuits/chain/chain_4.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 8 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+data/core/twokey6/circuits/chain/chain_5.json w=5
+ size 36: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g12(a1^X=node1 L[0] pp), g13(b1^X=node10 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g12(a1^X=node1 L[0] pp), g13(b1^X=node10 L[0] pp)]
+  isolated j=4 c=0: live cone readers [g19(b4^X=node7 L[3] pp), g21(b4^X=node20 L[0, 1, 2, 3, 4])]
+  isolated j=4 c=1: live cone readers [g19(b4^X=node7 L[3] pp), g21(b4^X=node20 L[0, 1, 2, 3, 4])]
+SUMMARY data/core/twokey6/circuits/chain/chain_5.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 6 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+data/core/twokey6/circuits/chain/chain_6.json w=6
+ size 44: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g14(a1^X=node1 L[0] pp), g15(b1^X=node12 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g14(a1^X=node1 L[0] pp), g15(b1^X=node12 L[0] pp)]
+  isolated j=5 c=0: live cone readers [g23(b5^X=node9 L[4] pp), g25(b5^X=node24 L[0, 1, 2, 3, 4, 5])]
+  isolated j=5 c=1: live cone readers [g23(b5^X=node9 L[4] pp), g25(b5^X=node24 L[0, 1, 2, 3, 4, 5])]
+SUMMARY data/core/twokey6/circuits/chain/chain_6.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 6 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+data/core/twokey6/circuits/chain/chain_7.json w=7
+ size 52: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g16(a1^X=node1 L[0] pp), g17(b1^X=node14 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g16(a1^X=node1 L[0] pp), g17(b1^X=node14 L[0] pp)]
+  isolated j=6 c=0: live cone readers [g27(b6^X=node11 L[5] pp), g29(b6^X=node28 L[0, 1, 2, 3, 4, 5, 6])]
+  isolated j=6 c=1: live cone readers [g27(b6^X=node11 L[5] pp), g29(b6^X=node28 L[0, 1, 2, 3, 4, 5, 6])]
+SUMMARY data/core/twokey6/circuits/chain/chain_7.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 6 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+data/core/twokey6/circuits/chain/chain_8.json w=8
+ size 60: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g18(a1^X=node1 L[0] pp), g19(b1^X=node16 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g18(a1^X=node1 L[0] pp), g19(b1^X=node16 L[0] pp)]
+  isolated j=7 c=0: live cone readers [g31(b7^X=node13 L[6] pp), g33(b7^X=node32 L[0, 1, 2, 3, 4, 5, 6, 7])]
+  isolated j=7 c=1: live cone readers [g31(b7^X=node13 L[6] pp), g33(b7^X=node32 L[0, 1, 2, 3, 4, 5, 6, 7])]
+SUMMARY data/core/twokey6/circuits/chain/chain_8.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 6 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+data/core/twokey6/circuits/long/long_3.json w=3
+ size 17: 1 isolated (j,c)
+  isolated j=2 c=0: live cone readers [g10(b2&|X=node7 L[1] pp)]
+SUMMARY data/core/twokey6/circuits/long/long_3.json: circuits 4, isolated interior deep (2≤j≤w-2) 0, isolated bottom 1, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 1 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/long/long_4.json w=4
+ size 24: 1 isolated (j,c)
+  isolated j=3 c=0: live cone readers [g13(b3&|X=node10 L[2] pp)]
+SUMMARY data/core/twokey6/circuits/long/long_4.json: circuits 4, isolated interior deep (2≤j≤w-2) 0, isolated bottom 1, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 1 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/long/long_5.json w=5
+SUMMARY data/core/twokey6/circuits/long/long_5.json: circuits 3, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 0, max isolated (j,c) per circuit 0, cone-reader masks pure-prefix 0 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/long/long_6.json w=6
+SUMMARY data/core/twokey6/circuits/long/long_6.json: circuits 3, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 0, max isolated (j,c) per circuit 0, cone-reader masks pure-prefix 0 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/long/long_7.json w=7
+SUMMARY data/core/twokey6/circuits/long/long_7.json: circuits 3, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 0, max isolated (j,c) per circuit 0, cone-reader masks pure-prefix 0 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/long/long_8.json w=8
+ size 52: 1 isolated (j,c)
+  isolated j=7 c=0: live cone readers [g25(b7&|X=node22 L[6] pp)]
+ size 52: 1 isolated (j,c)
+  isolated j=7 c=0: live cone readers [g25(b7&|X=node22 L[6] pp)]
+SUMMARY data/core/twokey6/circuits/long/long_8.json: circuits 5, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 0, isolated j=0 0, circuits with any isolated level 2, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 2 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/masked/m23.json w=3
+SUMMARY data/core/twokey6/circuits/masked/m23.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 0, max isolated (j,c) per circuit 0, cone-reader masks pure-prefix 0 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/repo2/lsb_3.json w=3
+SUMMARY data/core/twokey6/circuits/repo2/lsb_3.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 0, max isolated (j,c) per circuit 0, cone-reader masks pure-prefix 0 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/repo2/lsb_4.json w=4
+SUMMARY data/core/twokey6/circuits/repo2/lsb_4.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 0, max isolated (j,c) per circuit 0, cone-reader masks pure-prefix 0 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/repo2/lsb_5.json w=5
+SUMMARY data/core/twokey6/circuits/repo2/lsb_5.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 0, max isolated (j,c) per circuit 0, cone-reader masks pure-prefix 0 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/repo2/lsb_6.json w=6
+SUMMARY data/core/twokey6/circuits/repo2/lsb_6.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 0, max isolated (j,c) per circuit 0, cone-reader masks pure-prefix 0 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/repo2/lsb_7.json w=7
+SUMMARY data/core/twokey6/circuits/repo2/lsb_7.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 0, max isolated (j,c) per circuit 0, cone-reader masks pure-prefix 0 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/repo2/lsb_8.json w=8
+SUMMARY data/core/twokey6/circuits/repo2/lsb_8.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 0, max isolated (j,c) per circuit 0, cone-reader masks pure-prefix 0 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/repo2/machine_3.json w=3
+ size 17: 1 isolated (j,c)
+  isolated j=2 c=0: live cone readers [g10(b2&|X=node7 L[1] pp)]
+SUMMARY data/core/twokey6/circuits/repo2/machine_3.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 1, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 1 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/repo2/machine_4.json w=4
+ size 24: 1 isolated (j,c)
+  isolated j=3 c=0: live cone readers [g13(b3&|X=node10 L[2] pp)]
+SUMMARY data/core/twokey6/circuits/repo2/machine_4.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 1, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 1 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/repo2/machine_8.json w=8
+ size 52: 1 isolated (j,c)
+  isolated j=7 c=0: live cone readers [g25(b7&|X=node22 L[6] pp)]
+SUMMARY data/core/twokey6/circuits/repo2/machine_8.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 1, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 1 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/repo2/msb_3.json w=3
+ size 17: 2 isolated (j,c)
+  isolated j=2 c=0: live cone readers []
+  isolated j=2 c=1: live cone readers []
+SUMMARY data/core/twokey6/circuits/repo2/msb_3.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 0 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/repo2/msb_4.json w=4
+ size 25: 2 isolated (j,c)
+  isolated j=3 c=0: live cone readers []
+  isolated j=3 c=1: live cone readers []
+SUMMARY data/core/twokey6/circuits/repo2/msb_4.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 0 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/repo2/msb_5.json w=5
+ size 33: 2 isolated (j,c)
+  isolated j=4 c=0: live cone readers []
+  isolated j=4 c=1: live cone readers []
+SUMMARY data/core/twokey6/circuits/repo2/msb_5.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 0 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/repo2/msb_6.json w=6
+ size 41: 2 isolated (j,c)
+  isolated j=5 c=0: live cone readers []
+  isolated j=5 c=1: live cone readers []
+SUMMARY data/core/twokey6/circuits/repo2/msb_6.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 0 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/repo2/newupper_3.json w=3
+ size 17: 2 isolated (j,c)
+  isolated j=2 c=0: live cone readers [g9(a2^X=node2 L[1] pp), g11(a2^X=node10 L[1, 2])]
+  isolated j=2 c=1: live cone readers [g9(a2^X=node2 L[1] pp), g11(a2^X=node10 L[1, 2])]
+SUMMARY data/core/twokey6/circuits/repo2/newupper_3.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 2 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/repo2/newupper_4.json w=4
+ size 24: 1 isolated (j,c)
+  isolated j=3 c=1: live cone readers [g12(b3&|X=node10 L[2] pp)]
+SUMMARY data/core/twokey6/circuits/repo2/newupper_4.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 1, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 1 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/repo2/newupper_5.json w=5
+ size 31: 1 isolated (j,c)
+  isolated j=4 c=0: live cone readers [g15(b4&|X=node13 L[3] pp)]
+SUMMARY data/core/twokey6/circuits/repo2/newupper_5.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 1, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 1 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/repo2/newupper_6.json w=6
+ size 38: 2 isolated (j,c)
+  isolated j=5 c=0: live cone readers [g18(a5^X=node8 L[4] pp), g20(a5^X=node19 L[4, 5])]
+  isolated j=5 c=1: live cone readers [g18(a5^X=node8 L[4] pp), g20(a5^X=node19 L[4, 5])]
+SUMMARY data/core/twokey6/circuits/repo2/newupper_6.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 2 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/s23plus1_k4.json w=3
+SUMMARY data/core/twokey6/circuits/s23plus1_k4.json: circuits 232, isolated interior deep (2≤j≤w-2) 0, isolated bottom 388, isolated j=1 4, isolated j=0 5, circuits with any isolated level 221, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 411 / other 83; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 4, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+data/core/twokey6/circuits/s23plus2_k4.json w=3
+SUMMARY data/core/twokey6/circuits/s23plus2_k4.json: circuits 191, isolated interior deep (2≤j≤w-2) 0, isolated bottom 268, isolated j=1 2, isolated j=0 12, circuits with any isolated level 175, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 310 / other 151; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+data/core/twokey6/circuits/s23plus3_k3.json w=3
+SUMMARY data/core/twokey6/circuits/s23plus3_k3.json: circuits 185, isolated interior deep (2≤j≤w-2) 0, isolated bottom 270, isolated j=1 0, isolated j=0 10, circuits with any isolated level 170, max isolated (j,c) per circuit 3, cone-reader masks pure-prefix 317 / other 85; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/s23plus3_k4.json w=3
+SUMMARY data/core/twokey6/circuits/s23plus3_k4.json: circuits 109, isolated interior deep (2≤j≤w-2) 0, isolated bottom 128, isolated j=1 3, isolated j=0 8, circuits with any isolated level 95, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 160 / other 57; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 3, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+data/core/twokey6/circuits/w3_17.json w=3
+SUMMARY data/core/twokey6/circuits/w3_17.json: circuits 1915, isolated interior deep (2≤j≤w-2) 0, isolated bottom 3283, isolated j=1 0, isolated j=0 124, circuits with any isolated level 1915, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 3415 / other 1228; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/w3_18.json w=3
+SUMMARY data/core/twokey6/circuits/w3_18.json: circuits 1066, isolated interior deep (2≤j≤w-2) 0, isolated bottom 1790, isolated j=1 16, isolated j=0 45, circuits with any isolated level 1029, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 1923 / other 780; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 16, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+data/core/twokey6/circuits/w3_19.json w=3
+SUMMARY data/core/twokey6/circuits/w3_19.json: circuits 715, isolated interior deep (2≤j≤w-2) 0, isolated bottom 1069, isolated j=1 5, isolated j=0 40, circuits with any isolated level 662, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 1197 / other 470; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 5, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 6
+data/core/twokey6/circuits/w4_grow_e0_k4_s1.json w=4
+SUMMARY data/core/twokey6/circuits/w4_grow_e0_k4_s1.json: circuits 72, isolated interior deep (2≤j≤w-2) 0, isolated bottom 45, isolated j=1 0, isolated j=0 0, circuits with any isolated level 44, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 45 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/w4_grow_e1_k3_s2.json w=4
+SUMMARY data/core/twokey6/circuits/w4_grow_e1_k3_s2.json: circuits 99, isolated interior deep (2≤j≤w-2) 0, isolated bottom 63, isolated j=1 0, isolated j=0 0, circuits with any isolated level 63, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 63 / other 1; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/w4_grow_e1_k4_s3.json w=4
+SUMMARY data/core/twokey6/circuits/w4_grow_e1_k4_s3.json: circuits 73, isolated interior deep (2≤j≤w-2) 0, isolated bottom 54, isolated j=1 0, isolated j=0 0, circuits with any isolated level 50, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 56 / other 5; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/circuits/w4_grow_e2_k3_s4.json w=4
+SUMMARY data/core/twokey6/circuits/w4_grow_e2_k3_s4.json: circuits 87, isolated interior deep (2≤j≤w-2) 0, isolated bottom 65, isolated j=1 0, isolated j=0 0, circuits with any isolated level 62, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 68 / other 3; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/core/twokey6/grow/found/five_22.json w=3
+ size 22: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g9(b1^X=node8 L[0] pp), g16(a1^X=node12 L[0, 1, 2])]
+  isolated j=1 c=1: live cone readers [g9(b1^X=node8 L[0] pp), g16(a1^X=node12 L[0, 1, 2])]
+  isolated j=2 c=0: live cone readers [g10(b2^X=node9 L[0, 1] pp)]
+  isolated j=2 c=1: live cone readers [g10(b2^X=node9 L[0, 1] pp)]
+SUMMARY data/core/twokey6/grow/found/five_22.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 4 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 5
+data/core/twokey6/grow/found/five_22n.json w=3
+ size 22: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g9(b1^X=node8 L[0] pp), g16(a1^X=node12 L[0, 1, 2])]
+  isolated j=1 c=1: live cone readers [g9(b1^X=node8 L[0] pp), g16(a1^X=node12 L[0, 1, 2])]
+  isolated j=2 c=0: live cone readers [g10(b2^X=node9 L[0, 1] pp)]
+  isolated j=2 c=1: live cone readers [g10(b2^X=node9 L[0, 1] pp)]
+SUMMARY data/core/twokey6/grow/found/five_22n.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 4 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 5
+data/core/twokey6/grow/found/nt5_18.json w=3
+ size 18: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g9(b1^X=node8 L[0] pp), g12(a1^X=node11 L[0, 1])]
+  isolated j=1 c=1: live cone readers [g9(b1^X=node8 L[0] pp), g12(a1^X=node11 L[0, 1])]
+  isolated j=2 c=0: live cone readers [g13(b2^X=node11 L[0, 1] pp)]
+  isolated j=2 c=1: live cone readers [g13(b2^X=node11 L[0, 1] pp)]
+SUMMARY data/core/twokey6/grow/found/nt5_18.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 4 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 7
+data/core/twokey6/grow/found/nt5_18n.json w=3
+ size 18: 4 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g9(b1^X=node8 L[0] pp), g12(a1^X=node11 L[0, 1])]
+  isolated j=1 c=1: live cone readers [g9(b1^X=node8 L[0] pp), g12(a1^X=node11 L[0, 1])]
+  isolated j=2 c=0: live cone readers [g13(b2^X=node11 L[0, 1] pp)]
+  isolated j=2 c=1: live cone readers [g13(b2^X=node11 L[0, 1] pp)]
+SUMMARY data/core/twokey6/grow/found/nt5_18n.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 2, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 4, cone-reader masks pure-prefix 4 / other 2; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 7
+data/longkeys/inflate/long3_0.json w=3
+SUMMARY data/longkeys/inflate/long3_0.json: circuits 41, isolated interior deep (2≤j≤w-2) 0, isolated bottom 33, isolated j=1 0, isolated j=0 0, circuits with any isolated level 33, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 33 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/longkeys/inflate/long3_1.json w=3
+SUMMARY data/longkeys/inflate/long3_1.json: circuits 41, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 0, max isolated (j,c) per circuit 0, cone-reader masks pure-prefix 0 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/longkeys/inflate/long4_0.json w=4
+SUMMARY data/longkeys/inflate/long4_0.json: circuits 31, isolated interior deep (2≤j≤w-2) 0, isolated bottom 18, isolated j=1 0, isolated j=0 0, circuits with any isolated level 18, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 18 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/longkeys/inflate/long4_1.json w=4
+SUMMARY data/longkeys/inflate/long4_1.json: circuits 31, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 0, max isolated (j,c) per circuit 0, cone-reader masks pure-prefix 0 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/longkeys/inflate/long5_0.json w=5
+SUMMARY data/longkeys/inflate/long5_0.json: circuits 21, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 0, max isolated (j,c) per circuit 0, cone-reader masks pure-prefix 0 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/longkeys/inflate/long8_0.json w=8
+SUMMARY data/longkeys/inflate/long8_0.json: circuits 13, isolated interior deep (2≤j≤w-2) 0, isolated bottom 7, isolated j=1 0, isolated j=0 0, circuits with any isolated level 7, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 7 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/longkeys/inflate/w3_17_0.json w=3
+SUMMARY data/longkeys/inflate/w3_17_0.json: circuits 41, isolated interior deep (2≤j≤w-2) 0, isolated bottom 4, isolated j=1 0, isolated j=0 0, circuits with any isolated level 4, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/longkeys/inflate/w3_17_1.json w=3
+SUMMARY data/longkeys/inflate/w3_17_1.json: circuits 41, isolated interior deep (2≤j≤w-2) 0, isolated bottom 82, isolated j=1 0, isolated j=0 0, circuits with any isolated level 41, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 126 / other 44; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/longkeys/inflate/w3_17_2.json w=3
+SUMMARY data/longkeys/inflate/w3_17_2.json: circuits 41, isolated interior deep (2≤j≤w-2) 0, isolated bottom 71, isolated j=1 0, isolated j=0 0, circuits with any isolated level 41, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 82 / other 4; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/longkeys/inflate/w3_17_3.json w=3
+SUMMARY data/longkeys/inflate/w3_17_3.json: circuits 41, isolated interior deep (2≤j≤w-2) 0, isolated bottom 63, isolated j=1 0, isolated j=0 0, circuits with any isolated level 34, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 70 / other 63; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/longkeys/inflate/w3_17_long.json w=3
+SUMMARY data/longkeys/inflate/w3_17_long.json: circuits 201, isolated interior deep (2≤j≤w-2) 0, isolated bottom 1, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 1 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/longkeys/inflate/w3_17_mix.json w=3
+SUMMARY data/longkeys/inflate/w3_17_mix.json: circuits 61, isolated interior deep (2≤j≤w-2) 0, isolated bottom 61, isolated j=1 0, isolated j=0 0, circuits with any isolated level 61, max isolated (j,c) per circuit 1, cone-reader masks pure-prefix 61 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 0, of which XOR masks exactly ±G_j,±E_j 0; min loss of a level above an isolated interior level 1000
+data/longkeys/masked/m3_j1.json w=3
+ size 20: 2 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g9(a1^X=node7 L[0] pp), g10(b1^X=node6 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g9(a1^X=node7 L[0] pp), g10(b1^X=node6 L[0] pp)]
+SUMMARY data/longkeys/masked/m3_j1.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m4_j1.json w=4
+ size 27: 2 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g15(a1^X=node9 L[0] pp), g16(b1^X=node8 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g15(a1^X=node9 L[0] pp), g16(b1^X=node8 L[0] pp)]
+SUMMARY data/longkeys/masked/m4_j1.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m4_j2.json w=4
+ size 28: 2 isolated (j,c)
+  isolated j=2 c=0: live cone readers [g16(a2^X=node13 L[0, 1] pp), g17(b2^X=node14 L[0, 1] pp)]
+  isolated j=2 c=1: live cone readers [g16(a2^X=node13 L[0, 1] pp), g17(b2^X=node14 L[0, 1] pp)]
+SUMMARY data/longkeys/masked/m4_j2.json: circuits 1, isolated interior deep (2≤j≤w-2) 2, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 1 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m5_j1.json w=5
+ size 34: 2 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g21(a1^X=node11 L[0] pp), g22(b1^X=node10 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g21(a1^X=node11 L[0] pp), g22(b1^X=node10 L[0] pp)]
+SUMMARY data/longkeys/masked/m5_j1.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m5_j2.json w=5
+ size 35: 2 isolated (j,c)
+  isolated j=2 c=0: live cone readers [g22(a2^X=node15 L[0, 1] pp), g23(b2^X=node16 L[0, 1] pp)]
+  isolated j=2 c=1: live cone readers [g22(a2^X=node15 L[0, 1] pp), g23(b2^X=node16 L[0, 1] pp)]
+SUMMARY data/longkeys/masked/m5_j2.json: circuits 1, isolated interior deep (2≤j≤w-2) 2, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m5_j3.json w=5
+ size 36: 2 isolated (j,c)
+  isolated j=3 c=0: live cone readers [g23(a3^X=node20 L[0, 1, 2] pp), g24(b3^X=node21 L[0, 1, 2] pp)]
+  isolated j=3 c=1: live cone readers [g23(a3^X=node20 L[0, 1, 2] pp), g24(b3^X=node21 L[0, 1, 2] pp)]
+SUMMARY data/longkeys/masked/m5_j3.json: circuits 1, isolated interior deep (2≤j≤w-2) 2, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m6_j1.json w=6
+ size 41: 2 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g27(a1^X=node13 L[0] pp), g28(b1^X=node12 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g27(a1^X=node13 L[0] pp), g28(b1^X=node12 L[0] pp)]
+SUMMARY data/longkeys/masked/m6_j1.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m6_j2.json w=6
+ size 42: 2 isolated (j,c)
+  isolated j=2 c=0: live cone readers [g28(a2^X=node17 L[0, 1] pp), g29(b2^X=node18 L[0, 1] pp)]
+  isolated j=2 c=1: live cone readers [g28(a2^X=node17 L[0, 1] pp), g29(b2^X=node18 L[0, 1] pp)]
+SUMMARY data/longkeys/masked/m6_j2.json: circuits 1, isolated interior deep (2≤j≤w-2) 2, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m6_j3.json w=6
+ size 43: 2 isolated (j,c)
+  isolated j=3 c=0: live cone readers [g29(a3^X=node22 L[0, 1, 2] pp), g30(b3^X=node23 L[0, 1, 2] pp)]
+  isolated j=3 c=1: live cone readers [g29(a3^X=node22 L[0, 1, 2] pp), g30(b3^X=node23 L[0, 1, 2] pp)]
+SUMMARY data/longkeys/masked/m6_j3.json: circuits 1, isolated interior deep (2≤j≤w-2) 2, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m6_j4.json w=6
+ size 44: 2 isolated (j,c)
+  isolated j=4 c=0: live cone readers [g30(a4^X=node27 L[0, 1, 2, 3] pp), g31(b4^X=node28 L[0, 1, 2, 3] pp)]
+  isolated j=4 c=1: live cone readers [g30(a4^X=node27 L[0, 1, 2, 3] pp), g31(b4^X=node28 L[0, 1, 2, 3] pp)]
+SUMMARY data/longkeys/masked/m6_j4.json: circuits 1, isolated interior deep (2≤j≤w-2) 2, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m7_j1.json w=7
+ size 48: 2 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g33(a1^X=node15 L[0] pp), g34(b1^X=node14 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g33(a1^X=node15 L[0] pp), g34(b1^X=node14 L[0] pp)]
+SUMMARY data/longkeys/masked/m7_j1.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m7_j2.json w=7
+ size 49: 2 isolated (j,c)
+  isolated j=2 c=0: live cone readers [g34(a2^X=node19 L[0, 1] pp), g35(b2^X=node20 L[0, 1] pp)]
+  isolated j=2 c=1: live cone readers [g34(a2^X=node19 L[0, 1] pp), g35(b2^X=node20 L[0, 1] pp)]
+SUMMARY data/longkeys/masked/m7_j2.json: circuits 1, isolated interior deep (2≤j≤w-2) 2, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m7_j3.json w=7
+ size 50: 2 isolated (j,c)
+  isolated j=3 c=0: live cone readers [g35(a3^X=node24 L[0, 1, 2] pp), g36(b3^X=node25 L[0, 1, 2] pp)]
+  isolated j=3 c=1: live cone readers [g35(a3^X=node24 L[0, 1, 2] pp), g36(b3^X=node25 L[0, 1, 2] pp)]
+SUMMARY data/longkeys/masked/m7_j3.json: circuits 1, isolated interior deep (2≤j≤w-2) 2, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m7_j4.json w=7
+ size 51: 2 isolated (j,c)
+  isolated j=4 c=0: live cone readers [g36(a4^X=node29 L[0, 1, 2, 3] pp), g37(b4^X=node30 L[0, 1, 2, 3] pp)]
+  isolated j=4 c=1: live cone readers [g36(a4^X=node29 L[0, 1, 2, 3] pp), g37(b4^X=node30 L[0, 1, 2, 3] pp)]
+SUMMARY data/longkeys/masked/m7_j4.json: circuits 1, isolated interior deep (2≤j≤w-2) 2, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m7_j5.json w=7
+ size 52: 2 isolated (j,c)
+  isolated j=5 c=0: live cone readers [g37(a5^X=node34 L[0, 1, 2, 3, 4] pp), g38(b5^X=node35 L[0, 1, 2, 3, 4] pp)]
+  isolated j=5 c=1: live cone readers [g37(a5^X=node34 L[0, 1, 2, 3, 4] pp), g38(b5^X=node35 L[0, 1, 2, 3, 4] pp)]
+SUMMARY data/longkeys/masked/m7_j5.json: circuits 1, isolated interior deep (2≤j≤w-2) 2, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m8_j1.json w=8
+ size 55: 2 isolated (j,c)
+  isolated j=1 c=0: live cone readers [g39(a1^X=node17 L[0] pp), g40(b1^X=node16 L[0] pp)]
+  isolated j=1 c=1: live cone readers [g39(a1^X=node17 L[0] pp), g40(b1^X=node16 L[0] pp)]
+SUMMARY data/longkeys/masked/m8_j1.json: circuits 1, isolated interior deep (2≤j≤w-2) 0, isolated bottom 0, isolated j=1 2, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m8_j2.json w=8
+ size 56: 2 isolated (j,c)
+  isolated j=2 c=0: live cone readers [g40(a2^X=node21 L[0, 1] pp), g41(b2^X=node22 L[0, 1] pp)]
+  isolated j=2 c=1: live cone readers [g40(a2^X=node21 L[0, 1] pp), g41(b2^X=node22 L[0, 1] pp)]
+SUMMARY data/longkeys/masked/m8_j2.json: circuits 1, isolated interior deep (2≤j≤w-2) 2, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m8_j3.json w=8
+ size 57: 2 isolated (j,c)
+  isolated j=3 c=0: live cone readers [g41(a3^X=node26 L[0, 1, 2] pp), g42(b3^X=node27 L[0, 1, 2] pp)]
+  isolated j=3 c=1: live cone readers [g41(a3^X=node26 L[0, 1, 2] pp), g42(b3^X=node27 L[0, 1, 2] pp)]
+SUMMARY data/longkeys/masked/m8_j3.json: circuits 1, isolated interior deep (2≤j≤w-2) 2, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m8_j4.json w=8
+ size 58: 2 isolated (j,c)
+  isolated j=4 c=0: live cone readers [g42(a4^X=node31 L[0, 1, 2, 3] pp), g43(b4^X=node32 L[0, 1, 2, 3] pp)]
+  isolated j=4 c=1: live cone readers [g42(a4^X=node31 L[0, 1, 2, 3] pp), g43(b4^X=node32 L[0, 1, 2, 3] pp)]
+SUMMARY data/longkeys/masked/m8_j4.json: circuits 1, isolated interior deep (2≤j≤w-2) 2, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m8_j5.json w=8
+ size 59: 2 isolated (j,c)
+  isolated j=5 c=0: live cone readers [g43(a5^X=node36 L[0, 1, 2, 3, 4] pp), g44(b5^X=node37 L[0, 1, 2, 3, 4] pp)]
+  isolated j=5 c=1: live cone readers [g43(a5^X=node36 L[0, 1, 2, 3, 4] pp), g44(b5^X=node37 L[0, 1, 2, 3, 4] pp)]
+SUMMARY data/longkeys/masked/m8_j5.json: circuits 1, isolated interior deep (2≤j≤w-2) 2, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+data/longkeys/masked/m8_j6.json w=8
+ size 60: 2 isolated (j,c)
+  isolated j=6 c=0: live cone readers [g44(a6^X=node41 L[0, 1, 2, 3, 4, 5] pp), g45(b6^X=node42 L[0, 1, 2, 3, 4, 5] pp)]
+  isolated j=6 c=1: live cone readers [g44(a6^X=node41 L[0, 1, 2, 3, 4, 5] pp), g45(b6^X=node42 L[0, 1, 2, 3, 4, 5] pp)]
+SUMMARY data/longkeys/masked/m8_j6.json: circuits 1, isolated interior deep (2≤j≤w-2) 2, isolated bottom 0, isolated j=1 0, isolated j=0 0, circuits with any isolated level 1, max isolated (j,c) per circuit 2, cone-reader masks pure-prefix 4 / other 0; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 0 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 2, of which XOR masks exactly ±G_j,±E_j 2; min loss of a level above an isolated interior level 8
+SUMMARY TOTAL: circuits 5442, isolated interior deep (2≤j≤w-2) 30, isolated bottom 7838, isolated j=1 96, isolated j=0 246, circuits with any isolated level 4795, max isolated (j,c) per circuit 6, cone-reader masks pure-prefix 8620 / other 3024; w≥4 circuits with ALL deep levels (incl bottom) isolated at both c 0; with all interior deep isolated at both c 1 (w≥5: 0); circuits isolating ≥2 interior levels (j≥1) 0; isolated interior (1≤j≤w-2) instances 126, of which XOR masks exactly ±G_j,±E_j 44; min loss of a level above an isolated interior level 5
