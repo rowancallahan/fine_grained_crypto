@@ -290,13 +290,10 @@ public import SortVsCheck.DeepSplit
 public import SortVsCheck.DeepLeak
 public import SortVsCheck.TopBlock3
 public import SortVsCheck.BlockMask
-<<<<<<< HEAD
 public import SortVsCheck.Tiny.Sort22dBase9
 import SortVsCheck.Adversary
 public import SortVsCheck.BlockSeq
 public import SortVsCheck.BlockSeq2
 public import SortVsCheck.MidFive
 public import SortVsCheck.BlockSeq3
-=======
 public import SortVsCheck.BlockSplitGen
->>>>>>> origin/lead/k2-column

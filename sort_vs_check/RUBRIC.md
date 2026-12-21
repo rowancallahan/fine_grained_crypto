@@ -465,3 +465,10 @@ Two-key lead: `Tests/IsolatedCheck.lean` (`deepFive4_no_frontier`, kernel `decid
   - `topBlock2_of_midSeqMax : NonTopFive → TopFiveAny → MidSeqMax 5 → MidSeqMax 6 → TopBlock2` (weaker hypotheses than MidSeq: the other level-1 value loses at most K).
   - `topFiveAny_of_adaptive : TwoKeyAM0OpenAdaptive → TopFiveAny`.
 - Data (exe, not kernel-checked): `MidSeqMax 6` has no instance on 5,435 circuits (best level-1 loss is 5 or >= 7); the open case of `TopFiveAny` (thin masked top with <= 4 contraction-type deaths at both constants) has no instance on the corpus. Neither is proved.
+
+## Update 70 (2026-12-21 ~07:00 UTC)
+- ERROR BY ME: commit 1cfd078 (hand merge of lead/k2-column) was pushed to main with conflict markers in SortVsCheck.lean and a duplicate lakefile target; main did not build for a few minutes. Fixed in the next commit; sync2.sh now always builds before pushing.
+- Merged `BlockSplitGen.lean` (ladder lead). Build: `Build completed successfully (5991 jobs)`. Axioms printed by me (standard three): `topBlock3_of_topSix : TwoKeyTopSix → TopBlock2 → TopBlock3`.
+- So TopBlock3 is no longer a separate atom: it follows from TopBlock2 plus `TwoKeyTopSix` (top tie loses >= 6 at width >= 4; open). Also `strictSeparation_three_of_topSix_block22 : TwoKeyTopSix → BlockSix2At2 → ∀ W ≥ 1, StrictSeparation 3 W` (as reported by lead).
+- Machine lead attacks (not recomputed by me): block of 2 at width 5 floor 14; block of 3 at width 4 floor 20.
+- Ladder lead data: with dead gates counted, min (deadTyped + frontier) = 13 for block 2 at w >= 4, 20 for block 3; 11 at w = 3 (where BlockSix 2 is not needed).
