@@ -241,7 +241,7 @@ theorem sum_LD_ge_two {w k : ℕ} {S : Finset (BF (2 * (w + 2)))} {g : ℕ → B
 
 /-! ### SumSix and averaging -/
 
-/-- **OPEN (SumSix).** For a derivation of the family and one of its dual, the sum over pairs of the
+/-- **OPEN (SumSix); false at width 2 (`astraTwo_sum`, AstraSum.lean); REFUTED at table level: `SortVsCheck.CircTest.astraAllPairs_tables` (AstraAllPairs.lean) is a 74-gate width-3 sorter with local count 5 at every pair and both constants. A formal `¬` needs the gate-list ↔ `Theta.Der` bridge (CircTestBridge.lean, steps (b), (c)); not yet proved.** For a derivation of the family and one of its dual, the sum over pairs of the
 better of the two local-degeneracy counts is at least `6 (w + 2)`. -/
 def SumSix : Prop :=
   ∀ w : ℕ, 1 ≤ w → ∀ S : Finset (BF (2 * (w + 2))), SL S →

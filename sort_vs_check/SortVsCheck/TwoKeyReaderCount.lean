@@ -87,7 +87,7 @@ theorem degen_of_local {w : ℕ} (j : Fin (w + 2)) (g U V : ℕ → BF (2 * (w +
   · exact swap (degen_of_const_parent _ g V U (fun l a b => op l b a) i l hg' hV hc)
   · exact degen_of_merged_inputs _ g U V op i hg hm
 
-/-- **OPEN (reader count).** -/
+/-- **OPEN (reader count); REFUTED at table level: `SortVsCheck.CircTest.astraAllPairs_tables` (AstraAllPairs.lean) is a 74-gate width-3 sorter with local count 5 at every pair and both constants. A formal `¬` needs the gate-list ↔ `Theta.Der` bridge (CircTestBridge.lean, steps (b), (c)); not yet proved.** -/
 def TwoKeyPairTieCount : Prop :=
   ∀ w : ℕ, 1 ≤ w → ∀ S : Finset (BF (2 * (w + 2))), SL S →
     (∀ p, IsWire S (fun z => sort2 (w + 2) z p)) →
