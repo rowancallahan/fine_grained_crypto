@@ -432,3 +432,9 @@ Two-key lead: `Tests/IsolatedCheck.lean` (`deepFive4_no_frontier`, kernel `decid
 - New open mechanism Props: `HiddenTopMaskDep`, `HiddenTopMaskColl` (164/164 on data).
 - Note: an earlier RUBRIC commit accidentally included the adversary subagent's in-progress files (`AdversaryMain.lean`, `Adversary.lean`); they build; final versions come with its branch.
 - Fan-out: three in-session agents on TopBlock2 (frontier/trade-off, sequential ties, contradiction via masks), working outside the repo.
+
+## Update 65 (2026-12-21 ~05:05 UTC)
+- Merged `lead/adversary`: `TopBlockSplitRefute.lean`. Build: `Build completed successfully (5977 jobs)`.
+- REFUTED IN LEAN (axioms printed by me, standard three): `not_topBlockSplit : ¬TopBlockSplit`, `not_typedTenTwoFrontier`. Witness `advC` (17 gates, width 3): typed 8, frontier 2 at every tie vector (loss 13 by table).
+- Old: TopBlockSplit / TypedTenTwoFrontier (typed >= 10, frontier >= 2). New: none with fixed parts. Data (5389 circuits, exe): typed >= 8, untyped >= 2, total >= 13; typed + frontier can be 10; frontier can be 0 (advFront0, kernel-checked counts). Untyped lost gates are not all frontier gates (dead gates computed from dead gates only; at width 3 also lost gates with no dead input).
+- `TopBlock2` itself unrefuted (min 13 everywhere). `topBlock2_of_split` remains a proved implication from a false hypothesis.
