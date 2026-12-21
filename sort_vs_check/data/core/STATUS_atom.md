@@ -847,3 +847,25 @@ Files: `Tiny/Sort22d{,Data,Fin,Base9}.lean`; scratch mirrors `data/twokey22/{m9_
   - The next step is a case split on whether the masks are level-0 readers.
 
 The corpus test of `Hidden5Extra` is the coordinator's figure (second-tie loss ≥ 9 given K = 5 on 5,435 circuits), because the extra set equals the second-tie loss by `extra_card`. I did not run a separate test.
+
+## Stop point: refuted block statements marked; chain profile started (2026-12-21)
+
+- Merged main (includes BlockTen.lean, HiddenRefute.lean). Full build: "Build completed successfully (6011 jobs)."
+- **Statements marked as resting on refuted ones** (old → new, reason):
+  - `TopBlock2` (TopBlock.lean): OPEN → REFUTED by `CircTest.not_topBlock2` (blockTen4).
+  - `blockSix2_of_topBlock2`: still proved, but its premise is refuted, so it is moot.
+  - `DeadFrontierRest` (BlockTradeoffRefute.lean): OPEN → REFUTED. New `not_deadFrontierRest` in
+    BlockRefuted.lean (root-imported), via `topBlock2_iff_dfr` and `not_topBlock2`.
+  - `Hidden5Extra` (MidFive.lean), equivalent to `MidSeq 5`: still OPEN, now marked MOOT. Its only use,
+    `topBlock2_of_midSeq`, has a refuted conclusion and refuted premises (`MidSeq 6`, `MidSeq 7`).
+    Not checked whether a variant of blockTen4 or hid5 refutes `MidSeq 5` itself.
+- **Chain profile (unfinished):** test file SortVsCheck/Tests/ChainProfile.lean, not root-imported, `#eval` only.
+  - Done: blockTen4 at every value vector. Class counts after tying levels 0, 1, 2 are
+    36 → 32 → 26 → 5, so the losses are 4, 6, 21. The hidden cost shows up at the last tie,
+    where the masks are bottom-level inputs (a3, b3).
+  - Widths checked with `isSorter`: blockTen4 4, blockTen4p 4, hid5 5, topFour3 3, astraFourFive 4,
+    deepFive4 4, topFive4 4, nonTopFive18 3, careFive22 3.
+  - Still broken: the final `#eval` over all circuits has a type error in the pattern match, so it does
+    not run yet. The profiles for the other circuits are not measured.
+- Not started: the amortised "hiding is expensive" lemma (task 3).
+- The Fin9 kernel-check helper was stopped before it finished. Nothing from it was merged.

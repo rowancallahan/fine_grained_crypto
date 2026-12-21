@@ -71,7 +71,8 @@ theorem extra_card {S : Finset (BF (2 * (w + 3)))} {k : ℕ} {g U V : ℕ → BF
   simp only [L1set, LBset] at hc h1 h2 ⊢
   omega
 
-/-- **OPEN (Hidden5Extra).** -/
+/-- **OPEN (Hidden5Extra)**, equivalent to `MidSeq 5`. MOOT: its only use, `topBlock2_of_midSeq`, has a
+refuted conclusion (`not_topBlock2`) and refuted premises (`not_midSeq6`, `not_midSeq7`). -/
 def Hidden5Extra : Prop :=
   ∀ w : ℕ, ∀ S : Finset (BF (2 * (w + 3))), SL S → (∀ p, IsWire S (fun z => sort2 (w + 3) z p)) →
     ∀ c1 : Bool, N (S.image (precomp (embIns (w + 2) c1 1))) + 5 = N S →
