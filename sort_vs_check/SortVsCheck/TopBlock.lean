@@ -22,7 +22,17 @@ PROVED:
   `TypedTen ∧ TwoFrontier` (at a common tie vector) `→ TopBlockSplit`;
   `blockSix2_of_topBlock2 : TopBlock2 → BlockSix 2`.
 
-OPEN: `TopBlock2`, `TopBlockSplit`, `TypedTen`, `TwoFrontier`.
+OPEN: `TopBlock2`, `TopBlockSplit`, `TypedPlusUntyped` (`BlockTradeoff.lean`).
+
+**`TypedTenTwoFrontier` is REFUTED on data as a split** (ladder lead, STATUS_longkeys.md,
+"Blocks after DeepSix"; machine lead's 25-gate circuit). Old: some tie vector has `≥ 10` typed
+lost gates and `≥ 2` frontier gates. Observed (typed, untyped) = (9, 4) on 791 circuits, (8, 5) on
+279, also (9, 5), (8, 6), and a top block of 14 = 7–8 typed + 6 constant successors; the minimum of
+typed + untyped is 13. New: `TypedPlusUntyped` (BlockTradeoff.lean), the trade-off form in which
+every missing typed class is paid by an extra frontier gate. Why: typed classes do coincide
+(reader = reader across levels, output = reader), but each coincidence appears with extra
+constant successors. The proved implications (`topBlockSplit_of_ten_two`, `topBlock2_of_split`,
+`blockSix2_of_topBlock2`) are kept.
 -/
 
 @[expose] public section
