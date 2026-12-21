@@ -611,3 +611,32 @@ This is `NoMinCex` restated, now with 5 available unconditionally at interior pa
 - **(4) Disj and Surv carry the hypothesis N ≤ 6m − 5.** This is allowed because the assembly argues by contradiction.
 
 **Data** (machine lead, width 3; not re-run by me): in every all-≤5 circuit the union is 14 with exactly one top/middle overlap, and careFive22 has 8 = r − 14 survivors. That is consistent with Disj and Surv: m − 2 = 1 survivor is needed and 8 are present.
+
+## DeepSix (2026-12-21, lead)
+
+`SortVsCheck/DeepSix.lean` is root-imported, with no sorry or axiom. The theorems below depend only on [propext, Classical.choice, Quot.sound]. Ties are as in `SixthSplit.S2`: value 0 is `embAt w j` on S, value 1 is the same on `S.image dual`.
+
+**Open statements:**
+- `DeepSix`: every two-key sorter family of width m ≥ 4 has a level j ≥ 2 and a tie value with exact loss ≥ 6. No size hypothesis.
+- `DeepSixSmall`: the same, only for N ≤ 6m − 5. Proved: `deepSixSmall_of_deepSix`.
+- `BlockSix2At2` (finite): the instance of `BlockSix 2` (BlockRoute.lean) at residual width 2. A width-4 family with N ≤ 19 has a width-2 sorter family S′ with N S′ + 12 ≤ N S. Proved: `blockSix2At2_of_blockSix2`.
+
+**Proved assemblies:**
+- `deepSix_step`: DeepSixSmall turns the bound at width m − 1 into the bound at width m, for m ≥ 4.
+- `deepSix_from_width3`: DeepSixSmall + `SortFamBound 2 3 14` ⇒ 6m − 4 for all m ≥ 3.
+- `deepSix_from_width4`: DeepSixSmall + `SortFamBound 2 4 20` ⇒ 6m − 4 for all m ≥ 4.
+- `base4_of_base3`: DeepSixSmall + the width-3 base gives the width-4 base. So **width 4 (20) is the weakest single base**.
+- `base4_of_blockSix2At2`: the width-4 base from the *proved* width-2 base (8) and `BlockSix2At2`.
+- `strictSeparation_three_of_deepSix4`: DeepSixSmall + `SortFamBound 2 4 20` ⇒ three-key separation at every width. Widths ≤ 4 come from the proved cells; widths ≥ 5 from 6m − 4 at m ≥ 4.
+- `strictSeparation_three_of_deepSix_block`: DeepSixSmall + `BlockSix2At2` ⇒ three-key separation at every width.
+
+**Remaining hypotheses for three-key separation at every width:**
+- `DeepSixSmall`, the infinite family of statements, plus
+- **one** of these finite statements:
+  - `SortFamBound 2 4 20`, or
+  - `BlockSix2At2`, or
+  - `SortFamBound 2 3 14`.
+
+The width-5 base and `BlockSix 3` are **not** needed: DeepSix applies at width 5 (level 2 or 3 exists), so the step 4 → 5 is covered.
+
+Full `lake build` → "Build completed successfully"; sorry warnings unchanged.
