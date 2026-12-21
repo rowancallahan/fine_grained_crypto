@@ -303,3 +303,8 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Construction: readers x = a ⊕ G, y = b ⊕ T with T, G from the top pair; only x, y, the middle swap and the two middle outputs vanish.
 - Consequences: the ladder lead's "interior loss flat at 7 under inflation" was an artefact of its move set (as it warned). Three extra gates suffice to drop a fixed interior pair to the size-free minimum 5. The best tie in this circuit is still 8.
 - So a size-aware FIXED-pair statement has little slack: the trade-off "loss 5 at a pair costs ≈ 3 gates" is cheap. SixthClass must use pair choice AND the size bound together: making every tie ≤ 5 at width 3 took 224 gates; the question is the minimum.
+
+### Update 39 — masked readers at long keys (ladder lead)
+- Astra's trick generalises: for every m = 3..8 and interior j, a sorter of size 7m + j − 2 with exact loss 5 at pair j (both values); pairs above lose 8, pairs below 7. Cost +3 gates at j = 1 for every m. Fixed-pair size-aware statements have no slack at any length.
+- Masking does not stack: a masked pair that also carries the prefix comparison loses 9 by hand. No construction reaches max-tie loss ≤ 6 at m = 4, 6, 8; every circuit built has max-tie 7 or 8. All-ties ≤ 5 known only at width 3 with 128–224 gates.
+- Reading: evidence for SixthClass with pair choice (small circuits have a tie losing ≥ 6, in fact ≥ 7 on everything built). Not a proof; constructions are by hand, not adversarial searches.
