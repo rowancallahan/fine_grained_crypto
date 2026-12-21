@@ -20,8 +20,10 @@ degenerate gates (`degCount`) at the middle pair under either tie. Its exact cla
 11 and 12. The Lean bridge from `degCount` to `LocalDegen` over `Der` is not yet formal, so the
 refutation of the `Prop` below is not stated as a Lean theorem. Kept for reference, do not use.
 
-`InteriorSixExact` replaces it: the same fixed pair, counted by exact class loss (`N` drop).
-It is `TwoKeyPairSixFrom1` with `j = 1` fixed. OPEN; it appears only as a hypothesis.
+`InteriorSixExact` replaced it: the same fixed pair, counted by exact class loss (`N` drop).
+It is `TwoKeyPairSixFrom1` with `j = 1` fixed. **Also REFUTED on tables:**
+`CircTest.astraExact_tables` (AstraExact.lean): a 128-gate width-3 sorter with exact loss 5 at the
+middle pair under both ties (transfer from tables to `N` by hand). Kept for reference; do not use.
 -/
 
 @[expose] public section
@@ -52,7 +54,7 @@ theorem strictSeparation_three_of_interiorSix (H : InteriorSix) {W : ℕ} (hW : 
     StrictSeparation 3 W :=
   strictSeparation_three_of_degSix (degSix_of_interiorSix H) hW
 
-/-- **OPEN.** The interior tie `j = 1` loses six classes (exact loss, non-local merges included). -/
+/-- **REFUTED on tables** (see module doc). The interior tie `j = 1` loses six classes (exact loss, non-local merges included). -/
 def InteriorSixExact : Prop :=
   ∀ w : ℕ, 1 ≤ w → ∀ S : Finset (BF (2 * (w + 2))), SL S →
     (∀ p, IsWire S (fun z => sort2 (w + 2) z p)) →
