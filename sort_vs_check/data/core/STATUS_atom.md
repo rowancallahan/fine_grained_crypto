@@ -748,3 +748,30 @@ Full `lake build` → "Build completed successfully"; sorry warnings unchanged.
 - Deadness at value 1 is checked directly on the rows a_j = b_j = 1. This equals deadness at value 0 in the dual derivation, since a dual gate is the complement of the original gate under input complement.
 - **Not formal yet:** carrying this over to `FrontierJ` over `Der` would use the gate-list ↔ `Der` bridge (CircTestDer.lean) plus a `DeadJ` ↔ table lemma. That transfer is by hand, so `not_noIsolatedDeep` is not a Lean theorem yet.
 - **Still valid:** P1, P3 and the assembly theorems.
+
+## Top block of two levels: dead gates, frontier, and a split of BlockSix 2 (2026-12-21, lead)
+
+`SortVsCheck/TopBlock.lean` is root-imported, with no sorry or axiom. The main theorems depend only on [propext, Classical.choice, Quot.sound]. The block tie on width w + 3 fixes levels 0 and 1 to the values (c0, c1). It is a single atom substitution, `blk w c0 c1` (two `embIns` inserts, with *any* values, so no dual detour is needed).
+
+**Proved:**
+- `blk_atom`, `blk_image` (the block residual equals two successive single ties), `sort2_embIns_wires` (single ties with any value keep the sorter wires), and `blk_fam` (the residual is a sorter family of width w + 1).
+- `out0_dead`, `out1_dead`, `out_blk_const`, `lit_blk_const`, `swapB_dead`: the four block outputs, the four block literals, and every swap class output_l ⊕ literal_l′ (l, l′ ∈ {0, 1}) restrict to constants.
+- `blk_frontier_lost_untyped`: a gate that is not dead under the block tie but has a dead gate input is lost and **not block-typed**. Block-typed means a block output, a reader of a block literal, or a block swap.
+- `topBlock2_of_split : TopBlockSplit → TopBlock2`. The frontier gates are lost and untyped, so they are disjoint from the typed lost gates.
+- `topBlockSplit_of_ten_two : TypedTenTwoFrontier → TopBlockSplit`.
+- `blockSix2_of_topBlock2 : TopBlock2 → BlockSix 2`, which holds even without the size hypothesis.
+
+**Open statements:**
+- `TopBlock2`: every sorter family of width ≥ 3 loses ≥ 12 under the top block tie, for some tie vector.
+- `TopBlockSplit`: for some tie vector, in every derivation, |typed lost| + |frontier| ≥ 12.
+- `TypedTenTwoFrontier`: for some tie vector, in every derivation, |typed lost| ≥ 10 and |frontier| ≥ 2. These are the coordinator's 10 (4 outputs, ≥ 4 readers, 2 swaps, when distinct) and 2.
+
+**Not proved: a typed lower bound.** "Typed lost ≥ 10" needs those gates to be distinct indices.
+- Outputs can be XOR readers of literals, and a reader can read literals of both levels.
+- Only these are proved in general:
+  - the 4 outputs are dead;
+  - readers are lost, with ≥ 2 distinct readers per level (`pairReaders_two`);
+  - any frontier gate is an extra lost gate.
+- A provable typed count needs the outputs and the readers to be shown distinct, and the readers of the two levels to be shown distinct. That is open, and it is the precise next sub-piece.
+
+**Route status:** `BlockSix 2` now follows from `TopBlock2`. `strictSeparation_three_of_blockSix23` still also needs `BlockSix 3`, or a base at width 5 (BlockRoute.lean).
