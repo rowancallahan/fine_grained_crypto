@@ -270,6 +270,7 @@ public import SortVsCheck.NonTopFive18
 public import SortVsCheck.DeepSixRefute
 public import SortVsCheck.CircTestLossC
 public import SortVsCheck.TopFiveRefute
+public import SortVsCheck.TopSixRefute
 import SortVsCheck.AstraFive
 public import SortVsCheck.PairRuleProp
 public import SortVsCheck.TwoKeySeed14

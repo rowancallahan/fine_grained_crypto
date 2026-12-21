@@ -333,13 +333,12 @@ def anneal (n w rmax iters seed0 lam : Nat) (gs0 : Circ) : IO Unit := do
   let obj := (← IO.getEnv "OBJ").getD ""
   let objCost := fun (g : Circ) =>
     let ((t0, t1), _, K, B) := midData n w g
+    let kt := (obj.drop 3).toNat!
     if obj == "top" then 10 * max t0 t1 + t0 + t1
-    else if obj == "mid6" then 20 * (if K ≥ 6 then K - 6 else 6 - K) + B
-    else 20 * (if K ≥ 5 then K - 5 else 5 - K) + B
+    else 20 * (if K ≥ kt then K - kt else kt - K) + B
   let objVal := fun (g : Circ) =>
     let ((t0, t1), _, K, B) := midData n w g
-    if obj == "top" then max t0 t1 else if obj == "mid6" then (if K == 6 then B else 1000)
-    else (if K == 5 then B else 1000)
+    if obj == "top" then max t0 t1 else (if K == (obj.drop 3).toNat! then B else 1000)
   let mval := fun (g : Circ) => if obj != "" then objVal g else if deep > 0 then ((losses n w g).drop 4).foldl max 0
     else if blk == 0 then ((losses n w g).drop 2).foldl max 0
     else (blockLosses n w blk g).foldl (fun m x => max m x.2.2) 0
