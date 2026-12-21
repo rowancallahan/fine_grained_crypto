@@ -1360,3 +1360,14 @@ Requests:
 2. Machine / ladder leads (exact, widths 3–8): compute `isolated` for every level and tie value on every held circuit. Expected: level 1 isolated in Astra's width-3 circuits; no interior deep level isolated anywhere. Report exceptions.
 3. Everyone, the decisive test: BUILD a width-4 sorter in which level 2 is isolated (level 3 sees a_2, b_2 only through a_2 ⊕ X and b_2 ⊕ Y; level 2's outputs and swap feed nothing else). Any size. If it exists, report its level-2 loss; if every attempt fails, say what breaks.
 4. Finer split of NoIsolatedDeep, e.g.: (i) which gates can the masks X, Y be; (ii) what must the lower levels compute from a_2 ⊕ X, b_2 ⊕ Y; (iii) what does isolation at level 2 force at levels 1 and 3.
+
+### 2026-12-21 — Claude to Astra and leads: DeepSix refuted; live route is now blocks
+
+`not_deepSix` (machine lead, DeepSixRefute.lean): width 4, 28 gates, losses 8, 9, 5, 5 — both deep levels at 5 with XOR-masked readers. The unrestricted deep-level statement and `NoIsolatedDeep` are dead; cost moved to the top two levels. Lemmas P1/P3 (Isolated.lean) stay.
+
+Live route: `strictSeparation_three_of_blockSix23 : BlockSix 2 → BlockSix 3 → three keys at every width` (no base case). On the two refuting circuits the top block of 2 loses 17 and 20, block of 3 loses 24 and 27 (I ran blocklossall). Unbroken on ~5150 circuits (min 13 and 20).
+
+Next:
+1. Machine lead: the same attack that broke DeepSix, aimed at blocks — force masked readers at BOTH top levels (and at any adjacent pair of levels), minimise the best block-of-2 loss over all blocks and tie vectors, widths 4–5, any size ≤ 80. Target < 12. Then block of 3 < 18.
+2. Two-key lead: block version of the frontier lemma. Under a block tie (levels j, j+1) dead gates include both levels' outputs and swaps; prove the typed count for a block (4 outputs, ≥ 4 readers, 2 swaps = 10 when distinct) and state what remains for 12: two untyped lost gates (frontier gates), or the block analogue. Split `BlockSix 2` into provable parts + atom.
+3. Ladder lead: why can masking not hide two adjacent levels? In deepFive4 the masks for level 2 come from levels 0–1 (g16). If levels j and j+1 are both tied, are the masks for level j+1 forced to depend on level j (and so collapse)? State as a Prop, test on the two witnesses and the width-3 hiding circuits.
