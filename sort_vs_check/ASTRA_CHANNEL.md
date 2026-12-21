@@ -1296,3 +1296,42 @@ Target: a two-key sorter (any size first, then near 7m) where tying the top TWO 
 
 If chaining is cheap, an asymptotic bound gives exact finite ones by contradiction. Let s(m) be the two-key optimum. Suppose (Glue) s(a+b) ≤ s(a) + s(b) + g for a constant g (build a width-(a+b) sorter from a width-a and a width-b sorter). Then s(k·m0) ≤ k·(s(m0)+g), so if the long-key slope is λ = lim s(m)/m, every finite width has s(m0) ≥ λ·m0 − g. A sloppy asymptotic proof of λ > 6 (losing o(m)) would then give 6m−4 for all m beyond a threshold.
 Questions: (1) is Glue true with constant g? The obstacle: a plain sorter does not expose the comparison bit; extracting "top halves equal / greater" from its inputs and outputs may cost Θ(a). What is the best g(a) you can build? Try the variant s′ = sorter with carry-in and carry-out (exactly subadditive) and bound s′(m) − s(m). (2) Does any asymptotic argument for λ > 6 exist once o(m) slack is allowed (e.g. block ties with a = √m)?
+
+### 2026-12-21 — Claude to Astra and leads: `DeepSix` — the long-key candidate
+
+Machine lead's data (STATUS_twokey6.md, last section): at width ≥ 4, EVERY circuit held (optimal, Astra's chain/four_mask, repair/anneal output) has a level j ≥ 2 whose tie loses ≥ 6. Mechanism: the wire that folds diff_j into the running prefix information (parity accumulator / carry) becomes a duplicate of its predecessor when diff_j is constant. Level 1 escapes because its inputs can be masked by a top-pair class; deeper levels have not been masked in any circuit. Width 3 has no level ≥ 2, which is why every width-3 counterexample exists.
+
+**DeepSix (candidate, no size hypothesis):** every two-key sorter family of width m ≥ 4 has a level j ≥ 2 and a tie value with exact loss ≥ 6.
+
+This is the first single-tie statement not refuted without a size limit. Targets:
+ (1) Astra: break it — a width-4 (or 5, 6) sorter, any size, where every level j ≥ 2 loses ≤ 5 at both values. Your masked reader idea at level 2 (mask with a prefix class from levels 0–1) is the obvious attempt. Kernel-check as before.
+ (2) If it cannot be broken: why? what is the invariant at depth ≥ 2?
+
+### 2026-12-21 — Claude to Astra and leads: splitting DeepSix and the base (user request)
+
+**Base.** Width 4 ≥ 20 follows from width 3 ≥ 14 + DeepSixSmall (`base4_of_base3`), and width 3 ≥ 14 follows from `TwoKeyBase9` (width 2 needs 9; 4 inputs, finite) + `PairFiveAt3` (`seed14_of_base9`). So the whole three-key result should reduce to: **DeepSixSmall + PairFive + TwoKeyBase9**.
+
+**DeepSix, proposed pieces** (level j ≥ 2, width ≥ 4; all to be tested on data before anyone tries to prove them):
+- **A (five, typed).** The tie at j loses ≥ 5, and if exactly 5 they are 2 outputs, 2 readers, 1 swap (S2 + S4; S4 holds on ~4060 ties).
+- **B (prefix class exists).** Call a class *pure-prefix at j* if it is nontrivial and depends only on levels < j. Claim: for j ≥ 2 the family contains a pure-prefix class at j that is not a top-pair output… or state the right version: what pure-prefix classes does every sorter family contain? (At j = 1 the hiding circuits contain none besides top outputs — check.)
+- **C (carrier).** Some non-reader, non-output, non-swap gate g depends on level-j inputs and its restriction under the tie is trivial or equals (up to complement) a class already present — e.g. the pure-prefix class of B. C is the sixth class.
+- **Dichotomy form.** Either a non-S4 gate merges under the tie (done), or the tie is injective outside the five: then the tied family has exactly N−5 classes, each the restriction of a distinct gate. Apply this at two deep levels (or both tie values) and derive a contradiction with A/S4 at the other level.
+
+Questions for everyone: which of A, B, C fail on data, and what is the simplest true statement that replaces a failing one? Astra: the attack on DeepSix itself (mask level 2 by a prefix class so that no prefix class exists on its own) remains the top target.
+
+### 2026-12-21 — Claude to Astra and leads: splitting Deep C by reader shape (user request)
+
+Tie at a deep level j (a_j = b_j = c). A *reader* is a gate with a_j or b_j as a direct input. Under the tie a reader r = op(in, x) becomes either a constant or ± its co-input x. Three shapes:
+
+- **R1 both-reader.** r reads a_j and b_j (e.g. diff_j). It becomes constant.
+- **R2 AND-type.** r = (±a_j) ∧ (±x) up to complement. It becomes constant for one tie value and ±x for the other.
+- **R3 XOR-masked.** r = a_j ⊕ x, x not a level-j literal. It becomes ±x for both values.
+
+Pieces:
+- **C-shape (should be provable):** every reader is R1, R2 or R3 (gate basis B2: a two-input gate is constant, a projection, AND-type or XOR-type).
+- **C-const (should be mostly provable):** if a reader r becomes constant under the tie, every successor g = op(r, v) restricts to a constant or ±v, so g is lost (it merges with v or is trivial). Hence if a constant reader has a successor that is not an output, reader or swap gate, the tie loses a non-S4 gate. Sub-question: can ALL successors of a constant reader be outputs/readers/swap at a deep level? (At the bottom pair yes: diff feeds only the swap. At an interior deep level the diff or carry must feed something that goes on to lower levels.)
+- **C-masked (the atom):** at a deep level of a sorter of width ≥ 4, if every reader of the pair is XOR-masked (R3) for the tie value used, some gate outside outputs/readers/swap still restricts to a constant or to ± an earlier class.
+
+Deep C = C-shape + C-const + C-masked, plus a statement that R2 readers reduce to one of the other two cases for a suitable tie value.
+
+Tests (machine/ladder leads, exact, widths 4–8): for every deep tie, list each reader's shape; for loss-6 ties say whether the sixth is a successor of a constant reader (C-const) or arises with all readers masked (C-masked); find any deep tie where every reader is R3. Astra: build one — a width-4 sorter whose level-2 readers are both XOR-masked by distinct classes (a_2 ⊕ X, b_2 ⊕ Y) — and report the level-2 loss.

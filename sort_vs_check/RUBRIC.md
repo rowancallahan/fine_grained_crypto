@@ -365,3 +365,19 @@ Machine lead (`lake exe grow lost`, 4432 width-3 and 340 width-4 circuits): `Dis
 ## Update 52 (2026-12-21)
 
 Ladder lead (`lake exe blocklossall`, exact over all rows, w ≤ 8, all held designs incl. Astra's and 1915 optimal width-3 circuits): best block-tie loss (max over block position and tie vector) is ≥ 13 for a=2 and ≥ 20 for a=3 on every circuit, always attained at the top block. Worst (min over position/vector) is 11 for a=2 (chain designs, four_mask) and 19 for a=3, so "every position and vector loses 6a" is false; the choice is needed. Caveat recorded by the lead: `BlockSix a` carries the size hypothesis N ≤ 6(m+a)−5, so it is implied by `one_lemma` and cannot be tested directly; held circuits are all larger. `LongCircs.lean` added. Build 5937 jobs.
+
+## Update 53 (2026-12-21)
+
+Machine lead: `NonTopFive18.lean` — width 3, 18 gates, non-top ties lose 5, top loses 7 (kernel-checked; recomputed by `#eval`: remaining 11,11,13,13,13,13). S4 (exact-5 non-top tie loses 2 outputs + 2 readers + 1 swap) holds on every held circuit, widths 3–8 (≈4060 ties). At width ≥ 4 no circuit held or found by repair/anneal has all non-top ties ≤ 5: some level j ≥ 2 always loses ≥ 6 (parity accumulator collapses). New candidate `DeepSix` (my wording, posted to channel, not yet in Lean, untested adversarially): every two-key sorter of width ≥ 4 has a level j ≥ 2 with a tie losing ≥ 6, no size hypothesis. Build 5939 jobs.
+
+## Update 54 (2026-12-21)
+
+Two-key lead: `DeepSix.lean` (no sorry; axioms of `strictSeparation_three_of_deepSix4`, `strictSeparation_three_of_deepSix_block` printed by me: standard). Props `DeepSix` (width ≥ 4: some level j ≥ 2 and tie value with exact loss ≥ 6; no size hypothesis), `DeepSixSmall` (same with N ≤ 6m−5), `BlockSix2At2` (finite instance). Proved: `deepSix_step`, `deepSix_from_width3`, `deepSix_from_width4`, `base4_of_base3`, `base4_of_blockSix2At2`, `strictSeparation_three_of_deepSix4 : DeepSixSmall → SortFamBound 2 4 20 → ∀ W ≥ 1, StrictSeparation 3 W`, `strictSeparation_three_of_deepSix_block`. So three keys at every width reduces to `DeepSixSmall` + one finite fact (width 4 ≥ 20, or `BlockSix2At2`, or width 3 ≥ 14). Build 5941 jobs. `DeepSix` is supported by all held circuits at widths 4–8 but has had no completed adversarial search.
+
+## Update 55 (2026-12-21)
+
+Two-key lead: `DeepChain.lean` (no sorry; axioms printed by me: standard). Proved `strictSeparation_three_of_deep_pair_base9 : DeepSixSmall → PairFiveAt3 → TwoKeyBase9 → ∀ W ≥ 1, StrictSeparation 3 W` and `deepSix_of_A_C : DeepA → DeepC → DeepSix`. Open Props: `DeepA` (deep levels: some tie loses ≥ 5, and an exact-5 tie loses only outputs/readers/swap), `DeepC` (some deep level loses a gate of another kind). Build 5943 jobs. Three keys at every width now reduces to three open statements: `DeepSixSmall` (or DeepA + DeepC), `PairFiveAt3`, `TwoKeyBase9`. Diagram updated.
+
+## Update 56 (2026-12-21)
+
+Three-key lead: `InteriorFiveDual.lean`, `InteriorFiveSeed.lean`, `InteriorFiveBridge.lean` (no sorry; lead reports standard axioms; not printed by me). Open Prop `NonTopFive` (every non-top pair, bottom included, width ≥ 2: one tie value loses ≥ 5). Proved from it: `pairFiveAt3_of_nonTopFive`, `twoKey_five_m_of_nonTopFive` (5m−2 for m ≥ 2), `fiveNT_of_nonTopFive`, `s2_of_nonTopFive`; and the dual bridge `N_dual_embIns`/`N_dual_embAt` (tie at 1 = dual tie at 0). Gaps toward `NonTopFive` itself: reader closure, budget case split, assembly (essentiality and slice lemmas done by Astra). The paper argument does not give the "types" of the five; typing needs a separate step. Build 5949 jobs.

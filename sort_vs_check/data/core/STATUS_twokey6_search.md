@@ -265,3 +265,34 @@ Estimated several hundred lines; (iii) and (iv) are the bulk.
   - `nonTop_five` (width ≥ 2, any j ≠ 0);
   - `PairFiveAt3`;
   - `SortFamBound 2 m (5m − 2)` by bottom-tie induction from `sort22_N8`.
+
+## 2026-12-21 — PairFive formalisation: state (reply to status request)
+
+Build (after merging main): `lake build` → `Build completed successfully (5947 jobs).` No sorry / native_decide / bv_decide / axiom in `InteriorFive*.lean`.
+
+**Exact open statement being proved** (`SortVsCheck/InteriorFiveSeed.lean`):
+```lean
+def NonTopFive : Prop :=
+  ∀ (w : ℕ) (S : Finset (BF (2 * (w + 2)))), SL S →
+    (∀ p, IsWire S (fun z => sort2 (w + 2) z p)) → ∀ j : Fin (w + 2), j ≠ 0 →
+      N (S.image (precomp (embIns (w + 1) false j))) + 5 ≤ N S ∨
+        N (S.image (precomp (embIns (w + 1) true j))) + 5 ≤ N S
+```
+It covers every non-top pair, **bottom included**, at every width ≥ 2. Status: **OPEN**.
+
+**Proved (lead), axioms `[propext, Classical.choice, Quot.sound]` for each:**
+| theorem | file | content |
+|---|---|---|
+| `N_dual_embIns`, `N_dual_embAt` | InteriorFiveDual | dual bridge (v): `N((S.image dual).image(precomp(embIns m false j))) = N(S.image(precomp(embIns m true j)))` |
+| `pairFiveAt3_of_nonTopFive` | InteriorFiveSeed | `NonTopFive → PairFiveAt3` |
+| `twoKey_five_m_of_nonTopFive` | InteriorFiveSeed | `NonTopFive → ∀ m ≥ 2, SortFamBound 2 m (5m−2)` (bottom-tie induction from `sort22_N8`) |
+| `fiveNT_of_nonTopFive` | InteriorFiveBridge | `NonTopFive → FiveNT` (LostSets; needs bottom) |
+| `s2_of_nonTopFive` | InteriorFiveBridge | `NonTopFive → S2` (SixthSplit; interior only) |
+
+So the two-key lead can plug `NonTopFive` straight into `PairFiveAt3`, `FiveNT` and `S2`.
+
+**Who did what toward `NonTopFive` itself:**
+- Astra (main, proved): `sample_sort`, `prefix_two`, `no_unary`, `der_essential` (AstraPrefix); `two_slices`, `reader_parity`, `two_constant_results` (AstraSlice); `pairReaders_two` (PairReaders).
+- Gaps still open (lead, in progress, nothing committed yet): the reader-closure step, the budget case split (iv) under "every tie loses ≤ 4", and assembling these into `nonTop_five`. The essentiality lemma (`der_essential`) and the slice lemmas are done (Astra). The dual bridge is done (lead).
+
+**Piece A (typed five: 2 outputs, 2 readers, 1 swap when the loss is exactly 5).** The PAIR_FIVE argument does **not** give these types for free. It counts lost gates as prefix readers and output/masked-output gates, and the two kinds can overlap: in the middle-pair probes (astraFive 224, astraExact 128) both outputs were themselves readers, with 4 readers in total. Typing the five needs a separate step: show that in the exact-5 branch the fifth loss is a swap class. That step is not in the hand proof.
