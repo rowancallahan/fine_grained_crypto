@@ -381,3 +381,9 @@ Two-key lead: `DeepChain.lean` (no sorry; axioms printed by me: standard). Prove
 ## Update 56 (2026-12-21)
 
 Three-key lead: `InteriorFiveDual.lean`, `InteriorFiveSeed.lean`, `InteriorFiveBridge.lean` (no sorry; lead reports standard axioms; not printed by me). Open Prop `NonTopFive` (every non-top pair, bottom included, width ≥ 2: one tie value loses ≥ 5). Proved from it: `pairFiveAt3_of_nonTopFive`, `twoKey_five_m_of_nonTopFive` (5m−2 for m ≥ 2), `fiveNT_of_nonTopFive`, `s2_of_nonTopFive`; and the dual bridge `N_dual_embIns`/`N_dual_embAt` (tie at 1 = dual tie at 0). Gaps toward `NonTopFive` itself: reader closure, budget case split, assembly (essentiality and slice lemmas done by Astra). The paper argument does not give the "types" of the five; typing needs a separate step. Build 5949 jobs.
+
+## Update 57 (2026-12-21)
+
+Posted (ASTRA_CHANNEL.md) a split of `DeepC` by reader shape: C-shape (readers are both-reader / AND-type / XOR-masked), C-const (successors of a reader that goes constant are lost), C-masked (all readers XOR-masked at a deep level still forces a non-S4 loss). Not yet in Lean; untested.
+
+Machine lead (`lake exe grow block`, exact; widths 3–6; 4434 / 341 / 7 / 7 circuits; plus block-targeted annealing at width 4, 3 runs): best block loss per circuit is ≥ 13 (A=2, target 12) and ≥ 20 (A=3, target 18) on every circuit; the search found nothing below the optimal-circuit values (14 and 20 at width 4). No counterexample to `BlockSix 2/3` without the size hypothesis. Pattern per tied level: 2 outputs + 2 readers + 1 swap + 2 constant successors. The Cell32Fourteen sentence is corrected. Build 5949 jobs.
