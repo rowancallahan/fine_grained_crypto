@@ -45,8 +45,8 @@ def split (n : Nat) (gs : Circ) (i y : Nat) (side : Nat) : Option Circ :=
 
 def key (F M x : Nat) : Nat := min (x &&& M) ((F ^^^ x) &&& M)
 
-/-- lost-class kinds at tie (j, c): [out, rd, X, cs, eq, nl] -/
-def lostKinds (n w : Nat) (T : Array Nat) (gs : Circ) (j : Nat) (c : Bool) : List Nat := Id.run do
+/-- lost gates `(node, kind)` at tie (j, c) -/
+def lostList (n w : Nat) (T : Array Nat) (gs : Circ) (j : Nat) (c : Bool) : List (Nat × Nat) := Id.run do
   let F := full n
   let M := tieMask n j c
   let inK := (List.range n).map fun v => key F F T[v]!
@@ -54,7 +54,7 @@ def lostKinds (n w : Nat) (T : Array Nat) (gs : Circ) (j : Nat) (c : Bool) : Lis
   let outs := [sortOut n w 0 j, sortOut n w 1 j]
   let mut seenF : List Nat := []
   let mut seenR : List Nat := []
-  let mut cnt := #[0, 0, 0, 0, 0, 0]
+  let mut cnt : List (Nat × Nat) := []
   for h : i in [0:gs.length] do
     let (a, b, _) := gs[i]!
     let t := T[n + i]!
@@ -72,8 +72,13 @@ def lostKinds (n w : Nat) (T : Array Nat) (gs : Circ) (j : Nat) (c : Bool) : Lis
       else if key F M T[a]! == 0 || key F M T[b]! == 0 then 3
       else if key F M (T[a]! ^^^ T[b]!) == 0 then 4
       else 5
-    cnt := cnt.modify kind (· + 1)
-  return cnt.toList
+    cnt := cnt ++ [(n + i, kind)]
+  return cnt
+
+/-- lost-class kinds at tie (j, c): [out, rd, X, cs, eq, nl] -/
+def lostKinds (n w : Nat) (T : Array Nat) (gs : Circ) (j : Nat) (c : Bool) : List Nat :=
+  let l := lostList n w T gs j c
+  (List.range 6).map fun k => (l.filter (·.2 == k)).length
 
 def losses (n w : Nat) (gs : Circ) : List Nat :=
   (List.range w).flatMap fun j => [false, true].map fun c => exactLoss n gs j c
@@ -87,6 +92,9 @@ def report (n w : Nat) (tag : String) (gs : Circ) : IO Unit := do
   let l := losses n w gs
   let kinds := (List.range w).flatMap fun j => [false, true].map fun c => lostKinds n w T gs j c
   IO.println s!"{tag} r={gs.length} max={l.foldl max 0} loss={l} kinds={kinds}"
+  if tag == "held" && (← IO.getEnv "DIAG").isSome then
+    for j in [0:w] do
+      for c in [false, true] do IO.println s!"  tie ({j},{c}) lost (node,kind) {lostList n w T gs j c}"
 
 
 /-- Remove gates nobody reads, except the first gate realising each sorter output (up to complement). -/
