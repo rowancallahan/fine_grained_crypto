@@ -224,3 +224,11 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Three-key lead: case I counts 3/4/5 in Lean, not closed (needs pair choice and cone-minimality); case II target stated as class loss (two beyond readers + outputs).
 - `MinCex.lean` (two-key lead, standard axioms per lead): in a minimal violation of 6m−4, every tie at every pair and both values loses between 2 and 5; top pair between 4 and 5 (`minCex_frame`). Open Prop `NoMinCex`; proved `sixMinusFour_of_noMinCex`, `strictSeparation_three_of_noMinCex`. Same strength as the one lemma's use, but gives all 2m constraints at once.
 - Not yet extracted: quadrant argument (00/11 nearly injective vs 01/10 collapsing); joint double count gives no contradiction by itself.
+
+### Update 26 — local DegSix and SumSix REFUTED (Astra); long-key data
+- `AstraAllPairs.lean`, `astraAllPairs_tables` (kernel-checked): 74-gate width-3 sorter, distinct classes, every gate feeds outputs, with exactly 5 locally degenerate gates at EVERY pair and both tie values (sum 15 < 18). First six gates are XORs encoding all inputs across levels.
+- My recomputation with the Lean defs (local0, local1, exact0, exact1): top (5,5,23,20), middle (5,5,25,24), bottom (5,5,24,19).
+- Refuted (table level; transfer to `Der` by hand, bridge not formal): `TwoKeyPairTieCount` = `DegSix`, `SumSix`, `InteriorSix`, MasksMeet, InteriorUses. The implications from them to separation are vacuous. To be listed as changed statements.
+- Intact: `one_lemma` (`TwoKeyPairSixFrom1`, class loss), `InteriorSixExact`, `NoMinCex`. Exact losses in this circuit are 19–25.
+- Lesson: every local (gate-input) count is defeated by XOR re-encoding of the inputs at the cost of extra gates. Local structure is only forced near the optimum. A proof must count classes, or trade gate count against local count.
+- Long keys (ladder lead): all two-key designs ≥ 7m−4; middle ties lose 7 at m = 8–64; one level gadget exactly 7 (6 UNSAT); two-level 13/12 timeout; resynthesis at m = 8, 16 found nothing smaller.
