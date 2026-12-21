@@ -254,6 +254,7 @@ public import SortVsCheck.AstraRefute
 public import SortVsCheck.AstraRefuteCor
 public import SortVsCheck.CircTestLoss
 public import SortVsCheck.AstraFiveRefute
+public import SortVsCheck.CareFive22
 import SortVsCheck.AstraFive
 public import SortVsCheck.PairRuleProp
 public import SortVsCheck.TwoKeySeed14
