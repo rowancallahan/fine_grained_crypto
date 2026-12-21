@@ -734,3 +734,17 @@ Full `lake build` → "Build completed successfully"; sorry warnings unchanged.
 **Wording change: Isolated is defined by the frontier.** "No non-dead gate has a dead gate input" replaces "no dead gate has a path to an output of another level".
 - The path version implies a frontier gate whenever the other-level outputs are not dead (P4), since the first non-dead gate on the path is one.
 - So `NoIsolatedDeep` in the frontier form is the weaker statement, hence easier to prove, and the assembly needs neither the path argument nor P4.
+
+## NoIsolatedDeep is refuted at table level by deepFive4 (2026-12-21, lead)
+
+**Logically, what `not_deepSix` gives** (DeepSixRefute.lean, machine lead) together with `deepSix_of_IA_noIsolated`:
+- It refutes `IDeepA ∧ NoIsolatedDeep`.
+- It does **not** refute `NoIsolatedDeep` alone, because `IDeepA` is unproved.
+
+**Direct check (`SortVsCheck/Tests/IsolatedCheck.lean`, not root-imported).** The theorem `deepFive4_no_frontier` (kernel `decide +kernel`, axioms [propext, Classical.choice]):
+- In the gate list `deepFive4` (width 4, input layout 2l + i), **no gate is a frontier gate** at level 2 or level 3, for either tie value.
+- The dead gates are {19, 20, 23} at level 2 and {0, 21, 22, 24} at level 3 (outputs and swaps). None of them feeds a non-dead gate.
+- Width 4 has only one interior deep level (j = 2). So **`NoIsolatedDeep` fails on this family at table level**.
+- Deadness at value 1 is checked directly on the rows a_j = b_j = 1. This equals deadness at value 0 in the dual derivation, since a dual gate is the complement of the original gate under input complement.
+- **Not formal yet:** carrying this over to `FrontierJ` over `Der` would use the gate-list ↔ `Der` bridge (CircTestDer.lean) plus a `DeadJ` ↔ table lemma. That transfer is by hand, so `not_noIsolatedDeep` is not a Lean theorem yet.
+- **Still valid:** P1, P3 and the assembly theorems.
