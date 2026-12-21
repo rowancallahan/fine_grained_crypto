@@ -62,3 +62,7 @@ root = "PerGateMain"
 [[lean_exe]]
 name = "inspect"
 root = "InspectMain"
+
+[[lean_exe]]
+name = "pairrule"
+root = "PairRuleMain"

@@ -1,0 +1,354 @@
+  size 17 D per pair (top..bottom, max over c) [6, 7, 6] top:j0=6 bottom:j2=6 second:j1=7 secondLowest:j1=7 maxReaders:j0=6 maxFanoutInput:j0=6 bothReaderFirst:j0=6 bothReaderLast:j0=6 firstGate:j0=6 maxConstSucc:j1=7 best:j1=7
+  size 19 D per pair (top..bottom, max over c) [7, 7, 7] top:j0=7 bottom:j2=7 second:j1=7 secondLowest:j1=7 maxReaders:j0=7 maxFanoutInput:j0=7 bothReaderFirst:j2=7 bothReaderLast:j2=7 firstGate:j2=7 maxConstSucc:j0=7 best:j0=7
+  size 22 D per pair (top..bottom, max over c) [8, 8, 8] top:j0=8 bottom:j2=8 second:j1=8 secondLowest:j1=8 maxReaders:j0=8 maxFanoutInput:j0=8 bothReaderFirst:j2=8 bothReaderLast:j2=8 firstGate:j2=8 maxConstSucc:j0=8 best:j0=8
+  size 19 D per pair (top..bottom, max over c) [7, 8, 7] top:j0=7 bottom:j2=7 second:j1=8 secondLowest:j1=8 maxReaders:j0=7 maxFanoutInput:j0=7 bothReaderFirst:j0=7 bothReaderLast:j2=7 firstGate:j0=7 maxConstSucc:j1=8 best:j1=8
+data/core/twokey6/circuits/long/long_3.json: w 3, circuits 4 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 6, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 6, below 6: 0
+    bothReaderLast: min 6, below 6: 0
+    firstGate: min 6, below 6: 0
+    maxConstSucc: min 7, below 6: 0
+    best: min 7, below 6: 0
+  size 24 D per pair (top..bottom, max over c) [6, 7, 7, 6] top:j0=6 bottom:j3=6 second:j1=7 secondLowest:j2=7 maxReaders:j0=6 maxFanoutInput:j0=6 bothReaderFirst:j0=6 bothReaderLast:j0=6 firstGate:j0=6 maxConstSucc:j1=7 best:j1=7
+  size 26 D per pair (top..bottom, max over c) [7, 7, 7, 7] top:j0=7 bottom:j3=7 second:j1=7 secondLowest:j2=7 maxReaders:j0=7 maxFanoutInput:j0=7 bothReaderFirst:j3=7 bothReaderLast:j3=7 firstGate:j3=7 maxConstSucc:j0=7 best:j0=7
+  size 30 D per pair (top..bottom, max over c) [8, 8, 8, 8] top:j0=8 bottom:j3=8 second:j1=8 secondLowest:j2=8 maxReaders:j0=8 maxFanoutInput:j0=8 bothReaderFirst:j3=8 bothReaderLast:j3=8 firstGate:j3=8 maxConstSucc:j0=8 best:j0=8
+  size 27 D per pair (top..bottom, max over c) [7, 8, 8, 7] top:j0=7 bottom:j3=7 second:j1=8 secondLowest:j2=8 maxReaders:j0=7 maxFanoutInput:j0=7 bothReaderFirst:j0=7 bothReaderLast:j3=7 firstGate:j0=7 maxConstSucc:j1=8 best:j1=8
+data/core/twokey6/circuits/long/long_4.json: w 4, circuits 4 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 6, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 6, below 6: 0
+    bothReaderLast: min 6, below 6: 0
+    firstGate: min 6, below 6: 0
+    maxConstSucc: min 7, below 6: 0
+    best: min 7, below 6: 0
+  size 33 D per pair (top..bottom, max over c) [7, 7, 7, 7, 7] top:j0=7 bottom:j4=7 second:j1=7 secondLowest:j3=7 maxReaders:j0=7 maxFanoutInput:j0=7 bothReaderFirst:j4=7 bothReaderLast:j4=7 firstGate:j4=7 maxConstSucc:j0=7 best:j0=7
+  size 38 D per pair (top..bottom, max over c) [8, 8, 8, 8, 8] top:j0=8 bottom:j4=8 second:j1=8 secondLowest:j3=8 maxReaders:j0=8 maxFanoutInput:j0=8 bothReaderFirst:j4=8 bothReaderLast:j4=8 firstGate:j4=8 maxConstSucc:j0=8 best:j0=8
+  size 35 D per pair (top..bottom, max over c) [7, 8, 8, 8, 7] top:j0=7 bottom:j4=7 second:j1=8 secondLowest:j3=8 maxReaders:j0=7 maxFanoutInput:j0=7 bothReaderFirst:j0=7 bothReaderLast:j4=7 firstGate:j0=7 maxConstSucc:j1=8 best:j1=8
+data/core/twokey6/circuits/long/long_5.json: w 5, circuits 3 (all sorters, asserted)
+    top: min 7, below 6: 0
+    bottom: min 7, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 7, below 6: 0
+    maxFanoutInput: min 7, below 6: 0
+    bothReaderFirst: min 7, below 6: 0
+    bothReaderLast: min 7, below 6: 0
+    firstGate: min 7, below 6: 0
+    maxConstSucc: min 7, below 6: 0
+    best: min 7, below 6: 0
+  size 40 D per pair (top..bottom, max over c) [7, 7, 7, 7, 7, 7] top:j0=7 bottom:j5=7 second:j1=7 secondLowest:j4=7 maxReaders:j0=7 maxFanoutInput:j0=7 bothReaderFirst:j5=7 bothReaderLast:j5=7 firstGate:j5=7 maxConstSucc:j0=7 best:j0=7
+  size 46 D per pair (top..bottom, max over c) [8, 8, 8, 8, 8, 8] top:j0=8 bottom:j5=8 second:j1=8 secondLowest:j4=8 maxReaders:j0=8 maxFanoutInput:j0=8 bothReaderFirst:j5=8 bothReaderLast:j5=8 firstGate:j5=8 maxConstSucc:j0=8 best:j0=8
+  size 43 D per pair (top..bottom, max over c) [7, 8, 8, 8, 8, 7] top:j0=7 bottom:j5=7 second:j1=8 secondLowest:j4=8 maxReaders:j0=7 maxFanoutInput:j0=7 bothReaderFirst:j0=7 bothReaderLast:j5=7 firstGate:j0=7 maxConstSucc:j1=8 best:j1=8
+data/core/twokey6/circuits/long/long_6.json: w 6, circuits 3 (all sorters, asserted)
+    top: min 7, below 6: 0
+    bottom: min 7, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 7, below 6: 0
+    maxFanoutInput: min 7, below 6: 0
+    bothReaderFirst: min 7, below 6: 0
+    bothReaderLast: min 7, below 6: 0
+    firstGate: min 7, below 6: 0
+    maxConstSucc: min 7, below 6: 0
+    best: min 7, below 6: 0
+  size 47 D per pair (top..bottom, max over c) [7, 7, 7, 7, 7, 7, 7] top:j0=7 bottom:j6=7 second:j1=7 secondLowest:j5=7 maxReaders:j0=7 maxFanoutInput:j0=7 bothReaderFirst:j6=7 bothReaderLast:j6=7 firstGate:j6=7 maxConstSucc:j0=7 best:j0=7
+  size 54 D per pair (top..bottom, max over c) [8, 8, 8, 8, 8, 8, 8] top:j0=8 bottom:j6=8 second:j1=8 secondLowest:j5=8 maxReaders:j0=8 maxFanoutInput:j0=8 bothReaderFirst:j6=8 bothReaderLast:j6=8 firstGate:j6=8 maxConstSucc:j0=8 best:j0=8
+  size 51 D per pair (top..bottom, max over c) [7, 8, 8, 8, 8, 8, 7] top:j0=7 bottom:j6=7 second:j1=8 secondLowest:j5=8 maxReaders:j0=7 maxFanoutInput:j0=7 bothReaderFirst:j0=7 bothReaderLast:j6=7 firstGate:j0=7 maxConstSucc:j1=8 best:j1=8
+data/core/twokey6/circuits/long/long_7.json: w 7, circuits 3 (all sorters, asserted)
+    top: min 7, below 6: 0
+    bottom: min 7, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 7, below 6: 0
+    maxFanoutInput: min 7, below 6: 0
+    bothReaderFirst: min 7, below 6: 0
+    bothReaderLast: min 7, below 6: 0
+    firstGate: min 7, below 6: 0
+    maxConstSucc: min 7, below 6: 0
+    best: min 7, below 6: 0
+  size 52 D per pair (top..bottom, max over c) [6, 7, 7, 7, 7, 7, 7, 6] top:j0=6 bottom:j7=6 second:j1=7 secondLowest:j6=7 maxReaders:j0=6 maxFanoutInput:j0=6 bothReaderFirst:j0=6 bothReaderLast:j0=6 firstGate:j0=6 maxConstSucc:j1=7 best:j1=7
+  size 54 D per pair (top..bottom, max over c) [7, 7, 7, 7, 7, 7, 7, 7] top:j0=7 bottom:j7=7 second:j1=7 secondLowest:j6=7 maxReaders:j0=7 maxFanoutInput:j0=7 bothReaderFirst:j7=7 bothReaderLast:j7=7 firstGate:j7=7 maxConstSucc:j0=7 best:j0=7
+  size 62 D per pair (top..bottom, max over c) [8, 8, 8, 8, 8, 8, 8, 8] top:j0=8 bottom:j7=8 second:j1=8 secondLowest:j6=8 maxReaders:j0=8 maxFanoutInput:j0=8 bothReaderFirst:j7=8 bothReaderLast:j7=8 firstGate:j7=8 maxConstSucc:j0=8 best:j0=8
+  size 59 D per pair (top..bottom, max over c) [7, 8, 8, 8, 8, 8, 8, 7] top:j0=7 bottom:j7=7 second:j1=8 secondLowest:j6=8 maxReaders:j0=7 maxFanoutInput:j0=7 bothReaderFirst:j0=7 bothReaderLast:j7=7 firstGate:j0=7 maxConstSucc:j1=8 best:j1=8
+  size 52 D per pair (top..bottom, max over c) [6, 7, 7, 7, 7, 7, 7, 6] top:j0=6 bottom:j7=6 second:j1=7 secondLowest:j6=7 maxReaders:j0=6 maxFanoutInput:j0=6 bothReaderFirst:j0=6 bothReaderLast:j0=6 firstGate:j0=6 maxConstSucc:j1=7 best:j1=7
+data/core/twokey6/circuits/long/long_8.json: w 8, circuits 5 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 6, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 6, below 6: 0
+    bothReaderLast: min 6, below 6: 0
+    firstGate: min 6, below 6: 0
+    maxConstSucc: min 7, below 6: 0
+    best: min 7, below 6: 0
+  size 11 D per pair (top..bottom, max over c) [6, 6] top:j0=6 bottom:j1=6 second:j1=6 secondLowest:j0=6 maxReaders:j0=6 maxFanoutInput:j0=6 bothReaderFirst:j1=6 bothReaderLast:j0=6 firstGate:j1=6 maxConstSucc:j1=6 best:j0=6
+data/core/twokey6/circuits/repo2/lsb_2.json: w 2, circuits 1 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 6, below 6: 0
+    second: min 6, below 6: 0
+    secondLowest: min 6, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 6, below 6: 0
+    bothReaderLast: min 6, below 6: 0
+    firstGate: min 6, below 6: 0
+    maxConstSucc: min 6, below 6: 0
+    best: min 6, below 6: 0
+  size 18 D per pair (top..bottom, max over c) [6, 7, 7] top:j0=6 bottom:j2=7 second:j1=7 secondLowest:j1=7 maxReaders:j0=6 maxFanoutInput:j0=6 bothReaderFirst:j2=7 bothReaderLast:j0=6 firstGate:j2=7 maxConstSucc:j2=7 best:j1=7
+data/core/twokey6/circuits/repo2/lsb_3.json: w 3, circuits 1 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 7, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 7, below 6: 0
+    bothReaderLast: min 6, below 6: 0
+    firstGate: min 7, below 6: 0
+    maxConstSucc: min 7, below 6: 0
+    best: min 7, below 6: 0
+  size 25 D per pair (top..bottom, max over c) [6, 7, 7, 7] top:j0=6 bottom:j3=7 second:j1=7 secondLowest:j2=7 maxReaders:j0=6 maxFanoutInput:j0=6 bothReaderFirst:j3=7 bothReaderLast:j0=6 firstGate:j3=7 maxConstSucc:j3=7 best:j1=7
+data/core/twokey6/circuits/repo2/lsb_4.json: w 4, circuits 1 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 7, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 7, below 6: 0
+    bothReaderLast: min 6, below 6: 0
+    firstGate: min 7, below 6: 0
+    maxConstSucc: min 7, below 6: 0
+    best: min 7, below 6: 0
+  size 32 D per pair (top..bottom, max over c) [6, 7, 7, 7, 7] top:j0=6 bottom:j4=7 second:j1=7 secondLowest:j3=7 maxReaders:j0=6 maxFanoutInput:j0=6 bothReaderFirst:j4=7 bothReaderLast:j0=6 firstGate:j4=7 maxConstSucc:j4=7 best:j1=7
+data/core/twokey6/circuits/repo2/lsb_5.json: w 5, circuits 1 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 7, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 7, below 6: 0
+    bothReaderLast: min 6, below 6: 0
+    firstGate: min 7, below 6: 0
+    maxConstSucc: min 7, below 6: 0
+    best: min 7, below 6: 0
+  size 39 D per pair (top..bottom, max over c) [6, 7, 7, 7, 7, 7] top:j0=6 bottom:j5=7 second:j1=7 secondLowest:j4=7 maxReaders:j0=6 maxFanoutInput:j0=6 bothReaderFirst:j5=7 bothReaderLast:j0=6 firstGate:j5=7 maxConstSucc:j5=7 best:j1=7
+data/core/twokey6/circuits/repo2/lsb_6.json: w 6, circuits 1 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 7, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 7, below 6: 0
+    bothReaderLast: min 6, below 6: 0
+    firstGate: min 7, below 6: 0
+    maxConstSucc: min 7, below 6: 0
+    best: min 7, below 6: 0
+  size 46 D per pair (top..bottom, max over c) [6, 7, 7, 7, 7, 7, 7] top:j0=6 bottom:j6=7 second:j1=7 secondLowest:j5=7 maxReaders:j0=6 maxFanoutInput:j0=6 bothReaderFirst:j6=7 bothReaderLast:j0=6 firstGate:j6=7 maxConstSucc:j6=7 best:j1=7
+data/core/twokey6/circuits/repo2/lsb_7.json: w 7, circuits 1 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 7, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 7, below 6: 0
+    bothReaderLast: min 6, below 6: 0
+    firstGate: min 7, below 6: 0
+    maxConstSucc: min 7, below 6: 0
+    best: min 7, below 6: 0
+  size 53 D per pair (top..bottom, max over c) [6, 7, 7, 7, 7, 7, 7, 7] top:j0=6 bottom:j7=7 second:j1=7 secondLowest:j6=7 maxReaders:j0=6 maxFanoutInput:j0=6 bothReaderFirst:j7=7 bothReaderLast:j0=6 firstGate:j7=7 maxConstSucc:j7=7 best:j1=7
+data/core/twokey6/circuits/repo2/lsb_8.json: w 8, circuits 1 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 7, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 7, below 6: 0
+    bothReaderLast: min 6, below 6: 0
+    firstGate: min 7, below 6: 0
+    maxConstSucc: min 7, below 6: 0
+    best: min 7, below 6: 0
+  size 9 D per pair (top..bottom, max over c) [6, 5] top:j0=6 bottom:j1=5 second:j1=5 secondLowest:j0=6 maxReaders:j0=6 maxFanoutInput:j0=6 bothReaderFirst:j0=6 bothReaderLast:j1=5 firstGate:j0=6 maxConstSucc:j0=6 best:j0=6
+data/core/twokey6/circuits/repo2/machine_2.json: w 2, circuits 1 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 5, below 6: 1
+    second: min 5, below 6: 1
+    secondLowest: min 6, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 6, below 6: 0
+    bothReaderLast: min 5, below 6: 1
+    firstGate: min 6, below 6: 0
+    maxConstSucc: min 6, below 6: 0
+    best: min 6, below 6: 0
+  size 17 D per pair (top..bottom, max over c) [6, 7, 6] top:j0=6 bottom:j2=6 second:j1=7 secondLowest:j1=7 maxReaders:j0=6 maxFanoutInput:j0=6 bothReaderFirst:j0=6 bothReaderLast:j0=6 firstGate:j0=6 maxConstSucc:j1=7 best:j1=7
+data/core/twokey6/circuits/repo2/machine_3.json: w 3, circuits 1 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 6, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 6, below 6: 0
+    bothReaderLast: min 6, below 6: 0
+    firstGate: min 6, below 6: 0
+    maxConstSucc: min 7, below 6: 0
+    best: min 7, below 6: 0
+  size 24 D per pair (top..bottom, max over c) [6, 7, 7, 6] top:j0=6 bottom:j3=6 second:j1=7 secondLowest:j2=7 maxReaders:j0=6 maxFanoutInput:j0=6 bothReaderFirst:j0=6 bothReaderLast:j0=6 firstGate:j0=6 maxConstSucc:j1=7 best:j1=7
+data/core/twokey6/circuits/repo2/machine_4.json: w 4, circuits 1 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 6, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 6, below 6: 0
+    bothReaderLast: min 6, below 6: 0
+    firstGate: min 6, below 6: 0
+    maxConstSucc: min 7, below 6: 0
+    best: min 7, below 6: 0
+  size 52 D per pair (top..bottom, max over c) [6, 7, 7, 7, 7, 7, 7, 6] top:j0=6 bottom:j7=6 second:j1=7 secondLowest:j6=7 maxReaders:j0=6 maxFanoutInput:j0=6 bothReaderFirst:j0=6 bothReaderLast:j0=6 firstGate:j0=6 maxConstSucc:j1=7 best:j1=7
+data/core/twokey6/circuits/repo2/machine_8.json: w 8, circuits 1 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 6, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 6, below 6: 0
+    bothReaderLast: min 6, below 6: 0
+    firstGate: min 6, below 6: 0
+    maxConstSucc: min 7, below 6: 0
+    best: min 7, below 6: 0
+  size 9 D per pair (top..bottom, max over c) [6, 5] top:j0=6 bottom:j1=5 second:j1=5 secondLowest:j0=6 maxReaders:j0=6 maxFanoutInput:j0=6 bothReaderFirst:j0=6 bothReaderLast:j0=6 firstGate:j0=6 maxConstSucc:j1=5 best:j0=6
+data/core/twokey6/circuits/repo2/msb_2.json: w 2, circuits 1 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 5, below 6: 1
+    second: min 5, below 6: 1
+    secondLowest: min 6, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 6, below 6: 0
+    bothReaderLast: min 6, below 6: 0
+    firstGate: min 6, below 6: 0
+    maxConstSucc: min 5, below 6: 1
+    best: min 6, below 6: 0
+  size 17 D per pair (top..bottom, max over c) [8, 8, 5] top:j0=8 bottom:j2=5 second:j1=8 secondLowest:j1=8 maxReaders:j0=8 maxFanoutInput:j0=8 bothReaderFirst:j0=8 bothReaderLast:j0=8 firstGate:j0=8 maxConstSucc:j1=8 best:j0=8
+data/core/twokey6/circuits/repo2/msb_3.json: w 3, circuits 1 (all sorters, asserted)
+    top: min 8, below 6: 0
+    bottom: min 5, below 6: 1
+    second: min 8, below 6: 0
+    secondLowest: min 8, below 6: 0
+    maxReaders: min 8, below 6: 0
+    maxFanoutInput: min 8, below 6: 0
+    bothReaderFirst: min 8, below 6: 0
+    bothReaderLast: min 8, below 6: 0
+    firstGate: min 8, below 6: 0
+    maxConstSucc: min 8, below 6: 0
+    best: min 8, below 6: 0
+  size 25 D per pair (top..bottom, max over c) [8, 8, 8, 5] top:j0=8 bottom:j3=5 second:j1=8 secondLowest:j2=8 maxReaders:j0=8 maxFanoutInput:j0=8 bothReaderFirst:j0=8 bothReaderLast:j0=8 firstGate:j0=8 maxConstSucc:j1=8 best:j0=8
+data/core/twokey6/circuits/repo2/msb_4.json: w 4, circuits 1 (all sorters, asserted)
+    top: min 8, below 6: 0
+    bottom: min 5, below 6: 1
+    second: min 8, below 6: 0
+    secondLowest: min 8, below 6: 0
+    maxReaders: min 8, below 6: 0
+    maxFanoutInput: min 8, below 6: 0
+    bothReaderFirst: min 8, below 6: 0
+    bothReaderLast: min 8, below 6: 0
+    firstGate: min 8, below 6: 0
+    maxConstSucc: min 8, below 6: 0
+    best: min 8, below 6: 0
+  size 33 D per pair (top..bottom, max over c) [8, 8, 8, 8, 5] top:j0=8 bottom:j4=5 second:j1=8 secondLowest:j3=8 maxReaders:j0=8 maxFanoutInput:j0=8 bothReaderFirst:j0=8 bothReaderLast:j0=8 firstGate:j0=8 maxConstSucc:j1=8 best:j0=8
+data/core/twokey6/circuits/repo2/msb_5.json: w 5, circuits 1 (all sorters, asserted)
+    top: min 8, below 6: 0
+    bottom: min 5, below 6: 1
+    second: min 8, below 6: 0
+    secondLowest: min 8, below 6: 0
+    maxReaders: min 8, below 6: 0
+    maxFanoutInput: min 8, below 6: 0
+    bothReaderFirst: min 8, below 6: 0
+    bothReaderLast: min 8, below 6: 0
+    firstGate: min 8, below 6: 0
+    maxConstSucc: min 8, below 6: 0
+    best: min 8, below 6: 0
+  size 41 D per pair (top..bottom, max over c) [8, 8, 8, 8, 8, 5] top:j0=8 bottom:j5=5 second:j1=8 secondLowest:j4=8 maxReaders:j0=8 maxFanoutInput:j0=8 bothReaderFirst:j0=8 bothReaderLast:j0=8 firstGate:j0=8 maxConstSucc:j1=8 best:j0=8
+data/core/twokey6/circuits/repo2/msb_6.json: w 6, circuits 1 (all sorters, asserted)
+    top: min 8, below 6: 0
+    bottom: min 5, below 6: 1
+    second: min 8, below 6: 0
+    secondLowest: min 8, below 6: 0
+    maxReaders: min 8, below 6: 0
+    maxFanoutInput: min 8, below 6: 0
+    bothReaderFirst: min 8, below 6: 0
+    bothReaderLast: min 8, below 6: 0
+    firstGate: min 8, below 6: 0
+    maxConstSucc: min 8, below 6: 0
+    best: min 8, below 6: 0
+  size 17 D per pair (top..bottom, max over c) [6, 7, 6] top:j0=6 bottom:j2=6 second:j1=7 secondLowest:j1=7 maxReaders:j2=6 maxFanoutInput:j0=6 bothReaderFirst:j0=6 bothReaderLast:j0=6 firstGate:j0=6 maxConstSucc:j1=7 best:j1=7
+data/core/twokey6/circuits/repo2/newupper_3.json: w 3, circuits 1 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 6, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 6, below 6: 0
+    bothReaderLast: min 6, below 6: 0
+    firstGate: min 6, below 6: 0
+    maxConstSucc: min 7, below 6: 0
+    best: min 7, below 6: 0
+  size 24 D per pair (top..bottom, max over c) [6, 7, 7, 6] top:j0=6 bottom:j3=6 second:j1=7 secondLowest:j2=7 maxReaders:j0=6 maxFanoutInput:j0=6 bothReaderFirst:j0=6 bothReaderLast:j3=6 firstGate:j0=6 maxConstSucc:j1=7 best:j1=7
+data/core/twokey6/circuits/repo2/newupper_4.json: w 4, circuits 1 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 6, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 6, below 6: 0
+    bothReaderLast: min 6, below 6: 0
+    firstGate: min 6, below 6: 0
+    maxConstSucc: min 7, below 6: 0
+    best: min 7, below 6: 0
+  size 31 D per pair (top..bottom, max over c) [6, 7, 7, 7, 6] top:j0=6 bottom:j4=6 second:j1=7 secondLowest:j3=7 maxReaders:j1=7 maxFanoutInput:j0=6 bothReaderFirst:j0=6 bothReaderLast:j4=6 firstGate:j0=6 maxConstSucc:j0=6 best:j1=7
+data/core/twokey6/circuits/repo2/newupper_5.json: w 5, circuits 1 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 6, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 7, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 6, below 6: 0
+    bothReaderLast: min 6, below 6: 0
+    firstGate: min 6, below 6: 0
+    maxConstSucc: min 6, below 6: 0
+    best: min 7, below 6: 0
+  size 38 D per pair (top..bottom, max over c) [6, 7, 7, 7, 7, 6] top:j0=6 bottom:j5=6 second:j1=7 secondLowest:j4=7 maxReaders:j5=6 maxFanoutInput:j5=6 bothReaderFirst:j0=6 bothReaderLast:j5=6 firstGate:j0=6 maxConstSucc:j1=7 best:j1=7
+data/core/twokey6/circuits/repo2/newupper_6.json: w 6, circuits 1 (all sorters, asserted)
+    top: min 6, below 6: 0
+    bottom: min 6, below 6: 0
+    second: min 7, below 6: 0
+    secondLowest: min 7, below 6: 0
+    maxReaders: min 6, below 6: 0
+    maxFanoutInput: min 6, below 6: 0
+    bothReaderFirst: min 6, below 6: 0
+    bothReaderLast: min 6, below 6: 0
+    firstGate: min 6, below 6: 0
+    maxConstSucc: min 7, below 6: 0
+    best: min 7, below 6: 0
