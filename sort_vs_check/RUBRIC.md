@@ -497,3 +497,12 @@ Two-key lead: `Tests/IsolatedCheck.lean` (`deepFive4_no_frontier`, kernel `decid
 - Ladder lead marked theorems resting on TwoKeyTopSix / TopFiveAny; TopBlock3 trade-off holds on four_five (211) and padded topFour3 (30).
 - Machine lead `OBJ=mid7` attack at width 4: residual top loss floor 6 (need <= 4 to break). MidSeq 7 unbroken.
 - Started three in-session proof agents (k7, top45, mask) on the exact cases.
+
+## Update 75 (2026-12-21 ~09:45 UTC) — THE UNRESTRICTED BLOCK ROUTE IS REFUTED
+- Added `SortVsCheck/BlockTen.lean`, `BlockSmall.lean` (in-session agent k7) and `HiddenRefute.lean` (in-session agent top45), integrated and built by me. Build: `Build completed successfully (6009 jobs)`. Axioms printed by me (standard three): `CircTest.not_topBlock2 : ¬TopBlock2`, `CircTest.not_midSeq7`, `CircTest.Hid.not_topBlock3 : ¬TopBlock3`, `CircTest.Hid.strictSeparation_three_of_small`.
+- REFUTED IN LEAN: `TopBlock2`, `TopBlock3`, `MidSeq 6`, `MidSeq 7`, `MidSeqMax 6/7`, `TopSeq 4`, `TopSeq 5`, `TopSeq3 4`, `TopSeq3 5`, plus `DeadFrontierRest`, `TopBlock2SplitD`, `TopBlock3SplitD`.
+- Witnesses (hand-built, not search): `blockTen4` (36 gates, width 4; top loss 4, level-1 loss 6, every top-block-2 vector loses <= 10; I evaluated isSorter = true, length 36); `hid5` (55 gates, width 5; block-2 <= 10, block-3 <= 16 at all vectors). Mechanism: each hidden level uses its own mask taken from a BOTTOM-level input; masks never die under top ties; a block of h hidden levels loses 6h − 2, at about 15 gates per hidden level.
+- Old: TopBlock2/TopBlock3 (unrestricted: some top-block tie vector loses >= 12 / 18). New: `TopBlock2Small`, `TopBlock3Small` (same with size hypothesis N + 5 <= 6·width) — open; `strictSeparation_three_of_small : TopBlock2Small → TopBlock3Small → ∀ W ≥ 1, StrictSeparation 3 W` proved. Why: hiding is possible at every level simultaneously, but only by spending ~15 gates per level.
+- `BlockSix a` (with size hypothesis) is NOT refuted. But per `twoLB_of_topBlock2SmallAt`/`topBlock2SmallAt_of_twoLB` the size-restricted block step is equivalent to the induction step of the 6m−4 bound itself: no reduction remains.
+- All earlier "attack floors" (14, 20) were local-search artefacts; hand construction beat them.
+- Consequence: every tie-loss statement without a size hypothesis is now refuted. What remains is a statement about SMALL sorters only ("hiding is expensive": top tie loses <= 5 ⇒ many more than 6·width − 5 classes), which is untestable on data because no sorter that small is known.

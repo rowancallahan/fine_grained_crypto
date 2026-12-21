@@ -303,3 +303,6 @@ public import SortVsCheck.BlockSeq3
 import SortVsCheck.AstraFourFive
 public import SortVsCheck.TopBlock3Seq
 import SortVsCheck.AstraTopRefute
+public import SortVsCheck.BlockTen
+public import SortVsCheck.BlockSmall
+public import SortVsCheck.HiddenRefute
