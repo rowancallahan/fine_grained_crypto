@@ -275,3 +275,101 @@ In every circuit built, the max-tie loss is 7 (plain 7-slope circuits) or 8 (mas
 - Loss ≤ 5 at every pair has no linear-size construction known. The only examples are at width 3 with r ≈ 7–13 × r_opt.
 - No construction here reaches max-tie ≤ 6 at any m. That is consistent with "small circuits (r ≤ 7m + O(1)) have some tie losing ≥ 6", with pair choice essential.
 - This is evidence, not a bound: the constructions are hand-built, and no search over all-pair masking at m ≥ 4 was run.
+
+## Long-key block route (2026-12-21, coordinator task; ASTRA_CHANNEL "long-key block route")
+
+### (0) Are s(4) = 24 and s(5) = 31 certified? No.
+
+s(m) = least class count of a two-key width-m sorter family.
+
+| width | proved in Lean | solver (uncertified, CaDiCaL, no DRAT) | best known |
+|---|---|---|---|
+| 2 | ≥ 8 (`sortFamBound_two_4w`) | r=8 UNSAT, r=9 SAT ⇒ 9 | 9 |
+| 3 | ≥ 12 (8 + 4) | r=13 (seed) runs never finished; ≥ 14 OPEN | 17 |
+| 4 | ≥ 16 | none | 24 (stored `long_4`) |
+| 5 | ≥ 20 | none | 31 (stdCirc 5) |
+
+- Even s(3) ≥ 14 is open. Solver runs at width 3 near 13 gates did not finish in hours; width 4 at 23 gates (8 inputs, about 2× the gates) is out of reach for these encoders.
+- A solver UNSAT also gives no Lean proof: it is uncertified, could only enter Lean via `native_decide` or a certified-proof import, and the step "SL family with N classes ⇒ circuit with N gates" exists only on paper.
+- What it would take: s(4) ≥ 24 is the conjectured optimum 7m − 4 exactly at width 4. That is stronger than `one_lemma` at width 4 (20).
+- Smallest usable base for Superadd (`sixMinusFour_of_superadd_window`):
+  - a ≤ 3 is impossible, because s(3) ≤ 17 < 18.
+  - a = 4 needs s(4) = 24 exactly.
+  - a = 5 needs s(5) ≥ 30 (slack 1) plus 6m − 4 on five consecutive widths.
+  - Each of these is open and harder than anything certified so far.
+
+### (3) Lean: `SortVsCheck/BlockRoute.lean` (root-imported)
+
+- `Superadd` (OPEN): `∀ a b A B, 1 ≤ a → 1 ≤ b → SortFamBound 2 a A → SortFamBound 2 b B → SortFamBound 2 (a+b) (A+B)`.
+- `BlockSix a` (OPEN): `∀ m ≥ 1, ∀ S`, a sorter family at width m+a with `N S + 5 ≤ 6(m+a)` has some width-m sorter family S' with `N S' + 6a ≤ N S`.
+  - The intended S' is the top-a block tie.
+  - This existential form is weaker than the concrete block-tie form. The concrete form is not formalised.
+- Proved:
+  - `sixMinusFour_of_blockSix`: `BlockSix a → 1 ≤ a → 1 ≤ M0 → (6m − 4 on widths M0..M0+a−1) → ∀ m ≥ M0, SortFamBound 2 m (6m − 4)`.
+  - `sixMinusFour_of_superadd`: `Superadd → SortFamBound 2 4 24 → SortFamBound 2 5 31 → ∀ m ≥ 12, SortFamBound 2 m (6m − 4)` (via `6m`).
+  - `sixMinusFour_of_superadd_window`: `Superadd → SortFamBound 2 a (6a) → window → ∀ m ≥ M0, …`.
+- `#print axioms` for all three: `[propext, Classical.choice, Quot.sound]`.
+- Build: `lake build SortVsCheck.BlockRoute`, "Build completed successfully (5520 jobs)". Full-build line below.
+
+### (1) Block-tie loss L(a), m = 16, 32, 64, 128 — SAMPLED (`lake exe blockloss K`)
+
+**Method.**
+- Circuits are generated in Lean:
+  - `stdCirc m`: the stored 7m − 4 design (LSB-first carry, XOR swap, top outputs from a∧¬b). It matches `long_3`/`long_4`.
+  - `chainCirc m`: a line-by-line port of `data/astra/masked_chain.py`, 8m − 4.
+- Both are checked exhaustively as sorters at m = 4, 5 (`isSorter`) and on every sampled row at large m.
+- **Classes are counted on sampled rows, not on all 2^(2m) inputs.** For every first-differing position p ∈ [0, m] (p = m means equal keys), and every prefix fill (random, or the top a levels tied to c, for a ∈ {1,2,4,8,16} and c ∈ {0,1}), K rows are drawn:
+  - equal random prefix above p;
+  - opposite bits at p;
+  - independent random bits below p.
+- The tied family is evaluated on the sampled rows inside the tie cube.
+
+**Direction of the error.**
+- The full count on the sample equals the gate count for every circuit (all gates are distinct on the sample), so it is exact.
+- The tied count on a subset of rows can only be lower than the true count.
+- So **sampled loss ≥ true loss**: an upper bound, not a lower bound.
+
+**Validation.**
+- At m = 4, 5 the same code on all rows reproduces `CircTest.exactLoss` at a = 1.
+- The sampled rows give the same numbers as all rows, for a = 1, 2, 4.
+
+**Results.**
+- K = 10 (1870 / 3630 / 7150 / 14190 rows at m = 16 / 32 / 64 / 128), `data/longkeys/blockloss_k10.out`.
+- K = 3 in `blockloss_k3.out` shows a few +1 sampling merges.
+- Same at c = 0 and c = 1, except one cell (std, m = 128, a = 16, c = 1: 113, a sampling merge).
+
+| design | gates | a=1 | a=2 | a=4 | a=8 | a=16 | per tied bit |
+|---|---|---|---|---|---|---|---|
+| std 7m−4 | 7m−4 | 7 | 14 | 28 | 56 | 112 | 7 exactly |
+| Astra chain 8m−4 | 8m−4 | 6 | 17 | 33 | 65 | 129 | 8 + 1/a (a ≥ 2) |
+
+These values are identical at every m from 16 to 128 (a < m).
+
+- **Is the loss at least 6 per tied bit once a ≥ 2?** Yes on both designs; at least 7 on both.
+- **Smallest per-bit loss:** a = 1 on the chain (6), which is Astra's masking at the top pair.
+- **BlockSix 2 on these designs:** L(2) = 14 and 17 against the 12 required.
+- No design held loses fewer than 6a for any a ≥ 1.
+
+### (2) Which lost classes: top-block sorter vs carry/selector
+
+**Roles.** Each lost class gets the role of its first gate:
+- `topout`: a sorter output at a level below a;
+- `topblk`: structural support inside the top block, not an output;
+- `mixed`: support meets both blocks; this is the carry/selector;
+- `lowout`: an output below the block (never lost).
+
+**Lost classes.** "Triv" = becomes constant or a literal; "merge" = merges with another class.
+
+| design | triv topout | triv topblk | triv mixed | merge mixed | total |
+|---|---|---|---|---|---|
+| std, every a | 2a | 2a (d_l, a_l∧¬b_l) | a − 1 (swap e_l = d_l∧¬s) | 2a + 1 (carry OR/ANDN collapse onto r) | 7a |
+| chain, a = 1 | 2 | 0 | 2 | 2 | 6 |
+| chain, a ≥ 2 | 2a | 2a − 1 | 2a − 1 | 2a + 3 | 8a + 1 |
+
+- The block-supported lost classes are 4a (std) or 4a − 1 (chain). For a ≥ 2 that is less than s(a), conjecturally 7a − 4.
+- So **(B2) fails in the structural sense.** The lost classes do not include a whole width-a sorter whose gates read only the top block.
+- About 3a to 4a of the lost classes are carry/selector gates that also read lower bits.
+- So (B2) has to be argued in the restriction sense: fix the bottom block, and the carry gates restrict to top-block functions. Gates that read only the top block are not enough.
+- The bottom outputs and the lower carry are never lost (lowout = 0, and the mixed losses sit at the block levels).
+
+Full build after this section: `lake build` → "Build completed successfully (5931 jobs)". The only `sorry` is the pre-existing one in `TheLemma.lean`.

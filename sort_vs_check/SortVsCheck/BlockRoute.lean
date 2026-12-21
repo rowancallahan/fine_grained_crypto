@@ -84,7 +84,24 @@ theorem sixMinusFour_of_superadd (H : Superadd) (h4 : SortFamBound 2 4 24)
     (h5 : SortFamBound 2 5 31) : ∀ m, 12 ≤ m → SortFamBound 2 m (6 * m - 4) :=
   fun m hm => sfb_mono (sixM_of_superadd H h4 h5 m hm) (by omega)
 
+/-- **General `Superadd` assembly.** One width `a` with `s(a) ≥ 6a` and `6m − 4` on the `a`
+widths `M0 … M0+a−1` give `6m − 4` for every `m ≥ M0`. (`s(3) ≤ 17 < 18` by the stored 17-gate
+sorter, so `a ≤ 3` cannot be used; `a = 4` needs `s(4) = 24` exactly; `a = 5` needs `s(5) ≥ 30`.) -/
+theorem sixMinusFour_of_superadd_window (H : Superadd) {a M0 : ℕ} (ha : 1 ≤ a) (hM : 1 ≤ M0)
+    (hA : SortFamBound 2 a (6 * a))
+    (base : ∀ m, M0 ≤ m → m < M0 + a → SortFamBound 2 m (6 * m - 4)) :
+    ∀ m, M0 ≤ m → SortFamBound 2 m (6 * m - 4) := by
+  intro m
+  induction m using Nat.strong_induction_on with
+  | _ m ih =>
+    intro hm
+    by_cases hlt : m < M0 + a
+    · exact base m hm hlt
+    obtain ⟨k, rfl⟩ : ∃ k, m = k + a := ⟨m - a, by omega⟩
+    exact sfb_mono (H k a _ _ (by omega) ha (ih k (by omega) (by omega)) hA) (by omega)
+
 end SortVsCheck
 
 #print axioms SortVsCheck.sixMinusFour_of_blockSix
 #print axioms SortVsCheck.sixMinusFour_of_superadd
+#print axioms SortVsCheck.sixMinusFour_of_superadd_window
