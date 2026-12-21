@@ -907,3 +907,33 @@ Clause pattern among value choices with FiveAt true:
 - **The size hypothesis N ≤ 6m − 5 holds for no circuit held.** At m = 3, N ≥ 14 is already proved (Cell32Fourteen), so Disj and Surv are vacuous there. At m = 4, every circuit has N ≥ 24 > 19. The data therefore say nothing about Disj/Surv under the hypothesis. They say only that both fail without it, already at the smallest sizes (r = 17 at width 3, r = 24 at width 4).
 
 **Hunting violations:** the smallest violators of both Disj and Surv are the optimal circuits themselves (r = 17 / 24, FiveAt true). Shrinking cannot go below optimal, so there is nothing smaller to find. Under the size hypothesis no sorter exists at m = 3, and none is known at m = 4 (the minimum known is 24).
+
+## S4, non-top-five sizes, prefix carriers (widths 3–8)
+**(a) S4 holds on every held circuit.** Every non-top tie with exact loss 5 (3869 ties at width 3, 185 at width 4, 5/4/2/5 at widths 5–8, over optimal, near-optimal, repo, long, Astra and chain circuits) loses exactly **2 outputs + 2 readers + 1 swap**. There are no exceptions.
+- The swap is an output ⊕ literal (kind X). In four bottom-level cases (r = 17, 25, 33, 41) it also reads the pair's inputs directly (new kind rd∧X); the classifier first counted these as a third reader.
+- Never seen in a loss-5 non-top tie: a constant successor, equal parents, or a non-local merge.
+
+**(b) Smallest sizes with every non-top tie ≤ 5.** Constraint: non-top ≤ 5 only, top free.
+
+| m | 6m−4 | 7m−4 | best non-top-5 size | how |
+|---|---|---|---|---|
+| 3 | 14 | 17 | **18** (top 7) | **NonTopFive18.lean** `nonTopFive18_tables`, kernel-checked, axioms propext and Classical.choice |
+| 3 (all ties ≤ 5) | | | **22** | CareFive22.lean |
+| 4 | 20 | 24 | none found; best non-top max is 6 | four_mask/chain_4 (28) are (6,5,6,6); repair (care-set steepest descent, r ≤ 36) gives r = 29 with (6,5,6,5) |
+| 5–8 | 26/32/38/44 | 31/38/45/52 | none found; chain_m (8m−4) have non-top max 6 | repair from chain_5 is stuck at (6,5,6,6,6), r = 36 |
+
+- NonTopFive18 came from `grow shrink 6 3 5 … 99` on twenty_six_loss (20 → 18).
+- At width 3, near-optimal circuits (r = 17–19) have non-top max ≥ 7 in all held data. So non-top 5 at width 3 costs at most +1 over the optimum of 17.
+- At width ≥ 4, every circuit held has an interior level (j ≥ 2) or the bottom at 6. The search methods tried (annealing and steepest descent over care-set replacements) do not remove it.
+
+**(c) Which classes carry the prefix comparison, and what the tie does to them.**
+- In every Astra-type circuit, one **selector class** carries the whole prefix comparison: careFive22 node 21, twenty_six_loss node 18, four_mask/chain node 25 ("less").
+  - When the higher prefixes differ, it is the strict comparison; when they tie, it is a lower bit.
+  - Every non-top swap is diff_j ∧ ±selector.
+- **The selector survives every tie** (it is never in a lost set). On the level-j tie its restriction is the comparison with level j deleted, still nontrivial and distinct.
+- What breaks at width ≥ 4 is the **parity accumulator** that feeds the selector. In chain/four_mask, level 2 loses
+  {13 = c⊕d (rd), **14 = (c⊕d) ⊕ mask (cs)**, 15 = d⊕f (rd), 29 swap, 30, 31 out} = 6.
+  On the level-2 tie, diff₂ = c⊕d is constant, so the accumulator 14 collapses to mask, which already exists. That is the sixth class at interior levels.
+- The same mechanism (accumulator = diff_j ⊕ previous) gives 6 at every level 2…m−2 in chain_5…chain_8. The bottom's sixth is a third reader (15 = d⊕f reads both levels 2 and 3; this is also the L₂ ∩ L₃ overlap that breaks Disj (i)).
+- Width 3 avoids this because its only interior level is level 1, whose diff is masked (x = u⊕a, y = b⊕(t∧u)). The selector is fed by masked wires, never by a raw diff_j ⊕ accumulator.
+- **Candidate statement for the atom:** at an interior level j ≥ 2, any class that combines diff_j with an earlier prefix class becomes a constant successor or a duplicate on the level-j tie, unless the level-j inputs are masked by a top-prefix class as at level 1.
