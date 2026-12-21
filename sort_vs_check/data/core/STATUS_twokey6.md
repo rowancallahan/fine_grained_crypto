@@ -742,3 +742,41 @@ Every pair is 4 direct readers + 2 constant-input successors, with no twin. Gate
 - A working construction needs masks that never become constant under a single tie, e.g. mixed parities such as a0 ⊕ a2 instead of a0 ⊕ b0, and no gate reading a mask together with its own unmasking partner.
 - SAT (`adv_deg.py 3 r 5`, all pairs K = 5, distinct classes, every gate used): r = 24 and r = 30 started, 3600 s each. No result yet.
 - Full `lake build` → `Build completed successfully (5883 jobs).`
+
+---
+
+## `¬ TwoKeyPairTieCount` is a theorem (bridge (b), (c) done)
+
+Lean, standard axioms only (`#print axioms`: propext, Classical.choice, Quot.sound). Full `lake build` → `Build completed successfully (5893 jobs).`
+
+- **`SortVsCheck.CircTest.not_twoKeyPairTieCount : ¬ TwoKeyPairTieCount`** (`AstraRefute.lean`).
+  Corollaries (`AstraRefuteCor.lean`): `not_degSix`, `not_sumSix`, `not_interiorSix`.
+- Bridge (`CircTestDer.lean`, general, for any gate list):
+  - `zb`, `rowOf`, `zOf`: assignments ↔ rows. Variable 2l + i is `pos i l`. Proved: `zOf_rowOf`, `rowOf_zOf`, `rowOf_lt`.
+  - `nodeF`: node functions from row evaluation. `nodeF_input`, `nodeF_gate` (via `fold_push_prefix`), `nodeF_table` (= the `Nat` tables, from step (a)).
+  - `redChk` (computable reducedness: well-formed, tables bounded and non-constant, pairwise distinct up to complement), with `red_facts`, `cls_eq_of_fun`, `cls_zero_of_const`.
+  - **`der_of_red : redChk (2m) gs = true → Theta.Der (SD m gs) gs.length (gD m gs) (opD m gs) (UD m gs) (VD m gs)`**. This is a normalising derivation: complement flags `cf` absorb gates that are 1 at the all-zero input. `sl_SD`: the family is SL.
+  - **`degAtIdx_of_local`**: every `LocalDegen` gate of that derivation (under `embAt w j`) satisfies the table test `degAtIdx` (constant input or equal/complementary inputs on the tie cube).
+  - Supporting lemmas: `tie_rows` (tie-cube rows are exactly images of `embAt`), `tieMask_testBit`, `constOn_of_bits`.
+  - Dual: `dualGates`, `ttBit_dualTT`, `nodeF_dual`, `SD_dual : (SD m gs).image dual = SD m (dualGates gs)`.
+- Concrete part, kernel `decide` on `Nat` tables, no `native_decide`:
+  - `astra_red`, `astra_redD`: reducedness of the circuit and of its dual;
+  - `astra_counts`: at most 5 table-degenerate gates per pair, in both;
+  - `astra_tabs`, `astra_sorts`: the six outputs are gates 62, 63, 68, 69, 72, 73 exactly, checked against `sort2` on all 64 rows;
+  - so `astra_wires` holds.
+- The refutation instantiates `TwoKeyPairTieCount` at w = 1 with S = the circuit's family, its derivation `der_of_red`, and the dual derivation (rewritten through `SD_dual`). In either branch the 6-element set embeds into a filter of card ≤ 5.
+
+Docstrings of `DegSix` (CircuitLayer.lean), `SumSix` (PairReaders.lean) and `TwoKeyPairTieCount` (TwoKeyReaderCount.lean) now cite the theorem. Nothing was deleted.
+
+## Exact loss near the optimum (the remaining form of `one_lemma`)
+Min over circuits of the best exact loss (max over j, c), from `lake exe tradeoff`:
+
+| width | r − r_opt = 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| 3 (r_opt = 17) | 7 (1915) | 7 (1298) | 7 (906) | 8 (294) |
+| 4 (r_opt = 24) | 7 (46) | 7 (145) | 7 (130) | 8 (14) |
+
+- **Every near-optimal circuit held has a pair tie with exact loss ≥ 7.**
+- Per pair, the minima are top 6, interior 7, bottom 5 (width 3 and 4).
+- Astra-style re-encodings raise exact loss (19–25), so they are not a threat to the exact form.
+- The SAT attack on the exact form is the class-level adversary `adv2all.py 3 r 6` (every tie kills ≤ 6 classes). r = 17 and 18 gave no answer in 3600 s each (earlier round). The all-pairs local SAT runs were stopped as instructed.

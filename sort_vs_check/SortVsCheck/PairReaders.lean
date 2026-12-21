@@ -10,7 +10,7 @@ public import SortVsCheck.CheckerLower
   pair `j` there are two distinct gates reading `±a_j` or `±b_j` literally.
 * `localDegen_two`: hence at least two `LocalDegen` gates at `j` (first disjunct).
 * `sum_LD_ge_two`: `Σ_j (#LocalDegen at j) ≥ 2 (w+2)`.
-* `SumSix` (REFUTED on tables, see below) and `sumSix_imp_degSix` (proved).
+* `SumSix` (OPEN, the averaging form) and `sumSix_imp_degSix` (proved).
 * `PairThreeUnlessMasked` (OPEN): the stretch statement for non-top pairs.
 -/
 
@@ -241,12 +241,7 @@ theorem sum_LD_ge_two {w k : ℕ} {S : Finset (BF (2 * (w + 2)))} {g : ℕ → B
 
 /-! ### SumSix and averaging -/
 
-/-- **REFUTED on tables (SumSix).** `CircTest.astraAllPairs_tables` (AstraAllPairs.lean, kernel
-`decide`): a 74-gate width-3 sorter with local count 5 at every pair and both values, so the sum is
-at most 15 < 18. The transfer from `degCount` to `LocalDegen` over `Der` is by hand, not in Lean.
-Kept for reference; do not use.
-
-Formerly:  For a derivation of the family and one of its dual, the sum over pairs of the
+/-- **OPEN (SumSix); false at width 2 (`astraTwo_sum`, AstraSum.lean); REFUTED: `SortVsCheck.CircTest.not_twoKeyPairTieCount` (AstraRefute.lean) proves `¬ TwoKeyPairTieCount` from Astra's 74-gate width-3 sorter (local count 5 at every pair and both constants), via the gate-list ↔ `Theta.Der` bridge in CircTestDer.lean.** For a derivation of the family and one of its dual, the sum over pairs of the
 better of the two local-degeneracy counts is at least `6 (w + 2)`. -/
 def SumSix : Prop :=
   ∀ w : ℕ, 1 ≤ w → ∀ S : Finset (BF (2 * (w + 2))), SL S →

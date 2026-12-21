@@ -249,4 +249,6 @@ public import SortVsCheck.Tiny.DegCount
 import SortVsCheck.AstraInterior
 import SortVsCheck.AstraAllPairs
 import SortVsCheck.AstraExact
-import SortVsCheck.CircTestDer
+public import SortVsCheck.CircTestDer
+public import SortVsCheck.AstraRefute
+public import SortVsCheck.AstraRefuteCor
