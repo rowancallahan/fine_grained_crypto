@@ -372,7 +372,7 @@ These values are identical at every m from 16 to 128 (a < m).
 - So (B2) has to be argued in the restriction sense: fix the bottom block, and the carry gates restrict to top-block functions. Gates that read only the top block are not enough.
 - The bottom outputs and the lower carry are never lost (lowout = 0, and the mixed losses sit at the block levels).
 
-Full build after this section: `lake build` → "Build completed successfully (5931 jobs)". The only `sorry` is the pre-existing one in `TheLemma.lean`.
+Full build after this section: `lake build` → "Build completed successfully (5931 jobs)"; after round 2: "Build completed successfully (5935 jobs)". The only `sorry` is the pre-existing one in `TheLemma.lean`.
 
 ## Block route, round 2 (2026-12-21)
 
