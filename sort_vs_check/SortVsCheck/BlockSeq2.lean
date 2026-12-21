@@ -10,7 +10,9 @@ public import SortVsCheck.TwoKeyFive
 namespace SortVsCheck
 open scoped Classical
 
-/-- Some top tie loses at least five (every width `≥ 2`). OPEN. -/
+/-- **REFUTED:** `SortVsCheck.CircTest.not_topFiveAny` (TopFiveRefute.lean), from a 21-gate width-3 sorter whose top tie loses exactly 4 at both values. Kept for reference; do not use.
+
+Some top tie loses at least five (every width `≥ 2`). OPEN. -/
 def TopFiveAny : Prop :=
   ∀ w : ℕ, ∀ S : Finset (BF (2 * (w + 2))), SL S → (∀ p, IsWire S (fun z => sort2 (w + 2) z p)) →
     ∃ c : Bool, N (S.image (precomp (embIns (w + 1) c 0))) + 5 ≤ N S

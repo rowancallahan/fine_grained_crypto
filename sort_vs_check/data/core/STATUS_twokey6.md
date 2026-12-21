@@ -1053,3 +1053,24 @@ Objective: maximum block-of-2 loss over all blocks and tie vectors (the prover's
 - **Width 5, block of 2** (`BLOCK=2 MASKALL=1`, from chain_5, ~20 min): floor **14** (r = 33).
 - **Width 4, block of 3** (`BLOCK=3`, MASKALL 1 and 0, from deepFive4 and the 25-gate circuit, ~20 min): floor **20** (r = 24), against target 18.
 - These runs continue with logs in the scratchpad; the copies here are snapshots. No block statement has been broken.
+
+## **TopFiveAny is false** (TopFiveRefute.lean), and so are TwoKeyThinMaskedOpen and TwoKeyAM0OpenAdaptive
+Theorems, each with axioms `[propext, Classical.choice, Quot.sound]`:
+- `SortVsCheck.CircTest.not_topFiveAny : ¬ TopFiveAny`;
+- `not_twoKeyThinMaskedOpen : ¬ TwoKeyThinMaskedOpen`, via `topFiveAny_of_thinMasked`;
+- `not_twoKeyAM0OpenAdaptive : ¬ TwoKeyAM0OpenAdaptive`, via `topFiveAny_of_adaptive`.
+
+Full build: `Build completed successfully (5993 jobs).` The three definitions' docstrings now cite these.
+
+**Witness `topFour3`.** 21 gates, width 3, reduced (grow/found/top4_w3n.json). Exact losses (top, level 1, bottom) = (4, 9, 8) at both values.
+- The top tie loses exactly the two top outputs t∧u, t∨u and the two **masked top readers t ⊕ c, u ⊕ c** (masked by the bottom input c). There is no swap class, and no other loss.
+- So the proved step4 bound (top ≥ 4) is tight.
+- Found by `OBJ=top lake exe grow anneal 6 3 60 …` from careFive22 in under 10 minutes.
+- **New bridge piece:** CircTestLossC.lean gives the class-loss bridge at either tie value, taking `embIns (w+1) c j` directly: `tieMask_testBitC`, `tie_rowsC`, `card_le_N_resC`, `length_le_N_resC`. TopFiveAny uses value-1 ties directly, not via dual, so this was needed.
+- Consequence: the route `topBlock2_of_midSeqMax` (which needs TopFiveAny) is dead as stated.
+
+**MidSeqMax data and search** (`lake exe grow mid N W FILE...` prints top losses, level-1 losses, K = min level-1 loss, and the max over c0 of block loss at the minimising c1):
+- In held data, **level-1 best loss exactly 6 does occur**: w3_18 (lvl1 (8,6), residual top loss 8), w3_19 (6,7; residual 9), w4_grow_e1_k4_s3 (7,6; residual 8), w4_grow_e2_k3_s4 (6,7; residual 10). Min residual at K = 6 is **8 (need < 6)**.
+- At K = 5: width 3 has 11 circuits with min residual 9 (need < 7); widths 4–6 have min residual 12.
+- Annealing (`OBJ=mid6` from care_six, `OBJ=mid5` from careFive22, ~10 min each): best block-max 13 at K = 6 (residual 7) and 14 at K = 5 (residual 9). **MidSeqMax 5 and 6 are unbroken.**
+- `OBJ=top` at width 2 (from w2_pool): floor 5, so TopFiveAny holds on all width-2 circuits found. The refutation is at width 3.
