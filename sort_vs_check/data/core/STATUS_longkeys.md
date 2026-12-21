@@ -939,3 +939,11 @@ Sizes for w = 9..16 (N ≤ size; these classes were not enumerated): hid 15w −
 `#print axioms` for `sixMinusFour_of_topSixSmall` and `strictSeparation_three_of_topSixSmall`: `[propext, Classical.choice, Quot.sound]`.
 
 Full build: `lake build` → "Build completed successfully (6013 jobs)".
+
+## Stopped (2026-12-21, managing session: user asked to stop)
+
+Everything above is committed and pushed. Unfinished items:
+- `adv_deg_pair.py 3 17|18 5 7200` (PAIRS=1, interior D ≤ 5 at r = 17, 18): still running, with empty logs and no result. They are left running and not recorded as results.
+- g2l gadget at 13 gates: `exact.synth` timed out at 14400 s, and `gsat` produced nothing. Open.
+- Hidden-level designs: optimality of 15 gates per hidden level was not searched (no care-set shrink). w = 9..16 sizes only; their classes were not enumerated.
+- Open atoms: `TopSixNear E`, `TopSixSmall`, `SumSingleSix` (Amortised.lean); `BlockSix2At2` (DeepSix.lean); `BlkSeq3 12/13` (status unknown; only used with the refuted TopBlock2).
