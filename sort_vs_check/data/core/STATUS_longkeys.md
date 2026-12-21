@@ -71,3 +71,64 @@ The level-local interface: carries r_k and swap controls s_k are free inputs. UN
 - **Not done:**
   - no non-comparator-network construction at large w (a rank-based design with the parity trick counts 12 + 11 = 23 per level, which is worse);
   - g12 at size 13 is undecided.
+
+**Three-key follow-up.**
+- g123 at size 20: TIMEOUT after 7200 s (`exact.synth`).
+- g12 at size 13: TIMEOUT again, this time with the symmetry-broken encoder `gsat.py` (3000 s).
+- Both are open.
+
+# Two keys — 2026-12-21
+
+Target: two-key sorter ≥ 6m − 2 for m ≥ 4 (`TwoKeyTopSix.lean`). Verdict: **no counterexample found; nothing at slope below 7.**
+
+## 1. Architectures
+
+Exact gate counts after `simplify`, verified (`arch2.py`; circuits in `arch_<name>_<m>.json`).
+
+| architecture | per level | sizes at m = 2, 3, 4, 8, 16, 32, 64 | formula (m ≥ 3) |
+|---|---|---|---|
+| stored best (`data/machine/circuits/sort_2_m`): LSB ripple with d = a⊕b shared by compare and XOR-swap, top compare folded into swap | 7 | 9, 17, 24, 52, 108, 220, — | **7m − 4** |
+| `lsb_xorswap`: LSB ripple, carry r′ = r ⊕ (d ∧ (r ⊕ b)), swap e = d ∧ ¬s, a⊕e, b⊕e | 4 + 3 | 12, 19, 26, 54, 110, 222, 446 | 7m − 2 |
+| `lsb_muxswap`: same compare, min by 3-gate mux, max = a⊕b⊕min (d not reused) | 4 + 4 | 14, 22, 30, 62, 126, 254, 510 | 8m − 2 |
+| `msb_xorswap`: compare once MSB-first with states (eq, lt), XOR-swap | 5 + 3 | 11, 19, 27, 59, 124, 252, 508 | 8m − 4 |
+
+- Sharing a⊕b between compare and swap is what gives 7. MSB-first comparison needs a 2-bit state and costs 5 per level.
+- No architecture tried goes below 7m − O(1), so none comes near 6m − 2.
+
+## 2. Peel
+
+Same method as the three-key section, run on two-key circuits at m = 8, 16, 32, 64 (`long2_*.json`).
+
+| circuit | middle levels (top0 / top1 / bottom0 / bottom1) | first top tie | last levels |
+|---|---|---|---|
+| stored 7m − 4 (m = 8, 16, 32) | **7 at every middle level** | 7 | 6, 4 |
+| `lsb_xorswap` (m = 16, 64) | 7 | 7 | 8, 4 |
+| `lsb_muxswap` | 8 | 8 | 10, 4 |
+| `msb_xorswap` | 8 | 8 | 7, 4 |
+
+- The minimum over all variants at a middle level is **7**. No middle tie kills fewer than 6, so the data are consistent with the target, with one class to spare.
+- The final 4 is the residual one-bit sorter after every other level is tied; it is not a middle level.
+
+## 3. Level gadgets (free carry r and swap control s)
+
+| gadget | standard | result |
+|---|---|---|
+| one level: (a, b, r, s) → (r′, min, max) | 7 | **exactly 7**: 6 UNSAT in 0.1 s by both encoders |
+| two adjacent levels: (a1, b1, a0, b0, r, s) → (r″, four outputs) | 14 | 13: TIMEOUT (`exact.synth` 3600 s; `gsat.py` 3000 s). 12: TIMEOUT (same budgets). **Open.** |
+
+- Sharing across two levels is neither found nor excluded.
+- One level is tight at 7, so within this interface a slope below 7 needs cross-level sharing. Whether two levels can be done in 13 is the open question.
+
+## 4. Resynthesis
+
+Random windows of ≤ 14 gates with ≤ 10 inputs, which can span adjacent levels:
+- m = 8: 52 → 52 (60 min).
+- m = 16: 108 → 108 (50 min).
+
+No circuit under 7m − 4 was found, and none under 6m − 2.
+
+## Answer
+
+- The data support the target: every two-key circuit I can build has slope ≥ 7, and its middle ties kill ≥ 7.
+- Nothing refutes 6m − 2, and nothing proves it.
+- The decisive cheap experiment is the two-level gadget at 13. It timed out at 1 hour; a longer run, or a single-output projection of it, is the next step.

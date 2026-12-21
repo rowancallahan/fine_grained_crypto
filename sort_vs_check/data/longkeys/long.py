@@ -1,39 +1,40 @@
 """Long-key data for the 3-key sorter (21w-12 comparator-network family).
 Usage: python3 long.py W [M]   -> prints JSON summary.
 Samples: M structured inputs (keys share random-length MSB prefixes, roles permuted), bit-parallel."""
-import sys, json, random, itertools
+import sys, os, json, random, itertools
 sys.path.insert(0, '../machine')
 from programs import sorter_from_network
 W = int(sys.argv[1]); M = int(sys.argv[2]) if len(sys.argv) > 2 else 8192
-NET = [(0, 1), (1, 2), (0, 1)]
+NK = int(os.environ.get('NK', '3'))
+NET = {2: [(0, 1)], 3: [(0, 1), (1, 2), (0, 1)]}[NK]
 import os
 from circ import simplify, Circ
-P = os.environ.get('CIRC', f'../machine/circuits/sort_3_{W}.json')
+P = os.environ.get('CIRC', f'../machine/circuits/sort_{NK}_{W}.json')
 if os.path.exists(P):
     c = Circ.from_json(json.load(open(P))); SRC = P
 else:
-    c = simplify(sorter_from_network(3, W, NET)); SRC = 'programs.sorter_from_network + simplify'
-N = 3 * W
-assert c.size <= 21 * W - 6, c.size
+    c = simplify(sorter_from_network(NK, W, NET)); SRC = 'programs.sorter_from_network + simplify'
+N = NK * W
+assert c.size <= {2: 8, 3: 21}[NK] * W, c.size
 MASK = (1 << M) - 1
 rng = random.Random(W)
 
 def sample():
-    ks = [[rng.getrandbits(1) for _ in range(W)] for _ in range(3)]
-    p1, p2 = rng.randint(0, W), rng.randint(0, W)
-    ks[1][:p1] = ks[0][:p1]; ks[2][:p2] = ks[1][:p2]
+    ks = [[rng.getrandbits(1) for _ in range(W)] for _ in range(NK)]
+    for i in range(1, NK):
+        p = rng.randint(0, W); ks[i][:p] = ks[i - 1][:p]
     rng.shuffle(ks)
     return ks
 S = [sample() for _ in range(M)]
 base = [0] * N
 for m, ks in enumerate(S):
-    for i in range(3):
+    for i in range(NK):
         for j in range(W):
             if ks[i][j]: base[i * W + j] |= 1 << m
 # order type per sample: tuple of comparisons
 def otype(ks):
     v = [int(''.join(map(str, k)), 2) for k in ks]
-    return tuple((v[a] > v[b]) - (v[a] < v[b]) for a, b in ((0, 1), (1, 2), (0, 2)))
+    return tuple((v[a] > v[b]) - (v[a] < v[b]) for a, b in itertools.combinations(range(NK), 2))
 tmask = {}
 for m, ks in enumerate(S):
     t = otype(ks); tmask[t] = tmask.get(t, 0) | (1 << m)
@@ -63,14 +64,14 @@ def classes(v):
 def tie(levels, val):
     inp = list(base)
     for j in levels:
-        for i in range(3): inp[i * W + j] = MASK if val else 0
+        for i in range(NK): inp[i * W + j] = MASK if val else 0
     return inp
 
 v0 = sim(base)
 # correctness on samples
 out = [v0[o] for o in c.outputs]
 for m in range(0, M, 97):
-    keys = [int(''.join(str((out[i * W + j] >> m) & 1) for j in range(W)), 2) for i in range(3)]
+    keys = [int(''.join(str((out[i * W + j] >> m) & 1) for j in range(W)), 2) for i in range(NK)]
     ins = sorted(int(''.join(map(str, k)), 2) for k in S[m])
     assert keys == ins, (m, keys, ins)
 
