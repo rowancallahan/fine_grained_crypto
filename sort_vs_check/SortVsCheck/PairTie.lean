@@ -124,7 +124,7 @@ theorem sort2_embAt_wires {w : ℕ} (j : Fin (w + 2)) {S : Finset (BF (2 * (w + 
   rw [e]
   exact isWire_cmp _ (embAt_atom w j) (hW _)
 
-/-- **REFUTED (table level):** `CircTest.astraFive_tables` (AstraFive.lean) is a 224-gate width-3 sorter losing exactly five classes under all six ties; the transfer from tables to `N` is by hand. Kept for reference; do not use. 
+/-- **REFUTED:** `SortVsCheck.CircTest.not_twoKeyPairSixFrom1` (AstraFiveRefute.lean), from the 224-gate width-3 sorter `astraFive` (exact loss 5 under all six ties). Kept for reference; do not use.
 
 The top-six step with the tied position `j` chosen by the adversary (tie at `0` on the
 family, tie at `1` on the dual family). -/
