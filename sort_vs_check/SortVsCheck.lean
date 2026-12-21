@@ -239,3 +239,4 @@ public import SortVsCheck.CircTest
 public import SortVsCheck.CircTestCheck
 import SortVsCheck.AstraLoss
 public import SortVsCheck.CircTestBridge
+import SortVsCheck.AstraSum
