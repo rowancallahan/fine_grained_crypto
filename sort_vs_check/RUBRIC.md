@@ -506,3 +506,9 @@ Two-key lead: `Tests/IsolatedCheck.lean` (`deepFive4_no_frontier`, kernel `decid
 - `BlockSix a` (with size hypothesis) is NOT refuted. But per `twoLB_of_topBlock2SmallAt`/`topBlock2SmallAt_of_twoLB` the size-restricted block step is equivalent to the induction step of the 6m−4 bound itself: no reduction remains.
 - All earlier "attack floors" (14, 20) were local-search artefacts; hand construction beat them.
 - Consequence: every tie-loss statement without a size hypothesis is now refuted. What remains is a statement about SMALL sorters only ("hiding is expensive": top tie loses <= 5 ⇒ many more than 6·width − 5 classes), which is untestable on data because no sorter that small is known.
+
+## Update 76 (2026-12-21) — STOP
+- User asked to stop. Leads and Astra told to push and stop; watcher, fallback trigger and the remaining in-session agent (mask) stopped. The mask agent was killed mid-run; whatever it left is in data/core/fan/mask/ (unreviewed, not in the build).
+- Notes for resuming: `HANDOFF.md`.
+- Last verified build on main at this point: see the line below.
+- Build: `Build completed successfully (6009 jobs).`; sorry warnings: Statements.lean (3), Open.lean, TheLemma.lean (unchanged list not re-read this turn).
