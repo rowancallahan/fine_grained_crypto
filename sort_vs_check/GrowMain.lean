@@ -143,7 +143,118 @@ def reroutes (n w : Nat) (gs : Circ) : Array Circ := Id.run do
 
 def lcg (s : Nat) : Nat := (s * 6364136223846793005 + 1442695040888963407) % 2 ^ 64
 
+
+/-- Topologically relabel gate definitions `defs` (node `n + k` defined by `defs[k]`, references in any order). -/
+def relabel (n : Nat) (defs : Array (Nat × Nat × Nat)) : Option Circ := Id.run do
+  let m := defs.size
+  let mut placed : Array (Option Nat) := Array.replicate m none   -- old gate k ↦ new position
+  let mut order : Array Nat := #[]
+  for _ in [0:m] do
+    let ready := (List.range m).find? fun k => placed[k]!.isNone &&
+      [defs[k]!.1, defs[k]!.2.1].all fun u => u < n || placed[u - n]!.isSome
+    match ready with
+    | none => return none
+    | some k => placed := placed.set! k (some order.size); order := order.push k
+  let ren := fun u => if u < n then u else n + (placed[u - n]!).get!
+  return some (order.toList.map fun k => let (a, b, t) := defs[k]!; (ren a, ren b, t))
+
+/-- descendants of node `v` (including `v`) -/
+def descOf (n : Nat) (gs : Circ) (v : Nat) : Array Bool := Id.run do
+  let mut d : Array Bool := Array.replicate (n + gs.length) false
+  d := d.set! v true
+  for h : i in [0:gs.length] do
+    let (a, b, _) := gs[i]!
+    if d[a]! || d[b]! then d := d.set! (n + i) true
+  return d
+
+def ops : List Nat := [1, 2, 4, 6, 7, 8, 9, 11, 13, 14]
+
+/-- the half of `f` on rows `M` as one of 0, 1, x, ¬x: returns bits (x=0 value, x=1 value) -/
+def halfAs (M f x : Nat) : Option (Nat × Nat) :=
+  let fm := f &&& M; let xm := x &&& M
+  if fm == 0 then some (0, 0) else if fm == M then some (1, 1)
+  else if fm == xm then some (0, 1) else if fm == (M ^^^ xm) then some (1, 0) else none
+
+/-- a gate `op2` with `gateTable op2 h x = f`, if any (non-degenerate) -/
+def op2For (F h x f : Nat) : Option Nat :=
+  match halfAs (F ^^^ h) f x, halfAs h f x with
+  | some (a0, a1), some (b0, b1) =>
+    let tt := a0 + 2 * a1 + 4 * b0 + 8 * b1
+    if [0, 3, 5, 10, 12, 15].contains tt then none else some tt
+  | _, _ => none
+
+/-- Column replacements of gate `i`: 1-gate `op(u,v)` or 2-gate `op2(op1(u,v), x)` over non-descendants. -/
+def colReplace (n w : Nat) (gs : Circ) (i : Nat) (two : Bool) : Array Circ := Id.run do
+  let T := evalC n gs
+  let F := full n
+  let v := n + i
+  let f := T[v]!
+  let d := descOf n gs v
+  let C := (List.range (n + gs.length)).filter fun u => !d[u]!
+  let base := gs.toArray
+  let mut out := #[]
+  for u in C do
+    for u' in C do
+      if u' ≤ u then continue
+      for op in ops do
+        let h := gateTable n op T[u]! T[u']!
+        if h == f then
+          if (u, u', op) != gs[i]! then
+            match relabel n (base.set! i (u, u', op)) with
+            | some g => out := out.push (prune n w g)
+            | none => pure ()
+        else if two then
+          for x in C do
+            if x == u || x == u' then continue
+            match op2For F h T[x]! f with
+            | some op2 =>
+                let hid := n + base.size
+                match relabel n ((base.set! i (hid, x, op2)).push (u, u', op)) with
+                | some g => out := out.push (prune n w g)
+                | none => pure ()
+            | none => pure ()
+  return out
+
+/-- shrink search: keep max tie loss ≤ K, allow r ≤ current + 1, minimise r -/
+def shrink (n w K steps seed0 : Nat) (gs0 : Circ) : IO Unit := do
+  let mut gs := gs0
+  let mut best := gs0
+  let mut seed := seed0
+  for st in [0:steps] do
+    let r := gs.length
+    let mut cands : Array Circ := #[]
+    let mut nodes : List Nat := []
+    for _ in [0:6] do
+      seed := lcg seed
+      nodes := ((seed >>> 33) % gs.length) :: nodes
+    for i in nodes.eraseDups do
+      for g in colReplace n w gs i true do
+        if g.length ≤ r + 1 && isSorter n w g then
+          let l := losses n w g
+          if l.foldl max 0 ≤ K then cands := cands.push g
+    if cands.isEmpty then IO.println s!"step {st}: stuck at r={r}"; (← IO.getStdout).flush; break
+    let rmin := cands.foldl (fun a g => min a g.length) 1000
+    let pool := if rmin < r then cands.filter (·.length == rmin)
+      else let eq := cands.filter (·.length ≤ r); if eq.isEmpty then cands else
+        (if (lcg seed >>> 30) % 10 == 0 then cands else eq)
+    seed := lcg seed
+    gs := pool[(seed >>> 33) % pool.size]!
+    if gs.length < best.length then
+      best := gs
+      IO.println s!"step {st}: new best r={gs.length} loss={losses n w gs}"
+      IO.println s!"circ {gs}"; (← IO.getStdout).flush
+  IO.println s!"final best r={best.length} K={K} loss={losses n w best}"
+  IO.println s!"circ {best}"
+
 public def main (args : List String) : IO Unit := do
+  if args[0]! == "shrink" then
+    -- shrink N W K STEPS SEED FILE IDX
+    let n := args[1]!.toNat!; let w := args[2]!.toNat!
+    let j ← IO.ofExcept (Json.parse (← IO.FS.readFile args[6]!))
+    let cs ← IO.ofExcept (j.getObjValAs? (Array (Array (Array Nat))) "circuits")
+    let gs : Circ := (cs[args[7]!.toNat!]!).toList.map fun g => (g[0]!, g[1]!, g[2]!)
+    shrink n w args[3]!.toNat! args[4]!.toNat! args[5]!.toNat! gs
+    return
   let n := args[0]!.toNat!
   let w := args[1]!.toNat!
   let rmax := args[2]!.toNat!
