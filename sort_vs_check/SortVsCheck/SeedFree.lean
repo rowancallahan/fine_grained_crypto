@@ -19,7 +19,9 @@ All results here take their open premises as hypotheses.
 namespace SortVsCheck
 open scoped Classical
 
-/-- The top-six step for every two-key width `w + 2 ≥ 3`. Same as `TwoKeyTopSix`, with `1 ≤ w`. -/
+/-- **REFUTED (table level):** `CircTest.astraFive_tables` (AstraFive.lean) is a 224-gate width-3 sorter losing exactly five classes under all six ties; the transfer from tables to `N` is by hand. Kept for reference; do not use. (It implies `TwoKeyPairSixFrom1`.)
+
+The top-six step for every two-key width `w + 2 ≥ 3`. Same as `TwoKeyTopSix`, with `1 ≤ w`. -/
 def TwoKeyTopSixFrom1 : Prop :=
   ∀ w : ℕ, 1 ≤ w → ∀ S : Finset (BF (2 * (w + 2))), SL S →
     (∀ p, IsWire S (fun z => sort2 (w + 2) z p)) →

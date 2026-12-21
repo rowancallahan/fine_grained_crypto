@@ -23,6 +23,7 @@ theorem degen_of_pair_reader {w : ℕ} (j : Fin (w + 2)) (g U V : ℕ → BF (2 
     (hU : U i = fun z => z (pos r j)) : Degen (embAt w j) g U V i :=
   degen_of_const_input _ g U V op i hg ⟨false, by rw [hU]; funext y; simp [precomp, embAt]⟩
 
+/-- **REFUTED (table level):** `CircTest.astraFive_tables` (AstraFive.lean) is a 224-gate width-3 sorter losing exactly five classes under all six ties; the transfer from tables to `N` is by hand. Kept for reference; do not use. (It implies `TwoKeyPairSixFrom1`.) -/
 def TwoKeyPairTieSixDegenerate : Prop :=
   ∀ w : ℕ, 1 ≤ w → ∀ S : Finset (BF (2 * (w + 2))), SL S →
     (∀ p, IsWire S (fun z => sort2 (w + 2) z p)) →

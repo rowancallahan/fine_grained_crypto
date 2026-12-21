@@ -17,8 +17,7 @@ three-key separation.
 **REFUTED (on computable tables).** `CircTest.astraInterior_tables` (AstraInterior.lean,
 kernel `decide`) exhibits a 36-gate width-3 sorter with distinct classes and only 4 locally
 degenerate gates (`degCount`) at the middle pair under either tie. Its exact class loss there is
-11 and 12. The Lean bridge from `degCount` to `LocalDegen` over `Der` is not yet formal, so the
-refutation of the `Prop` below is not stated as a Lean theorem. Kept for reference, do not use.
+11 and 12. `InteriorSix` is formally refuted: `not_interiorSix` (AstraRefuteCor.lean). Kept for reference, do not use.
 
 `InteriorSixExact` replaced it: the same fixed pair, counted by exact class loss (`N` drop).
 It is `TwoKeyPairSixFrom1` with `j = 1` fixed. **Also REFUTED on tables:**

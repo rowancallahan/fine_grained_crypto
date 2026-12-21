@@ -81,7 +81,9 @@ theorem tieKill_of_K_unmasked {w : ℕ} {S : Finset (BF (2 * (w + 2)))} (hS : SL
   have hC := emb_le_two w S ht ht'
   omega
 
-/-- **OPEN residual of S** (width `w + 2 ≥ 3`): the cases `|K| = 3`, and `|K| = 4` with the family
+/-- **REFUTED (table level):** `CircTest.astraFive_tables` (AstraFive.lean) is a 224-gate width-3 sorter losing exactly five classes under all six ties; the transfer from tables to `N` is by hand. Kept for reference; do not use. (Via `twoKeyTopSix_from1_of_residual` it implies `TwoKeyTopSixFrom1`, refuted at width 3.)
+
+Formerly **OPEN residual of S** (width `w + 2 ≥ 3`): the cases `|K| = 3`, and `|K| = 4` with the family
 masked at the other top bit after `t := false`. -/
 def TwoKeySixResidualOpen : Prop :=
   ∀ (w : ℕ), 1 ≤ w → ∀ (S : Finset (BF (2 * (w + 2)))), SL S →
