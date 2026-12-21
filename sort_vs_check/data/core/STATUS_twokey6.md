@@ -904,9 +904,9 @@ Clause pattern among value choices with FiveAt true:
 - **Width 4, 28 gates (four_mask = chain_4):** losses (6,5,6,6). L₂ ∩ L₃ = {15} (a reader at both levels) violates (i), and |L₀ ∩ L₁| = 2 ({10 rd/rd, 11 X/rd}) violates (iii). So Disj fails at r = 28 = 7m.
 - **care_six (23) and twenty_six_loss (20) violate only clause (iii)**, |L₀ ∩ L₁| = 2: the two gates are a reader of level 1 that also reads the top (kind rd/rd) and b ⊕ (t∧u) (X/rd). Clauses (i) and (ii) hold there.
 - **Surv** (never-lost ≥ m − 2) fails on 4108/4432 width-3 and 337/340 width-4 circuits; most have never-lost = 0. On Astra-type circuits never-lost is large: 8 (careFive22, care_six, four_mask), 12 (care_five), 6 (twenty_six_loss).
-- **The size hypothesis N ≤ 6m − 5 holds for no circuit held.** At m = 3, N ≥ 14 is already proved (Cell32Fourteen), so Disj and Surv are vacuous there. At m = 4, every circuit has N ≥ 24 > 19. The data therefore say nothing about Disj/Surv under the hypothesis. They say only that both fail without it, already at the smallest sizes (r = 17 at width 3, r = 24 at width 4).
+- **The size hypothesis N ≤ 6m − 5 holds for no circuit held.** (Correction: Cell32Fourteen is `SortFamBound 3 2 14`, three keys at width 2. Two-key width-3 N ≥ 14 is still open, so at m = 3 the hypothesis is not known to be vacuous; but every circuit held has N ≥ 17.) At m = 4, every circuit has N ≥ 24 > 19. The data therefore say nothing about Disj/Surv under the hypothesis. They say only that both fail without it, already at the smallest sizes (r = 17 at width 3, r = 24 at width 4).
 
-**Hunting violations:** the smallest violators of both Disj and Surv are the optimal circuits themselves (r = 17 / 24, FiveAt true). Shrinking cannot go below optimal, so there is nothing smaller to find. Under the size hypothesis no sorter exists at m = 3, and none is known at m = 4 (the minimum known is 24).
+**Hunting violations:** the smallest violators of both Disj and Surv are the optimal circuits themselves (r = 17 / 24, FiveAt true). Shrinking cannot go below optimal, so there is nothing smaller to find. No sorter satisfying the size hypothesis is known at m = 3 (minimum known 17) or m = 4 (minimum known 24).
 
 ## S4, non-top-five sizes, prefix carriers (widths 3–8)
 **(a) S4 holds on every held circuit.** Every non-top tie with exact loss 5 (3869 ties at width 3, 185 at width 4, 5/4/2/5 at widths 5–8, over optimal, near-optimal, repo, long, Astra and chain circuits) loses exactly **2 outputs + 2 readers + 1 swap**. There are no exceptions.
@@ -937,3 +937,37 @@ Clause pattern among value choices with FiveAt true:
 - The same mechanism (accumulator = diff_j ⊕ previous) gives 6 at every level 2…m−2 in chain_5…chain_8. The bottom's sixth is a third reader (15 = d⊕f reads both levels 2 and 3; this is also the L₂ ∩ L₃ overlap that breaks Disj (i)).
 - Width 3 avoids this because its only interior level is level 1, whose diff is masked (x = u⊕a, y = b⊕(t∧u)). The selector is fed by masked wires, never by a raw diff_j ⊕ accumulator.
 - **Candidate statement for the atom:** at an interior level j ≥ 2, any class that combines diff_j with an earlier prefix class becomes a constant successor or a duplicate on the level-j tie, unless the level-j inputs are masked by a top-prefix class as at level 1.
+
+## BlockSix 2 / 3, computational (`lake exe grow block N W A FILE...`)
+For every block of A adjacent levels (start j, all 2^A tie-value combinations), the exe computes:
+- the exact block loss N(S) − N(S restricted to a_l = b_l = c_l for l in the block), over all rows;
+- the kinds of the lost classes: block outputs / block readers / swap (output ⊕ literal) / cs / eq / nl / reader∧swap.
+
+A counterexample to BlockSix A needs **every** block, top or non-top, to lose < 6A. The table reports the minimum over circuits of the maximum block loss. Logs: grow/block_w{3..6}_a{2,3}.out, grow/block_w3_a2_astra.out.
+
+| width | A | target 6A | circuits | min over circuits of max block loss (at r) | min top-block max | min non-top-block max | circuits below target |
+|---|---|---|---|---|---|---|---|
+| 3 | 2 | 12 | 4434 | 13 (r = 17) | 13 | 13 | 0 |
+| 4 | 2 | 12 | 341 | 14 (r = 24) | 13 | 14 | 0 |
+| 4 | 3 | 18 | 341 | 20 (r = 24) | 20 | 20 | 0 |
+| 5 | 2 | 12 | 7 | 14 (r = 31) | 13 | 14 | 0 |
+| 5 | 3 | 18 | 7 | 21 (r = 31) | 21 | 21 | 0 |
+| 6 | 2 | 12 | 7 | 14 (r = 38) | 13 | 14 | 0 |
+| 6 | 3 | 18 | 7 | 21 (r = 38) | 20 | 21 | 0 |
+
+Notes:
+- Width 3 with A = 3 is excluded (it would need m = 0). Width 3 with A = 2 leaves a width-1 residual, so block loss ≈ N − 3; Astra's circuits are far above target (careFive22 18, nonTopFive18 14, care_six 19).
+- Widths 5–6 use only the chain/long/repo circuits held (7 each).
+- **Search (care-set annealing; objective 10·max block loss + sum, r ≤ 34, width 4, 3 runs × ~35 min):** best max block loss 14 for A = 2 and 20 for A = 3. Nothing below the optimal-circuit values; nowhere near 12 or 18.
+- The margin over target in the data is +2 for A = 2 and +2 or +3 for A = 3.
+
+Lost kinds at the worst block, averaged over the circuits attaining the minimum:
+
+| width, A | out | readers | swap | cs | nl | reader∧swap |
+|---|---|---|---|---|---|---|
+| 4, A=2 (r = 24, loss 14) | 4.0 | 3.7 | 1.6 | 3.9 | 0.4 | 0.4 |
+| 4, A=3 (r = 24, loss 20) | 6.0 | 5.7 | 2.0 | 5.9 | 0 | 0.5 |
+| 5, A=2 (r = 31, loss 14) | 4 | 4 | 2 | 4 | 0 | 0 |
+| 6, A=3 (r = 38, loss 21) | 6 | 6 | 3 | 6 | 0 | 0 |
+
+Per block level the pattern is 2 outputs + 2 readers + 1 swap + 2 constant successors ≈ 7 per level, i.e. 14 for A = 2 and 21 for A = 3. The constant successors are the carry/selector gates fed by the block's readers (the parity/diff accumulators of the previous section). Equal-parents and non-local losses are rare.

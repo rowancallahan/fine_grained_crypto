@@ -1,0 +1,12 @@
+block a=2 data/astra/all_pairs.json r=74 max=69 top=69 nontop=69 target=12 kinds=[[4, 5, 0, 14, 2, 44, 0], [4, 5, 0, 12, 4, 44, 0], [4, 5, 0, 11, 3, 46, 0], [4, 5, 0, 16, 2, 42, 0], [4, 5, 0, 22, 3, 3
+block a=2 data/astra/care_five.json r=26 max=23 top=23 nontop=22 target=12 kinds=[[4, 3, 1, 9, 4, 0, 1], [4, 3, 1, 12, 2, 0, 1], [4, 3, 1, 12, 2, 0, 1], [4, 3, 1, 9, 4, 0, 1], [4, 4, 2, 5, 0, 7, 0], [
+block a=2 data/astra/care_six.json r=23 max=19 top=19 nontop=19 target=12 kinds=[[4, 3, 1, 8, 2, 0, 1], [4, 3, 1, 9, 1, 0, 1], [4, 3, 1, 9, 1, 0, 1], [4, 3, 1, 8, 2, 0, 1], [4, 5, 2, 1, 2, 5, 0], [4, 
+block a=2 data/astra/compact_five.json r=54 max=49 top=49 nontop=49 target=12 kinds=[[4, 3, 1, 17, 6, 17, 1], [4, 3, 1, 22, 10, 8, 1], [4, 3, 1, 23, 9, 8, 1], [4, 3, 1, 17, 6, 17, 1], [4, 4, 2, 9, 6, 
+block a=2 data/astra/exact_five.json r=224 max=219 top=219 nontop=219 target=12 kinds=[[4, 3, 1, 81, 25, 104, 1], [4, 3, 1, 78, 32, 100, 1], [4, 3, 1, 65, 24, 121, 1], [4, 3, 1, 79, 23, 108, 1], [4, 4
+block a=2 data/astra/exact_middle.json r=128 max=123 top=123 nontop=123 target=12 kinds=[[4, 12, 1, 54, 10, 42, 0], [4, 12, 1, 49, 10, 47, 0], [4, 12, 1, 65, 10, 31, 0], [4, 12, 1, 47, 13, 46, 0], [4,
+block a=2 data/astra/shared_five.json r=39 max=36 top=36 nontop=35 target=12 kinds=[[4, 3, 1, 12, 3, 11, 1], [4, 3, 1, 13, 8, 5, 1], [4, 3, 1, 13, 8, 4, 1], [4, 3, 1, 12, 3, 12, 1], [4, 4, 2, 6, 7, 12
+block a=2 data/astra/small_middle.json r=20 max=16 top=16 nontop=15 target=12 kinds=[[4, 3, 1, 6, 0, 1, 1], [4, 3, 1, 6, 0, 1, 1], [4, 3, 1, 6, 0, 1, 1], [4, 3, 1, 6, 0, 1, 1], [4, 4, 2, 4, 0, 1, 0], 
+block a=2 data/astra/twenty_six_loss.json r=20 max=16 top=16 nontop=16 target=12 kinds=[[4, 3, 1, 6, 1, 0, 1], [4, 3, 1, 6, 1, 0, 1], [4, 3, 1, 6, 1, 0, 1], [4, 3, 1, 6, 1, 0, 1], [4, 4, 2, 0, 0, 6, 0
+block a=2 data/core/twokey6/grow/found/five_22n.json r=22 max=18 top=18 nontop=18 target=12 kinds=[[4, 3, 1, 7, 2, 0, 1], [4, 3, 1, 6, 3, 0, 1], [4, 3, 1, 6, 3, 0, 1], [4, 3, 1, 7, 2, 0, 1], [4, 4, 2,
+block a=2 data/core/twokey6/grow/found/nt5_18n.json r=18 max=14 top=14 nontop=14 target=12 kinds=[[4, 4, 1, 4, 0, 0, 1], [4, 4, 1, 4, 0, 0, 1], [4, 4, 1, 4, 0, 0, 1], [4, 4, 1, 4, 0, 0, 1], [4, 4, 2, 
+block a=2 data/core/twokey6/circuits/chain/chain_3.json r=20 max=16 top=16 nontop=16 target=12 kinds=[[4, 3, 1, 6, 1, 0, 1], [4, 3, 1, 6, 1, 0, 1], [4, 3, 1, 6, 1, 0, 1], [4, 3, 1, 6, 1, 0, 1], [4, 4,
