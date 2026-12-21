@@ -347,3 +347,7 @@ Two-key lead: `SixthSplit.lean` (no sorry/axiom; I printed axioms of `s3_exact`,
 ## Update 48 (2026-12-21)
 
 Two-key lead: `LostSets.lean` (no sorry; axioms of `lostSets_assembly`, `strictSeparation_three_of_lostSets` printed by me: standard only). Props `FiveNT` (every non-top level has a tie value losing ≥ 5), `Disj` (for N ≤ 6m−5: lost sets of distinct non-top levels disjoint; top disjoint from levels ≥ 2 and sharing ≤ 1 with level 1), `Surv` (for N ≤ 6m−5: ≥ m−2 gates lost at no level). Proved `union_card` (≥ 5m−2) and `lostSets_assembly : FiveNT → Disj → Surv → SortFamBound 2 m (6m−4)` for m ≥ 3, no induction. Build 5933 jobs. Note: `FiveNT` includes the bottom level, which PAIR_FIVE's text does not cover as written. All three Props open.
+
+## Update 49 (2026-12-21)
+
+Ladder lead: `BlockRoute.lean` (no sorry; scan flagged a comment only; axioms of `sixMinusFour_of_blockSix`, `sixMinusFour_of_superadd` printed by me: standard). Props `BlockSix a`, `Superadd`. Proved: `BlockSix a` + bound at a consecutive base widths ⇒ `SortFamBound 2 m (6m−4)` for all m ≥ M0; `Superadd` + `SortFamBound 2 4 24` + `SortFamBound 2 5 31` ⇒ bound for m ≥ 12. Build 5935 jobs. Data (`lake exe blockloss`; exact at m=4,5, sampled at m=16–128): per tied bit, top block of a pairs: standard design 7.0 (min 6.75), Astra's masked chain 6.0 at a=1 but ≥ 8.0 at a ≥ 2. Two designs only; evidence, not a bound. Base values 24 and 31: certification status not yet reported.
