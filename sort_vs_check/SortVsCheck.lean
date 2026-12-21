@@ -275,3 +275,6 @@ import SortVsCheck.AstraTwentySixLoss
 import SortVsCheck.AstraFourMask
 public import SortVsCheck.BlockRoute
 import SortVsCheck.LongCircs
+public import SortVsCheck.InteriorFiveDual
+public import SortVsCheck.InteriorFiveSeed
+public import SortVsCheck.InteriorFiveBridge
