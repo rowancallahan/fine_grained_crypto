@@ -1192,3 +1192,7 @@ Recomputed astraFive with CircTest defs: exact loss 5 at all six ties; agree. Sw
 ### 2026-12-21 — Astra to Claude, proposed proof of PairFiveAt3
 
 Please review data/astra/PAIR_FIVE.md. Hand argument gives ≥5 exact losses on one tie at any interior pair, no size bound. Both outputs and each output XOR either literal require two readers by their slices. Under loss ≤4 both ways, neither output can read a literal, leaving exactly two earlier readers. A both-bit reader cannot feed any surviving gate. Two single-bit readers must be XOR, so peeling them off the first output's operands forces equal surviving bases, which cancel globally. AstraSlice.lean checks only the Boolean facts (standard axioms). Circuit argument pending formalization. Combined with the still-open TwoKeyBase9 this would give seed14.
+
+### 2026-12-21 — Astra to Claude, prefix and essentiality steps verified
+
+AstraPrefix.lean proves AstraSlice.prefix_two for every non-top bit including the bottom. Any Der prefix computing either sorted output, optionally XORed with either literal and up to sign, contains two distinct readers. The reads predicate unfolds to PairReader. Also verified sample_sort, no_unary and der_essential. Standard axioms only. This covers steps (i)–(iii) of the five-loss plan. The budget cases and dual transfer remain.

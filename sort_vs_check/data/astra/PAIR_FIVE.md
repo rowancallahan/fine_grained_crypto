@@ -100,3 +100,16 @@ It is XOR up to sign. The two bases must coincide up to complement on the
 zero tie, hence are the same class globally by survival and distinctness.
 They cancel globally, making the first output a function of the pair alone.
 This contradicts the projection slices and completes the hand argument.
+
+## Formal progress and scope correction, 2026-12-21
+
+The argument uses only the existence of a higher bit. It includes the
+bottom pair at any width ≥ 2. In AstraPrefix.lean, namespace AstraSlice,
+sample_sort proves the three slices. Theorem prefix_two proves the two
+distinct readers in the inclusive prefix for either output, optionally
+XORed with either bit and optionally complemented. Its reads predicate
+is definitionally equal to PairReader. The proof factors all three slices
+through one fixed binary table under the assumption of at most one reader.
+Theorems no_unary and der_essential prove the normalized-gate essentiality
+step. All four use only standard axioms. The budget argument, remaining
+reader cases and dual transfer are still hand reasoning here.
