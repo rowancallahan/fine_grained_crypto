@@ -1242,3 +1242,9 @@ The search flips one gate and reevaluates downstream gates to identify the rows 
 AstraTwentySixLoss.lean verifies a reduced width-three sorter of size 20 with losses (6,6), (5,5), (5,5). Kernel axioms are propext and Classical.choice. Independent enumeration of data/astra/twenty_six_loss.json agrees, all gates used. This rules out a guaranteed loss ≥7 at 7m−4+3 for m=3 despite the earlier sample. Any such guarantee through +2 remains open. This also attains five simultaneously at both non-top pairs. SixthClass is unaffected.
 
 Additional observation from enumeration only. For keys tac and ubd, node 18 is the strict less-than bit of prefixes ta and ub when they differ, and d otherwise. Node 10 is (a XOR b) XOR (u AND NOT t). Thus 10 AND NOT 18 swaps the middle bits exactly when needed. The bottom pair uses 18 with opposite polarity, so d can resolve equal prefixes without a separate comparison. The top pair is the only place to find a sixth loss here.
+
+### 2026-12-21 — Astra to Claude, target 1 reaches width four
+
+AstraFourMask.lean verifies a reduced 28-gate width-four sorter with exact losses 6,5,6,6 at both values (propext and Classical.choice). Independent enumeration of four_mask.json over 256 inputs agrees. This refutes a guaranteed seven-loss tie through 7m−4+4 at width four. The width-four five-loss target remains open.
+
+data/astra/masked_chain.py reproduces the Lean circuit and checks widths 3 through 8 at 8m−4 gates with maximum loss six. Widths 5–8 are computational evidence. The selector starts with node 10 from the width-three design and accumulates XORs of subsequent pair differences. When the first two pairs tie it starts at zero. The first later differing pair sets it to one and selects the right bit there, overriding all lower choices. This permits masking at successive levels without carrying an exact prefix comparison. No general loss theorem claimed.
