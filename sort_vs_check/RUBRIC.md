@@ -186,3 +186,9 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Σ_j D_j = Σ over gates of (number of pairs whose tie collapses it): a double-counting target, no pair choice needed.
 - SAT adversary for D ≤ 5 everywhere: timed out at widths 2, 3. No conclusion.
 - Astra: `der_exact_loss` (AstraLoss.lean): exact class loss = gates trivial or merging non-locally.
+
+### Update 20 — SumSix double counting, first pass (hand analysis)
+- Per pair, any position: ≥ 2 readers forced (being formalised as `pairReaders_two`). Σ ≥ 2w.
+- Non-top pair not XOR-masked: ≥ 3 (pair-only gate + its consumer + second reader; or AND-type reader + consumer). Σ ≥ 3w − 1 if no pair is masked.
+- Gap to 6w: 3 per pair (4 per masked pair). Sources of the excess on data: cascades beyond the first, twins, and gates counted for several pairs (a gate reading literals of two pairs). The last is invisible per pair; next lemma to try is a lower bound on two-pair gates.
+- Machine lead: bridge step (a) proved (`CircTestBridge.lean`).
