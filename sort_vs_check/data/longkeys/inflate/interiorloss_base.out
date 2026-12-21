@@ -1,0 +1,7 @@
+../core/twokey6/circuits/long/long_3.json: w 3, circuits 4, min interior loss 7, (size, loss) [(17, 7), (19, 7), (22, 8), (19, 8)]
+../core/twokey6/circuits/long/long_4.json: w 4, circuits 4, min interior loss 7, (size, loss) [(24, 7), (26, 7), (30, 8), (27, 8)]
+../core/twokey6/circuits/long/long_5.json: w 5, circuits 3, min interior loss 7, (size, loss) [(33, 7), (38, 8), (35, 8)]
+../core/twokey6/circuits/long/long_6.json: w 6, circuits 3, min interior loss 7, (size, loss) [(40, 7), (46, 8), (43, 8)]
+../core/twokey6/circuits/long/long_7.json: w 7, circuits 3, min interior loss 7, (size, loss) [(47, 7), (54, 8), (51, 8)]
+../core/twokey6/circuits/long/long_8.json: w 8, circuits 5, min interior loss 7, (size, loss) [(52, 7), (54, 7), (62, 8), (59, 8), (52, 7)]
+inflate/long8_0.json: w 8, circuits 13, min interior loss 7, (size, loss) [(52, 7), (53, 7), (54, 7), (55, 7), (56, 7), (57, 7), (58, 7), (59, 7), (60, 7), (61, 7), (62, 7), (63, 7), (64, 7)]

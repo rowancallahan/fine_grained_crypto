@@ -66,3 +66,7 @@ root = "InspectMain"
 [[lean_exe]]
 name = "pairrule"
 root = "PairRuleMain"
+
+[[lean_exe]]
+name = "interiorloss"
+root = "InteriorLossMain"
