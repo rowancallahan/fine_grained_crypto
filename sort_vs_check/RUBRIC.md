@@ -219,3 +219,8 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Function-level accounting: loss = |D| − |new| (D = classes depending on the pair; new = images that are non-trivial and not already present). By hand: loss ≥ 3 at a non-top pair, ≥ 4 if no output at j is a reader. **No bound on |new|; no smaller piece isolated — the sub-claim has become the statement itself.**
 - Case analysis, top pair, local counts (`TwoKeyCases.lean`): case A 3; A1 4; A with distinct successors 5; case B only 1 local. **A-thin** (AND/OR are sinks, two single readers): true top value is 5 at width 2 (9 circuits), so a top-pair-only local proof cannot reach 6. Optimal repo circuits at width 2, 3 are case B.
 - Stopping-point note: local, fixed-pair, summed and amortised forms have each been either refuted or shown equivalent in strength to the target. Remaining live form: class loss ≥ 6 for some (or an interior) pair.
+
+### Update 25 — case I/II write-up; minimal-counterexample frame in Lean
+- Three-key lead: case I counts 3/4/5 in Lean, not closed (needs pair choice and cone-minimality); case II target stated as class loss (two beyond readers + outputs).
+- `MinCex.lean` (two-key lead, standard axioms per lead): in a minimal violation of 6m−4, every tie at every pair and both values loses between 2 and 5; top pair between 4 and 5 (`minCex_frame`). Open Prop `NoMinCex`; proved `sixMinusFour_of_noMinCex`, `strictSeparation_three_of_noMinCex`. Same strength as the one lemma's use, but gives all 2m constraints at once.
+- Not yet extracted: quadrant argument (00/11 nearly injective vs 01/10 collapsing); joint double count gives no contradiction by itself.
