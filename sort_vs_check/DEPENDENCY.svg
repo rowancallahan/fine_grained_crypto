@@ -51,9 +51,9 @@
 <text x="686" y="560" font-size="11" font-weight="bold" fill="#b3312b">OPEN — THE HARD ATOM</text>
 <text x="686" y="580" font-size="15" font-weight="bold" fill="#222">First tie wastes exactly 6</text>
 <text x="686" y="599" font-size="12.5" fill="#333">Then the second tie must</text>
-<text x="686" y="616" font-size="12.5" fill="#333">waste 6. Lowest seen: 7 or 8.</text>
-<text x="686" y="633" font-size="12.5" fill="#333">Margin of 1, no rigid shape.</text>
-<text x="686" y="650" font-size="12.5" fill="#333">Judged the hardest case.</text>
+<text x="686" y="616" font-size="12.5" fill="#333">waste 6. Lowest seen: 8.</text>
+<text x="686" y="633" font-size="12.5" fill="#333">Rare on data (10 ties), rigid</text>
+<text x="686" y="650" font-size="12.5" fill="#333">shape. In-session agent next.</text>
 <rect x="918" y="540" width="232" height="150" rx="8" fill="#fbe3e1" stroke="#b3312b" stroke-width="2"/>
 <text x="930" y="560" font-size="11" font-weight="bold" fill="#b3312b">OPEN</text>
 <text x="930" y="580" font-size="15" font-weight="bold" fill="#222">Top tie wastes 5</text>
