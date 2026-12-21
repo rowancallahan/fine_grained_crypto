@@ -240,3 +240,9 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - In a minimal counterexample: case A with successors ⇒ lost set at the top is exactly those five gates; case II pair ⇒ ≤ 3 readers and nothing else lost at either tie.
 - Trade-off target (unproved, not isolated further): tie at j loses ≤ 5 ⇒ ≥ c·(m−j) internal classes depending on pair j map injectively to new classes; summed over j this exceeds 6m−5.
 - Merge conflict (doc comments) resolved by hand; build 5887 jobs.
+
+### Update 28 — InteriorSixExact REFUTED at width 3 (Astra); Der bridge
+- `AstraExact.lean`, `astraExact_tables` (kernel-checked): 128-gate width-3 sorter losing exactly 5 classes at the middle pair under both ties. My recomputation (local0, local1, exact0, exact1): top (54,40,65,52), middle (4,4,5,5), bottom (48,44,53,53).
+- So class loss at a FIXED interior pair is not forced either (table level; Der transfer by hand). `InteriorSixExact` refuted; `strictSeparation_three_of_interiorSixExact` vacuous. Changed statement.
+- Live: `one_lemma` = `TwoKeyPairSixFrom1` (some pair, class loss) and `NoMinCex`. RISK: the same trick at all pairs at once would refute `one_lemma` as stated. Its only use is N ≥ 6m−4, which `NoMinCex` states directly and which a large padded circuit cannot refute. Fallback if that happens: make 6m−4 (NoMinCex) the single assumed statement.
+- Machine lead: `CircTestDer.lean`, `der_of_red` — a `Theta.Der` from any reduced gate list (bridge step b).
