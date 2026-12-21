@@ -1,0 +1,35 @@
+HID data/astra/four_five.json#0 w=4 c1=false gates=215 classes=215
+HID data/astra/four_five.json#0 w=4 c1=true gates=215 classes=215
+HID data/astra/four_mask.json#0 w=4 c1=false gates=28 classes=28
+HID data/astra/four_mask.json#0 w=4 c1=true gates=28 classes=28
+HID data/astra/exact_five.json#0 w=3 c1=false gates=224 classes=224
+HID data/astra/exact_five.json#0 w=3 c1=true gates=224 classes=224
+HID data/astra/shared_five.json#0 w=3 c1=false gates=39 classes=39
+HID data/astra/shared_five.json#0 w=3 c1=true gates=39 classes=39
+HID data/astra/twenty_six_loss.json#0 w=3 c1=false gates=20 classes=20
+HID data/astra/twenty_six_loss.json#0 w=3 c1=true gates=20 classes=20
+HID data/longkeys/witness/careFive22.json#0 w=3 c1=false gates=22 classes=22
+HID data/longkeys/witness/careFive22.json#0 w=3 c1=true gates=22 classes=22
+circuits 9 hidden (circuit,c1) 12; level-1 loss 4: 0 []
+4	#XOR-live readers with new mask = 1
+8	#XOR-live readers with new mask = 2
+6	extra dead classes =5
+4	extra dead classes =6
+4	extra dead classes =8
+10	extra dead classes =9
+24	extras reading a_0/b_0 directly =4
+4	live reader mask: blk-dead
+12	live reader mask: blk-nonconst
+24	live reader mask: level-0 output on e1
+8	live reader mask: literal level 0
+4	local extras (dead or const input) =11
+20	local extras (dead or const input) =12
+20	newmask(XOR-live) dep0=true
+12	newmask(XOR-live) lostB=true deadB=false
+28	newmask(XOR-live) lostB=true deadB=true
+24	reader XOR-dead mask gate lost1
+20	reader XOR-live mask gate new
+4	reader XOR-live mask literal
+4	w=3 extra=11
+12	w=3 extra=12
+8	w=4 extra=12

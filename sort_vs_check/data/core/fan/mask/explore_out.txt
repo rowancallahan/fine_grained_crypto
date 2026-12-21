@@ -1,0 +1,29 @@
+circuits 5434 hidden (circuit,c1) 50; level-1 loss 4: 0 []
+2	#XOR-live readers with new mask = 0
+18	#XOR-live readers with new mask = 1
+30	#XOR-live readers with new mask = 2
+8	extra dead classes =4
+22	extra dead classes =5
+46	extra dead classes =6
+2	extra dead classes =7
+6	extra dead classes =8
+16	extra dead classes =9
+78	newmask(XOR-live) dep0=true
+18	newmask(XOR-live) lostB=true deadB=false
+138	newmask(XOR-live) lostB=true deadB=true
+100	reader XOR-dead mask gate lost1
+78	reader XOR-live mask gate new
+22	reader XOR-live mask literal
+16	w=3 extra=11
+32	w=3 extra=12
+8	w=3 extra=9
+4	w=4 extra=10
+8	w=4 extra=12
+4	w=5 extra=10
+4	w=5 extra=12
+4	w=6 extra=10
+4	w=6 extra=12
+4	w=7 extra=10
+4	w=7 extra=12
+4	w=8 extra=10
+4	w=8 extra=12

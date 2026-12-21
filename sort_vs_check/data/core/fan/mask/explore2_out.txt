@@ -1,0 +1,90 @@
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/longkeys/masked/m8_j1.json#0 w=8 c1=false gates=55 classes=55
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/longkeys/masked/m8_j1.json#0 w=8 c1=true gates=55 classes=55
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/longkeys/masked/m7_j1.json#0 w=7 c1=false gates=48 classes=48
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/longkeys/masked/m7_j1.json#0 w=7 c1=true gates=48 classes=48
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/longkeys/masked/m3_j1.json#0 w=3 c1=false gates=20 classes=20
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/longkeys/masked/m3_j1.json#0 w=3 c1=true gates=20 classes=20
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/longkeys/masked/m6_j1.json#0 w=6 c1=false gates=41 classes=41
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/longkeys/masked/m6_j1.json#0 w=6 c1=true gates=41 classes=41
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/longkeys/masked/m4_j1.json#0 w=4 c1=false gates=27 classes=27
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/longkeys/masked/m4_j1.json#0 w=4 c1=true gates=27 classes=27
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/longkeys/masked/m5_j1.json#0 w=5 c1=false gates=34 classes=34
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/longkeys/masked/m5_j1.json#0 w=5 c1=true gates=34 classes=34
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/astra/exact_middle.json#0 w=3 c1=false gates=128 classes=128
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/astra/exact_middle.json#0 w=3 c1=true gates=128 classes=128
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/astra/small_middle.json#0 w=3 c1=false gates=20 classes=20
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/astra/small_middle.json#0 w=3 c1=true gates=20 classes=20
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/astra/compact_five.json#0 w=3 c1=false gates=54 classes=54
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/astra/compact_five.json#0 w=3 c1=true gates=54 classes=54
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/astra/care_six.json#0 w=3 c1=false gates=23 classes=23
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/astra/care_six.json#0 w=3 c1=true gates=23 classes=23
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/astra/care_five.json#0 w=3 c1=false gates=26 classes=26
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/astra/care_five.json#0 w=3 c1=true gates=26 classes=26
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/astra/exact_five.json#0 w=3 c1=false gates=224 classes=224
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/astra/exact_five.json#0 w=3 c1=true gates=224 classes=224
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/astra/shared_five.json#0 w=3 c1=false gates=39 classes=39
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/astra/shared_five.json#0 w=3 c1=true gates=39 classes=39
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/astra/four_mask.json#0 w=4 c1=false gates=28 classes=28
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/astra/four_mask.json#0 w=4 c1=true gates=28 classes=28
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/astra/twenty_six_loss.json#0 w=3 c1=false gates=20 classes=20
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/astra/twenty_six_loss.json#0 w=3 c1=true gates=20 classes=20
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/circuits/chain/chain_8.json#0 w=8 c1=false gates=60 classes=60
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/circuits/chain/chain_8.json#0 w=8 c1=true gates=60 classes=60
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/circuits/chain/chain_5.json#0 w=5 c1=false gates=36 classes=36
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/circuits/chain/chain_5.json#0 w=5 c1=true gates=36 classes=36
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/circuits/chain/chain_6.json#0 w=6 c1=false gates=44 classes=44
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/circuits/chain/chain_6.json#0 w=6 c1=true gates=44 classes=44
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/circuits/chain/chain_3.json#0 w=3 c1=false gates=20 classes=20
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/circuits/chain/chain_3.json#0 w=3 c1=true gates=20 classes=20
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/circuits/chain/chain_4.json#0 w=4 c1=false gates=28 classes=28
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/circuits/chain/chain_4.json#0 w=4 c1=true gates=28 classes=28
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/circuits/chain/chain_7.json#0 w=7 c1=false gates=52 classes=52
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/circuits/chain/chain_7.json#0 w=7 c1=true gates=52 classes=52
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/grow/found/five_22.json#0 w=3 c1=false gates=22 classes=22
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/grow/found/five_22.json#0 w=3 c1=true gates=22 classes=22
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/grow/found/five_22n.json#0 w=3 c1=false gates=22 classes=22
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/grow/found/five_22n.json#0 w=3 c1=true gates=22 classes=22
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/grow/found/nt5_18n.json#0 w=3 c1=false gates=18 classes=18
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/grow/found/nt5_18n.json#0 w=3 c1=true gates=18 classes=18
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/grow/found/nt5_18.json#0 w=3 c1=false gates=18 classes=18
+HID /tmp/claude-0/s/060627261387/scratchpad/mainwt/sort_vs_check/data/core/twokey6/grow/found/nt5_18.json#0 w=3 c1=true gates=18 classes=18
+circuits 5434 hidden (circuit,c1) 50; level-1 loss 4: 0 []
+2	#XOR-live readers with new mask = 0
+18	#XOR-live readers with new mask = 1
+30	#XOR-live readers with new mask = 2
+8	extra dead classes =4
+22	extra dead classes =5
+46	extra dead classes =6
+2	extra dead classes =7
+6	extra dead classes =8
+16	extra dead classes =9
+4	extras reading a_0/b_0 directly =12
+96	extras reading a_0/b_0 directly =4
+70	live reader mask: blk-dead
+18	live reader mask: blk-nonconst
+68	live reader mask: level-0 output on e1
+40	live reader mask: literal level 0
+4	live reader mask: literal level 2
+28	local extras (dead or const input) =10
+8	local extras (dead or const input) =11
+56	local extras (dead or const input) =12
+8	local extras (dead or const input) =9
+78	newmask(XOR-live) dep0=true
+18	newmask(XOR-live) lostB=true deadB=false
+138	newmask(XOR-live) lostB=true deadB=true
+100	reader XOR-dead mask gate lost1
+78	reader XOR-live mask gate new
+22	reader XOR-live mask literal
+16	w=3 extra=11
+32	w=3 extra=12
+8	w=3 extra=9
+4	w=4 extra=10
+8	w=4 extra=12
+4	w=5 extra=10
+4	w=5 extra=12
+4	w=6 extra=10
+4	w=6 extra=12
+4	w=7 extra=10
+4	w=7 extra=12
+4	w=8 extra=10
+4	w=8 extra=12
