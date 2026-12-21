@@ -78,3 +78,7 @@ root = "GrowMain"
 [[lean_exe]]
 name = "blockloss"
 root = "BlockLossMain"
+
+[[lean_exe]]
+name = "blocklossall"
+root = "BlockLossAllMain"

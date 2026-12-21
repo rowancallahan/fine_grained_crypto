@@ -373,3 +373,65 @@ These values are identical at every m from 16 to 128 (a < m).
 - The bottom outputs and the lower carry are never lost (lowout = 0, and the mixed losses sit at the block levels).
 
 Full build after this section: `lake build` → "Build completed successfully (5931 jobs)". The only `sorry` is the pre-existing one in `TheLemma.lean`.
+
+## Block route, round 2 (2026-12-21)
+
+### (1) Lean: BlockSix 2 + BlockSix 3 from the proved width-2 base (`SortVsCheck/BlockRoute.lean`)
+
+- `sixMinusFour_of_blockSix23 : BlockSix 2 → BlockSix 3 → ∀ m ≥ 4, SortFamBound 2 m (6m − 4)`.
+  - The base is `sortFamBound_two_4w` at width 2 (8 = 6·2 − 4).
+  - m = 4 comes from width 2 via BlockSix 2, and m = 5 from width 2 via BlockSix 3.
+  - Each m ≥ 6 comes from m − 2 via BlockSix 2.
+  - So BlockSix 3 is used only at residual width 2, and BlockSix 2 only at residual widths 2 and ≥ 4.
+- `strictSeparation_three_of_blockSix23 : BlockSix 2 → BlockSix 3 → ∀ W ≥ 1, StrictSeparation 3 W`.
+  - W ≤ 4 uses `strictSeparation_three_le_four`; W ≥ 5 uses `strictSeparation_three_of_sixMinusFour`.
+- `#print axioms` for both: `[propext, Classical.choice, Quot.sound]`.
+
+**Which tie values `BlockSix` asks for.** None. It is the weakest form that makes the assembly go through:
+- it says only that some width-m sorter family has at least 6a fewer classes;
+- it applies only to families with `N S + 5 ≤ 6(m+a)`, i.e. counterexample-size families.
+
+So a block-tie witness may choose the block position and the tie vector c ∈ {0,1}^a freely ("some combination", not "all"). This matters, because "all positions and all vectors" fails on held circuits; see (3).
+
+Caveat: BlockSix a is vacuously implied by `one_lemma` (no family of that size exists). It is a sufficient piece, not an independent fact.
+
+### (2) Are 24 and 31 certified? No
+
+See "(0)" in the previous section; nothing has changed:
+- proved: s(2) ≥ 8, s(3) ≥ 12, s(4) ≥ 16, s(5) ≥ 20;
+- uncertified solver result: s(2) = 9;
+- open: s(3) ≥ 14;
+- no solver run exists at width 4 or 5.
+
+The BlockSix 2/3 route needs no base beyond the proved width-2 value.
+
+### (3) Block-tie loss on every held design, any block position: EXACT (`lake exe blocklossall`)
+
+**Method.**
+- All 2^(2w) rows (w ≤ 8), so these are exact counts, not samples.
+- Blocks of a ∈ {2, 3} consecutive pairs at every start j, with every tie vector c ∈ {0,1}^a.
+- Per circuit three numbers:
+  - `best`: the maximum over (j, c), which is what a tie witness for BlockSix can use;
+  - `top`: the maximum over c at j = 0;
+  - `worst`: the minimum over (j, c).
+- Inputs:
+  - all of `data/astra/*.json` (care_five, care_six, shared_five, compact_five, four_mask, twenty_six_loss, small_middle, …);
+  - every twokey6 pool (1915 circuits of 17 gates, w4_grow, repo2, long_*);
+  - the masked single-pair designs m3..m8;
+  - the inflation chains;
+  - stdCirc and chainCirc for m = 3..8.
+- Output in `data/longkeys/blocklossall.out`.
+
+**Results.** Minimum over all circuits:
+
+| | a = 2: best | a = 2: worst | a = 3: best | a = 3: worst |
+|---|---|---|---|---|
+| any width | **13** (17-gate width-3 sorters; residual width 1) | **11** (chainCirc 4–8, four_mask) | **20** (24-gate width-4 sorters; residual width 1) | **19** |
+| width ≥ a + 2 | 14 (std 24 at w=4); masked j=1 designs: 15 | 11 | 21 (stdCirc 5–7) | 19 |
+
+- **Smallest best loss per tied bit:** 6.5 at a = 2 (13) and 6.67 at a = 3 (20). Both are above 6 and need the bound only on circuits of optimal size. At residual width 1 the leftover family keeps 4 classes instead of 2, which is why it drops below 7a.
+- **Where the best is attained:** always at the top block (j = 0) on every circuit; `best = top` everywhere. So the narrower form "the top block, some c" would also suffice on all data.
+- **Worst case drops below 6a:** 11 < 12 at a = 2, on Astra's chain and four_mask (both 8m − 4 at w = 4..8).
+  - A form demanding every position or every tie vector would fail on these circuits.
+  - It is not a formal refutation: they are far above the size restriction `N ≤ 6(m+a) − 5`.
+- **Astra's small adversarial circuits** (care_six 23, twenty_six_loss and small_middle 20, at w = 3, a = 2) lose 16–19 at the top block, and so do masked m*_j1 at w ≥ 4 (15). None of them gets the best loss below 13.

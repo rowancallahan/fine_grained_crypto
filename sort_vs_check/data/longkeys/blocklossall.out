@@ -1,0 +1,148 @@
+stdCirc 3: w=3 circuits=1 a=2: min best=13 (size 17, per bit 6.500000), min top=13, min worst=12
+chainCirc 3: w=3 circuits=1 a=2: min best=16 (size 20, per bit 8.000000), min top=16, min worst=16
+stdCirc 4: w=4 circuits=1 a=2: min best=14 (size 24, per bit 7.000000), min top=14, min worst=12
+stdCirc 4: w=4 circuits=1 a=3: min best=20 (size 24, per bit 6.660000), min top=20, min worst=19
+chainCirc 4: w=4 circuits=1 a=2: min best=17 (size 28, per bit 8.500000), min top=17, min worst=11
+chainCirc 4: w=4 circuits=1 a=3: min best=24 (size 28, per bit 8.000000), min top=24, min worst=23
+stdCirc 5: w=5 circuits=1 a=2: min best=14 (size 31, per bit 7.000000), min top=14, min worst=12
+stdCirc 5: w=5 circuits=1 a=3: min best=21 (size 31, per bit 7.000000), min top=21, min worst=19
+chainCirc 5: w=5 circuits=1 a=2: min best=17 (size 36, per bit 8.500000), min top=17, min worst=11
+chainCirc 5: w=5 circuits=1 a=3: min best=25 (size 36, per bit 8.330000), min top=25, min worst=19
+stdCirc 6: w=6 circuits=1 a=2: min best=14 (size 38, per bit 7.000000), min top=14, min worst=12
+stdCirc 6: w=6 circuits=1 a=3: min best=21 (size 38, per bit 7.000000), min top=21, min worst=19
+chainCirc 6: w=6 circuits=1 a=2: min best=17 (size 44, per bit 8.500000), min top=17, min worst=11
+chainCirc 6: w=6 circuits=1 a=3: min best=25 (size 44, per bit 8.330000), min top=25, min worst=19
+stdCirc 7: w=7 circuits=1 a=2: min best=14 (size 45, per bit 7.000000), min top=14, min worst=12
+stdCirc 7: w=7 circuits=1 a=3: min best=21 (size 45, per bit 7.000000), min top=21, min worst=19
+chainCirc 7: w=7 circuits=1 a=2: min best=17 (size 52, per bit 8.500000), min top=17, min worst=11
+chainCirc 7: w=7 circuits=1 a=3: min best=25 (size 52, per bit 8.330000), min top=25, min worst=19
+stdCirc 8: w=8 circuits=1 a=2: min best=14 (size 52, per bit 7.000000), min top=14, min worst=12
+stdCirc 8: w=8 circuits=1 a=3: min best=21 (size 52, per bit 7.000000), min top=21, min worst=19
+chainCirc 8: w=8 circuits=1 a=2: min best=17 (size 60, per bit 8.500000), min top=17, min worst=11
+chainCirc 8: w=8 circuits=1 a=3: min best=25 (size 60, per bit 8.330000), min top=25, min worst=19
+data/astra/all_pairs.json: w=3 circuits=1 a=2: min best=69 (size 74, per bit 34.500000), min top=69, min worst=69
+data/astra/care_five.json: w=3 circuits=1 a=2: min best=23 (size 26, per bit 11.500000), min top=23, min worst=21
+data/astra/care_six.json: w=3 circuits=1 a=2: min best=19 (size 23, per bit 9.500000), min top=19, min worst=18
+data/astra/compact_five.json: w=3 circuits=1 a=2: min best=49 (size 54, per bit 24.500000), min top=49, min worst=49
+data/astra/exact_five.json: w=3 circuits=1 a=2: min best=219 (size 224, per bit 109.500000), min top=219, min worst=219
+data/astra/exact_middle.json: w=3 circuits=1 a=2: min best=123 (size 128, per bit 61.500000), min top=123, min worst=123
+data/astra/four_mask.json: w=4 circuits=1 a=2: min best=17 (size 28, per bit 8.500000), min top=17, min worst=11
+data/astra/four_mask.json: w=4 circuits=1 a=3: min best=24 (size 28, per bit 8.000000), min top=24, min worst=23
+data/astra/shared_five.json: w=3 circuits=1 a=2: min best=36 (size 39, per bit 18.000000), min top=36, min worst=34
+data/astra/small_middle.json: w=3 circuits=1 a=2: min best=16 (size 20, per bit 8.000000), min top=16, min worst=15
+data/astra/twenty_six_loss.json: w=3 circuits=1 a=2: min best=16 (size 20, per bit 8.000000), min top=16, min worst=16
+data/core/twokey6/circuits/astra_interior.json: w=3 circuits=1 a=2: min best=31 (size 36, per bit 15.500000), min top=31, min worst=31
+data/core/twokey6/circuits/s23plus1_k4.json: w=3 circuits=232 a=2: min best=14 (size 18, per bit 7.000000), min top=13, min worst=13
+data/core/twokey6/circuits/s23plus2_k4.json: w=3 circuits=191 a=2: min best=15 (size 19, per bit 7.500000), min top=14, min worst=14
+data/core/twokey6/circuits/s23plus3_k3.json: w=3 circuits=185 a=2: min best=16 (size 20, per bit 8.000000), min top=15, min worst=15
+data/core/twokey6/circuits/s23plus3_k4.json: w=3 circuits=109 a=2: min best=16 (size 20, per bit 8.000000), min top=15, min worst=15
+data/core/twokey6/circuits/w3_17.json: w=3 circuits=1915 a=2: min best=13 (size 17, per bit 6.500000), min top=13, min worst=12
+data/core/twokey6/circuits/w3_18.json: w=3 circuits=1066 a=2: min best=14 (size 18, per bit 7.000000), min top=13, min worst=13
+data/core/twokey6/circuits/w3_19.json: w=3 circuits=715 a=2: min best=14 (size 19, per bit 7.000000), min top=14, min worst=14
+data/core/twokey6/circuits/w4_grow_e0_k4_s1.json: w=4 circuits=72 a=2: min best=14 (size 24, per bit 7.000000), min top=13, min worst=12
+data/core/twokey6/circuits/w4_grow_e0_k4_s1.json: w=4 circuits=72 a=3: min best=20 (size 24, per bit 6.660000), min top=20, min worst=19
+data/core/twokey6/circuits/w4_grow_e1_k3_s2.json: w=4 circuits=99 a=2: min best=14 (size 25, per bit 7.000000), min top=13, min worst=12
+data/core/twokey6/circuits/w4_grow_e1_k3_s2.json: w=4 circuits=99 a=3: min best=21 (size 25, per bit 7.000000), min top=20, min worst=20
+data/core/twokey6/circuits/w4_grow_e1_k4_s3.json: w=4 circuits=73 a=2: min best=14 (size 25, per bit 7.000000), min top=13, min worst=12
+data/core/twokey6/circuits/w4_grow_e1_k4_s3.json: w=4 circuits=73 a=3: min best=21 (size 25, per bit 7.000000), min top=20, min worst=20
+data/core/twokey6/circuits/w4_grow_e2_k3_s4.json: w=4 circuits=87 a=2: min best=14 (size 26, per bit 7.000000), min top=13, min worst=12
+data/core/twokey6/circuits/w4_grow_e2_k3_s4.json: w=4 circuits=87 a=3: min best=22 (size 26, per bit 7.330000), min top=21, min worst=21
+data/core/twokey6/circuits/long/long_3.json: w=3 circuits=4 a=2: min best=13 (size 17, per bit 6.500000), min top=13, min worst=12
+data/core/twokey6/circuits/long/long_4.json: w=4 circuits=4 a=2: min best=14 (size 24, per bit 7.000000), min top=14, min worst=12
+data/core/twokey6/circuits/long/long_4.json: w=4 circuits=4 a=3: min best=20 (size 24, per bit 6.660000), min top=20, min worst=19
+data/core/twokey6/circuits/long/long_5.json: w=5 circuits=3 a=2: min best=14 (size 33, per bit 7.000000), min top=14, min worst=14
+data/core/twokey6/circuits/long/long_5.json: w=5 circuits=3 a=3: min best=21 (size 33, per bit 7.000000), min top=21, min worst=21
+data/core/twokey6/circuits/long/long_6.json: w=6 circuits=3 a=2: min best=14 (size 40, per bit 7.000000), min top=14, min worst=14
+data/core/twokey6/circuits/long/long_6.json: w=6 circuits=3 a=3: min best=21 (size 40, per bit 7.000000), min top=21, min worst=21
+data/core/twokey6/circuits/long/long_7.json: w=7 circuits=3 a=2: min best=14 (size 47, per bit 7.000000), min top=14, min worst=14
+data/core/twokey6/circuits/long/long_7.json: w=7 circuits=3 a=3: min best=21 (size 47, per bit 7.000000), min top=21, min worst=21
+data/core/twokey6/circuits/long/long_8.json: w=8 circuits=5 a=2: min best=14 (size 52, per bit 7.000000), min top=14, min worst=12
+data/core/twokey6/circuits/long/long_8.json: w=8 circuits=5 a=3: min best=21 (size 52, per bit 7.000000), min top=21, min worst=19
+data/core/twokey6/circuits/masked/m23.json: w=3 circuits=1 a=2: min best=19 (size 23, per bit 9.500000), min top=19, min worst=18
+data/core/twokey6/circuits/repo2/lsb_3.json: w=3 circuits=1 a=2: min best=14 (size 18, per bit 7.000000), min top=14, min worst=13
+data/core/twokey6/circuits/repo2/lsb_4.json: w=4 circuits=1 a=2: min best=14 (size 25, per bit 7.000000), min top=14, min worst=14
+data/core/twokey6/circuits/repo2/lsb_4.json: w=4 circuits=1 a=3: min best=21 (size 25, per bit 7.000000), min top=21, min worst=20
+data/core/twokey6/circuits/repo2/lsb_5.json: w=5 circuits=1 a=2: min best=14 (size 32, per bit 7.000000), min top=14, min worst=14
+data/core/twokey6/circuits/repo2/lsb_5.json: w=5 circuits=1 a=3: min best=21 (size 32, per bit 7.000000), min top=21, min worst=21
+data/core/twokey6/circuits/repo2/lsb_6.json: w=6 circuits=1 a=2: min best=14 (size 39, per bit 7.000000), min top=14, min worst=14
+data/core/twokey6/circuits/repo2/lsb_6.json: w=6 circuits=1 a=3: min best=21 (size 39, per bit 7.000000), min top=21, min worst=21
+data/core/twokey6/circuits/repo2/lsb_7.json: w=7 circuits=1 a=2: min best=14 (size 46, per bit 7.000000), min top=14, min worst=14
+data/core/twokey6/circuits/repo2/lsb_7.json: w=7 circuits=1 a=3: min best=21 (size 46, per bit 7.000000), min top=21, min worst=21
+data/core/twokey6/circuits/repo2/lsb_8.json: w=8 circuits=1 a=2: min best=14 (size 53, per bit 7.000000), min top=14, min worst=14
+data/core/twokey6/circuits/repo2/lsb_8.json: w=8 circuits=1 a=3: min best=21 (size 53, per bit 7.000000), min top=21, min worst=21
+data/core/twokey6/circuits/repo2/machine_3.json: w=3 circuits=1 a=2: min best=13 (size 17, per bit 6.500000), min top=13, min worst=12
+data/core/twokey6/circuits/repo2/machine_4.json: w=4 circuits=1 a=2: min best=14 (size 24, per bit 7.000000), min top=14, min worst=12
+data/core/twokey6/circuits/repo2/machine_4.json: w=4 circuits=1 a=3: min best=20 (size 24, per bit 6.660000), min top=20, min worst=19
+data/core/twokey6/circuits/repo2/machine_8.json: w=8 circuits=1 a=2: min best=14 (size 52, per bit 7.000000), min top=14, min worst=12
+data/core/twokey6/circuits/repo2/machine_8.json: w=8 circuits=1 a=3: min best=21 (size 52, per bit 7.000000), min top=21, min worst=19
+data/core/twokey6/circuits/repo2/msb_3.json: w=3 circuits=1 a=2: min best=14 (size 17, per bit 7.000000), min top=14, min worst=13
+data/core/twokey6/circuits/repo2/msb_4.json: w=4 circuits=1 a=2: min best=16 (size 25, per bit 8.000000), min top=16, min worst=13
+data/core/twokey6/circuits/repo2/msb_4.json: w=4 circuits=1 a=3: min best=22 (size 25, per bit 7.330000), min top=22, min worst=21
+data/core/twokey6/circuits/repo2/msb_5.json: w=5 circuits=1 a=2: min best=16 (size 33, per bit 8.000000), min top=16, min worst=13
+data/core/twokey6/circuits/repo2/msb_5.json: w=5 circuits=1 a=3: min best=24 (size 33, per bit 8.000000), min top=24, min worst=21
+data/core/twokey6/circuits/repo2/msb_6.json: w=6 circuits=1 a=2: min best=16 (size 41, per bit 8.000000), min top=16, min worst=13
+data/core/twokey6/circuits/repo2/msb_6.json: w=6 circuits=1 a=3: min best=24 (size 41, per bit 8.000000), min top=24, min worst=21
+data/core/twokey6/circuits/repo2/newupper_3.json: w=3 circuits=1 a=2: min best=13 (size 17, per bit 6.500000), min top=13, min worst=13
+data/core/twokey6/circuits/repo2/newupper_4.json: w=4 circuits=1 a=2: min best=14 (size 24, per bit 7.000000), min top=13, min worst=13
+data/core/twokey6/circuits/repo2/newupper_4.json: w=4 circuits=1 a=3: min best=20 (size 24, per bit 6.660000), min top=20, min worst=20
+data/core/twokey6/circuits/repo2/newupper_5.json: w=5 circuits=1 a=2: min best=14 (size 31, per bit 7.000000), min top=13, min worst=13
+data/core/twokey6/circuits/repo2/newupper_5.json: w=5 circuits=1 a=3: min best=21 (size 31, per bit 7.000000), min top=21, min worst=20
+data/core/twokey6/circuits/repo2/newupper_6.json: w=6 circuits=1 a=2: min best=14 (size 38, per bit 7.000000), min top=13, min worst=13
+data/core/twokey6/circuits/repo2/newupper_6.json: w=6 circuits=1 a=3: min best=21 (size 38, per bit 7.000000), min top=20, min worst=20
+data/longkeys/masked/m3_j1.json: w=3 circuits=1 a=2: min best=16 (size 20, per bit 8.000000), min top=16, min worst=15
+data/longkeys/masked/m4_j1.json: w=4 circuits=1 a=2: min best=15 (size 27, per bit 7.500000), min top=15, min worst=12
+data/longkeys/masked/m4_j1.json: w=4 circuits=1 a=3: min best=23 (size 27, per bit 7.660000), min top=23, min worst=22
+data/longkeys/masked/m4_j2.json: w=4 circuits=1 a=2: min best=16 (size 28, per bit 8.000000), min top=16, min worst=13
+data/longkeys/masked/m4_j2.json: w=4 circuits=1 a=3: min best=24 (size 28, per bit 8.000000), min top=24, min worst=23
+data/longkeys/masked/m5_j1.json: w=5 circuits=1 a=2: min best=15 (size 34, per bit 7.500000), min top=15, min worst=12
+data/longkeys/masked/m5_j1.json: w=5 circuits=1 a=3: min best=22 (size 34, per bit 7.330000), min top=22, min worst=19
+data/longkeys/masked/m5_j2.json: w=5 circuits=1 a=2: min best=16 (size 35, per bit 8.000000), min top=16, min worst=12
+data/longkeys/masked/m5_j2.json: w=5 circuits=1 a=3: min best=23 (size 35, per bit 7.660000), min top=23, min worst=20
+data/longkeys/masked/m5_j3.json: w=5 circuits=1 a=2: min best=16 (size 36, per bit 8.000000), min top=16, min worst=13
+data/longkeys/masked/m5_j3.json: w=5 circuits=1 a=3: min best=24 (size 36, per bit 8.000000), min top=24, min worst=21
+data/longkeys/masked/m6_j1.json: w=6 circuits=1 a=2: min best=15 (size 41, per bit 7.500000), min top=15, min worst=12
+data/longkeys/masked/m6_j1.json: w=6 circuits=1 a=3: min best=22 (size 41, per bit 7.330000), min top=22, min worst=19
+data/longkeys/masked/m6_j2.json: w=6 circuits=1 a=2: min best=16 (size 42, per bit 8.000000), min top=16, min worst=12
+data/longkeys/masked/m6_j2.json: w=6 circuits=1 a=3: min best=23 (size 42, per bit 7.660000), min top=23, min worst=19
+data/longkeys/masked/m6_j3.json: w=6 circuits=1 a=2: min best=16 (size 43, per bit 8.000000), min top=16, min worst=12
+data/longkeys/masked/m6_j3.json: w=6 circuits=1 a=3: min best=24 (size 43, per bit 8.000000), min top=24, min worst=20
+data/longkeys/masked/m6_j4.json: w=6 circuits=1 a=2: min best=16 (size 44, per bit 8.000000), min top=16, min worst=13
+data/longkeys/masked/m6_j4.json: w=6 circuits=1 a=3: min best=24 (size 44, per bit 8.000000), min top=24, min worst=21
+data/longkeys/masked/m7_j1.json: w=7 circuits=1 a=2: min best=15 (size 48, per bit 7.500000), min top=15, min worst=12
+data/longkeys/masked/m7_j1.json: w=7 circuits=1 a=3: min best=22 (size 48, per bit 7.330000), min top=22, min worst=19
+data/longkeys/masked/m7_j2.json: w=7 circuits=1 a=2: min best=16 (size 49, per bit 8.000000), min top=16, min worst=12
+data/longkeys/masked/m7_j2.json: w=7 circuits=1 a=3: min best=23 (size 49, per bit 7.660000), min top=23, min worst=19
+data/longkeys/masked/m7_j3.json: w=7 circuits=1 a=2: min best=16 (size 50, per bit 8.000000), min top=16, min worst=12
+data/longkeys/masked/m7_j3.json: w=7 circuits=1 a=3: min best=24 (size 50, per bit 8.000000), min top=24, min worst=19
+data/longkeys/masked/m7_j4.json: w=7 circuits=1 a=2: min best=16 (size 51, per bit 8.000000), min top=16, min worst=12
+data/longkeys/masked/m7_j4.json: w=7 circuits=1 a=3: min best=24 (size 51, per bit 8.000000), min top=24, min worst=20
+data/longkeys/masked/m7_j5.json: w=7 circuits=1 a=2: min best=16 (size 52, per bit 8.000000), min top=16, min worst=13
+data/longkeys/masked/m7_j5.json: w=7 circuits=1 a=3: min best=24 (size 52, per bit 8.000000), min top=24, min worst=21
+data/longkeys/masked/m8_j1.json: w=8 circuits=1 a=2: min best=15 (size 55, per bit 7.500000), min top=15, min worst=12
+data/longkeys/masked/m8_j1.json: w=8 circuits=1 a=3: min best=22 (size 55, per bit 7.330000), min top=22, min worst=19
+data/longkeys/masked/m8_j2.json: w=8 circuits=1 a=2: min best=16 (size 56, per bit 8.000000), min top=16, min worst=12
+data/longkeys/masked/m8_j2.json: w=8 circuits=1 a=3: min best=23 (size 56, per bit 7.660000), min top=23, min worst=19
+data/longkeys/masked/m8_j3.json: w=8 circuits=1 a=2: min best=16 (size 57, per bit 8.000000), min top=16, min worst=12
+data/longkeys/masked/m8_j3.json: w=8 circuits=1 a=3: min best=24 (size 57, per bit 8.000000), min top=24, min worst=19
+data/longkeys/masked/m8_j4.json: w=8 circuits=1 a=2: min best=16 (size 58, per bit 8.000000), min top=16, min worst=12
+data/longkeys/masked/m8_j4.json: w=8 circuits=1 a=3: min best=24 (size 58, per bit 8.000000), min top=24, min worst=19
+data/longkeys/masked/m8_j5.json: w=8 circuits=1 a=2: min best=16 (size 59, per bit 8.000000), min top=16, min worst=12
+data/longkeys/masked/m8_j5.json: w=8 circuits=1 a=3: min best=24 (size 59, per bit 8.000000), min top=24, min worst=20
+data/longkeys/masked/m8_j6.json: w=8 circuits=1 a=2: min best=16 (size 60, per bit 8.000000), min top=16, min worst=13
+data/longkeys/masked/m8_j6.json: w=8 circuits=1 a=3: min best=24 (size 60, per bit 8.000000), min top=24, min worst=21
+data/longkeys/inflate/long3_0.json: w=3 circuits=41 a=2: min best=13 (size 17, per bit 6.500000), min top=13, min worst=12
+data/longkeys/inflate/long3_1.json: w=3 circuits=41 a=2: min best=15 (size 19, per bit 7.500000), min top=15, min worst=15
+data/longkeys/inflate/long4_0.json: w=4 circuits=31 a=2: min best=14 (size 24, per bit 7.000000), min top=14, min worst=12
+data/longkeys/inflate/long4_0.json: w=4 circuits=31 a=3: min best=20 (size 24, per bit 6.660000), min top=20, min worst=19
+data/longkeys/inflate/long4_1.json: w=4 circuits=31 a=2: min best=14 (size 26, per bit 7.000000), min top=14, min worst=14
+data/longkeys/inflate/long4_1.json: w=4 circuits=31 a=3: min best=22 (size 26, per bit 7.330000), min top=22, min worst=22
+data/longkeys/inflate/long5_0.json: w=5 circuits=21 a=2: min best=14 (size 33, per bit 7.000000), min top=14, min worst=14
+data/longkeys/inflate/long5_0.json: w=5 circuits=21 a=3: min best=21 (size 33, per bit 7.000000), min top=21, min worst=21
+data/longkeys/inflate/long8_0.json: w=8 circuits=13 a=2: min best=14 (size 52, per bit 7.000000), min top=14, min worst=12
+data/longkeys/inflate/long8_0.json: w=8 circuits=13 a=3: min best=21 (size 52, per bit 7.000000), min top=21, min worst=19
+data/longkeys/inflate/w3_17_0.json: w=3 circuits=41 a=2: min best=13 (size 17, per bit 6.500000), min top=13, min worst=12
+data/longkeys/inflate/w3_17_1.json: w=3 circuits=41 a=2: min best=13 (size 17, per bit 6.500000), min top=13, min worst=13
+data/longkeys/inflate/w3_17_2.json: w=3 circuits=41 a=2: min best=14 (size 17, per bit 7.000000), min top=13, min worst=13
+data/longkeys/inflate/w3_17_3.json: w=3 circuits=41 a=2: min best=13 (size 17, per bit 6.500000), min top=13, min worst=13
+data/longkeys/inflate/w3_17_long.json: w=3 circuits=201 a=2: min best=13 (size 17, per bit 6.500000), min top=13, min worst=12
+data/longkeys/inflate/w3_17_mix.json: w=3 circuits=61 a=2: min best=13 (size 17, per bit 6.500000), min top=13, min worst=12
