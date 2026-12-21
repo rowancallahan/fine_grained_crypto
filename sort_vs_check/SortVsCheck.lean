@@ -292,11 +292,12 @@ public import SortVsCheck.DeepSplit
 public import SortVsCheck.DeepLeak
 public import SortVsCheck.TopBlock3
 public import SortVsCheck.BlockMask
+public import SortVsCheck.BlockSplitGen
 public import SortVsCheck.Tiny.Sort22dBase9
 import SortVsCheck.Adversary
 public import SortVsCheck.BlockSeq
 public import SortVsCheck.BlockSeq2
 public import SortVsCheck.MidFive
 public import SortVsCheck.BlockSeq3
-public import SortVsCheck.BlockSplitGen
 import SortVsCheck.AstraFourFive
+public import SortVsCheck.TopBlock3Seq

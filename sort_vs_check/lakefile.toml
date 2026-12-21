@@ -103,3 +103,7 @@ root = "AdversaryMain"
 [[lean_exe]]
 name = "topsplit"
 root = "TopSplitMain"
+
+[[lean_exe]]
+name = "seq3"
+root = "Seq3Main"
