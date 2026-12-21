@@ -848,3 +848,31 @@ Greedy and annealing (2 × 20 runs × 40k proposals, from all held r = 17–20 c
 - On held and grown circuits (r ≤ 60), the min max-tie loss is 7 (8 at r = 20 among the near-optimal ones).
 - Lower side: the near-optimal data suggest ≥ 7 for r ≤ 19, but this is not exhaustive.
 - The bound needs only N ≥ 14 at width 3. No data point comes close to threatening SixthClass at small r. The smallest circuit with max loss ≤ 7 is r = 17, with ≤ 6 or ≤ 5 unknown below 224.
+
+## Astra's small all-tie circuits: lost kinds, shrinking, structure (width 3)
+**Lost kinds** (`DIAG=1 lake exe grow 6 3 0 0 1 0 FILE`; kinds out/rd/X/cs/eq/nl). In every circuit below with max loss 5, each tie loses exactly **2 outputs + 2 readers + 1 X** (X = output ⊕ literal: the swap bit at non-top ties). There is no constant successor, equal-parents or non-local loss.
+
+| circuit | r | losses (top, mid, bottom) | lost nodes, top / mid / bottom |
+|---|---|---|---|
+| shared_five | 39 | 5,5,5 | {6,7,8,10,14} / {8,11,34,35,36} / {9,12,42,43,44} |
+| care_five | 26 | 5,5,5 | {6,7,8,10,16} / {8,12,21,22,23} / {9,26,29,30,31} |
+| **careFive22 (new)** | **22** | 5,5,5 | {7,8,9,11,13} / {9,16,22,23,24} / {6,10,25,26,27} |
+| care_six | 23 | 6,5,6 | top and bottom have 3 readers |
+| twenty_six_loss | 20 | 6,5,5 | top has 3 readers (2/3/1) |
+
+**New upper bound: 22 gates for all six ties ≤ 5.** `SortVsCheck/CareFive22.lean`, `careFive22_tables`: reduced, sorter, length 22, zero-preserving, 17 classes remain at every tie. `decide +kernel`, axioms `[propext, Classical.choice]`.
+- It came from `lake exe grow shrink 6 3 5 …` on care_five (26 → 22), using Astra's care-set move:
+  - replace gate i by a 1- or 2-gate expression over non-descendants that agrees with it only on the rows where flipping gate i changes an output;
+  - relabel topologically, prune, dedupe; allow +1 temporary growth; keep max loss ≤ K.
+- The circuit is in data/core/twokey6/grow/found/five_22n.json.
+- Shrink runs from care_six (K=6) and twenty_six_loss (K=6) found nothing below 23 / 20 in about 15 min.
+- Without care sets (exact column replacement only), shrinking from shared_five reached only 35 (K=5) and 33 (K=6).
+- Further runs from careFive22 are going.
+
+**Structure, the candidate SixthClass mechanism.** Let L_j be the set of gates lost at level j (both tie values; they coincide here).
+- In every all-≤5 circuit (shared_five, compact_five, care_five, careFive22), |L_0 ∪ L_1 ∪ L_2| = **14**, with exactly **one** overlap: L_0 ∩ L_1 = {b ⊕ (t∧u)}. At the top tie this gate is a literal (kind X); at the middle tie it is a reader. L_2 is disjoint from both.
+- In the max-6 circuits (care_six, twenty_six_loss), the union is 15 / 14 with top–middle overlap 2.
+- Since N ≥ |∪ L_j|, losses (5,5,5) force N ≥ 15 − (overlaps). Hence N ≤ 13 = 6m−5 (m = 3) with all ties ≤ 5 requires **at least two gates each lost at two different levels**. Everything found has at most one.
+- The shared gate is the only cross-level loss seen. It is a reader of a level-1 input XOR a top output, which goes trivial at the top tie. Non-adjacent levels and middle/bottom never share a lost gate in the data.
+- Candidate lemma (general m): lost sets of distinct non-top levels are disjoint, and the top shares at most one gate with level 1. With PAIR_FIVE (≥ 5 per non-top level) and top ≥ 4, this gives N ≥ 5(m−1) + 4 − 1 = 5m − 2 from lost classes alone. For SixthClass that leaves ≥ m − 2 surviving classes to find (careFive22 has 8 = r − 14).
+- Also: every input has exactly one non-output reader, except that the bottom pair may use one reader of both inputs (careFive22 node 6 = c ⊕ d). Each output is input ⊕ swap.

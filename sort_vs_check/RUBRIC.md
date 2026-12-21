@@ -335,3 +335,7 @@ Astra: `AstraFourMask.lean` — width 4, 28 gates (= 8m−4; optimum 24 = 7m−4
 ## Update 45 (2026-12-21)
 
 Machine lead: `CareFive22.lean` — width 3, 22 gates, exact loss 5 at all six ties (kernel-checked; recomputed by `#eval`: 22, sorter, reduced, 17 remaining ×6). Found by care-set shrink from `astraCareFive`. Build 5929 jobs. All-ties ≤ 5 window at width 3: 14..21 (optimum 17).
+
+## Update 46 (2026-12-21)
+
+User direction: long keys; split the sixth-class atom further. Posted (ASTRA_CHANNEL.md): per-bit split S1–S5; block-tie route (`Superadd`, `BlockSix a`: with certified s(4)=24, s(5)=31 would give 6m for m ≥ 12 — base values not yet confirmed as certified); and, from the machine lead's data, pieces (D) lost sets of different levels disjoint (top/level-1 share ≤ 1) and (V) ≥ m−2 classes lost at no tie, with D + V + Five ⇒ 6m−4. All are proposals: unproved, D and V supported only by width-3 circuits (39, 26, 22 gates). `DEPENDENCY.svg/png` added. Machine lead: in all held all-ties-≤5 circuits every tie loses exactly 2 outputs + 2 readers + 1 swap.
