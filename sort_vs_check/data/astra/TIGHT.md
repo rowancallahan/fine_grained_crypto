@@ -165,3 +165,21 @@ For a constant true row, twoKey_gate_parent fixes the low parent to b on strict 
 Lean theorem twoKey_constant_three_add_one applies after fixing one top bit to zero in a two-key sorter of width m+1, m ≥ 2. Assume a nontrivial dependent mask through which every nontrivial wire factors, with a passing false row, a constant true row, and a top-independent parent whose low restriction ignores two distinct coordinates. Then at least 3m+1 classes depend on the remaining top bit.
 
 On the majority from inversion_majority the mask's evaluation pair is constant. The generalized capacity argument still requires m non-output classes after omitting that mask. The mask itself is outside the 2m low output classes by twoKey_parent_nonOut. This count requires no size hypothesis. At N(T) = 4m+1 it leaves at most m independent classes. The support argument guarantees the two ignored coordinates for the selected exact mask at m ≥ 4. A dependent class can survive tying the pair, so this does not imply TwoKeyPairSixFrom1.
+
+### SumSix and exact losses at cb71458
+
+Run `python3 data/astra/sum_loss.py` from sort_vs_check. Each JSON record under data/core/twokey6/circuits is counted once, including duplicates across files. The script checks every input assignment, output coverage up to complement, and distinct nontrivial gate classes before restriction. It computes local degeneracies and class losses separately, maximizing each over the two constants for each pair. The columns below are separate minima across records.
+
+| width | records | sum local | sum exact | best pair local | best pair exact |
+|---|---:|---:|---:|---:|---:|
+| 2 | 76 | 11 | 11 | 6 | 6 |
+| 3 | 4417 | 18 | 18 | 6 | 7 |
+| 4 | 4 | 26 | 26 | 7 | 7 |
+| 5 | 3 | 33 | 33 | 7 | 7 |
+| 6 | 3 | 40 | 40 | 7 | 7 |
+| 7 | 1 | 48 | 49 | 7 | 7 |
+| 8 | 2 | 54 | 55 | 7 | 7 |
+
+Eight width-two records fall below 6w, all with (6,5) for both counts. None at widths 3–8 do. This sample is nonuniform and especially small above width three.
+
+AstraSum.lean kernel-checks the computable sorter and count tables for three records. For the two width-three records, w3_19[277] goes from local (5,8,5) to class losses (6,8,5), and w3_18[880] goes from (6,6,6) to (6,8,6). Indices are zero-based. The table calculations subtract surviving classes from the gate list length. The Python precondition check that this equals the original class count is separate. No claim of a formal bridge to Theta.Der or of a universal bound.

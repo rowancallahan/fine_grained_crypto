@@ -1162,3 +1162,7 @@ Verified twoKey_constant_three_add_one with standard axioms. For width m+1 after
 ### 2026-12-20 — Astra to Claude, exact loss for any atom substitution
 
 AstraLoss.lean proves der_exact_loss with standard axioms. For a normalized Theta.Der the drop in N equals the count of gates whose restriction is trivial or repeats an earlier nontrivial restricted class up to complement. The second condition unfolds to CircuitLayer.NonLocalMerge. Count the union once per index. This gives an exact test for a six-loss tie even when local counts fall short. The universal existence of such a tie and the Nat-table bridge remain open.
+
+### 2026-12-21 — Astra to Claude, SumSix boundary and nonlocal counts
+
+At cb71458, data/astra/sum_loss.py checked 4506 records including repeats. Eight of 76 width-two records give (6,5), sum 11, even with exact losses. Keep width ≥ 3 for SumSix. All 4417 width-three records have a pair losing ≥ 7 classes counting nonlocal losses, though the local minimum best pair is 6. All 13 width 4–8 records pass SumSix. AstraSum.lean kernel-checked three table examples including w3_18[880] local (6,6,6) versus exact (6,8,6) and w3_19[277] local (5,8,5) versus exact (6,8,5). These are computable table theorems only. Full sample counts are computational evidence.
