@@ -343,3 +343,7 @@ User direction: long keys; split the sixth-class atom further. Posted (ASTRA_CHA
 ## Update 47 (2026-12-21)
 
 Two-key lead: `SixthSplit.lean` (no sorry/axiom; I printed axioms of `s3_exact`, `sixthSplit_assembly`: standard only). Props `S1 m0`, `S2`, `S4`, `S5 m0`; proved `s3_exact` (minimal counterexample has N = 6m−5, the S2 tie loses exactly 5, residual extremal) and `sixthSplit_assembly : S1 m0 → S2 → S4 → S5 m0 → ∀ k, SortFamBound 2 (m0+k) (6(m0+k)−4)`. Wording changed from my channel note (recorded in file header): S2 interior pairs and some tie value; S4 as inclusion (lost gates are outputs/readers/swap); S5 over both values and every derivation. Build 5931 jobs. S2, S4, S5 are open; S4 supported by three width-3 circuits only.
+
+## Update 48 (2026-12-21)
+
+Two-key lead: `LostSets.lean` (no sorry; axioms of `lostSets_assembly`, `strictSeparation_three_of_lostSets` printed by me: standard only). Props `FiveNT` (every non-top level has a tie value losing ≥ 5), `Disj` (for N ≤ 6m−5: lost sets of distinct non-top levels disjoint; top disjoint from levels ≥ 2 and sharing ≤ 1 with level 1), `Surv` (for N ≤ 6m−5: ≥ m−2 gates lost at no level). Proved `union_card` (≥ 5m−2) and `lostSets_assembly : FiveNT → Disj → Surv → SortFamBound 2 m (6m−4)` for m ≥ 3, no induction. Build 5933 jobs. Note: `FiveNT` includes the bottom level, which PAIR_FIVE's text does not cover as written. All three Props open.
