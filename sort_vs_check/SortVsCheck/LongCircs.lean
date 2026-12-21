@@ -80,3 +80,51 @@ def chainCirc (w : Nat) : List Gate := Id.run do
   return gs.toList
 
 end SortVsCheck.CircTest
+
+namespace SortVsCheck.CircTest
+
+/-- Hidden-level design generalising `hid5` (HiddenRefute.lean): a selector chain from the bottom,
+one 11-gate block per level `j ≤ w − 3` with readers `a_j ⊕ M_j`, `b_j ⊕ M_j` masked by a bottom
+input `M_j` (cycled through `masks`, consecutive masks distinct) and a mask change `M_j ⊕ M_{j+1}`;
+4 output gates per level `≥ 1`, top outputs `a_0 ∧ b_0`, `a_0 ∨ b_0`. Size `15w − 19`. -/
+def hidCirc (w : Nat) (masks : List Nat) : List Gate := Id.run do
+  assert! w ≥ 3
+  let n := 2 * w
+  let mut gs : Array Gate := #[]
+  let g := fun (gs : Array Gate) (i j op : Nat) => (gs.push (i, j, op), n + gs.size)
+  let L := w - 1; let P := w - 2
+  let (g1, _) := g gs 0 1 8; gs := g1
+  let (g1, _) := g gs 0 1 14; gs := g1
+  let (g1, lt) := g gs (2*L) (2*L+1) 2; gs := g1
+  let (g1, i3) := g gs lt (2*P) 6; gs := g1
+  let (g1, d) := g gs (2*P) (2*P+1) 6; gs := g1
+  let (g1, t0) := g gs d i3 14; gs := g1
+  let mut t := t0
+  let mut mp := 2 * P
+  let mut k := 0
+  for jj in [0:w-2] do
+    let j := w - 3 - jj
+    let mj := masks[k % masks.length]!
+    k := k + 1
+    assert! mj != mp
+    let (g1, x) := g gs (2*j) mj 6; gs := g1
+    let (g1, y) := g gs (2*j+1) mj 6; gs := g1
+    let (g1, z) := g gs mj mp 6; gs := g1
+    let (g1, i9) := g gs y t 8; gs := g1
+    let (g1, i10) := g gs z y 8; gs := g1
+    let (g1, i11) := g gs i9 i10 6; gs := g1
+    let (g1, i12) := g gs y t 1; gs := g1
+    let (g1, i13) := g gs z y 4; gs := g1
+    let (g1, i14) := g gs i12 i13 6; gs := g1
+    let (g1, i15) := g gs x i14 1; gs := g1
+    let (g1, t') := g gs i15 i11 14; gs := g1
+    t := t'; mp := mj
+  let (g1, s) := g gs t mp 6; gs := g1
+  for l in [1:w] do
+    let (g1, dl) := g gs (2*l) (2*l+1) 6; gs := g1
+    let (g1, sw) := g gs s dl 8; gs := g1
+    let (g1, _) := g gs (2*l+1) sw 6; gs := g1
+    let (g1, _) := g gs (2*l) sw 6; gs := g1
+  return gs.toList
+
+end SortVsCheck.CircTest

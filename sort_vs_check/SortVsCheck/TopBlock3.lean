@@ -5,6 +5,12 @@ public import SortVsCheck.TopBlock
 /-!
 # The top block of three levels
 
+**`TopBlock3` is REFUTED** (`CircTest.Hid.not_topBlock3`, HiddenRefute.lean: `hid5`, width 5, every
+top block-3 vector loses `≤ 16`). Old: open atom of the block route. New: false; the implications
+below stay correct but `strictSeparation_three_of_topBlock23` rests on two refuted hypotheses
+(`TopBlock2` is refuted too, `not_topBlock2`). Why: hidden levels masked by bottom inputs.
+The size-restricted `BlockSix 3` (BlockRoute.lean) is not affected.
+
 `blk3 w c0 c1 c2` ties levels `0, 1, 2` of width `w + 4` (three successive top ties, any values).
 
 * `TopBlock3` (OPEN, no size hypothesis): some tie vector of the top three levels loses `≥ 18`.

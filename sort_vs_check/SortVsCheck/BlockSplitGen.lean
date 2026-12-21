@@ -6,6 +6,11 @@ public import SortVsCheck.DeepSix
 /-!
 # A block split for any substitution, and TopBlock3 through it
 
+**Status update.** REFUTED on main or in BlockRefuteMarks.lean: `TopBlock3SplitD`, `TopBlock2SplitD`
+(`not_topBlock3SplitD`, `not_topBlock2SplitD`), `Typed15Front3`, `Typed10Front2`, and the targets
+`TopBlock2`, `TopBlock3` themselves; `TwoKeyTopSix` refuted at table level (`astraFourFive_tables`).
+Still valid and reusable: `frontierE_lost`, `loss_of_split`, `N_tie_true` (general lemmas).
+
 For an atom substitution `e` (a block tie of any size) and a derivation `D` of a family:
 
 * `EDead e f`: `f` restricts to a constant.
