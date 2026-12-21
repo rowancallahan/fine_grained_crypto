@@ -22,7 +22,7 @@ def summary (S : List Stat) : List Nat :=
   [b.loss, b.typed, b.front, b.typedMin, b.frontMin, b.sumMin,
    mx (·.typed), mx (·.front), mx (fun s => s.typed + s.front), if S.any (fun s => s.typed ≥ 10 && s.front ≥ 2) then 1 else 0,
    mx (·.typedMin), mx (·.frontMin), mx (·.sumMin), if S.any (fun s => s.typedMin ≥ 10 && s.frontMin ≥ 2) then 1 else 0,
-   mx (·.loss)]
+   mx (·.loss), b.kinds[3]!, b.kinds[4]!]
 
 def line (S : List Stat) : String :=
   " ".intercalate (S.map fun s => s!"[L{s.loss} t{s.typed} f{s.front} tm{s.typedMin} fm{s.frontMin} sm{s.sumMin} k{s.kinds} sh{s.shared} or{s.outRd}]")
@@ -49,6 +49,26 @@ def split (n : Nat) (gs : Circ) (i y side : Nat) : Option Circ :=
   if side == 0 then splitFirst n gs i y else
   let (x, b, tt) := gs[i]!
   splitFirst n (gs.set i (b, x, swapTT tt)) i y
+
+/-- Drop gates nobody reads that are not sorter outputs (repeat). -/
+partial def prune (n w : Nat) (gs : Circ) : Circ :=
+  let T := evalC n gs
+  let F := full n
+  let outs := (List.range w).flatMap fun l => [0, 1].map fun k => key F F (sortOut n w k l)
+  match (List.range gs.length).reverse.find? fun i =>
+      !outs.contains (key F F T[n + i]!) && !gs.any (fun g => g.1 == n + i || g.2.1 == n + i) with
+  | none => gs
+  | some i =>
+    let sh := fun u => if u > n + i then u - 1 else u
+    prune n w (gs.take i ++ (gs.drop (i + 1)).map fun (a, b, t) => (sh a, sh b, t))
+
+/-- Re-derive gate `i` from another pair of earlier nodes (same function), then prune. -/
+def rederive (n w : Nat) (gs : Circ) (i seed : Nat) : Option Circ :=
+  let T := evalC n gs
+  let opts := (List.range (n + i)).flatMap fun v => (List.range v).flatMap fun u =>
+    ([1, 2, 4, 6, 7, 8, 9, 11, 13, 14].filter fun tt =>
+      gateTable n tt T[u]! T[v]! == T[n + i]! && (u, v, tt) != gs[i]!).map fun tt => (u, v, tt)
+  if opts.isEmpty then none else some (prune n w (gs.set i opts[seed % opts.length]!))
 
 def lcg (s : Nat) : Nat := (s * 6364136223846793005 + 1442695040888963407) % 2 ^ 64
 
@@ -84,14 +104,15 @@ public def main (args : List String) : IO Unit := do
       seed := lcg seed
       -- bias: half of the proposals mask with a top-block literal or a low literal
       let y := if (seed >>> 45) % 2 == 0 then (seed >>> 8) % n else (seed >>> 8) % (n + i)
-      match split n gs i y ((seed >>> 50) % 2) with
+      let prop := if (seed >>> 52) % 2 == 0 then split n gs i y ((seed >>> 50) % 2) else rederive n w gs i (seed >>> 8)
+      match prop with
       | none => pure ()
       | some g' =>
         if g'.length > rmax then continue
         let S := stats n w g'
         let o := objective mode S
         seed := lcg seed
-        if o < cur || (o == cur && (seed >>> 30) % 3 == 0) then
+        if o < cur || (o == cur && (seed >>> 30) % 3 == 0) || (o < cur + 150 && (seed >>> 30) % 40 == 0) then
           gs := g'; cur := o
           if o < best then
             best := o
@@ -105,13 +126,14 @@ public def main (args : List String) : IO Unit := do
     [3, 4, 5].flatMap fun m => [(s!"stdCirc {m}", m, [stdCirc m]), (s!"chainCirc {m}", m, [chainCirc m])]
   for path in args do
     let (w, cs) ← readCircs path
-    if w ≤ 5 then pools := pools ++ [(path, w, cs)]
+    if 3 ≤ w && w ≤ 5 then pools := pools ++ [(path, w, cs)]
   let names := ["loss@best", "typed@best", "front@best", "typedMin@best", "frontMin@best", "sumMin@best",
     "max typed", "max front", "max typed+front", "joint10+2", "max typedMin", "max frontMin", "max sumMin",
-    "joint10+2 rewired", "max loss"]
+    "joint10+2 rewired", "max loss", "deadUntyped@best", "other@best"]
   let mut hist : Array (List (String × Nat)) := Array.replicate names.length []
   let mut tab : List (String × Nat) := []
   let mut tabR : List (String × Nat) := []
+  let mut wmin : Array (Array Nat) := Array.replicate 6 (Array.replicate names.length 1000000)
   let mut mins : Array (Nat × String) := Array.replicate names.length (1000000, "")
   let mut total := 0
   for (name, w, cs) in pools do
@@ -124,16 +146,20 @@ public def main (args : List String) : IO Unit := do
       total := total + 1
       for q in [0:names.length] do
         hist := hist.modify q (bump · (toString s[q]!))
+        wmin := wmin.modify w fun a => a.modify q (min · s[q]!)
         if s[q]! < mins[q]!.1 then mins := mins.set! q (s[q]!, s!"{name}#{idx} r={gs.length}")
-      tab := bump tab s!"w={w} typed={s[1]!} frontier={s[2]!} loss={s[0]!}"
-      tabR := bump tabR s!"w={w} typedMin={s[3]!} frontierMin={s[4]!} sumMin={s[5]!} loss={s[0]!}"
+      tab := bump tab (if s[0]! ≤ 17 then s!"typed={s[1]!} untyped={s[0]! - s[1]!}" else "loss ≥ 18")
+      if s[0]! == 13 then
+        tabR := bump tabR s!"w={w} typed={s[1]!} frontier={s[2]!} deadUntyped={s[15]!} other={s[16]!}"
       if diag then IO.println s!"C {name}#{idx} w={w} r={gs.length} sum={s} {line S}"
       idx := idx + 1
     (← IO.getStdout).flush
   IO.println s!"circuits={total}"
   for q in [0:names.length] do
     IO.println s!"{names[q]!}: min={mins[q]!.1} at {mins[q]!.2}; hist={hist[q]!}"
-  IO.println "TABLE natural derivation, tie of largest loss: (typed, frontier, loss) -> circuits"
+  for w in [3, 4, 5] do
+    IO.println s!"w={w} minima over circuits: {(List.range names.length).map fun q => (names[q]!, wmin[w]![q]!)}"
+  IO.println "TABLE (natural derivation, tie vector of largest loss): typed, untyped = loss - typed -> circuits"
   for (k, v) in tab do IO.println s!"  {k}: {v}"
-  IO.println "TABLE rewired minima, tie of largest loss -> circuits"
+  IO.println "TABLE circuits with loss 13 at the best tie: w, typed, frontier, dead untyped, other -> circuits"
   for (k, v) in tabR do IO.println s!"  {k}: {v}"

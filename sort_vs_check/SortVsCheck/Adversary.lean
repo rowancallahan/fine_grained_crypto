@@ -25,11 +25,11 @@ def derOf (n : Nat) (gs : Circ) : Array Nat × Array (Nat × Nat) := Id.run do
   let F := full n
   let T := evalC n gs
   let mut tabs := (T.extract 0 n).map (key F F)
-  let mut wire : Array Nat := Array.range n
+  let mut wire : Array Nat := (List.range n).toArray
   let mut ins : Array (Nat × Nat) := #[]
   for (a, b, _) in gs do
     let k := key F F T[wire.size]!
-    match tabs.idxOf? k with
+    match (List.range tabs.size).find? (fun j => tabs[j]! == k) with
     | some j => wire := wire.push j
     | none =>
       if k == 0 then wire := wire.push 1000000 else
@@ -99,7 +99,7 @@ def stat (n w : Nat) (tabs : Array Nat) (ins : Array (Nat × Nat)) (P : Array (L
 /-- The four top-block stats, tie vectors `(c0, c1) = (0,0), (1,0), (0,1), (1,1)`. -/
 def stats (n w : Nat) (gs : Circ) : List Stat :=
   let (tabs, ins) := derOf n gs
-  let P := (Array.range ins.size).map (pairsOf n tabs)
+  let P := ((List.range ins.size).map (pairsOf n tabs)).toArray
   [(false, false), (true, false), (false, true), (true, true)].map fun (c0, c1) => stat n w tabs ins P c0 c1
 
 end SortVsCheck.Adv
