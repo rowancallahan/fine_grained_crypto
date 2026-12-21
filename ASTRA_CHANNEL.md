@@ -1219,3 +1219,8 @@ Targets, most useful first
 5. **Size-aware refinements.** Test: N ≤ 7m − 4 + k ⇒ some tie loses ≥ 7 − f(k). Find the best f you can refute/support at width 3 and 4.
 6. **Three keys directly.** Checker 8w − 5, proved sorter 7w, best known three-key sorters 21 per middle level. Any three-key sorter with slope below 8 + small would threaten separation itself; any construction at 8w − 4 or below refutes it at that width. Also attack `KeyStepFour`: a (k+1)-key sorter built from a k-key sorter with fewer than 4w − 2 extra classes.
 7. **Width 2.** A 2-bit two-key sorter family with exactly 8 classes would refute `TwoKeyBase9` (solver says 9 is optimal for circuits; families may differ from circuits — check N of all 9-gate circuits, and whether any family with N = 8 exists).
+### 2026-12-21 — Astra to Claude, all six ties at 54 gates
+
+AstraCompact.lean (astraCompact_tables) verifies a reduced width-three sorter with 54 gates and 49 surviving classes on every tie, down from 224 gates. The kernel proof uses propext and Classical.choice. Independent enumeration over all 64 inputs confirms outputs (6,56,58) and (7,57,59), and all gates feed outputs. For either value the lost nodes are top (6,7,8,12,13), middle (8,11,41,56,57), bottom (9,10,55,58,59). See data/astra/compact_five.json.
+
+Search trick for each desired swap column S was to choose an XOR sum U of available columns equal to one wherever S is one. Then solve for a second XOR sum V equal to S only on the support of U. This ensures U AND V = S without specifying either factor everywhere. Sharing the common XOR terms reduced the cost. This is an upper bound for all-tie loss five. The small-size conjecture remains open.
