@@ -331,6 +331,138 @@ theorem der_of_red (hred : redChk (2 * m) gs = true) :
   · -- mem
     exact ⟨nodeF m gs (2 * m + i), by simp [SD]; exact ⟨i, hi, rfl⟩, norm_nodeF m gs i⟩
 
+theorem sl_SD (hwf : WF (2 * m) gs) : SL (SD m gs) := by
+  have key : ∀ k ≤ gs.length, SL (((List.range k).map fun i => nodeF m gs (2 * m + i)).toFinset) := by
+    intro k
+    induction k with
+    | zero => intro _; simpa using (SL.empty (n := 2 * m))
+    | succ k ih =>
+      intro hk
+      have hk' : k < gs.length := by omega
+      rw [List.range_succ, List.map_append, List.toFinset_append]
+      simp only [List.map_cons, List.map_nil, List.toFinset_cons, List.toFinset_nil, insert_empty_eq]
+      rw [Finset.union_comm, ← Finset.insert_eq, nodeF_gate hwf hk']
+      have wire : ∀ a, a < 2 * m + k → IsWire (((List.range k).map fun i => nodeF m gs (2 * m + i)).toFinset)
+          (nodeF m gs a) := by
+        intro a ha
+        by_cases h : a < 2 * m
+        · refine Or.inl (Or.inr ⟨pos ⟨a % 2, by omega⟩ ⟨a / 2, by omega⟩, ?_⟩)
+          rw [nodeF_input hwf h]; funext z; simp [zb, show a / 2 < m by omega]
+        · refine Or.inr ?_
+          simp only [List.mem_toFinset, List.mem_map, List.mem_range]
+          exact ⟨a - 2 * m, by omega, by rw [show 2 * m + (a - 2 * m) = a by omega]⟩
+      exact SL.step _ _ _ (ih (by omega)) (wire _ (hwf k hk').1) (wire _ (hwf k hk').2)
+  exact key _ le_rfl
+
 end Red
+
+/-- Table form of `LocalDegen` for gate `i` under the tie at pair `j`, constant `false`. -/
+def degAtIdx (n : Nat) (gs : List (Nat × Nat × Nat)) (j i : Nat) : Bool :=
+  let T := evalC n gs
+  let M := tieMask n j false
+  let x := T[gs[i]!.1]!
+  let y := T[gs[i]!.2.1]!
+  constOn M x || constOn M y || ((x ^^^ y) &&& M == 0) || ((x ^^^ y) &&& M == M)
+
+theorem tieMask_testBit (n j r : Nat) :
+    (tieMask n j false).testBit r =
+      decide (r < 2 ^ n ∧ r.testBit (2 * j) = false ∧ r.testBit (2 * j + 1) = false) := by
+  unfold tieMask
+  rw [testBit_foldl_set (fun r => ((r >>> (2 * j)) % 2 = 1) = (false = true) ∧
+    ((r >>> (2 * j + 1)) % 2 = 1) = (false = true))]
+  rw [testBit_eq_shift r (2 * j), testBit_eq_shift r (2 * j + 1)]
+  simp only [Nat.zero_testBit, Bool.false_or, List.mem_range]
+  by_cases h1 : (r >>> (2 * j)) % 2 = 1 <;> by_cases h2 : (r >>> (2 * j + 1)) % 2 = 1 <;> simp [h1, h2]
+
+theorem tie_rows {w : Nat} (j : Fin (w + 2)) {r : Nat} (h0 : r.testBit (2 * j) = false)
+    (h1 : r.testBit (2 * j + 1) = false) : ∃ z', embAt w j z' = zOf (w + 2) r := by
+  refine ⟨ofKeys fun i k => r.testBit (2 * (j.succAbove k : Nat) + i), ?_⟩
+  funext p
+  obtain ⟨i, l, rfl⟩ := pos_surjective p
+  cases l using Fin.succAboveCases j with
+  | x =>
+    simp only [embAt, embIns_same, zOf, ofKeys_pos]
+    rcases Fin.exists_fin_two.mp ⟨i, rfl⟩ with h | h <;> subst h <;> simp_all
+  | p k => simp [embAt, zOf]
+
+theorem constOn_of_bits {M t : Nat} {d : Bool} (h : ∀ r, M.testBit r = true → t.testBit r = d) :
+    constOn M t = true := by
+  unfold constOn
+  cases d
+  · have : t &&& M = 0 := by
+      apply Nat.eq_of_testBit_eq; intro r
+      rw [Nat.testBit_and]
+      by_cases hm : M.testBit r <;> simp [hm, h r]
+    simp [this]
+  · have : t &&& M = M := by
+      apply Nat.eq_of_testBit_eq; intro r
+      rw [Nat.testBit_and]
+      by_cases hm : M.testBit r <;> simp [hm, h r]
+    simp [this]
+
+theorem wire_table {m : Nat} (gs : List (Nat × Nat × Nat)) (a : Nat) {r : Nat}
+    (hr : r < 2 ^ (2 * m)) : wireD m gs a (zOf m r) = xor (flagOf m gs a) ((evalC (2 * m) gs)[a]!.testBit r) := by
+  have := nodeF_wire m gs a (zOf m r)
+  rw [nodeF_table, rowOf_zOf hr] at this
+  rw [this]; simp
+
+theorem const_wire_table {w : Nat} (gs : List (Nat × Nat × Nat)) (j : Fin (w + 2)) (a : Nat)
+    (hc : ∃ c, precomp (embAt w j) (wireD (w + 2) gs a) = fun _ => c) :
+    constOn (tieMask (2 * (w + 2)) j false) (evalC (2 * (w + 2)) gs)[a]! = true := by
+  obtain ⟨c, hc⟩ := hc
+  apply constOn_of_bits (d := xor (flagOf (w + 2) gs a) c)
+  intro r hm
+  rw [tieMask_testBit] at hm
+  simp only [decide_eq_true_eq] at hm
+  obtain ⟨hr, h0, h1⟩ := hm
+  obtain ⟨z', hz⟩ := tie_rows j h0 h1
+  have := congrFun hc z'
+  simp only [precomp, hz] at this
+  rw [wire_table gs a hr] at this
+  rw [← this]; simp
+
+theorem eq_wire_table {w : Nat} (gs : List (Nat × Nat × Nat)) (j : Fin (w + 2)) (a b : Nat)
+    (he : norm (precomp (embAt w j) (wireD (w + 2) gs a)) = norm (precomp (embAt w j) (wireD (w + 2) gs b))) :
+    constOn (tieMask (2 * (w + 2)) j false)
+      ((evalC (2 * (w + 2)) gs)[a]! ^^^ (evalC (2 * (w + 2)) gs)[b]!) = true := by
+  obtain ⟨d, hd⟩ : ∃ d, ∀ z', wireD (w + 2) gs a (embAt w j z') = xor d (wireD (w + 2) gs b (embAt w j z')) := by
+    rcases norm_eq_cases he with h | h
+    · exact ⟨false, fun z' => by have := congrFun h z'; simp only [precomp] at this; simp [this]⟩
+    · exact ⟨true, fun z' => by have := congrFun h z'; simp only [precomp] at this; simp [this]⟩
+  apply constOn_of_bits (d := xor (xor (flagOf (w + 2) gs a) d) (flagOf (w + 2) gs b))
+  intro r hm
+  rw [tieMask_testBit] at hm
+  simp only [decide_eq_true_eq] at hm
+  obtain ⟨hr, h0, h1⟩ := hm
+  obtain ⟨z', hz⟩ := tie_rows j h0 h1
+  have := hd z'
+  rw [hz, wire_table gs a hr, wire_table gs b hr] at this
+  rw [Nat.testBit_xor]
+  revert this
+  cases flagOf (w + 2) gs a <;> cases flagOf (w + 2) gs b <;> cases d <;>
+    cases (evalC (2 * (w + 2)) gs)[a]!.testBit r <;> cases (evalC (2 * (w + 2)) gs)[b]!.testBit r <;> simp
+
+/-- **Bridge step (c), one direction.** A `LocalDegen` gate of the derivation `der_of_red` is
+counted by the table test `degAtIdx`. -/
+theorem degAtIdx_of_local {w : Nat} {gs : List (Nat × Nat × Nat)} (j : Fin (w + 2)) {i : Nat}
+    (h : LocalDegen j (gD (w + 2) gs) (UD (w + 2) gs) (VD (w + 2) gs) i) :
+    degAtIdx (2 * (w + 2)) gs j i = true := by
+  have lit : ∀ (X : BF (2 * (w + 2))) (r : Fin 2) (b : Bool), X = (fun z => xor b (z (pos r j))) →
+      ∃ c, precomp (embAt w j) X = fun _ => c := by
+    rintro X r b rfl
+    exact ⟨xor b false, by funext z; simp [precomp, embAt]⟩
+  unfold degAtIdx
+  simp only [Bool.or_eq_true]
+  rcases h with ⟨r, b, hU | hV⟩ | ⟨l, -, hU | hV, hc⟩ | hm
+  · exact Or.inl (Or.inl (Or.inl (const_wire_table gs j _ (lit _ r b hU))))
+  · exact Or.inl (Or.inl (Or.inr (const_wire_table gs j _ (lit _ r b hV))))
+  · exact Or.inl (Or.inl (Or.inl (const_wire_table gs j _ (by unfold UD at hU; rw [hU]; exact hc))))
+  · exact Or.inl (Or.inl (Or.inr (const_wire_table gs j _ (by unfold VD at hV; rw [hV]; exact hc))))
+  · have := eq_wire_table gs j _ _ hm
+    unfold constOn at this
+    simp only [Bool.or_eq_true, beq_iff_eq] at this
+    rcases this with h0 | h1
+    · exact Or.inl (Or.inr (beq_iff_eq.mpr h0))
+    · exact Or.inr (beq_iff_eq.mpr h1)
 
 end SortVsCheck.CircTest
