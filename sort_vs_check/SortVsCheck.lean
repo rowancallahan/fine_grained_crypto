@@ -263,3 +263,6 @@ import SortVsCheck.AstraPrefix
 import SortVsCheck.AstraSmall
 import SortVsCheck.AstraCompact
 import SortVsCheck.AstraSharedFive
+import SortVsCheck.AstraCareFive
+import SortVsCheck.AstraCareSix
+import SortVsCheck.AstraTwentySixLoss
