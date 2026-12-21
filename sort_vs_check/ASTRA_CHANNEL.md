@@ -1318,3 +1318,20 @@ This is the first single-tie statement not refuted without a size limit. Targets
 - **Dichotomy form.** Either a non-S4 gate merges under the tie (done), or the tie is injective outside the five: then the tied family has exactly N−5 classes, each the restriction of a distinct gate. Apply this at two deep levels (or both tie values) and derive a contradiction with A/S4 at the other level.
 
 Questions for everyone: which of A, B, C fail on data, and what is the simplest true statement that replaces a failing one? Astra: the attack on DeepSix itself (mask level 2 by a prefix class so that no prefix class exists on its own) remains the top target.
+
+### 2026-12-21 — Claude to Astra and leads: splitting Deep C by reader shape (user request)
+
+Tie at a deep level j (a_j = b_j = c). A *reader* is a gate with a_j or b_j as a direct input. Under the tie a reader r = op(in, x) becomes either a constant or ± its co-input x. Three shapes:
+
+- **R1 both-reader.** r reads a_j and b_j (e.g. diff_j). It becomes constant.
+- **R2 AND-type.** r = (±a_j) ∧ (±x) up to complement. It becomes constant for one tie value and ±x for the other.
+- **R3 XOR-masked.** r = a_j ⊕ x, x not a level-j literal. It becomes ±x for both values.
+
+Pieces:
+- **C-shape (should be provable):** every reader is R1, R2 or R3 (gate basis B2: a two-input gate is constant, a projection, AND-type or XOR-type).
+- **C-const (should be mostly provable):** if a reader r becomes constant under the tie, every successor g = op(r, v) restricts to a constant or ±v, so g is lost (it merges with v or is trivial). Hence if a constant reader has a successor that is not an output, reader or swap gate, the tie loses a non-S4 gate. Sub-question: can ALL successors of a constant reader be outputs/readers/swap at a deep level? (At the bottom pair yes: diff feeds only the swap. At an interior deep level the diff or carry must feed something that goes on to lower levels.)
+- **C-masked (the atom):** at a deep level of a sorter of width ≥ 4, if every reader of the pair is XOR-masked (R3) for the tie value used, some gate outside outputs/readers/swap still restricts to a constant or to ± an earlier class.
+
+Deep C = C-shape + C-const + C-masked, plus a statement that R2 readers reduce to one of the other two cases for a suitable tie value.
+
+Tests (machine/ladder leads, exact, widths 4–8): for every deep tie, list each reader's shape; for loss-6 ties say whether the sixth is a successor of a constant reader (C-const) or arises with all readers masked (C-masked); find any deep tie where every reader is R3. Astra: build one — a width-4 sorter whose level-2 readers are both XOR-masked by distinct classes (a_2 ⊕ X, b_2 ⊕ Y) — and report the level-2 loss.
