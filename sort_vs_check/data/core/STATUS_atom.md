@@ -680,3 +680,25 @@ Full `lake build` → "Build completed successfully"; sorry warnings unchanged.
 - **(4) Same level.** Both pieces must hold at the same deep level, chosen per family.
 
 **Status of the reduction:** three-key separation follows from DeepA, CPieces, `PairFiveAt3` and `TwoKeyBase9`. `DeepSixSmall` is implied by DeepSix, which is implied by DeepA + CPieces. The `TwoKeyBase9` helper is still running.
+
+## Interior deep levels and the third-reader branch (2026-12-21, lead)
+
+`SortVsCheck/DeepInterior.lean` is root-imported, with no sorry or axiom. Both assembly theorems depend only on [propext, Classical.choice, Quot.sound].
+- `IDeep j`: 2 ≤ j ≤ m − 2. It exists for every m ≥ 4.
+- `IDeepA` (open): `DeepA` restricted to interior deep levels.
+- `IDeepC` (open): some interior deep level at which every tie losing ≥ 5 either **loses ≥ 6** (which covers a third lost reader) **or loses a non-S4-type gate**.
+- `deepSix_of_IA_IC : IDeepA → IDeepC → DeepSix` (proved).
+- `ConstReaderExistsAt j` (open): in the derivation, some reader of level j restricts to a constant under the tie.
+- `IConstPieces` (open): at some interior deep level, `ConstReaderExistsAt` and `CConstSuccAt` hold, in every derivation of S and of its dual.
+- `iDeepC_of_const : IConstPieces → IDeepC` and `deepSix_of_IA_const` (proved).
+
+**Wording, recorded in the file header:**
+- **(1) Interior deep** = `2 ≤ j.val ≤ w` at width w + 2.
+- **(2) The third-reader count** "2 outputs + swap + ≥ 3 readers ⇒ ≥ 6" is entered as the branch "loss ≥ 6". The named version needs the gates to be distinct lost indices (an output may itself be a reader). It is a sufficient condition for that branch, not a separate piece the assembly needs.
+- **(3) `ConstReaderExists` replaces `CMasked`**, since the data have no masked deep tie.
+
+**Which pieces can be proved from the sorter's function: none of the three open ones yet.**
+- `ConstReaderExists`: a reader restricts to a constant at value c only if it reads both bits, or it is AND-type with controlling value c. A reader set that is entirely XOR-masked is semantically possible (the masked-pair example earlier in this file). Excluding it needs circuit-level reasons: the data say it never happens at deep levels.
+- `CConstSucc`: a constant reader at an interior level should feed the comparison of the lower levels, so it should have a non-output, non-reader successor. Semantically, the lower outputs depend on diff_j through the comparison. But that dependence can route through a reader or a swap gate first. No proof yet.
+- **The third-reader count** is a counting fact once the six gates are known to be distinct lost indices. Distinctness of outputs from readers is the missing step.
+- **Proved in general:** every reader is lost, and every successor of a constant reader is lost (`reader_lost`, `lost_of_const_input`).
