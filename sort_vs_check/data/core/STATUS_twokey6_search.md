@@ -145,3 +145,30 @@ So, for the top pair:
 1. **Case B, i0 a both-reader.** Show that AND and OR are readers or successors of a constant gate. In both repo circuits they compute b⊕i0 and a⊕i0.
 2. **A-thin at width ≥ 3.** Either show that a 6th top-pair gate is forced, or, as the width-2 data suggests, move to another pair (bottom: 7 in all 9 A-thin circuits).
 3. **Forcing the two single readers in Lean.** Use a closure argument per variable: the functions not depending on b_top are closed under ops, so some gate reads b_top. This is the same pattern as `first_nonsym_reads`.
+
+### Reorganised as (I) / (II), after Astra's interior counterexample (2026-12-21)
+
+**Input from main.**
+- `AstraInterior.lean`: a 36-gate width-3 sorter whose middle pair has only **4** `LocalDegen` gates on either tie, while the exact class loss is 11.
+- Masking a pair's bits with parities of other levels hides the loss from any local count.
+- So a `LocalDegen` count at a *fixed* pair is refuted. My counts are still valid lower bounds on the loss, since `LocalDegen` ⇒ `Degen` ⇒ drop by `degenerate_drop`.
+
+**(I) Some reader of the tied pair is AND-type, or a both-reader, with a successor.** The count is readers plus successors of gates that became constant.
+- **Proved in Lean** (top pair; the lemmas are stated for any j except `first_nonsym_reads`, which is top-specific):
+  - every reader is local (`localDegen_of_reads`);
+  - every both-reader is constant, and its successors are local (`bothReader_const`, `localDegen_of_succ_both`);
+  - a successor is strictly later and never a both-reader (`Succ.lt`, `Succ.not_bothReader`);
+  - so the counts 3 / 4 / 5 hold in cases A / A1 / A-with-successors.
+- **Not yet in Lean:**
+  - (a) An AND-type *single* reader at its controlling value is constant, so its successors are local. This needs a `ctrl`-value lemma: the same proof as `bothReader_const` with one literal input and op(c, ·) constant.
+  - (b) Forcing enough readers and successors to reach 6. Each per-variable dependence argument (a closure like `first_nonsym_reads`) gives one reader per variable. Cone-minimality gives successors, but the Lean `Der` does not have it: it allows unused gates, which is the cone-reduction gap in RUBRIC update 13.
+- **(I) is not closed.** The width-2 A-thin data shows readers plus constant successors can be exactly 5 at the top pair. So (I) needs the pair choice, and its count has to be shown at a pair chosen from the circuit.
+
+**(II) Every single-bit reader of the pair is XOR-type, and there is no both-reader.** Under the tie each reader x ⊕ h becomes h|ρ ⊕ c, a merge rather than a constant, so there is no cascade.
+- **What is known**, in class-loss terms, by the hand Lemma 1 in STATUS_atom.md (not in Lean): N(S) − N(S|tie) ≥ |R| + 2 ≥ 4. Here R is the set of readers, and the +2 counts the two outputs at position j.
+- **Target for (II), stated as class loss, not `LocalDegen`.** For some pair j in case (II) and some c,
+  **N(S) − N(S|a_j = b_j = c) ≥ 6**,
+  i.e. at least **two classes beyond the readers and the two outputs** must vanish under the tie.
+  - Astra's circuit shows these can come from non-local merges: total loss 11 against 4 local gates.
+  - So the proof must count merged classes of the restricted family (`degenerate_drop` with `Degen`, or a direct N computation), not gates with collapsed inputs.
+- In prose this is the two-key lead's MaskedTopReader / "mask cancellation costs two": the masks h must be removed before the mask-free outputs at other positions, and the claim is that this forces two classes to merge.
