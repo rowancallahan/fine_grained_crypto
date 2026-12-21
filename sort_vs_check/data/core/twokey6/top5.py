@@ -11,7 +11,7 @@ def D(g, n, j, c):
 out = {}
 if sys.argv[1] == 'w2':
     n, o = lib.spec_sort(2, 2)
-    res, st = lib.synth(n, 9, o, count=10000, tlimit=600)
+    res, st = lib.synth(n, 9, o, count=int(sys.argv[2]) if len(sys.argv) > 2 else 25, tlimit=300)
     for g, f, _ in res: out[f] = (g, [max(D(g, n, j, c) for c in (0, 1)) for j in range(2)])
     print('w2 families', len(res), st)
 else:

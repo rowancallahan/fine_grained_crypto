@@ -122,4 +122,35 @@ def sort23 : List Gate :=
    (6,11,T,T,T), (12,13,F,T,F), (0,12,T,T,F), (1,12,T,T,F), (7,14,T,F,F), (2,17,T,T,F),
    (3,17,T,T,F), (8,14,T,F,F), (4,20,T,T,F), (5,20,T,T,F)]
 
+/-- Nine optimal 9-gate `SORT(2,2)` circuits whose top pair has `max_c D ≤ 5`
+(solver enumeration, `data/core/twokey6/top5.py w2 25`). -/
+def w2top5 : List (List Gate) :=
+  [[(2,3,T,T,F), (0,1,F,F,T), (0,1,T,T,T), (0,2,T,T,F), (1,4,F,F,T), (2,8,T,T,F), (4,7,T,F,F), (9,10,T,T,T), (4,11,T,T,F)],
+   [(2,3,T,T,F), (0,2,T,T,F), (4,5,T,F,F), (1,4,F,T,F), (2,7,T,T,F), (6,8,F,T,F), (4,9,T,T,F), (0,1,F,F,T), (0,1,T,T,T)],
+   [(2,3,T,T,F), (1,2,T,T,F), (0,4,F,T,F), (4,5,F,F,T), (2,6,T,T,F), (7,8,T,T,T), (4,9,T,T,F), (0,1,T,T,T), (0,1,F,F,T)],
+   [(2,3,T,T,F), (0,1,T,T,T), (0,2,T,T,F), (4,6,T,F,F), (1,4,F,F,T), (3,8,T,T,F), (7,9,F,T,F), (0,1,F,F,T), (4,10,T,T,F)],
+   [(1,3,T,T,F), (2,3,T,T,F), (4,5,F,T,F), (0,5,F,T,F), (2,7,T,T,F), (6,8,T,T,T), (0,1,F,F,T), (0,1,T,T,T), (5,9,T,T,F)],
+   [(2,3,T,T,F), (0,4,F,T,F), (3,5,T,T,F), (1,3,T,T,F), (4,7,T,F,F), (6,8,T,F,F), (4,9,T,T,F), (0,1,F,F,T), (0,1,T,T,T)],
+   [(2,3,T,T,F), (0,4,F,T,F), (1,4,F,F,T), (3,6,T,T,F), (3,5,T,T,F), (7,8,F,F,T), (4,9,T,T,F), (0,1,T,T,T), (0,1,F,F,T)],
+   [(2,3,T,T,F), (1,4,F,F,T), (0,3,T,T,F), (3,5,T,T,F), (4,6,F,F,T), (7,8,T,F,F), (0,1,F,F,T), (0,1,T,T,T), (4,9,T,T,F)],
+   [(0,3,T,T,F), (2,3,T,T,F), (1,5,F,T,F), (4,5,F,F,T), (3,6,T,T,F), (7,8,T,T,T), (0,1,F,F,T), (0,1,T,T,T), (5,9,T,T,F)]]
+
+/-! ### Kernel-checked tests -/
+
+theorem sort22_ok : sorts 2 sort22 = true := by decide +kernel
+theorem sort22_table : dTable 2 sort22 = [6, 5] := by decide +kernel
+theorem sort22_case : topCase 2 sort22 = [0, 1, 0, 1, 1, 2, 1, 6, 6] := by decide +kernel
+
+/-- The thin case at width 2: `a∧b`, `a∨b` both-readers without successors, the first
+non-symmetric gate a single reader, one XOR-type and one AND-type single reader;
+top `D = 5` (at `c = 0`) and `4` (at `c = 1`). -/
+theorem w2_thin_ok : sorts 2 (w2top5.getD 0 []) = true := by decide +kernel
+theorem w2_thin_case : topCase 2 (w2top5.getD 0 []) = [1, 1, 0, 0, 0, 1, 1, 5, 4] := by
+  decide +kernel
+
+/-- Width 3, the repository optimal circuit: case B (neither `a∧b` nor `a∨b` is a both-reader;
+the first non-symmetric gate `a∧¬b` is), top `D = 6`, middle `7`, bottom `6`. -/
+theorem sort23_table : dTable 3 sort23 = [6, 7, 6] := by decide +kernel
+theorem sort23_case : topCase 3 sort23 = [0, 0, 1, 0, 0, 2, 0, 6, 6] := by decide +kernel
+
 end SortVsCheck.DegCount
