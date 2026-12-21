@@ -5,7 +5,15 @@ public import SortVsCheck.TopBlock
 /-!
 # Top block trade-off: missing typed classes paid by frontier gates
 
-`TypedPlusUntyped` (OPEN): for some tie vector of the top block, in every derivation,
+**REFUTED:** `not_typedPlusUntyped` (BlockTradeoffRefute.lean), from `not_topBlockSplit`
+(TopBlockSplitRefute.lean: the 17-gate width-3 circuit `advC` has typed lost ≤ 8 and frontier ≤ 2
+at every tie vector) and the proved `topBlockSplit_of_tradeoff`. Old: frontier ≥ 2 + (10 − typed).
+Why it fails: the untyped lost classes are not all frontier gates (dead gates built only from dead
+gates, e.g. a0 ⊕ b0 from the two level-0 outputs, and lost non-dead gates without a dead input).
+New target: count all lost classes, `DeadFrontierRest` below (BlockTradeoffRefute.lean). Kept for
+reference; the path lemma and the both-reader charging below remain valid.
+
+`TypedPlusUntyped` (formerly OPEN): for some tie vector of the top block, in every derivation,
 `|frontier| ≥ 2 + (10 − |typed lost|)`: every typed class missing from the ten (by a coincidence:
 reader = reader across levels, output = reader, reader = swap) is paid by one extra frontier gate
 (a lost, untyped gate with a dead input). It implies `TopBlockSplit` (`topBlockSplit_of_tradeoff`).
@@ -26,7 +34,7 @@ namespace SortVsCheck
 open scoped Classical
 open Theta
 
-/-- **OPEN (TypedPlusUntyped).** -/
+/-- **REFUTED (TypedPlusUntyped)**, see module doc. -/
 def TypedPlusUntyped : Prop :=
   ∀ w : ℕ, ∀ S : Finset (BF (2 * (w + 3))), SL S → (∀ p, IsWire S (fun z => sort2 (w + 3) z p)) →
     ∃ c0 c1 : Bool, ∀ (k : ℕ) (g : ℕ → BF (2 * (w + 3))) (op : ℕ → Bool → Bool → Bool)

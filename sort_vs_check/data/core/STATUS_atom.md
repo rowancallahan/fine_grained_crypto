@@ -811,3 +811,14 @@ Files: `Tiny/Sort22d{,Data,Fin,Base9}.lean`; scratch mirrors `data/twokey22/{m9_
   - `bothReader_charge`: a both-reader that reaches a non-dead gate yields a lost, untyped frontier gate.
 - **Not proved:** that distinct coincidences are charged to *distinct* frontier gates. This is the injectivity of the charging map, and it is the next piece.
 - **Not started:** the ladder lead's split (level 1 hidden ⇒ the masks die under the block tie, `HiddenTopMaskColl`; not hidden ⇒ level 1 alone loses ≥ 6) would give a different route.
+
+## TypedPlusUntyped refuted; lost = dead + frontier + rest (2026-12-21, lead)
+
+`SortVsCheck/BlockTradeoffRefute.lean` is root-imported. Both main theorems depend only on [propext, Classical.choice, Quot.sound].
+- **`not_typedPlusUntyped`** (proved): it follows from `not_topBlockSplit` (the machine/adversary lead's `advC`, 17 gates at width 3, with typed lost ≤ 8 and frontier ≤ 2 at every tie vector) via the proved `topBlockSplit_of_tradeoff`. The Prop is marked REFUTED in BlockTradeoff.lean (old/new/why). The path lemma and the both-reader charging stay valid.
+- **`dead_lost`:** every dead gate is lost.
+- **`lost_split`:** |lost| = |dead| + |frontier| + |rest|. Here *rest* = lost, not dead, with no dead gate input; this covers non-local merges and the width-3 lost gates without a dead input. The three sets are disjoint.
+- **`DeadFrontierRest`** (open): for some tie vector, |dead| + |frontier| + |rest| ≥ 12 in every derivation.
+  - `topBlock2_iff_dfr` proves this is **equivalent** to `TopBlock2`. It is the coordinator's suggested restatement, but as a bookkeeping identity it is not weaker.
+  - Progress needs separate lower bounds on the three terms. Data: the total is ≥ 13 everywhere, the frontier can be 0, and typed + frontier can be 10.
+  - The natural next piece is a lower bound on |dead|. The dead classes include the 4 block outputs, both-readers, swaps, and anything computed only from dead gates (e.g. a0 ⊕ b0 from the two level-0 outputs). These are all functions of the block bits alone, up to the constant tie.
