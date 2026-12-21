@@ -13,7 +13,7 @@ an output of another level, and such outputs are live — the first live gate on
 leak; so `LeakyDeep` is weaker than the channel's `NoIsolatedDeep`.)
 
 PROVED:
-* `sort2_embIns_same`: both level-`j` outputs are constant `c` on the tie cube.
+* `sort2_embIns_at`: both level-`j` outputs are constant `c` on the tie cube.
 * `untyped_lost_of_leak` (path lemma P3, one edge): the live end of a leak is lost and untyped
   (not a level-`j` output, not a swap, not a reader of level `j`).
 * `carrier_of_leakyDeep : LeakyDeep → Carrier`, hence `deepSix_of_typedFive_leakyDeep`.
@@ -33,7 +33,7 @@ open scoped Classical
 open Theta
 
 /-- Both level-`j` sorter outputs equal `c` on the tie cube. -/
-theorem sort2_embIns_same (m : ℕ) (c : Bool) (j : Fin (m + 1)) (z : Fin (2 * m) → Bool) (i : Fin 2) :
+theorem sort2_embIns_at (m : ℕ) (c : Bool) (j : Fin (m + 1)) (z : Fin (2 * m) → Bool) (i : Fin 2) :
     sort2 (m + 1) (embIns m c j z) (pos i j) = c := by
   rcases le_or_gt (val (key (embIns m c j z) 0)) (val (key (embIns m c j z) 1)) with h | h
   · rw [sort2_of_le h, embIns_same]
@@ -83,8 +83,8 @@ theorem untyped_lost_of_leak {w k : ℕ} {S : Finset (BF (2 * (w + 2)))} {g : �
     intro hty
     apply hlive
     rcases hty with ⟨q, hq⟩ | ⟨q, q', hq⟩ | ⟨q', hr⟩
-    · exact deadAt_of_norm_eq hz hq ⟨false, funext fun z => by simp [precomp, sort2_embIns_same]⟩
-    · exact deadAt_of_norm_eq hz hq ⟨false, funext fun z => by simp [precomp, sort2_embIns_same]⟩
+    · exact deadAt_of_norm_eq hz hq ⟨false, funext fun z => by simp [precomp, sort2_embIns_at]⟩
+    · exact deadAt_of_norm_eq hz hq ⟨false, funext fun z => by simp [precomp, sort2_embIns_at]⟩
     · -- reader: one input is `±` a level-`j` literal, the other the dead gate `g i`
       have hlit : ∀ f : BF (2 * (w + 2)), (f = (fun z => z (pos q' j)) ∨ f = (fun z => !z (pos q' j))) →
           (∃ b, precomp (embIns (w + 1) false j) f = fun _ => b) ∧ Triv f := by
