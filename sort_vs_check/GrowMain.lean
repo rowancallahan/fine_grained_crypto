@@ -278,6 +278,18 @@ def blockLosses (n w a : Nat) (gs : Circ) : List (Nat × Nat × Nat) :=
 def blockMask (n a j code : Nat) : Nat :=
   (List.range a).foldl (fun M l => M &&& tieMask n (j + l) ((code >>> l) % 2 == 1)) (full n)
 
+/-- MidSeqMax / TopFiveAny data: (top losses, level-1 losses, K = min level-1 loss,
+max over c0 of block loss with c1 = a minimising value (max over minimisers)) -/
+def midData (n w : Nat) (gs : Circ) : (Nat × Nat) × (Nat × Nat) × Nat × Nat :=
+  let t0 := exactLoss n gs 0 false; let t1 := exactLoss n gs 0 true
+  let l0 := exactLoss n gs 1 false; let l1 := exactLoss n gs 1 true
+  let K := min l0 l1
+  let full' := classesOn n gs (full n)
+  let blk := fun (c0 c1 : Bool) => full' - classesOn n gs (tieMask n 0 c0 &&& tieMask n 1 c1)
+  let cs := (if l0 == K then [false] else []) ++ (if l1 == K then [true] else [])
+  let B := cs.foldl (fun m c1 => max m (max (blk false c1) (blk true c1))) 0
+  ((t0, t1), (l0, l1), K, B)
+
 /-- annealing with care-set replacements; cost = 10·max + sum + lam·r; prints best max loss per r -/
 def anneal (n w rmax iters seed0 lam : Nat) (gs0 : Circ) : IO Unit := do
   let mut gs := gs0
@@ -318,10 +330,21 @@ def anneal (n w rmax iters seed0 lam : Nat) (gs0 : Circ) : IO Unit := do
           else cos := (key F F T[if ia then b else a]!) :: cos
       if cos.length != cos.eraseDups.length then bad := bad + 1
     return bad
-  let mval := fun (g : Circ) => if deep > 0 then ((losses n w g).drop 4).foldl max 0
+  let obj := (← IO.getEnv "OBJ").getD ""
+  let objCost := fun (g : Circ) =>
+    let ((t0, t1), _, K, B) := midData n w g
+    if obj == "top" then 10 * max t0 t1 + t0 + t1
+    else if obj == "mid6" then 20 * (if K ≥ 6 then K - 6 else 6 - K) + B
+    else 20 * (if K ≥ 5 then K - 5 else 5 - K) + B
+  let objVal := fun (g : Circ) =>
+    let ((t0, t1), _, K, B) := midData n w g
+    if obj == "top" then max t0 t1 else if obj == "mid6" then (if K == 6 then B else 1000)
+    else (if K == 5 then B else 1000)
+  let mval := fun (g : Circ) => if obj != "" then objVal g else if deep > 0 then ((losses n w g).drop 4).foldl max 0
     else if blk == 0 then ((losses n w g).drop 2).foldl max 0
     else (blockLosses n w blk g).foldl (fun m x => max m x.2.2) 0
   let cost := fun (g : Circ) =>
+    if obj != "" then objCost g + lam * g.length else
     if deep > 0 then let d := (losses n w g).drop 4
       10 * d.foldl max 0 + d.sum + lam * g.length + (if deep == 2 then 30 * maskPen g else 0)
     else if blk == 0 then let l := losses n w g; let nt := l.drop 2
@@ -457,6 +480,20 @@ def repair (n w rmax steps seed0 : Nat) (gs0 : Circ) : IO Unit := do
     (← IO.getStdout).flush
 
 public def main (args : List String) : IO Unit := do
+  if args[0]! == "mid" then
+    -- mid N W FILE...: top losses, level-1 losses, K, max_c0 block loss at the better c1
+    let n := args[1]!.toNat!; let w := args[2]!.toNat!
+    for path in args.drop 3 do
+      let js ← IO.ofExcept (Json.parse (← IO.FS.readFile path))
+      let cs ← IO.ofExcept (js.getObjValAs? (Array (Array (Array Nat))) "circuits")
+      for c in cs do
+        let gs : Circ := c.toList.map fun g => (g[0]!, g[1]!, g[2]!)
+        if w == 2 then
+          IO.println s!"mid {path} r={gs.length} top=({exactLoss n gs 0 false},{exactLoss n gs 0 true})"
+        else
+          let ((t0, t1), (l0, l1), K, B) := midData n w gs
+          IO.println s!"mid {path} r={gs.length} top=({t0},{t1}) lvl1=({l0},{l1}) K={K} blockMax={B} residualTop={B - K}"
+    return
   if args[0]! == "iso" then
     -- iso N W FILE...: isolation per level/value, with loss
     let n := args[1]!.toNat!; let w := args[2]!.toNat!

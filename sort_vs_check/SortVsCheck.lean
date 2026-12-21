@@ -268,6 +268,8 @@ public import SortVsCheck.AstraFiveRefute
 public import SortVsCheck.CareFive22
 public import SortVsCheck.NonTopFive18
 public import SortVsCheck.DeepSixRefute
+public import SortVsCheck.CircTestLossC
+public import SortVsCheck.TopFiveRefute
 import SortVsCheck.AstraFive
 public import SortVsCheck.PairRuleProp
 public import SortVsCheck.TwoKeySeed14
@@ -298,3 +300,5 @@ public import SortVsCheck.BlockSeq2
 public import SortVsCheck.MidFive
 public import SortVsCheck.BlockSeq3
 public import SortVsCheck.TopBlock3Seq
+public import SortVsCheck.BlockSplitGen
+import SortVsCheck.AstraFourFive

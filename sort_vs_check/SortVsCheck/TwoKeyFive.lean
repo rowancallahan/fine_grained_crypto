@@ -292,7 +292,9 @@ theorem step5_of_unmasked {w : ℕ} {S : Finset (BF (2 * (w + 2)))} (hS : SL S)
 
 /-! ### The open case -/
 
-/-- **OPEN (thin top, masked).** For every family `S` of `w + 2`-bit two-key sorter outputs,
+/-- **REFUTED:** `SortVsCheck.CircTest.not_twoKeyThinMaskedOpen` (TopFiveRefute.lean), from a 21-gate width-3 sorter whose top tie loses exactly 4 at both values. Kept for reference; do not use.
+
+**OPEN (thin top, masked).** For every family `S` of `w + 2`-bit two-key sorter outputs,
 every first-non-symmetric gate `g` (it reads `t ∈ {x, y}`, `t'` is the other top variable, and
 `g` collapses under `t := c` for both `c`, as `first_bad` provides), if `KSet S x y g` has exactly
 three classes and `S` restricted by `t := false` is masked at `t'` with constant `false`, then

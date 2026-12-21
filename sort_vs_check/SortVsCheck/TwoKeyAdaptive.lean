@@ -116,7 +116,9 @@ theorem step5_of_contr5c (c : Bool) {w : ℕ} {S : Finset (BF (2 * (w + 2)))}
 
 /-! ### The adaptive open proposition -/
 
-/-- **OPEN (adaptive AM-0 core).** As `TwoKeyAM0Open`, but the fifth kill may happen at either
+/-- **REFUTED:** `SortVsCheck.CircTest.not_twoKeyAM0OpenAdaptive` (TopFiveRefute.lean), from a 21-gate width-3 sorter whose top tie loses exactly 4 at both values. Kept for reference; do not use.
+
+**OPEN (adaptive AM-0 core).** As `TwoKeyAM0Open`, but the fifth kill may happen at either
 constant: if no constant has five contraction classes (`|TopKillsCc c| ≤ 4` for both `c`), then
 some `c` loses five classes under the peel `embc c`. -/
 def TwoKeyAM0OpenAdaptive : Prop :=
