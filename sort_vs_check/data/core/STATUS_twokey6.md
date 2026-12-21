@@ -1092,3 +1092,19 @@ So 2 outputs + 2 readers + 1 constant successor; the masked reader replaces the 
 
 ## MidSeq 7 / MidSeqMax 7 attack (width 4)
 `OBJ=mid7` (level-1 best loss exactly 7, minimise the max over c0 of block loss), from the 25-gate deep-5 circuit, ~10 min: best block loss 13, residual top loss 6. A counterexample needs a block < 12, i.e. residual ≤ 4. **Unbroken.** No width-4 circuit with a topFour3-like residual has been built yet.
+
+## Size minimisation under hiding constraints — STOPPED (partial, unfinished)
+Stopped at the user's request; no search is running. Method: `KLEVELS=c0,c1,… lake exe grow shrink N W 99 3000 7 FILE 0` (care-set shrink, per-level max-loss caps). Logs: grow/size/.
+
+| width | constraint | smallest r found | status |
+|---|---|---|---|
+| 3 | top ≤ 4 | 20 (from topFour3, 21) | finished |
+| 3 | top ≤ 5 | 19 | finished |
+| 3 | top ≤ 5 and level 1 ≤ 5 | 22 (careFive22, no gain) | finished |
+| 4 | none | 24 (known optimum) | unfinished |
+| 4 | top ≤ 4 | 30 (from blockTen4, 36) | unfinished |
+| 4 | top ≤ 5, level 1 ≤ 6 | 28 | unfinished |
+
+Not run or not finished: width 4 with top ≤ 5; width 5 (from hid5); pure size at width 3.
+
+None is near N ≤ 6·width − 5 (< 14 at width 3, < 20 at width 4).
