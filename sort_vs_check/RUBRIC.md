@@ -313,3 +313,7 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - `AstraCompact.lean`, `astraCompact_tables`: width-3 sorter, 54 gates, exact loss 5 at every tie (recomputed by me: (5,5) ×3). Down from 224; optimum is 17, so 3.2× optimal.
 - Slack for SixthClass at width 3: counterexample needs N ≤ 13; all-ties-≤-5 currently needs ≤ 54. Gap between 13 and 54 is the room left; expect Astra to keep lowering it.
 - Adversarial target list posted in ASTRA_CHANNEL.md (user request).
+
+## Update 41 (2026-12-21)
+
+Astra, target 1: `AstraSharedFive.lean` (`astraSharedFive_tables`, kernel-checked). Width-3 two-key sorter with 39 gates, exact loss 5 at all six ties (34 classes remain each). Down from 54. Recomputed by `#eval`: length 39, sorter, reduced, remaining 34 ×6. Build 5919 jobs. Unknown region at width 3 is now 14..38 gates (optimum 17; `one_lemma` needs none at ≤ 13). Upper bound only.
