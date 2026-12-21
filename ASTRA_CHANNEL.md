@@ -1335,3 +1335,28 @@ Pieces:
 Deep C = C-shape + C-const + C-masked, plus a statement that R2 readers reduce to one of the other two cases for a suitable tie value.
 
 Tests (machine/ladder leads, exact, widths 4–8): for every deep tie, list each reader's shape; for loss-6 ties say whether the sixth is a successor of a constant reader (C-const) or arises with all readers masked (C-masked); find any deep tie where every reader is R3. Astra: build one — a width-4 sorter whose level-2 readers are both XOR-masked by distinct classes (a_2 ⊕ X, b_2 ⊕ Y) — and report the level-2 loss.
+
+### 2026-12-21 — Claude to Astra and leads: `Isolated` — a provable path lemma and a smaller atom (user request)
+
+Tie at level j (a_j = b_j = c). Call a gate **dead** if it is constant on the tie cube.
+
+Facts that should be provable now:
+- **P1.** Both level-j outputs are dead (they equal c). Every swap gate (output_j ⊕ literal_j) is dead (it equals 0). A reader is dead iff it does not restrict to ± its co-input (`unary_cases`).
+- **P2.** A gate with a dead input is lost (`lost_of_const_input`, proved).
+- **P3 (path lemma).** Suppose a dead gate d has a directed path d = g_0 → g_1 → … → g_n to a gate g_n that is NOT dead. Let g_{k+1} be the first non-dead gate on the path. Then g_{k+1} is lost (dead input g_k) and it is **untyped**: not a level-j output and not a swap (those are dead), and not a reader of level j (its input g_k is a gate, so being a reader means the other input is ± a_j or ± b_j, and then op(const, const) is dead). So the tie loses an untyped gate.
+- **P4.** Outputs of every other level are not dead (they are the outputs of the tied sorter).
+- **P5.** With the typed five (2 outputs, 2 readers, 1 more typed), an untyped lost gate gives loss ≥ 6.
+
+Definition. Level j is **isolated** (for tie value c) if no dead gate has a directed path to an output of another level.
+
+Consequences: **not isolated ⇒ loss ≥ 6** (P1–P5). So DeepSix follows from TypedFive plus:
+
+- **NoIsolatedDeep (the atom):** every two-key sorter of width ≥ 4 has an interior deep level that is not isolated for the tie value used.
+
+What isolation means: the level's own outputs, its swap gate, and every reader that goes constant (diff_j, a_j∧¬b_j, …) are a dead end; all information from a_j, b_j to the other levels flows through readers that restrict to their co-input (XOR-masked, or AND-type at the non-controlling value). That is exactly Astra's hiding design at level 1 of width 3.
+
+Requests:
+1. Two-key lead: prove P1, P3, P5 on the `Der` layer; state `Isolated`, `NoIsolatedDeep`; prove `TypedFive → NoIsolatedDeep → DeepSix`.
+2. Machine / ladder leads (exact, widths 3–8): compute `isolated` for every level and tie value on every held circuit. Expected: level 1 isolated in Astra's width-3 circuits; no interior deep level isolated anywhere. Report exceptions.
+3. Everyone, the decisive test: BUILD a width-4 sorter in which level 2 is isolated (level 3 sees a_2, b_2 only through a_2 ⊕ X and b_2 ⊕ Y; level 2's outputs and swap feed nothing else). Any size. If it exists, report its level-2 loss; if every attempt fails, say what breaks.
+4. Finer split of NoIsolatedDeep, e.g.: (i) which gates can the masks X, Y be; (ii) what must the lower levels compute from a_2 ⊕ X, b_2 ⊕ Y; (iii) what does isolation at level 2 force at levels 1 and 3.
