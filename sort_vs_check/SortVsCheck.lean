@@ -255,3 +255,4 @@ public import SortVsCheck.AstraRefuteCor
 import SortVsCheck.AstraFive
 public import SortVsCheck.PairRuleProp
 public import SortVsCheck.TwoKeySeed14
+import SortVsCheck.PairRule
