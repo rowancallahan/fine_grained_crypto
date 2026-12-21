@@ -148,15 +148,15 @@ No circuit under 7m − 4 was found, and none under 6m − 2.
 - All twokey6 sets: w3_17 / 18 / 19, s23plus*, w2_pool.
 - All repo2 circuits (lsb, msb, machine, newupper, w ≤ 8).
 - New long-key two-key circuits in `circuits/long/long_{3..8}.json`: machine 7m − 4, `lsb_xorswap` 7m − 2, `lsb_muxswap` 8m − 2, `msb_xorswap` 8m − 4, and the m = 8 resynthesis output. These are converted from `data/longkeys` to the interleaved layout; machine_4 is byte-identical to repo2's.
-- Width ≥ 3: 4413 small-set circuits plus 37 repo/long circuits, m = 3..8.
+- Width ≥ 3: 4413 small-set circuits plus 39 repo/long circuits, m = 3..8.
 - Run time: 4 s for the small sets, 7 min for the long sets (m = 8 means 2^16-row tables).
 
 **Circuits scoring below 6 per rule** (width ≥ 3; "—" = none):
 
-| rule | w3_17 (1915) | w3_18 (1066) | w3_19 (715) | s23plus (717) | long + repo2, m = 3..8 (37) | width 2 (pool 73 + repo 3) |
+| rule | w3_17 (1915) | w3_18 (1066) | w3_19 (715) | s23plus (717) | long + repo2, m = 3..8 (39) | width 2 (pool 73 + repo 3) |
 |---|---|---|---|---|---|---|
 | top (j = 0) | — | 3 | 1 | 1 | — | 15 |
-| bottom | 874 | 325 | 142 | 164 | 5 (msb, bottom 5) | 12 |
+| bottom | 874 | 325 | 142 | 164 | 4 (msb w = 3..6, bottom 5) | 12 |
 | **second (j = 1)** | **—** | **—** | **—** | **—** | **—** | 12 (= bottom at w = 2) |
 | second lowest (j = w − 2) | — | — | — | — | — | 15 |
 | max direct readers | — | — | — | 2 | — | 14 |
