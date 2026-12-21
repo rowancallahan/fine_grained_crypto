@@ -34,8 +34,8 @@ public def main (args : List String) : IO Unit := do
         if cnt == 0 then
           let g := gs[k]!
           unc := s!"role {role}, tt {g.2.2}, inputs [{desc n w gs roles g.1}] [{desc n w gs roles g.2.1}]" :: unc
-      if maxDeg n w gs == 6 then
-        IO.println s!"circuit with maxDeg 6 ({gs.length} gates): {gs}"
+      if maxDeg n w gs == 6 || cs.size ≤ 3 then
+        IO.println s!"circuit ({gs.length} gates, maxDeg {maxDeg n w gs}): {gs}"
         let T := evalC n gs
         for l in List.range w do
           let cb := bestC n gs l
