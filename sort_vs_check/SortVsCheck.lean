@@ -234,3 +234,5 @@ public import SortVsCheck.TwoKeyDegenerate
 public import SortVsCheck.TwoKeyPairDegenerate
 public import SortVsCheck.TwoKeyReaderCount
 public import SortVsCheck.TwoKeyTopThree
+public import SortVsCheck.TwoKeyCases
+public import SortVsCheck.Tiny.DegCount
