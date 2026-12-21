@@ -265,3 +265,9 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - **Old** `one_lemma : TwoKeyPairSixFrom1` (some pair tie loses ≥ 6 classes, width ≥ 3). **New** `one_lemma (m) (hm : 3 ≤ m) : SortFamBound 2 m (6*m − 4)` (TheLemma.lean:30). **Why**: old statement refuted; it was only used to derive the new one, which is weaker and cannot be refuted by large circuits. Equivalent: `NoMinCex`.
 - `twoKey_six_minus_four`, `piece_seed14`, `strictSeparation_three_all` rederived; axioms of the last: standard + sorryAx. Build 5899 jobs, sorry lines: Statements 48/58/71, Open 17, TheLemma 30.
 - No per-tie statement survives without a size bound. Tie arguments are valid only inside `MinCex` (N ≤ 6m−5).
+
+### Update 32 — post-switch
+- Refuted Props marked (table level): TwoKeyPairSixFrom1, TwoKeyTopSixFrom1, TwoKeyPairTieSixDegenerate, TwoKeySixResidualOpen. Not marked: `TwoKeyTopSix` (widths ≥ 4; no refutation known).
+- Width-3 counterexample would have N ≤ 13; all six residuals are width-2 families with 8 ≤ N ≤ 11, the two top ones ≤ 9. With `Width2Nine` (N ≥ 9 at width 2; search-supported, not kernel-checked) both top residuals are optimal with top loss exactly 4.
+- Structured route for width 3 (plan only): classes determined by top-pair cofactors drawn from two optimal width-2 families; needs `Width2Nine` and a classification of optimal width-2 families in Lean. This is structured enumeration — near the brute force the user ruled out; flag before starting.
+- No lemma "all ties lose ≤ 5 ⇒ N large" found; expected shape is a trade-off with N on both sides; no counting invariant yet.
