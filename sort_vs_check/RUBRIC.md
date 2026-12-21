@@ -253,3 +253,9 @@ Also merged: `Seed14` conditional pieces (13/14 at width 3) from the two-key lea
 - Machine lead: `degAtIdx_of_local` (LocalDegen gates are counted by the table test) — bridge (c) one direction.
 - First possible counterexample: width 3 with N ≤ 13 (`SortFamBound 2 3 14`), a finite statement; best known circuit 17.
 - Position: every "per-tie" decomposition except the unrestricted pair-choice one is refuted, and that one is at risk. The robust open statement is the plain two-key bound 6m−4 (proved so far: 4m by step4; base 8 at m = 2). The tie analysis survives only as a tool inside a size-bounded (minimal counterexample) argument.
+
+### Update 30 — formal refutation of the local forms
+- `AstraRefute.lean`: `not_twoKeyPairTieCount` (axioms standard, printed by me), via the gate-list ↔ `Theta.Der` bridge (`CircTestDer.lean`). `AstraRefuteCor.lean`: `not_degSix`, `not_sumSix`, `not_interiorSix`. These are now theorems, not hand transfers.
+- Exact loss near the optimum (width 3 and 4, r − r_opt ≤ 3): every held circuit has a tie losing ≥ 7. Per-pair minima: top 6, interior 7, bottom 5.
+- Class-level SAT adversary at width 3 (every tie ≤ 6): no answer in 3600 s.
+- Merge conflicts (comments, root imports) resolved by hand; build 5897 jobs.
