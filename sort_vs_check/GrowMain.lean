@@ -183,12 +183,29 @@ def op2For (F h x f : Nat) : Option Nat :=
     if [0, 3, 5, 10, 12, 15].contains tt then none else some tt
   | _, _ => none
 
+/-- evaluate with gate `i` complemented -/
+def evalFlip (n : Nat) (gs : Circ) (i : Nat) : Array Nat :=
+  let F := full n
+  (gs.zipIdx).foldl (fun acc (g, k) =>
+    let v := gateTable n g.2.2 acc[g.1]! acc[g.2.1]!
+    acc.push (if k == i then F ^^^ v else v)) ((List.range n).toArray.map (inputTable n))
+
+/-- rows where flipping gate `i` changes some sorter output (outputs = first realising gates) -/
+def careOf (n w : Nat) (gs : Circ) (i : Nat) : Nat :=
+  let T := evalC n gs
+  let T' := evalFlip n gs i
+  let F := full n
+  let outs := (List.range w).flatMap fun l => [0, 1].map fun k => key F F (sortOut n w k l)
+  let idx := outs.filterMap fun o => (List.range gs.length).find? fun j => key F F T[n + j]! == o
+  idx.foldl (fun c j => c ||| (T[n + j]! ^^^ T'[n + j]!)) 0
+
 /-- Column replacements of gate `i`: 1-gate `op(u,v)` or 2-gate `op2(op1(u,v), x)` over non-descendants. -/
 def colReplace (n w : Nat) (gs : Circ) (i : Nat) (two : Bool) : Array Circ := Id.run do
   let T := evalC n gs
   let F := full n
   let v := n + i
   let f := T[v]!
+  let care := careOf n w gs i
   let d := descOf n gs v
   let C := (List.range (n + gs.length)).filter fun u => !d[u]!
   let base := gs.toArray
@@ -198,7 +215,7 @@ def colReplace (n w : Nat) (gs : Circ) (i : Nat) (two : Bool) : Array Circ := Id
       if u' ≤ u then continue
       for op in ops do
         let h := gateTable n op T[u]! T[u']!
-        if h == f then
+        if (h ^^^ f) &&& care == 0 then
           if (u, u', op) != gs[i]! then
             match relabel n (base.set! i (u, u', op)) with
             | some g => out := out.push (prune n w g)
@@ -206,13 +223,15 @@ def colReplace (n w : Nat) (gs : Circ) (i : Nat) (two : Bool) : Array Circ := Id
         else if two then
           for x in C do
             if x == u || x == u' then continue
-            match op2For F h T[x]! f with
-            | some op2 =>
+            match halfAs (care &&& (F ^^^ h)) f T[x]!, halfAs (care &&& h) f T[x]! with
+            | some (a0, a1), some (b0, b1) =>
+              let op2 := a0 + 2 * a1 + 4 * b0 + 8 * b1
+              if ![0, 3, 5, 10, 12, 15].contains op2 then
                 let hid := n + base.size
                 match relabel n ((base.set! i (hid, x, op2)).push (u, u', op)) with
                 | some g => out := out.push (prune n w g)
                 | none => pure ()
-            | none => pure ()
+            | _, _ => pure ()
   return out
 
 /-- shrink search: keep max tie loss ≤ K, allow r ≤ current + 1, minimise r -/
