@@ -331,3 +331,7 @@ Astra: `AstraTwentySixLoss.lean` — width 3, 20 gates, losses top 6, middle 5, 
 ## Update 44 (2026-12-21)
 
 Astra: `AstraFourMask.lean` — width 4, 28 gates (= 8m−4; optimum 24 = 7m−4), exact losses 6,5,6,6 at both tie values (kernel-checked; `#eval` recomputed length, sorter, reduced and the first three pairs). Build 5927 jobs. `data/astra/masked_chain.py` (Astra's script, not run by me) reports the same design at widths 3–8: 8m−4 gates, max loss 6; widths 5–8 are computation only. So "some tie loses ≥ 7" fails at one extra gate per key bit, at every width tested. All-ties ≤ 5 at width 4: open.
+
+## Update 45 (2026-12-21)
+
+Machine lead: `CareFive22.lean` — width 3, 22 gates, exact loss 5 at all six ties (kernel-checked; recomputed by `#eval`: 22, sorter, reduced, 17 remaining ×6). Found by care-set shrink from `astraCareFive`. Build 5929 jobs. All-ties ≤ 5 window at width 3: 14..21 (optimum 17).
