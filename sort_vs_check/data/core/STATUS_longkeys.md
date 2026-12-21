@@ -655,3 +655,85 @@ Each claim below has its status and data. The Lean file is `SortVsCheck/DeepLeak
 - **Hidden:** `HiddenTopMaskColl` supplies extra lost masks under the block tie.
 
 The counting that would combine these is not done.
+
+## TopBlock3 split, a general-block frontier lemma, and the reduction to one level (2026-12-21)
+
+### Lean: `SortVsCheck/BlockSplitGen.lean` (root-imported)
+
+Names are chosen not to clash with `TopBlock.lean`. All proofs below have no sorry and no axiom.
+
+**Definitions, for any atom substitution e** (a block tie of any size):
+- `EDead e f` (:37): f restricts to a constant.
+- `deadTyped e k g U V` (:40): lost gates that are dead or read a dead trivial input. This contains:
+  - every block output and every block swap (they are dead);
+  - every block reader (it reads a dead literal);
+  - every internal dead gate.
+- `frontierE e k g U V` (:46): live gates with a dead gate input.
+
+**General lemmas (PROVED; blocks of 2 and 3 share them).**
+- `frontierE_lost` (:51), the general frontier lemma: a frontier gate is lost and is not in `deadTyped`.
+  - It generalises `blk_frontier_lost_untyped` (TopBlock.lean) from `blk` to any substitution and from `BlkTyped` to `deadTyped`.
+- `loss_of_split` (:79): `N (S.image (precomp e)) + |deadTyped| + |frontierE| ≤ N S`.
+
+**Split statements.**
+- `blk3_atom` (:96).
+- `TopBlock3SplitD` (:101, OPEN): some tie vector of the top 3 levels has |deadTyped| + |frontierE| ≥ 18, in every derivation.
+- `TopBlock2SplitD` (:108, OPEN): the same with `blk` and 12.
+- PROVED `topBlock3_of_splitD` (:114) and `topBlock2_of_splitD` (:121).
+
+**Fixed splits.**
+- `Typed15Front3` (:129): deadTyped ≥ 15 ∧ frontier ≥ 3.
+- `Typed10Front2` (:140): deadTyped ≥ 10 ∧ frontier ≥ 2.
+- Both are OPEN, and **false on held circuits** (below).
+- PROVED that each implies its `SplitD` form: `splitD3_of_typed15Front3` (:135), `splitD2_of_typed10Front2` (:146).
+
+**Reduction (question 4).**
+- `embIns_true_negIn` (:152) and `N_tie_true` (:161): the tie at value 1 has the same class count as the value-0 tie of the dual family. This bridges the dual-family convention of `TwoKeyTopSix` and `MinCex` to `embIns true`.
+- **`topBlock3_of_topSix : TwoKeyTopSix → TopBlock2 → TopBlock3`** (:174): tie the top level, which loses ≥ 6 by `TwoKeyTopSix` at width ≥ 4, then apply the top block of 2 to the residual.
+- **`strictSeparation_three_of_topSix_block22 : TwoKeyTopSix → BlockSix2At2 → ∀ W ≥ 1, StrictSeparation 3 W`** (:216), via `topSix_step` (:193) and `sixMinusFour_of_topSix_block22` (:207).
+  - `BlockSix2At2` (DeepSix.lean:81) is the finite width-4 statement, and `base4_of_blockSix2At2` gives s(4) ≥ 20.
+
+**Axioms and build.**
+- `#print axioms` for `frontierE_lost`, `loss_of_split`, `topBlock3_of_splitD`, `topBlock2_of_splitD`, `topBlock3_of_topSix` and `strictSeparation_three_of_topSix_block22`: `[propext, Classical.choice, Quot.sound]`.
+- Build: `lake build` → "Build completed successfully (5969 jobs)".
+
+### Data: EXACT (`lake exe topsplit [-dead] FILE…`, all 2^(2w) rows)
+
+**Inputs.** 5436 circuits with w ≥ 3; 489 of them have w ≥ 4.
+
+**Method.** For each circuit, take the best top tie vector (the one maximising typed + frontier). Two versions of the typed column:
+- without `-dead`: lost and `BlkTyped` (block output, swap or reader);
+- with `-dead`: lost and (typed or dead), a subset of `deadTyped`, so its counts are lower bounds.
+
+Outputs: `data/longkeys/topsplit.out`, `topsplit_dead.out`, `topsplit_dead_w4.out`.
+
+| a | widths | typed only (two-key lead's `TopBlockSplit`): min typed + frontier | with dead gates (`SplitD`): min sum | target |
+|---|---|---|---|---|
+| 2 | w = 3 | 10 (w3_17#73) | 11 | 12 (BlockSix 2 is not needed at w = 3) |
+| 2 | w = 4, 5, 6 | **11** (newupper_4/5/6, 40 w4_grow circuits) | **13** | 12 |
+| 2 | w = 7, 8 | 12 | 13 | 12 |
+| 3 | w = 4 | 16 (long_4#3) | **20** | 18 |
+| 3 | w = 5..8 | **17** (newupper_5, long_5#2, …) | **20** | 18 |
+
+- **`TopBlockSplit` (TopBlock.lean, typed + frontier ≥ 12) is FALSE on held circuits** at w = 4, 5, 6, which are needed widths.
+  - Example: newupper_4 at the best vector loses 13 = 9 typed + 2 frontier + 2 others.
+  - The 2 others are **internal dead gates**: e.g. g16 = ¬g15 ∧ d1, with d1 dead. They are lost as trivial, but they are neither typed nor frontier.
+  - With dead gates counted, the split holds everywhere it is needed: min 13 for a = 2 at w ≥ 4, and min 20 for a = 3 at w ≥ 4.
+- **No fixed split holds.** At the best vector, (deadTyped, frontier) trades off:
+  - a = 2, w ≥ 4: (9,4) ×139, (10,3), (11,2), …, so 10 + 2 fails. The minima are 9 and 2, attained by long_4#0 and long_4#1.
+  - a = 3: (14,6) ×79, (15,5), (16,4), (17,3), (20,2), so 15 + 3 fails, and 14 + 4 fails too: (17,3), (20,2). The minima are 14 and 2, attained by long_4#0 and long_4#3.
+  - Only the sum is robust, so the atoms are `TopBlock2SplitD` and `TopBlock3SplitD`.
+- **Single top tie:** the best top single-tie loss is ≥ 6 at every width 4..8 (`lake exe interiorloss -all`). So `TwoKeyTopSix` holds on all held circuits of width ≥ 4.
+
+### Which piece is hardest; does block 3 reduce to block 2 + one level?
+
+**Yes, it reduces.** It is PROVED that `TwoKeyTopSix → TopBlock2 → TopBlock3`. Stronger still, `TwoKeyTopSix + BlockSix2At2` gives three keys outright, with no block statement at widths ≥ 5.
+
+So the whole programme reduces to:
+- **`TwoKeyTopSix`:** the top tie loses ≥ 6 at width ≥ 4, unrestricted size. This is the old single-level atom, with no known refutation, and ≥ 6 on all data.
+- **`BlockSix2At2`:** finite, width 4, families with N ≤ 19.
+
+The hardest piece is `TwoKeyTopSix`:
+- The block statements are no easier: each `SplitD` atom still needs the same trade-off between dead-typed and frontier counts.
+- The refutations so far (deepFive4, careFive22, Astra's) all hide non-top levels or live at width 3. None hides the top level at width ≥ 4.
+- At the top, the only possible masks are constants and literals (there is no level above), which is the same reason the top block resists in the mask data above.

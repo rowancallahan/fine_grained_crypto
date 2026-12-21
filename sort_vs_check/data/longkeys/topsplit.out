@@ -1,0 +1,218 @@
+typed column = lost ∧ typed
+a=2 data/astra/all_pairs.json: circuits 1, min typedLost 9, min frontier 12, min sum 21, min loss 69
+a=2 data/astra/care_five.json: circuits 1, min typedLost 9, min frontier 7, min sum 16, min loss 23
+a=2 data/astra/care_six.json: circuits 1, min typedLost 9, min frontier 6, min sum 15, min loss 19
+a=2 data/astra/compact_five.json: circuits 1, min typedLost 9, min frontier 15, min sum 24, min loss 49
+a=2 data/astra/exact_five.json: circuits 1, min typedLost 9, min frontier 68, min sum 77, min loss 219
+a=2 data/astra/exact_middle.json: circuits 1, min typedLost 17, min frontier 44, min sum 61, min loss 123
+a=2 data/astra/four_mask.json: circuits 1, min typedLost 9, min frontier 5, min sum 14, min loss 17
+a=2 data/astra/shared_five.json: circuits 1, min typedLost 9, min frontier 10, min sum 19, min loss 36
+a=2 data/astra/small_middle.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 16
+a=2 data/astra/twenty_six_loss.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 16
+a=2 data/core/twokey6/circuits/astra_interior.json: circuits 1, min typedLost 8, min frontier 13, min sum 21, min loss 31
+a=2 data/core/twokey6/circuits/chain/chain_3.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 16
+a=2 data/core/twokey6/circuits/chain/chain_4.json: circuits 1, min typedLost 9, min frontier 5, min sum 14, min loss 17
+a=2 data/core/twokey6/circuits/chain/chain_5.json: circuits 1, min typedLost 9, min frontier 5, min sum 14, min loss 17
+a=2 data/core/twokey6/circuits/chain/chain_6.json: circuits 1, min typedLost 9, min frontier 5, min sum 14, min loss 17
+a=2 data/core/twokey6/circuits/chain/chain_7.json: circuits 1, min typedLost 9, min frontier 5, min sum 14, min loss 17
+a=2 data/core/twokey6/circuits/chain/chain_8.json: circuits 1, min typedLost 9, min frontier 5, min sum 14, min loss 17
+a=2 data/core/twokey6/circuits/long/long_3.json: circuits 4, min typedLost 9, min frontier 2, min sum 11, min loss 13
+a=2 data/core/twokey6/circuits/long/long_4.json: circuits 4, min typedLost 9, min frontier 2, min sum 12, min loss 14
+a=2 data/core/twokey6/circuits/long/long_5.json: circuits 3, min typedLost 9, min frontier 2, min sum 12, min loss 14
+a=2 data/core/twokey6/circuits/long/long_6.json: circuits 3, min typedLost 9, min frontier 2, min sum 12, min loss 14
+a=2 data/core/twokey6/circuits/long/long_7.json: circuits 3, min typedLost 9, min frontier 2, min sum 12, min loss 14
+a=2 data/core/twokey6/circuits/long/long_8.json: circuits 5, min typedLost 9, min frontier 2, min sum 12, min loss 14
+a=2 data/core/twokey6/circuits/masked/m23.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 19
+a=2 data/core/twokey6/circuits/repo2/lsb_3.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 14
+a=2 data/core/twokey6/circuits/repo2/lsb_4.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 14
+a=2 data/core/twokey6/circuits/repo2/lsb_5.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 14
+a=2 data/core/twokey6/circuits/repo2/lsb_6.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 14
+a=2 data/core/twokey6/circuits/repo2/lsb_7.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 14
+a=2 data/core/twokey6/circuits/repo2/lsb_8.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 14
+a=2 data/core/twokey6/circuits/repo2/machine_3.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 13
+a=2 data/core/twokey6/circuits/repo2/machine_4.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 14
+a=2 data/core/twokey6/circuits/repo2/machine_8.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 14
+a=2 data/core/twokey6/circuits/repo2/msb_3.json: circuits 1, min typedLost 9, min frontier 2, min sum 11, min loss 14
+a=2 data/core/twokey6/circuits/repo2/msb_4.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 16
+a=2 data/core/twokey6/circuits/repo2/msb_5.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 16
+a=2 data/core/twokey6/circuits/repo2/msb_6.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 16
+a=2 data/core/twokey6/circuits/repo2/newupper_3.json: circuits 1, min typedLost 9, min frontier 2, min sum 11, min loss 13
+  short a=2 data/core/twokey6/circuits/repo2/newupper_4.json#0 w=4 size 24: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+a=2 data/core/twokey6/circuits/repo2/newupper_4.json: circuits 1, min typedLost 9, min frontier 2, min sum 11, min loss 13
+  short a=2 data/core/twokey6/circuits/repo2/newupper_5.json#0 w=5 size 31: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+a=2 data/core/twokey6/circuits/repo2/newupper_5.json: circuits 1, min typedLost 9, min frontier 2, min sum 11, min loss 13
+  short a=2 data/core/twokey6/circuits/repo2/newupper_6.json#0 w=6 size 38: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+a=2 data/core/twokey6/circuits/repo2/newupper_6.json: circuits 1, min typedLost 9, min frontier 2, min sum 11, min loss 13
+a=2 data/core/twokey6/circuits/s23plus1_k4.json: circuits 232, min typedLost 8, min frontier 1, min sum 11, min loss 13
+a=2 data/core/twokey6/circuits/s23plus2_k4.json: circuits 191, min typedLost 8, min frontier 1, min sum 11, min loss 14
+a=2 data/core/twokey6/circuits/s23plus3_k3.json: circuits 185, min typedLost 8, min frontier 2, min sum 11, min loss 15
+a=2 data/core/twokey6/circuits/s23plus3_k4.json: circuits 109, min typedLost 8, min frontier 1, min sum 12, min loss 15
+a=2 data/core/twokey6/circuits/w3_17.json: circuits 1915, min typedLost 8, min frontier 1, min sum 10, min loss 13
+a=2 data/core/twokey6/circuits/w3_18.json: circuits 1066, min typedLost 8, min frontier 1, min sum 11, min loss 13
+a=2 data/core/twokey6/circuits/w3_19.json: circuits 715, min typedLost 8, min frontier 1, min sum 10, min loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e0_k4_s1.json#9 w=4 size 24: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e0_k4_s1.json#10 w=4 size 24: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e0_k4_s1.json#16 w=4 size 24: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e0_k4_s1.json#17 w=4 size 24: typedLost 9 frontier 2 degenerate 0 other 3 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e0_k4_s1.json#18 w=4 size 24: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e0_k4_s1.json#19 w=4 size 24: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e0_k4_s1.json#26 w=4 size 24: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e0_k4_s1.json#30 w=4 size 24: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e0_k4_s1.json#38 w=4 size 24: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e0_k4_s1.json#40 w=4 size 24: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e0_k4_s1.json#41 w=4 size 24: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e0_k4_s1.json#45 w=4 size 24: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e0_k4_s1.json#65 w=4 size 24: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+a=2 data/core/twokey6/circuits/w4_grow_e0_k4_s1.json: circuits 72, min typedLost 9, min frontier 2, min sum 11, min loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json#29 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 3 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json#32 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json#33 w=4 size 25: typedLost 9 frontier 2 degenerate 1 other 2 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json#37 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 3 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json#42 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json#43 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json#44 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 3 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json#58 w=4 size 25: typedLost 9 frontier 2 degenerate 1 other 2 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json#59 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 3 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json#72 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json#73 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json#74 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 3 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json#78 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 3 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json#80 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json#81 w=4 size 25: typedLost 9 frontier 2 degenerate 1 other 2 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json#85 w=4 size 25: typedLost 9 frontier 2 degenerate 1 other 2 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json#86 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 3 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json#89 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+a=2 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json: circuits 99, min typedLost 9, min frontier 2, min sum 11, min loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k4_s3.json#4 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k4_s3.json#28 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 3 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k4_s3.json#29 w=4 size 25: typedLost 9 frontier 2 degenerate 1 other 3 loss 15
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k4_s3.json#41 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 3 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k4_s3.json#52 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k4_s3.json#58 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k4_s3.json#61 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 3 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k4_s3.json#62 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k4_s3.json#63 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 2 loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k4_s3.json#64 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 3 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e1_k4_s3.json#66 w=4 size 25: typedLost 9 frontier 2 degenerate 0 other 4 loss 15
+a=2 data/core/twokey6/circuits/w4_grow_e1_k4_s3.json: circuits 73, min typedLost 9, min frontier 2, min sum 11, min loss 13
+  short a=2 data/core/twokey6/circuits/w4_grow_e2_k3_s4.json#7 w=4 size 26: typedLost 9 frontier 2 degenerate 0 other 3 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e2_k3_s4.json#54 w=4 size 26: typedLost 9 frontier 2 degenerate 0 other 3 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e2_k3_s4.json#73 w=4 size 26: typedLost 9 frontier 2 degenerate 0 other 3 loss 14
+  short a=2 data/core/twokey6/circuits/w4_grow_e2_k3_s4.json#81 w=4 size 26: typedLost 9 frontier 2 degenerate 1 other 3 loss 15
+a=2 data/core/twokey6/circuits/w4_grow_e2_k3_s4.json: circuits 87, min typedLost 9, min frontier 2, min sum 11, min loss 13
+a=2 data/core/twokey6/grow/found/deep5_w4_a.json: circuits 1, min typedLost 9, min frontier 6, min sum 15, min loss 17
+a=2 data/core/twokey6/grow/found/deep5_w4_an.json: circuits 1, min typedLost 9, min frontier 6, min sum 15, min loss 17
+a=2 data/core/twokey6/grow/found/deep5_w4_b.json: circuits 1, min typedLost 12, min frontier 6, min sum 18, min loss 20
+a=2 data/core/twokey6/grow/found/deep5_w4_bn.json: circuits 1, min typedLost 12, min frontier 6, min sum 18, min loss 20
+a=2 data/core/twokey6/grow/found/five_22.json: circuits 1, min typedLost 9, min frontier 5, min sum 14, min loss 18
+a=2 data/core/twokey6/grow/found/five_22n.json: circuits 1, min typedLost 9, min frontier 5, min sum 14, min loss 18
+a=2 data/core/twokey6/grow/found/nt5_18.json: circuits 1, min typedLost 10, min frontier 4, min sum 14, min loss 14
+a=2 data/core/twokey6/grow/found/nt5_18n.json: circuits 1, min typedLost 10, min frontier 4, min sum 14, min loss 14
+a=2 data/longkeys/inflate/long3_0.json: circuits 41, min typedLost 9, min frontier 4, min sum 13, min loss 13
+a=2 data/longkeys/inflate/long3_1.json: circuits 41, min typedLost 10, min frontier 2, min sum 12, min loss 15
+a=2 data/longkeys/inflate/long4_0.json: circuits 31, min typedLost 9, min frontier 4, min sum 13, min loss 14
+a=2 data/longkeys/inflate/long4_1.json: circuits 31, min typedLost 9, min frontier 2, min sum 12, min loss 14
+a=2 data/longkeys/inflate/long5_0.json: circuits 21, min typedLost 10, min frontier 2, min sum 12, min loss 14
+a=2 data/longkeys/inflate/long8_0.json: circuits 13, min typedLost 9, min frontier 4, min sum 13, min loss 14
+a=2 data/longkeys/inflate/w3_17_0.json: circuits 41, min typedLost 9, min frontier 4, min sum 13, min loss 13
+a=2 data/longkeys/inflate/w3_17_1.json: circuits 41, min typedLost 10, min frontier 3, min sum 13, min loss 13
+a=2 data/longkeys/inflate/w3_17_2.json: circuits 41, min typedLost 11, min frontier 2, min sum 13, min loss 13
+a=2 data/longkeys/inflate/w3_17_3.json: circuits 41, min typedLost 8, min frontier 2, min sum 10, min loss 13
+a=2 data/longkeys/inflate/w3_17_long.json: circuits 201, min typedLost 9, min frontier 4, min sum 13, min loss 13
+a=2 data/longkeys/inflate/w3_17_mix.json: circuits 61, min typedLost 9, min frontier 4, min sum 13, min loss 13
+a=2 data/longkeys/masked/m3_j1.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 16
+a=2 data/longkeys/masked/m4_j1.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 15
+a=2 data/longkeys/masked/m4_j2.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 16
+a=2 data/longkeys/masked/m5_j1.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 15
+a=2 data/longkeys/masked/m5_j2.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 16
+a=2 data/longkeys/masked/m5_j3.json: circuits 1, min typedLost 9, min frontier 3, min sum 12, min loss 16
+a=2 data/longkeys/masked/m6_j1.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 15
+a=2 data/longkeys/masked/m6_j2.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 16
+a=2 data/longkeys/masked/m6_j3.json: circuits 1, min typedLost 9, min frontier 3, min sum 12, min loss 16
+a=2 data/longkeys/masked/m6_j4.json: circuits 1, min typedLost 9, min frontier 3, min sum 12, min loss 16
+a=2 data/longkeys/masked/m7_j1.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 15
+a=2 data/longkeys/masked/m7_j2.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 16
+a=2 data/longkeys/masked/m7_j3.json: circuits 1, min typedLost 9, min frontier 3, min sum 12, min loss 16
+a=2 data/longkeys/masked/m7_j4.json: circuits 1, min typedLost 9, min frontier 3, min sum 12, min loss 16
+a=2 data/longkeys/masked/m7_j5.json: circuits 1, min typedLost 9, min frontier 3, min sum 12, min loss 16
+a=2 data/longkeys/masked/m8_j1.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 15
+a=2 data/longkeys/masked/m8_j2.json: circuits 1, min typedLost 9, min frontier 4, min sum 13, min loss 16
+a=2 data/longkeys/masked/m8_j3.json: circuits 1, min typedLost 9, min frontier 3, min sum 12, min loss 16
+a=2 data/longkeys/masked/m8_j4.json: circuits 1, min typedLost 9, min frontier 3, min sum 12, min loss 16
+a=2 data/longkeys/masked/m8_j5.json: circuits 1, min typedLost 9, min frontier 3, min sum 12, min loss 16
+a=2 data/longkeys/masked/m8_j6.json: circuits 1, min typedLost 9, min frontier 3, min sum 12, min loss 16
+a=2 data/longkeys/witness/careFive22.json: circuits 1, min typedLost 9, min frontier 5, min sum 14, min loss 18
+a=2 data/longkeys/witness/deepFive4.json: circuits 1, min typedLost 9, min frontier 6, min sum 15, min loss 17
+TOTAL a=2: circuits 5436, min typedLost 8 at data/core/twokey6/circuits/astra_interior.json#0 (w=3, size 36, loss 31); min frontier 1 at data/core/twokey6/circuits/s23plus1_k4.json#166 (w=3, size 18, loss 14); min typedLost+frontier 10 at data/core/twokey6/circuits/w3_17.json#73 (w=3, size 17, loss 13); min loss 13
+HIST a=2 (typedLost, frontier) -> circuits: [((8, 2), 6), ((8, 3), 172), ((8, 4), 235), ((8, 5), 62), ((8, 6), 16), ((8, 13), 1), ((9, 1), 2), ((9, 2), 111), ((9, 3), 703), ((9, 4), 636), ((9, 5), 138), ((9, 6), 26), ((9, 7), 1), ((9, 10), 1), ((9, 12), 1), ((9, 15), 1), ((9, 68), 1), ((10, 1), 25), ((10, 2), 341), ((10, 3), 1064), ((10, 4), 342), ((10, 5), 74), ((10, 6), 12), ((10, 7), 10), ((10, 8), 9), ((11, 1), 41), ((11, 2), 265), ((11, 3), 340), ((11, 4), 118), ((11, 5), 26), ((11, 6), 11), ((11, 7), 15), ((11, 8), 4), ((11, 9), 2), ((11, 10), 2), ((12, 1), 11), ((12, 2), 67), ((12, 3), 65), ((12, 4), 17), ((12, 5), 2), ((12, 6), 7), ((12, 7), 14), ((12, 8), 5), ((12, 9), 13), ((12, 10), 6), ((12, 11), 5), ((12, 12), 5), ((12, 13), 3), ((12, 14), 9), ((12, 15), 3), ((12, 16), 1), ((12, 17), 1), ((12, 18), 6), ((12, 19), 4), ((13, 1), 3), ((13, 2), 15), ((13, 3), 14), ((13, 4), 8), ((13, 5), 2), ((13, 6), 1), ((13, 7), 7), ((13, 8), 2), ((13, 9), 4), ((13, 10), 11), ((13, 11), 3), ((13, 12), 2), ((13, 13), 1), ((13, 14), 3), ((13, 19), 4), ((14, 2), 2), ((14, 3), 1), ((14, 4), 1), ((14, 5), 3), ((14, 6), 2), ((14, 7), 4), ((14, 8), 6), ((14, 10), 1), ((14, 11), 4), ((14, 12), 3), ((14, 13), 1), ((14, 14), 13), ((14, 15), 3), ((14, 16), 1), ((14, 17), 3), ((14, 18), 1), ((14, 19), 1), ((15, 6), 1), ((15, 7), 4), ((15, 8), 12), ((15, 9), 4), ((15, 10), 1), ((15, 13), 3), ((15, 14), 5), ((15, 15), 4), ((16, 7), 3), ((16, 9), 3), ((16, 10), 2), ((16, 11), 6), ((16, 12), 1), ((16, 13), 8), ((16, 14), 1), ((16, 16), 2), ((17, 7), 3), ((17, 8), 1), ((17, 9), 2), ((17, 11), 1), ((17, 12), 3), ((17, 13), 5), ((17, 14), 1), ((17, 44), 1), ((18, 9), 6), ((18, 10), 5), ((18, 11), 1), ((18, 12), 2), ((18, 13), 7), ((18, 14), 2), ((18, 15), 3), ((18, 16), 2), ((19, 15), 1), ((19, 16), 1), ((19, 17), 1), ((19, 18), 4), ((19, 19), 1), ((19, 20), 6), ((19, 21), 2), ((19, 22), 16), ((19, 23), 1), ((19, 24), 4), ((19, 25), 4), ((19, 26), 1), ((19, 27), 3), ((20, 27), 4), ((20, 28), 4), ((20, 29), 3), ((20, 30), 3), ((20, 31), 2), ((20, 32), 4), ((20, 33), 4), ((20, 37), 9), ((20, 38), 1), ((21, 33), 1), ((21, 34), 3), ((21, 35), 1), ((21, 36), 1), ((21, 37), 1), ((21, 38), 3), ((21, 39), 1), ((21, 40), 4), ((21, 41), 1), ((21, 42), 1), ((21, 43), 1), ((21, 44), 1), ((21, 45), 7), ((23, 45), 3), ((23, 46), 1), ((23, 47), 5), ((23, 48), 5), ((23, 49), 2), ((24, 49), 1), ((24, 50), 1), ((24, 51), 2), ((24, 52), 3), ((24, 53), 5), ((24, 54), 1), ((24, 55), 2), ((24, 56), 1), ((24, 57), 1), ((24, 58), 3), ((24, 59), 1), ((24, 60), 1)]
+a=3 data/astra/four_mask.json: circuits 1, min typedLost 14, min frontier 5, min sum 19, min loss 24
+a=3 data/core/twokey6/circuits/chain/chain_4.json: circuits 1, min typedLost 14, min frontier 5, min sum 19, min loss 24
+a=3 data/core/twokey6/circuits/chain/chain_5.json: circuits 1, min typedLost 14, min frontier 6, min sum 20, min loss 25
+a=3 data/core/twokey6/circuits/chain/chain_6.json: circuits 1, min typedLost 14, min frontier 6, min sum 20, min loss 25
+a=3 data/core/twokey6/circuits/chain/chain_7.json: circuits 1, min typedLost 14, min frontier 6, min sum 20, min loss 25
+a=3 data/core/twokey6/circuits/chain/chain_8.json: circuits 1, min typedLost 14, min frontier 6, min sum 20, min loss 25
+a=3 data/core/twokey6/circuits/long/long_4.json: circuits 4, min typedLost 14, min frontier 2, min sum 16, min loss 20
+  short a=3 data/core/twokey6/circuits/long/long_5.json#2 w=5 size 35: typedLost 14 frontier 3 degenerate 6 other 1 loss 24
+a=3 data/core/twokey6/circuits/long/long_5.json: circuits 3, min typedLost 14, min frontier 3, min sum 17, min loss 21
+  short a=3 data/core/twokey6/circuits/long/long_6.json#2 w=6 size 43: typedLost 14 frontier 3 degenerate 6 other 1 loss 24
+a=3 data/core/twokey6/circuits/long/long_6.json: circuits 3, min typedLost 14, min frontier 3, min sum 17, min loss 21
+  short a=3 data/core/twokey6/circuits/long/long_7.json#2 w=7 size 51: typedLost 14 frontier 3 degenerate 6 other 1 loss 24
+a=3 data/core/twokey6/circuits/long/long_7.json: circuits 3, min typedLost 14, min frontier 3, min sum 17, min loss 21
+  short a=3 data/core/twokey6/circuits/long/long_8.json#3 w=8 size 59: typedLost 14 frontier 3 degenerate 6 other 1 loss 24
+a=3 data/core/twokey6/circuits/long/long_8.json: circuits 5, min typedLost 14, min frontier 3, min sum 17, min loss 21
+a=3 data/core/twokey6/circuits/repo2/lsb_4.json: circuits 1, min typedLost 14, min frontier 6, min sum 20, min loss 21
+a=3 data/core/twokey6/circuits/repo2/lsb_5.json: circuits 1, min typedLost 14, min frontier 6, min sum 20, min loss 21
+a=3 data/core/twokey6/circuits/repo2/lsb_6.json: circuits 1, min typedLost 14, min frontier 6, min sum 20, min loss 21
+a=3 data/core/twokey6/circuits/repo2/lsb_7.json: circuits 1, min typedLost 14, min frontier 6, min sum 20, min loss 21
+a=3 data/core/twokey6/circuits/repo2/lsb_8.json: circuits 1, min typedLost 14, min frontier 6, min sum 20, min loss 21
+a=3 data/core/twokey6/circuits/repo2/machine_4.json: circuits 1, min typedLost 14, min frontier 6, min sum 20, min loss 20
+a=3 data/core/twokey6/circuits/repo2/machine_8.json: circuits 1, min typedLost 14, min frontier 6, min sum 20, min loss 21
+a=3 data/core/twokey6/circuits/repo2/msb_4.json: circuits 1, min typedLost 14, min frontier 2, min sum 16, min loss 22
+a=3 data/core/twokey6/circuits/repo2/msb_5.json: circuits 1, min typedLost 14, min frontier 4, min sum 18, min loss 24
+a=3 data/core/twokey6/circuits/repo2/msb_6.json: circuits 1, min typedLost 14, min frontier 4, min sum 18, min loss 24
+a=3 data/core/twokey6/circuits/repo2/newupper_4.json: circuits 1, min typedLost 14, min frontier 4, min sum 18, min loss 20
+  short a=3 data/core/twokey6/circuits/repo2/newupper_5.json#0 w=5 size 31: typedLost 14 frontier 3 degenerate 0 other 4 loss 21
+a=3 data/core/twokey6/circuits/repo2/newupper_5.json: circuits 1, min typedLost 14, min frontier 3, min sum 17, min loss 21
+  short a=3 data/core/twokey6/circuits/repo2/newupper_6.json#0 w=6 size 38: typedLost 14 frontier 3 degenerate 0 other 3 loss 20
+a=3 data/core/twokey6/circuits/repo2/newupper_6.json: circuits 1, min typedLost 14, min frontier 3, min sum 17, min loss 20
+a=3 data/core/twokey6/circuits/w4_grow_e0_k4_s1.json: circuits 72, min typedLost 14, min frontier 4, min sum 18, min loss 20
+a=3 data/core/twokey6/circuits/w4_grow_e1_k3_s2.json: circuits 99, min typedLost 14, min frontier 4, min sum 18, min loss 20
+a=3 data/core/twokey6/circuits/w4_grow_e1_k4_s3.json: circuits 73, min typedLost 14, min frontier 3, min sum 17, min loss 20
+a=3 data/core/twokey6/circuits/w4_grow_e2_k3_s4.json: circuits 87, min typedLost 14, min frontier 4, min sum 18, min loss 21
+a=3 data/core/twokey6/grow/found/deep5_w4_a.json: circuits 1, min typedLost 14, min frontier 6, min sum 20, min loss 24
+a=3 data/core/twokey6/grow/found/deep5_w4_an.json: circuits 1, min typedLost 14, min frontier 6, min sum 20, min loss 24
+a=3 data/core/twokey6/grow/found/deep5_w4_b.json: circuits 1, min typedLost 17, min frontier 7, min sum 24, min loss 27
+a=3 data/core/twokey6/grow/found/deep5_w4_bn.json: circuits 1, min typedLost 17, min frontier 7, min sum 24, min loss 27
+a=3 data/longkeys/inflate/long4_0.json: circuits 31, min typedLost 14, min frontier 6, min sum 20, min loss 20
+a=3 data/longkeys/inflate/long4_1.json: circuits 31, min typedLost 14, min frontier 3, min sum 18, min loss 22
+a=3 data/longkeys/inflate/long5_0.json: circuits 21, min typedLost 15, min frontier 3, min sum 18, min loss 21
+a=3 data/longkeys/inflate/long8_0.json: circuits 13, min typedLost 14, min frontier 6, min sum 20, min loss 21
+a=3 data/longkeys/masked/m4_j1.json: circuits 1, min typedLost 14, min frontier 5, min sum 19, min loss 23
+a=3 data/longkeys/masked/m4_j2.json: circuits 1, min typedLost 14, min frontier 4, min sum 18, min loss 24
+a=3 data/longkeys/masked/m5_j1.json: circuits 1, min typedLost 14, min frontier 5, min sum 19, min loss 22
+a=3 data/longkeys/masked/m5_j2.json: circuits 1, min typedLost 14, min frontier 4, min sum 18, min loss 23
+a=3 data/longkeys/masked/m5_j3.json: circuits 1, min typedLost 14, min frontier 4, min sum 18, min loss 24
+a=3 data/longkeys/masked/m6_j1.json: circuits 1, min typedLost 14, min frontier 5, min sum 19, min loss 22
+a=3 data/longkeys/masked/m6_j2.json: circuits 1, min typedLost 14, min frontier 4, min sum 18, min loss 23
+a=3 data/longkeys/masked/m6_j3.json: circuits 1, min typedLost 14, min frontier 4, min sum 18, min loss 24
+  short a=3 data/longkeys/masked/m6_j4.json#0 w=6 size 44: typedLost 14 frontier 3 degenerate 6 other 1 loss 24
+a=3 data/longkeys/masked/m6_j4.json: circuits 1, min typedLost 14, min frontier 3, min sum 17, min loss 24
+a=3 data/longkeys/masked/m7_j1.json: circuits 1, min typedLost 14, min frontier 5, min sum 19, min loss 22
+a=3 data/longkeys/masked/m7_j2.json: circuits 1, min typedLost 14, min frontier 4, min sum 18, min loss 23
+a=3 data/longkeys/masked/m7_j3.json: circuits 1, min typedLost 14, min frontier 4, min sum 18, min loss 24
+  short a=3 data/longkeys/masked/m7_j4.json#0 w=7 size 51: typedLost 14 frontier 3 degenerate 6 other 1 loss 24
+a=3 data/longkeys/masked/m7_j4.json: circuits 1, min typedLost 14, min frontier 3, min sum 17, min loss 24
+  short a=3 data/longkeys/masked/m7_j5.json#0 w=7 size 52: typedLost 14 frontier 3 degenerate 6 other 1 loss 24
+a=3 data/longkeys/masked/m7_j5.json: circuits 1, min typedLost 14, min frontier 3, min sum 17, min loss 24
+a=3 data/longkeys/masked/m8_j1.json: circuits 1, min typedLost 14, min frontier 5, min sum 19, min loss 22
+a=3 data/longkeys/masked/m8_j2.json: circuits 1, min typedLost 14, min frontier 4, min sum 18, min loss 23
+a=3 data/longkeys/masked/m8_j3.json: circuits 1, min typedLost 14, min frontier 4, min sum 18, min loss 24
+  short a=3 data/longkeys/masked/m8_j4.json#0 w=8 size 58: typedLost 14 frontier 3 degenerate 6 other 1 loss 24
+a=3 data/longkeys/masked/m8_j4.json: circuits 1, min typedLost 14, min frontier 3, min sum 17, min loss 24
+  short a=3 data/longkeys/masked/m8_j5.json#0 w=8 size 59: typedLost 14 frontier 3 degenerate 6 other 1 loss 24
+a=3 data/longkeys/masked/m8_j5.json: circuits 1, min typedLost 14, min frontier 3, min sum 17, min loss 24
+  short a=3 data/longkeys/masked/m8_j6.json#0 w=8 size 60: typedLost 14 frontier 3 degenerate 6 other 1 loss 24
+a=3 data/longkeys/masked/m8_j6.json: circuits 1, min typedLost 14, min frontier 3, min sum 17, min loss 24
+a=3 data/longkeys/witness/deepFive4.json: circuits 1, min typedLost 14, min frontier 6, min sum 20, min loss 24
+TOTAL a=3: circuits 489, min typedLost 14 at data/astra/four_mask.json#0 (w=4, size 28, loss 24); min frontier 2 at data/core/twokey6/circuits/long/long_4.json#3 (w=4, size 27, loss 23); min typedLost+frontier 16 at data/core/twokey6/circuits/long/long_4.json#3 (w=4, size 27, loss 23); min loss 20
+HIST a=3 (typedLost, frontier) -> circuits: [((14, 2), 2), ((14, 3), 13), ((14, 4), 39), ((14, 5), 33), ((14, 6), 133), ((14, 7), 34), ((15, 3), 10), ((15, 4), 48), ((15, 5), 31), ((15, 6), 43), ((15, 7), 11), ((15, 8), 1), ((16, 4), 13), ((16, 5), 6), ((16, 6), 15), ((16, 7), 6), ((16, 8), 3), ((17, 4), 1), ((17, 5), 1), ((17, 7), 4), ((17, 8), 1), ((18, 3), 4), ((18, 4), 1), ((18, 7), 1), ((18, 8), 3), ((18, 9), 3), ((19, 7), 1), ((19, 8), 1), ((19, 9), 2), ((19, 10), 1), ((19, 11), 2), ((20, 8), 1), ((20, 9), 1), ((20, 11), 1), ((20, 12), 2), ((20, 13), 3), ((21, 9), 1), ((21, 10), 3), ((21, 11), 1), ((21, 13), 1), ((21, 14), 3), ((22, 11), 5)]
