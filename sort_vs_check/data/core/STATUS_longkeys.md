@@ -737,3 +737,59 @@ The hardest piece is `TwoKeyTopSix`:
 - The block statements are no easier: each `SplitD` atom still needs the same trade-off between dead-typed and frontier counts.
 - The refutations so far (deepFive4, careFive22, Astra's) all hide non-top levels or live at width 3. None hides the top level at width ≥ 4.
 - At the top, the only possible masks are constants and literals (there is no level above), which is the same reason the top block resists in the mask data above.
+
+## TopBlock3 as a sequence of ties (2026-12-21, after main's BlockSeq)
+
+Main was merged first; only lakefile.toml and the root import list conflicted, both resolved by keeping both sides. A duplicate `blockmask` exe entry was removed.
+
+### Lean: `SortVsCheck/TopBlock3Seq.lean` (root-imported)
+
+**Composition, both orders (definitional).**
+- `blk3_image_top` (:31): blk3 = the top tie at level 0, then `blk` on the residual's top two levels.
+- `blk3_image_blk` (:36): blk3 = `blk` on levels 0, 1, then the top tie of the residual.
+- Losses therefore add exactly, in either order: loss3 = loss1 + loss2 = loss2 + loss1.
+
+**Unconditional bound.** `blk3_loss_twelve` (:44): every top block-3 tie vector loses at least 12. This is 4 (`top_loss_four_c`) + 8 (`blk_loss_eight` on the residual).
+
+**Exact-case statements (OPEN).**
+- `TopSeq3 K` (:52): if the top tie at c0 loses exactly K, some c1, c2 bring the block to 18.
+- `BlkSeq3 K` (:58): if `blk` at (c0, c1) loses exactly K, some c2 brings it to 18.
+
+**Reductions (PROVED).**
+- `topSeq3_of_topBlock2` (:64): a top tie losing at least 6 is finished by `TopBlock2` on the residual.
+- **`topBlock3_of_topSeq3 : TopBlock2 → TopSeq3 4 → TopSeq3 5 → TopBlock3`** (:70).
+- **`topBlock3_of_topFive : TopFiveAny → TopBlock2 → TopSeq3 5 → TopBlock3`** (:81).
+- **`topBlock3_of_blkSeq3 : TopBlock2 → BlkSeq3 12 → BlkSeq3 13 → TopBlock3`** (:91). Block losses of at least 14 are finished by the unconditional 4 of the residual's top tie.
+- From the previous section (BlockSplitGen.lean:174): **`topBlock3_of_topSix : TwoKeyTopSix → TopBlock2 → TopBlock3`**, with no exact cases at all.
+
+So **block 3 needs no new block atom**: `TopBlock2` plus one single-tie statement suffices. That single-tie statement is `TwoKeyTopSix`, or `TopFiveAny + TopSeq3 5`, or the two exact cases `TopSeq3 4, 5`.
+
+**Axioms and build.**
+- `#print axioms` for `blk3_loss_twelve`, `topBlock3_of_topSeq3`, `topBlock3_of_topFive` and `topBlock3_of_blkSeq3`: `[propext, Classical.choice, Quot.sound]`.
+- Build: `lake build` → "Build completed successfully (5993 jobs)".
+
+### Data: EXACT (`lake exe seq3`, `data/longkeys/seq3.out`)
+
+**Inputs.** 491 circuits of widths 4–8, including deepFive4.
+
+**Method.** Losses are computed as class counts on nested cubes, so the sequence decomposition is exact.
+
+**Results.**
+- **Best block-3 loss:** min 20.
+- **Top-first at c0 = 0** (the order used in `topBlock3_of_topSeq3`):
+  - The top-tie loss K0 is always at least 6. The distribution of K0 is 6 ×96, 7 ×203, 8 ×106, 9 ×30, then 10–18.
+  - **So the cases `TopSeq3 4` and `TopSeq3 5` never occur at width ≥ 4.**
+  - K0 + (best residual block-2 loss) ≥ 18 in every circuit.
+  - The same holds choosing the best c0 with K0 ≥ 5.
+- **Block-first, all four (c0, c1) per circuit:**
+  - The block-2 loss K is always at least 13. The distribution is 13 ×256, 14 ×760, 15 ×392, 16 ×276, …
+  - **So `BlkSeq3 12` never occurs.**
+  - K + (best residual top-tie loss) ≥ 18 at every vector, including all 256 vectors with K = 13.
+- **Margins:**
+  - Top-first route: the binding case is K0 = 6, which needs the residual block of 2 to reach 12 (TopBlock2). It holds with min sum 20.
+  - Block-first route: the binding case is K = 13, which needs the residual top tie to lose at least 5. It holds at all 256 vectors.
+
+**Which combination to pursue:** `TwoKeyTopSix + TopBlock2`.
+- On data, `TwoKeyTopSix` (≥ 6 at the top, widths ≥ 4) is exactly what makes the exact cases vacuous.
+- `TopBlock2` is needed anyway for BlockSix 2.
+- The alternative `BlkSeq3 13` is a residual single-tie statement (top tie ≥ 5 after a 13-loss block). It holds on data, but it is a new conditional atom.

@@ -103,6 +103,7 @@ root = "AdversaryMain"
 [[lean_exe]]
 name = "topsplit"
 root = "TopSplitMain"
+
 [[lean_exe]]
-name = "blockmask"
-root = "BlockMaskMain"
+name = "seq3"
+root = "Seq3Main"

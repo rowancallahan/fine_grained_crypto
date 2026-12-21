@@ -297,3 +297,4 @@ public import SortVsCheck.BlockSeq
 public import SortVsCheck.BlockSeq2
 public import SortVsCheck.MidFive
 public import SortVsCheck.BlockSeq3
+public import SortVsCheck.TopBlock3Seq

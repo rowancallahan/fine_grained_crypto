@@ -1,0 +1,4 @@
+circuits 491 (w ≥ 4), min best block-3 loss 20
+top-first, c0 = 0: (K0, K0+B ≥ 18) -> circuits [((6, true), 96), ((7, true), 203), ((8, true), 106), ((9, true), 30), ((10, true), 12), ((11, true), 5), ((12, true), 4), ((13, true), 2), ((14, true), 10), ((15, true), 3), ((16, true), 4), ((17, true), 8), ((18, true), 8)]
+top-first, best c0 with K0 ≥ 5: (K0, ok) -> circuits [((6, true), 96), ((7, true), 203), ((8, true), 106), ((9, true), 30), ((10, true), 12), ((11, true), 5), ((12, true), 4), ((13, true), 2), ((14, true), 10), ((15, true), 3), ((16, true), 4), ((17, true), 8), ((18, true), 8)]
+block-first, all (c0,c1): (K, K+R ≥ 18) -> vectors [((13, true), 256), ((14, true), 760), ((15, true), 392), ((16, true), 276), ((17, true), 92), ((18, true), 24), ((19, true), 12), ((20, true), 16), ((21, true), 12), ((22, true), 12), ((23, true), 32), ((24, true), 20), ((25, true), 26), ((26, true), 22), ((27, true), 12)]
